@@ -1,13 +1,13 @@
-package fltk
+package fltk.effect
 
 import cats.effect.{ExitCode, IO, IOApp}
 
 /** `IOApp` for FLTK programs.
   *
-  * The process' main thread becomes the GUI thread (required on macOS) and
-  * runs the FLTK event loop; your program runs on the normal cats-effect
-  * threads. When `run` finishes (or is cancelled, e.g. Ctrl+C), widgets are
-  * released, the loop stops and the process exits.
+  * The main thread becomes the GUI thread and runs FLTK's event loop (macOS
+  * requires that); your program runs on the normal cats-effect threads. When
+  * `run` finishes or is cancelled (Ctrl+C), widgets are released, the loop
+  * stops and the process exits.
   */
 trait FltkApp extends IOApp:
   def run(gui: Gui, args: List[String]): IO[ExitCode]
