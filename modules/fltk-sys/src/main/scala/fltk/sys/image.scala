@@ -303,5 +303,5 @@ object image:
   def Fl_ICO_Image_from_dyn_ptr(other: Ptr[Fl_Image]): Ptr[Fl_ICO_Image] = extern
   def Fl_ICO_Image_new(filename: CString, id: CInt): Ptr[Fl_ICO_Image] = extern
   def Fl_ICO_Image_from_data(bits: Ptr[CUnsignedChar], len: CUnsignedLong, id: CInt): Ptr[Fl_ICO_Image] = extern
-  def constFl_ICO_Image_icondirentry(self: Ptr[Fl_ICO_Image], size: Ptr[CUnsignedLong]): Ptr[Byte] = extern
+  def Fl_ICO_Image_icondirentry(self: Ptr[Fl_ICO_Image], size: Ptr[CUnsignedLong]): Ptr[Byte] = extern
   def Fl_register_images(): Unit = extern

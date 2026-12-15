@@ -210,7 +210,7 @@ object menu:
   def Fl_Menu_Button_super_draw(ptr: Ptr[Fl_Widget], flag: CInt): Unit = extern
   def Fl_Menu_Button_super_draw_first(ptr: Ptr[Fl_Widget], flag: CInt): Unit = extern
   def Fl_Menu_Button_super_handle_first(ptr: Ptr[Fl_Widget], flag: CInt): Unit = extern
-  def Fl_Menu_Button_popup(self: Ptr[Fl_Menu_Button]): Ptr[Fl_Menu_Item] = extern
+  @blocking def Fl_Menu_Button_popup(self: Ptr[Fl_Menu_Button]): Ptr[Fl_Menu_Item] = extern
   def Fl_Menu_Button_add(arg0: Ptr[Fl_Menu_Button], name: CString, shortcut: CInt, arg3: Fl_Callback, arg4: Ptr[Byte], arg5: CInt): CInt = extern
   def Fl_Menu_Button_insert(arg0: Ptr[Fl_Menu_Button], index: CInt, name: CString, shortcut: CInt, arg4: Fl_Callback, arg5: Ptr[Byte], arg6: CInt): CInt = extern
   def Fl_Menu_Button_get_item(arg0: Ptr[Fl_Menu_Button], name: CString): Ptr[Fl_Menu_Item] = extern
@@ -487,8 +487,8 @@ object menu:
   def Fl_Menu_Item_new(args: Ptr[CString], sz: CInt): Ptr[Fl_Menu_Item] = extern
   def Fl_Menu_Item_new2(args: Ptr[CString], shortcuts: Ptr[CInt], cb: Ptr[Fl_Callback], flags: Ptr[CInt], labeltype: Ptr[CInt], labelfont: Ptr[CInt], labelsize: Ptr[CInt], labelcolor: Ptr[CUnsignedInt], sz: CInt): Ptr[Fl_Menu_Item] = extern
   def Fl_Menu_Item_delete(self: Ptr[Fl_Menu_Item]): Unit = extern
-  def Fl_Menu_Item_popup(self: Ptr[Fl_Menu_Item], x: CInt, y: CInt): Ptr[Fl_Menu_Item] = extern
-  def Fl_Menu_Item_pulldown(self: Ptr[Fl_Menu_Item], X: CInt, Y: CInt, W: CInt, H: CInt, picked: Ptr[Fl_Menu_Item], arg6: Ptr[Byte], title: Ptr[Fl_Menu_Item], menubar: CInt): Ptr[Fl_Menu_Item] = extern
+  @blocking def Fl_Menu_Item_popup(self: Ptr[Fl_Menu_Item], x: CInt, y: CInt): Ptr[Fl_Menu_Item] = extern
+  @blocking def Fl_Menu_Item_pulldown(self: Ptr[Fl_Menu_Item], X: CInt, Y: CInt, W: CInt, H: CInt, picked: Ptr[Fl_Menu_Item], arg6: Ptr[Byte], title: Ptr[Fl_Menu_Item], menubar: CInt): Ptr[Fl_Menu_Item] = extern
   def Fl_Menu_Item_label(arg0: Ptr[Fl_Menu_Item]): CString = extern
   def Fl_Menu_Item_set_label(arg0: Ptr[Fl_Menu_Item], a: CString): Unit = extern
   def Fl_Menu_Item_label_type(arg0: Ptr[Fl_Menu_Item]): CInt = extern

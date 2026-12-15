@@ -34,7 +34,10 @@ object Bindgen:
     "Fl_dir_chooser", "Fl_file_chooser", "Fl_color_chooser", "Fl_show_colormap",
     "Fl_Native_File_Chooser_show", "Fl_Printer_begin_job"
   )
-  def isBlocking(name: String) = blocking(name) || name.endsWith("_wait_for_expose")
+  def isBlocking(name: String) =
+    blocking(name) || name == "Fl_dnd" // drag & drop: modal loop on X11/Windows
+    || name.endsWith("_wait_for_expose")
+    || name.endsWith("_popup") || name.endsWith("_pulldown") // menus loop on Fl::wait()
 
   // ---------------------------------------------------------------- C types --
   enum TypeDef:
@@ -53,7 +56,7 @@ object Bindgen:
     "long" -> "CLong", "long int" -> "CLong", "unsigned long" -> "CUnsignedLong",
     "long long" -> "CLongLong", "unsigned long long" -> "CUnsignedLongLong",
     "float" -> "CFloat", "double" -> "CDouble", "_Bool" -> "CBool", "bool" -> "CBool",
-    "size_t" -> "CSize", "uintptr_t" -> "CUnsignedLong", "intptr_t" -> "CLong",
+    "size_t" -> "CSize", "uintptr_t" -> "CSize", "intptr_t" -> "CSSize",
     "int8_t" -> "CSignedChar", "uint8_t" -> "CUnsignedChar", "int16_t" -> "CShort",
     "uint16_t" -> "CUnsignedShort", "int32_t" -> "CInt", "uint32_t" -> "CUnsignedInt",
     "int64_t" -> "CLongLong", "uint64_t" -> "CUnsignedLongLong"
@@ -143,6 +146,8 @@ object Bindgen:
       fnPtr(ret, args).foreach(s => typedefs.getOrElseUpdate(name, TypeDef.FnPtr(s))); true
     case FnTypedefRe(ret, name, args) =>
       fnPtr(ret, args).foreach(s => typedefs.getOrElseUpdate(name, TypeDef.FnType(s))); true
+    case AliasRe(base, "", name) if base.trim == "void" => // `typedef void X;`: X* is a void*
+      typedefs.getOrElseUpdate(name, TypeDef.Alias("Byte", false)); true
     case AliasRe(base, stars, name) =>
       mapType(base + stars).foreach(s => typedefs.getOrElseUpdate(name, TypeDef.Alias(s, stars.nonEmpty)))
       true
@@ -188,6 +193,7 @@ object Bindgen:
           if c == ';' then { buf += file -> cur.toString.replaceAll("\\s+", " ").trim; cur.clear() }
           else cur += c
         }
+        cur += ' ' // a declaration can span lines: `unsigned int\nFl_get_rgb_color(...)`
       case _ => ()
     }
     buf.toList.filter(_._2.nonEmpty)

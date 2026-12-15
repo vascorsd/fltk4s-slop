@@ -162,7 +162,7 @@ object window:
   def Fl_Window_show_with_args(w: Ptr[Fl_Window], argc: CInt, argv: Ptr[CString]): Unit = extern
   def Fl_Window_set_raw_handle(self: Ptr[Fl_Window], handle: Ptr[Byte]): Unit = extern
   def Fl_Window_allow_expand_outside_parent(self: Ptr[Fl_Window]): Unit = extern
-  def Fl_Window_os_id(self: Ptr[Fl_Window]): CUnsignedLong = extern
+  def Fl_Window_os_id(self: Ptr[Fl_Window]): CSize = extern
   def Fl_Single_Window_new(x: CInt, y: CInt, width: CInt, height: CInt, title: CString): Ptr[Fl_Single_Window] = extern
   def Fl_Single_Window_x(arg0: Ptr[Fl_Single_Window]): CInt = extern
   def Fl_Single_Window_y(arg0: Ptr[Fl_Single_Window]): CInt = extern

@@ -57,7 +57,7 @@ object fl:
   def Fl_set_box_shadow_width(W: CInt): Unit = extern
   def Fl_box_border_radius_max(): CInt = extern
   def Fl_set_box_border_radius_max(R: CInt): Unit = extern
-  def intFl_get_rgb_color(r: CUnsignedChar, g: CUnsignedChar, b: CUnsignedChar): CUnsignedInt = extern
+  def Fl_get_rgb_color(r: CUnsignedChar, g: CUnsignedChar, b: CUnsignedChar): CUnsignedInt = extern
   def Fl_set_color(c: CUnsignedInt, r: CUnsignedChar, g: CUnsignedChar, b: CUnsignedChar): Unit = extern
   def Fl_set_color_with_alpha(c: CUnsignedInt, r: CUnsignedChar, g: CUnsignedChar, b: CUnsignedChar, a: CUnsignedChar): Unit = extern
   def Fl_get_font(idx: CInt): CString = extern
@@ -78,7 +78,7 @@ object fl:
   def Fl_repeat_timeout(t: CDouble, arg1: CFuncPtr1[Ptr[Byte], Unit], arg2: Ptr[Byte]): Unit = extern
   def Fl_remove_timeout(arg0: CFuncPtr1[Ptr[Byte], Unit], arg1: Ptr[Byte]): Unit = extern
   def Fl_has_timeout(arg0: CFuncPtr1[Ptr[Byte], Unit], arg1: Ptr[Byte]): CInt = extern
-  def Fl_dnd(): CInt = extern
+  @blocking def Fl_dnd(): CInt = extern
   def Fl_grab(): Ptr[Byte] = extern
   def Fl_set_grab(arg0: Ptr[Byte]): Unit = extern
   def Fl_first_window(): Ptr[Byte] = extern
