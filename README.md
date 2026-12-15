@@ -1,3 +1,7 @@
+> [!WARNING]
+> **This is all fully AI-slopped. The code has not been looked at or edited at all by a human.
+> No idea about copyright under these circumstances. Made for learning and as a proof of concept.**
+
 # scala-native-fltk
 
 FLTK GUIs from Scala Native, in three layers (mirroring Rust's `fltk-sys` / `fltk`), plus a cats-effect + fs2 layer on top.
