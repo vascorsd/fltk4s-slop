@@ -8,6 +8,7 @@ type Fl_Widget = CStruct0
 type Fl_Window = CStruct0
 type Fl_Box    = CStruct0
 type Fl_Button = CStruct0
+type Fl_Input  = CStruct0
 
 /** `typedef void(Fl_Callback)(Fl_Widget *, void *);` (cfl_macros.h) */
 type Fl_Callback = CFuncPtr2[Ptr[Fl_Widget], Ptr[Byte], Unit]
@@ -21,8 +22,16 @@ object Fl_Font:
 
 /** Subset of FLTK's `Fl_Boxtype` (FL/Enumerations.H). */
 object Fl_BoxType:
-  final val NoBox      = 0
-  final val FlatBox    = 1
-  final val UpBox      = 2
-  final val DownBox    = 3
+  final val NoBox       = 0
+  final val FlatBox     = 1
+  final val UpBox       = 2
+  final val DownBox     = 3
   final val EngravedBox = 10
+
+/** Subset of FLTK's `Fl_When` (FL/Enumerations.H). */
+object Fl_When:
+  final val Never      = 0
+  final val Changed    = 1
+  final val NotChanged = 2
+  final val Release    = 4
+  final val EnterKey   = 8

@@ -1,38 +1,40 @@
-import scala.scalanative.unsafe.*
-import fltk.sys.*
-import fltk.sys.fl.*
-import fltk.sys.window.*
-import fltk.sys.frame.*
-import fltk.sys.button.*
+import cats.effect.{IO, Ref}
+import cats.syntax.all.*
+import scala.concurrent.duration.*
 
-// Scala port of fltk-sys/examples/sys_simple.rs
-object Main:
-  private var clicks = 0
+import fltk.*
 
-  // Must be a non-capturing function so Scala Native can turn it into a C
-  // function pointer. State lives in the enclosing object instead.
-  private val onClick: Fl_Callback = CFuncPtr2.fromScalaFunction {
-    (_: Ptr[Fl_Widget], data: Ptr[Byte]) =>
-      clicks += 1
-      val box = data.asInstanceOf[Ptr[Fl_Box]]
-      Zone:
-        Fl_Box_set_label(box, toCString(s"Hello from Scala Native! ($clicks)"))
-  }
+object Main extends FltkApp.Simple:
 
-  def main(args: Array[String]): Unit =
-    Fl_init_all()
-    Fl_register_images()
-    Fl_lock()
-    Fl_set_scheme(c"gtk+")
+  def run(gui: Gui): IO[Unit] =
+    val ui =
+      for
+        win    <- gui.window(420, 270, "Scala Native + FLTK + cats-effect")
+        uptime <- win.frame(10, 10, 400, 30)
+        name   <- win.input(110, 60, 200, 30, "Your name:")
+        greet  <- win.frame(10, 100, 400, 60, "Type a name and click the button")
+        button <- win.button(160, 190, 100, 40, "Greet")
+      yield (win, uptime, name, greet, button)
 
-    val win = Fl_Window_new(100, 100, 400, 300, c"Scala Native + FLTK")
-    val box = Fl_Box_new(0, 0, 400, 200, null)
-    Fl_Box_set_label_size(box, 20)
-    Fl_Box_set_label(box, c"Click the button")
-    val but = Fl_Button_new(160, 220, 80, 40, c"Click")
-    Fl_Window_end(win)
-    Fl_Window_show(win)
+    gui.setScheme(Scheme.Gtk) >> ui.use { (win, uptime, name, greet, button) =>
+      for
+        clicks <- Ref[IO].of(0)
+        _      <- greet.setLabelSize(18)
+        _      <- name.onChange(name.value.flatMap(n => win.setLabel(s"Hello $n")))
+        _      <- button.onClick:
+                    for
+                      n   <- clicks.updateAndGet(_ + 1)
+                      who <- name.value.map(_.trim)
+                      _   <- greet.setLabel(s"Hello, ${if who.isEmpty then "stranger" else who}! (#$n)")
+                    yield ()
+        _      <- win.show
+        // Background fiber updating the UI, cancelled when the window closes.
+        _      <- ticker(uptime).background.surround(win.closeRequested)
+      yield ()
+    }
 
-    Fl_Button_set_callback(but, onClick, box.asInstanceOf[Ptr[Byte]])
-
-    val _ = Fl_run()
+  def ticker(label: Frame): IO[Nothing] =
+    IO.monotonic.flatMap { start =>
+      (IO.monotonic.flatMap(now => label.setLabel(s"Running for ${(now - start).toSeconds}s"))
+        >> IO.sleep(1.second)).foreverM
+    }

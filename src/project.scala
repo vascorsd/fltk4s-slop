@@ -7,6 +7,8 @@
 //> using nativeVersion 0.5.13
 //> using jvm 25
 //> using platform scala-native
+//> using nativeMultithreading true
+//> using dep org.typelevel::cats-effect::3.7.1
 //> using nativeMode debug
 
 // ---------------------------------------------------------------------------
