@@ -40,7 +40,22 @@ lazy val sys = project
   .enablePlugins(ScalaNativePlugin)
   .settings(native, name := "fltk-sys")
 
+// Layer 2: idiomatic, synchronous Scala API (like Rust's fltk crate).
+// Safe memory/ownership, but GUI-thread-confined. No effect library.
+lazy val core = project
+  .in(file("modules/fltk-core"))
+  .enablePlugins(ScalaNativePlugin)
+  .dependsOn(sys)
+  .settings(native, name := "fltk-core")
+
+// --- runnable examples --------------------------------------------------------
+lazy val plain = project // the same kind of app with callbacks + mutable state
+  .in(file("examples/plain"))
+  .enablePlugins(ScalaNativePlugin)
+  .dependsOn(core)
+  .settings(native, publish / skip := true)
+
 lazy val root = project
   .in(file("."))
-  .aggregate(sys)
+  .aggregate(sys, core, plain)
   .settings(publish / skip := true)
