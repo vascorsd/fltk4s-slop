@@ -30,12 +30,12 @@ final class MultiBrowser private[fltk] (r: Raw, created: Boolean) extends Widget
 object MultiBrowser extends WidgetCompanion[MultiBrowser](fltk.ops.Fl_Multi_Browser, new MultiBrowser(_, true))
 
 /** FLTK's `Fl_File_Browser`. */
-final class FileBrowser private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_File_Browser, created), BrowserExt:
+final class FileBrowser private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_File_Browser, created), BrowserExt, FileBrowserMethods:
   private[fltk] def browserOps = fltk.ops.Fl_File_Browser
 object FileBrowser extends WidgetCompanion[FileBrowser](fltk.ops.Fl_File_Browser, new FileBrowser(_, true))
 
 /** FLTK's `Fl_Check_Browser`. */
-final class CheckBrowser private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Check_Browser, created)
+final class CheckBrowser private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Check_Browser, created), CheckBrowserMethods
 object CheckBrowser extends WidgetCompanion[CheckBrowser](fltk.ops.Fl_Check_Browser, new CheckBrowser(_, true))
 
 /** FLTK's `Fl_Button`. */
@@ -234,7 +234,7 @@ final class Table private[fltk] (r: Raw, created: Boolean) extends Widget(r, flt
 object Table extends WidgetCompanion[Table](fltk.ops.Fl_Table, new Table(_, true))
 
 /** FLTK's `Fl_Table_Row`. */
-final class TableRow private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Table_Row, created), GroupExt, TableExt:
+final class TableRow private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Table_Row, created), GroupExt, TableExt, TableRowMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Table_Row
   private[fltk] def tableOps = fltk.ops.Fl_Table_Row
 object TableRow extends WidgetCompanion[TableRow](fltk.ops.Fl_Table_Row, new TableRow(_, true))
@@ -260,7 +260,7 @@ final class SimpleTerminal private[fltk] (r: Raw, created: Boolean) extends Widg
 object SimpleTerminal extends WidgetCompanion[SimpleTerminal](fltk.ops.Fl_Simple_Terminal, new SimpleTerminal(_, true))
 
 /** FLTK's `Fl_Tree`. */
-final class Tree private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Tree, created)
+final class Tree private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Tree, created), TreeMethods
 object Tree extends WidgetCompanion[Tree](fltk.ops.Fl_Tree, new Tree(_, true))
 
 /** FLTK's `Fl_Slider`. */

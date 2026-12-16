@@ -145,10 +145,18 @@ object Enums:
     (fixed, Report(ok, corrected.toList, unmatched.toList))
 
   // -------------------------------------------------------------- generate ---
+  /** Enums whose entries don't start with the enum's name: C prefix to drop
+    * (the rest is UPPER_SNAKE, turned into CamelCase like Rust's names).
+    */
+  val entryPrefixes = Map("Fl_Table_ResizeFlag" -> "Fl_Table_RESIZE_")
+  def entryName(enumName: String, entry: String): String = entryPrefixes.get(enumName) match
+    case Some(pre) => entry.stripPrefix(pre).toLowerCase.split('_').map(_.capitalize).mkString
+    case None      => entry.stripPrefix(enumName + "_")
+
   def generate(includeDir: Path, out: Path): Unit =
     val parsed = parse(Files.readString(includeDir.resolve("cfltk/cfl_enums.h")))
     val vals   = values(includeDir, parsed.flatMap(_._2))
-    val raw    = parsed.map((n, es) => CEnum(n, es.map(e => Entry(e.stripPrefix(n + "_"), vals(e)))))
+    val raw    = parsed.map((n, es) => CEnum(n, es.map(e => Entry(entryName(n, e), vals(e)))))
       .map(e => if e.scalaName == "BoxType" then fixBoxTypes(e) else e)
     val (enums, report) = check(raw, fltkValues(includeDir.getParent.resolve("fltk")))
     val ok              = report.ok + report.corrected.size
