@@ -143,7 +143,12 @@ object Draw:
   def drawTextAngled(angle: Int, s: String, x: Int, y: Int): Unit = Zone(d.Fl_draw2(angle, toCString(s), x, y))
   /** Text aligned inside a box, with `@` symbols and line breaks (like labels). */
   def drawTextBox(s: String, x: Int, y: Int, w: Int, h: Int, align: Align, drawSymbols: Boolean = true): Unit =
-    Zone(d.Fl_draw5(toCString(s), x, y, w, h, align.code, null, if drawSymbols then 1 else 0))
+    Zone {
+      // cfltk reads the image through this pointer unconditionally (`*img`):
+      // it must point at a NULL image, not be NULL itself.
+      val noImage = alloc[Ptr[Byte]]()
+      d.Fl_draw5(toCString(s), x, y, w, h, align.code, noImage, if drawSymbols then 1 else 0)
+    }
   def drawRtl(s: String, x: Int, y: Int): Unit =
     Zone(d.Fl_rtl_draw(toCString(s), strlenBytes(s), x, y))
 
