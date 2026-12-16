@@ -1,16 +1,11 @@
 package go
 
 import scala.collection.mutable.ArrayBuffer
-import scala.scalanative.unsafe.Ptr
 
 import fltk.*
-import fltk.sys.{group as sysGroup, Fl_Flex}
 
 /** go-fltk 7GUIs/crud/main.go: 7GUIs task 5, a CRUD list of names with a
   * surname-prefix filter. Each browser line carries the user id as data.
-  *
-  * The Flex API (`fixed`, `gap`) isn't in fltk-core yet: those two calls go
-  * through `fltk.sys` directly.
   */
 object Crud extends harness.Example:
   def source = "go-fltk/7GUIs/crud/main.go"
@@ -19,9 +14,6 @@ object Crud extends harness.Example:
   val WidgetPadding = 5
   val WidgetWidth   = 80
 
-  private def fx(f: Flex): Ptr[Fl_Flex] = f.raw.asInstanceOf[Ptr[Fl_Flex]]
-  private def fixed(f: Flex, w: Widget, size: Int): Unit = sysGroup.Fl_Flex_set_size(fx(f), w.widgetPtr, size)
-  private def setGap(f: Flex, gap: Int): Unit = sysGroup.Fl_Flex_set_pad(fx(f), gap)
   private def row(): Flex = Flex(0, 0, 0, 0).withType(FlexType.Row.code)
   private def label(s: String): Frame = Frame(0, 0, 0, 0, s).withAlign(Align.Inside | Align.Left)
 
@@ -59,11 +51,11 @@ object Crud extends harness.Example:
 
     win.begin()
     private val col = Flex(WidgetPadding, WidgetPadding, win.w - WidgetPadding * 2, win.h - WidgetPadding * 2)
-    setGap(col, WidgetPadding)
+    col.pad = WidgetPadding
 
     locally {
       val r = row()
-      fixed(col, r, WidgetHeight)
+      col.fixed(r, WidgetHeight)
       label("Filter prefix:")
       prefixInput = Input(0, 0, 0, 0)
       Frame(0, 0, 0, 0) // invisible
@@ -73,20 +65,20 @@ object Crud extends harness.Example:
 
     locally {
       val r = row()
-      setGap(r, WidgetPadding)
+      r.pad = WidgetPadding
       listBrowser = HoldBrowser(0, 0, 0, 0)
       locally {
         val c = Flex(0, 0, 0, 0)
         locally {
           val r = row()
-          fixed(c, r, WidgetHeight)
+          c.fixed(r, WidgetHeight)
           label("Name:")
           nameInput = Input(0, 0, 0, 0)
           r.end()
         }
         locally {
           val r = row()
-          fixed(c, r, WidgetHeight)
+          c.fixed(r, WidgetHeight)
           label("Surname:")
           surnameInput = Input(0, 0, 0, 0)
           r.end()
@@ -98,8 +90,8 @@ object Crud extends harness.Example:
 
     locally {
       val r = row()
-      fixed(col, r, WidgetHeight)
-      setGap(r, WidgetPadding)
+      col.fixed(r, WidgetHeight)
+      r.pad = WidgetPadding
       createBtn = Button(0, 0, 0, 0, "Create")
       updateBtn = Button(0, 0, 0, 0, "Update")
       deleteBtn = Button(0, 0, 0, 0, "Delete")

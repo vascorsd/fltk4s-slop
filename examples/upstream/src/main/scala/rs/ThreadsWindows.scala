@@ -1,14 +1,12 @@
 package rs
 
 import fltk.*
-import scala.scalanative.unsafe.*
 
 /** fltk-rs examples/threads_windows.rs: buttons start worker threads that
   * report back through a channel; results go to the counter and to a second
   * window with a HelpView.
   *
-  * Deviations: HelpView has no wrapper yet, so its text is set through the
-  * raw sys call; the worker delay (1s upstream) is a field so the smoke test
+  * Deviation: the worker delay (1s upstream) is a field so the smoke test
   * can shorten it.
   */
 object ThreadsWindows extends harness.Example:
@@ -26,7 +24,7 @@ object ThreadsWindows extends harness.Example:
   private var lastMessage      = ""
 
   private def setHelpText(v: HelpView, s: String): Unit =
-    Zone(fltk.sys.misc.Fl_Help_View_set_value(v.raw.asInstanceOf[Ptr[fltk.sys.Fl_Help_View]], toCString(s)))
+    v.value = s
 
   def run(): Unit =
     val wind = Window().withSize(160, 200).withLabel("Counter")

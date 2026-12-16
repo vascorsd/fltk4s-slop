@@ -2,17 +2,14 @@ package rs
 
 import java.nio.file.{Files, Path, Paths}
 
-import scala.scalanative.unsafe.Ptr
 
 import fltk.*
-import fltk.sys.{Fl_Flex, Fl_Widget}
 
 /** fltk-rs examples/editor.rs ("Ted"): a minimal text editor with a system
   * menu bar, file dialogs and drag-and-drop of files.
   *
   * Differences: the global `State` is a plain object; the editor is a field
-  * rather than looked up by widget id; Flex's `fixed`/`set_pad` (not wrapped
-  * in core yet) are called through fltk.sys.
+  * rather than looked up by widget id.
   */
 object Editor extends harness.Example:
   def source = "fltk-rs/fltk/examples/editor.rs"
@@ -121,7 +118,7 @@ object Editor extends harness.Example:
 
   def run(): Unit =
     App.setScheme(Scheme.Oxy)
-    fltk.sys.fl.Fl_get_system_colors()
+    App.getSystemColors()
 
     val buf = TextBuffer()
     buf.tabDistance = 4
@@ -131,7 +128,7 @@ object Editor extends harness.Example:
     w.xclass = "ted"
     locally {
       val col = Flex(0, 0, Width, Height).withType(FlexType.Column.code)
-      fltk.sys.group.Fl_Flex_set_pad(col.raw.asInstanceOf[Ptr[Fl_Flex]], 0)
+      col.pad = 0
       menu = SysMenuBar()
       initMenu(menu)
       ed = TextEditor()
@@ -142,7 +139,7 @@ object Editor extends harness.Example:
       ed.setCallback(_ => State.saved = false)
       handleDragDrop(ed)
       w.resizable(col)
-      fltk.sys.group.Fl_Flex_set_size(col.raw.asInstanceOf[Ptr[Fl_Flex]], menu.raw.asInstanceOf[Ptr[Fl_Widget]], 30) // col.fixed(&m, 30)
+      col.fixed(menu, 30)
       col.end()
     }
     w.end()

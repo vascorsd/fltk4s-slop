@@ -1,7 +1,6 @@
 package sevenguis
 
 import fltk.*
-import scala.scalanative.unsafe.*
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import scala.util.Try
@@ -33,7 +32,7 @@ object FlightBooker extends harness.Example:
     d
 
   private def update(): Unit =
-    option = fltk.ops.Fl_Choice.value(optionChoice.raw)
+    option = optionChoice.value
     if option == OneWay then
       returnInput.deactivate()
       if validate(startInput).isDefined then bookBtn.activate() else bookBtn.deactivate()
@@ -50,10 +49,8 @@ object FlightBooker extends harness.Example:
     col.setPad(Padding)
 
     optionChoice = Choice(0, 0, 0, 0)
-    Zone {
-      fltk.ops.Fl_Choice.add_choice(optionChoice.raw, c"one-way flight|return flight")
-    }
-    fltk.ops.Fl_Choice.set_value(optionChoice.raw, OneWay)
+    optionChoice.addChoice("one-way flight|return flight")
+    optionChoice.value = OneWay
     optionChoice.setCallback(_ => update())
 
     val now = LocalDate.now().format(fmt)
@@ -81,7 +78,7 @@ object FlightBooker extends harness.Example:
     win.show()
     App.run()
 
-  private def pick(i: Int): Unit = { fltk.ops.Fl_Choice.set_value(optionChoice.raw, i); optionChoice.doCallback() }
+  private def pick(i: Int): Unit = { optionChoice.value = i; optionChoice.doCallback() }
   private def typeIn(in: Input, s: String): Unit = { in.value = s; in.doCallback() }
 
   override def selfTest(): Unit =

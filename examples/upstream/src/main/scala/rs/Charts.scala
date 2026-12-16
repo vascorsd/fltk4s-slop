@@ -1,11 +1,8 @@
 package rs
 
 import fltk.*
-import scala.scalanative.unsafe.*
 
 /** fltk-rs examples/charts.rs: a pie chart whose type a Choice switches.
-  * (The Choice's items and value go through the raw ops layer; menu wrappers
-  * belong to another module.)
   */
 object Charts extends harness.Example:
   def source = "fltk-rs/fltk/examples/charts.rs"
@@ -25,14 +22,14 @@ object Charts extends harness.Example:
     chart.add(3.2, "C", Color.Black)
     chart.color = Color.White
     choice = Choice(300, 5, 200, 40, "Chart type")
-    Zone(fltk.ops.Fl_Choice.add_choice(choice.raw, c"Bar | HorzBar | Line | Fill | Spike | Pie | SpecialPie"))
-    fltk.ops.Fl_Choice.set_value(choice.raw, 5)
+    choice.addChoice("Bar | HorzBar | Line | Fill | Spike | Pie | SpecialPie")
+    choice.value = 5
     choice.color = Color.White
     win.end()
     win.show()
 
     choice.setCallback { c =>
-      chart.chartType = ChartType(fltk.ops.Fl_Choice.value(c.raw))
+      chart.chartType = ChartType(c.value)
       chart.redraw()
     }
     App.run()
@@ -40,6 +37,6 @@ object Charts extends harness.Example:
   override def selfTest(): Unit =
     assert(chart.size == 3 && chart.w == 800 && chart.h == 600, s"chart ${chart.size} ${chart.w}x${chart.h}")
     assert(chart.bounds == (0.0, 100.0), s"bounds ${chart.bounds}")
-    fltk.ops.Fl_Choice.set_value(choice.raw, 2)
+    choice.value = 2
     choice.doCallback()
     assert(chart.chartType == ChartType.Line, s"type ${chart.chartType.code}")

@@ -1,28 +1,15 @@
 package rs
 
 import scala.collection.mutable.ArrayBuffer
-import scala.scalanative.unsafe.Ptr
 
 import fltk.*
-import fltk.sys.{Fl_Pack, Fl_Spinner}
 
 /** fltk-rs examples/format_text.rs: a rich-text editor. A style buffer and a
   * compact style table follow the edits; the choices/spinner style the
   * selection.
-  *
-  * Pack spacing and the Spinner's value/step/range aren't wrapped in core
-  * yet, so `Sys` below calls fltk.sys for them.
   */
 object FormatText extends harness.Example:
   def source = "fltk-rs/fltk/examples/format_text.rs"
-
-  private object Sys:
-    def setSpacing(p: Pack, px: Int): Unit = fltk.sys.group.Fl_Pack_set_spacing(p.raw.asInstanceOf[Ptr[Fl_Pack]], px)
-    private def sp(s: Spinner)             = s.raw.asInstanceOf[Ptr[Fl_Spinner]]
-    def value(s: Spinner): Double          = fltk.sys.misc.Fl_Spinner_value(sp(s))
-    def setValue(s: Spinner, v: Double)    = fltk.sys.misc.Fl_Spinner_set_value(sp(s), v)
-    def setStep(s: Spinner, v: Double)     = fltk.sys.misc.Fl_Spinner_set_step(sp(s), v)
-    def setRange(s: Spinner, a: Double, b: Double) = fltk.sys.misc.Fl_Spinner_set_range(sp(s), a, b)
 
   final class Style:
     val styleTable = ArrayBuffer.empty[StyleTableEntry]
@@ -88,11 +75,11 @@ object FormatText extends harness.Example:
     App.setScheme(Scheme.Gleam)
     val wind  = Window().withSize(500, 200).withLabel("Highlight")
     val vpack = Pack(4, 4, 492, 192)
-    Sys.setSpacing(vpack, 4)
+    vpack.spacing = 4
     textEditor = TextEditor().withSize(492, 163)
 
     val hpack = Pack(4, 4, 492, 25).withType(PackType.Horizontal.code)
-    Sys.setSpacing(hpack, 8)
+    hpack.spacing = 8
     font = Choice().withSize(130, 25)
     choice = Choice().withSize(130, 25)
     size = Spinner().withSize(60, 25)
@@ -115,9 +102,9 @@ object FormatText extends harness.Example:
     choice.addChoice("Normal|Underline|Strike")
     choice.value = 0
 
-    Sys.setValue(size, 18.0)
-    Sys.setStep(size, 1.0)
-    Sys.setRange(size, 12.0, 28.0)
+    size.value = 18.0
+    size.step = 1.0
+    size.setRange(12.0, 28.0)
     size.tooltip = "Size"
 
     color.tooltip = "Color"
@@ -140,7 +127,7 @@ object FormatText extends harness.Example:
         else TextAttr.None
       if insItems > 0 || delItems > 0 then
         style.applyStyle(Some(pos), Some(insItems), Some(delItems), None, None,
-          selectedFont, Sys.value(size).toInt, selectedColor, attr, textEditor)
+          selectedFont, size.value.toInt, selectedColor, attr, textEditor)
     }
 
     color.setCallback { _ =>
@@ -152,7 +139,7 @@ object FormatText extends harness.Example:
       textEditor.buffer.foreach { buf =>
         buf.selectionPosition.foreach { (s, e) =>
           style.applyStyle(None, None, None, Some(s), Some(e),
-            selectedFont, Sys.value(size).toInt, selectedColor, attr, textEditor)
+            selectedFont, size.value.toInt, selectedColor, attr, textEditor)
         }
       }
     }
@@ -166,7 +153,7 @@ object FormatText extends harness.Example:
             buff.textRange(i, i + 1).filter(_.nonEmpty).foreach { t =>
               style.styleTable.lift(t.head - 65).foreach { st =>
                 font.findItem(st.font.name).foreach(font.setItem)
-                Sys.setValue(size, st.size.toDouble)
+                size.value = st.size.toDouble
                 val (r, g, b) = st.color.toRgb
                 color.findItem(f"$r%02x$g%02x$b%02x").foreach(color.setItem)
               }
@@ -185,13 +172,13 @@ object FormatText extends harness.Example:
       textEditor.buffer.get.selectionPosition match
         case Some(_) =>
           font.value = 0
-          Sys.setValue(size, 18.0)
+          size.value = 18.0
           color.value = 0
           choice.value = 0
           color.doCallback()
         case None =>
           font.value = 0
-          Sys.setValue(size, 18.0)
+          size.value = 18.0
           color.value = 0
           style.applyStyle(None, None, None, Some(0), Some(textEditor.buffer.get.length),
             Font.Courier, 16, Color.Black, TextAttr.None, textEditor)

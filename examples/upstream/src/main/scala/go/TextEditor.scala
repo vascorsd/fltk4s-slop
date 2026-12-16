@@ -2,16 +2,13 @@ package go
 
 import java.nio.file.{Files, Paths}
 
-import scala.scalanative.unsafe.Ptr
 
 import fltk.*
-import fltk.sys.{Fl_Flex, Fl_Widget}
 
 /** go-fltk examples/texteditor/main.go: a text editor in a Flex column with a
   * menu bar, using FLTK's own file chooser (Fl_File_Chooser).
   *
-  * Flex's `Fixed`/`SetSpacing` go through fltk.sys (not wrapped in core
-  * yet). The original's `menuBar.SetType(FLAT_BOX)` is meant as the box.
+  * The original's `menuBar.SetType(FLAT_BOX)` is meant as the box.
   */
 object TextEditor extends harness.Example:
   def source = "go-fltk/examples/texteditor/main.go"
@@ -36,10 +33,10 @@ object TextEditor extends harness.Example:
       win.resizable(win)
 
       val col = Flex(WidgetPadding, WidgetPadding, win.w, WidgetHeight).withType(FlexType.Column.code)
-      fltk.sys.group.Fl_Flex_set_pad(col.raw.asInstanceOf[Ptr[Fl_Flex]], WidgetPadding)
+      col.pad = WidgetPadding
 
       menuBar = MenuBar(0, 0, 0, 0)
-      fltk.sys.group.Fl_Flex_set_size(col.raw.asInstanceOf[Ptr[Fl_Flex]], menuBar.raw.asInstanceOf[Ptr[Fl_Widget]], 20)
+      col.fixed(menuBar, 20)
       menuBar.box = BoxType.FlatBox
       menuBar.activate()
       menuBar.addItem("File", Shortcut.Alt + Key.fromChar('f'), MenuFlag.Submenu)
