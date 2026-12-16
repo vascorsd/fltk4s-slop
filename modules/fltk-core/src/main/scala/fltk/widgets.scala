@@ -189,7 +189,7 @@ final class MenuBar private[fltk] (r: Raw, created: Boolean) extends Widget(r, f
 object MenuBar extends WidgetCompanion[MenuBar](fltk.ops.Fl_Menu_Bar, new MenuBar(_, true))
 
 /** FLTK's `Fl_Menu_Button`. */
-final class MenuButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Menu_Button, created), MenuExt:
+final class MenuButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Menu_Button, created), MenuExt, MenuButtonMethods:
   private[fltk] def menuOps = fltk.ops.Fl_Menu_Button
 object MenuButton extends WidgetCompanion[MenuButton](fltk.ops.Fl_Menu_Button, new MenuButton(_, true))
 
@@ -199,9 +199,9 @@ final class Choice private[fltk] (r: Raw, created: Boolean) extends Widget(r, fl
 object Choice extends WidgetCompanion[Choice](fltk.ops.Fl_Choice, new Choice(_, true))
 
 /** FLTK's `Fl_Sys_Menu_Bar`. */
-final class SysMenuBar private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Sys_Menu_Bar, created), MenuExt:
+final class SysMenuBar private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Sys_Menu_Bar, created), MenuExt, SysMenuBarMethods:
   private[fltk] def menuOps = fltk.ops.Fl_Sys_Menu_Bar
-object SysMenuBar extends WidgetCompanion[SysMenuBar](fltk.ops.Fl_Sys_Menu_Bar, new SysMenuBar(_, true))
+object SysMenuBar extends WidgetCompanion[SysMenuBar](fltk.ops.Fl_Sys_Menu_Bar, new SysMenuBar(_, true)), SysMenuBarStatics
 
 /** FLTK's `Fl_Spinner`. */
 final class Spinner private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Spinner, created)
@@ -220,7 +220,7 @@ final class Progress private[fltk] (r: Raw, created: Boolean) extends Widget(r, 
 object Progress extends WidgetCompanion[Progress](fltk.ops.Fl_Progress, new Progress(_, true))
 
 /** FLTK's `Fl_Help_View`. */
-final class HelpView private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Help_View, created)
+final class HelpView private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Help_View, created), HelpViewMethods
 object HelpView extends WidgetCompanion[HelpView](fltk.ops.Fl_Help_View, new HelpView(_, true))
 
 /** FLTK's `Fl_Input_Choice`. */
@@ -240,7 +240,7 @@ final class TableRow private[fltk] (r: Raw, created: Boolean) extends Widget(r, 
 object TableRow extends WidgetCompanion[TableRow](fltk.ops.Fl_Table_Row, new TableRow(_, true))
 
 /** FLTK's `Fl_Terminal`. */
-final class Terminal private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Terminal, created), GroupExt:
+final class Terminal private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Terminal, created), GroupExt, TerminalMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Terminal
 object Terminal extends WidgetCompanion[Terminal](fltk.ops.Fl_Terminal, new Terminal(_, true))
 
@@ -250,12 +250,12 @@ final class TextDisplay private[fltk] (r: Raw, created: Boolean) extends Widget(
 object TextDisplay extends WidgetCompanion[TextDisplay](fltk.ops.Fl_Text_Display, new TextDisplay(_, true))
 
 /** FLTK's `Fl_Text_Editor`. */
-final class TextEditor private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Text_Editor, created), DisplayExt:
+final class TextEditor private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Text_Editor, created), DisplayExt, TextEditorMethods:
   private[fltk] def displayOps = fltk.ops.Fl_Text_Editor
-object TextEditor extends WidgetCompanion[TextEditor](fltk.ops.Fl_Text_Editor, new TextEditor(_, true))
+object TextEditor extends WidgetCompanion[TextEditor](fltk.ops.Fl_Text_Editor, new TextEditor(_, true)), TextEditorStatics
 
 /** FLTK's `Fl_Simple_Terminal`. */
-final class SimpleTerminal private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Simple_Terminal, created), DisplayExt:
+final class SimpleTerminal private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Simple_Terminal, created), DisplayExt, SimpleTerminalMethods:
   private[fltk] def displayOps = fltk.ops.Fl_Simple_Terminal
 object SimpleTerminal extends WidgetCompanion[SimpleTerminal](fltk.ops.Fl_Simple_Terminal, new SimpleTerminal(_, true))
 
