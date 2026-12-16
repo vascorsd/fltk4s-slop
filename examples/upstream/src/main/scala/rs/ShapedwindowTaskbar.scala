@@ -27,6 +27,11 @@ object ShapedwindowTaskbar extends harness.Example:
     Using.resource(prepShape(win.w, win.h))(img => win.shape = Some(img))
 
   private var win: Window = null
+  // Rust's app.quit() ends the loop at once; here events still arrive while
+  // the windows close, and re-showing the main window on the dock window's
+  // Focus (which hiding the main window gives it) ping-pongs until the stack
+  // overflows (seen on macOS). So: no re-showing once quitting.
+  private var quitting = false
 
   def run(): Unit =
     // acts as the application in the taskbar (see the event handling)
@@ -64,7 +69,7 @@ object ShapedwindowTaskbar extends harness.Example:
           dockWin.setPos(w.x + w.w / 2, w.y + w.w / 2)
           true
         case Event.Close | Event.Hide =>
-          App.quit()
+          quitting = true; App.quit()
           true
         case _ => false
     }
@@ -72,7 +77,7 @@ object ShapedwindowTaskbar extends harness.Example:
     // show the main window when "opened" via Alt+Tab or the taskbar
     dockWin.handle { (_, ev) =>
       ev match
-        case Event.Focus =>
+        case Event.Focus if !quitting =>
           win.show()
           setShape(win)
           true
@@ -80,7 +85,7 @@ object ShapedwindowTaskbar extends harness.Example:
           win.hide()
           true
         case Event.Close =>
-          App.quit()
+          quitting = true; App.quit()
           true
         case _ => false
     }
