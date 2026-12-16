@@ -511,6 +511,8 @@ object Key extends KeyExtras:
 opaque type Shortcut = Int
 object Shortcut extends ShortcutExtras:
   inline def apply(code: Int): Shortcut = code
+  /** A plain character key as shortcut: `Shortcut('s')`. */
+  inline def apply(c: Char): Shortcut = c.toInt
   val None: Shortcut = 0
   val Shift: Shortcut = 65536
   val CapsLock: Shortcut = 131072
@@ -525,6 +527,8 @@ object Shortcut extends ShortcutExtras:
   extension (v: Shortcut)
     inline def code: Int = v
     inline def |(o: Shortcut): Shortcut = v | o
+    /** `Shortcut.Ctrl | 's'`, as in Rust. */
+    @annotation.targetName("orChar") inline def |(c: Char): Shortcut = v | c.toInt
     inline def &(o: Shortcut): Shortcut = v & o
     /** True if all bits of `o` are set in this value. */
     inline def has(o: Shortcut): Boolean = (v & o) == o
@@ -1026,11 +1030,11 @@ object WindowType:
 opaque type WrapMode = Int
 object WrapMode:
   inline def apply(code: Int): WrapMode = code
-  val Fl_Wrap_None: WrapMode = 0
-  val Fl_Wrap_At_Column: WrapMode = 1
-  val Fl_Wrap_At_Pixel: WrapMode = 2
-  val Fl_Wrap_At_Bounds: WrapMode = 3
-  private val names: Map[Int, String] = Map(0 -> "Fl_Wrap_None", 1 -> "Fl_Wrap_At_Column", 2 -> "Fl_Wrap_At_Pixel", 3 -> "Fl_Wrap_At_Bounds")
+  val None: WrapMode = 0
+  val AtColumn: WrapMode = 1
+  val AtPixel: WrapMode = 2
+  val AtBounds: WrapMode = 3
+  private val names: Map[Int, String] = Map(0 -> "None", 1 -> "AtColumn", 2 -> "AtPixel", 3 -> "AtBounds")
   extension (v: WrapMode)
     inline def code: Int = v
     inline def |(o: WrapMode): WrapMode = v | o
@@ -1044,12 +1048,12 @@ object WrapMode:
 opaque type DragType = Int
 object DragType:
   inline def apply(code: Int): DragType = code
-  val Fl_Drag_None: DragType = -2
-  val Fl_Drag_Start_Dnd: DragType = -1
-  val Fl_Drag_Char: DragType = 0
-  val Fl_Drag_Word: DragType = 1
-  val Fl_Drag_Line: DragType = 2
-  private val names: Map[Int, String] = Map(-2 -> "Fl_Drag_None", -1 -> "Fl_Drag_Start_Dnd", 0 -> "Fl_Drag_Char", 1 -> "Fl_Drag_Word", 2 -> "Fl_Drag_Line")
+  val None: DragType = -2
+  val StartDnd: DragType = -1
+  val Char: DragType = 0
+  val Word: DragType = 1
+  val Line: DragType = 2
+  private val names: Map[Int, String] = Map(-2 -> "None", -1 -> "StartDnd", 0 -> "Char", 1 -> "Word", 2 -> "Line")
   extension (v: DragType)
     inline def code: Int = v
     inline def |(o: DragType): DragType = v | o

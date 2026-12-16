@@ -80,12 +80,10 @@ trait KeyExtras:
     def isFunctionKey: Boolean = k.code > 0xffbd && k.code <= 0xffbd + 35
 
 trait ShortcutExtras:
-  /** A plain key as shortcut. */
-  def apply(c: Char): Shortcut = Shortcut(c.toInt)
-  def key(k: Key): Shortcut    = Shortcut(k.code)
+  // `Shortcut('s')` and `Shortcut.Ctrl | 's'` are generated in enums.scala
+  // (overload resolution needs them next to the Int versions).
+  def key(k: Key): Shortcut = Shortcut(k.code)
   extension (s: Shortcut)
-    /** `Shortcut.Ctrl | 's'`, as in Rust. */
-    @annotation.targetName("orChar") def |(c: Char): Shortcut = Shortcut(s.code | c.toInt)
     /** `Shortcut.Ctrl + Key.F1`. (Not `|`: inside enums.scala Key and Shortcut
       * are both Int, so that overload would clash with Shortcut's own `|`.) */
     def +(k: Key): Shortcut = Shortcut(s.code | k.code)

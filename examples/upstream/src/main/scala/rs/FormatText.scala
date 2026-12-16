@@ -105,7 +105,7 @@ object FormatText extends harness.Example:
     wind.end()
     wind.show()
 
-    textEditor.wrapMode(WrapMode.Fl_Wrap_At_Bounds, 0)
+    textEditor.wrapMode(WrapMode.AtBounds, 0)
     textEditor.setBuffer(TextBuffer())
 
     font.addChoice("Courier|Helvetica|Times")

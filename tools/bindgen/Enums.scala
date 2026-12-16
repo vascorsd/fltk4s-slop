@@ -148,7 +148,11 @@ object Enums:
   /** Enums whose entries don't start with the enum's name: C prefix to drop
     * (the rest is UPPER_SNAKE, turned into CamelCase like Rust's names).
     */
-  val entryPrefixes = Map("Fl_Table_ResizeFlag" -> "Fl_Table_RESIZE_")
+  val entryPrefixes = Map(
+    "Fl_Table_ResizeFlag" -> "Fl_Table_RESIZE_",
+    "Fl_WrapMode"         -> "Fl_Wrap_",
+    "Fl_DragType"         -> "Fl_Drag_"
+  )
   def entryName(enumName: String, entry: String): String = entryPrefixes.get(enumName) match
     case Some(pre) => entry.stripPrefix(pre).toLowerCase.split('_').map(_.capitalize).mkString
     case None      => entry.stripPrefix(enumName + "_")
@@ -172,12 +176,21 @@ object Enums:
       sb ++= " */\nopaque type " + t + " = Int\n"
       sb ++= s"object $t${if withExtras(t) then s" extends ${t}Extras" else ""}:\n"
       sb ++= s"  inline def apply(code: Int): $t = code\n"
+      if t == "Shortcut" then // here, not in ShortcutExtras: see charOverloads
+        sb ++= "  /** A plain character key as shortcut: `Shortcut('s')`. */\n"
+        sb ++= "  inline def apply(c: Char): Shortcut = c.toInt\n"
       for en <- e.entries do sb ++= s"  val ${en.name}: $t = ${en.value.toInt}\n"
       val known = e.entries.distinctBy(_.value).map(en => s"""${en.value.toInt} -> "${en.name}"""").mkString(", ")
       sb ++= s"  private val names: Map[Int, String] = Map($known)\n"
       sb ++= s"  extension (v: $t)\n"
       sb ++= s"    inline def code: Int = v\n"
       sb ++= s"    inline def |(o: $t): $t = v | o\n"
+      if t == "Shortcut" then
+        // Overloads must be declared next to the Int ones: an overload
+        // inherited from the Extras trait loses to (or ties with) the
+        // object's own member and `Shortcut.Ctrl | 's'` wouldn't compile.
+        sb ++= "    /** `Shortcut.Ctrl | 's'`, as in Rust. */\n"
+        sb ++= "    @annotation.targetName(\"orChar\") inline def |(c: Char): Shortcut = v | c.toInt\n"
       sb ++= s"    inline def &(o: $t): $t = v & o\n"
       sb ++= s"    /** True if all bits of `o` are set in this value. */\n"
       sb ++= s"    inline def has(o: $t): Boolean = (v & o) == o\n"
