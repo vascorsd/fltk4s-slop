@@ -3,6 +3,7 @@ package fltk
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicBoolean
 import scala.concurrent.ExecutionContext
+import scala.scalanative.runtime.{fromRawPtr, Intrinsics}
 import scala.scalanative.unsafe.*
 import scala.scalanative.unsigned.*
 import scala.util.control.NonFatal
@@ -107,7 +108,7 @@ object App:
   /** [[execute]] as an `ExecutionContext` (what cats-effect's `evalOn` takes). */
   val executionContext: ExecutionContext = new ExecutionContext:
     def execute(r: Runnable): Unit         = App.execute(r)
-    def reportFailure(t: Throwable): Unit  = t.printStackTrace()
+    def reportFailure(t: Throwable): Unit  = App.reportError(t)
 
   private var loopDraining = false // GUI thread only
 
@@ -135,30 +136,210 @@ object App:
       if task == null then more = false
       else
         try task.run()
-        catch case NonFatal(t) => t.printStackTrace()
+        catch case NonFatal(t) => reportError(t)
 
+  // ------------------------------------------------------------ errors ----
+
+  /** What happens to exceptions thrown by Scala code FLTK calls (callbacks,
+    * handlers, timers, queued tasks). They can't propagate into C, so they
+    * go here. Default: print the stack trace. Set from the GUI thread.
+    */
+  var onError: Throwable => Unit = _.printStackTrace()
+  /** Number of errors reported so far (the example runner checks it). */
+  @volatile var errorCount: Int = 0
+  private[fltk] def reportError(t: Throwable): Unit =
+    errorCount += 1
+    try onError(t)
+    catch case NonFatal(e) => e.printStackTrace()
+
+  // ------------------------------------------------------------ timers ------
+
+  /** Runs `f` on the GUI thread after `seconds`. The [[Timeout]] handle can
+    * cancel it or, from inside `f`, re-arm it with `repeat` (drift-free).
+    */
+  def addTimeout(seconds: Double)(f: Timeout => Unit): Timeout =
+    checkThread()
+    val t = Timeout(f)
+    t.arm(seconds, repeat = false)
+    t
+
+  /** Runs `f` every `seconds` until the returned handle is cancelled. */
+  def repeat(seconds: Double)(f: Timeout => Unit): Timeout =
+    addTimeout(seconds) { t => t.repeat(seconds); f(t) }
+
+  // ---------------------------------------------------------- awake -------
+
+  /** Thread-safe: wakes the event loop (`Fl::awake()`). */
+  def awake(): Unit = if guiThread != null then fl.Fl_awake()
+
+  // ------------------------------------------------------- misc globals ----
+
+  /** FLTK's version, e.g. 1.0405 for 1.4.5. */
+  def version: Double = fl.Fl_version()
+  def apiVersion: Int = fl.Fl_api_version()
+  def abiVersion: Int = fl.Fl_abi_version()
+
+  /** Processes pending events (or waits up to `seconds` for one). True if
+    * windows are still shown. GUI thread only; prefer [[run]].
+    */
+  def waitFor(seconds: Double): Boolean = { checkThread(); fl.Fl_wait_for(seconds) >= 0 }
+  /** Redraws all windows. */
+  def redraw(): Unit = { checkThread(); fl.Fl_redraw() }
+  /** Draws pending updates now. */
+  def flush(): Unit = { checkThread(); fl.Fl_flush() }
+
+  def scheme: Scheme =
+    checkThread()
+    val n = fl.Fl_scheme_string()
+    val s = if n == null then "" else fromCString(n)
+    Scheme.values.find(_.name == s).getOrElse(Scheme.Base)
   // ------------------------------------------------------- misc globals ----
 
   def setScheme(scheme: Scheme): Unit =
     checkThread()
     val _ = Zone(fl.Fl_set_scheme(toCString(scheme.name)))
 
-  def setBackground(r: Int, g: Int, b: Int): Unit =
-    checkThread()
-    fl.Fl_background(r.toUByte, g.toUByte, b.toUByte)
+  /** Default background (and so look) of widgets. */
+  def setBackground(r: Int, g: Int, b: Int): Unit  = { checkThread(); fl.Fl_background(r.toUByte, g.toUByte, b.toUByte) }
+  /** Background of text fields and lists. */
+  def setBackground2(r: Int, g: Int, b: Int): Unit = { checkThread(); fl.Fl_background2(r.toUByte, g.toUByte, b.toUByte) }
+  /** Default text/label color. */
+  def setForeground(r: Int, g: Int, b: Int): Unit  = { checkThread(); fl.Fl_foreground(r.toUByte, g.toUByte, b.toUByte) }
+  /** Whether keyboard focus is shown (dotted box). */
+  def visibleFocus_=(on: Boolean): Unit = { checkThread(); fl.Fl_set_visible_focus(if on then 1 else 0) }
+  def visibleFocus: Boolean = { checkThread(); fl.Fl_visible_focus() != 0 }
+  /** Lets ctrl/cmd +/- zoom the whole UI. */
+  def keyboardScreenScaling(on: Boolean): Unit = { checkThread(); fl.Fl_keyboard_screen_scaling(if on then 1 else 0) }
+  /** Why the current callback runs (FLTK 1.4's `Fl::callback_reason()`). */
+  def callbackReason: CallbackReason = { checkThread(); CallbackReason(fl.Fl_callback_reason()) }
+
+  // ------------------------------------------------------- event state ----
+  // FLTK keeps the current event in globals, valid while it's being handled
+  // (in a handle hook or a callback).
+
+  def event: Event          = { checkThread(); Event(fl.Fl_event()) }
+  def eventX: Int           = { checkThread(); fl.Fl_event_x() }
+  def eventY: Int           = { checkThread(); fl.Fl_event_y() }
+  def eventCoords: (Int, Int) = (eventX, eventY)
+  def eventXRoot: Int       = { checkThread(); fl.Fl_event_x_root() }
+  def eventYRoot: Int       = { checkThread(); fl.Fl_event_y_root() }
+  def eventDx: Int          = { checkThread(); fl.Fl_event_dx() }
+  def eventDy: Int          = { checkThread(); fl.Fl_event_dy() }
+  /** Mouse button of the last push/release: 1 left, 2 middle, 3 right. */
+  def eventButton: Int      = { checkThread(); fl.Fl_event_button() }
+  /** Clicks after the first, for double clicks (1 = double). */
+  def eventClicks: Int      = { checkThread(); fl.Fl_event_clicks() }
+  def eventIsClick: Boolean = { checkThread(); fl.Fl_event_is_click() != 0 }
+  def eventKey: Key         = { checkThread(); Key(fl.Fl_event_key()) }
+  def eventOriginalKey: Key = { checkThread(); Key(fl.Fl_event_original_key()) }
+  def eventKeyDown(k: Key): Boolean = { checkThread(); fl.Fl_event_key_down(k.code) != 0 }
+  /** Text typed by a key event, or pasted/dropped text. */
+  def eventText: String     = { checkThread(); val t = fl.Fl_event_text(); if t == null then "" else fromCString(t) }
+  def eventLength: Int      = { checkThread(); fl.Fl_event_length() }
+  /** Modifier keys and mouse buttons held. */
+  def eventState: Shortcut  = { checkThread(); Shortcut(fl.Fl_event_state()) }
+  def eventShift: Boolean   = { checkThread(); fl.Fl_event_shift() != 0 }
+  def eventCtrl: Boolean    = { checkThread(); fl.Fl_event_ctrl() != 0 }
+  def eventAlt: Boolean     = { checkThread(); fl.Fl_event_alt() != 0 }
+  /** Cmd on macOS, Ctrl elsewhere. */
+  def eventCommand: Boolean = { checkThread(); fl.Fl_event_command() != 0 }
+  def eventInside(x: Int, y: Int, w: Int, h: Int): Boolean = { checkThread(); fl.Fl_event_inside(x, y, w, h) != 0 }
+  /** The widget under the mouse, the one being pushed, the focused one. */
+  def belowMouse: Option[Widget] = { checkThread(); Widget.fromRaw(fl.Fl_belowmouse()) }
+  def pushed: Option[Widget]     = { checkThread(); Widget.fromRaw(fl.Fl_pushed()) }
+  def focus: Option[Widget]      = { checkThread(); Widget.fromRaw(fl.Fl_focus()) }
+  def setFocus(w: Widget): Unit  = { checkThread(); fl.Fl_set_focus(w.raw.asInstanceOf[Ptr[Byte]]) }
 
   /** Copies FLTK's current event state. Meaningful inside a handler/callback. */
   def eventInfo(): EventInfo =
-    checkThread()
-    val text = fl.Fl_event_text()
-    EventInfo(
-      event = Event.fromC(fl.Fl_event()),
-      x = fl.Fl_event_x(),
-      y = fl.Fl_event_y(),
-      button = fl.Fl_event_button(),
-      clicks = fl.Fl_event_clicks(),
-      key = fl.Fl_event_key(),
-      text = if text == null then "" else fromCString(text),
-      dx = fl.Fl_event_dx(),
-      dy = fl.Fl_event_dy()
-    )
+    EventInfo(event, eventX, eventY, eventButton, eventClicks, eventKey, eventText, eventDx, eventDy, eventState)
+
+/** A timer from [[App.addTimeout]]. GUI thread only. */
+final class Timeout private[fltk] (f: Timeout => Unit):
+  private[fltk] val id = Timeout.newId()
+  private var pending  = false
+
+  /** True until it ran (without re-arming) or was cancelled. */
+  def active: Boolean = pending
+  /** From inside its own callback: runs again `seconds` after the time it
+    * was due (FLTK's `repeat_timeout`, so periodic timers don't drift).
+    */
+  def repeat(seconds: Double): Unit = arm(seconds, repeat = true)
+  /** Runs it again `seconds` from now. */
+  def restart(seconds: Double): Unit = { cancel(); arm(seconds, repeat = false) }
+  def cancel(): Unit =
+    App.checkThread()
+    if pending then
+      fl.Fl_remove_timeout(Timeout.trampoline, Timeout.data(id))
+      pending = false
+      Timeout.live.remove(id)
+
+  private[fltk] def arm(seconds: Double, repeat: Boolean): Unit =
+    App.checkThread()
+    if repeat then fl.Fl_repeat_timeout(seconds, Timeout.trampoline, Timeout.data(id))
+    else fl.Fl_add_timeout(seconds, Timeout.trampoline, Timeout.data(id))
+    pending = true
+    Timeout.live(id) = this // only armed timers are reachable; ids are never reused
+
+  private[fltk] def fire(): Unit =
+    pending = false
+    f(this) // may call repeat()
+
+private[fltk] object Timeout:
+  // The C side only holds a number; the live timers are reachable from here.
+  private[fltk] val live = scala.collection.mutable.LongMap.empty[Timeout]
+  private var nextId     = 1L
+  def newId(): Long      = { val i = nextId; nextId += 1; i }
+  /** Armed timers (for leak checks). */
+  def armedCount: Int    = live.size
+  def data(id: Long): Ptr[Byte] = fromRawPtr[Byte](Intrinsics.castLongToRawPtr(id))
+  val trampoline: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (d: Ptr[Byte]) =>
+    Callbacks.guard(()) {
+      val t = Timeout.live.get(d.toLong)
+      t.foreach { tm =>
+        tm.fire()
+        if !tm.active then Timeout.live.remove(tm.id)
+      }
+    }
+  }
+
+/** A snapshot of FLTK's current event (see [[App.eventInfo]]). */
+final case class EventInfo(
+    event: Event,
+    x: Int,
+    y: Int,
+    button: Int,
+    clicks: Int,
+    key: Key,
+    text: String,
+    dx: Int,
+    dy: Int,
+    state: Shortcut
+)
+
+enum Scheme(private[fltk] val name: String):
+  case Base    extends Scheme("base")
+  case Gtk     extends Scheme("gtk+")
+  case Gleam   extends Scheme("gleam")
+  case Plastic extends Scheme("plastic")
+  case Oxy     extends Scheme("oxy")
+
+/** Monitors. */
+object Screen:
+  def count: Int = { App.checkThread(); fl.Fl_screen_count() }
+  /** The screen containing (x, y). */
+  def num(x: Int, y: Int): Int = { App.checkThread(); fl.Fl_screen_num(x, y) }
+  /** (x, y, w, h) of screen `n`. */
+  def bounds(n: Int): (Int, Int, Int, Int) = xywh((a, b, c, d) => fl.Fl_screen_xywh(a, b, c, d, n))
+  /** Usable area of screen `n` (without menu bars, docks, task bars). */
+  def workArea(n: Int): (Int, Int, Int, Int) = xywh((a, b, c, d) => fl.Fl_screen_work_area(a, b, c, d, n))
+  /** (horizontal, vertical) DPI of screen `n`. */
+  def dpi(n: Int): (Float, Float) =
+    App.checkThread()
+    Zone { val a = alloc[CFloat](2); fl.Fl_screen_dpi(a, a + 1, n); (a(0), a(1)) }
+  /** FLTK's UI scale factor on screen `n`. */
+  def scale(n: Int): Float = { App.checkThread(); fl.Fl_screen_scale(n) }
+  def scalingSupported: Boolean = { App.checkThread(); fl.Fl_screen_scaling_supported() != 0 }
+  private def xywh(f: (Ptr[CInt], Ptr[CInt], Ptr[CInt], Ptr[CInt]) => Unit) =
+    App.checkThread()
+    Zone { val a = alloc[CInt](4); f(a, a + 1, a + 2, a + 3); (a(0), a(1), a(2), a(3)) }

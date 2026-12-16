@@ -1,234 +1,333 @@
 package fltk
 
-import scala.collection.mutable
 import scala.scalanative.unsafe.*
+import scala.scalanative.unsigned.*
 
-import fltk.sys.*
+import fltk.ops.{Raw, WidgetOps}
+import fltk.sys.{fl, Fl_Widget, Fl_Widget_Tracker}
 
 final class WidgetDeletedException(what: String) extends IllegalStateException(s"$what was already deleted")
 
-/** Base of all widgets: a safe handle to a C++ FLTK widget.
+/** A safe handle to a C++ FLTK widget: the Scala version of the Rust fltk
+  * crate's `WidgetExt`. Synchronous and mutable like FLTK itself.
   *
-  * Synchronous and mutable, like the Rust `fltk` crate. Each call checks that
-  * it runs on the GUI thread and that the widget still exists, so mistakes
-  * are exceptions instead of crashes.
+  * Every call checks it runs on the GUI thread and that the C++ widget still
+  * exists, so mistakes are exceptions instead of crashes.
   *
-  * Ownership: a widget added to a group (e.g. a window) is owned by it.
-  * Deleting the group deletes its children.
+  * Two kinds of handles:
+  *  - widgets created from Scala (`Button(...)`): cfltk's `Widget_Derived<T>`
+  *    objects. We get told when they are deleted (by anyone), and they
+  *    support `handle`, `draw` and `resizeCallback` hooks.
+  *  - widgets FLTK created itself (a Scroll's scrollbars, ...), reached through
+  *    `parent`, `children`, `Widget.fromRaw`: tracked with FLTK's
+  *    `Fl_Widget_Tracker`; they don't support those hooks (cfltk would treat
+  *    the object as a type it isn't).
+  *
+  * Ownership follows FLTK: a widget belongs to its parent group, and deleting
+  * a group deletes its children. A widget is added to the "current group" when
+  * created: groups and windows become current when created, until `end()`.
   */
-sealed abstract class Widget private[fltk] (private[fltk] val ops: WidgetOps, ptr: Raw):
+abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] val ops: WidgetOps, created: Boolean):
   App.checkThread()
-  private[fltk] val id: Long                 = Callbacks.register(this)
-  private var deleted                        = false
-  private[fltk] var parentGroup: Group | Null = null
-  private var callback: (() => Unit) | Null   = null
-  private var handler: (Event => Boolean) | Null = null
-  private var deleteListeners: List[() => Unit] = Nil
+  private var gone                                   = false
+  private var tracker: Ptr[Fl_Widget_Tracker]        = null
+  private var callback: (() => Unit) | Null          = null
+  private var handler: (Event => Boolean) | Null     = null
+  private var drawer: (() => Unit) | Null            = null
+  private var resizer: ((Int, Int, Int, Int) => Unit) | Null = null
+  private var deleteListeners: List[() => Unit]      = Nil
 
-  ops.setCallback(ptr, Callbacks.onCallback, Callbacks.userData(id))
-  ops.handle(ptr, Callbacks.onHandle, Callbacks.userData(id))
+  if created then
+    Registry.addOwn(this, ptr0)
+    ops.set_deletion_callback(ptr0, Callbacks.onDeleted, null)
+  else
+    tracker = fl.Fl_Widget_Tracker_new(ptr0.asInstanceOf[Ptr[Fl_Widget]])
+    Registry.addForeign(this, ptr0)
+
+  /** False for widgets FLTK created itself (see the class comment). */
+  final val isDerived: Boolean = created
+
+  /** True once the C++ widget is gone (or `delete` was called). */
+  final def isDeleted: Boolean =
+    if !gone && tracker != null && fl.Fl_Widget_Tracker_deleted(tracker) != 0 then markDeleted()
+    gone
 
   private[fltk] final def check(): Unit =
     App.checkThread()
-    if deleted then throw WidgetDeletedException(toString)
+    if isDeleted then throw WidgetDeletedException(toString)
 
-  /** The underlying C pointer, for calling `fltk.sys` directly. */
-  final def raw: Raw = { check(); ptr }
-  final def isDeleted: Boolean = deleted
+  private def checkDerived(what: String): Unit =
+    check()
+    if !isDerived then
+      throw UnsupportedOperationException(s"$what needs a widget created from Scala; $this was created by FLTK")
 
-  // --- properties --------------------------------------------------------------
-  final def label: String = { check(); str(ops.label(ptr)) }
-  final def label_=(s: String): Unit = { check(); Zone(ops.setLabel(ptr, toCString(s))) }
+  /** The C++ pointer, for calling `fltk.sys` directly. */
+  final def raw: Raw = { check(); ptr0 }
+  /** The C++ pointer typed as `Fl_Widget*`. */
+  final def widgetPtr: Ptr[Fl_Widget] = raw.asInstanceOf[Ptr[Fl_Widget]]
+  protected final def p: Raw = { check(); ptr0 }
 
-  final def labelSize: Int = { check(); ops.labelSize(ptr) }
-  final def labelSize_=(px: Int): Unit = { check(); ops.setLabelSize(ptr, px); ops.redraw(ptr) }
+  /** Same C++ widget (two handles to one widget are `==` too). */
+  override def equals(o: Any): Boolean = o match
+    case w: Widget => w.ptr0 == ptr0
+    case _         => false
+  override def hashCode: Int = ptr0.toLong.hashCode
+  override def toString: String =
+    s"${getClass.getSimpleName}@${java.lang.Long.toHexString(ptr0.toLong)}" + (if gone then " (deleted)" else "")
 
-  final def labelColor: Color = { check(); Color.fromC(ops.labelColor(ptr)) }
-  final def labelColor_=(c: Color): Unit = { check(); ops.setLabelColor(ptr, c.toC); ops.redraw(ptr) }
+  // --- geometry ----------------------------------------------------------------
+  final def x: Int      = ops.x(p)
+  final def y: Int      = ops.y(p)
+  final def width: Int  = ops.width(p)
+  final def height: Int = ops.height(p)
+  final def w: Int      = width
+  final def h: Int      = height
 
-  final def labelFont: Font = { check(); Font.fromC(ops.labelFont(ptr)) }
-  final def labelFont_=(f: Font): Unit = { check(); ops.setLabelFont(ptr, f.ordinal); ops.redraw(ptr) }
+  /** Moves/resizes the widget (a group also moves/resizes its children). */
+  def resize(x: Int, y: Int, w: Int, h: Int): Unit = ops.resize(p, x, y, w, h)
+  /** Resizes only this widget, not a group's children. */
+  final def widgetResize(x: Int, y: Int, w: Int, h: Int): Unit = ops.widget_resize(p, x, y, w, h)
+  final def setPos(x: Int, y: Int): Unit   = resize(x, y, w, h)
+  final def setSize(w: Int, h: Int): Unit  = resize(x, y, w, h)
 
-  final def color: Color = { check(); Color.fromC(ops.color(ptr)) }
-  final def color_=(c: Color): Unit = { check(); ops.setColor(ptr, c.toC); ops.redraw(ptr) }
-
-  final def box: BoxType = { check(); BoxType.fromC(ops.box(ptr)) }
-  final def box_=(b: BoxType): Unit = { check(); ops.setBox(ptr, b.code); ops.redraw(ptr) }
-
-  final def align: Align = { check(); Align.fromC(ops.align(ptr)) }
-  final def align_=(a: Align): Unit = { check(); ops.setAlign(ptr, a.toC); ops.redraw(ptr) }
-
-  /** When the callback fires (e.g. `When.Changed` for every keystroke). */
-  final def when: When = { check(); When.fromC(ops.when(ptr)) }
-  final def when_=(w: When): Unit = { check(); ops.setWhen(ptr, w.code) }
-
-  final def tooltip: String = { check(); str(ops.tooltip(ptr)) }
-  final def tooltip_=(s: String): Unit = { check(); Zone(ops.setTooltip(ptr, toCString(s))) }
-
-  final def x: Int      = { check(); ops.x(ptr) }
-  final def y: Int      = { check(); ops.y(ptr) }
-  final def width: Int  = { check(); ops.width(ptr) }
-  final def height: Int = { check(); ops.height(ptr) }
-  final def resize(x: Int, y: Int, w: Int, h: Int): Unit = { check(); ops.resize(ptr, x, y, w, h) }
-
-  final def visible: Boolean = { check(); ops.visible(ptr) }
-  final def show(): Unit     = { check(); ops.show(ptr) }
-  final def hide(): Unit     = { check(); ops.hide(ptr) }
-
-  final def active: Boolean = { check(); ops.active(ptr) }
-  final def active_=(on: Boolean): Unit = { check(); if on then ops.activate(ptr) else ops.deactivate(ptr) }
-
-  final def redraw(): Unit = { check(); ops.redraw(ptr) }
-  final def parent: Option[Group] = { check(); Option(parentGroup) }
-
-  // --- callbacks ---------------------------------------------------------------
-
-  /** The widget's main action (button pressed, input edited, window close
-    * requested, ...). Runs on the GUI thread: keep it short, the UI is frozen
-    * while it runs. Replaces the previous one.
+  // Builder-style helpers, as in Rust (`Frame::default().with_size(200, 100).center_of(&win)`).
+  final def withPos(x: Int, y: Int): this.type = { resize(x, y, w, h); this }
+  final def withSize(width: Int, height: Int): this.type =
+    // A zero-sized group's children would all be scaled to 0: resize just it.
+    if w == 0 || h == 0 then widgetResize(x, y, width, height) else resize(x, y, width, height)
+    this
+  final def withLabel(s: String): this.type    = { label = s; this }
+  final def withAlign(a: Align): this.type     = { align = a; this }
+  /** Sets FLTK's `type()` (widget-specific: ButtonType, FlexType, ...). */
+  final def withType(code: Int): this.type     = { typeCode = code; this }
+  final def belowOf(o: Widget, padding: Int = 0): this.type = { resize(o.x, o.y + o.h + padding, w, h); this }
+  final def aboveOf(o: Widget, padding: Int = 0): this.type = { resize(o.x, o.y - padding - h, w, h); this }
+  final def rightOf(o: Widget, padding: Int = 0): this.type = { resize(o.x + o.w + padding, o.y, w, h); this }
+  final def leftOf(o: Widget, padding: Int = 0): this.type  = { resize(o.x - w - padding, o.y, w, h); this }
+  /** Centers on `o`. A window's children use window coordinates, so a window
+    * counts as being at (0, 0).
     */
-  final def setCallback(f: () => Unit): Unit = { check(); callback = f }
-  final def clearCallback(): Unit          = { check(); callback = null }
-  /** Triggers the callback as if the user did it. */
-  final def doCallback(): Unit             = { check(); ops.doCallback(ptr) }
+  final def centerOf(o: Widget): this.type =
+    val (ox, oy) = origin(o)
+    resize(ox + (o.w - w) / 2, oy + (o.h - h) / 2, w, h); redraw(); this
+  final def centerX(o: Widget): this.type = { resize(origin(o)._1 + (o.w - w) / 2, y, w, h); redraw(); this }
+  final def centerY(o: Widget): this.type = { resize(x, origin(o)._2 + (o.h - h) / 2, w, h); redraw(); this }
+  final def centerOfParent(): this.type   = { parent.foreach(centerOf); this }
+  final def sizeOf(o: Widget): this.type  = { resize(x, y, o.w, o.h); this }
+  final def sizeOfParent(): this.type     = { parent.foreach(sizeOf); this }
+  private def origin(o: Widget) = if o.isWindow then (0, 0) else (o.x, o.y)
 
-  /** Sees every low-level event (mouse, keys, focus, ...) before the widget
-    * does. Return true to consume it, false to let the widget handle it as
-    * usual. Use `App.eventInfo()` inside for the details.
+  // --- label & looks -----------------------------------------------------------
+  /** The label. Setting it copies the string (FLTK's `copy_label`). */
+  final def label: String = str(ops.label(p))
+  final def label_=(s: String): Unit = { val q = p; Zone(ops.set_label(q, toCString(s))) }
+  /** Size the label needs, as (width, height). */
+  final def measureLabel: (Int, Int) =
+    val q = p
+    Zone { val a = alloc[CInt](2); ops.measure_label(q, a, a + 1); (a(0), a(1)) }
+  final def labelSize: Int                 = ops.label_size(p)
+  final def labelSize_=(px: Int): Unit     = ops.set_label_size(p, px)
+  final def labelColor: Color              = Color(ops.label_color(p).toInt)
+  final def labelColor_=(c: Color): Unit   = ops.set_label_color(p, c.code.toUInt)
+  final def labelFont: Font                = Font(ops.label_font(p))
+  final def labelFont_=(f: Font): Unit     = ops.set_label_font(p, f.code)
+  final def labelType: LabelType           = LabelType(ops.label_type(p))
+  final def labelType_=(t: LabelType): Unit = ops.set_label_type(p, t.code)
+  final def redrawLabel(): Unit            = ops.redraw_label(p)
+  final def align: Align                   = Align(ops.align(p))
+  final def align_=(a: Align): Unit        = ops.set_align(p, a.code)
+  /** The box (background/border) style. FLTK's `box()`, Rust's `frame()`. */
+  final def box: BoxType                   = BoxType(ops.box(p))
+  final def box_=(b: BoxType): Unit        = ops.set_box(p, b.code)
+  final def color: Color                   = Color(ops.color(p).toInt)
+  final def color_=(c: Color): Unit        = ops.set_color(p, c.code.toUInt)
+  final def selectionColor: Color          = Color(ops.selection_color(p).toInt)
+  final def selectionColor_=(c: Color): Unit = ops.set_selection_color(p, c.code.toUInt)
+  final def tooltip: String                = str(ops.tooltip(p))
+  final def tooltip_=(s: String): Unit     = { val q = p; Zone(ops.set_tooltip(q, toCString(s))) }
+  /** FLTK's widget-specific `type()` value. */
+  final def typeCode: Int                  = ops.get_type(p)
+  final def typeCode_=(t: Int): Unit       = ops.set_type(p, t)
+
+  /** The image drawn with the label, if any (a copy owned by the widget). */
+  final def image: Option[Image] = Image.borrowed(ops.image(p))
+  /** Sets the image drawn with the label. FLTK keeps its own copy, so `img`
+    * can be closed afterwards. `None` removes it.
     */
-  final def handle(f: Event => Boolean): Unit = { check(); handler = f }
-  final def clearHandle(): Unit               = { check(); handler = null }
+  final def image_=(img: Option[Image]): Unit = ops.set_image(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
+  /** Scales `img` to the widget's size, then sets it. */
+  final def setImageScaled(img: Image): Unit = { img.scale(w, h, proportional = false, canExpand = true); image = Some(img) }
+  final def deimage: Option[Image]            = Image.borrowed(ops.deimage(p))
+  final def deimage_=(img: Option[Image]): Unit = ops.set_deimage(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
 
-  /** Runs when the widget is deleted (directly or with its parent). */
+  // --- state -------------------------------------------------------------------
+  final def show(): Unit = ops.show(p)
+  final def hide(): Unit = ops.hide(p)
+  /** Visible itself (its parents may still be hidden, see [[visibleR]]). */
+  final def visible: Boolean  = ops.visible(p) != 0
+  final def visibleR: Boolean = ops.visible_r(p) != 0
+  final def active: Boolean   = ops.active(p) != 0.toUInt
+  final def activeR: Boolean  = ops.active_r(p) != 0
+  final def active_=(on: Boolean): Unit = if on then ops.activate(p) else ops.deactivate(p)
+  final def activate(): Unit   = ops.activate(p)
+  final def deactivate(): Unit = ops.deactivate(p)
+  final def changed: Boolean   = ops.changed(p) != 0
+  final def setChanged(): Unit = ops.set_changed(p)
+  final def clearChanged(): Unit = ops.clear_changed(p)
+  final def redraw(): Unit     = ops.redraw(p)
+  /** When the callback runs (FLTK's `when()`, Rust's `trigger()`). */
+  final def when: CallbackTrigger             = CallbackTrigger(ops.when(p))
+  final def when_=(t: CallbackTrigger): Unit  = ops.set_when(p, t.code)
+  final def takesEvents: Boolean = ops.takes_events(p) != 0
+  /** Gives it the keyboard focus. False if it doesn't take focus. */
+  final def takeFocus(): Boolean = ops.take_focus(p) != 0
+  final def hasFocus: Boolean    = fl.Fl_focus() == ptr0.asInstanceOf[Ptr[Fl_Widget]] && !isDeleted
+  final def visibleFocus: Boolean = ops.has_visible_focus(p) != 0.toUInt
+  final def visibleFocus_=(on: Boolean): Unit = ops.visible_focus(p, if on then 1 else 0)
+  final def damage: Damage                     = Damage(ops.damage(p).toInt)
+  final def damage_=(d: Damage): Unit          = ops.set_damage(p, d.code.toUByte)
+  final def setDamageArea(d: Damage, x: Int, y: Int, w: Int, h: Int): Unit = ops.set_damage_area(p, d.code.toUByte, x, y, w, h)
+  final def clearDamage(): Unit                = ops.clear_damage(p)
+  /** True if `o` is this widget or one of its descendants. */
+  final def inside(o: Widget): Boolean = ops.inside(p, o.raw.asInstanceOf[Ptr[Byte]]) != 0
+
+  // --- tree --------------------------------------------------------------------
+  final def parent: Option[GroupExt]       = Widget.fromRawGroup(ops.parent(p))
+  /** The window this widget is in (not itself). */
+  final def window: Option[WindowExt]      = Widget.fromRawWindow(ops.window(p))
+  final def topWindow: Option[WindowExt]   = Widget.fromRawWindow(ops.top_window(p))
+  final def isWindow: Boolean              = ops.as_window(p) != null
+  final def isGroup: Boolean               = ops.as_group(p) != null
+  final def asWindow: Option[WindowExt]    = Widget.fromRawWindow(ops.as_window(p))
+  final def asGroup: Option[GroupExt]      = Widget.fromRawGroup(ops.as_group(p))
+
+  // --- callbacks & hooks (see the `fltk` package's extension methods) -----------
+  private[fltk] final def setCallbackFn(f: () => Unit): Unit =
+    val q = p
+    if callback == null then ops.set_callback(q, Callbacks.onCallback, null)
+    callback = f
+  /** Runs the callback as if the user did it (FLTK's `do_callback`). */
+  final def doCallback(): Unit = ops.do_callback(p)
+
+  private[fltk] final def setHandleFn(f: Event => Boolean): Unit =
+    checkDerived("handle")
+    if handler == null then ops.handle(ptr0, Callbacks.onHandle, null)
+    handler = f
+  /** Removes the `handle` hook: events go to the widget's own handling only. */
+  final def clearHandle(): Unit =
+    checkDerived("handle")
+    ops.handle(ptr0, null, null); handler = null
+  /** Sends `e` to the widget as if FLTK dispatched it. */
+  final def handleEvent(e: Event): Boolean = ops.handle_event(p, e.code) != 0
+
+  private[fltk] final def setDrawFn(f: () => Unit, superDraw: Boolean, superFirst: Boolean): Unit =
+    checkDerived("draw")
+    ops.super_draw(widgetPtr, if superDraw then 1 else 0)
+    ops.super_draw_first(widgetPtr, if superFirst then 1 else 0)
+    if drawer == null then ops.draw(ptr0, Callbacks.onDraw, null)
+    drawer = f
+  /** Whether FLTK's own `handle` runs before (default) or after the `handle` hook. */
+  final def superHandleFirst(on: Boolean): Unit = { checkDerived("superHandleFirst"); ops.super_handle_first(widgetPtr, if on then 1 else 0) }
+
+  private[fltk] final def setResizeFn(f: (Int, Int, Int, Int) => Unit): Unit =
+    checkDerived("resizeCallback")
+    if resizer == null then ops.resize_callback(ptr0, Callbacks.onResize, null)
+    resizer = f
+
+  /** Runs when the C++ widget is deleted (directly, with its parent, or by
+    * FLTK). The widget can no longer be used at that point.
+    */
   final def onDelete(f: () => Unit): Unit = { check(); deleteListeners ::= f }
 
-  /** What happens when no callback is set. */
-  protected def defaultCallback(): Unit = ()
-
-  private[fltk] final def fireCallback(): Unit =
-    if !deleted then
-      val cb = callback
-      if cb != null then cb() else defaultCallback()
-
-  private[fltk] final def fireHandle(e: Event): Boolean =
-    val h = handler
-    !deleted && h != null && h(e)
+  private[fltk] final def fireCallback(): Unit  = if !gone then { val f = callback; if f != null then f() }
+  private[fltk] final def fireHandle(e: Event): Boolean = !gone && { val f = handler; f != null && f(e) }
+  private[fltk] final def fireDraw(): Unit      = if !gone then { val f = drawer; if f != null then f() }
+  private[fltk] final def fireResize(x: Int, y: Int, w: Int, h: Int): Unit =
+    if !gone then { val f = resizer; if f != null then f(x, y, w, h) }
 
   // --- lifecycle ---------------------------------------------------------------
 
-  /** Deletes the C++ widget (and its children). Using it afterwards throws. */
+  /** Deletes the C++ widget and its children. Using it afterwards throws.
+    * Inside a callback FLTK deletes it once the callback returns (its rule
+    * for deleting widgets in callbacks), but this handle is dead right away.
+    */
   final def delete(): Unit =
     check()
-    val p = parentGroup
-    if p != null then p.detach(this)
-    markDeleted()
+    parent.foreach(_.remove(this))
+    val q = ptr0
     if Callbacks.depth > 0 then
-      // We may be inside this widget's (or a child's) own callback: let FLTK
-      // delete it once it's safe (FLTK's own rule for deleting in callbacks).
-      fltk.sys.fl.Fl_delete_widget(ptr)
-    else ops.delete(ptr)
-    if p != null && !p.isDeleted then p.redraw()
+      markDeleted()
+      fl.Fl_delete_widget(q.asInstanceOf[Ptr[Fl_Widget]])
+    else if isDerived then ops.delete(q) // our deletion callback marks it
+    else
+      markDeleted()
+      fl.Fl_delete_widget(q.asInstanceOf[Ptr[Fl_Widget]])
 
   /** The C++ object is gone or going: forget it, notify listeners. */
-  private[fltk] def markDeleted(): Unit =
-    if !deleted then
-      deleted = true
-      callback = null
-      handler = null
-      Callbacks.unregister(id)
+  private[fltk] final def markDeleted(): Unit =
+    if !gone then
+      gone = true
+      callback = null; handler = null; drawer = null; resizer = null
+      if tracker != null then { fl.Fl_Widget_Tracker_delete(tracker); tracker = null }
       val ls = deleteListeners
       deleteListeners = Nil
-      ls.reverse.foreach(_())
+      ls.reverse.foreach(f => Callbacks.guard(())(f()))
 
-  override def toString: String =
-    s"${getClass.getSimpleName}#$id" + (if deleted then " (deleted)" else "")
+  protected final def str(c: CString): String = if c == null then "" else fromCString(c)
 
-  private def str(p: CString): String = if p == null then "" else fromCString(p)
+object Widget:
+  /** The handle for a C++ widget pointer: the existing one, or a new handle of
+    * the right family for widgets FLTK created itself. None for null.
+    */
+  def fromRaw(r: Raw | Ptr[Byte] | Ptr[Fl_Widget]): Option[Widget] =
+    val q = r.asInstanceOf[Raw]
+    if q == null then None else Registry.get(q).orElse(Some(Foreign.wrap(q)))
 
-/** A widget containing other widgets. */
-sealed abstract class Group private[fltk] (gops: GroupOps, ptr: Raw) extends Widget(gops, ptr):
-  private val kids = mutable.LinkedHashSet.empty[Widget]
+  private[fltk] def fromRawGroup(r: Ptr[Byte]): Option[GroupExt] =
+    fromRaw(r).collect { case g: GroupExt => g }
+  private[fltk] def fromRawWindow(r: Ptr[Byte]): Option[WindowExt] =
+    fromRaw(r).collect { case w: WindowExt => w }
 
-  final def children: List[Widget] = { check(); kids.toList }
+  /** Creates a widget the way FLTK/Rust do: `X_new` adds it to the current
+    * group. The label is set afterwards because `X_new` keeps the C string
+    * pointer instead of copying it.
+    */
+  private[fltk] def create[W <: Widget](ops: WidgetOps, wrap: Raw => W)(x: Int, y: Int, w: Int, h: Int, label: String): W =
+    App.checkThread()
+    val wd = wrap(ops.`new`(x, y, w, h, null))
+    if label.nonEmpty then wd.label = label
+    wd
 
-  /** Adds `w` (moving it out of its previous group), and returns it. */
-  final def add[W <: Widget](w: W): W =
-    check(); w.check()
-    val old = w.parentGroup
-    if old != null then old.detach(w)
-    gops.add(ptr, w.raw)
-    kids += w
-    w.parentGroup = this
-    gops.redraw(ptr)
-    w
+  // Hooks typed with the widget's own type. Here in the companion, they are
+  // in implicit scope for every widget: no import needed.
+  extension [W <: Widget](w: W)
+    /** Sets the widget's main action (button pressed, input edited, window
+      * close requested...). Runs on the GUI thread: keep it short, the UI is
+      * frozen while it runs. Replaces the previous one.
+      */
+    def setCallback(f: W => Unit): Unit = w.setCallbackFn(() => f(w))
+    /** Sees every low-level event the widget gets, after the widget's own
+      * handling (unless `superHandleFirst(false)`). Return true if you used it:
+      * FLTK only sends some events (drag, release, keys) to widgets that
+      * returned true for the event before (push, focus).
+      */
+    def handle(f: (W, Event) => Boolean): Unit = w.setHandleFn(e => f(w, e))
+    /** Custom drawing with `fltk.Draw`, after FLTK's own drawing of the widget
+      * (or instead of it if `superDraw = false`).
+      */
+    def draw(f: W => Unit, superDraw: Boolean = true, superFirst: Boolean = true): Unit =
+      w.setDrawFn(() => f(w), superDraw, superFirst)
+    /** Runs after the widget is moved or resized. */
+    def resizeCallback(f: (W, Int, Int, Int, Int) => Unit): Unit = w.setResizeFn((x, y, ww, hh) => f(w, x, y, ww, hh))
 
-  /** Removes `w` without deleting it. */
-  final def remove(w: Widget): Unit =
-    check()
-    if kids.contains(w) then { detach(w); gops.redraw(ptr) }
-
-  /** The child that grows/shrinks when this group is resized. */
-  final def resizable(w: Widget): Unit = { check(); w.check(); gops.resizable(ptr, w.raw) }
-
-  private[fltk] final def detach(w: Widget): Unit =
-    gops.remove(ptr, w.raw)
-    kids -= w
-    w.parentGroup = null
-
-  override private[fltk] def markDeleted(): Unit =
-    if !isDeleted then
-      kids.foreach(_.markDeleted()) // C++ deletes children with their group
-      kids.clear()
-      super.markDeleted()
-
-// --- concrete widgets ------------------------------------------------------------
-
-/** A top-level window. Without a callback, closing it just hides it. */
-final class Window private (ptr: Raw) extends Group(WindowOps, ptr):
-  override protected def defaultCallback(): Unit = hide()
-  def shown: Boolean = { check(); fltk.sys.window.Fl_Window_shown(ptr) != 0 }
-
-object Window:
-  def apply(width: Int, height: Int, title: String): Window =
-    make(window.Fl_Window_new_wh(width, height, null), title)
-
-  def apply(x: Int, y: Int, width: Int, height: Int, title: String): Window =
-    make(window.Fl_Window_new(x, y, width, height, null), title)
-
-  private def make(p: Raw, title: String): Window =
-    // FLTK makes a new window the implicit "current group" that captures the
-    // widgets created next. We close it at once and use `add` instead, so
-    // there's no hidden global state.
-    window.Fl_Window_end(p)
-    val w = new Window(p)
-    w.label = title
-    w
-
-/** A box showing a label (FLTK's Fl_Box; `Frame` in fltk-rs). */
-final class Frame private (ptr: Raw) extends Widget(BoxOps, ptr)
-object Frame:
-  def apply(x: Int, y: Int, w: Int, h: Int, label: String = ""): Frame =
-    widgetNew(new Frame(frame.Fl_Box_new(x, y, w, h, null)), label)
-
-final class Button private (ptr: Raw) extends Widget(ButtonOps, ptr)
-object Button:
-  def apply(x: Int, y: Int, w: Int, h: Int, label: String = ""): Button =
-    widgetNew(new Button(button.Fl_Button_new(x, y, w, h, null)), label)
-
-/** Single-line text input. Its label is drawn to its left. */
-final class Input private (ptr: Raw) extends Widget(InputOps, ptr):
-  def value: String = { check(); val p = input.Fl_Input_value(ptr); if p == null then "" else fromCString(p) }
-  def value_=(s: String): Unit = { check(); val _ = Zone(input.Fl_Input_set_value(ptr, toCString(s))) }
-object Input:
-  def apply(x: Int, y: Int, w: Int, h: Int, label: String = ""): Input =
-    widgetNew(new Input(input.Fl_Input_new(x, y, w, h, null)), label)
-
-/** Create unparented (call `group.add`), then copy the label in: FLTK's
-  * constructors would keep our temporary C string pointer instead of copying.
+/** Companion helper for concrete widget types: `Button(x, y, w, h, "label")`
+  * and `Button()` (zero-sized, for the builder helpers), like Rust's
+  * `Button::new` and `Button::default`.
   */
-private def widgetNew[W <: Widget](make: => W, label: String): W =
-  App.checkThread()
-  group.Fl_Group_set_current(null) // no implicit parent
-  val w = make
-  if label.nonEmpty then w.label = label
-  w
+abstract class WidgetCompanion[W <: Widget](ops: WidgetOps, wrap: Raw => W):
+  def apply(x: Int, y: Int, w: Int, h: Int, label: String = ""): W = Widget.create(ops, wrap)(x, y, w, h, label)
+  def apply(): W = apply(0, 0, 0, 0)
+  /** Wraps a pointer to a C++ widget known to be of this type. Prefer
+    * [[Widget.fromRaw]], which checks the type.
+    */
+  def unsafeFromRaw(r: Raw): W = Registry.get(r).map(_.asInstanceOf[W]).getOrElse(wrap(r))

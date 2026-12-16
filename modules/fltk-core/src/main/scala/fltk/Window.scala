@@ -1,0 +1,120 @@
+package fltk
+
+import scala.scalanative.unsafe.*
+import scala.scalanative.unsigned.*
+
+import fltk.ops.{Raw, WidgetOps, WindowOps}
+import fltk.sys.{fl, window as sysWindow}
+
+/** Top-level (or sub-) windows (Rust's `WindowExt`). A window is a group:
+  * creating one makes it the current group until `end()`.
+  *
+  * Closing a window (close button, Esc) runs its callback; without one, FLTK
+  * hides it. The event loop ([[App.run]]) ends when no window is shown.
+  */
+trait WindowExt extends GroupExt:
+  private[fltk] def windowOps: WindowOps
+
+  final def shown: Boolean = windowOps.shown(p) != 0
+  /** Lets the OS choose the position (until moved). */
+  final def freePosition(): Unit = windowOps.free_position(p)
+  /** Centers the window on the screen it's on. */
+  final def centerScreen(): Unit =
+    val (sx, sy, sw, sh) = Screen.workArea(Screen.num(x, y))
+    resize(sx + (sw - w) / 2, sy + (sh - h) / 2, w, h)
+  /** Modal: blocks the other windows while shown. */
+  final def makeModal(on: Boolean): Unit = windowOps.make_modal(p, (if on then 1 else 0).toUInt)
+  final def clearModalStates(): Unit     = windowOps.clear_modal_states(p)
+  final def fullscreen(on: Boolean): Unit = windowOps.fullscreen(p, (if on then 1 else 0).toUInt)
+  final def fullscreenActive: Boolean    = windowOps.fullscreen_active(p) != 0.toUInt
+  final def iconize(): Unit              = windowOps.iconize(p)
+  final def maximize(): Unit             = windowOps.maximize(p)
+  final def unMaximize(): Unit           = windowOps.un_maximize(p)
+  final def maximizeActive: Boolean      = windowOps.maximize_active(p) != 0.toUInt
+  /** Draws into this window from outside `draw` (for immediate-mode drawing). */
+  final def makeCurrent(): Unit          = windowOps.make_current(p)
+  final def border: Boolean              = windowOps.border(p) != 0
+  final def border_=(on: Boolean): Unit  = windowOps.set_border(p, if on then 1 else 0)
+  /** Min/max size the user can resize to (max 0 = unlimited). */
+  final def sizeRange(minW: Int, minH: Int, maxW: Int = 0, maxH: Int = 0): Unit =
+    windowOps.size_range(p, minW, minH, maxW, maxH)
+  /** Positions the window so that `w` is under the mouse. */
+  final def hotspot(w: Widget): Unit     = windowOps.hotspot(p, w.widgetPtr)
+  final def forcePosition(on: Boolean): Unit = windowOps.force_position(p, if on then 1 else 0)
+  final def decoratedW: Int              = windowOps.decorated_w(p)
+  final def decoratedH: Int              = windowOps.decorated_h(p)
+  final def xRoot: Int                   = windowOps.x_root(p)
+  final def yRoot: Int                   = windowOps.y_root(p)
+  final def screenNum: Int               = windowOps.screen_num(p)
+  final def screenNum_=(n: Int): Unit    = windowOps.set_screen_num(p, n)
+  /** Waits until the window is really on screen (after `show()`). */
+  final def waitForExpose(): Unit        = windowOps.wait_for_expose(p)
+  /** Window opacity, 0 (transparent) to 255. */
+  final def opacity: Int                 = windowOps.alpha(p).toInt
+  final def opacity_=(a: Int): Unit      = windowOps.set_alpha(p, a.toUByte)
+  final def cursor_=(c: Cursor): Unit    = windowOps.set_cursor(p, c.code)
+  final def defaultCursor(c: Cursor): Unit = windowOps.default_cursor(p, c.code)
+  /** Uses `img` as mouse cursor, with its hot spot at (hotX, hotY). */
+  final def setCursorImage(img: Image, hotX: Int, hotY: Int): Unit =
+    windowOps.set_cursor_image(p, img.raw.asInstanceOf[Ptr[Byte]], hotX, hotY)
+  /** Window class name (X11 WM_CLASS, Wayland app id). */
+  final def xclass: String               = str(windowOps.xclass(p))
+  final def xclass_=(s: String): Unit    = { val q = p; Zone(windowOps.set_xclass(q, toCString(s))) }
+  final def iconLabel: String            = str(windowOps.icon_label(p))
+  final def iconLabel_=(s: String): Unit = { val q = p; Zone(windowOps.set_icon_label(q, toCString(s))) }
+  /** The window icon (FLTK keeps a copy). */
+  final def icon: Option[Image]          = Image.borrowed(windowOps.icon(p))
+  final def icon_=(img: Option[Image]): Unit = windowOps.set_icon(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
+  /** Non-rectangular window: the image's transparent parts are cut out. */
+  final def shape: Option[Image]         = Image.borrowed(windowOps.shape(p))
+  final def shape_=(img: Option[Image]): Unit = windowOps.set_shape(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
+  /** Override-redirect (no decorations, not managed: popups, tooltips). */
+  final def setOverride(): Unit          = windowOps.set_override(p)
+  final def isOverride: Boolean          = windowOps.`override`(p) != 0
+  /** The platform window (NSWindow*, HWND, X11 Window...). */
+  final def rawHandle: Ptr[Byte]         = windowOps.raw_handle(p)
+
+/** Window constructors: `X(x, y, w, h, title)`, `X(w, h, title)` (placed by
+  * the OS) and `X()` (zero-sized and placed by the OS, for the builder
+  * helpers), like Rust's `new` and `default`.
+  */
+abstract class WindowCompanion[W <: WindowExt](ops: WidgetOps, wrap: Raw => W) extends WidgetCompanion[W](ops, wrap):
+  def apply(w: Int, h: Int, title: String): W =
+    val win = apply(0, 0, w, h, title)
+    win.freePosition()
+    win
+  override def apply(): W =
+    val win = super.apply()
+    win.freePosition()
+    win
+  /** The default WM_CLASS for new windows. */
+  def defaultXclass: String = { App.checkThread(); val c = fltk.ops.Fl_Window.default_xclass(); if c == null then "" else fromCString(c) }
+  def defaultXclass_=(s: String): Unit = { App.checkThread(); Zone(fltk.ops.Fl_Window.set_default_xclass(toCString(s))) }
+
+/** A double-buffered window, like Rust's `window::Window`. */
+type Window = DoubleWindow
+val Window: DoubleWindow.type = DoubleWindow
+
+// `<Class>Methods` traits are mixed into the generated classes (tools/bindgen).
+trait DoubleWindowMethods:
+  self: DoubleWindow =>
+  /** Forces the window to be redrawn now. */
+  def flush(): Unit = sysWindow.Fl_Double_Window_flush(raw)
+
+trait PlainWindowMethods:
+  self: PlainWindow =>
+  /** Lets a subwindow be dragged outside its parent window. */
+  def allowExpandOutsideParent(): Unit = sysWindow.Fl_Window_allow_expand_outside_parent(raw)
+
+object Windows:
+  /** All shown top-level windows. */
+  def all: List[WindowExt] =
+    App.checkThread()
+    Iterator.iterate(fl.Fl_first_window())(fl.Fl_next_window).takeWhile(_ != null)
+      .flatMap(Widget.fromRawWindow).toList
+  def first: Option[WindowExt] = { App.checkThread(); Widget.fromRawWindow(fl.Fl_first_window()) }
+  /** The window that has a modal grab, if any. */
+  def grab: Option[WindowExt] = { App.checkThread(); Widget.fromRawWindow(fl.Fl_grab()) }
+  /** The window for a platform window handle. */
+  def fromRawHandle(h: Ptr[Byte]): Option[WindowExt] =
+    App.checkThread(); Widget.fromRawWindow(sysWindow.Fl_Window_find_by_handle(h).asInstanceOf[Ptr[Byte]])

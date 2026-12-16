@@ -2,61 +2,98 @@ package fltk
 
 import scala.collection.mutable
 import scala.scalanative.libc.stdlib
-import scala.scalanative.runtime.{fromRawPtr, Intrinsics}
 import scala.scalanative.unsafe.*
 import scala.util.control.NonFatal
 
+import fltk.ops.Raw
 import fltk.sys.*
 
-/** Bridges FLTK's C callbacks to Scala widgets.
+/** Which Scala object wraps which C++ widget. GUI thread only.
   *
-  * FLTK stores a `(function pointer, void* user_data)` per widget. Every
-  * widget gets the same two static C functions below, and `user_data` is just
-  * the widget's integer id in `live`. So C never holds a pointer to a Scala
-  * object (the GC can't see C memory), and this table keeps the Scala side of
-  * every live C++ widget reachable.
+  * Keyed by the C++ address, which is what every cfltk callback receives, so
+  * C never has to hold anything that points into the Scala heap.
   *
-  * GUI thread only, like everything FLTK.
+  *  - widgets we created (cfltk's `Widget_Derived<T>`, via `X_new`) are
+  *    removed by cfltk's deletion callback, which runs in the C++ destructor:
+  *    whoever deletes them (us, a parent group, `Fl_Group::clear`, FLTK).
+  *  - widgets FLTK created internally (a Scroll's scrollbars, a dialog's
+  *    buttons, ...) carry an `Fl_Widget_Tracker`, FLTK's own weak pointer,
+  *    because no callback tells us when those go away. Stale ones are dropped
+  *    when found, and swept every so often.
+  */
+private[fltk] object Registry:
+  private val own     = mutable.LongMap.empty[Widget]
+  private val foreign = mutable.LongMap.empty[Widget]
+  private var lookups = 0
+
+  def addOwn(w: Widget, p: Raw): Unit     = own(p.toLong) = w
+  def addForeign(w: Widget, p: Raw): Unit = foreign(p.toLong) = w
+
+  def get(p: Raw): Option[Widget] =
+    if p == null then None
+    else
+      lookups += 1
+      if lookups % 256 == 0 then sweep()
+      own.get(p.toLong).orElse(foreign.get(p.toLong).filter(!_.isDeleted))
+
+  /** Called from the C++ destructor of a widget we created. */
+  def ownDeleted(p: Raw): Unit =
+    own.remove(p.toLong).foreach(_.markDeleted())
+
+  def liveCount: Int = own.size
+
+  private def sweep(): Unit =
+    val dead = foreign.collect { case (k, w) if w.isDeleted => k }
+    dead.foreach(k => foreign.remove(k).foreach(_.markDeleted()))
+
+/** The C entry points shared by every widget, and the rules for running Scala
+  * code from inside FLTK. GUI thread only.
   */
 private[fltk] object Callbacks:
-  private val live   = mutable.LongMap.empty[Widget]
-  private var nextId = 1L
+  /** > 0 while FLTK is inside one of our callbacks/handlers (deleting a
+    * widget there must be deferred, see Widget.delete).
+    */
+  var depth = 0
 
-  /** > 0 while FLTK is inside one of our callbacks/handlers. */
-  private[fltk] var depth = 0
+  private def lookup(w: Ptr[Fl_Widget]) = Registry.get(w.asInstanceOf[Raw])
 
-  def register(w: Widget): Long =
-    val id = nextId
-    nextId += 1
-    live(id) = w
-    id
-
-  def unregister(id: Long): Unit = live -= id
-
-  def userData(id: Long): Ptr[Byte] = fromRawPtr[Byte](Intrinsics.castLongToRawPtr(id))
-
-  val onCallback: Fl_Callback = CFuncPtr2.fromScalaFunction { (_: Ptr[Fl_Widget], data: Ptr[Byte]) =>
-    Callbacks.guard(()) {
-      Callbacks.live.get(data.toLong).foreach(_.fireCallback())
-    }
+  val onCallback: Fl_Callback = CFuncPtr2.fromScalaFunction { (w: Ptr[Fl_Widget], _: Ptr[Byte]) =>
+    Callbacks.guard(())(Callbacks.lookup(w).foreach(_.fireCallback()))
   }
 
   val onHandle: custom_handler_callback = CFuncPtr3.fromScalaFunction {
-    (_: Ptr[Fl_Widget], event: CInt, data: Ptr[Byte]) =>
+    (w: Ptr[Fl_Widget], event: CInt, _: Ptr[Byte]) =>
       Callbacks.guard(0) {
-        Callbacks.live.get(data.toLong) match
-          case Some(w) if w.fireHandle(Event.fromC(event)) => 1
-          case _                                           => 0
+        Callbacks.lookup(w) match
+          case Some(x) if x.fireHandle(Event(event)) => 1
+          case _                                     => 0
       }
   }
 
-  /** Never let an exception unwind into C (undefined behaviour). */
-  private def guard[A](fallback: A)(body: => A): A =
+  val onDraw: custom_draw_callback = CFuncPtr2.fromScalaFunction { (w: Ptr[Fl_Widget], _: Ptr[Byte]) =>
+    Callbacks.guard(())(Callbacks.lookup(w).foreach(_.fireDraw()))
+  }
+
+  val onResize: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit] =
+    CFuncPtr6.fromScalaFunction { (w: Ptr[Fl_Widget], x: CInt, y: CInt, ww: CInt, hh: CInt, _: Ptr[Byte]) =>
+      Callbacks.guard(())(Callbacks.lookup(w).foreach(_.fireResize(x, y, ww, hh)))
+    }
+
+  /** Runs inside the C++ destructor: must not touch the widget. */
+  val onDeleted: CFuncPtr2[Ptr[Fl_Widget], Ptr[Byte], Unit] =
+    CFuncPtr2.fromScalaFunction { (w: Ptr[Fl_Widget], _: Ptr[Byte]) =>
+      Callbacks.guard(())(Registry.ownDeleted(w.asInstanceOf[Raw]))
+    }
+
+  /** Never lets an exception unwind into C (undefined behaviour): non-fatal
+    * ones go to [[App.onError]], fatal ones abort the process.
+    */
+  def guard[A](fallback: A)(body: => A): A =
     depth += 1
     try body
     catch
       case NonFatal(t) =>
-        t.printStackTrace()
+        App.reportError(t)
         fallback
       case t: Throwable =>
         t.printStackTrace()
