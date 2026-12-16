@@ -71,7 +71,8 @@ final class MenuItem private[fltk] (private[fltk] val ptr0: Ptr[Fl_Menu_Item], p
   def labelFont_=(f: Font): Unit      = m.Fl_Menu_Item_set_label_font(p, f.code)
   def labelSize: Int                  = m.Fl_Menu_Item_label_size(p)
   def labelSize_=(sz: Int): Unit      = m.Fl_Menu_Item_set_label_size(p, math.max(1, sz))
-  def shortcut_=(s: Shortcut): Unit   = m.Fl_Menu_Item_set_shortcut(p, s.code)
+  /** Sets the shortcut (cfltk has no getter). */
+  def setShortcut(s: Shortcut): Unit  = m.Fl_Menu_Item_set_shortcut(p, s.code)
   /** Replaces all flags (FL_MENU_TOGGLE, FL_MENU_VALUE, FL_SUBMENU...). */
   def setFlag(f: MenuFlag): Unit      = m.Fl_Menu_Item_set_flag(p, f.code)
   /** Shows `img` (FLTK copies it) next to the label; None removes it. */
