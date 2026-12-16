@@ -19,6 +19,12 @@ trait Example:
     */
   def selfTest(): Unit = ()
 
+  /** Called by the smoke test at the deadline, before windows are closed:
+    * check results of asynchronous work started by `selfTest` (timers,
+    * threads). Throw if wrong. The default does nothing.
+    */
+  def finalCheck(): Unit = ()
+
 /** Example assets (images, text files), from `examples/upstream/assets`. */
 object Assets:
   private val dir: java.io.File =

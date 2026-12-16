@@ -31,6 +31,12 @@ object App:
 
   /** Initialises FLTK. The calling thread becomes the GUI thread. Called
     * automatically by the first widget or `run`; idempotent.
+    *
+    * It takes FLTK's lock (`Fl::lock()`, which enables thread support) once.
+    * Don't call `fltk.sys.fl.Fl_lock()` on the GUI thread yourself after this:
+    * the lock is recursive and `Fl::wait` releases it only once, so a second
+    * hold is never released while the GUI sleeps and other threads that lock
+    * it wait forever.
     */
   def init(): Unit = synchronized {
     if guiThread == null then

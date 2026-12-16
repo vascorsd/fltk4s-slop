@@ -5,5 +5,5 @@ import scala.scalanative.unsafe.*
 
 @extern
 object lock:
-  def Fl_mutex_lock(): Unit = extern
+  @blocking def Fl_mutex_lock(): Unit = extern
   def Fl_mutex_unlock(): Unit = extern

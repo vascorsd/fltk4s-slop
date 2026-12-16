@@ -12,7 +12,7 @@ object fl:
   def Fl_reload_scheme(): CInt = extern
   def Fl_menu_linespacing(): CInt = extern
   def Fl_set_menu_linespacing(H: CInt): Unit = extern
-  def Fl_lock(): CInt = extern
+  @blocking def Fl_lock(): CInt = extern
   def Fl_unlock(): Unit = extern
   def Fl_awake_callback(handler: Fl_Awake_Handler, data: Ptr[Byte]): CInt = extern
   def Fl_awake(): Unit = extern

@@ -40,7 +40,14 @@ object Bindgen:
     "Fl_choice", "Fl_choice_n", "Fl_choice2", "Fl_choice2_n",
     "Fl_input", "Fl_input2", "Fl_password", "Fl_password2",
     "Fl_dir_chooser", "Fl_file_chooser", "Fl_color_chooser", "Fl_show_colormap",
-    "Fl_Native_File_Chooser_show", "Fl_Printer_begin_job"
+    "Fl_Native_File_Chooser_show", "Fl_Printer_begin_job",
+    // FLTK's global lock. Worker threads must take it before calling FLTK
+    // (lock; ...; awake; unlock), and wait while the GUI thread holds it. If
+    // the GC stops the world meanwhile, a non-@blocking wait would never reach
+    // a safepoint: deadlock. Nearly every cfltk function also takes the lock
+    // internally (LOCK(...) in cfltk/src), but the lock is recursive, so with
+    // the outer Fl_lock held those inner calls never wait.
+    "Fl_lock", "Fl_mutex_lock"
   )
   def isBlocking(name: String) =
     blocking(name) || name == "Fl_dnd" // drag & drop: modal loop on X11/Windows

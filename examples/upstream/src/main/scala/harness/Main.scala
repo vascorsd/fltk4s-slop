@@ -10,7 +10,7 @@ import fltk.*
   *
   * Smoke mode, used by examples/upstream/smoke.sh: with FLTK_SMOKE=<seconds>
   * the example runs normally, then `selfTest()` runs once the UI is up and,
-  * after <seconds>, every window is hidden (again every 0.2s, so chains of
+  * after <seconds>, `finalCheck()` runs and every window is hidden (again every 0.2s, so chains of
   * dialogs close too) and the event loop is told to quit. Exits 0 only if
   * nothing threw (in callbacks too: App.errorCount) and the loop returned.
   */
@@ -33,26 +33,62 @@ object Main:
   private def runOne(name: String): Unit =
     val (n, ex) = find(name)
     scala.sys.env.get("FLTK_SMOKE").flatMap(_.toDoubleOption) match
-      case None => ex.run()
-      case Some(seconds) =>
-        var selfTestDone = false
-        App.addTimeout(math.min(0.3, seconds / 2)) { _ =>
-          try ex.selfTest()
-          finally selfTestDone = true
-        }
-        App.addTimeout(seconds) { t =>
-          Windows.all.foreach(w => if w.shown then w.hide())
-          App.quit()
-          t.repeat(0.2)
-        }
-        val failure =
-          try { ex.run(); None }
-          catch case e: Throwable => Some(e)
-        failure.foreach { e => Console.err.println(s"SMOKE $n: threw"); e.printStackTrace() }
-        val errors = App.errorCount
-        if failure.isEmpty && errors == 0 && selfTestDone then
-          println(s"SMOKE OK $n")
-          scala.sys.exit(0)
-        else
-          Console.err.println(s"SMOKE FAIL $n (callback errors: $errors, selfTest ran: $selfTestDone)")
-          scala.sys.exit(1)
+      case None          => ex.run()
+      case Some(seconds) => Smoke.run(n, ex, seconds)
+
+/** The smoke driver. It uses raw FLTK timers and never initialises `fltk.App`
+  * itself: App.init takes FLTK's lock, and if the example (like cfltk's C
+  * examples) calls `Fl_lock()` on the GUI thread too, the lock is held twice
+  * and `Fl::wait` (which releases it once) never lets worker threads in.
+  */
+private object Smoke:
+  import scala.scalanative.unsafe.*
+  import fltk.sys.{fl, window => win}
+
+  private var example: Example        = null
+  private var seconds                 = 1.0
+  private var selfTestDone            = false
+  private var failure: Throwable|Null = null
+
+  private val selfTestCb: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
+    try Smoke.example.selfTest()
+    catch case e: Throwable => Smoke.failure = e
+    finally Smoke.selfTestDone = true
+  }
+
+  private var checked = false
+  private val closeCb: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
+    if !Smoke.checked then
+      Smoke.checked = true
+      try Smoke.example.finalCheck()
+      catch case e: Throwable => if Smoke.failure == null then Smoke.failure = e
+    var w = fl.Fl_first_window()
+    while w != null do
+      win.Fl_Window_hide(w.asInstanceOf[Ptr[fltk.sys.Fl_Window]])
+      w = fl.Fl_first_window()
+    App.quit() // for runUntilQuit(); doesn't initialise anything
+    fl.Fl_repeat_timeout(0.2, Smoke.closeCb, null) // dialogs opened later close too
+  }
+
+  def run(n: String, ex: Example, secs: Double): Unit =
+    example = ex
+    seconds = secs
+    fl.Fl_add_timeout(math.min(0.3, secs / 2), selfTestCb, null)
+    fl.Fl_add_timeout(secs, closeCb, null)
+    val threw =
+      try { ex.run(); None }
+      catch case e: Throwable => Some(e)
+    val problems = List(
+      threw.map(e => s"run() threw $e"),
+      Option(failure).map(e => s"selfTest/finalCheck threw $e"),
+      Option.when(App.errorCount > 0)(s"${App.errorCount} exception(s) in callbacks (printed above)"),
+      Option.when(!selfTestDone)("selfTest never ran (event loop not running?)")
+    ).flatten
+    threw.foreach(_.printStackTrace())
+    Option(failure).foreach(_.printStackTrace())
+    if problems.isEmpty then
+      println(s"SMOKE OK $n")
+      scala.sys.exit(0)
+    else
+      Console.err.println(s"SMOKE FAIL $n: ${problems.mkString("; ")}")
+      scala.sys.exit(1)
