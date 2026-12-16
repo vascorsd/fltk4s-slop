@@ -187,7 +187,7 @@ object Preferences:
   /** Opens (or starts) `vendor`/`application`'s database under `root`. */
   def apply(root: PrefsRoot, vendor: String, application: String): Preferences =
     Zone(new Preferences(P.Fl_Preferences_new(root.code, toCString(vendor), toCString(application)), null))
-  /** A database in folder `path` (`path/vendor/application.prefs`). */
+  /** A database in folder `path`: the file is `path/application.prefs` (`vendor` is only written into its header). */
   def fromPath(path: String, vendor: String, application: String): Preferences =
     Zone(new Preferences(P.Fl_Preferences_from_path(toCString(path), toCString(vendor), toCString(application)), null))
   /** Which roots may be read/written (FLTK's `Fl_Preferences::file_access`). */
