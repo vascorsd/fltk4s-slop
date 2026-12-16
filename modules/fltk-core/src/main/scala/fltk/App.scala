@@ -169,6 +169,9 @@ object App:
     t.arm(seconds, repeat = false)
     t
 
+  /** Diagnostics: timeouts that are armed (not yet run, not cancelled). */
+  def pendingTimeouts: Int = Timeout.armedCount
+
   /** Runs `f` every `seconds` until the returned handle is cancelled. */
   def repeat(seconds: Double)(f: Timeout => Unit): Timeout =
     addTimeout(seconds) { t => t.repeat(seconds); f(t) }

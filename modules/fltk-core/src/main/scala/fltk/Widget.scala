@@ -283,6 +283,11 @@ object Widget:
     val q = r.asInstanceOf[Raw]
     if q == null then None else Registry.get(q).orElse(Some(Foreign.wrap(q)))
 
+  /** Diagnostics: widgets created from Scala whose C++ object still exists.
+    * Goes back down when FLTK deletes them (directly, or with their parent).
+    */
+  def liveCount: Int = Registry.liveCount
+
   private[fltk] def fromRawGroup(r: Ptr[Byte]): Option[GroupExt] =
     fromRaw(r).collect { case g: GroupExt => g }
   private[fltk] def fromRawWindow(r: Ptr[Byte]): Option[WindowExt] =
