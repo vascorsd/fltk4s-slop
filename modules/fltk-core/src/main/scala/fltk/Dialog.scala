@@ -28,7 +28,8 @@ object Dialog:
   def alertDefault(text: String): Unit   = alert(text)
 
   /** Up to three buttons, right to left: `button1` is the default one
-    * (Enter). An empty `button2` (or `button1`) isn't shown. Returns the index
+    * (Enter). An empty `button2` isn't shown (an empty `button1` shows as a
+    * blank button: only the third one is optional in cfltk). Returns the index
     * of the button clicked; closing the dialog (Esc, close button) counts as
     * button 0.
     */

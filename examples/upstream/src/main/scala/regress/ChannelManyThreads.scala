@@ -1,0 +1,46 @@
+package regress
+
+import fltk.*
+
+/** Regression: channel messages sent from many threads at once must all
+  * arrive, each sender's in order, at a `while App.waitEvent()` loop that
+  * takes one message per iteration (a lost wake-up would leave messages
+  * stuck in the queue until some unrelated event).
+  */
+object ChannelManyThreads extends harness.Example:
+  def source = "regression: research report (thread_msg keeps one value; awake ring 1024)"
+
+  private val Threads   = 16
+  private val PerThread = 200 // one message per loop turn: ~10k turns/s on macOS
+  private var received  = 0
+  private val last      = Array.fill(Threads)(-1)
+  private var outOfOrder = 0
+  private var sender: App.Sender[(Int, Int)] = null
+
+  def run(): Unit =
+    val win = Window(300, 100, "channel")
+    win.end()
+    win.show()
+    val (s, r) = App.channel[(Int, Int)]()
+    sender = s
+    while App.waitEvent() do
+      r.recv().foreach { (t, i) =>
+        received += 1
+        if i != last(t) + 1 then outOfOrder += 1
+        last(t) = i
+      }
+
+  override def selfTest(): Unit =
+    (0 until Threads).map { t =>
+      val th = Thread(() => for i <- 0 until PerThread do sender.send((t, i)))
+      th.start()
+      th
+    }.foreach(_.join())
+    try
+      sender.send(null.asInstanceOf[(Int, Int)])
+      throw AssertionError("send(null) accepted")
+    catch case _: NullPointerException | _: IllegalArgumentException => ()
+
+  override def finalCheck(): Unit =
+    assert(received == Threads * PerThread, s"received $received of ${Threads * PerThread}")
+    assert(outOfOrder == 0, s"$outOfOrder out of order")
