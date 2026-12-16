@@ -154,7 +154,7 @@ object Image:
   def unsafeFromRaw(r: Raw): Option[Image] = { App.checkThread(); wrap(r, owned = true) }
 
   /** How images are resized when drawn at another size (FLTK's `Fl_Image::scaling_algorithm`). */
-  def scalingAlgorithm: RgbScaling = { App.checkThread(); RgbScaling.fromCode(sysImage.Fl_Image_scaling_algorithm()) }
+  def scalingAlgorithm: RgbScaling = { App.checkThread(); RgbScaling(sysImage.Fl_Image_scaling_algorithm()) }
   def setScalingAlgorithm(a: RgbScaling): Unit = { App.checkThread(); sysImage.Fl_Image_set_scaling_algorithm(a.code) }
 
   /** Registers FLTK's image file formats with [[SharedImage]] (and the file
@@ -177,14 +177,6 @@ enum ColorDepth(val code: Int):
 object ColorDepth:
   def fromCode(d: Int): ColorDepth =
     ColorDepth.values.find(_.code == d).getOrElse(throw IllegalArgumentException(s"no color depth $d (1 to 4)"))
-
-/** How FLTK resizes RGB images (`Fl_RGB_Scaling`). */
-enum RgbScaling(val code: Int):
-  case Nearest  extends RgbScaling(0)
-  case Bilinear extends RgbScaling(1)
-
-object RgbScaling:
-  def fromCode(c: Int): RgbScaling = if c == 1 then Bilinear else Nearest
 
 /** Companion helper for image types; their loaders live in ImageTypes.scala. */
 abstract class ImageCompanion[I <: Image](private[fltk] val ops: ImageOps, private[fltk] val wrap: (Raw, Boolean) => I):

@@ -48,11 +48,11 @@ private object Smoke:
   private var example: Example        = null
   private var seconds                 = 1.0
   private var selfTestDone            = false
-  private var failure: Throwable|Null = null
+  private var failure: Throwable | Null = null
 
   private val selfTestCb: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
     try Smoke.example.selfTest()
-    catch case e: Throwable => Smoke.failure = e
+    catch case e: (Exception | AssertionError) => Smoke.failure = e
     finally Smoke.selfTestDone = true
   }
 
@@ -61,7 +61,7 @@ private object Smoke:
     if !Smoke.checked then
       Smoke.checked = true
       try Smoke.example.finalCheck()
-      catch case e: Throwable => if Smoke.failure == null then Smoke.failure = e
+      catch case e: (Exception | AssertionError) => if Smoke.failure == null then Smoke.failure = e
     var w = fl.Fl_first_window()
     while w != null do
       win.Fl_Window_hide(w.asInstanceOf[Ptr[fltk.sys.Fl_Window]])
@@ -77,7 +77,7 @@ private object Smoke:
     fl.Fl_add_timeout(secs, closeCb, null)
     val threw =
       try { ex.run(); None }
-      catch case e: Throwable => Some(e)
+      catch case e: (Exception | AssertionError) => Some(e)
     val problems = List(
       threw.map(e => s"run() threw $e"),
       Option(failure).map(e => s"selfTest/finalCheck threw $e"),
