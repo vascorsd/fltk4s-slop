@@ -29,7 +29,7 @@ object HelloSvg extends harness.Example:
     wind.end()
     wind.show()
     // FLTK copies window icons
-    Using.resource(SvgImage.fromData(Image2))(icon => wind.icon = Some(icon))
+    Using.resource(SvgImage.fromData(Image2))(icon => wind.setIcon(icon)) // converted to RGB, FLTK keeps a copy
     App.run()
 
   override def selfTest(): Unit =

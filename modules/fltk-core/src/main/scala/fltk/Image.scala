@@ -14,7 +14,7 @@ final class ImageLoadException(what: String) extends RuntimeException(what)
   * `scala.util.Using`). Giving one to a widget (`widget.image = Some(img)`)
   * hands FLTK a copy, so closing yours afterwards is fine.
   *
-  * Images returned by FLTK (`widget.image`, `window.icon`...) are *borrowed*:
+  * Images returned by FLTK (`widget.image`, `window.shape`...) are *borrowed*:
   * owned by the widget, valid until it changes or goes; closing them does
   * nothing.
   */

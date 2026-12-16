@@ -62,9 +62,23 @@ trait WindowExt extends GroupExt:
   final def xclass_=(s: String): Unit    = { val q = p; Zone(windowOps.set_xclass(q, toCString(s))) }
   final def iconLabel: String            = str(windowOps.icon_label(p))
   final def iconLabel_=(s: String): Unit = { val q = p; Zone(windowOps.set_icon_label(q, toCString(s))) }
-  /** The window icon (FLTK keeps a copy). */
-  final def icon: Option[Image]          = Image.borrowed(windowOps.icon(p))
-  final def icon_=(img: Option[Image]): Unit = windowOps.set_icon(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
+  /** Sets (or with None clears) the window icon. FLTK keeps its own copy.
+    *
+    * FLTK window icons are RGB images: cfltk casts whatever it gets to
+    * `Fl_RGB_Image*`, so other image types are converted first (`toRgb`).
+    * There's no getter: cfltk's `icon()` returns FLTK's legacy platform icon
+    * data, not an image.
+    */
+  final def setIcon(img: Option[Image]): Unit =
+    val q = p
+    img match
+      case None                => windowOps.set_icon(q, null)
+      case Some(rgb: RgbImage) => windowOps.set_icon(q, rgb.raw.asInstanceOf[Ptr[Byte]])
+      case Some(other) =>
+        val rgb = other.toRgb
+        try windowOps.set_icon(q, rgb.raw.asInstanceOf[Ptr[Byte]])
+        finally rgb.close()
+  final def setIcon(img: Image): Unit = setIcon(Some(img))
   /** Non-rectangular window: the image's transparent parts are cut out. */
   final def shape: Option[Image]         = Image.borrowed(windowOps.shape(p))
   final def shape_=(img: Option[Image]): Unit = windowOps.set_shape(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))

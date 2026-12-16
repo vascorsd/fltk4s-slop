@@ -155,8 +155,14 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
     * can be closed afterwards. `None` removes it.
     */
   final def image_=(img: Option[Image]): Unit = ops.set_image(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
-  /** Scales `img` to the widget's size, then sets it. */
-  final def setImageScaled(img: Image): Unit = { img.scale(w, h, proportional = false, canExpand = true); image = Some(img) }
+  /** Sets `img`, drawn at the widget's size. The widget's copy is scaled,
+    * not `img`. Scaling first would make cfltk's copy resample the pixels
+    * down to the drawing size (`copy()` is `copy(w(), h())`), losing HiDPI
+    * detail.
+    */
+  final def setImageScaled(img: Image): Unit =
+    image = Some(img)
+    image.foreach(_.scale(w, h, proportional = false, canExpand = true))
   final def deimage: Option[Image]            = Image.borrowed(ops.deimage(p))
   final def deimage_=(img: Option[Image]): Unit = ops.set_deimage(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
 
@@ -192,7 +198,13 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
   final def inside(o: Widget): Boolean = ops.inside(p, o.raw.asInstanceOf[Ptr[Byte]]) != 0
 
   // --- tree --------------------------------------------------------------------
+  /** The parent group, if it's one we can treat as a group. Some C++ groups
+    * aren't (`Tree` holds item widgets but has no group API in cfltk, as
+    * in Rust): see [[parentWidget]].
+    */
   final def parent: Option[GroupExt]       = Widget.fromRawGroup(ops.parent(p))
+  /** The C++ parent, whatever its type. */
+  final def parentWidget: Option[Widget]   = Widget.fromRaw(ops.parent(p).asInstanceOf[Raw])
   /** The window this widget is in (not itself). */
   final def window: Option[WindowExt]      = Widget.fromRawWindow(ops.window(p))
   final def topWindow: Option[WindowExt]   = Widget.fromRawWindow(ops.top_window(p))

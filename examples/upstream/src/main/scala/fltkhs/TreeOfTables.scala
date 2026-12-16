@@ -101,7 +101,7 @@ object TreeOfTables extends harness.Example:
     val item = tree.findItem("Misc/Exponent").get
     assert(item.widget.contains(tables("Exponent")), "item widget")
     // Tree is not a GroupExt in our hierarchy (cfltk exposes Fl_Tree as a widget), so `parent` is None; compare pointers.
-    assert(tables.values.forall(t => fltk.sys.widget.Fl_Widget_parent(t.widgetPtr) == tree.raw), "tables are the tree's children")
+    assert(tables.values.forall(_.parentWidget.contains(tree)), "tables are the tree's children")
     assert(tree.root.get.label == "Math Tables" && tree.selectMode == TreeSelect.None)
     tree.redraw()
     App.flush()
