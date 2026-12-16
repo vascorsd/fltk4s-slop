@@ -14,7 +14,7 @@ import fltk.{App, EventInfo}
 sealed abstract class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, private[effect] val underlying: W):
   // Constructed on the GUI thread (inside gui.exec), so wiring is safe here.
   private val eventHub = Hub[EventInfo](gui)
-  underlying.handle { _ =>
+  underlying.handle { (_, _) =>
     if eventHub.hasSubscribers then eventHub.emit(App.eventInfo())
     false // observe only: the widget still handles the event as usual
   }
@@ -49,7 +49,7 @@ sealed abstract class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, p
   private[effect] final def delete: IO[Unit] = exec(w => if !w.isDeleted then w.delete())
 
 /** A widget that contains others. Children are created as nested resources. */
-sealed abstract class Group[+G <: fltk.Group] private[effect] (gui: Gui, g: G)
+sealed abstract class Group[+G <: fltk.GroupExt] private[effect] (gui: Gui, g: G)
     extends Widget[G](gui, g):
 
   def frame(x: Int, y: Int, w: Int, h: Int, label: String = ""): Resource[IO, Frame] =
@@ -63,7 +63,9 @@ sealed abstract class Group[+G <: fltk.Group] private[effect] (gui: Gui, g: G)
 
   private def child[C <: Widget[fltk.Widget]](create: => C): Resource[IO, C] =
     Resource.make(gui.exec {
-      val c = create // core widget created unparented + wired, then added
+      // Created with no current group (FLTK would otherwise add it to whatever
+      // group is open), wired, then added explicitly.
+      val c = fltk.Group.unparented(create)
       underlying.add(c.underlying)
       c
     })(_.delete)
@@ -71,7 +73,7 @@ sealed abstract class Group[+G <: fltk.Group] private[effect] (gui: Gui, g: G)
 final class Window private[effect] (gui: Gui, u: fltk.Window)
     extends Group[fltk.Window](gui, u):
   private val closeHub = Hub[Unit](gui)
-  u.setCallback { () =>
+  u.setCallback { _ =>
     // Nobody listening: behave like plain FLTK (hide). Otherwise it's your call.
     if closeHub.hasSubscribers then closeHub.emit(()) else u.hide()
   }
@@ -90,7 +92,7 @@ final class Frame private[effect] (gui: Gui, u: fltk.Frame) extends Widget[fltk.
 final class Button private[effect] (gui: Gui, u: fltk.Button)
     extends Widget[fltk.Button](gui, u):
   private val clickHub = Hub[Unit](gui)
-  u.setCallback(() => clickHub.emit(()))
+  u.setCallback(_ => clickHub.emit(()))
   override protected def closeHubs(): Unit = { clickHub.close(); super.closeHubs() }
 
   def clicks: Stream[IO, Unit] = clickHub.stream
@@ -101,8 +103,8 @@ final class Button private[effect] (gui: Gui, u: fltk.Button)
 final class Input private[effect] (gui: Gui, u: fltk.Input)
     extends Widget[fltk.Input](gui, u):
   private val changeHub = Hub[String](gui)
-  u.when = fltk.When.Changed
-  u.setCallback(() => changeHub.emit(u.value)) // snapshot, taken on the GUI thread
+  u.when = fltk.CallbackTrigger.Changed
+  u.setCallback(in => changeHub.emit(in.value)) // snapshot, taken on the GUI thread
   override protected def closeHubs(): Unit = { changeHub.close(); super.closeHubs() }
 
   /** The text after every edit. */

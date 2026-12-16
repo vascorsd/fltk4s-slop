@@ -20,7 +20,13 @@ final class Gui private ():
 
   /** A top-level window, deleted (with its children) on release. */
   def window(width: Int, height: Int, title: String): Resource[IO, Window] =
-    Resource.make(exec(Window(this, fltk.Window(width, height, title))))(_.delete)
+    Resource.make(exec {
+      // Unparented and closed right away (an FLTK window begins itself as the
+      // current group); children are added explicitly by the Group resources.
+      val w = fltk.Group.unparented(fltk.Window(width, height, title))
+      w.end()
+      Window(this, w)
+    })(_.delete)
 
   def setScheme(scheme: fltk.Scheme): IO[Unit] = exec(App.setScheme(scheme))
 

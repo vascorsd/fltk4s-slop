@@ -14,27 +14,30 @@ object Plain:
   def main(args: Array[String]): Unit =
     App.setScheme(Scheme.Gtk)
 
+    // As in FLTK and fltk-rs: a new window is the current group until end(),
+    // and widgets created meanwhile are added to it.
     val win   = Window(340, 200, "Plain FLTK: callbacks + mutable state")
-    val name  = win.add(Input(110, 20, 200, 30, "Your name:"))
-    val label = win.add(Frame(10, 60, 320, 60, "Nobody greeted yet"))
-    val greet = win.add(Button(60, 140, 100, 40, "Greet"))
-    val quit  = win.add(Button(180, 140, 100, 40, "Quit"))
+    val name  = Input(110, 20, 200, 30, "Your name:")
+    val label = Frame(10, 60, 320, 60, "Nobody greeted yet")
+    val greet = Button(60, 140, 100, 40, "Greet")
+    val quit  = Button(180, 140, 100, 40, "Quit")
+    win.end()
     label.labelSize = 18
 
     var greetings = 0
 
-    greet.setCallback { () =>
+    greet.setCallback { _ =>
       greetings += 1
       val who = if name.value.isBlank then "stranger" else name.value.trim
       label.label = s"Hello, $who! (#$greetings)"
     }
 
     // Every keystroke (instead of only when focus leaves the field):
-    name.when = When.Changed
-    name.setCallback(() => greet.active = name.value.nonEmpty)
+    name.when = CallbackTrigger.Changed
+    name.setCallback(n => greet.active = n.value.nonEmpty)
     greet.active = false
 
-    quit.setCallback { () =>
+    quit.setCallback { _ =>
       if Dialog.choice("Really quit?", "No", "Yes") == 1 then win.hide()
     }
 
