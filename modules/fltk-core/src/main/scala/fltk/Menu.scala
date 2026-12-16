@@ -56,8 +56,11 @@ trait MenuExt extends Widget:
       i += 1
     MenuCallbacks.retainOwner(ptr0.toLong, used)
 
-  private def sweepIfLeaky(): Unit =
-    if MenuCallbacks.ownerCount(ptr0.toLong) > menuOps.size(ptr0) then sweep()
+  // After add/insert: an existing path is replaced in place (the size stays
+  // the same) and FLTK overwrites the item's user data, so the old callback
+  // id is no longer referenced: sweep. Otherwise only when ids outnumber items.
+  private def sweepIfLeaky(sizeBefore: Int): Unit =
+    if menuOps.size(ptr0) == sizeBefore || MenuCallbacks.ownerCount(ptr0.toLong) > menuOps.size(ptr0) then sweep()
 
   // --- adding ------------------------------------------------------------------
   /** Adds an item (or replaces the one with the same path) and returns its
@@ -68,9 +71,10 @@ trait MenuExt extends Widget:
     */
   final def add(name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal)(cb: this.type => Unit): Int =
     val q    = p
+    val sz0  = menuOps.size(q)
     val data = register(cb)
     val idx  = Zone(menuOps.add(q, toCString(name), shortcut.code, MenuCallbacks.trampoline, data, flag.code))
-    menuChanged(); sweepIfLeaky(); idx
+    menuChanged(); sweepIfLeaky(sz0); idx
 
   /** Adds an item without its own callback: picking it runs the menu
     * widget's callback (`setCallback`), where `value`/`choice`/`itemPathname`
@@ -78,8 +82,9 @@ trait MenuExt extends Widget:
     */
   final def addItem(name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal): Int =
     val q   = p
+    val sz0 = menuOps.size(q)
     val idx = Zone(menuOps.add(q, toCString(name), shortcut.code, null, null, flag.code))
-    menuChanged(); sweepIfLeaky(); idx
+    menuChanged(); sweepIfLeaky(sz0); idx
 
   /** Inserts an item at `index` (clamped like Rust). With a path containing
     * "/" FLTK ignores the index. Returns the new item's index.
@@ -87,10 +92,11 @@ trait MenuExt extends Widget:
   final def insert(index: Int, name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal)(cb: this.type => Unit): Int =
     val q    = p
     val sz   = menuOps.size(q)
+    val sz0  = sz
     val i    = if index >= 0 && index < sz then index else if sz == 0 then 0 else sz - 1
     val data = register(cb)
     val idx  = Zone(menuOps.insert(q, i, toCString(name), shortcut.code, MenuCallbacks.trampoline, data, flag.code))
-    menuChanged(); sweepIfLeaky(); idx
+    menuChanged(); sweepIfLeaky(sz0); idx
 
   /** Adds items separated by "|" ("One|Two|Three"), without callbacks.
     * Returns the index of the last one.
