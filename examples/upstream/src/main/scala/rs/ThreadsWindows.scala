@@ -1,0 +1,79 @@
+package rs
+
+import fltk.*
+import scala.scalanative.unsafe.*
+
+/** fltk-rs examples/threads_windows.rs: buttons start worker threads that
+  * report back through a channel; results go to the counter and to a second
+  * window with a HelpView.
+  *
+  * Deviations: HelpView has no wrapper yet, so its text is set through the
+  * raw sys call; the worker delay (1s upstream) is a field so the smoke test
+  * can shorten it.
+  */
+object ThreadsWindows extends harness.Example:
+  def source = "fltk-rs/fltk/examples/threads_windows.rs"
+
+  enum Message:
+    case Increment, Decrement, Activate, Deactivate
+    case Msg(text: String)
+
+  @volatile private var delayMs = 1000L
+  private var butInc: Button   = null
+  private var butDec: Button   = null
+  private var frame: Frame     = null
+  private var msgWind: Window  = null
+  private var lastMessage      = ""
+
+  private def setHelpText(v: HelpView, s: String): Unit =
+    Zone(fltk.sys.misc.Fl_Help_View_set_value(v.raw.asInstanceOf[Ptr[fltk.sys.Fl_Help_View]], toCString(s)))
+
+  def run(): Unit =
+    val wind = Window().withSize(160, 200).withLabel("Counter")
+    val col = Flex().withSize(120, 140).centerOf(wind).column()
+    col.setSpacing(10)
+    butInc = Button().withLabel("+")
+    frame = Frame().withLabel("0")
+    butDec = Button().withLabel("-")
+    col.end()
+    wind.end()
+    wind.show()
+
+    msgWind = Window().withSize(120, 100).withLabel("Message")
+    val msgview = HelpView().withSize(120, 100)
+    msgview.align = Align.Center
+    msgWind.end()
+
+    val (s, r) = App.channel[Message]()
+    def work(result: Message, text: String): Unit =
+      s.send(Message.Deactivate)
+      Thread { () =>
+        Thread.sleep(delayMs)
+        s.send(result)
+        s.send(Message.Msg(text))
+        s.send(Message.Activate)
+      }.start()
+    butInc.setCallback(_ => work(Message.Increment, "Incremented"))
+    butDec.setCallback(_ => work(Message.Decrement, "Decremented"))
+
+    while App.waitEvent() do
+      r.recv().foreach { msg =>
+        val label = frame.label.toInt
+        msg match
+          case Message.Increment  => frame.label = (label + 1).toString
+          case Message.Decrement  => frame.label = (label - 1).toString
+          case Message.Activate   => butInc.activate(); butDec.activate()
+          case Message.Deactivate => butInc.deactivate(); butDec.deactivate()
+          case Message.Msg(t)     => setHelpText(msgview, t); lastMessage = t; msgWind.show()
+      }
+
+  override def selfTest(): Unit =
+    delayMs = 100
+    butInc.doCallback()
+    butInc.doCallback()
+    butDec.doCallback()
+
+  override def finalCheck(): Unit =
+    assert(frame.label == "1", s"label '${frame.label}'")
+    assert(butInc.active && butDec.active, "buttons left inactive")
+    assert(msgWind.shown && (lastMessage == "Incremented" || lastMessage == "Decremented"), lastMessage)
