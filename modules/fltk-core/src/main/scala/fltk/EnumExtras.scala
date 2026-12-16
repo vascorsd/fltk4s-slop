@@ -61,8 +61,13 @@ trait FontExtras:
   def byName(name: String): Option[Font] = all.indexOf(name) match
     case -1 => None
     case i  => Some(Font(i))
-  /** Replaces font `slot` with a system font by name (e.g. "Menlo"). */
-  def set(slot: Font, name: String): Unit = { App.checkThread(); Zone(fl.Fl_set_font2(slot.code, toCString(name))) }
+  /** Replaces font `slot` with a system font by name (e.g. "Menlo"). FLTK
+    * keeps the name's pointer (`Fl::set_font` doesn't copy it), so a C copy
+    * is made and kept for good.
+    */
+  def set(slot: Font, name: String): Unit =
+    App.checkThread()
+    fl.Fl_set_font2(slot.code, mallocCString(name))
   extension (f: Font)
     /** FLTK's name for it. */
     def fontName: String = { App.checkThread(); val n = fl.Fl_get_font_name(f.code); if n == null then "" else fromCString(n) }

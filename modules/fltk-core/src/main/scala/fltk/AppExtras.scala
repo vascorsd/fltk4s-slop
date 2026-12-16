@@ -1,0 +1,410 @@
+package fltk
+
+import java.util.concurrent.ConcurrentLinkedQueue
+import java.util.concurrent.atomic.AtomicBoolean
+import scala.collection.mutable
+import scala.reflect.ClassTag
+import scala.scalanative.libc.string
+import scala.scalanative.runtime.{fromRawPtr, Intrinsics}
+import scala.scalanative.unsafe.*
+import scala.scalanative.unsigned.*
+
+import fltk.sys.fl
+
+// The parts of Rust's `fltk::app` beyond the event loop (App.scala): channels,
+// idle/check callbacks, global looks, fonts, clipboard, event extras, widget
+// ids. Mixed into `object App`, so they are `App.xxx` members.
+
+// ------------------------------------------------------------- channels ----
+
+/** A message queue from any thread to the GUI thread (Rust's `app::channel`).
+  *
+  * `send` is thread-safe and wakes the event loop; the GUI thread takes
+  * messages with `recv` (non-blocking), typically in a hand-written loop:
+  * {{{
+  * val (s, r) = App.channel[Msg]()
+  * button.emit(s, Msg.Clicked)                // or s.send(...) from any thread
+  * while App.waitEvent() do
+  *   r.recv().foreach { case Msg.Clicked => ... }
+  * }}}
+  *
+  * Unlike Rust's (one global queue shared by all channels), each channel has
+  * its own unbounded queue: no message is lost or mixed up, whatever the
+  * number of senders. FLTK's own message mechanisms aren't used (its awake
+  * ring holds 1024 entries, `Fl::thread_msg` one value); FLTK only gets a
+  * wake-up, coalesced while one is pending.
+  *
+  * Threads: never call `fltk.sys.fl.Fl_lock()` on the GUI thread yourself
+  * (App.init already took FLTK's lock once; it's recursive but `Fl::wait`
+  * releases it only once, so other threads waiting for it would starve).
+  * Other threads don't need FLTK's lock to `send`.
+  */
+final class Channel[T]:
+  private val queue       = ConcurrentLinkedQueue[AnyRef]()
+  private val wakePending = AtomicBoolean(false)
+
+  val sender: Channel.Sender[T]     = Channel.Sender(this)
+  val receiver: Channel.Receiver[T] = Channel.Receiver(this)
+
+  /** Thread-safe. Queues `msg` (not null) and wakes the event loop. */
+  def send(msg: T): Unit =
+    val m = msg.asInstanceOf[AnyRef]
+    if m eq null then throw NullPointerException("Channel.send(null)")
+    queue.add(m)
+    if wakePending.compareAndSet(false, true) then App.awake()
+
+  /** Thread-safe. The oldest message, if any (doesn't wait). */
+  def recv(): Option[T] =
+    // Cleared before polling: a message queued after this sees the flag
+    // clear and wakes the loop itself; one queued before is either taken
+    // now or seen by the isEmpty check below, which wakes the loop again so
+    // that `while App.waitEvent() do r.recv()` loops get every message.
+    wakePending.set(false)
+    val m = queue.poll()
+    if m eq null then None
+    else
+      if !queue.isEmpty then App.awake()
+      Some(m.asInstanceOf[T])
+
+  /** Thread-safe. All queued messages, oldest first. */
+  def recvAll(): List[T] =
+    val b = List.newBuilder[T]
+    var m = recv()
+    while m.isDefined do { b += m.get; m = recv() }
+    b.result()
+
+  /** Thread-safe. Number of queued messages. */
+  def pending: Int = queue.size
+
+object Channel:
+  /** The sending end: thread-safe, can be shared freely. */
+  final class Sender[T] private[Channel] (ch: Channel[T]):
+    /** Thread-safe. See [[Channel.send]]. */
+    def send(msg: T): Unit = ch.send(msg)
+  /** The receiving end. */
+  final class Receiver[T] private[Channel] (ch: Channel[T]):
+    /** Thread-safe. See [[Channel.recv]]. */
+    def recv(): Option[T] = ch.recv()
+    def recvAll(): List[T] = ch.recvAll()
+    def pending: Int = ch.pending
+
+/** Global data reachable from anywhere by its type (Rust's
+  * `app::GlobalState`). Thread-safe (calls are serialised).
+  */
+final class GlobalState[T] private (private var value: T):
+  /** Runs `f` on the value (it may mutate it) and returns its result. */
+  def withValue[V](f: T => V): V = synchronized(f(value))
+  def get: T = synchronized(value)
+  def set(v: T): Unit = synchronized { value = v }
+
+object GlobalState:
+  private val states = mutable.HashMap.empty[Class[?], GlobalState[?]]
+  /** Creates (or replaces) the global state of type T. */
+  def apply[T](initial: T)(using ct: ClassTag[T]): GlobalState[T] =
+    val s = new GlobalState(initial)
+    states.synchronized(states(ct.runtimeClass) = s)
+    s
+  /** The global state of type T; throws if none was created. */
+  def get[T](using ct: ClassTag[T]): GlobalState[T] =
+    states.synchronized(states.get(ct.runtimeClass))
+      .getOrElse(throw java.util.NoSuchElementException(s"no GlobalState for ${ct.runtimeClass.getName}"))
+      .asInstanceOf[GlobalState[T]]
+
+extension [W <: Widget](w: W)
+  /** Makes the widget's callback send `msg` (Rust's `emit`). */
+  def emit[T](s: Channel.Sender[T], msg: T): Unit = w.setCallback(_ => s.send(msg))
+  /** Gives the widget an id for [[AppExtras.widgetFromId]] (Rust's `with_id`). */
+  def withId(id: String): W = { App.setWidgetId(w, id); w }
+
+// ----------------------------------------------------------- idle/check ----
+
+/** An idle or check callback from [[AppExtras.addIdle]] / [[AppExtras.addCheck]]. GUI thread only. */
+final class IdleHandle private[fltk] (private[fltk] val id: Long, kind: IdleHandle.Kind, f: IdleHandle => Unit):
+  private var on = true
+  def active: Boolean = on
+  /** Stops it (also fine from inside its own callback). */
+  def remove(): Unit =
+    App.checkThread()
+    if on then
+      on = false
+      kind.remove(IdleHandle.data(id))
+      IdleHandle.live.remove(id)
+  private[fltk] def fire(): Unit = if on then f(this)
+
+private[fltk] object IdleHandle:
+  final class Kind(val add: Ptr[Byte] => Unit, val remove: Ptr[Byte] => Unit)
+  val live = mutable.LongMap.empty[IdleHandle]
+  private var nextId = 1L
+  def newId(): Long = { val i = nextId; nextId += 1; i }
+  def data(id: Long): Ptr[Byte] = fromRawPtr[Byte](Intrinsics.castLongToRawPtr(id))
+  val trampoline: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (d: Ptr[Byte]) =>
+    Callbacks.guard(())(IdleHandle.live.get(d.toLong).foreach(_.fire()))
+  }
+  val Idle  = Kind(d => fl.Fl_add_idle(trampoline, d), d => fl.Fl_remove_idle(trampoline, d))
+  val Check = Kind(d => fl.Fl_add_check(trampoline, d), d => fl.Fl_remove_check(trampoline, d))
+
+/** Information about one screen (Rust's `app::Screen`). */
+final case class ScreenInfo(n: Int, x: Int, y: Int, w: Int, h: Int):
+  def workArea: (Int, Int, Int, Int) = Screen.workArea(n)
+  def dpi: (Float, Float)             = Screen.dpi(n)
+  def scale: Float                    = Screen.scale(n)
+  def setScale(f: Float): Unit        = Screen.setScale(n, f)
+
+/** Mixed into `object Screen`. */
+trait ScreenExtras:
+  private def xywh(f: (Ptr[CInt], Ptr[CInt], Ptr[CInt], Ptr[CInt]) => Unit) =
+    App.checkThread()
+    Zone { val a = alloc[CInt](4); f(a, a + 1, a + 2, a + 3); (a(0), a(1), a(2), a(3)) }
+  /** All screens. */
+  def all: IndexedSeq[ScreenInfo] =
+    App.checkThread()
+    (0 until fl.Fl_screen_count()).map { n =>
+      val (x, y, w, h) = xywh((a, b, c, d) => fl.Fl_screen_xywh(a, b, c, d, n))
+      ScreenInfo(n, x, y, w, h)
+    }
+  /** The screen containing most of the rectangle. */
+  def numInside(x: Int, y: Int, w: Int, h: Int): Int = { App.checkThread(); fl.Fl_screen_num_inside(x, y, w, h) }
+  def xywhAt(x: Int, y: Int): (Int, Int, Int, Int) = xywh((a, b, c, d) => fl.Fl_screen_xywh_at(a, b, c, d, x, y))
+  def xywhInside(x: Int, y: Int, w: Int, h: Int): (Int, Int, Int, Int) =
+    xywh((a, b, c, d) => fl.Fl_screen_xywh_inside(a, b, c, d, x, y, w, h))
+  def xywhMouse: (Int, Int, Int, Int) = xywh((a, b, c, d) => fl.Fl_screen_xywh_mouse(a, b, c, d))
+  def workAreaAt(x: Int, y: Int): (Int, Int, Int, Int) = xywh((a, b, c, d) => fl.Fl_screen_work_area_at(a, b, c, d, x, y))
+  def workAreaMouse: (Int, Int, Int, Int) = xywh((a, b, c, d) => fl.Fl_screen_work_area_mouse(a, b, c, d))
+  /** Sets FLTK's UI scale factor of screen `n`. */
+  def setScale(n: Int, f: Float): Unit = { App.checkThread(); fl.Fl_set_screen_scale(n, f) }
+  /** Size of the main screen's work area (Rust's `screen_size`). */
+  def size: (Int, Int) = { App.checkThread(); (fl.Fl_w(), fl.Fl_h()) }
+  /** Origin of the main screen's work area (Rust's `screen_coords`). */
+  def coords: (Int, Int) = { App.checkThread(); (fl.Fl_screen_x(), fl.Fl_screen_y()) }
+
+// -------------------------------------------------------- object App part ----
+
+/** Mixed into `object App`: everything here is `App.xxx`. GUI thread only,
+  * except where documented as thread-safe.
+  */
+trait AppExtras:
+  // --- channels & threads ---
+  type Channel[T]  = fltk.Channel[T]
+  type Sender[T]   = fltk.Channel.Sender[T]
+  type Receiver[T] = fltk.Channel.Receiver[T]
+  /** Thread-safe. A new channel, as (sender, receiver) (Rust's `app::channel`). */
+  def channel[T](): (Sender[T], Receiver[T]) = { val c = fltk.Channel[T](); (c.sender, c.receiver) }
+
+  /** Thread-safe. Runs `f` on the GUI thread soon (Rust's `awake_callback`).
+    * Same as [[App.execute]]: our own queue, so bursts of any size are fine
+    * (FLTK's `Fl::awake(cb, data)` ring drops entries past 1024).
+    */
+  def awakeCallback(f: => Unit): Unit = App.execute(() => f)
+
+  /** Thread-safe. Blocks the calling thread for `seconds` (Rust's `app::sleep`). */
+  def sleep(seconds: Double): Unit = Thread.sleep((seconds * 1000).toLong)
+
+  /** Processes pending events without waiting or calling callbacks that
+    * could change things (FLTK's `Fl::ready`): true if events are pending.
+    */
+  def ready(): Boolean = { App.checkThread(); fl.Fl_ready() != 0 }
+  /** Whether the OS asked the program to quit (macOS Cmd-Q, ...). */
+  def shouldProgramQuit: Boolean = { App.checkThread(); fl.Fl_should_program_quit() != 0 }
+  def programShouldQuit(on: Boolean): Unit = { App.checkThread(); fl.Fl_program_should_quit(if on then 1 else 0) }
+
+  // --- idle & check ---
+  /** Runs `f` over and over while the event loop is idle. The loop then never
+    * sleeps: remove it when done (`h.remove()`, also from inside `f`).
+    */
+  def addIdle(f: IdleHandle => Unit): IdleHandle = addHook(IdleHandle.Idle, f)
+  /** Runs `f` every time the event loop is about to wait (after handling events). */
+  def addCheck(f: IdleHandle => Unit): IdleHandle = addHook(IdleHandle.Check, f)
+  def removeIdle(h: IdleHandle): Unit  = h.remove()
+  def removeCheck(h: IdleHandle): Unit = h.remove()
+  def hasIdle(h: IdleHandle): Boolean  = { App.checkThread(); h.active }
+  def hasCheck(h: IdleHandle): Boolean = { App.checkThread(); h.active }
+  private def addHook(kind: IdleHandle.Kind, f: IdleHandle => Unit): IdleHandle =
+    App.checkThread()
+    val h = new IdleHandle(IdleHandle.newId(), kind, f)
+    IdleHandle.live(h.id) = h
+    kind.add(IdleHandle.data(h.id))
+    h
+
+  // --- global event handlers ---
+  private var handlers: Vector[Event => Boolean] = Vector.empty
+  private var handlerInstalled                   = false
+  /** Sees events no widget used (and shortcuts, custom events sent to no
+    * window). Return true if you used it. FLTK can't remove handlers: this
+    * one stays until [[removeHandler]].
+    */
+  def addHandler(f: Event => Boolean): Unit =
+    App.checkThread()
+    handlers :+= f
+    if !handlerInstalled then
+      handlerInstalled = true
+      fl.Fl_add_handler(AppExtras.globalHandler)
+  def removeHandler(f: Event => Boolean): Unit = { App.checkThread(); handlers = handlers.filterNot(_ eq f) }
+  private[fltk] def fireHandlers(e: Event): Boolean = handlers.exists(h => h(e))
+
+  /** Sends event `e` to window `w` as if it came from the OS (custom events:
+    * numbers above 30). True if some widget used it.
+    */
+  def handle(e: Event, w: WindowExt): Boolean = { App.checkThread(); fl.Fl_handle(e.code, w.raw.asInstanceOf[Ptr[Byte]]) != 0 }
+  /** [[handle]] to the first window; false if there's none (Rust's `handle_main`). */
+  def handleMain(e: Event): Boolean = Windows.first.exists(handle(e, _))
+
+  // --- event extras (Rust's app::event_*) ---
+  def eventInsideWidget(w: Widget): Boolean = App.eventInside(w.x, w.y, w.w, w.h)
+  def setBelowmouse(w: Widget): Unit = { App.checkThread(); fl.Fl_set_belowmouse(w.widgetPtr) }
+  /** The mouse position on the screen, right now. */
+  def getMouse: (Int, Int) = { App.checkThread(); Zone { val a = alloc[CInt](2); fl.Fl_get_mouse(a, a + 1); (a(0), a(1)) } }
+  /** In a key handler: Some(number of chars to delete before inserting the
+    * event text) if the key is text input (Fl::compose), else None.
+    */
+  def compose(): Option[Int] = { App.checkThread(); Zone { val d = alloc[CInt](1); if fl.Fl_compose(d) != 0 then Some(d(0)) else None } }
+  def composeReset(): Unit = { App.checkThread(); fl.Fl_compose_reset() }
+  /** Starts a drag-and-drop of the selection (from a push/drag handler). */
+  def dnd(): Unit = { App.checkThread(); val _ = fl.Fl_dnd() }
+
+  // --- clipboard ---
+  /** Puts `text` on the system clipboard. */
+  def copy(text: String): Unit = copyTo(text, 1)
+  /** Puts `text` in the selection buffer (X11 primary selection; elsewhere an internal buffer). */
+  def copy2(text: String): Unit = copyTo(text, 0)
+  private def copyTo(text: String, dest: Int): Unit =
+    App.checkThread()
+    Zone { val c = toCString(text); fl.Fl_copy(c, string.strlen(c).toInt, dest) }
+  /** Pastes the clipboard's text into `w`: `w` gets an `Event.Paste` with
+    * the text in [[eventText]] (inputs insert it themselves). May be async.
+    */
+  def paste(w: Widget): Unit = { App.checkThread(); fl.Fl_paste_text(w.widgetPtr, 1) }
+  /** [[paste]] from the selection buffer. */
+  def paste2(w: Widget): Unit = { App.checkThread(); fl.Fl_paste_text(w.widgetPtr, 0) }
+  def pasteImage(w: Widget): Unit = { App.checkThread(); fl.Fl_paste_image(w.widgetPtr, 1) }
+  /** Whether the clipboard has text (`image = false`) or an image. */
+  def clipboardContains(image: Boolean = false): Boolean =
+    App.checkThread(); Zone(fl.Fl_clipboard_contains(toCString(if image then "image" else "text/plain")) != 0)
+
+  // --- windows ---
+  /** All shown top-level windows. */
+  def windows: List[WindowExt] = Windows.all
+  def firstWindow: Option[WindowExt] = Windows.first
+  def nextWindow(w: WindowExt): Option[WindowExt] =
+    App.checkThread(); Widget.fromRawWindow(fl.Fl_next_window(w.raw.asInstanceOf[Ptr[Byte]]))
+  /** The top modal window, if any. */
+  def modal: Option[WindowExt] = { App.checkThread(); Widget.fromRawWindow(fl.Fl_modal()) }
+
+  // --- screens (also see `Screen`) ---
+  def screenCount: Int = Screen.count
+  def screenNum(x: Int, y: Int): Int = Screen.num(x, y)
+  /** (x, y, w, h) of screen `n`. */
+  def screenXywh(n: Int): (Int, Int, Int, Int) = Screen.bounds(n)
+  def screenWorkArea(n: Int): (Int, Int, Int, Int) = Screen.workArea(n)
+  def screenDpi(n: Int): (Float, Float) = Screen.dpi(n)
+  def screenScale(n: Int): Float = Screen.scale(n)
+  def setScreenScale(n: Int, f: Float): Unit = Screen.setScale(n, f)
+  def screenSize: (Int, Int) = Screen.size
+  def screenCoords: (Int, Int) = Screen.coords
+
+  // --- looks (Rust's names) ---
+  def background(r: Int, g: Int, b: Int): Unit  = App.setBackground(r, g, b)
+  def background2(r: Int, g: Int, b: Int): Unit = App.setBackground2(r, g, b)
+  def foreground(r: Int, g: Int, b: Int): Unit  = App.setForeground(r, g, b)
+  def setBackgroundColor(r: Int, g: Int, b: Int): Unit  = App.setBackground(r, g, b)
+  def setBackground2Color(r: Int, g: Int, b: Int): Unit = App.setBackground2(r, g, b)
+  def setForegroundColor(r: Int, g: Int, b: Int): Unit  = App.setForeground(r, g, b)
+  /** Default selection color. */
+  def setSelectionColor(r: Int, g: Int, b: Int): Unit =
+    App.checkThread(); fl.Fl_selection_color(r.toUByte, g.toUByte, b.toUByte)
+  /** Color of inactive widgets. */
+  def setInactiveColor(r: Int, g: Int, b: Int): Unit =
+    App.checkThread(); fl.Fl_inactive_color(r.toUByte, g.toUByte, b.toUByte)
+  /** Changes colormap entry `c`. */
+  def setColor(c: Color, r: Int, g: Int, b: Int): Unit = { App.checkThread(); fl.Fl_set_color(c.code.toUInt, r.toUByte, g.toUByte, b.toUByte) }
+  def setColorWithAlpha(c: Color, r: Int, g: Int, b: Int, a: Int): Unit =
+    App.checkThread(); fl.Fl_set_color_with_alpha(c.code.toUInt, r.toUByte, g.toUByte, b.toUByte, a.toUByte)
+  /** Takes the colors from the system (X resources, Windows/macOS settings). */
+  def getSystemColors(): Unit = { App.checkThread(); fl.Fl_get_system_colors() }
+  def reloadScheme(): Boolean = { App.checkThread(); fl.Fl_reload_scheme() != 0 }
+  def setVisibleFocus(on: Boolean): Unit = App.visibleFocus = on
+  /** Default width of scrollbars. */
+  def scrollbarSize: Int = { App.checkThread(); fl.Fl_scrollbar_size() }
+  def setScrollbarSize(px: Int): Unit = { App.checkThread(); fl.Fl_set_scrollbar_size(px) }
+  def menuLinespacing: Int = { App.checkThread(); fl.Fl_menu_linespacing() }
+  def setMenuLinespacing(px: Int): Unit = { App.checkThread(); fl.Fl_set_menu_linespacing(px) }
+  /** Makes box type `old` draw like `newType` everywhere (Rust's `set_frame_type2`). */
+  def setFrameType2(old: BoxType, newType: BoxType): Unit = { App.checkThread(); fl.Fl_set_box_type(old.code, newType.code) }
+  def frameBorderRadiusMax: Int = { App.checkThread(); fl.Fl_box_border_radius_max() }
+  /** Max corner radius of the rounded box types. */
+  def setFrameBorderRadiusMax(px: Int): Unit = { App.checkThread(); fl.Fl_set_box_border_radius_max(px) }
+  def frameShadowWidth: Int = { App.checkThread(); fl.Fl_box_shadow_width() }
+  def setFrameShadowWidth(px: Int): Unit = { App.checkThread(); fl.Fl_set_box_shadow_width(px) }
+  def contrastLevel: Int = { App.checkThread(); fl.Fl_contrast_level() }
+  def setContrastLevel(level: Int): Unit = { App.checkThread(); fl.Fl_set_contrast_level(level) }
+
+  // --- fonts ---
+  private var currentFont = 0
+  /** Makes `f` the default font (of labels and texts that use font 0), the
+    * way Rust's `app::set_font` does: font 0 takes `f`'s face, `f`'s slot
+    * takes the old one.
+    */
+  def setFont(f: Font): Unit =
+    App.checkThread()
+    val old = currentFont
+    fl.Fl_set_font(15, old)
+    fl.Fl_set_font(0, f.code)
+    fl.Fl_set_font(f.code, old)
+    currentFont = f.code
+  /** Default size of labels and texts (FLTK's FL_NORMAL_SIZE). */
+  def fontSize: Int = { App.checkThread(); fl.Fl_font_size() }
+  def setFontSize(px: Int): Unit = { App.checkThread(); fl.Fl_set_font_size(px) }
+  /** Loads the system's fonts into FLTK's table (all of them for "", or the
+    * X11 pattern); returns the number of fonts in the table.
+    */
+  def setFonts(pattern: String = ""): Int =
+    App.checkThread(); if pattern.isEmpty then fl.Fl_set_fonts(null) else Zone(fl.Fl_set_fonts(toCString(pattern)))
+  def loadSystemFonts(): Int = setFonts()
+  /** Names of the fonts in FLTK's table, by index. */
+  def fonts: IndexedSeq[String] = Font.all
+  def fontCount: Int = Font.count
+  def fontName(index: Int): Option[String] = fonts.lift(index)
+  def fontIndex(name: String): Option[Int] = fonts.indexOf(name) match
+    case -1 => None
+    case i  => Some(i)
+  /** FLTK's internal name of font `f` (`Fl::get_font`). */
+  def getFont(f: Font): String = { App.checkThread(); val c = fl.Fl_get_font(f.code); if c == null then "" else fromCString(c) }
+  def getFontName(f: Font): String = f.fontName
+  /** Sizes font `f` exists in; a single 0 means any size (scalable). */
+  def getFontSizes(f: Font): IndexedSeq[Int] =
+    App.checkThread()
+    Zone {
+      val pp = alloc[Ptr[CInt]](1)
+      val n  = fl.Fl_get_font_sizes(f.code, pp)
+      val a  = !pp
+      if a == null then IndexedSeq.empty else (0 until n).map(i => a(i))
+    }
+  /** Makes a font file usable by FLTK (by its family name). True if loaded. */
+  def loadFont(path: String): Boolean = { App.checkThread(); Zone(fl.Fl_load_font(toCString(path))) > 0 }
+  def unloadFont(path: String): Unit = { App.checkThread(); Zone(fl.Fl_unload_font(toCString(path))) }
+
+  // --- widget ids (Rust's with_id / widget_from_id) ---
+  private val ids = mutable.HashMap.empty[String, Widget]
+  private[fltk] def setWidgetId(w: Widget, id: String): Unit =
+    w.check()
+    ids(id) = w
+    w.onDelete(() => if ids.get(id).contains(w) then ids.remove(id))
+  /** The live widget given `id` with `withId`, if it is a `T`. */
+  def widgetFromId[T <: Widget](id: String)(using ct: ClassTag[T]): Option[T] =
+    App.checkThread()
+    ids.get(id).filter(w => !w.isDeleted && ct.runtimeClass.isInstance(w)).map(_.asInstanceOf[T])
+
+private[fltk] object AppExtras:
+  val globalHandler: CFuncPtr1[CInt, CInt] = CFuncPtr1.fromScalaFunction { (e: CInt) =>
+    Callbacks.guard(0)(if App.fireHandlers(Event(e)) then 1 else 0)
+  }
+
+/** A malloc'd, NUL-terminated UTF-8 copy of `s`, for C APIs that keep the
+  * pointer (the caller owns it: `stdlib.free` it, or keep it for good).
+  */
+private[fltk] def mallocCString(s: String): CString =
+  val bytes = s.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+  val c     = scala.scalanative.libc.stdlib.malloc(bytes.length + 1).asInstanceOf[CString]
+  var i     = 0
+  while i < bytes.length do { c(i) = bytes(i); i += 1 }
+  c(bytes.length) = 0.toByte
+  c

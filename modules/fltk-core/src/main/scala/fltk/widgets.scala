@@ -44,37 +44,37 @@ final class Button private[fltk] (r: Raw, created: Boolean) extends Widget(r, fl
 object Button extends WidgetCompanion[Button](fltk.ops.Fl_Button, new Button(_, true))
 
 /** FLTK's `Fl_Check_Button`. */
-final class CheckButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Check_Button, created), ButtonExt:
+final class CheckButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Check_Button, created), ButtonExt, CheckButtonMethods:
   private[fltk] def buttonOps = fltk.ops.Fl_Check_Button
 object CheckButton extends WidgetCompanion[CheckButton](fltk.ops.Fl_Check_Button, new CheckButton(_, true))
 
 /** FLTK's `Fl_Radio_Button`. */
-final class RadioButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Radio_Button, created), ButtonExt:
+final class RadioButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Radio_Button, created), ButtonExt, RadioButtonMethods:
   private[fltk] def buttonOps = fltk.ops.Fl_Radio_Button
 object RadioButton extends WidgetCompanion[RadioButton](fltk.ops.Fl_Radio_Button, new RadioButton(_, true))
 
 /** FLTK's `Fl_Toggle_Button`. */
-final class ToggleButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Toggle_Button, created), ButtonExt:
+final class ToggleButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Toggle_Button, created), ButtonExt, ToggleButtonMethods:
   private[fltk] def buttonOps = fltk.ops.Fl_Toggle_Button
 object ToggleButton extends WidgetCompanion[ToggleButton](fltk.ops.Fl_Toggle_Button, new ToggleButton(_, true))
 
 /** FLTK's `Fl_Round_Button`. */
-final class RoundButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Round_Button, created), ButtonExt:
+final class RoundButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Round_Button, created), ButtonExt, RoundButtonMethods:
   private[fltk] def buttonOps = fltk.ops.Fl_Round_Button
 object RoundButton extends WidgetCompanion[RoundButton](fltk.ops.Fl_Round_Button, new RoundButton(_, true))
 
 /** FLTK's `Fl_Radio_Round_Button`. */
-final class RadioRoundButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Radio_Round_Button, created), ButtonExt:
+final class RadioRoundButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Radio_Round_Button, created), ButtonExt, RadioRoundButtonMethods:
   private[fltk] def buttonOps = fltk.ops.Fl_Radio_Round_Button
 object RadioRoundButton extends WidgetCompanion[RadioRoundButton](fltk.ops.Fl_Radio_Round_Button, new RadioRoundButton(_, true))
 
 /** FLTK's `Fl_Radio_Light_Button`. */
-final class RadioLightButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Radio_Light_Button, created), ButtonExt:
+final class RadioLightButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Radio_Light_Button, created), ButtonExt, RadioLightButtonMethods:
   private[fltk] def buttonOps = fltk.ops.Fl_Radio_Light_Button
 object RadioLightButton extends WidgetCompanion[RadioLightButton](fltk.ops.Fl_Radio_Light_Button, new RadioLightButton(_, true))
 
 /** FLTK's `Fl_Light_Button`. */
-final class LightButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Light_Button, created), ButtonExt:
+final class LightButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Light_Button, created), ButtonExt, LightButtonMethods:
   private[fltk] def buttonOps = fltk.ops.Fl_Light_Button
 object LightButton extends WidgetCompanion[LightButton](fltk.ops.Fl_Light_Button, new LightButton(_, true))
 
@@ -89,7 +89,7 @@ final class ReturnButton private[fltk] (r: Raw, created: Boolean) extends Widget
 object ReturnButton extends WidgetCompanion[ReturnButton](fltk.ops.Fl_Return_Button, new ReturnButton(_, true))
 
 /** FLTK's `Fl_Shortcut_Button`. */
-final class ShortcutButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Shortcut_Button, created), ButtonExt:
+final class ShortcutButton private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Shortcut_Button, created), ButtonExt, ShortcutButtonMethods:
   private[fltk] def buttonOps = fltk.ops.Fl_Shortcut_Button
 object ShortcutButton extends WidgetCompanion[ShortcutButton](fltk.ops.Fl_Shortcut_Button, new ShortcutButton(_, true))
 
@@ -104,42 +104,42 @@ final class OverlayGroup private[fltk] (r: Raw, created: Boolean) extends Widget
 object OverlayGroup extends WidgetCompanion[OverlayGroup](fltk.ops.Fl_Overlay_Group, new OverlayGroup(_, true))
 
 /** FLTK's `Fl_Pack`. */
-final class Pack private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Pack, created), GroupExt:
+final class Pack private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Pack, created), GroupExt, PackMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Pack
 object Pack extends WidgetCompanion[Pack](fltk.ops.Fl_Pack, new Pack(_, true))
 
 /** FLTK's `Fl_Scroll`. */
-final class Scroll private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Scroll, created), GroupExt:
+final class Scroll private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Scroll, created), GroupExt, ScrollMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Scroll
 object Scroll extends WidgetCompanion[Scroll](fltk.ops.Fl_Scroll, new Scroll(_, true))
 
 /** FLTK's `Fl_Tabs`. */
-final class Tabs private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Tabs, created), GroupExt:
+final class Tabs private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Tabs, created), GroupExt, TabsMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Tabs
 object Tabs extends WidgetCompanion[Tabs](fltk.ops.Fl_Tabs, new Tabs(_, true))
 
 /** FLTK's `Fl_Tile`. */
-final class Tile private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Tile, created), GroupExt:
+final class Tile private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Tile, created), GroupExt, TileMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Tile
 object Tile extends WidgetCompanion[Tile](fltk.ops.Fl_Tile, new Tile(_, true))
 
 /** FLTK's `Fl_Wizard`. */
-final class Wizard private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Wizard, created), GroupExt:
+final class Wizard private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Wizard, created), GroupExt, WizardMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Wizard
 object Wizard extends WidgetCompanion[Wizard](fltk.ops.Fl_Wizard, new Wizard(_, true))
 
 /** FLTK's `Fl_Color_Chooser`. */
-final class ColorChooser private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Color_Chooser, created), GroupExt:
+final class ColorChooser private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Color_Chooser, created), GroupExt, ColorChooserMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Color_Chooser
 object ColorChooser extends WidgetCompanion[ColorChooser](fltk.ops.Fl_Color_Chooser, new ColorChooser(_, true))
 
 /** FLTK's `Fl_Flex`. */
-final class Flex private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Flex, created), GroupExt:
+final class Flex private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Flex, created), GroupExt, FlexMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Flex
-object Flex extends WidgetCompanion[Flex](fltk.ops.Fl_Flex, new Flex(_, true))
+object Flex extends WidgetCompanion[Flex](fltk.ops.Fl_Flex, new Flex(_, true)), FlexStatics
 
 /** FLTK's `Fl_Grid`. */
-final class Grid private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Grid, created), GroupExt:
+final class Grid private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Grid, created), GroupExt, GridMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Grid
 object Grid extends WidgetCompanion[Grid](fltk.ops.Fl_Grid, new Grid(_, true))
 
@@ -169,7 +169,7 @@ final class SecretInput private[fltk] (r: Raw, created: Boolean) extends Widget(
 object SecretInput extends WidgetCompanion[SecretInput](fltk.ops.Fl_Secret_Input, new SecretInput(_, true))
 
 /** FLTK's `Fl_File_Input`. */
-final class FileInput private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_File_Input, created), InputExt:
+final class FileInput private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_File_Input, created), InputExt, FileInputMethods:
   private[fltk] def inputOps = fltk.ops.Fl_File_Input
 object FileInput extends WidgetCompanion[FileInput](fltk.ops.Fl_File_Input, new FileInput(_, true))
 
@@ -204,7 +204,7 @@ final class SysMenuBar private[fltk] (r: Raw, created: Boolean) extends Widget(r
 object SysMenuBar extends WidgetCompanion[SysMenuBar](fltk.ops.Fl_Sys_Menu_Bar, new SysMenuBar(_, true)), SysMenuBarStatics
 
 /** FLTK's `Fl_Spinner`. */
-final class Spinner private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Spinner, created)
+final class Spinner private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Spinner, created), SpinnerMethods
 object Spinner extends WidgetCompanion[Spinner](fltk.ops.Fl_Spinner, new Spinner(_, true))
 
 /** FLTK's `Fl_Clock`. */
@@ -212,11 +212,11 @@ final class Clock private[fltk] (r: Raw, created: Boolean) extends Widget(r, flt
 object Clock extends WidgetCompanion[Clock](fltk.ops.Fl_Clock, new Clock(_, true))
 
 /** FLTK's `Fl_Chart`. */
-final class Chart private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Chart, created)
+final class Chart private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Chart, created), ChartMethods
 object Chart extends WidgetCompanion[Chart](fltk.ops.Fl_Chart, new Chart(_, true))
 
 /** FLTK's `Fl_Progress`. */
-final class Progress private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Progress, created)
+final class Progress private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Progress, created), ProgressMethods
 object Progress extends WidgetCompanion[Progress](fltk.ops.Fl_Progress, new Progress(_, true))
 
 /** FLTK's `Fl_Help_View`. */
@@ -224,7 +224,7 @@ final class HelpView private[fltk] (r: Raw, created: Boolean) extends Widget(r, 
 object HelpView extends WidgetCompanion[HelpView](fltk.ops.Fl_Help_View, new HelpView(_, true))
 
 /** FLTK's `Fl_Input_Choice`. */
-final class InputChoice private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Input_Choice, created)
+final class InputChoice private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Input_Choice, created), InputChoiceMethods
 object InputChoice extends WidgetCompanion[InputChoice](fltk.ops.Fl_Input_Choice, new InputChoice(_, true))
 
 /** FLTK's `Fl_Table`. */
@@ -264,12 +264,12 @@ final class Tree private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk
 object Tree extends WidgetCompanion[Tree](fltk.ops.Fl_Tree, new Tree(_, true))
 
 /** FLTK's `Fl_Slider`. */
-final class Slider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Slider, created), ValuatorExt:
+final class Slider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Slider, created), ValuatorExt, SliderMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Slider
 object Slider extends WidgetCompanion[Slider](fltk.ops.Fl_Slider, new Slider(_, true))
 
 /** FLTK's `Fl_Nice_Slider`. */
-final class NiceSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Nice_Slider, created), ValuatorExt:
+final class NiceSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Nice_Slider, created), ValuatorExt, NiceSliderMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Nice_Slider
 object NiceSlider extends WidgetCompanion[NiceSlider](fltk.ops.Fl_Nice_Slider, new NiceSlider(_, true))
 
@@ -284,12 +284,12 @@ final class SimpleCounter private[fltk] (r: Raw, created: Boolean) extends Widge
 object SimpleCounter extends WidgetCompanion[SimpleCounter](fltk.ops.Fl_Simple_Counter, new SimpleCounter(_, true))
 
 /** FLTK's `Fl_Dial`. */
-final class Dial private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Dial, created), ValuatorExt:
+final class Dial private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Dial, created), ValuatorExt, DialMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Dial
 object Dial extends WidgetCompanion[Dial](fltk.ops.Fl_Dial, new Dial(_, true))
 
 /** FLTK's `Fl_Line_Dial`. */
-final class LineDial private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Line_Dial, created), ValuatorExt:
+final class LineDial private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Line_Dial, created), ValuatorExt, LineDialMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Line_Dial
 object LineDial extends WidgetCompanion[LineDial](fltk.ops.Fl_Line_Dial, new LineDial(_, true))
 
@@ -299,12 +299,12 @@ final class Roller private[fltk] (r: Raw, created: Boolean) extends Widget(r, fl
 object Roller extends WidgetCompanion[Roller](fltk.ops.Fl_Roller, new Roller(_, true))
 
 /** FLTK's `Fl_Scrollbar`. */
-final class Scrollbar private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Scrollbar, created), ValuatorExt:
+final class Scrollbar private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Scrollbar, created), ValuatorExt, ScrollbarMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Scrollbar
 object Scrollbar extends WidgetCompanion[Scrollbar](fltk.ops.Fl_Scrollbar, new Scrollbar(_, true))
 
 /** FLTK's `Fl_Value_Slider`. */
-final class ValueSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Value_Slider, created), ValuatorExt:
+final class ValueSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Value_Slider, created), ValuatorExt, ValueSliderMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Value_Slider
 object ValueSlider extends WidgetCompanion[ValueSlider](fltk.ops.Fl_Value_Slider, new ValueSlider(_, true))
 
@@ -314,42 +314,42 @@ final class Adjuster private[fltk] (r: Raw, created: Boolean) extends Widget(r, 
 object Adjuster extends WidgetCompanion[Adjuster](fltk.ops.Fl_Adjuster, new Adjuster(_, true))
 
 /** FLTK's `Fl_Value_Input`. */
-final class ValueInput private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Value_Input, created), ValuatorExt:
+final class ValueInput private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Value_Input, created), ValuatorExt, ValueInputMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Value_Input
 object ValueInput extends WidgetCompanion[ValueInput](fltk.ops.Fl_Value_Input, new ValueInput(_, true))
 
 /** FLTK's `Fl_Value_Output`. */
-final class ValueOutput private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Value_Output, created), ValuatorExt:
+final class ValueOutput private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Value_Output, created), ValuatorExt, ValueOutputMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Value_Output
 object ValueOutput extends WidgetCompanion[ValueOutput](fltk.ops.Fl_Value_Output, new ValueOutput(_, true))
 
 /** FLTK's `Fl_Fill_Slider`. */
-final class FillSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Fill_Slider, created), ValuatorExt:
+final class FillSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Fill_Slider, created), ValuatorExt, FillSliderMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Fill_Slider
 object FillSlider extends WidgetCompanion[FillSlider](fltk.ops.Fl_Fill_Slider, new FillSlider(_, true))
 
 /** FLTK's `Fl_Fill_Dial`. */
-final class FillDial private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Fill_Dial, created), ValuatorExt:
+final class FillDial private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Fill_Dial, created), ValuatorExt, FillDialMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Fill_Dial
 object FillDial extends WidgetCompanion[FillDial](fltk.ops.Fl_Fill_Dial, new FillDial(_, true))
 
 /** FLTK's `Fl_Hor_Slider`. */
-final class HorSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Hor_Slider, created), ValuatorExt:
+final class HorSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Hor_Slider, created), ValuatorExt, HorSliderMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Hor_Slider
 object HorSlider extends WidgetCompanion[HorSlider](fltk.ops.Fl_Hor_Slider, new HorSlider(_, true))
 
 /** FLTK's `Fl_Hor_Fill_Slider`. */
-final class HorFillSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Hor_Fill_Slider, created), ValuatorExt:
+final class HorFillSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Hor_Fill_Slider, created), ValuatorExt, HorFillSliderMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Hor_Fill_Slider
 object HorFillSlider extends WidgetCompanion[HorFillSlider](fltk.ops.Fl_Hor_Fill_Slider, new HorFillSlider(_, true))
 
 /** FLTK's `Fl_Hor_Nice_Slider`. */
-final class HorNiceSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Hor_Nice_Slider, created), ValuatorExt:
+final class HorNiceSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Hor_Nice_Slider, created), ValuatorExt, HorNiceSliderMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Hor_Nice_Slider
 object HorNiceSlider extends WidgetCompanion[HorNiceSlider](fltk.ops.Fl_Hor_Nice_Slider, new HorNiceSlider(_, true))
 
 /** FLTK's `Fl_Hor_Value_Slider`. */
-final class HorValueSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Hor_Value_Slider, created), ValuatorExt:
+final class HorValueSlider private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Hor_Value_Slider, created), ValuatorExt, HorValueSliderMethods:
   private[fltk] def valuatorOps = fltk.ops.Fl_Hor_Value_Slider
 object HorValueSlider extends WidgetCompanion[HorValueSlider](fltk.ops.Fl_Hor_Value_Slider, new HorValueSlider(_, true))
 

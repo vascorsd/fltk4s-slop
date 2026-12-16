@@ -1,0 +1,84 @@
+package sevenguis
+
+import fltk.*
+
+/** 7GUIs task 4, Timer (go-fltk examples/7GUIs/timer, MIT): a ticker thread
+  * updates a progress bar through `App.awakeCallback`; a slider sets the
+  * duration. (go-fltk calls `fltk.Lock()` first; here App's awake queue
+  * needs no lock, and calling `Fl_lock` on the GUI thread would starve
+  * worker threads.)
+  */
+object Timer extends harness.Example:
+  def source = "go-fltk/examples/7GUIs/timer/main.go"
+
+  val Height = 25; val Padding = 10; val Width = 180; val LabelWidth = 110
+  val DurationDefault = 15.0; val DurationMaximum = 30.0
+
+  @volatile private var startTime = System.nanoTime()
+  @volatile private var stop      = false
+  private var elapsed: Progress   = null
+  private var elapsedLabel: Frame = null
+  private var slider: Slider      = null
+  private var resetBtn: Button    = null
+  private var ticks               = 0
+
+  def run(): Unit =
+    App.setScheme(Scheme.Gtk)
+    val win = Window(LabelWidth + Width + Padding * 2, Height * 4 + Padding * 5, "Timer")
+    val col = Flex(Padding, Padding, win.w - Padding * 2, win.h - Padding * 2).column()
+    col.setPad(Padding)
+
+    var row = Flex(0, 0, 0, 0).row()
+    var label = Frame(0, 0, 0, 0, "Elapsed Time:").withAlign(Align.Inside | Align.Left)
+    row.fixed(label, LabelWidth)
+    elapsed = Progress(0, 0, 0, 0)
+    elapsed.selectionColor = Color.Blue
+    elapsed.maximum = DurationDefault
+    row.end()
+
+    elapsedLabel = Frame(0, 0, 0, 0, "0.0s").withAlign(Align.Inside | Align.Left)
+
+    row = Flex(0, 0, 0, 0).row()
+    label = Frame(0, 0, 0, 0, "Duration:").withAlign(Align.Inside | Align.Left)
+    row.fixed(label, LabelWidth)
+    slider = Slider(0, 0, 0, 0).withType(SliderType.Horizontal.code)
+    slider.value = DurationDefault
+    slider.maximum = DurationMaximum
+    slider.setCallback(s => elapsed.maximum = s.value)
+    row.end()
+
+    resetBtn = Button(0, 0, 0, 0, "Reset")
+    resetBtn.setCallback { _ => startTime = System.nanoTime(); elapsed.value = 0.0 }
+
+    val ticker = Thread { () =>
+      while !stop do
+        Thread.sleep(100)
+        val t = System.nanoTime()
+        App.awakeCallback {
+          if slider.value - elapsed.value >= 0 then
+            val d = (t - startTime) / 1e9
+            elapsed.value = d
+            elapsedLabel.label = f"$d%.1fs"
+            ticks += 1
+        }
+    }
+    ticker.setDaemon(true)
+    ticker.start()
+
+    col.end()
+    win.end()
+    win.show()
+    App.run()
+    stop = true
+
+  override def selfTest(): Unit =
+    slider.value = 0.6
+    slider.doCallback()
+    assert(math.abs(elapsed.maximum - 0.6) < 1e-6, s"max ${elapsed.maximum}") // Fl_Progress stores floats
+    resetBtn.doCallback()
+
+  // Reset ran ~0.7s ago with a 0.6s duration: the bar filled up and stopped.
+  override def finalCheck(): Unit =
+    assert(ticks >= 3, s"only $ticks ticks arrived")
+    assert(elapsed.value >= 0.6 && elapsed.value < 0.9, s"elapsed ${elapsed.value}")
+    assert(elapsedLabel.label.endsWith("s"), elapsedLabel.label)
