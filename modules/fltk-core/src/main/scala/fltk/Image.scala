@@ -186,7 +186,7 @@ enum RgbScaling(val code: Int):
 object RgbScaling:
   def fromCode(c: Int): RgbScaling = if c == 1 then Bilinear else Nearest
 
-/** Companion helper for image types; their loaders live in Images.scala. */
+/** Companion helper for image types; their loaders live in ImageTypes.scala. */
 abstract class ImageCompanion[I <: Image](private[fltk] val ops: ImageOps, private[fltk] val wrap: (Raw, Boolean) => I):
   /** Takes ownership of an image pointer known to be of this type. */
   def unsafeFromRaw(r: Raw): I = { App.checkThread(); wrap(r, true) }

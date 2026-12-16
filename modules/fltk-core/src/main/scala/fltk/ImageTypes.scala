@@ -173,8 +173,11 @@ trait TiledImageStatics:
     */
   def apply(img: Image, w: Int = 0, h: Int = 0): TiledImage =
     App.checkThread()
-    val r = si.Fl_Tiled_Image_new(img.imagePtr, w, h)
-    TiledImage.loaded(r.asInstanceOf[Raw], s"tiled $img")
+    val r = si.Fl_Tiled_Image_new(img.imagePtr, w, h).asInstanceOf[Raw]
+    // Not `loaded`: a tiled image has depth 0, so FLTK's fail() always
+    // reports ERR_NO_IMAGE (as for bitmaps).
+    if r == null then throw ImageLoadException(s"cannot tile $img")
+    TiledImage.unsafeFromRaw(r)
 
 // -------------------------------------------------------------- RGB images --
 

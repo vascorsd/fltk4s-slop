@@ -249,6 +249,7 @@ object Draw:
   /** Shows `pixels` (RGBA, `w * h * 4` bytes for the widget's current size)
     * as the widget's content, scaled to it (Rust's `draw_rgba`). Copied now:
     * later changes to the array don't show, see the [[PixelBuffer]] overload.
+    * This is the widget's draw hook: it replaces any `widget.draw { ... }`.
     */
   def drawRgba(widget: Widget, pixels: Array[Byte]): Unit = framebuffer(widget, pixels, ColorDepth.Rgba8)
   def drawRgb(widget: Widget, pixels: Array[Byte]): Unit  = framebuffer(widget, pixels, ColorDepth.Rgb8)
@@ -306,6 +307,11 @@ object Draw:
     // would return one allocated with new[], to be freed with C++ delete[].)
     val out = new Array[Byte](w * h * (if alpha != 0 then 4 else 3))
     val r   = d.Fl_read_image(out.at(0).asInstanceOf[Ptr[CUnsignedChar]], x, y, w, h, alpha)
+    // FLTK only fills in `alpha` when it converts from RGB; a platform read
+    // that is already RGBA (macOS image surfaces) keeps its own alpha (0).
+    if r != null && alpha != 0 then
+      var i = 3
+      while i < out.length do { out(i) = alpha.toByte; i += 4 }
     Option.when(r != null)(out)
   /** [[readImage]] as an owned RGB image. */
   def captureImage(x: Int, y: Int, w: Int, h: Int): Option[RgbImage] =
