@@ -1,9 +1,10 @@
 package fltk
 
 import scala.scalanative.unsafe.*
+import scala.scalanative.unsigned.*
 
 import fltk.ops.{ImageOps, Raw}
-import fltk.sys.Fl_Image
+import fltk.sys.{Fl_Image, Fl_Pixmap, image as sysImage}
 
 final class ImageClosedException(what: String) extends IllegalStateException(s"$what was already closed")
 final class ImageLoadException(what: String) extends RuntimeException(what)
@@ -20,6 +21,8 @@ final class ImageLoadException(what: String) extends RuntimeException(what)
 abstract class Image private[fltk] (ptr0: Raw, private[fltk] val ops: ImageOps, val owned: Boolean) extends AutoCloseable:
   App.checkThread()
   private var closed = false
+  /** Run (newest first) by `close()` just before an owned image is freed. */
+  private[fltk] var closeHooks: List[() => Unit] = Nil
 
   final def isClosed: Boolean = closed
   private[fltk] final def check(): Unit =
@@ -33,6 +36,10 @@ abstract class Image private[fltk] (ptr0: Raw, private[fltk] val ops: ImageOps, 
   final def close(): Unit =
     App.checkThread()
     if !closed then
+      if owned then
+        val hs = closeHooks
+        closeHooks = Nil
+        hs.foreach(_())
       closed = true
       if owned then ops.delete(ptr0)
 
@@ -56,11 +63,72 @@ abstract class Image private[fltk] (ptr0: Raw, private[fltk] val ops: ImageOps, 
   final def draw(x: Int, y: Int, w: Int, h: Int): Unit = ops.draw(p, x, y, w, h)
   /** Draws the part starting at (cx, cy) of the image. */
   final def drawExt(x: Int, y: Int, w: Int, h: Int, cx: Int, cy: Int): Unit = ops.draw_ext(p, x, y, w, h, cx, cy)
-  /** Changes the displayed size, keeping the data. */
+  /** Changes the displayed size, keeping the data (sizes below 1 count as 1).
+    * `proportional` keeps the aspect ratio; `canExpand` allows growing past
+    * the data size.
+    *
+    * Copying a scaled image (which `widget.image = ...` does) resamples it to
+    * the displayed size, losing HiDPI detail: to show a large image smaller,
+    * set it first and scale the widget's copy (`widget.image.foreach(_.scale(...))`).
+    */
   final def scale(width: Int, height: Int, proportional: Boolean, canExpand: Boolean): Unit =
-    ops.scale(p, width, height, if proportional then 1 else 0, if canExpand then 1 else 0)
+    ops.scale(p, math.max(1, width), math.max(1, height), if proportional then 1 else 0, if canExpand then 1 else 0)
   /** Makes it look inactive (greyed out), in place. */
   final def inactive(): Unit = ops.inactive(p)
+  /** Blends every pixel with `c`: `weight` 1 keeps the image, 0 gives plain `c`. In place. */
+  final def colorAverage(c: Color, weight: Float): Unit =
+    sysImage.Fl_Image_color_average(imagePtr, c.code.toUInt, weight)
+  /** Converts it to grayscale, in place. */
+  final def desaturate(): Unit = sysImage.Fl_Image_desaturate(imagePtr)
+  /** Drops FLTK's cached screen copy (texture), e.g. after changing the pixels
+    * of an [[RgbImage]] made from a [[PixelBuffer]].
+    */
+  final def uncache(): Unit = sysImage.Fl_Image_uncache(imagePtr)
+
+  /** A copy of the pixel data: `dataW * dataH * depth` bytes, rows top to
+    * bottom, no padding (depth 1 gray, 2 gray+alpha, 3 RGB, 4 RGBA).
+    *
+    * Works for RGB-type images (PNG, JPEG, BMP, SVG, ...; an SVG is rasterized
+    * first) and pixmaps (GIF, XPM: converted to RGBA). Bitmaps (XBM) have no
+    * such data: UnsupportedOperationException.
+    */
+  final def toRgbData: Array[Byte] =
+    if isPixmapType then Image.withPixmapRgb(this)(_.toRgbData)
+    else
+      val q = p
+      this match
+        case s: SvgImage => sysImage.Fl_SVG_Image_normalize(q.asInstanceOf[Ptr[fltk.sys.Fl_SVG_Image]])
+        case _           => ()
+      val (dw, dh, dd) = (ops.data_w(q), ops.data_h(q), ops.d(q))
+      val lines        = ops.data(q)
+      if ops.count(q) != 1 || dd < 1 || dd > 4 || lines == null || lines(0) == null then
+        throw UnsupportedOperationException(s"$this has no RGB pixel data (depth $dd, count ${ops.count(q)})")
+      val row    = dw * dd
+      val ld     = ops.ld(q)
+      val stride = if ld == 0 then row else ld // negative: rows go upwards in memory
+      val out    = new Array[Byte](row * dh)
+      if row > 0 then
+        val base = lines(0).asInstanceOf[Ptr[Byte]]
+        for r <- 0 until dh do
+          val _ = scala.scalanative.libc.string.memcpy(out.at(r * row), base + r.toLong * stride, row.toCSize)
+      out
+
+  /** An owned [[RgbImage]] with the same pixels and displayed size (Rust's
+    * `to_rgb`). See [[toRgbData]] for which images have pixels.
+    */
+  final def toRgb: RgbImage =
+    if isPixmapType then
+      val q = p
+      RgbImage.loaded(sysImage.Fl_RGB_Image_from_pixmap(q.asInstanceOf[Ptr[Fl_Pixmap]]).asInstanceOf[Raw], s"RGB copy of $this")
+    else
+      val q    = p
+      val data = toRgbData
+      val img  = RgbImage(data, ops.data_w(q), ops.data_h(q), ColorDepth.fromCode(ops.d(q)))
+      img.scale(ops.width(q), ops.height(q), proportional = false, canExpand = true)
+      img
+
+  /** Fl_Pixmap and its subclasses (XPM, GIF): data is XPM text, not pixels. */
+  private def isPixmapType: Boolean = fltk.ops.Fl_Pixmap.from_dyn_ptr(imagePtr) != null
 
   /** An owned copy (of the same type). */
   def copy(): Image = Image.wrap(ops.copy(p), owned = true).get
@@ -85,7 +153,40 @@ object Image:
   /** Takes ownership of an image pointer from `fltk.sys` (it will be freed on close). */
   def unsafeFromRaw(r: Raw): Option[Image] = { App.checkThread(); wrap(r, owned = true) }
 
-/** Companion helper for image types; their loaders live in Images.scala. */
+  /** How images are resized when drawn at another size (FLTK's `Fl_Image::scaling_algorithm`). */
+  def scalingAlgorithm: RgbScaling = { App.checkThread(); RgbScaling.fromCode(sysImage.Fl_Image_scaling_algorithm()) }
+  def setScalingAlgorithm(a: RgbScaling): Unit = { App.checkThread(); sysImage.Fl_Image_set_scaling_algorithm(a.code) }
+
+  /** Registers FLTK's image file formats with [[SharedImage]] (and the file
+    * chooser's preview). [[App.init]] already does it, so this only makes
+    * sure FLTK is initialised. Idempotent.
+    */
+  def registerImages(): Unit = { App.checkThread(); sysImage.Fl_register_images() }
+
+  private[fltk] def withPixmapRgb[A](img: Image)(f: RgbImage => A): A =
+    val rgb = img.toRgb
+    try f(rgb) finally rgb.close()
+
+/** Bytes per pixel of raw image data (Rust's `ColorDepth`). */
+enum ColorDepth(val code: Int):
+  case L8    extends ColorDepth(1) // gray
+  case La8   extends ColorDepth(2) // gray + alpha
+  case Rgb8  extends ColorDepth(3)
+  case Rgba8 extends ColorDepth(4)
+
+object ColorDepth:
+  def fromCode(d: Int): ColorDepth =
+    ColorDepth.values.find(_.code == d).getOrElse(throw IllegalArgumentException(s"no color depth $d (1 to 4)"))
+
+/** How FLTK resizes RGB images (`Fl_RGB_Scaling`). */
+enum RgbScaling(val code: Int):
+  case Nearest  extends RgbScaling(0)
+  case Bilinear extends RgbScaling(1)
+
+object RgbScaling:
+  def fromCode(c: Int): RgbScaling = if c == 1 then Bilinear else Nearest
+
+/** Companion helper for image types; their loaders live in ImageTypes.scala. */
 abstract class ImageCompanion[I <: Image](private[fltk] val ops: ImageOps, private[fltk] val wrap: (Raw, Boolean) => I):
   /** Takes ownership of an image pointer known to be of this type. */
   def unsafeFromRaw(r: Raw): I = { App.checkThread(); wrap(r, true) }
