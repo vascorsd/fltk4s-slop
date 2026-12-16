@@ -12,12 +12,19 @@ holds regression tests written for this repo, based on bug reports and notes abo
 | `fltkhs/` | [fltkhs](https://github.com/deech/fltkhs) and [fltkhs-demos](https://github.com/deech/fltkhs-demos) | MIT, © 2013/2015 Aditya Siram: `fltkhs-MIT.txt`, `fltkhs-demos-MIT.txt` |
 | `zfltk/` | [zfltk](https://github.com/MoAlyousef/zfltk) `examples/` | MIT, © 2021 Mohammed Alyousef: `zfltk-MIT.txt` |
 | `moonfltk/` | [MoonFLTK](https://github.com/stetre/moonfltk) `examples/` | MIT, © 2016 Stefano Trettel: `moonfltk-MIT.txt` |
+| `c3cfltk/` | [cfltk-c3-binding](https://github.com/LukyGuyLucky/cfltk-c3-binding-) `examples/` | MIT, © 2025 LukyGuyLucky: `c3-cfltk-MIT.txt` |
 
 Several of these upstream examples are themselves ports of FLTK's own `test/` and `examples/` programs.
 Examples are `fltkhs/TreeOfTables` (FLTK `examples/tree-of-tables.cxx`) and the moonfltk ones. FLTK is
 LGPL 2 with static-linking exceptions: `FLTK-COPYING.txt`.
 
-Assets: `RustLogo.svg`, `calc.jpg` and `calc2.jpg` come from fltk-rs `screenshots/`. `flutter_like.jpg` and
-`img.png` come from cfltk `examples/`.
+Assets:
+- `RustLogo.svg`, `calc.jpg` and `calc2.jpg` come from fltk-rs `screenshots/`.
+- `flutter_like.jpg` and `img.png` come from cfltk `examples/`.
+- These come from the FLTK 1.4 sources bundled with cfltk, under `FLTK-COPYING.txt`:
+  - `fluid.animated.gif` (`fluid/icons`)
+  - `sudoku.ico` (`test`)
+  - `ew.xbm` (`src`)
+  - `tile.xpm` and `porsche.xpm` (`test/pixmaps`)
 
 Whatever copyright applies to AI-ported code is unclear; see the warning at the top of the main README.

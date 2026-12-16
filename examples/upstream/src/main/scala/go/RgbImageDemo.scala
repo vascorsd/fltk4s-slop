@@ -1,4 +1,4 @@
-package gofltk
+package go
 
 import scala.util.Using
 
