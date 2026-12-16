@@ -104,7 +104,7 @@ trait BrowserExt extends Widget:
   final def data(line: Int): Option[Any] =
     noFileBrowserData()
     if !inRange(line) then None
-    else lineData.get(browserOps.data(p, line).toLong)
+    else lineData.get(BrowserExt.idOf(browserOps.data(p, line)))
   /** The data of `line`, if it has data of type `A`. */
   final def dataAs[A](line: Int)(using ct: scala.reflect.ClassTag[A]): Option[A] =
     data(line).collect { case a: A => a }
@@ -115,7 +115,7 @@ trait BrowserExt extends Widget:
     if isFileBrowser then throw UnsupportedOperationException("FileBrowser keeps its file icons in the line data")
   private def dropData(line: Int): Unit =
     if !isFileBrowser then
-      val id = browserOps.data(p, line).toLong
+      val id = BrowserExt.idOf(browserOps.data(p, line))
       if id != 0 then lineData.remove(id)
 
   // --- icons -------------------------------------------------------------------
@@ -189,6 +189,7 @@ trait BrowserExt extends Widget:
 
 private[fltk] object BrowserExt:
   def idPtr(id: Long): Ptr[Byte] = fromRawPtr[Byte](Intrinsics.castLongToRawPtr(id))
+  def idOf(p: Ptr[Byte]): Long   = if p == null then 0L else p.toLong
   def ascii(c: Char): CChar =
     require(c > 0 && c < 128, s"must be an ASCII character: '$c'")
     c.toByte
