@@ -22,7 +22,7 @@ final class NotOnGuiThreadException(msg: String) extends IllegalStateException(m
   * (thread-safe): the task is queued and FLTK's event loop is woken up to run
   * it. That's also how the cats-effect layer works (`evalOn(App.executionContext)`).
   */
-object App:
+object App extends AppExtras:
   @volatile private var guiThread: Thread | Null = null
   @volatile private var quitRequested            = false
 
@@ -73,6 +73,19 @@ object App:
   def quit(): Unit =
     quitRequested = true
     if guiThread != null then fl.Fl_awake()
+
+  /** For hand-written event loops (Rust's `app::wait()`): runs queued
+    * [[execute]] tasks, waits for an event, a timer or a wake-up and handles
+    * it. False (without waiting) once no window is shown or [[quit]] was
+    * called: `while App.waitEvent() do ...` (`wait` is taken by `Object.wait`).
+    */
+  def waitEvent(): Boolean =
+    checkThread()
+    def goOn = !quitRequested && fl.Fl_first_window() != null
+    loopDrain()
+    val more = goOn && { fl.Fl_wait_for(Forever); loopDrain(); goOn }
+    if !more then quitRequested = false
+    more
 
   /** Processes pending events without blocking. GUI thread only. */
   def check(): Unit =
@@ -331,7 +344,7 @@ enum Scheme(private[fltk] val name: String):
   case Oxy     extends Scheme("oxy")
 
 /** Monitors. */
-object Screen:
+object Screen extends ScreenExtras:
   def count: Int = { App.checkThread(); fl.Fl_screen_count() }
   /** The screen containing (x, y). */
   def num(x: Int, y: Int): Int = { App.checkThread(); fl.Fl_screen_num(x, y) }
