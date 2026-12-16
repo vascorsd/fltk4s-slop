@@ -1137,12 +1137,12 @@ object RgbScaling:
 opaque type TableResizeFlag = Int
 object TableResizeFlag:
   inline def apply(code: Int): TableResizeFlag = code
-  val Fl_Table_RESIZE_NONE: TableResizeFlag = 0
-  val Fl_Table_RESIZE_COL_LEFT: TableResizeFlag = 1
-  val Fl_Table_RESIZE_COL_RIGHT: TableResizeFlag = 2
-  val Fl_Table_RESIZE_ROW_ABOVE: TableResizeFlag = 3
-  val Fl_Table_RESIZE_ROW_BELOW: TableResizeFlag = 4
-  private val names: Map[Int, String] = Map(0 -> "Fl_Table_RESIZE_NONE", 1 -> "Fl_Table_RESIZE_COL_LEFT", 2 -> "Fl_Table_RESIZE_COL_RIGHT", 3 -> "Fl_Table_RESIZE_ROW_ABOVE", 4 -> "Fl_Table_RESIZE_ROW_BELOW")
+  val None: TableResizeFlag = 0
+  val ColLeft: TableResizeFlag = 1
+  val ColRight: TableResizeFlag = 2
+  val RowAbove: TableResizeFlag = 3
+  val RowBelow: TableResizeFlag = 4
+  private val names: Map[Int, String] = Map(0 -> "None", 1 -> "ColLeft", 2 -> "ColRight", 3 -> "RowAbove", 4 -> "RowBelow")
   extension (v: TableResizeFlag)
     inline def code: Int = v
     inline def |(o: TableResizeFlag): TableResizeFlag = v | o
