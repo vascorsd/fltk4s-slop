@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Builds the upstream examples and runs each one in smoke mode (see
+# src/main/scala/harness/Main.scala): windows open for a moment, selfTest()
+# runs, everything is closed. Fails if any example fails.
+#
+#   examples/upstream/smoke.sh [filter-regex] [seconds]
+set -uo pipefail
+cd "$(dirname "$0")"
+root=$(cd ../.. && pwd)
+filter=${1:-.}
+secs=${2:-1.0}
+
+if [[ -z "${SKIP_LINK:-}" ]]; then
+  (cd "$root" && sbt --batch upstream/nativeLink) >/tmp/upstream-link.log 2>&1 \
+    || { tail -40 /tmp/upstream-link.log; exit 1; }
+fi
+bin=$(ls "$root"/target/out/native*/scala-*/upstream/upstream 2>/dev/null | head -1)
+[[ -x "$bin" ]] || { echo "binary not found"; exit 1; }
+
+pass=0; fail=0; failed=()
+for name in $("$bin" --list | grep -E "$filter"); do
+  out=$(FLTK_SMOKE=$secs perl -e 'alarm shift; exec @ARGV' 60 "$bin" "$name" 2>&1)
+  code=$?
+  if [[ $code -eq 0 ]]; then
+    pass=$((pass+1)); echo "ok   $name"
+  else
+    fail=$((fail+1)); failed+=("$name"); echo "FAIL $name (exit $code)"; echo "$out" | tail -15 | sed 's/^/     /'
+  fi
+done
+echo "passed: $pass, failed: $fail"
+[[ $fail -eq 0 ]] || { printf '  %s\n' "${failed[@]}"; exit 1; }

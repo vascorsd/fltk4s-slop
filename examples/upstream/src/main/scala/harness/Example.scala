@@ -1,0 +1,30 @@
+package harness
+
+/** A runnable example, usually ported from another FLTK binding.
+  *
+  * `run()` is the program's `main`: it builds the UI and runs the event loop
+  * (`App.run()`), like the original. Every `object X extends Example` under
+  * src/main/scala is found by the build and listed by `upstream --list`.
+  */
+trait Example:
+  /** Where it was ported from (path or URL in the upstream repo). */
+  def source: String
+
+  def run(): Unit
+
+  /** Called by the smoke test once the UI is up (on the GUI thread, from a
+    * timer inside the event loop). Drive the UI programmatically and throw if
+    * the result is wrong: e.g. click a button with `doCallback()` and check a
+    * label. The default does nothing.
+    */
+  def selfTest(): Unit = ()
+
+/** Example assets (images, text files), from `examples/upstream/assets`. */
+object Assets:
+  private val dir: java.io.File =
+    sys.env.get("FLTK_EXAMPLES_ASSETS").map(java.io.File(_))
+      .orElse(List("assets", "examples/upstream/assets").map(java.io.File(_)).find(_.isDirectory))
+      .getOrElse(java.io.File("assets"))
+
+  /** Absolute path of `assets/<name>`. */
+  def apply(name: String): String = java.io.File(dir, name).getAbsolutePath
