@@ -8,3 +8,4 @@ project/project/
 # native deps: downloaded by native/fetch.sh, not versioned
 native/*
 !native/fetch.sh
+.claude/worktrees/
