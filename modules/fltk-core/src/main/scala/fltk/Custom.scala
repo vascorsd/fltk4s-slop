@@ -11,17 +11,14 @@ package fltk
   *   private val value = Frame(x, y + 80, w, 40, "0")
   *   widget.end()
   *   widget.draw { g => Draw.pie(g.x, g.y, g.w, g.h, 0, 180); g.drawChildren() }
-  *   export widget.{label as _, *} // the wrapped widget's API, as members
+  *   export widget.{labelSize, labelSize_=, redraw} // the wrapped widget's API, as members
   *   def setValue(v: Int): Unit = { value.label = v.toString; widget.redraw() }
   * }}}
-  * Where a widget is expected (`group.add(dial)`) the wrapper converts to the
-  * wrapped widget. The C++ widget is owned by its parent group as usual; the
-  * wrapper is just a Scala object holding state, reachable from the hooks.
+  * Where a widget is expected, pass `dial.widget` (Rust's `Deref`). There is
+  * deliberately no implicit conversion: Scala 3 wants a language import at
+  * every use of one. The C++ widget is owned by its parent group as usual;
+  * the wrapper is a Scala object holding state, reachable from the hooks.
   */
 trait WidgetWrapper[+W <: Widget]:
   /** The wrapped widget. */
   def widget: W
-
-object WidgetWrapper:
-  /** A wrapper can be passed where its widget is expected. */
-  given toWidget[W <: Widget]: Conversion[WidgetWrapper[W], W] = _.widget
