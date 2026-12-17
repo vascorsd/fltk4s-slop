@@ -3,8 +3,6 @@ sevenguis/timer
 regress/.*
 # animation: the ball moves every 16 ms
 rs/pong
-# shows the screen and work area under the mouse pointer, wherever it is
-rs/screens_info
 # a slideshow: the font shown depends on how long the run took
 rs/system_fonts
 # shows the working directory, which is examples/fp here and examples/upstream for the core version
