@@ -8,3 +8,9 @@ rs/fb
 fltktest/animated
 # the FLUID icon is an animated GIF that plays: its frame depends on timing
 fltktest/pixmap
+# animation: the ball moves every 16 ms
+rs/pong
+# a slideshow: the font shown depends on how long the run took
+rs/system_fonts
+# shows the working directory, which is examples/fp here and examples/upstream for the core version
+rs/tree
