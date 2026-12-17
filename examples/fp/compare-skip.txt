@@ -5,3 +5,5 @@ regress/.*
 rs/pong
 # shows the screen and work area under the mouse pointer, wherever it is
 rs/screens_info
+# a slideshow: the font shown depends on how long the run took
+rs/system_fonts

@@ -28,14 +28,26 @@ extension [W <: fltk.Widget](w: Widget[W])
     * The stream ends when the widget is deleted.
     */
   def subscribeClaimedEvents(claim: EventInfo => Boolean): Resource[IO, Stream[IO, EventInfo]] =
-    val hub = Hub[EventInfo](w.gui)
+    subscribeHandledEvents((_, e) => Option.when(claim(e))(e))(_ => true)
+
+  /** The general form of [[subscribeClaimedEvents]]: `snapshot` runs on the
+    * GUI thread in the hook for every event, with the widget and FLTK's event
+    * state, and may read other GUI state at that moment (as a callback
+    * snapshot does). The events it gives `Some` for are emitted; `claim` then
+    * says whether the widget takes the event (its `handle` returns true) or
+    * leaves it to its own handling. Both must be quick and side-effect free.
+    * Same ownership rules as [[subscribeClaimedEvents]].
+    */
+  def subscribeHandledEvents[A](snapshot: (W, EventInfo) => Option[A])(claim: A => Boolean): Resource[IO, Stream[IO, A]] =
+    val hub = Hub[A](w.gui)
     val hook = Resource.make(w.gui.exec {
       val c = w.core
       c.onDelete(() => hub.close())
-      c.handle { (_, e) =>
+      c.handle { (x, e) =>
         // The event number comes from the hook (see `Widget.events`).
-        val info = App.eventInfo().copy(event = e)
-        if claim(info) then { hub.publish(info); true } else false
+        snapshot(x, App.eventInfo().copy(event = e)) match
+          case Some(a) => hub.publish(a); claim(a)
+          case None    => false
       }
     })(_ => w.gui.exec(if !w.core.isDeleted then w.core.clearHandle()).handleError(_ => ()))
     hook.flatMap(_ => hub.subscribe(identity)(()))
