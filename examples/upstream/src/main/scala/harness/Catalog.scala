@@ -29,7 +29,25 @@ object Catalog:
     val cut = one.indexOf(". ")
     (if cut > 0 then one.take(cut + 1) else one).replace("|", "\\|")
 
-  def markdown(shotsRel: String, shotsDisk: String): String =
+  /** One smoke run's cost, from `smoke.sh` with FLTK_RESOURCES (macOS `time -l`). */
+  final case class Usage(wallS: Double, cpuS: Double, maxRss: Long, footprint: Long)
+
+  /** name -> usage; the last line for a name wins. */
+  def readUsage(path: String): Map[String, Usage] =
+    val f = java.io.File(path)
+    if !f.exists then Map.empty
+    else
+      val src = scala.io.Source.fromFile(f)
+      try
+        src.getLines().map(_.split('\t')).collect {
+          case Array(n, w, c, r, p) => n -> Usage(w.toDouble, c.toDouble, r.toLong, p.toLong)
+        }.toMap
+      finally src.close()
+
+  private def mb(bytes: Long): String = f"${bytes / 1048576.0}%.0f MB"
+
+  def markdown(shotsRel: String, shotsDisk: String, resources: Option[String] = None): String =
+    val usage = resources.fold(Map.empty[String, Usage])(readUsage)
     val sb = StringBuilder()
     def shots(name: String) =
       Iterator.from(0).map(i => Screenshots.fileName(name, i))
@@ -43,16 +61,32 @@ object Catalog:
     sb ++= "Every entry runs in `examples/upstream/smoke.sh`, and each one checks its own result.\n"
     sb ++= "Links point at the exact upstream commit that was read.\n"
     sb ++= "Screenshots are FLTK's own rendering of each window into an image surface,\n"
-    sb ++= "taken at the end of the smoke run, without window decorations.\n\n"
+    sb ++= "taken at the end of the smoke run, without window decorations.\n"
+    if usage.nonEmpty then
+      sb ++= "\n**Memory and CPU** are measured with macOS `/usr/bin/time -l` around each smoke run\n"
+      sb ++= "(the example runs for about 1 s, its `selfTest` drives the UI, then every window is closed),\n"
+      sb ++= "on an Apple Silicon Mac. *Memory* is the peak memory footprint (what Activity Monitor shows);\n"
+      sb ++= "the details also give the peak resident set size, which counts shared system libraries.\n"
+      sb ++= "*CPU* is user + system time over the whole run, including startup. Treat them as rough sizes:\n"
+      sb ++= "they vary from run to run and with the screen's scale.\n"
+      val fp = usage.values.map(_.footprint).toList.sorted
+      if fp.nonEmpty then
+        sb ++= s"Across ${fp.size} examples, memory ranges from ${mb(fp.head)} to ${mb(fp.last)} (median ${mb(fp(fp.size / 2))}).\n"
+    sb ++= "\n"
     sb ++= "Projects (pinned commits):\n\n"
     for p <- Project.values if p != Project.ThisRepo do
       sb ++= s"- **${p.title}**: [${p.repo}](${p.tree}) at `${p.commit.take(12)}`. ${p.copyright}, ${p.license}.\n"
-    sb ++= "\n| Example | Origin | Ported/derived from | License | Shot |\n|---|---|---|---|---|\n"
+    val usageCols = usage.nonEmpty
+    sb ++= "\n| Example | Origin | Ported/derived from | License | Shot |"
+    sb ++= (if usageCols then " Memory | CPU |\n|---|---|---|---|---|--:|--:|\n" else "\n|---|---|---|---|---|\n")
     for (name, ex) <- all do
       val s    = ex.source
       val kind = if s.project == Project.ThisRepo then "regression test" else s.project.title
       val shot = shots(name).headOption.fold("")(f => s"[🖼](#${anchor(name)})")
-      sb ++= s"| [`$name`](#${anchor(name)}) | $kind | ${if s.project == Project.ThisRepo then firstSentence(s.summary) else chain(s)} | ${licenses(s)} | $shot |\n"
+      sb ++= s"| [`$name`](#${anchor(name)}) | $kind | ${if s.project == Project.ThisRepo then firstSentence(s.summary) else chain(s)} | ${licenses(s)} | $shot |"
+      if usageCols then
+        sb ++= usage.get(name).fold(" | |")(u => f" ${mb(u.footprint)} | ${u.cpuS}%.2f s |")
+      sb ++= "\n"
     sb ++= "\n---\n\n"
     for (name, ex) <- all do
       val s           = ex.source
@@ -63,6 +97,9 @@ object Catalog:
       else
         sb ++= s"- **Ported from:** ${link(s)}, ${s.project.copyright}, ${s.project.license}\n"
         s.derivedFrom.foreach(d => sb ++= s"- **Which is derived from:** ${link(d)}, ${d.project.copyright}, ${d.project.license}\n")
+      usage.get(name).foreach { u =>
+        sb ++= f"- **Resources (smoke run):** memory ${mb(u.footprint)} (peak RSS ${mb(u.maxRss)}), CPU ${u.cpuS}%.2f s over ${u.wallS}%.1f s\n"
+      }
       s.refs.foreach(r => sb ++= s"- **Reference:** [${r.title}](${if r.url.contains("://") then r.url else "../" + r.url})\n")
       sb ++= "\n"
       if doc.nonEmpty then sb ++= doc.linesIterator.map(l => if l.isEmpty then "" else l).mkString("", "\n", "\n\n")

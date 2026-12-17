@@ -20,8 +20,9 @@ object Main:
     args.toList match
       case Nil | List("--list") => Examples.all.foreach((n, _) => println(n))
       case List("--catalog", rel, disk) => print(Catalog.markdown(rel, disk))
+      case List("--catalog", rel, disk, res) => print(Catalog.markdown(rel, disk, Some(res)))
       case List(name)           => runOne(name)
-      case _                    => Console.err.println("usage: upstream [--list | --catalog <shots-rel> <shots-dir> | <example>]"); scala.sys.exit(2)
+      case _                    => Console.err.println("usage: upstream [--list | --catalog <shots-rel> <shots-dir> [<resources.tsv>] | <example>]"); scala.sys.exit(2)
 
   private def find(name: String): (String, Example) =
     val q = name.toLowerCase
@@ -67,7 +68,7 @@ private object Smoke:
       catch case e: (Exception | AssertionError) => if Smoke.failure == null then Smoke.failure = e
       // FLTK_SCREENSHOTS=<dir>: save the windows (after the checks: this
       // initialises fltk.App, which takes FLTK's lock, see above)
-      scala.sys.env.get("FLTK_SCREENSHOTS").foreach { dir =>
+      scala.sys.env.get("FLTK_SCREENSHOTS").filter(_.nonEmpty).foreach { dir =>
         try Screenshots.capture(dir, Smoke.name).foreach(f => println(s"screenshot $f"))
         catch case e: Exception => Console.err.println(s"screenshot failed: $e")
       }

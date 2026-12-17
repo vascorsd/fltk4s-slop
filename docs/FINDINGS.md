@@ -450,3 +450,60 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   event loop. When `run()` returned earlier (5 examples: the example closed its own windows, or, like
   `fltktest/message`, only showed modal dialogs), `finalCheck` was silently skipped. It now runs right
   after `run()` in that case. None of the 5 had a failing check hidden by this.
+
+## 13. From FLTK's and fltk-rs's own documentation
+
+Tips and gotchas collected from the [fltk-rs book](https://fltk-rs.github.io/fltk-book/Home.html) and
+its [FAQ](https://github.com/fltk-rs/fltk-rs/blob/master/FAQ.md), the FLTK 1.4 manual
+([advanced](https://www.fltk.org/doc-1.4/advanced.html), [events](https://www.fltk.org/doc-1.4/events.html),
+[drawing](https://www.fltk.org/doc-1.4/drawing.html), [common widgets](https://www.fltk.org/doc-1.4/common.html),
+[OS issues](https://www.fltk.org/doc-1.4/osissues.html)) and
+[Greg Ercolano's FLTK cheat page](https://www.seriss.com/people/erco/fltk/). Only items that still apply
+to FLTK 1.4.5 / fltk-rs 1.5 and weren't already listed above. "Checked" means the claim was confirmed
+in the pinned FLTK or cfltk sources. Items with no mark come from the documentation alone.
+
+- **A window created while a group is current becomes a subwindow (checked).** Only
+  `Fl_Window(w, h)` resets `Fl_Group::current(0)`. The `(x, y, w, h)` constructor, which cfltk's
+  `Fl_Window_new` and so `fltk-core` use, adds the new window to the current group
+  (`src/Fl_Window.cxx`). A dialog created in a callback after a forgotten `end()` ends up embedded
+  in the other window. fltk-rs documents this as "embedded windows".
+- **`delete()` and then a nested event loop in the same callback (checked).** The deferred deletion
+  of 8.7 happens at the next `Fl::wait`, `Fl::check`, `Fl::flush` or `fl_ask` call, including one
+  made later in the *same* callback. So delete only after any dialog or `App.check()` in that callback.
+- **Esc and Cmd-Q go through the window callback.** Setting a window callback replaces the default
+  hide. Esc runs the callback of the modal or focused window (reason `Cancelled`). On macOS, Cmd-Q
+  sends `FL_CLOSE` to each window and stops at the first one that stays open.
+- **Rendering depends on the environment.** `FLTK_SCHEME` and `FLTK_SCALING_FACTOR`, the `Fl::option`
+  defaults read from `fltk.org/fltk.prefs`, and Cmd +/−/0 (which rescales every window at runtime)
+  all change what is drawn. The screenshot baselines in `docs/screenshots/` assume none of them are set.
+- **Idle callbacks keep the loop busy.** With an idle callback, `Fl::wait` returns at once, so the
+  process uses a full core unless the callback sleeps or is removed.
+- **Drag and drop.**
+  - The dropped data is reliable only at the final `FL_PASTE`.
+  - A widget must return 1 on `FL_DND_ENTER` to get the later DnD events.
+  - Don't open dialogs while handling `FL_DND_RELEASE`.
+  - Dropped file names come one per line (URL-encoded `file://` lines on some X11 setups).
+  - fltk-rs's book defers loading the dropped file with a 0 s timeout.
+- **Special characters in labels.**
+  - A leading or trailing `@` draws a symbol (`@@` is a literal `@`).
+  - `&` marks a shortcut (`&&` is a literal `&`).
+  - In menu paths, `/` makes a submenu and a leading `_` adds a divider.
+  - Browser format characters work only at the start of a line or column.
+
+  Labels built from user text need escaping.
+- **What `handle` returns matters.**
+  - Return true on Push to get Drag and Release, on Enter to get Move and Leave, and on Focus to get
+    key events.
+  - With cfltk's default `super_handle_first`, the result is FLTK's result OR the hook's, so a hook
+    can't suppress FLTK's own handling (checked: `cfl_widget.hpp`).
+  - With `superHandleFirst(false)`, the hook runs first and FLTK's handler only if the hook returns false.
+- **Widgets with no parent are never freed by FLTK** (8.1 covers only deletion by a parent). That
+  covers widgets created with no current group, and children removed from a group and then dropped.
+  They need an explicit `delete()`.
+- **Strings with an embedded NUL.** fltk-rs rejects them. `fltk-core` passes C strings, so FLTK
+  sees the text cut at the first `\u0000`.
+- **Line styles.** The dash list must have an even number of entries. On Windows, set the line style
+  after the color or it is lost. Reset it with `setLineStyle(LineStyle.Solid)` after drawing.
+- **Style buffers** need one style byte per text byte, including newlines and every byte of a
+  multi-byte UTF-8 character.
+- **macOS: Ctrl-click is not a right click.** Programs must check `Ctrl` + button 1 themselves.

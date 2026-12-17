@@ -84,6 +84,12 @@ The tags and commits are listed in the README's "History" section.
       one FLTK example bug and a handful of core gaps worked around with raw calls.
     - `fltkexamples/tree_as_container` failed once in a full run because the tree had not drawn yet.
       Its `finalCheck` now draws the window offscreen first.
+    - Two bigger ones followed (`table_spreadsheet`, `draggable_group`), picked after a scan for
+      file, process, network, clipboard and argv use.
+    - The catalog records each example's memory and CPU, and screenshots became baselines that are
+      not regenerated.
+    - [FINDINGS §13](FINDINGS.md#13-from-fltks-and-fltk-rss-own-documentation) collects gotchas from the
+      FLTK manual and the fltk-rs book.
 
 ## Key decisions, and why
 
@@ -141,8 +147,10 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 51 FLTK programs still pending. The
-  easy ones are done; what is left is longer (over about 150 lines) or built with FLUID.
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 49 FLTK programs still pending. The
+  easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
+  a bigger one, read it whole and skip anything that touches files, processes, the network, the
+  clipboard or argv: the examples run unconstrained on a real desktop.
 - Typed wrappers for the gaps in FINDINGS §12 (`Fl::option`, overlay drawing, settable event data).
 - The missing cfltk functions (FINDINGS §9) need cfltk changes or a small C shim.
 - The fp layer covers the widgets the ports use. See [FP-VS-CORE.md](FP-VS-CORE.md) for its known

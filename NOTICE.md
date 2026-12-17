@@ -34,7 +34,7 @@ only what was added here.
 | `modules/fltk-core/**`: API shape, naming, many doc comments, ownership rules | Modelled on [fltk-rs](https://github.com/fltk-rs/fltk-rs) 1.5.24 (`fbc13b49`), the Rust `fltk` and `fltk-sys` crates | MIT, © 2021 The fltk-rs Authors | [fltk-rs-MIT.txt](examples/upstream/licenses/fltk-rs-MIT.txt) |
 | Enum values (`enums.scala`), checked against FLTK's `FL/Enumerations.H`; doc comments paraphrasing FLTK's documentation | [FLTK](https://github.com/fltk/fltk) 1.4.5 (`a4b9c297`) | LGPL-2.0 with the FLTK exceptions | [FLTK-COPYING.txt](examples/upstream/licenses/FLTK-COPYING.txt) |
 | `examples/upstream/src/main/scala/{rs,cfltk,go,sevenguis,fltkhs,zfltk,moonfltk,c3cfltk}/**` (87 ports) | One upstream file each, named in the file's header and in its `def source` | See the per-project table in [examples/upstream/licenses/README.md](examples/upstream/licenses/README.md) | `examples/upstream/licenses/*` |
-| `examples/upstream/src/main/scala/{fltktest,fltkexamples}/**` (57 direct ports of FLTK's own `test/` and `examples/` programs), plus 10 ports in the packages above that are second-hand ports of FLTK programs (marked "which was itself ported from FLTK" in their headers) | FLTK 1.4.5 | LGPL-2.0 with the FLTK exceptions; for the 10 second-hand ports, in addition to the intermediate project's MIT | [FLTK-COPYING.txt](examples/upstream/licenses/FLTK-COPYING.txt) |
+| `examples/upstream/src/main/scala/{fltktest,fltkexamples}/**` (59 direct ports of FLTK's own `test/` and `examples/` programs), plus 10 ports in the packages above that are second-hand ports of FLTK programs (marked "which was itself ported from FLTK" in their headers) | FLTK 1.4.5 | LGPL-2.0 with the FLTK exceptions; for the 10 second-hand ports, in addition to the intermediate project's MIT | [FLTK-COPYING.txt](examples/upstream/licenses/FLTK-COPYING.txt) |
 | `examples/upstream/assets/*` | fltk-rs, cfltk and FLTK files; the list is in [examples/upstream/licenses/README.md](examples/upstream/licenses/README.md) | MIT / LGPL-2.0 with the FLTK exceptions | as listed |
 | `examples/upstream/src/main/scala/regress/**` (regression tests) | Written here. Each one links the bug reports or code it is based on (see [docs/EXAMPLES.md](docs/EXAMPLES.md)) | CC0-1.0 | [LICENSE](LICENSE) |
 | `docs/**`, `tools/**`, `build.sbt`, `native/fetch.sh`, `examples/{demo,plain,stress}/**`, `examples/upstream/src/main/scala/harness/**` | Written here. The docs quote short code fragments from other projects, with links | CC0-1.0; the quoted fragments belong to their projects | [LICENSE](LICENSE) |
@@ -83,8 +83,8 @@ Build-time and runtime dependencies resolved by sbt:
      Exception 4 removes the need to ship the license text, **but programs must still identify their
      use of FLTK**. Anyone distributing a binary built from this repo should include a statement like:
      *"This program is based in part on the work of the FLTK project (https://www.fltk.org)."*
-   - *Ported FLTK test programs and assets:* translations of LGPL source are derivative works. The 67
-     FLTK-derived ports (57 in `fltktest/` and `fltkexamples/`, 10 elsewhere) and the 14 FLTK asset
+   - *Ported FLTK test programs and assets:* translations of LGPL source are derivative works. The 69
+     FLTK-derived ports (59 in `fltktest/` and `fltkexamples/`, 10 elsewhere) and the 14 FLTK asset
      files are treated as **LGPL-2.0 with the FLTK
      exceptions**. Their source is in this repository, which satisfies the LGPL's
      source-availability terms for them.

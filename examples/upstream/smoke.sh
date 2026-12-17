@@ -4,6 +4,13 @@
 # runs, everything is closed. Fails if any example fails.
 #
 #   examples/upstream/smoke.sh [filter-regex] [seconds]
+#
+# Optional environment:
+#   FLTK_SCREENSHOTS=<dir>  save each example's windows as PNGs in <dir>
+#   SHOTS_MISSING_ONLY=1    ... but only for examples with no screenshot there yet
+#   FLTK_RESOURCES=<file>   append "name wall_s cpu_s max_rss_bytes peak_footprint_bytes"
+#                           (tab-separated, measured by /usr/bin/time -l) for each run
+#   SKIP_LINK=1             use the binary already built
 set -uo pipefail
 cd "$(dirname "$0")"
 root=$(cd ../.. && pwd)
@@ -20,8 +27,20 @@ bin=$(ls "$root"/target/out/native*/scala-*/upstream/upstream 2>/dev/null | head
 
 pass=0; fail=0; failed=()
 for name in $("$bin" --list | grep -E "$filter"); do
-  out=$(FLTK_SMOKE=$secs perl -e 'alarm shift; exec @ARGV' 60 "$bin" "$name" 2>&1)
+  shots=${FLTK_SCREENSHOTS:-}
+  if [[ -n "$shots" && -n "${SHOTS_MISSING_ONLY:-}" && -e "$shots/${name//\//_}.png" ]]; then shots=""; fi
+  tf=$(mktemp)
+  out=$(FLTK_SCREENSHOTS=$shots FLTK_SMOKE=$secs /usr/bin/time -l -o "$tf" \
+        perl -e 'alarm shift; exec @ARGV' 60 "$bin" "$name" 2>&1)
   code=$?
+  if [[ -n "${FLTK_RESOURCES:-}" && $code -eq 0 ]]; then
+    awk -v n="$name" '
+      /real/ && /user/ { wall=$1; cpu=$3+$5 }
+      /maximum resident set size/ { rss=$1 }
+      /peak memory footprint/ { peak=$1 }
+      END { printf "%s\t%.2f\t%.2f\t%d\t%d\n", n, wall, cpu, rss, peak }' "$tf" >>"$FLTK_RESOURCES"
+  fi
+  rm -f "$tf"
   if [[ $code -eq 0 ]]; then
     pass=$((pass+1)); echo "ok   $name"
   else
