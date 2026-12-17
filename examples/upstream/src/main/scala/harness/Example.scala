@@ -19,7 +19,8 @@ trait Example:
     */
   def selfTest(): Unit = ()
 
-  /** Called by the smoke test at the deadline, before windows are closed:
+  /** Called by the smoke test at the deadline, before windows are closed, or
+    * right after `run()` if it returns before the deadline:
     * check results of asynchronous work started by `selfTest` (timers,
     * threads). Throw if wrong. The default does nothing.
     */

@@ -11,7 +11,8 @@ import fltk.*
   * Smoke mode, used by examples/upstream/smoke.sh: with FLTK_SMOKE=<seconds>
   * the example runs normally, then `selfTest()` runs once the UI is up and,
   * after <seconds>, `finalCheck()` runs and every window is hidden (again every 0.2s, so chains of
-  * dialogs close too) and the event loop is told to quit. Exits 0 only if
+  * dialogs close too) and the event loop is told to quit. If `run()` returns
+  * before the deadline, `finalCheck()` runs right after it instead. Exits 0 only if
   * nothing threw (in callbacks too: App.errorCount) and the loop returned.
   */
 object Main:
@@ -87,6 +88,13 @@ private object Smoke:
     val threw =
       try { ex.run(); None }
       catch case e: (Exception | AssertionError) => Some(e)
+    // run() can return before the deadline (the example closed its own
+    // windows, or never started a loop). finalCheck still has to run, or its
+    // checks would be skipped silently.
+    if !checked && threw.isEmpty then
+      checked = true
+      try ex.finalCheck()
+      catch case e: (Exception | AssertionError) => if failure == null then failure = e
     val problems = List(
       threw.map(e => s"run() threw $e"),
       Option(failure).map(e => s"selfTest/finalCheck threw $e"),

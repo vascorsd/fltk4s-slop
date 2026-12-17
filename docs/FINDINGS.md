@@ -446,6 +446,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   - No `Fl_Scheme_Choice` in cfltk. `fltktest/FlSchemeChoice.scala` rebuilds it from a `Choice`.
   - The mangled-symbol trick depends on FLTK's C++ ABI and on those statics being exported from
     `libfltk.a`, so it is fine for examples but not for the core.
-- **Harness gap (fixed in the examples, not the harness).** The harness calls `finalCheck` only from
-  inside the event loop. A port whose `run()` returns without starting one (`fltktest/message`, which
-  only shows modal dialogs) must run its checks at the end of `run()` itself.
+- **Harness gap (fixed).** The harness ran `finalCheck` only from its deadline timer, inside the
+  event loop. When `run()` returned earlier (5 examples: the example closed its own windows, or, like
+  `fltktest/message`, only showed modal dialogs), `finalCheck` was silently skipped. It now runs right
+  after `run()` in that case. None of the 5 had a failing check hidden by this.
