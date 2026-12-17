@@ -230,6 +230,7 @@ trait RgbImageStatics:
 
   /** How RGB images are resized when drawn at another size. */
   def scalingAlgorithm: RgbScaling = { App.checkThread(); RgbScaling(si.Fl_RGB_Image_scaling_algorithm()) }
+  def scalingAlgorithm_=(a: RgbScaling): Unit = setScalingAlgorithm(a)
   def setScalingAlgorithm(a: RgbScaling): Unit = { App.checkThread(); si.Fl_RGB_Image_set_scaling_algorithm(a.code) }
 
 /** Pure-Scala pixel conversions, like the Rust crate's (`convert`, `blur`, ...). */

@@ -173,6 +173,7 @@ trait TabsMethods:
   def setValue(w: Widget): Unit = value = w
   /** The tab being pushed (mouse down on its label), if any. */
   def push: Option[Widget] = Widget.fromRaw(G.Fl_Tabs_push(tp))
+  def push_=(w: Option[Widget]): Unit = setPush(w)
   def setPush(w: Option[Widget]): Unit = { G.Fl_Tabs_set_push(tp, w.fold(null)(_.widgetPtr)); () }
   /** The area left for the tabs' contents, as (x, y, w, h). */
   def clientArea: (Int, Int, Int, Int) =
@@ -220,12 +221,14 @@ trait WizardMethods:
   def prev(): Unit = G.Fl_Wizard_prev(wp)
   /** The child shown. */
   def currentWidget: Option[Widget] = Widget.fromRaw(G.Fl_Wizard_value(wp))
+  def currentWidget_=(w: Widget): Unit = setCurrentWidget(w)
   def setCurrentWidget(w: Widget): Unit = G.Fl_Wizard_set_value(wp, w.widgetPtr)
   def value: Option[Widget] = currentWidget
   def value_=(w: Widget): Unit = setCurrentWidget(w)
   /** Index of the child shown. */
   def index: Option[Int] = currentWidget.map(find)
   /** Shows child `i`; throws IndexOutOfBoundsException if there's none. */
+  def index_=(i: Int): Unit = setIndex(i)
   def setIndex(i: Int): Unit =
     setCurrentWidget(child(i).getOrElse(throw IndexOutOfBoundsException(s"Wizard has no child $i")))
 

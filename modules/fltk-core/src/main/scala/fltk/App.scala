@@ -50,6 +50,14 @@ object App extends AppExtras:
 
   def isGuiThread: Boolean = guiThread eq Thread.currentThread()
 
+  /** After a window goes away: if none is left, wake the event loop. On
+    * macOS `Fl::wait` runs due timers first and then sleeps until the next
+    * event; a window going away is not an event, so a timer callback that
+    * hides the last window would leave `run()` asleep forever (FINDINGS 1.10).
+    */
+  private[fltk] def wakeIfNoWindows(): Unit =
+    if isGuiThread && fl.Fl_first_window() == null then fl.Fl_awake()
+
   private[fltk] def checkThread(): Unit =
     val t = guiThread
     if t == null then init()
@@ -217,6 +225,7 @@ object App extends AppExtras:
     Scheme.values.find(_.name == s).getOrElse(Scheme.Base)
   // ------------------------------------------------------- misc globals ----
 
+  def scheme_=(scheme: Scheme): Unit = setScheme(scheme)
   def setScheme(scheme: Scheme): Unit =
     checkThread()
     val _ = Zone(fl.Fl_set_scheme(toCString(scheme.name)))
@@ -270,6 +279,7 @@ object App extends AppExtras:
   def belowMouse: Option[Widget] = { checkThread(); Widget.fromRaw(fl.Fl_belowmouse()) }
   def pushed: Option[Widget]     = { checkThread(); Widget.fromRaw(fl.Fl_pushed()) }
   def focus: Option[Widget]      = { checkThread(); Widget.fromRaw(fl.Fl_focus()) }
+  def focus_=(w: Widget): Unit = setFocus(w)
   def setFocus(w: Widget): Unit  = { checkThread(); fl.Fl_set_focus(w.raw.asInstanceOf[Ptr[Byte]]) }
 
   /** Copies FLTK's current event state. Meaningful inside a handler/callback. */

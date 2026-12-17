@@ -315,7 +315,7 @@ trait TextEditorStatics:
   * (editor, key, modifier state) the way FLTK matches bindings.
   */
 private[fltk] object KeyBindings:
-  private val byKey = mutable.HashMap.empty[(Long, Int), List[(Int, (Key, TextEditor) => Boolean)]]
+  private[fltk] val byKey = mutable.HashMap.empty[(Long, Int), List[(Int, (Key, TextEditor) => Boolean)]]
   private val hooked = mutable.Set.empty[Long]
   def count: Int = byKey.valuesIterator.map(_.size).sum
 

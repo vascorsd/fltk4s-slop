@@ -208,9 +208,9 @@ object MenuItem:
   * can't be confused with (aligned) pointers someone else stored.
   */
 private[fltk] object MenuCallbacks:
-  private final class Entry(val owner: Long, val f: Ptr[Fl_Widget] => Unit)
-  private val live    = mutable.LongMap.empty[Entry]
-  private val byOwner = mutable.LongMap.empty[mutable.Set[Long]]
+  private[fltk] final class Entry(val owner: Long, val f: Ptr[Fl_Widget] => Unit)
+  private[fltk] val live    = mutable.LongMap.empty[Entry]
+  private[fltk] val byOwner = mutable.LongMap.empty[mutable.Set[Long]]
   private var next    = 1L
   private final val Tag = 0x5c00000000000001L
 

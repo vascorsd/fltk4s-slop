@@ -78,6 +78,12 @@ lazy val plain = project // the same kind of app with callbacks + mutable state
   .dependsOn(core)
   .settings(native, publish / skip := true)
 
+lazy val soak = project // 5-minute leak/stability test of fltk-core
+  .in(file("examples/soak"))
+  .enablePlugins(ScalaNativePlugin)
+  .dependsOn(core)
+  .settings(native, publish / skip := true)
+
 lazy val stress = project // threading/GC torture test
   .in(file("examples/stress"))
   .enablePlugins(ScalaNativePlugin)
@@ -135,5 +141,5 @@ lazy val upstream = project
 
 lazy val root = project
   .in(file("."))
-  .aggregate(sys, core, effect, demo, plain, stress, upstream)
+  .aggregate(sys, core, effect, demo, plain, stress, soak, upstream)
   .settings(publish / skip := true)

@@ -16,6 +16,7 @@ import fltk.sys.{draw => d}
   */
 object Draw:
   // ------------------------------------------------------------- color ----
+  def drawColor_=(c: Color): Unit = setDrawColor(c)
   def setDrawColor(c: Color): Unit                 = d.Fl_set_color_int(c.code.toUInt)
   def setDrawRgbColor(r: Int, g: Int, b: Int): Unit = d.Fl_set_color_rgb(r.toUByte, g.toUByte, b.toUByte)
   def drawColor: Color                             = Color(d.Fl_get_color().toInt)
@@ -207,6 +208,7 @@ object Draw:
   /** The current clip region (platform specific), if any. Only valid while drawing. */
   def clipRegion: Option[Region] = { val r = d.Fl_clip_region(); if r == null then None else Some(Region(r)) }
   /** Replaces the current clip region (`None`: no clipping). */
+  def clipRegion_=(r: Option[Region]): Unit = setClipRegion(r)
   def setClipRegion(r: Option[Region]): Unit = d.Fl_set_clip_region(r.fold(null)(_.ptr))
 
   // ----------------------------------------------------------- more text ----

@@ -16,7 +16,7 @@
 FLTK GUIs from Scala Native, in three layers that mirror Rust's `fltk-sys` / `fltk`, plus a cats-effect + fs2 layer on top.
 
 ```
-examples/upstream (87 ports + 27 regression tests)   examples/demo  examples/stress  examples/plain
+examples/upstream (87 ports + 36 tests)              examples/demo  examples/stress  examples/plain  examples/soak
                      \                                      |               |              |
   modules/fltk-effect   cats-effect + fs2: IO, Resource, Streams          (package fltk.effect)
             |
@@ -84,9 +84,18 @@ Every example is a faithful port with a `selfTest()` that drives the UI (clicks,
 | `cfltk/` | cfltk's own C examples (hello, counter, deleter, handler, handler2, cthreads, img), ported at the `fltk.sys` level | 7 |
 | `go/`, `sevenguis/` | go-fltk examples and its 7GUIs (counter, temperature, flight booker, timer, CRUD) | 14 |
 | `fltkhs/`, `zfltk/`, `moonfltk/`, `c3cfltk/` | Haskell, Zig, Lua and C3 bindings' examples | 16 |
-| `regress/` | Regression tests for bugs other bindings hit (see below) | 27 |
+| `regress/` | Regression tests for bugs other bindings hit | 27 |
+| `upstreambugs/` | Upstream bugs from [docs/FINDINGS.md](docs/FINDINGS.md) shown to be still present, through the raw C API. Each fails once upstream fixes its bug | 9 |
 
-Not ported: 7GUIs circle drawer and cells; examples from projects without a license file (FLTK.jl, fltk4lua); FLTK's own C++ `test/` programs, which some ports above already derive from. Licenses: `examples/upstream/licenses/`.
+Not ported: 7GUIs circle drawer and cells; examples from projects without a license file (FLTK.jl, fltk4lua); FLTK's own C++ `test/` programs, which some ports above already derive from ([status](docs/PENDING-EXAMPLES.md)). Each example's origin, license and screenshot: [docs/EXAMPLES.md](docs/EXAMPLES.md).
+
+## Long-running test (`examples/soak`)
+
+`sbt soak/run` runs for 5 minutes (`SOAK_SECONDS` changes that). It builds and deletes about 190 windows a
+second, each full of widgets that use every kind of registration the binding keeps, while worker threads post
+GUI work and channel messages nonstop. It fails if any registry in `fltk.Diagnostics.counts` doesn't return to
+its warm-up baseline, if resident memory keeps growing after warm-up, if posted work goes missing, or if
+anything throws.
 
 ## Regenerating the generated code
 
@@ -137,45 +146,15 @@ scala-cli run tools/bindgen -- native/fltk-sys-1.5.24/cfltk/include \
 
 ## FLTK / cfltk quirks found on the way
 
-The summary is below. The full list, with links to source lines, is in [docs/FINDINGS.md](docs/FINDINGS.md).
-
-All were verified against the FLTK 1.4 / cfltk 1.5.24 sources; most have a regression example.
-
-**Strings and pointers**
-- Widget constructors and `Fl_Menu_Item_set_label` keep the caller's string, and FLTK frees menu labels on remove. We pass copies.
-- Browser `column_widths` and FileBrowser `filter` keep the caller's pointer. fltk-rs leaks there.
-- Text functions return `malloc`'d strings that must be freed (`Fl_Text_Buffer_text`, `selection_text`, `line_text`, the terminal `text` functions). Rust leaks the SimpleTerminal one.
-- `Fl_choice*` calls `strlen` on button labels: NULL crashes, `""` hides the button.
-
-**Crashes and undefined behaviour in cfltk**
-- `Fl_draw5` (text in a box) always dereferences its image argument: passing NULL crashes.
-- Browser `hide`/`show(line)` crash on line 0 or `size+1`.
-- Tree icon setters crash on NULL and leak the previous copy. `Fl_Tree_Item_label` returns `new[]` memory and crashes on a null label.
-- `Fl_JPEG_Image_from` takes no length and reads past the buffer, so we load from a temp file.
-- Adding items to an array from `Fl_Menu_Item_new` overflows it. We don't expose that.
-- Window `set_icon` casts any image to `Fl_RGB_Image*`, so we convert first. The `icon()` getter returns platform data, not an image.
-
-**Calls that silently do the wrong thing**
-- cfltk's `Fl_Menu_X_set_mode` calls the getter, so it does nothing.
-- `Fl_Tree_close` always runs the callback.
-- `Fl_capture_window_part` returns the wrong pointer and leaks.
-- `fl_read_image` leaves alpha at 0 on macOS image surfaces.
-- Tiled and XBM images report `fail()` because their depth is 0, so Rust's `XbmImage::load` always fails.
-
-**Leaks**
-- `set_highlight_data` allocates a new style table on every call and never frees it.
-- Re-adding an existing menu path replaces the callback data in place, so the old callback leaks unless swept.
-- Rust's `remove_modify_callback` can never remove anything.
-
-**Event-loop and thread behaviour**
-- cfltk sends a synthetic event 28 to top-level windows on resize, which is why enums must be lossless.
-- `fl_show_colormap` keeps looping after its window is hidden.
-- `Fl::remove_timeout(cb, NULL)` removes every timeout with that callback, so each of our timers has its own id.
-
-**Smaller things**
-- `Fl::wait()` returns immediately while no window is shown, so a loop around it spins. `App` uses `Fl::wait(1e20)`.
-- `Fl_Window` hides `copy_label` instead of overriding it, so every widget type uses its own C functions, as fltk-rs does.
-- `Preferences`: `fromPath` writes `dir/app.prefs` with no vendor folder, and there's no flush. Only closing the root writes the file.
+About 50 bugs and surprising behaviours are written up in [docs/FINDINGS.md](docs/FINDINGS.md), with links to the exact
+source lines, their effects, how this code deals with them, and which other bindings hit them. The ones that
+matter most to any binding:
+- cfltk takes FLTK's lock in nearly every call, so `Fl_lock` must not block the GC (`@blocking`). Lock once.
+- Constructors and several setters keep the caller's string or array pointer.
+- cfltk's hooks on widgets FLTK created itself corrupt memory.
+- Enum conversions must be total: cfltk sends event 28.
+- `remove_timeout(cb, NULL)` removes every timeout with that callback.
+- A handful of cfltk functions do the wrong thing silently (`set_mode`, `Fl_Tree_close`, `pop_current`, …).
 
 ## History
 

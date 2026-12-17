@@ -2,7 +2,9 @@
 
 The examples in `src/main/scala/<origin>/` are ports of example programs from other projects. `assets/` holds
 files copied from those projects. Each port names its exact upstream file in `def source`. `regress/`
-holds regression tests written for this repo, based on bug reports and notes about those projects.
+holds regression tests written for this repo, based on bug reports and notes about those projects, and
+`upstreambugs/` holds tests showing that upstream bugs listed in `docs/FINDINGS.md` are still present.
+Both are CC0-1.0, like the rest of what was written here.
 
 | Directory | Origin | License |
 |---|---|---|

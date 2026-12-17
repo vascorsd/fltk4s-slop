@@ -111,6 +111,7 @@ final class TextBuffer private (ptr0: Ptr[Fl_Text_Buffer], val owned: Boolean) e
     val q = p
     Zone { val cp = alloc[CInt](1); if t.Fl_Text_Buffer_redo(q, cp) != 0 then Some(cp(0)) else None }
   /** Enables/disables undo (Rust's `can_undo(flag)`). */
+  def canUndo_=(on: Boolean): Unit = setCanUndo(on)
   def setCanUndo(on: Boolean): Unit = t.Fl_Text_Buffer_canUndo(p, (if on then 1 else 0).toByte)
   /** True if undo is enabled and there is something to undo. */
   def canUndo: Boolean = t.Fl_Text_Buffer_can_undo(p) != 0
@@ -282,8 +283,8 @@ object TextBuffer:
 
   private final val Tag = 0x7b00000000000001L
   private var nextId    = 1L
-  private val modify    = mutable.LongMap.empty[(Int, Int, Int, Int, String) => Unit]
-  private val predelete = mutable.LongMap.empty[(Int, Int) => Unit]
+  private[fltk] val modify    = mutable.LongMap.empty[(Int, Int, Int, Int, String) => Unit]
+  private[fltk] val predelete = mutable.LongMap.empty[(Int, Int) => Unit]
 
   /** Registered buffer callbacks (for leak checks). */
   def liveCallbacks: Int = { App.checkThread(); modify.size + predelete.size }

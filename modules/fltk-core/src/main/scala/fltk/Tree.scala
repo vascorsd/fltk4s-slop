@@ -91,6 +91,7 @@ trait TreeMethods:
   /** Replaces the whole tree (deleting the old items) with `newRoot`, an item
     * made with `TreeItem(tree, label)`; None leaves the tree empty.
     */
+  def root_=(newRoot: Option[TreeItem]): Unit = setRoot(newRoot)
   def setRoot(newRoot: Option[TreeItem]): Unit =
     val n = newRoot.fold(null)(own)
     forgetSubtree(t.Fl_Tree_root(tp), includeSelf = true)
@@ -191,14 +192,17 @@ trait TreeMethods:
   def isSelected(path: String): Boolean = withPath(path)(t.Fl_Tree_is_selected(tp, _)) == 1
   /** The item with the keyboard focus. */
   def itemFocus: Option[TreeItem] = item(t.Fl_Tree_get_item_focus(tp))
+  def itemFocus_=(it: TreeItem): Unit = setItemFocus(it)
   def setItemFocus(it: TreeItem): Unit = t.Fl_Tree_set_item_focus(tp, own(it))
 
   // --- callback info ------------------------------------------------------------------
   /** In the callback: the item it's about. */
   def callbackItem: Option[TreeItem] = item(t.Fl_Tree_callback_item(tp))
+  def callbackItem_=(it: TreeItem): Unit = setCallbackItem(it)
   def setCallbackItem(it: TreeItem): Unit = t.Fl_Tree_set_callback_item(tp, own(it))
   /** In the callback: why it runs. */
   def callbackReason: TreeReason = TreeReason(t.Fl_Tree_callback_reason(tp))
+  def callbackReason_=(r: TreeReason): Unit = setCallbackReason(r)
   def setCallbackReason(r: TreeReason): Unit = t.Fl_Tree_set_callback_reason(tp, r.code)
 
   // --- looks --------------------------------------------------------------------------
@@ -254,13 +258,16 @@ trait TreeMethods:
   /** Default icon of items (a copy, yours to close). */
   def userIcon: Option[Image] = Image.wrap(t.Fl_Tree_usericon(tp), owned = true)
   /** FLTK keeps a copy, so `img` can be closed afterwards. */
+  def userIcon_=(img: Option[Image]): Unit = setUserIcon(img)
   def setUserIcon(img: Option[Image]): Unit = t.Fl_Tree_set_usericon(tp, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
   def openIcon: Option[Image] = Image.wrap(t.Fl_Tree_openicon(tp), owned = true)
   /** The "open" ([+]) button image; FLTK keeps a copy. (cfltk can't reset it to
     * the default, and it leaks the previous copy.)
     */
+  def openIcon_=(img: Image): Unit = setOpenIcon(img)
   def setOpenIcon(img: Image): Unit = t.Fl_Tree_set_openicon(tp, img.raw.asInstanceOf[Ptr[Byte]])
   def closeIcon: Option[Image] = Image.wrap(t.Fl_Tree_closeicon(tp), owned = true)
+  def closeIcon_=(img: Image): Unit = setCloseIcon(img)
   def setCloseIcon(img: Image): Unit = t.Fl_Tree_set_closeicon(tp, img.raw.asInstanceOf[Ptr[Byte]])
 
   // --- geometry & scrolling -----------------------------------------------------------

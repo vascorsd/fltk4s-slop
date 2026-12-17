@@ -148,6 +148,7 @@ final case class ScreenInfo(n: Int, x: Int, y: Int, w: Int, h: Int):
   def workArea: (Int, Int, Int, Int) = Screen.workArea(n)
   def dpi: (Float, Float)             = Screen.dpi(n)
   def scale: Float                    = Screen.scale(n)
+  def scale_=(f: Float): Unit = setScale(f)
   def setScale(f: Float): Unit        = Screen.setScale(n, f)
 
 /** Mixed into `object Screen`. */
@@ -324,17 +325,22 @@ trait AppExtras:
   def setVisibleFocus(on: Boolean): Unit = App.visibleFocus = on
   /** Default width of scrollbars. */
   def scrollbarSize: Int = { App.checkThread(); fl.Fl_scrollbar_size() }
+  def scrollbarSize_=(px: Int): Unit = setScrollbarSize(px)
   def setScrollbarSize(px: Int): Unit = { App.checkThread(); fl.Fl_set_scrollbar_size(px) }
   def menuLinespacing: Int = { App.checkThread(); fl.Fl_menu_linespacing() }
+  def menuLinespacing_=(px: Int): Unit = setMenuLinespacing(px)
   def setMenuLinespacing(px: Int): Unit = { App.checkThread(); fl.Fl_set_menu_linespacing(px) }
   /** Makes box type `old` draw like `newType` everywhere (Rust's `set_frame_type2`). */
   def setFrameType2(old: BoxType, newType: BoxType): Unit = { App.checkThread(); fl.Fl_set_box_type(old.code, newType.code) }
   def frameBorderRadiusMax: Int = { App.checkThread(); fl.Fl_box_border_radius_max() }
   /** Max corner radius of the rounded box types. */
+  def frameBorderRadiusMax_=(px: Int): Unit = setFrameBorderRadiusMax(px)
   def setFrameBorderRadiusMax(px: Int): Unit = { App.checkThread(); fl.Fl_set_box_border_radius_max(px) }
   def frameShadowWidth: Int = { App.checkThread(); fl.Fl_box_shadow_width() }
+  def frameShadowWidth_=(px: Int): Unit = setFrameShadowWidth(px)
   def setFrameShadowWidth(px: Int): Unit = { App.checkThread(); fl.Fl_set_box_shadow_width(px) }
   def contrastLevel: Int = { App.checkThread(); fl.Fl_contrast_level() }
+  def contrastLevel_=(level: Int): Unit = setContrastLevel(level)
   def setContrastLevel(level: Int): Unit = { App.checkThread(); fl.Fl_set_contrast_level(level) }
 
   // --- fonts ---
@@ -352,6 +358,7 @@ trait AppExtras:
     currentFont = f.code
   /** Default size of labels and texts (FLTK's FL_NORMAL_SIZE). */
   def fontSize: Int = { App.checkThread(); fl.Fl_font_size() }
+  def fontSize_=(px: Int): Unit = setFontSize(px)
   def setFontSize(px: Int): Unit = { App.checkThread(); fl.Fl_set_font_size(px) }
   /** Loads the system's fonts into FLTK's table (all of them for "", or the
     * X11 pattern); returns the number of fonts in the table.
@@ -383,7 +390,7 @@ trait AppExtras:
   def unloadFont(path: String): Unit = { App.checkThread(); Zone(fl.Fl_unload_font(toCString(path))) }
 
   // --- widget ids (Rust's with_id / widget_from_id) ---
-  private val ids = mutable.HashMap.empty[String, Widget]
+  private[fltk] val ids = mutable.HashMap.empty[String, Widget]
   private[fltk] def setWidgetId(w: Widget, id: String): Unit =
     w.check()
     ids(id) = w

@@ -155,6 +155,7 @@ object Image:
 
   /** How images are resized when drawn at another size (FLTK's `Fl_Image::scaling_algorithm`). */
   def scalingAlgorithm: RgbScaling = { App.checkThread(); RgbScaling(sysImage.Fl_Image_scaling_algorithm()) }
+  def scalingAlgorithm_=(a: RgbScaling): Unit = setScalingAlgorithm(a)
   def setScalingAlgorithm(a: RgbScaling): Unit = { App.checkThread(); sysImage.Fl_Image_set_scaling_algorithm(a.code) }
 
   /** Registers FLTK's image file formats with [[SharedImage]] (and the file

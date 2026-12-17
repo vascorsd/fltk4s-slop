@@ -192,4 +192,5 @@ object Preferences:
     Zone(new Preferences(P.Fl_Preferences_from_path(toCString(path), toCString(vendor), toCString(application)), null))
   /** Which roots may be read/written (FLTK's `Fl_Preferences::file_access`). */
   def fileAccess: Int = P.Fl_Preferences_file_access().toInt
+  def fileAccess_=(flags: Int): Unit = setFileAccess(flags)
   def setFileAccess(flags: Int): Unit = P.Fl_Preferences_set_file_access(flags.toUInt)

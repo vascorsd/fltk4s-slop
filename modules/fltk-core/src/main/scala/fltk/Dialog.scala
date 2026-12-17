@@ -141,10 +141,15 @@ object Dialog:
   def okLabel: String     = { App.checkThread(); fromC(dialog.Fl_dialog_ok_label()) }
   def cancelLabel: String = { App.checkThread(); fromC(dialog.Fl_dialog_cancel_label()) }
   def closeLabel: String  = { App.checkThread(); fromC(dialog.Fl_dialog_close_label()) }
+  def noLabel_=(s: String): Unit = setNoLabel(s)
   def setNoLabel(s: String): Unit     = { App.checkThread(); Zone(dialog.Fl_dialog_set_no_label(toCString(s))) }
+  def yesLabel_=(s: String): Unit = setYesLabel(s)
   def setYesLabel(s: String): Unit    = { App.checkThread(); Zone(dialog.Fl_dialog_set_yes_label(toCString(s))) }
+  def okLabel_=(s: String): Unit = setOkLabel(s)
   def setOkLabel(s: String): Unit     = { App.checkThread(); Zone(dialog.Fl_dialog_set_ok_label(toCString(s))) }
+  def cancelLabel_=(s: String): Unit = setCancelLabel(s)
   def setCancelLabel(s: String): Unit = { App.checkThread(); Zone(dialog.Fl_dialog_set_cancel_label(toCString(s))) }
+  def closeLabel_=(s: String): Unit = setCloseLabel(s)
   def setCloseLabel(s: String): Unit  = { App.checkThread(); Zone(dialog.Fl_dialog_set_close_label(toCString(s))) }
   private def fromC(c: CString): String = if c == null then "" else fromCString(c)
 

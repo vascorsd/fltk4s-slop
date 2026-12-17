@@ -67,6 +67,7 @@ trait GroupStatics:
   def current: Option[GroupExt] =
     App.checkThread(); Widget.fromRawGroup(group.Fl_Group_current().asInstanceOf[Ptr[Byte]])
   /** Sets (or with None clears) the current group. */
+  def current_=(to: Option[GroupExt]): Unit = setCurrent(to)
   def setCurrent(to: Option[GroupExt]): Unit =
     App.checkThread(); group.Fl_Group_set_current(to.fold(null)(_.raw.asInstanceOf[Ptr[fltk.sys.Fl_Group]]))
   /** Runs `body` with no current group: widgets created inside have no parent. */

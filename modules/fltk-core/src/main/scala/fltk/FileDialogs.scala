@@ -162,7 +162,7 @@ object FileChooser:
     val cs = List(dir, pattern, title).map(NativeStrings.strdup)
     new FileChooser(d.Fl_File_Chooser_new(cs(0), cs(1), kind.code, cs(2)), cs)
 
-  private val callbacks = mutable.LongMap.empty[() => Unit]
+  private[fltk] val callbacks = mutable.LongMap.empty[() => Unit]
   private var next      = 1L
   private def newId(): Long = { next += 1; 0x3a00000000000001L | (next << 1) }
   private val trampoline: CFuncPtr2[Ptr[Fl_File_Chooser], Ptr[Byte], Unit] =

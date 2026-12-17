@@ -216,6 +216,7 @@ trait MenuExt extends Widget:
   /** Uses a standalone array from `MenuItem(...)` as this menu's items. FLTK
     * does not copy it: the array can't be closed while this menu uses it.
     */
+  final def menu_=(items: MenuItem): Unit = setMenu(items)
   final def setMenu(items: MenuItem): Unit =
     val q = p
     items.owner match

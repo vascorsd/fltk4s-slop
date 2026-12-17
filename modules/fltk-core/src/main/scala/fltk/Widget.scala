@@ -168,7 +168,7 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
 
   // --- state -------------------------------------------------------------------
   final def show(): Unit = ops.show(p)
-  final def hide(): Unit = ops.hide(p)
+  final def hide(): Unit = { ops.hide(p); App.wakeIfNoWindows() }
   /** Visible itself (its parents may still be hidden, see [[visibleR]]). */
   final def visible: Boolean  = ops.visible(p) != 0
   final def visibleR: Boolean = ops.visible_r(p) != 0
@@ -274,6 +274,7 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
     else
       markDeleted()
       fl.Fl_delete_widget(q.asInstanceOf[Ptr[Fl_Widget]])
+    App.wakeIfNoWindows()
 
   /** The C++ object is gone or going: forget it, notify listeners. */
   private[fltk] final def markDeleted(): Unit =

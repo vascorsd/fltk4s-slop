@@ -34,10 +34,15 @@ object Timeout extends harness.Example:
     win.show()
     App.run()
 
+  private var started = 0L
+
   override def selfTest(): Unit =
     period = 0.1
+    started = System.nanoTime()
     btn.doCallback()
 
-  // ~0.7s at 0.1s per tick, re-armed from the callback each time.
+  // One tick per 0.1s since selfTest. repeat() keeps the cadence, so never
+  // more than that; a loaded machine may deliver fewer, but not half as many.
   override def finalCheck(): Unit =
-    assert(ticks >= 4 && ticks <= 9, s"$ticks ticks")
+    val expected = ((System.nanoTime() - started) / 1e9 / period).toInt
+    assert(ticks <= expected + 1 && ticks >= expected / 2 && ticks >= 3, s"$ticks ticks, expected about $expected")

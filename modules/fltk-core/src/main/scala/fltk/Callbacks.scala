@@ -22,8 +22,8 @@ import fltk.sys.*
   *    when found, and swept every so often.
   */
 private[fltk] object Registry:
-  private val own     = mutable.LongMap.empty[Widget]
-  private val foreign = mutable.LongMap.empty[Widget]
+  private[fltk] val own     = mutable.LongMap.empty[Widget]
+  private[fltk] val foreign = mutable.LongMap.empty[Widget]
   private var lookups = 0
 
   def addOwn(w: Widget, p: Raw): Unit     = own(p.toLong) = w

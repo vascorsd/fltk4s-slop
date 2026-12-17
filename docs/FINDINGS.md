@@ -27,6 +27,10 @@ FLTK.jl, Lightfast, …), with links to their issues, see
 > as an established fact. Drafts of upstream reports, which have **not** been filed, are in
 > [upstream-reports.md](upstream-reports.md).
 
+**"Still present" tests.** `examples/upstream/src/main/scala/upstreambugs/` holds small tests that
+call the raw C API and assert the buggy behaviour, so a cfltk/FLTK upgrade that fixes one fails its
+test. Only bugs that can be shown safely in-process have one; crashes and memory corruption don't.
+
 Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, but surprising),
 **binding pitfall** (easy to get wrong in any binding), **fixed here** (a bug in our own code).
 
@@ -58,6 +62,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Upstream:** FLTK documents `Fl::lock()` as "call once", but the effect of calling it twice is not obvious.
 
 ### 1.3 The awake ring holds 1024 entries; extra awakes are dropped (FLTK behaviour)
+- **Still present:** `upstreambugs/awake_ring_limit`.
 
 - **Where:** [FL]/src/Fl_lock.cxx#L67 `AWAKE_RING_SIZE = 1024`.
 - **Effect:** when the ring is full, `Fl::awake(cb, data)` returns -1 and the item is lost, so the payload leaks unless the caller frees it.
@@ -65,6 +70,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Test:** `regress/awake_burst` (10k posts from 8 threads), `regress/channel_many_threads`.
 
 ### 1.4 `Fl::remove_timeout(cb, NULL)` removes every timeout using `cb` (FLTK behaviour)
+- **Still present:** `upstreambugs/remove_timeout_wildcard`.
 
 - **Where:** [FL]/src/Fl_timeout.cxx#L294 `t->callback == cb && (t->data == data || !data)`.
 - **Effect:** a binding that uses one trampoline for every timer, with NULL data, cancels all timers when it means to cancel one.
@@ -99,11 +105,20 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 - About 10k messages/s through `Channel` (awake plus queue) on an M-series Mac. Enough for UI updates; don't stream data through it.
 
+### 1.10 On macOS, hiding the last window from a timer leaves `Fl::wait` asleep (FLTK behaviour, macOS)
+
+- **Where:** [FL]/src/Fl_cocoa.mm#L835-L842. `wait` runs due timers first, then sleeps in `nextEventMatchingMask` until the next event or timer. A window going away is not an event.
+- **Effect:** `App.run()` / `Fl::run()` sleeps forever after a one-shot timer hides or deletes the last window. If the window was in front, macOS activation events often wake it, which is why it's easy to miss.
+- **Others:** Lightfast adds a zero-delay timeout plus `Fl::awake()` after destroying a window (research note I6).
+- **Fixed here:** `hide()` and `delete()` call `Fl::awake()` when no window is left (`App.wakeIfNoWindows`).
+- **Test:** `examples/soak`. Its final check hides the last window from a one-shot timer. Without the fix, 2 of 2 runs hung; with it, 2 of 2 exited. A small in-process test didn't reproduce it, because the window being hidden was in front.
+
 ---
 
 ## 2. Strings and pointers
 
 ### 2.1 Constructors and label setters keep the caller's pointer (cfltk/FLTK behaviour, HIGH)
+- **Still present:** `upstreambugs/pointers_kept`.
 
 - **Where:** cfltk's `X_new(x, y, w, h, title)` passes `title` to the FLTK constructor, which stores the pointer and does not copy it. `Fl_Menu_Item_set_label` also stores it. FLTK **frees** menu labels on remove when they were added through `Fl_Menu_::add`.
 - **Effect:** passing a temporary or arena-allocated string (Scala Native `Zone`, Go `C.CString` freed with defer, Rust `CString` dropped) gives a dangling label.
@@ -111,6 +126,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Fixed here:** `Font.set` passed a `Zone` string that FLTK keeps.
 
 ### 2.2 Setters that keep pointers: `Browser::column_widths`, `File_Browser::filter`, `File_Chooser` strings, `fl_add_symbol` names (FLTK behaviour)
+- **Still present:** `upstreambugs/pointers_kept`.
 
 - **Where:** [CF]/src/cfl_browser.cpp#L124 `self->column_widths(arr)`; [CF]/src/cfl_browser.cpp#L221; [CF]/src/cfl_dialog.cpp#L277; [CF]/src/cfl_draw.cpp#L785.
 - **Effect:** the caller's array or string must outlive the widget. fltk-rs leaks deliberately (`Box::leak`) to get that.
@@ -136,6 +152,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Test:** `regress/message_percent`.
 
 ### 2.6 `Fl_Tree_item_pathname` ignores the caller's buffer length and doesn't terminate (cfltk bug)
+- **Still present:** `upstreambugs/tree_pathname_unterminated`. The path includes the root label (`ROOT/a/b`) while the root is shown.
 
 - **Where:** [CF]/src/cfl_tree.cpp#L609-L619. It copies `strlen(temp)` bytes with `strncpy`: no terminator, and `pathnamelen` is ignored.
 - **Effect:** an unterminated string, or an overflow when the caller's buffer is shorter than the path.
@@ -144,7 +161,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 ### 2.7 `Fl_Tree_Item_label` returns `new[]` memory and crashes on an item with no label (cfltk bug)
 
 - **Where:** [CF]/src/cfl_tree.cpp#L710-L715. It calls `strlen(label)` with no null check, and the result must be freed with `delete[]`, not `free`.
-- **Here:** `TreeItem.label` frees the result with `Fl_free_str` (`free`). That is a `new[]`/`free` mismatch, which works with the macOS and glibc allocators but is technically undefined. The null-label crash is **not** guarded yet. Items made through `add(path)` always have a label.
+- **Here:** not reachable through our API. Every way it creates or relabels an item (`add`, `insert`, `TreeItem(...)`, `label_=`) passes a non-null label, and FLTK's own intermediate and root items have labels. `TreeItem.label` frees the copy with `Fl_free_str` (`free`). That is a `new[]`/`free` mismatch, which works with the macOS allocator but is technically undefined (fltk-rs leaks it instead).
 
 ---
 
@@ -162,6 +179,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Fixed here:** `setImageScaled` used to scale and then set. It now sets first and then scales the widget's own copy.
 
 ### 3.3 Tiled and XBM images report `fail()` (FLTK behaviour, affects fltk-rs)
+- **Still present:** `upstreambugs/depth_zero_images_fail`.
 
 - **Where:** [FL]/src/Fl_Image.cxx#L203-L210. `fail()` returns `ERR_NO_IMAGE` when the depth is 0. `Fl_Tiled_Image` and `Fl_Bitmap`/`Fl_XBM_Image` are built with depth 0 ([FL]/src/Fl_Tiled_Image.cxx#L58).
 - **Effect:** fltk-rs `XbmImage::load` checks `fail() < 0` ([fltk-rs image.rs#L720](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/image.rs#L720)), so it **always** returns an error for valid XBM files.
@@ -184,6 +202,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Here:** not exposed. Use `ImageSurface` readback.
 
 ### 3.7 `fl_read_image` leaves alpha at 0 on macOS RGBA reads (FLTK behaviour, macOS)
+- **Still present:** `upstreambugs/read_image_alpha`.
 
 - **Here:** `Draw.readImage(..., alpha)` overwrites every alpha byte with the requested value.
 - **Test:** `regress/offscreen_readback`.
@@ -234,6 +253,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Fixed here:** `Draw.drawTextBox` used to crash until this was understood.
 
 ### 4.2 `Fl_Surface_Device_pop_current` always returns NULL (cfltk bug)
+- **Still present:** `upstreambugs/pop_current_returns_null`.
 
 - **Where:** [CF]/src/cfl_surface.cpp#L28-L31. The result of `pop_current()` is discarded.
 
@@ -252,6 +272,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 ## 5. Menus
 
 ### 5.1 `Fl_Menu_X_set_mode` calls the getter (cfltk bug)
+- **Still present:** `upstreambugs/menu_set_mode_noop`.
 
 - **Where:** [CF]/src/cfl_menu.cpp#L104-L106: `self->mode(fl)`, i.e. `mode(int i)` with the flags used as an index. The setter is `mode(i, fl)`.
 - **Effect:** setting a menu item's mode (toggle/radio/inactive) by index does nothing, and can read out of bounds.
@@ -313,6 +334,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Test:** `regress/browser_data`.
 
 ### 7.3 `Fl_Tree_close` always runs the callback (cfltk bug)
+- **Still present:** `upstreambugs/tree_close_ignores_docallback`.
 
 - **Where:** [CF]/src/cfl_tree.cpp#L199-L201: `self->close(path, 1)`, which ignores `docallback`.
 
@@ -364,6 +386,13 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Here:** `Flex(...)` follows Rust (a row with a 5 px gap). The go-fltk ports spell out FLTK's defaults.
 - **Test:** caught by the screenshot of `go/crud` in [EXAMPLES.md](EXAMPLES.md), not by any self-test. That alone justifies the screenshots.
 
+### 8.7 `delete()` inside a callback is deferred, so shared resources can't be released right away (binding pitfall)
+
+- **Where:** inside any callback (including timers), deleting a widget goes through `Fl::delete_widget`, which deletes it when the event loop next runs (fltk-rs does the same; deleting immediately would free the widget whose callback is running).
+- **Effect:** code that deletes a window with a text editor in it and then closes the editor's buffer fails: the editor still exists and still uses the buffer. Without the check in `TextBuffer.close`, that would be a use-after-free.
+- **Here:** `TextBuffer.close` throws while any display uses it. Detach first (`editor.setBuffer(None)`), then delete, then close.
+- **Test:** found by `examples/soak` on its first run.
+
 ## 9. Missing from cfltk 1.5.24 (no C function)
 
 - `Fl_Browser::show_line` (no `make_visible` equivalent besides `topline`).
@@ -395,4 +424,5 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 | `setImageScaled` resampled the copy (3.2). | Set, then scale. |
 | A duplicate `RgbScaling` enum compiled only incrementally. | Removed. Verify with `sbt clean` or a fresh clone; sbt 2's cache hid it. |
 | `import fltk.*` shadows `scala.sys`. | Use `scala.sys.exit`. |
+| `App.run()` slept forever on macOS after a timer hid the last window (1.10). | `hide()`/`delete()` wake the loop when no window is left. Found by `examples/soak`. |
 | The `go/crud` port inherited Rust's `Flex` defaults (8.6) and rendered sideways; `sevenguis/timer` had a stray 5 px gap. | Both found by screenshots. The ports now spell out FLTK's defaults, and timer asserts the geometry. |
