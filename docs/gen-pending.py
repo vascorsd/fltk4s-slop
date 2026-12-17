@@ -1,0 +1,126 @@
+#!/usr/bin/env python3 -I
+"""Regenerates docs/PENDING-EXAMPLES.md: the port status of every program in
+FLTK's own test/ and examples/ directories.
+
+    python3 -I docs/gen-pending.py > docs/PENDING-EXAMPLES.md
+
+Run it from the repository root, after native/fetch.sh (it reads the FLTK
+sources vendored in the fltk-sys crate). "ported" is derived from the
+examples' `def source` (`harness.Source.fltk("test/x.cxx")`, directly or as
+what another port was derived from); everything else that isn't simply
+pending is in the tables below, with the reason.
+"""
+import os
+import re
+from collections import Counter
+
+FLTK = "native/fltk-sys-1.5.24/cfltk/fltk"
+EXAMPLES = "examples/upstream/src/main/scala"
+COMMIT = "a4b9c2975a2d67435300e3f96a02c751dc458a04"
+
+# Same program (or same demo, same widgets and behaviour) already ported from
+# another source: not ported again.
+COVERED = {
+    "test/hello.cxx": "`cfltk/hello`, `rs/hello_button`",
+    "test/clock.cxx": "`fltkhs/clock`",
+    "examples/chart-simple.cxx": "`rs/charts` (a chart and a choice switching its type)",
+    "examples/grid-simple.cxx": "`go/grid` (same 3x3 grid and buttons)",
+    "examples/howto-flex-simple.cxx": "`rs/flex`, `rs/hello_flex`",
+    "examples/howto-simple-svg.cxx": "`rs/hello_svg` (SVG from a string, as a box image)",
+    "examples/table-simple.cxx": "`rs/table` (same 30x26 table, A-Z headers)",
+    "examples/tabs-simple.cxx": "`rs/tabs`",
+    "examples/wizard-simple.cxx": "`rs/wizard` (three pages, next/prev)",
+}
+
+# Can't be ported with cfltk 1.5.24 / this build.
+BLOCKED = {
+    "examples/cairo-draw-x.cxx": "needs Cairo, which the prebuilt cfltk libraries don't include",
+    "examples/howto-add_fd-and-popen.cxx": "cfltk has no `Fl::add_fd`",
+    "examples/howto-parse-args.cxx": "cfltk has no `Fl::args(argc, argv, i, cb)`, `Fl::arg` or `Fl::help`",
+}
+
+# Not standalone programs.
+NOT_A_PROGRAM = {
+    "test/shadow_variables.cxx": "compile-only check of the public headers",
+    "test/resize-arrows.cxx": "helper widgets for the resize examples; ported as `fltktest/ResizeArrows.scala`",
+    "test/CubeMain.cxx": "main() of the OpenGL cube demo (FLUID UI + OpenGL)",
+}
+UNITTEST = "module of FLTK's `test/unittests` program; needs its test framework"
+
+
+def ported_paths():
+    """FLTK paths named by some example's `def source`, -> example names."""
+    found = {}
+    for root, _, files in os.walk(EXAMPLES):
+        for f in files:
+            if not f.endswith(".scala"):
+                continue
+            src = open(os.path.join(root, f), encoding="utf-8").read()
+            pkg = os.path.relpath(root, EXAMPLES).replace(os.sep, "/")
+            objs = re.findall(r"(?m)^object\s+(\w+)\s+extends\s+(?:harness\.)?Example\b", src)
+            for path in re.findall(r'harness\.Source\.fltk\("([^"]+)"\)', src):
+                for o in objs or [f[:-6]]:
+                    snake = re.sub(r"(?<!^)(?=[A-Z])", "_", o).lower()
+                    found.setdefault(path, set()).add(f"`{pkg}/{snake}`")
+    return found
+
+
+def describe(path, src):
+    m = re.search(r'(?m)^//\s+"?([A-Z][^\n]*?(?:program|demo|test|example|Example|Unit tests)[^\n]*)', src)
+    d = m.group(1) if m else ""
+    d = re.sub(r"\s*for the Fast Light Tool Kit \(FLTK\)\.?", "", d).strip(" .")
+    return d.replace("|", "/") or "(no description line)"
+
+
+def main():
+    ported = ported_paths()
+    rows = []
+    for d in ("test", "examples"):
+        for f in sorted(os.listdir(os.path.join(FLTK, d))):
+            if not f.endswith(".cxx"):
+                continue
+            path = f"{d}/{f}"
+            src = open(os.path.join(FLTK, path), errors="replace").read()
+            lines = src.count("\n")
+            base = os.path.join(FLTK, path[:-4])
+            gl = bool(re.search(r"Fl_Gl_Window|<FL/gl\.h>|glut", src))
+            fluid = os.path.exists(base + ".fl")
+            if path in ported:
+                status, note = "ported", ", ".join(sorted(ported[path]))
+            elif path in COVERED:
+                status, note = "covered", COVERED[path]
+            elif path in BLOCKED:
+                status, note = "blocked", BLOCKED[path]
+            elif path in NOT_A_PROGRAM:
+                status, note = "not a program", NOT_A_PROGRAM[path]
+            elif f.startswith("unittest_"):
+                status, note = "not a program", UNITTEST
+            elif gl:
+                status, note = "blocked", "OpenGL: the prebuilt cfltk libraries have no GL support"
+            elif fluid:
+                status, note = "pending", "FLUID-designed UI: translate the .fl by hand"
+            elif lines <= 150:
+                status, note = "pending", "easy"
+            else:
+                status, note = "pending", ""
+            rows.append((path, lines, describe(path, src), status, note))
+
+    print("# FLTK's own test/ and examples/ programs: port status\n")
+    print(f"GENERATED by `docs/gen-pending.py` from FLTK 1.4.5 [`{COMMIT[:8]}`](https://github.com/fltk/fltk/tree/{COMMIT})")
+    print("as vendored by cfltk 1.5.24, and from the examples' `def source`. Do not edit by hand.\n")
+    print("Statuses:")
+    print("- **ported**: an example here was ported from it (directly or through another binding's port).")
+    print("- **covered**: the same program or demo is already ported from another source, so it is not ported again.")
+    print("- **blocked**: it needs something cfltk 1.5.24 or the prebuilt libraries lack.")
+    print("- **not a program**: a helper, a unit-test module, or a compile check.")
+    print("- **pending**: not done yet (\"easy\" means 150 lines or fewer, no OpenGL, no FLUID).\n")
+    print("All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).\n")
+    cnt = Counter(r[3] for r in rows)
+    order = ["ported", "covered", "blocked", "not a program", "pending"]
+    print("Summary: " + ", ".join(f"{cnt[k]} {k}" for k in order if cnt[k]) + f" ({len(rows)} programs).\n")
+    print("| Program | Lines | What it is | Status | Notes |\n|---|---:|---|---|---|")
+    for path, n, d, st, note in sorted(rows, key=lambda r: (order.index(r[3]), r[0])):
+        print(f"| [`{path}`](https://github.com/fltk/fltk/blob/{COMMIT}/{path}) | {n} | {d} | {st} | {note} |")
+
+
+main()
