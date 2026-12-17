@@ -129,7 +129,8 @@ final class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, w: W):
 
 extension [G <: fltk.GroupExt](g: Widget[G])
   /** A child made by `create` (any core widget), added to this group and
-    * deleted on release. A `Flex` is laid out again.
+    * deleted on release. A `Flex` is laid out again. (On macOS a
+    * `SysMenuBar` isn't added: FLTK keeps it out of every group.)
     */
   def child[C <: fltk.Widget](create: => C): Resource[IO, Widget[C]] =
     Resource.make(g.gui.exec {
@@ -139,7 +140,11 @@ extension [G <: fltk.GroupExt](g: Widget[G])
       c match
         case cg: fltk.GroupExt => cg.end() // a new group begins itself
         case _                 => ()
-      g.core.add(c)
+      // On macOS FLTK takes a SysMenuBar out of its parent (its items go to
+      // the system menu bar): don't put it back, or it takes space in the
+      // window (and a Flex lays it out) where core code leaves none.
+      val parentless = c.isInstanceOf[fltk.SysMenuBar] && scala.util.Properties.isMac
+      if !parentless then g.core.add(c)
       g.core match
         case f: fltk.Flex => f.layout()
         case _            => ()
