@@ -1,0 +1,109 @@
+// Ported from FLTK `test/resize-example3a.cxx`
+//   https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3a.cxx
+//   Copyright 1998-2020 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/upstream/licenses/FLTK-COPYING.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
+
+package fltktest
+
+import fltk.*
+
+import ResizeArrows.{harrow, varrow}
+
+/** FLTK test/resize-example3a.cxx, from the "How does resizing work?"
+  * article: an "Out of Memory" dialog (icon, message, button) four times,
+  * at its original size and resized three ways. The icon is the resizable,
+  * so the icon grows while the message and button keep their size and move.
+  */
+object ResizeExample3a extends harness.Example:
+  def source = harness.Source.fltk("test/resize-example3a.cxx")
+
+  // resize dialog and arrow dimensions
+  val (tlx, trx, tgx, tlw, tgw, taw) = (35, 270, 470, 200, 120, 35)
+  val (tly, bly, lgy, tlh, lgh, lah) = (35, 160, 250, 90, 90, 35)
+  // window dimensions
+  val (ww, wh) = (590, 340)
+
+  final class ResizeDialog(val group: Group, val icon: Frame, val message: Frame, val button: Button)
+
+  private var resizables = Map.empty[Widget, Option[Widget]]
+
+  def resizeDialog(x: Int, y: Int, w: Int, h: Int, t: String): ResizeDialog =
+    val g = Group(x, y, w, h, t)
+    g.align = Align.TopLeft
+    g.box = BoxType.UpBox
+    val icon = Frame(x + 10, y + 10, 30, 30, "!")
+    icon.box = BoxType.DownBox
+    icon.color = Color.Yellow
+    val message = Frame(x + 50, y + 10, 140, 30, "Out of Memory")
+    message.box = BoxType.DownBox
+    val button = Button(x + 140, y + 50, 50, 30, "Darn!")
+    g.end()
+    g.resizable(icon)
+    resizables += g -> Some(icon)
+    ResizeDialog(g, icon, message, button)
+
+  var window: DoubleWindow = null
+  var tl, tr, bl, br: ResizeDialog = null
+  var la, ra, ta, ba: Frame        = null
+  private var layout: ResizeRule.Node = null
+
+  def resizablesGroup(x: Int, y: Int, w: Int, h: Int): Group =
+    val g = Group(x, y, w, h)
+    g.box = BoxType.UpBox
+    g.color = Color.White
+
+    tl = resizeDialog(x + tlx, y + tly, tlw, tlh, "Original Size")
+    tl.group.makeResizable(false)
+    resizables += tl.group -> None
+    tr = resizeDialog(x + trx, y + tly, tlw, tlh, "Horizontally Resized")
+    bl = resizeDialog(x + tlx, y + bly, tlw, tlh, "Vertically Resized")
+    br = resizeDialog(x + trx, y + bly, tlw, tlh, "Horizontally and Vertically Resized")
+
+    def arrowGroup(gx: Int, gy: Int, gw: Int, gh: Int)(arrow: Group => Frame): Frame =
+      val ag = Group(gx, gy, gw, gh)
+      ag.box = BoxType.NoBox
+      ag.color = Color.White
+      val a = arrow(ag)
+      ag.resizable(a)
+      resizables += ag -> Some(a)
+      ag.end()
+      a
+    var lgY = 0
+    la = arrowGroup(x + tlx, y + lgy, tlw, lgh) { lg => lgY = lg.y; harrow(bl.icon.x, lg.y, bl.icon.w, lah, "Initial\nwidth") }
+    ra = arrowGroup(x + trx, y + lgy, tlw, lgh)(_ => harrow(br.icon.x, lgY, bl.icon.w, lah, "Resized\nwidth"))
+    ta = arrowGroup(x + tgx, y + tly, tgw, tlh)(tg => varrow(tg.x, tr.icon.y, taw, tr.icon.h, "Initial\nheight"))
+    ba = arrowGroup(x + tgx, y + bly, tgw, tlh)(bg => varrow(bg.x, br.icon.y, taw, br.icon.h, "Resized\nheight"))
+
+    g.resizable(br.group)
+    resizables += g -> Some(br.group)
+    g.end()
+    g
+
+  def run(): Unit =
+    window = DoubleWindow(ww, wh, "resize-example3a")
+    window.color = Color.White
+    val rs = resizablesGroup(0, 0, ww, wh)
+    window.end()
+    window.resizable(rs)
+    resizables += window -> Some(rs)
+    window.sizeRange(ww, wh)
+    layout = ResizeRule.snapshot(window, resizables)
+    window.show()
+    window.setSize(ww + 50, wh + 35)
+    App.visibleFocus = false // suppress focus box
+    App.run()
+
+  override def selfTest(): Unit =
+    import ResizeRule.{Rect, rectOf}
+    ResizeRule.resizeWindow(window, ww + 50, wh + 35)
+    assert(rectOf(tr.group) == Rect(270, 35, 250, 90), s"TR ${rectOf(tr.group)}")
+    assert(rectOf(br.group) == Rect(270, 160, 250, 125), s"BR ${rectOf(br.group)}")
+    // the icon takes the extra 50 pixels; message and button just move
+    assert(rectOf(tr.icon) == Rect(280, 45, 80, 30), s"icon ${rectOf(tr.icon)}")
+    assert(rectOf(tr.message) == Rect(370, 45, 140, 30), s"message ${rectOf(tr.message)}")
+    assert(rectOf(tr.button) == Rect(460, 85, 50, 30), s"button ${rectOf(tr.button)}")
+    assert(rectOf(br.icon) == Rect(280, 170, 80, 65) && br.button.h == 30, s"icon ${rectOf(br.icon)}")
+    assert(ra.w == br.icon.w && ba.h == br.icon.h, s"arrows ${rectOf(ra)} ${rectOf(ba)}")
+    ResizeRule.checkSizes(layout, (ww + 300, wh + 120), (ww, wh))
+    assert(rectOf(br.icon) == Rect(280, 170, 30, 30), "not back to the original layout")
