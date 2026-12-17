@@ -3,3 +3,5 @@ sevenguis/timer
 regress/.*
 # animation at 24 frames/s: the frame at screenshot time depends on timing
 fltktest/animated
+# the FLUID icon is an animated GIF that plays: its frame depends on timing
+fltktest/pixmap
