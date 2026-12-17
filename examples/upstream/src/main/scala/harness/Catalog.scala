@@ -20,7 +20,7 @@ object Catalog:
     (s :: s.derivedFrom).map(_.project).distinct
       .filter(_ != Project.ThisRepo)
       .map(p => s"[${p.license}](../examples/upstream/licenses/${p.licenseFile})").mkString(", ") match
-      case "" => "none claimed"
+      case "" => "[CC0-1.0](../LICENSE)"
       case l  => l
 
   private def anchor(name: String) = name.replace('/', '-').replace('_', '-')

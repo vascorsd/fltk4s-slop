@@ -2,7 +2,7 @@
 //   https://github.com/LukyGuyLucky/cfltk-c3-binding-/blob/d892e85403dce52c04fb0f4213aa07310197817b/examples/fl_image_surface01.c3
 //   Copyright (c) 2025 LukyGuyLucky. MIT: examples/upstream/licenses/c3-cfltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
-// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+// the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
 
 package c3cfltk
 

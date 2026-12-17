@@ -2,7 +2,7 @@
 //   https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/handler2.c
 //   Copyright (c) 2019 Mohammed Alyousef. MIT: examples/upstream/licenses/cfltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
-// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+// the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
 
 package cfltk
 

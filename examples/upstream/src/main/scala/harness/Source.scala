@@ -42,7 +42,7 @@ enum Project(
     "d892e85403dce52c04fb0f4213aa07310197817b", "MIT", "c3-cfltk-MIT.txt",
     "Copyright (c) 2025 LukyGuyLucky")
   /** Written for this repo (regression tests). */
-  case ThisRepo extends Project("scala-native-fltk", "", "", "none claimed", "", "no copyright claimed")
+  case ThisRepo extends Project("scala-native-fltk", "", "", "CC0-1.0", "", "no copyright claimed")
 
 /** A link to a bug report, a line of upstream code, a note... */
 final case class Ref(title: String, url: String)

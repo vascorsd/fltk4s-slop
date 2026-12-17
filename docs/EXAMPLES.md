@@ -52,33 +52,33 @@ Projects (pinned commits):
 | [`moonfltk/textdisplay_with_colors`](#moonfltk-textdisplay-with-colors) | MoonFLTK | [MoonFLTK `examples/fltk/textdisplay-with-colors.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/textdisplay-with-colors.lua) ← [FLTK `examples/textdisplay-with-colors.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/textdisplay-with-colors.cxx) | [MIT](../examples/upstream/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/upstream/licenses/FLTK-COPYING.txt) | [🖼](#moonfltk-textdisplay-with-colors) |
 | [`moonfltk/tiled_image_demo`](#moonfltk-tiled-image-demo) | MoonFLTK | [MoonFLTK `examples/fltk/tiled_image.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/tiled_image.lua) ← [FLTK `test/tiled_image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tiled_image.cxx) | [MIT](../examples/upstream/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/upstream/licenses/FLTK-COPYING.txt) |  |
 | [`moonfltk/unittest_symbol`](#moonfltk-unittest-symbol) | MoonFLTK | [MoonFLTK `examples/fltk/unittest_symbol.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/unittest_symbol.lua) ← [FLTK `test/unittest_symbol.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/unittest_symbol.cxx) | [MIT](../examples/upstream/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/upstream/licenses/FLTK-COPYING.txt) | [🖼](#moonfltk-unittest-symbol) |
-| [`regress/anim_gif_canvas`](#regress-anim-gif-canvas) | regression test | animated GIF canvas lifecycle | none claimed | [🖼](#regress-anim-gif-canvas) |
-| [`regress/awake_burst`](#regress-awake-burst) | regression test | more than 1024 awakes from a worker burst | none claimed | [🖼](#regress-awake-burst) |
-| [`regress/browser_data`](#regress-browser-data) | regression test | browser data registry freed on remove/clear/load | none claimed | [🖼](#regress-browser-data) |
-| [`regress/browser_line_range`](#regress-browser-line-range) | regression test | browser line 0 / out of range | none claimed | [🖼](#regress-browser-line-range) |
-| [`regress/channel_many_threads`](#regress-channel-many-threads) | regression test | channel messages from many threads (thread_msg keeps one value; awake ring 1024) | none claimed | [🖼](#regress-channel-many-threads) |
-| [`regress/close_attached_buffer`](#regress-close-attached-buffer) | regression test | closing a text buffer still used by a display | none claimed | [🖼](#regress-close-attached-buffer) |
-| [`regress/dialog_choice_empty`](#regress-dialog-choice-empty) | regression test | Fl_choice with an empty third button | none claimed | [🖼](#regress-dialog-choice-empty) |
-| [`regress/draw_hook_throws`](#regress-draw-hook-throws) | regression test | a draw hook that throws is reported, no crash | none claimed | [🖼](#regress-draw-hook-throws) |
-| [`regress/empty_menu_popup`](#regress-empty-menu-popup) | regression test | popup on an empty menu | none claimed | [🖼](#regress-empty-menu-popup) |
-| [`regress/image_loaders`](#regress-image-loaders) | regression test | typed image loaders (XBM, ICO, GIF, XPM, PNM, JPEG/PNG data, tiled) | none claimed | [🖼](#regress-image-loaders) |
-| [`regress/image_replace_loop`](#regress-image-replace-loop) | regression test | image replaced every frame keeps memory flat | none claimed | [🖼](#regress-image-replace-loop) |
-| [`regress/many_timeouts`](#regress-many-timeouts) | regression test | 2000+ timers through one trampoline | none claimed | [🖼](#regress-many-timeouts) |
-| [`regress/menu_callbacks_freed`](#regress-menu-callbacks-freed) | regression test | menu item callbacks freed on clear/remove/re-add/delete | none claimed | [🖼](#regress-menu-callbacks-freed) |
-| [`regress/message_percent`](#regress-message-percent) | regression test | dialog text containing % | none claimed | [🖼](#regress-message-percent) |
-| [`regress/offscreen_readback`](#regress-offscreen-readback) | regression test | offscreen and image-surface readback | none claimed | [🖼](#regress-offscreen-readback) |
-| [`regress/quit_from_thread`](#regress-quit-from-thread) | regression test | quit from another thread | none claimed |  |
-| [`regress/rebuild_submenu`](#regress-rebuild-submenu) | regression test | rebuilding a submenu (clear_submenu + add) | none claimed | [🖼](#regress-rebuild-submenu) |
-| [`regress/remove_backwards`](#regress-remove-backwards) | regression test | removing children backwards by index | none claimed | [🖼](#regress-remove-backwards) |
-| [`regress/resize_event28`](#regress-resize-event28) | regression test | event 28 on window resize | none claimed | [🖼](#regress-resize-event28) |
-| [`regress/rgb_data_lifetime`](#regress-rgb-data-lifetime) | regression test | RGB data lifetime | none claimed | [🖼](#regress-rgb-data-lifetime) |
-| [`regress/scroll_clear`](#regress-scroll-clear) | regression test | Fl_Scroll clear keeps its scrollbars | none claimed | [🖼](#regress-scroll-clear) |
-| [`regress/set_image_copies`](#regress-set-image-copies) | regression test | set_image copies the image | none claimed | [🖼](#regress-set-image-copies) |
-| [`regress/table_draw_cell_throws`](#regress-table-draw-cell-throws) | regression test | drawCell/drawItemContent hooks throwing | none claimed | [🖼](#regress-table-draw-cell-throws) |
-| [`regress/text_buffer_text_freed`](#regress-text-buffer-text-freed) | regression test | text buffer text() copied and freed | none claimed | [🖼](#regress-text-buffer-text-freed) |
-| [`regress/tree_item_after_remove`](#regress-tree-item-after-remove) | regression test | tree item handle after the item was removed | none claimed | [🖼](#regress-tree-item-after-remove) |
-| [`regress/undo_fresh_editor`](#regress-undo-fresh-editor) | regression test | undo on a fresh editor | none claimed | [🖼](#regress-undo-fresh-editor) |
-| [`regress/widget_lifecycle`](#regress-widget-lifecycle) | regression test | widget lifetime: deletion, canonical handles, foreign widgets | none claimed | [🖼](#regress-widget-lifecycle) |
+| [`regress/anim_gif_canvas`](#regress-anim-gif-canvas) | regression test | animated GIF canvas lifecycle | [CC0-1.0](../LICENSE) | [🖼](#regress-anim-gif-canvas) |
+| [`regress/awake_burst`](#regress-awake-burst) | regression test | more than 1024 awakes from a worker burst | [CC0-1.0](../LICENSE) | [🖼](#regress-awake-burst) |
+| [`regress/browser_data`](#regress-browser-data) | regression test | browser data registry freed on remove/clear/load | [CC0-1.0](../LICENSE) | [🖼](#regress-browser-data) |
+| [`regress/browser_line_range`](#regress-browser-line-range) | regression test | browser line 0 / out of range | [CC0-1.0](../LICENSE) | [🖼](#regress-browser-line-range) |
+| [`regress/channel_many_threads`](#regress-channel-many-threads) | regression test | channel messages from many threads (thread_msg keeps one value; awake ring 1024) | [CC0-1.0](../LICENSE) | [🖼](#regress-channel-many-threads) |
+| [`regress/close_attached_buffer`](#regress-close-attached-buffer) | regression test | closing a text buffer still used by a display | [CC0-1.0](../LICENSE) | [🖼](#regress-close-attached-buffer) |
+| [`regress/dialog_choice_empty`](#regress-dialog-choice-empty) | regression test | Fl_choice with an empty third button | [CC0-1.0](../LICENSE) | [🖼](#regress-dialog-choice-empty) |
+| [`regress/draw_hook_throws`](#regress-draw-hook-throws) | regression test | a draw hook that throws is reported, no crash | [CC0-1.0](../LICENSE) | [🖼](#regress-draw-hook-throws) |
+| [`regress/empty_menu_popup`](#regress-empty-menu-popup) | regression test | popup on an empty menu | [CC0-1.0](../LICENSE) | [🖼](#regress-empty-menu-popup) |
+| [`regress/image_loaders`](#regress-image-loaders) | regression test | typed image loaders (XBM, ICO, GIF, XPM, PNM, JPEG/PNG data, tiled) | [CC0-1.0](../LICENSE) | [🖼](#regress-image-loaders) |
+| [`regress/image_replace_loop`](#regress-image-replace-loop) | regression test | image replaced every frame keeps memory flat | [CC0-1.0](../LICENSE) | [🖼](#regress-image-replace-loop) |
+| [`regress/many_timeouts`](#regress-many-timeouts) | regression test | 2000+ timers through one trampoline | [CC0-1.0](../LICENSE) | [🖼](#regress-many-timeouts) |
+| [`regress/menu_callbacks_freed`](#regress-menu-callbacks-freed) | regression test | menu item callbacks freed on clear/remove/re-add/delete | [CC0-1.0](../LICENSE) | [🖼](#regress-menu-callbacks-freed) |
+| [`regress/message_percent`](#regress-message-percent) | regression test | dialog text containing % | [CC0-1.0](../LICENSE) | [🖼](#regress-message-percent) |
+| [`regress/offscreen_readback`](#regress-offscreen-readback) | regression test | offscreen and image-surface readback | [CC0-1.0](../LICENSE) | [🖼](#regress-offscreen-readback) |
+| [`regress/quit_from_thread`](#regress-quit-from-thread) | regression test | quit from another thread | [CC0-1.0](../LICENSE) |  |
+| [`regress/rebuild_submenu`](#regress-rebuild-submenu) | regression test | rebuilding a submenu (clear_submenu + add) | [CC0-1.0](../LICENSE) | [🖼](#regress-rebuild-submenu) |
+| [`regress/remove_backwards`](#regress-remove-backwards) | regression test | removing children backwards by index | [CC0-1.0](../LICENSE) | [🖼](#regress-remove-backwards) |
+| [`regress/resize_event28`](#regress-resize-event28) | regression test | event 28 on window resize | [CC0-1.0](../LICENSE) | [🖼](#regress-resize-event28) |
+| [`regress/rgb_data_lifetime`](#regress-rgb-data-lifetime) | regression test | RGB data lifetime | [CC0-1.0](../LICENSE) | [🖼](#regress-rgb-data-lifetime) |
+| [`regress/scroll_clear`](#regress-scroll-clear) | regression test | Fl_Scroll clear keeps its scrollbars | [CC0-1.0](../LICENSE) | [🖼](#regress-scroll-clear) |
+| [`regress/set_image_copies`](#regress-set-image-copies) | regression test | set_image copies the image | [CC0-1.0](../LICENSE) | [🖼](#regress-set-image-copies) |
+| [`regress/table_draw_cell_throws`](#regress-table-draw-cell-throws) | regression test | drawCell/drawItemContent hooks throwing | [CC0-1.0](../LICENSE) | [🖼](#regress-table-draw-cell-throws) |
+| [`regress/text_buffer_text_freed`](#regress-text-buffer-text-freed) | regression test | text buffer text() copied and freed | [CC0-1.0](../LICENSE) | [🖼](#regress-text-buffer-text-freed) |
+| [`regress/tree_item_after_remove`](#regress-tree-item-after-remove) | regression test | tree item handle after the item was removed | [CC0-1.0](../LICENSE) | [🖼](#regress-tree-item-after-remove) |
+| [`regress/undo_fresh_editor`](#regress-undo-fresh-editor) | regression test | undo on a fresh editor | [CC0-1.0](../LICENSE) | [🖼](#regress-undo-fresh-editor) |
+| [`regress/widget_lifecycle`](#regress-widget-lifecycle) | regression test | widget lifetime: deletion, canonical handles, foreign widgets | [CC0-1.0](../LICENSE) | [🖼](#regress-widget-lifecycle) |
 | [`rs/animations`](#rs-animations) | fltk-rs | [fltk-rs `fltk/examples/animations.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/animations.rs) | [MIT](../examples/upstream/licenses/fltk-rs-MIT.txt) | [🖼](#rs-animations) |
 | [`rs/calculator`](#rs-calculator) | fltk-rs | [fltk-rs `fltk/examples/calculator.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator.rs) | [MIT](../examples/upstream/licenses/fltk-rs-MIT.txt) | [🖼](#rs-calculator) |
 | [`rs/calculator2`](#rs-calculator2) | fltk-rs | [fltk-rs `fltk/examples/calculator2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator2.rs) | [MIT](../examples/upstream/licenses/fltk-rs-MIT.txt) | [🖼](#rs-calculator2) |

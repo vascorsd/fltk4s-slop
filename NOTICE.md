@@ -13,9 +13,18 @@ below) into Scala, over many automatic iterations. No human wrote or edited the 
 **No copyright is claimed for that output.** Whatever copyright exists in the material it was derived
 from stays with its authors, under their licenses, listed below.
 
-No `LICENSE` is offered for the repository as a whole. Each third-party piece keeps its own
-license. If you need explicit terms for the remaining parts, the generated glue code, ask the repo
-owner.
+## License of the original parts: CC0-1.0
+
+Some parts are not taken from third-party material: the build, the generator, the glue code, the
+harness, the regression tests and the docs. To the extent that any rights exist in them, they are
+dedicated to the public domain under **CC0 1.0 Universal** ([LICENSE](LICENSE)). CC0 was chosen
+because it states "no copyright claimed" in legal form, and its fallback license covers countries
+that don't recognise public-domain dedications.
+
+CC0 does **not** relicense third-party material. Anything derived from the projects below stays
+under that project's license, as listed in the table. For files that mix both (for example a port,
+or core code modelled on fltk-rs), the upstream notice governs the derived parts, and CC0 covers
+only what was added here.
 
 ## What comes from where
 
@@ -27,8 +36,8 @@ owner.
 | `examples/upstream/src/main/scala/{rs,cfltk,go,sevenguis,fltkhs,zfltk,moonfltk,c3cfltk}/**` (87 ports) | One upstream file each, named in the file's header and in its `def source` | See the per-project table in [examples/upstream/licenses/README.md](examples/upstream/licenses/README.md) | `examples/upstream/licenses/*` |
 | 8 of those ports that are second-hand ports of FLTK's own `test/` and `examples/` programs (marked "which was itself ported from FLTK" in their headers) | FLTK 1.4.5 | LGPL-2.0 with the FLTK exceptions, in addition to the intermediate project's MIT | [FLTK-COPYING.txt](examples/upstream/licenses/FLTK-COPYING.txt) |
 | `examples/upstream/assets/*` | fltk-rs, cfltk and FLTK files; the list is in [examples/upstream/licenses/README.md](examples/upstream/licenses/README.md) | MIT / LGPL-2.0 with the FLTK exceptions | as listed |
-| `examples/upstream/src/main/scala/regress/**` (regression tests) | Written here. Each one links the bug reports or code it is based on (see [docs/EXAMPLES.md](docs/EXAMPLES.md)) | none claimed | |
-| `docs/research/other-bindings.md`, `docs/FINDINGS.md` | Notes about other projects, with short quoted code fragments and links | Fragments belong to their projects | |
+| `examples/upstream/src/main/scala/regress/**` (regression tests) | Written here. Each one links the bug reports or code it is based on (see [docs/EXAMPLES.md](docs/EXAMPLES.md)) | CC0-1.0 | [LICENSE](LICENSE) |
+| `docs/**`, `tools/**`, `build.sbt`, `native/fetch.sh`, `examples/{demo,plain,stress}/**`, `examples/upstream/src/main/scala/harness/**` | Written here. The docs quote short code fragments from other projects, with links | CC0-1.0; the quoted fragments belong to their projects | [LICENSE](LICENSE) |
 | `docs/screenshots/*.png` | Rendered by FLTK from the examples above | Same as the example they show | |
 
 Each ported file starts with a header naming:

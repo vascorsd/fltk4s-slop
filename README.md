@@ -6,7 +6,8 @@
 > passed. That work is FLTK, cfltk, fltk-rs and the other bindings whose examples were ported.
 >
 > **We claim no copyright on any of it.** Rights in the material it was derived from stay with its
-> authors, under their licenses. See [NOTICE.md](NOTICE.md) for every source, its license and the
+> authors, under their licenses. Whatever is original here is dedicated to the public domain under
+> [CC0-1.0](LICENSE). See [NOTICE.md](NOTICE.md) for every source, its license and the
 > compatibility notes. It was made for learning and as a proof of concept. Expect bugs, and verify
 > anything before you rely on it.
 

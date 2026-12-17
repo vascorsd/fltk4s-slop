@@ -2,7 +2,7 @@
 //   https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/clock.hs
 //   Copyright (c) 2015 Aditya Siram. MIT: examples/upstream/licenses/fltkhs-demos-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
-// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+// the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
 
 package fltkhs
 

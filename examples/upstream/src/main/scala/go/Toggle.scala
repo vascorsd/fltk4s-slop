@@ -2,7 +2,7 @@
 //   https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/toggle/main.go
 //   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/upstream/licenses/go-fltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
-// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+// the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
 
 package go
 
