@@ -37,6 +37,13 @@ private[fltktest] object Support:
     win.exec(_.setSize(w, h)) >>
       Check.eventually(win.exec(x => (x.w, x.h)).flatMap(s => Check(s == (w, h), s"window is ${s._1}x${s._2}, wanted ${w}x$h")))
 
+  /** The fp version of core's `ResizeRule.checkSizes`: checks the layout
+    * for the window's current size, then for each of `sizes`.
+    */
+  def checkSizes(win: Widget[fltk.Widget], n: ResizeRule.Node, sizes: (Int, Int)*): IO[Unit] =
+    win.exec(_ => ResizeRule.check(n)) >>
+      sizes.toList.traverse_((w, h) => resizeWindow(win, w, h) >> win.exec(_ => ResizeRule.check(n)))
+
   /** Pixel (x, y) of widget `w` drawn offscreen. GUI thread. */
   def pixel(w: fltk.Widget, x: Int, y: Int): (Int, Int, Int) =
     Using.resource(fltk.ImageSurface(w.w, w.h)) { surf =>
