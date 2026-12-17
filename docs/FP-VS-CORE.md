@@ -192,3 +192,39 @@ Known limits:
   so its streams end late.
 - A `gui.exec` thunk isn't interruptible once it runs. Keep it short, and use `gui.modal` for
   blocking calls.
+
+## More fltk-rs pairs (animations … hello_svg)
+
+The fp versions of `rs/animations`, `calculator`, `calculator2`, `charts`, `closable_tab`,
+`closable_tabs2`, `composite_widgets`, `counter2`–`counter4`, `custom_choice`, `custom_dial`,
+`custom_popup`, `defaults`, `editor`, `editor2`, `fb`, `flex`, `format_text`, `frames`, `gradients`,
+`hello_flex` and `hello_svg` are in [`examples/fp/src/main/scala/rs`](../examples/fp/src/main/scala/rs).
+Each makes the core version's checks (selfTest and finalCheck), and `examples/fp/fp-compare.sh`
+finds their screenshots identical to the core baselines, except the ones listed in
+`examples/fp/compare-skip.txt` (animated, or hover colours that follow the real pointer).
+
+What carried over, and what didn't:
+- **Message loops** (`App.channel` + `waitEvent`: counter2, calculator, closable_tabs2, editor2)
+  become merged streams of the widgets' messages; the loop body becomes a pure `update` (Mvu) or,
+  when it shows dialogs or does file I/O (the editors), one `foreach` that handles one message at
+  a time, like the loop.
+- **Things FLTK needs answered synchronously stay core code** inside `gui.exec`: draw hooks
+  (counter3, custom_dial, gradients), `handle` hooks whose return value matters (composite_widgets'
+  push-to-callback, the editors' drag-and-drop), and format_text's buffer modify callback, which must
+  update the style buffer in the same moment as the text (its styling logic is a pure function).
+- **Nested loops** (custom_popup, custom_choice: a popup window with a `waitFor` loop) run with
+  `gui.modal`, from a stream, instead of inside a callback or a handler.
+- **Timers** (animations, fb) are `Stream.fixedRate`; fb's world is an immutable value scanned
+  forward.
+- **Draw hooks set after `show()`** may never run if nothing redraws the widget: core code sets them
+  before its loop starts, i.e. before the first draw. The fp counter3 shows the window after theming.
+
+New in fltk-effect for these:
+- `menu.subscribeItems(entries)` ([Menus.scala](../modules/fltk-effect/src/main/scala/fltk/effect/Menus.scala)):
+  menu items as a stream of their values; each item keeps its own callback.
+- `widget.subscribeEventsWith(snapshot)`: like `subscribeEvents`, with a snapshot function that runs
+  when the event arrives, for event state `EventInfo` hasn't got (custom_popup reads
+  `App.eventXRoot`).
+- **Fix:** on macOS FLTK takes a `SysMenuBar` out of its parent group (its items go to the system
+  menu bar). `child(...)` added it back, so in a Flex it took 30 px of the window that core code
+  leaves to the editor. `child` no longer adds it there (`regress/effect_sys_menu_bar`).
