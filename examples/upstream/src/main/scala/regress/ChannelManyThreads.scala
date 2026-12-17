@@ -22,6 +22,7 @@ object ChannelManyThreads extends harness.Example:
   private val last      = Array.fill(Threads)(-1)
   private var outOfOrder = 0
   private var sender: App.Sender[(Int, Int)] = null
+  private var receiver: App.Receiver[(Int, Int)] = null
 
   def run(): Unit =
     val win = Window(300, 100, "channel")
@@ -29,12 +30,14 @@ object ChannelManyThreads extends harness.Example:
     win.show()
     val (s, r) = App.channel[(Int, Int)]()
     sender = s
-    while App.waitEvent() do
-      r.recv().foreach { (t, i) =>
-        received += 1
-        if i != last(t) + 1 then outOfOrder += 1
-        last(t) = i
-      }
+    receiver = r
+    while App.waitEvent() do r.recv().foreach(take)
+
+  private def take(m: (Int, Int)): Unit =
+    val (t, i) = m
+    received += 1
+    if i != last(t) + 1 then outOfOrder += 1
+    last(t) = i
 
   override def selfTest(): Unit =
     (0 until Threads).map { t =>
@@ -47,6 +50,10 @@ object ChannelManyThreads extends harness.Example:
       throw AssertionError("send(null) accepted")
     catch case _: NullPointerException | _: IllegalArgumentException => ()
 
+  // One message per loop turn (as in fltk-rs programs) can fall behind on a
+  // busy machine: what matters is that nothing is lost or reordered, so
+  // take whatever is still queued before checking.
   override def finalCheck(): Unit =
+    receiver.recvAll().foreach(take)
     assert(received == Threads * PerThread, s"received $received of ${Threads * PerThread}")
     assert(outOfOrder == 0, s"$outOfOrder out of order")

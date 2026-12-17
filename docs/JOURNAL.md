@@ -56,11 +56,23 @@ The tags and commits are listed in the README's "History" section.
      go-fltk, pyFltk, MoonFLTK, FLTK.jl, Lightfast, …), several hundred issues in total.
    - The result is [research/other-bindings.md](research/other-bindings.md). Each finding was then
      checked against this code or turned into a regression test.
-9. **Provenance pass** (this commit)
+9. **Provenance pass**
    - Every example names its exact upstream file at a pinned commit, with copyright and license.
    - Regression tests link their evidence.
    - The catalog [EXAMPLES.md](EXAMPLES.md), screenshots, [NOTICE.md](../NOTICE.md), this journal,
      [FINDINGS.md](FINDINGS.md) and the [draft upstream reports](upstream-reports.md) were added.
+
+10. **Hardening round**
+    - `upstreambugs/`: 9 tests that show cfltk/FLTK bugs from FINDINGS are still present. Each fails
+      once upstream fixes its bug.
+    - `examples/soak`: 5 minutes of building and deleting windows while workers post work. It found
+      the macOS last-window hang (FINDINGS 1.10, fixed) and the deferred-delete trap (8.7).
+    - Core consistency: `x_=` for every single-value property, plus `fltk.Diagnostics`.
+    - An agent audited `fltk-effect` and fixed it, and added `examples/fp`: the 7GUIs and two fltk-rs
+      examples written with IO/Resource/fs2, next to their core versions, plus effect regression
+      tests. The comparison is in [FP-VS-CORE.md](FP-VS-CORE.md).
+    - Timing-sensitive checks (`go/timeout`, `regress/channel_many_threads`) no longer depend on
+      machine load.
 
 ## Key decisions, and why
 
@@ -110,11 +122,18 @@ A fresh clone was tested the same way, and regenerating the bindings gave no dif
 
 ## Picking this up later
 
-Open ends:
+Decided out of scope for now:
 - Linux and Windows. Only macOS arm64 has been built and run. `fetch.sh` and `build.sbt` would
   need the other cfltk release archives.
-- The null-label crash in `TreeItem.label` (FINDINGS 2.7) is not guarded.
-- File the [draft upstream reports](upstream-reports.md), after review.
-- More examples. FLTK's own `test/` (about 147 files) and `examples/` (about 51) are the obvious
-  next source; see [EXAMPLES.md](EXAMPLES.md) for what's covered.
+- CI.
+- Publishing.
+- Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
+
+Open ends:
+- More examples. FLTK's own `test/` and `examples/` programs are listed in
+  [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md). Next step: mark the ones that repeat what is already
+  ported, then port the rest that are easy.
 - The missing cfltk functions (FINDINGS §9) need cfltk changes or a small C shim.
+- The fp layer covers the widgets the ports use. See [FP-VS-CORE.md](FP-VS-CORE.md) for its known
+  limits: cancelling a dialog hides the topmost modal window, and `events` needs widgets created
+  from Scala.
