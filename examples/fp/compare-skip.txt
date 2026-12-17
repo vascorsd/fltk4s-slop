@@ -14,3 +14,15 @@ rs/pong
 rs/system_fonts
 # shows the working directory, which is examples/fp here and examples/upstream for the core version
 rs/tree
+# the clock faces show the current time
+fltkhs/clock
+# the label counts ticks of a 10 ms timer and its colour steps with them
+zfltk/thread_awake
+# an animated GIF: the frame depends on when the screenshot is taken
+fltkexamples/animgifimage_simple
+# the core screenshot is taken while the 500-step run is still going (its bar at some %)
+fltkexamples/progress_simple
+# the terminal shows the current date and time
+fltkexamples/simple_terminal
+# 200 random numbers, seeded with the time
+fltkexamples/tree_custom_sort
