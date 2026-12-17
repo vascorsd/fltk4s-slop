@@ -395,4 +395,4 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 | `setImageScaled` resampled the copy (3.2). | Set, then scale. |
 | A duplicate `RgbScaling` enum compiled only incrementally. | Removed. Verify with `sbt clean` or a fresh clone; sbt 2's cache hid it. |
 | `import fltk.*` shadows `scala.sys`. | Use `scala.sys.exit`. |
-| The `go/crud` port inherited Rust's `Flex` defaults (8.6) and rendered sideways. | Found by its screenshot. The port now spells out FLTK's defaults. |
+| The `go/crud` port inherited Rust's `Flex` defaults (8.6) and rendered sideways; `sevenguis/timer` had a stray 5 px gap. | Both found by screenshots. The ports now spell out FLTK's defaults, and timer asserts the geometry. |

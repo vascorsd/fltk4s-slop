@@ -58,7 +58,7 @@ object Catalog:
       val s           = ex.source
       val (doc, file) = Examples.docs.getOrElse(name, ("", ""))
       sb ++= s"### ${anchor(name)}\n\n"
-      sb ++= s"`$name`: [port source]($portsDir/$file)\n\n"
+      sb ++= s"`$name`: [${if s.project == Project.ThisRepo then "test source" else "port source"}]($portsDir/$file)\n\n"
       if s.project == Project.ThisRepo then sb ++= s"- **Regression test:** ${s.summary}\n"
       else
         sb ++= s"- **Ported from:** ${link(s)}, ${s.project.copyright}, ${s.project.license}\n"

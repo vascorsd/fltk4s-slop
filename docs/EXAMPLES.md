@@ -501,7 +501,7 @@ own through `Draw.addSymbol`.
 
 ### regress-anim-gif-canvas
 
-`regress/anim_gif_canvas`: [port source](../examples/upstream/src/main/scala/regress/AnimGifCanvas.scala)
+`regress/anim_gif_canvas`: [test source](../examples/upstream/src/main/scala/regress/AnimGifCanvas.scala)
 
 - **Regression test:** animated GIF canvas lifecycle
 - **Reference:** [FLTK Fl_Anim_GIF_Image: decouple the canvas before deleting it](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Anim_GIF_Image.cxx#L519-L520)
@@ -517,7 +517,7 @@ canvas must stop the image.
 
 ### regress-awake-burst
 
-`regress/awake_burst`: [port source](../examples/upstream/src/main/scala/regress/AwakeBurst.scala)
+`regress/awake_burst`: [test source](../examples/upstream/src/main/scala/regress/AwakeBurst.scala)
 
 - **Regression test:** more than 1024 awakes from a worker burst
 - **Reference:** [FLTK Fl_lock.cxx: awake ring of 1024, full ring drops the item](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_lock.cxx#L67-L99)
@@ -533,7 +533,7 @@ arrive anyway (App.execute queues on our side and coalesces wake-ups).
 
 ### regress-browser-data
 
-`regress/browser_data`: [port source](../examples/upstream/src/main/scala/regress/BrowserData.scala)
+`regress/browser_data`: [test source](../examples/upstream/src/main/scala/regress/BrowserData.scala)
 
 - **Regression test:** browser data registry freed on remove/clear/load
 - **Reference:** [go-fltk Browser: icons map keyed by line number](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/browser.go#L15)
@@ -551,7 +551,7 @@ using it there must be refused rather than corrupt FLTK's pointer.
 
 ### regress-browser-line-range
 
-`regress/browser_line_range`: [port source](../examples/upstream/src/main/scala/regress/BrowserLineRange.scala)
+`regress/browser_line_range`: [test source](../examples/upstream/src/main/scala/regress/BrowserLineRange.scala)
 
 - **Regression test:** browser line 0 / out of range
 - **Reference:** [c3-cfltk fl_file_browser01: crashes with line 0](https://github.com/LukyGuyLucky/cfltk-c3-binding-/blob/d892e85403dce52c04fb0f4213aa07310197817b/examples/fl_file_browser01.c3#L16-L17)
@@ -571,7 +571,7 @@ leaking the copy. The binding must range-check all of them.
 
 ### regress-channel-many-threads
 
-`regress/channel_many_threads`: [port source](../examples/upstream/src/main/scala/regress/ChannelManyThreads.scala)
+`regress/channel_many_threads`: [test source](../examples/upstream/src/main/scala/regress/ChannelManyThreads.scala)
 
 - **Regression test:** channel messages from many threads (thread_msg keeps one value; awake ring 1024)
 - **Reference:** [FLTK POSIX driver: thread_message is a single static slot](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/drivers/Posix/Fl_Posix_System_Driver.cxx#L377-L393)
@@ -588,7 +588,7 @@ stuck in the queue until some unrelated event).
 
 ### regress-close-attached-buffer
 
-`regress/close_attached_buffer`: [port source](../examples/upstream/src/main/scala/regress/TextPitfalls.scala)
+`regress/close_attached_buffer`: [test source](../examples/upstream/src/main/scala/regress/TextPitfalls.scala)
 
 - **Regression test:** closing a text buffer still used by a display
 - **Reference:** [fltk-rs TextBuffer::delete: must not be deleted while a display needs it](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/text.rs#L96-L111)
@@ -603,7 +603,7 @@ pointer. Once detached (or the display is gone) it can be closed.
 
 ### regress-dialog-choice-empty
 
-`regress/dialog_choice_empty`: [port source](../examples/upstream/src/main/scala/regress/DialogChoiceEmpty.scala)
+`regress/dialog_choice_empty`: [test source](../examples/upstream/src/main/scala/regress/DialogChoiceEmpty.scala)
 
 - **Regression test:** Fl_choice with an empty third button
 - **Reference:** [cfltk Fl_choice*: strlen(b2) on the third button](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_dialog.cpp#L127-L169)
@@ -618,7 +618,7 @@ third button.
 
 ### regress-draw-hook-throws
 
-`regress/draw_hook_throws`: [port source](../examples/upstream/src/main/scala/regress/DrawHookThrows.scala)
+`regress/draw_hook_throws`: [test source](../examples/upstream/src/main/scala/regress/DrawHookThrows.scala)
 
 - **Regression test:** a draw hook that throws is reported, no crash
 - **Reference:** [fltk-rs draw shim wraps the closure in catch_unwind](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/macros/widget.rs#L923-L932)
@@ -635,7 +635,7 @@ loop) unless caught at the trampoline. It must be reported through
 
 ### regress-empty-menu-popup
 
-`regress/empty_menu_popup`: [port source](../examples/upstream/src/main/scala/regress/MenuPitfalls.scala)
+`regress/empty_menu_popup`: [test source](../examples/upstream/src/main/scala/regress/MenuPitfalls.scala)
 
 - **Regression test:** popup on an empty menu
 - **Reference:** [go-fltk #64: popup() on an empty menu crashes](https://github.com/pwiecz/go-fltk/issues/64)
@@ -650,7 +650,7 @@ Also a standalone empty popup array.
 
 ### regress-image-loaders
 
-`regress/image_loaders`: [port source](../examples/upstream/src/main/scala/regress/ImageLoaders.scala)
+`regress/image_loaders`: [test source](../examples/upstream/src/main/scala/regress/ImageLoaders.scala)
 
 - **Regression test:** typed image loaders (XBM, ICO, GIF, XPM, PNM, JPEG/PNG data, tiled)
 - **Reference:** [FLTK Fl_Image::fail(): non-zero for depth 0 (bitmaps)](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Image.cxx#L203-L212)
@@ -665,7 +665,7 @@ exception, not a NULL or a half-built image.
 
 ### regress-image-replace-loop
 
-`regress/image_replace_loop`: [port source](../examples/upstream/src/main/scala/regress/ImageReplaceLoop.scala)
+`regress/image_replace_loop`: [test source](../examples/upstream/src/main/scala/regress/ImageReplaceLoop.scala)
 
 - **Regression test:** image replaced every frame keeps memory flat
 - **Reference:** [MoonFLTK #23: a new PNG every frame grew memory until GC](https://github.com/stetre/moonfltk/issues/23)
@@ -682,7 +682,7 @@ macOS; elsewhere only the loop runs).
 
 ### regress-many-timeouts
 
-`regress/many_timeouts`: [port source](../examples/upstream/src/main/scala/regress/ManyTimeouts.scala)
+`regress/many_timeouts`: [test source](../examples/upstream/src/main/scala/regress/ManyTimeouts.scala)
 
 - **Regression test:** 2000+ timers through one trampoline
 - **Reference:** [FLTK remove_timeout: NULL data is a wildcard, removes all matches](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Timeout.cxx#L276-L300)
@@ -700,7 +700,7 @@ closure exactly once (research report: timers, "2000+ timers").
 
 ### regress-menu-callbacks-freed
 
-`regress/menu_callbacks_freed`: [port source](../examples/upstream/src/main/scala/regress/MenuPitfalls.scala)
+`regress/menu_callbacks_freed`: [test source](../examples/upstream/src/main/scala/regress/MenuPitfalls.scala)
 
 - **Regression test:** menu item callbacks freed on clear/remove/re-add/delete
 - **Reference:** [go-fltk: item callbacks freed only on menu deletion](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/menu.go#L24-L34)
@@ -717,7 +717,7 @@ the old one would leak), and deleting the menu.
 
 ### regress-message-percent
 
-`regress/message_percent`: [port source](../examples/upstream/src/main/scala/regress/MessagePercent.scala)
+`regress/message_percent`: [test source](../examples/upstream/src/main/scala/regress/MessagePercent.scala)
 
 - **Regression test:** dialog text containing %
 - **Reference:** [fltkhs #140: % in dialog text used as a printf format](https://github.com/deech/fltkhs/issues/140)
@@ -732,7 +732,7 @@ with "%s", so the text must arrive verbatim (and we must not escape it).
 
 ### regress-offscreen-readback
 
-`regress/offscreen_readback`: [port source](../examples/upstream/src/main/scala/regress/OffscreenReadback.scala)
+`regress/offscreen_readback`: [test source](../examples/upstream/src/main/scala/regress/OffscreenReadback.scala)
 
 - **Regression test:** offscreen and image-surface readback
 - **Reference:** [cfltk Fl_capture_window_part returns the image's data, not a copy](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_draw.cpp#L623-L629)
@@ -751,7 +751,7 @@ freed with `delete[]`; surfaces must be popped before they're deleted.
 
 ### regress-quit-from-thread
 
-`regress/quit_from_thread`: [port source](../examples/upstream/src/main/scala/regress/QuitFromThread.scala)
+`regress/quit_from_thread`: [test source](../examples/upstream/src/main/scala/regress/QuitFromThread.scala)
 
 - **Regression test:** quit from another thread
 - **Reference:** [Lightfast: quit from another thread goes through Fl::awake](https://github.com/lambda-symbolics/lightfast/blob/38df2965/native/api_runtime.cpp#L167-L184)
@@ -766,7 +766,7 @@ deadline (the smoke driver would otherwise close the windows at ~1s).
 
 ### regress-rebuild-submenu
 
-`regress/rebuild_submenu`: [port source](../examples/upstream/src/main/scala/regress/MenuPitfalls.scala)
+`regress/rebuild_submenu`: [test source](../examples/upstream/src/main/scala/regress/MenuPitfalls.scala)
 
 - **Regression test:** rebuilding a submenu (clear_submenu + add)
 - **Reference:** [go-fltk #95: rebuilt submenu crashed on keyboard navigation](https://github.com/pwiecz/go-fltk/issues/95)
@@ -781,7 +781,7 @@ reading freed memory; fresh lookups work and the new callbacks run.
 
 ### regress-remove-backwards
 
-`regress/remove_backwards`: [port source](../examples/upstream/src/main/scala/regress/RemoveBackwards.scala)
+`regress/remove_backwards`: [test source](../examples/upstream/src/main/scala/regress/RemoveBackwards.scala)
 
 - **Regression test:** removing children backwards by index
 - **Reference:** [MoonFLTK PR #10: memory corruption removing children](https://github.com/stetre/moonfltk/pull/10)
@@ -799,7 +799,7 @@ out-of-range indexes into no-ops, never crashes.
 
 ### regress-resize-event28
 
-`regress/resize_event28`: [port source](../examples/upstream/src/main/scala/regress/ResizeEvent28.scala)
+`regress/resize_event28`: [test source](../examples/upstream/src/main/scala/regress/ResizeEvent28.scala)
 
 - **Regression test:** event 28 on window resize
 - **Reference:** [cfltk resize() sends Fl::handle(28, top_window())](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/include/cfltk/cfl_widget.hpp#L58-L65)
@@ -814,7 +814,7 @@ at 27. zfltk crashed converting it. Our handlers must get it as a plain
 
 ### regress-rgb-data-lifetime
 
-`regress/rgb_data_lifetime`: [port source](../examples/upstream/src/main/scala/regress/RgbDataLifetime.scala)
+`regress/rgb_data_lifetime`: [test source](../examples/upstream/src/main/scala/regress/RgbDataLifetime.scala)
 
 - **Regression test:** RGB data lifetime
 - **Reference:** [cfltk Fl_RGB_Image_new copies, _from_data borrows](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_image.cpp#L142-L169)
@@ -830,7 +830,7 @@ live [[PixelBuffer]] must not outlive the buffer.
 
 ### regress-scroll-clear
 
-`regress/scroll_clear`: [port source](../examples/upstream/src/main/scala/regress/ScrollClear.scala)
+`regress/scroll_clear`: [test source](../examples/upstream/src/main/scala/regress/ScrollClear.scala)
 
 - **Regression test:** Fl_Scroll clear keeps its scrollbars
 - **Reference:** [go-fltk #105: removing all children removed the scrollbars](https://github.com/pwiecz/go-fltk/issues/105)
@@ -846,7 +846,7 @@ which the scroll crashes or never scrolls again. `clear()` (FLTK's
 
 ### regress-set-image-copies
 
-`regress/set_image_copies`: [port source](../examples/upstream/src/main/scala/regress/SetImageCopies.scala)
+`regress/set_image_copies`: [test source](../examples/upstream/src/main/scala/regress/SetImageCopies.scala)
 
 - **Regression test:** set_image copies the image
 - **Reference:** [cfltk set_image copies the image](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/include/cfltk/cfl_macros.h#L253-L255)
@@ -861,7 +861,7 @@ caller changes or closes its own, and must keep drawing afterwards.
 
 ### regress-table-draw-cell-throws
 
-`regress/table_draw_cell_throws`: [port source](../examples/upstream/src/main/scala/regress/TableDrawCellThrows.scala)
+`regress/table_draw_cell_throws`: [test source](../examples/upstream/src/main/scala/regress/TableDrawCellThrows.scala)
 
 - **Regression test:** drawCell/drawItemContent hooks throwing
 - **Reference:** [fltk-rs draw_cell shim wraps the closure in catch_unwind](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/macros/table.rs#L394-L411)
@@ -878,7 +878,7 @@ Same for the tree's `drawItemContent` hook.
 
 ### regress-text-buffer-text-freed
 
-`regress/text_buffer_text_freed`: [port source](../examples/upstream/src/main/scala/regress/TextPitfalls.scala)
+`regress/text_buffer_text_freed`: [test source](../examples/upstream/src/main/scala/regress/TextPitfalls.scala)
 
 - **Regression test:** text buffer text() copied and freed
 - **Reference:** [FLTK Fl_Text_Buffer::text() returns a malloc'd copy](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Text_Buffer.cxx#L261-L262)
@@ -897,7 +897,7 @@ valid after the buffer changes (it isn't a view).
 
 ### regress-tree-item-after-remove
 
-`regress/tree_item_after_remove`: [port source](../examples/upstream/src/main/scala/regress/TreeItemAfterRemove.scala)
+`regress/tree_item_after_remove`: [test source](../examples/upstream/src/main/scala/regress/TreeItemAfterRemove.scala)
 
 - **Regression test:** tree item handle after the item was removed
 - **Reference:** [go-fltk TreeItem is a raw pointer; Remove/Clear free it](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/tree.go#L28-L46)
@@ -915,7 +915,7 @@ reuses the freed address.
 
 ### regress-undo-fresh-editor
 
-`regress/undo_fresh_editor`: [port source](../examples/upstream/src/main/scala/regress/TextPitfalls.scala)
+`regress/undo_fresh_editor`: [test source](../examples/upstream/src/main/scala/regress/TextPitfalls.scala)
 
 - **Regression test:** undo on a fresh editor
 - **Reference:** [go-fltk #92: Ctrl+Z on a fresh editor crashed](https://github.com/pwiecz/go-fltk/issues/92)
@@ -928,7 +928,7 @@ null cursor pointer to `Fl_Text_Buffer::undo`; FLTK must cope.)
 
 ### regress-widget-lifecycle
 
-`regress/widget_lifecycle`: [port source](../examples/upstream/src/main/scala/regress/WidgetLifecycle.scala)
+`regress/widget_lifecycle`: [test source](../examples/upstream/src/main/scala/regress/WidgetLifecycle.scala)
 
 - **Regression test:** widget lifetime: deletion, canonical handles, foreign widgets
 - **Reference:** [go-fltk widget_deletion_test.go](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/widget_deletion_test.go)

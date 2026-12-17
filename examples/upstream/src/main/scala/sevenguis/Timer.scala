@@ -34,7 +34,9 @@ object Timer extends harness.Example:
     val col = Flex(Padding, Padding, win.w - Padding * 2, win.h - Padding * 2).column()
     col.setPad(Padding)
 
+    // go-fltk's NewFlex keeps FLTK's gap 0; ours starts with Rust's 5 px.
     var row = Flex(0, 0, 0, 0).row()
+    row.pad = 0
     var label = Frame(0, 0, 0, 0, "Elapsed Time:").withAlign(Align.Inside | Align.Left)
     row.fixed(label, LabelWidth)
     elapsed = Progress(0, 0, 0, 0)
@@ -45,6 +47,7 @@ object Timer extends harness.Example:
     elapsedLabel = Frame(0, 0, 0, 0, "0.0s").withAlign(Align.Inside | Align.Left)
 
     row = Flex(0, 0, 0, 0).row()
+    row.pad = 0
     label = Frame(0, 0, 0, 0, "Duration:").withAlign(Align.Inside | Align.Left)
     row.fixed(label, LabelWidth)
     slider = Slider(0, 0, 0, 0).withType(SliderType.Horizontal.code)
@@ -82,6 +85,7 @@ object Timer extends harness.Example:
     slider.doCallback()
     assert(math.abs(elapsed.maximum - 0.6) < 1e-6, s"max ${elapsed.maximum}") // Fl_Progress stores floats
     resetBtn.doCallback()
+    assert(elapsed.x == Padding + LabelWidth && slider.x == Padding + LabelWidth, s"rows gap: bar x=${elapsed.x}, slider x=${slider.x}")
 
   // Reset ran ~0.7s ago with a 0.6s duration: the bar filled up and stopped.
   override def finalCheck(): Unit =
