@@ -134,9 +134,11 @@ extension [G <: fltk.GroupExt](g: Widget[G])
     */
   def child[C <: fltk.Widget](create: => C): Resource[IO, Widget[C]] =
     Resource.make(g.gui.exec {
-      // Created with no current group (FLTK would otherwise add it to whatever
-      // group is open), then added explicitly.
-      val c = fltk.Group.unparented(create)
+      // Created with this group as the current one (not whatever group is
+      // open), so it is created inside its parent, as in core code. A window
+      // created parentless is marked hidden by FLTK and so a subwindow
+      // wouldn't be shown with its parent (regress/effect_child_window).
+      val c = fltk.Group.unparented { fltk.Group.setCurrent(Some(g.core)); create }
       c match
         case cg: fltk.GroupExt => cg.end() // a new group begins itself
         case _                 => ()
