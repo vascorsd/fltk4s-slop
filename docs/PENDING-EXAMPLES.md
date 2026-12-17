@@ -12,12 +12,13 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 67 ported, 8 covered, 15 blocked, 16 not a program, 51 pending (157 programs).
+Summary: 69 ported, 8 covered, 15 blocked, 16 not a program, 49 pending (157 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
 | [`examples/animgifimage-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-simple.cxx) | 40 | Minimal program for displaying an animated GIF file | ported | `fltkexamples/animgifimage_simple` |
 | [`examples/browser-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/browser-simple.cxx) | 79 | Simple Fl_Browser widget example. - erco 07/26/2019 | ported | `fltkexamples/browser_simple` |
+| [`examples/draggable-group.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/draggable-group.cxx) | 270 | Use `fltk-config --compile draggable-group.cxx' to build this example | ported | `fltkexamples/draggable_group` |
 | [`examples/howto-draw-an-x.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-draw-an-x.cxx) | 48 | (no description line) | ported | `fltkexamples/howto_draw_an_x` |
 | [`examples/howto-remap-numpad-keyboard-keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-remap-numpad-keyboard-keys.cxx) | 87 | Numeric keypad demo program | ported | `fltkexamples/howto_remap_numpad_keyboard_keys` |
 | [`examples/howto-text-over-image-button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-text-over-image-button.cxx) | 76 | Simple example of a button with text over an image | ported | `fltkexamples/howto_text_over_image_button` |
@@ -27,6 +28,7 @@ Summary: 67 ported, 8 covered, 15 blocked, 16 not a program, 51 pending (157 pro
 | [`examples/progress-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/progress-simple.cxx) | 72 | (no description line) | ported | `fltkexamples/progress_simple` |
 | [`examples/shapedwindow.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/shapedwindow.cxx) | 124 | (no description line) | ported | `fltkexamples/shapedwindow` |
 | [`examples/simple-terminal.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/simple-terminal.cxx) | 54 | Simple Example app using Fl_Terminal. - erco 10/12/2017 | ported | `fltkexamples/simple_terminal` |
+| [`examples/table-spreadsheet.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet.cxx) | 273 | Simple example of an interactive spreadsheet using Fl_Table | ported | `fltkexamples/table_spreadsheet` |
 | [`examples/table-with-right-click-menu.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-click-menu.cxx) | 131 | Simple example of using Fl_Table with popup menus - Greg Ercolano 12/16/2023 | ported | `fltkexamples/table_with_right_click_menu` |
 | [`examples/table-with-right-column-stretch-fit.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-column-stretch-fit.cxx) | 147 | (no description line) | ported | `fltkexamples/table_with_right_column_stretch_fit` |
 | [`examples/textdisplay-with-colors.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/textdisplay-with-colors.cxx) | 53 | For an example of a color text *editor*, see the 'editor' | ported | `moonfltk/textdisplay_with_colors` |
@@ -126,14 +128,12 @@ Summary: 67 ported, 8 covered, 15 blocked, 16 not a program, 51 pending (157 pro
 | [`examples/animgifimage-resize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-resize.cxx) | 185 | Test program for Fl_Anim_GIF_Image::copy() | pending |  |
 | [`examples/animgifimage.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage.cxx) | 303 | Test program for displaying animated GIF files using the | pending |  |
 | [`examples/callbacks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/callbacks.cxx) | 151 | Callback macros example program | pending |  |
-| [`examples/draggable-group.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/draggable-group.cxx) | 270 | Use `fltk-config --compile draggable-group.cxx' to build this example | pending |  |
 | [`examples/howto-browser-with-icons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-browser-with-icons.cxx) | 180 | (no description line) | pending |  |
 | [`examples/howto-drag-and-drop.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-drag-and-drop.cxx) | 152 | A simple demo of 'drag and drop' with FLTK | pending |  |
 | [`examples/howto-menu-with-images.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-menu-with-images.cxx) | 216 | (no description line) | pending |  |
 | [`examples/table-as-container.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-as-container.cxx) | 157 | Originally the 'widgettable.cxx' example program that came with | pending |  |
 | [`examples/table-sort.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-sort.cxx) | 304 | Originally the 'sortapp.cxx' example program that came with | pending |  |
 | [`examples/table-spreadsheet-with-keyboard-nav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet-with-keyboard-nav.cxx) | 338 | Simple example of an interactive spreadsheet using Fl_Table | pending |  |
-| [`examples/table-spreadsheet.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet.cxx) | 273 | Simple example of an interactive spreadsheet using Fl_Table | pending |  |
 | [`examples/table-with-keynav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-keynav.cxx) | 176 | Started with the "testkeyboardnav.cxx" example from the original | pending |  |
 | [`examples/tree-custom-draw-items.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-draw-items.cxx) | 192 | This demonstrates that item content can be dynamic and highly customized | pending |  |
 | [`test/ask.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/ask.cxx) | 170 | Standard dialog test program | pending |  |
