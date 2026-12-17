@@ -19,20 +19,8 @@ import fltk.effect.*
   * FLTK callbacks too: App.errorCount) and every widget was deleted.
   */
 object Main extends FltkApp:
-  val all: List[FpExample] = List(
-    go.Crud,
-    rs.Counter,
-    rs.HelloButton,
-    sevenguis.Counter,
-    sevenguis.FlightBooker,
-    sevenguis.Temperature,
-    sevenguis.Timer,
-    regress.EffectAppQuit,
-    regress.EffectDialogCancel,
-    regress.EffectEventSnapshot,
-    regress.EffectNoLostEvents,
-    regress.EffectStreamEndsOnDelete
-  ).sortBy(_.name)
+  /** Every `object X extends FpExample`, collected by build.sbt. */
+  val all: List[FpExample] = FpExamples.all.sortBy(_.name)
 
   def run(gui: Gui, args: List[String]): IO[ExitCode] =
     args match
@@ -66,7 +54,12 @@ object Main extends FltkApp:
         ex.ui(gui).use { ui =>
           IO.sleep((total / 2).min(300.millis)) >>
             ex.selfTest(gui, ui) >>
-            IO.monotonic.flatMap(now => IO.sleep((start + total - now).max(Duration.Zero)))
+            IO.monotonic.flatMap(now => IO.sleep((start + total - now).max(Duration.Zero))) >>
+            // FLTK_SCREENSHOTS=<dir>: save the windows, like the core harness
+            // does, so fp-compare.sh can compare them with the core version's
+            scala.sys.env.get("FLTK_SCREENSHOTS").filter(_.nonEmpty).fold(IO.unit) { dir =>
+              gui.exec(Screenshots.capture(dir, ex.name)).void
+            }
         }
       } >> leftOver
     def report(result: Either[Throwable, Unit]): IO[ExitCode] =

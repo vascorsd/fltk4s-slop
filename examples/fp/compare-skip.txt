@@ -1,0 +1,3 @@
+# fp examples whose screenshot depends on time; one regex per line
+sevenguis/timer
+regress/.*
