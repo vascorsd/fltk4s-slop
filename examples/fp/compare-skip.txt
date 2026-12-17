@@ -4,3 +4,6 @@ regress/.*
 # hover colours follow the real mouse pointer: the baseline has "7" hovered
 # because the pointer was there; a fresh core run matches the fp one
 rs/calculator2
+# animated by timers: the picture depends on when the screenshot is taken
+rs/animations
+rs/fb

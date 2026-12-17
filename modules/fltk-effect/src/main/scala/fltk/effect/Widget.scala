@@ -99,6 +99,13 @@ final class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, w: W):
   def subscribeEvents: Resource[IO, Stream[IO, EventInfo]] =
     eventHub.subscribe(snapshotEvent)(installHandle())
 
+  /** [[subscribeEvents]] with your own snapshot, run on the GUI thread when
+    * the event arrives (like `callbacks`'s): read event state `EventInfo`
+    * hasn't got there, e.g. `App.eventXRoot`. Later it has changed.
+    */
+  def subscribeEventsWith[A](snapshot: EventInfo => A): Resource[IO, Stream[IO, A]] =
+    eventHub.subscribe(e => snapshot(snapshotEvent(e)))(installHandle())
+
   // The event number comes from the hook: FLTK's global `Fl::event()` is only
   // the event being dispatched, not one sent with `handle(e)` directly.
   private def snapshotEvent(e: Event): EventInfo = App.eventInfo().copy(event = e)
