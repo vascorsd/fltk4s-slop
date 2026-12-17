@@ -83,7 +83,7 @@ The tags and commits are listed in the README's "History" section.
 
 ```sh
 native/fetch.sh                  # prebuilt libs + fltk-sys crate (headers for bindgen)
-sbt --batch clean compile        # clean, because sbt 2's cache once hid a compile error
+sbt --batch "clean; compile"     # clean, because sbt 2's cache once hid a compile error
 examples/upstream/smoke.sh       # 114 examples, each self-checking
 sbt --batch stress/run           # GC + threads stress
 docs/gen-examples.sh             # regenerates docs/EXAMPLES.md + screenshots

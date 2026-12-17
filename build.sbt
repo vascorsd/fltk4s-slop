@@ -90,6 +90,16 @@ lazy val stress = project // threading/GC torture test
   .dependsOn(effect)
   .settings(native, publish / skip := true)
 
+// fp-style ports (cats-effect + fs2 over fltk-effect) of some of the
+// core-style examples below, to compare the two side by side
+// (docs/FP-VS-CORE.md).
+//   sbt "fp/run --list"   sbt "fp/run sevenguis/counter"   examples/fp/smoke.sh
+lazy val fp = project
+  .in(file("examples/fp"))
+  .enablePlugins(ScalaNativePlugin)
+  .dependsOn(effect)
+  .settings(native, publish / skip := true)
+
 // Examples ported from fltk-rs, cfltk and other FLTK bindings, in one binary.
 //   sbt "upstream/run --list"     sbt "upstream/run rs/hello_button"
 //   examples/upstream/smoke.sh    runs them all briefly (CI-style check)
@@ -141,5 +151,5 @@ lazy val upstream = project
 
 lazy val root = project
   .in(file("."))
-  .aggregate(sys, core, effect, demo, plain, stress, soak, upstream)
+  .aggregate(sys, core, effect, demo, plain, stress, soak, upstream, fp)
   .settings(publish / skip := true)
