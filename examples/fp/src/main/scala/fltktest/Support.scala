@@ -4,6 +4,7 @@
 package fltktest
 
 import cats.effect.{IO, Resource}
+import cats.syntax.all.*
 import scala.util.Using
 
 import fltk.effect.*
@@ -52,6 +53,38 @@ private[fltktest] object Support:
       surf.draw(w)
       Using.resource(surf.image())(img => (img.toRgbData, img.w, img.h))
     }
+
+  /** The label alignment toggles of bitmap.cxx, image.cxx and pixmap.cxx,
+    * in their order: left, right, top, bottom, inside, text over, inactive.
+    */
+  final case class AlignToggles(buttons: Seq[Widget[fltk.ToggleButton]]):
+    val Seq(leftb, rightb, topb, bottomb, insideb, overb, inactb) = buttons: @unchecked
+
+    /** The alignment and "inactive" they select (core's button_cb). GUI thread. */
+    def selected: (Align, Boolean) =
+      var i = Align.Center
+      if leftb.core.value then i = i | Align.Left
+      if rightb.core.value then i = i | Align.Right
+      if topb.core.value then i = i | Align.Top
+      if bottomb.core.value then i = i | Align.Bottom
+      if insideb.core.value then i = i | Align.Inside
+      if overb.core.value then i = i | Align.TextOverImage
+      (i, inactb.core.value)
+
+    /** What they select, at every click of any of them. */
+    def selections: Resource[IO, fs2.Stream[IO, (Align, Boolean)]] =
+      buttons.toList.traverse(_.subscribeCallbacks(_ => selected)).map(_.reduce(_ merge _))
+
+    /** Clicks one as the user would (flips it, runs its callback). */
+    def click(t: Widget[fltk.ToggleButton]): IO[Unit] = t.exec { t => t.value = !t.value; t.doCallback() }
+    def set(t: Widget[fltk.ToggleButton], on: Boolean): IO[Unit] = t.exec { t => t.value = on; t.doCallback() }
+
+  object AlignToggles:
+    def apply[G <: fltk.GroupExt](w: Widget[G]): Resource[IO, AlignToggles] =
+      List((25, 50, 50, "left"), (75, 50, 50, "right"), (125, 50, 50, "top"), (175, 50, 50, "bottom"),
+           (225, 50, 50, "inside"), (25, 75, 100, "text over"), (125, 75, 100, "inactive"))
+        .traverse((x, y, ww, l) => w.child(fltk.ToggleButton(x, y, ww, 25, l)))
+        .map(new AlignToggles(_))
 
   /** Example assets, from `examples/upstream/assets` (as core's
     * `harness.Assets`; smoke.sh runs the fp binary from examples/fp).
