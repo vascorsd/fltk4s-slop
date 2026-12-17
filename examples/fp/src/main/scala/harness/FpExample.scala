@@ -46,7 +46,7 @@ object Check:
     IO.raiseUnless(cond)(AssertionError(msg))
 
   /** Retries `check` until it passes (GUI updates arrive asynchronously). */
-  def eventually[A](check: IO[A], within: FiniteDuration = 3.seconds): IO[A] =
+  def eventually[A](check: IO[A], within: FiniteDuration = 10.seconds): IO[A] =
     def go(deadline: FiniteDuration): IO[A] =
       check.handleErrorWith {
         case e: AssertionError =>

@@ -110,7 +110,7 @@ object Editor2 extends harness.Example:
           case Event.DndRelease => released = true; true
           case Event.Paste if dnd && released =>
             val path = Paths.get(App.eventText.trim.replace("file://", ""))
-            if Files.exists(path) then
+            if path.toString.nonEmpty && Files.exists(path) then
               // a timeout, to avoid pasting the path into the buffer
               App.addTimeout(0.0) { _ =>
                 try buf.loadFile(path.toString)

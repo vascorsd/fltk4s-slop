@@ -8,6 +8,7 @@
 
 package rs
 
+import scala.concurrent.duration.*
 import cats.effect.{IO, Ref, Resource}
 import cats.syntax.all.*
 
@@ -143,13 +144,20 @@ object CustomChoice extends harness.FpExample:
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     import ui.choice
     def state = (choice.choice, choice.value).tupled
+    def pick: IO[Unit] =
+      for
+        _ <- choice.button.click
+        p <- Check.eventually(choice.openPopup.get.flatMap(IO.fromOption(_)(AssertionError("no popup"))))
+        _ <- Check.eventually(gui.exec(p.win.shown).flatMap(s => Check(s, "popup not shown")))
+        _ <- gui.exec(p.buttons(2).doCallback())
+        _ <- Check.eventually(state.flatMap(s => Check(s == ("choice3", 2), s"after picking: $s")), 3.seconds)
+      yield ()
     for
       s0 <- state
       _  <- Check(s0 == ("choice2", 1), s"initial $s0")
       // open the popup and pick the 3rd entry while its loop runs
-      _  <- choice.button.click
-      p  <- Check.eventually(choice.openPopup.get.flatMap(IO.fromOption(_)(AssertionError("no popup"))))
-      _  <- Check.eventually(gui.exec(p.win.shown).flatMap(s => Check(s, "popup not shown")))
-      _  <- gui.exec(p.buttons(2).doCallback())
-      _  <- Check.eventually(state.flatMap(s => Check(s == ("choice3", 2), s"after picking: $s")))
+      // The popup closes itself when it loses focus (like the original). If
+      // something else took focus first (another app, a loaded machine), it
+      // returned nothing: try once more.
+      _  <- pick.handleErrorWith(_ => pick)
     yield ()

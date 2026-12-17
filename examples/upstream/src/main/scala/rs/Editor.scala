@@ -75,7 +75,7 @@ object Editor extends harness.Example:
         case Event.DndRelease => released = true; true
         case Event.Paste if dnd && released =>
           val path = Paths.get(App.eventText.trim.replace("file://", ""))
-          if Files.exists(path) then
+          if path.toString.nonEmpty && Files.exists(path) then
             // a timeout, to avoid pasting the path into the buffer
             App.addTimeout(0.0) { _ =>
               try buf.loadFile(path.toString)
@@ -106,7 +106,10 @@ object Editor extends harness.Example:
           }
         }
       case "&File/&Save\t" =>
-        if !State.saved && Files.exists(State.currentFile) then
+        // Rust's `PathBuf::new().exists()` is false, but Java's Files.exists(Paths.get(""))
+        // is true (the current directory): check for the empty path, or this would
+        // try to write the text over the current directory.
+        if !State.saved && State.currentFile.toString.nonEmpty && Files.exists(State.currentFile) then
           try Files.writeString(State.currentFile, State.buf.text) catch case _: java.io.IOException => ()
       case "&File/Save &as...\t" =>
         nfcGetFile(FileDialogType.BrowseSaveFile).foreach { c =>

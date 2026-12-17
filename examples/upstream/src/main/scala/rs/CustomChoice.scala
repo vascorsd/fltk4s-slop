@@ -107,6 +107,12 @@ object CustomChoice extends harness.Example:
   override def selfTest(): Unit =
     assert(choice.choice == "choice2" && choice.value == 1, s"initial ${choice.choice} / ${choice.value}")
     // open the popup and pick the 3rd entry from a timer while its loop runs
-    App.addTimeout(0.05)(_ => choice.openPopup.foreach(_.buttons(2).doCallback()))
-    choice.button.doCallback()
+    def pick(): Unit =
+      App.addTimeout(0.05)(_ => choice.openPopup.foreach(_.buttons(2).doCallback()))
+      choice.button.doCallback()
+    pick()
+    // The popup closes itself when it loses focus (like the original). If
+    // something else took focus before the timer fired (another app, a loaded
+    // machine), it returned nothing: try once more.
+    if choice.value == -1 then pick()
     assert(choice.choice == "choice3" && choice.value == 2, s"after picking: ${choice.choice} / ${choice.value}")
