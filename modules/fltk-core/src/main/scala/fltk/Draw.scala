@@ -41,6 +41,8 @@ object Draw:
   // ------------------------------------------------------ lines & shapes ----
   /** Line style and width (0 = thinnest). `dashes`: on/off lengths, at most 9 pairs. */
   def setLineStyle(style: LineStyle, width: Int = 0, dashes: Seq[Int] = Nil): Unit =
+    // FLTK reads dash/gap pairs up to a 0: an odd count is undefined behaviour
+    require(dashes.size % 2 == 0, s"dashes come in (dash, gap) pairs, got ${dashes.size} values")
     if dashes.isEmpty then d.Fl_line_style(style.code, width, null)
     else
       val n = math.min(dashes.size, 18)

@@ -2,7 +2,7 @@
 """Regenerates docs/PENDING-EXAMPLES.md: the port status of every program in
 FLTK's own test/ and examples/ directories.
 
-    python3 -I docs/gen-pending.py > docs/PENDING-EXAMPLES.md
+    python3 -I docs/gen-pending.py   (writes docs/PENDING-EXAMPLES.md)
 
 Run it from the repository root, after native/fetch.sh (it reads the FLTK
 sources vendored in the fltk-sys crate). "ported" is derived from the
@@ -10,7 +10,10 @@ examples' `def source` (`harness.Source.fltk("test/x.cxx")`, directly or as
 what another port was derived from); everything else that isn't simply
 pending is in the tables below, with the reason.
 """
+import contextlib
+import io
 import os
+import sys
 import re
 from collections import Counter
 
@@ -122,4 +125,13 @@ def main():
         print(f"| [`{path}`](https://github.com/fltk/fltk/blob/{COMMIT}/{path}) | {n} | {d} | {st} | {note} |")
 
 
-main()
+if not os.path.isdir(os.path.join(FLTK, "test")):
+    sys.exit(f"{FLTK} not found: run native/fetch.sh first (docs/PENDING-EXAMPLES.md left unchanged)")
+# Written here, not through a shell redirect, so a failure can't leave an empty file.
+OUT = "docs/PENDING-EXAMPLES.md"
+buf = io.StringIO()
+with contextlib.redirect_stdout(buf):
+    main()
+with open(OUT, "w") as f:
+    f.write(buf.getvalue())
+print(f"wrote {OUT}")

@@ -462,6 +462,18 @@ its [FAQ](https://github.com/fltk-rs/fltk-rs/blob/master/FAQ.md), the FLTK 1.4 m
 to FLTK 1.4.5 / fltk-rs 1.5 and weren't already listed above. "Checked" means the claim was confirmed
 in the pinned FLTK or cfltk sources. Items with no mark come from the documentation alone.
 
+Tests and protections (all in `examples/upstream/src/main/scala/regress/ManualGotchas.scala`):
+
+| Item | In code | Test |
+|---|---|---|
+| Window created inside a current group | `Window(w, h, title)` is always top-level, like `Fl_Window(w, h)`. `Window(x, y, w, h, title)` still embeds, which is how subwindows are made | `regress/window_in_current_group` |
+| `delete()` then a nested loop | Using a deleted handle throws `WidgetDeletedException` | `regress/delete_then_nested_loop` |
+| Esc / Cmd-Q go through the window callback | Documented on `WindowExt` | `regress/window_callback_close` |
+| `@` and `&` in labels | `Labels.escape(text)` | `regress/label_special_chars` |
+| Embedded NUL | Documented; the string is cut at the NUL | `regress/nul_in_strings` |
+| Odd dash count | `Draw.setLineStyle` rejects it | `regress/line_style_dashes` |
+| Environment changes rendering | `smoke.sh` (core and fp) clears `FLTK_SCHEME` and `FLTK_SCALING_FACTOR` | every smoke run |
+
 - **A window created while a group is current becomes a subwindow (checked).** Only
   `Fl_Window(w, h)` resets `Fl_Group::current(0)`. The `(x, y, w, h)` constructor, which cfltk's
   `Fl_Window_new` and so `fltk-core` use, adds the new window to the current group

@@ -21,7 +21,7 @@ bin=$(ls "$root"/target/out/native*/scala-*/fp/fp 2>/dev/null | head -1)
 
 pass=0; fail=0; failed=()
 for name in $("$bin" --list | grep -E "$filter"); do
-  out=$(FLTK_SMOKE=$secs perl -e 'alarm shift; exec @ARGV' 60 "$bin" "$name" 2>&1)
+  out=$(FLTK_SMOKE=$secs env -u FLTK_SCHEME -u FLTK_SCALING_FACTOR perl -e 'alarm shift; exec @ARGV' 60 "$bin" "$name" 2>&1)
   code=$?
   if [[ $code -eq 0 && "$out" == *"SMOKE OK $name"* ]]; then
     pass=$((pass+1)); echo "ok   $name"

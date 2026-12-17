@@ -11,6 +11,8 @@
 #   FLTK_RESOURCES=<file>   append "name wall_s cpu_s max_rss_bytes peak_footprint_bytes"
 #                           (tab-separated, measured by /usr/bin/time -l) for each run
 #   SKIP_LINK=1             use the binary already built
+# FLTK_SCHEME and FLTK_SCALING_FACTOR are cleared for each run, so results and
+# screenshots do not depend on the environment (docs/FINDINGS.md §13).
 set -uo pipefail
 cd "$(dirname "$0")"
 root=$(cd ../.. && pwd)
@@ -31,7 +33,7 @@ for name in $("$bin" --list | grep -E "$filter"); do
   if [[ -n "$shots" && -n "${SHOTS_MISSING_ONLY:-}" && -e "$shots/${name//\//_}.png" ]]; then shots=""; fi
   tf=$(mktemp)
   out=$(FLTK_SCREENSHOTS=$shots FLTK_SMOKE=$secs /usr/bin/time -l -o "$tf" \
-        perl -e 'alarm shift; exec @ARGV' 60 "$bin" "$name" 2>&1)
+        env -u FLTK_SCHEME -u FLTK_SCALING_FACTOR perl -e 'alarm shift; exec @ARGV' 60 "$bin" "$name" 2>&1)
   code=$?
   if [[ -n "${FLTK_RESOURCES:-}" && $code -eq 0 ]]; then
     awk -v n="$name" '

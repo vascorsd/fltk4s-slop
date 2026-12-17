@@ -91,9 +91,17 @@ trait WindowExt extends GroupExt:
 /** Window constructors: `X(x, y, w, h, title)`, `X(w, h, title)` (placed by
   * the OS) and `X()` (zero-sized and placed by the OS, for the builder
   * helpers), like Rust's `new` and `default`.
+  *
+  * A window created while a group is current (another window before its
+  * `end()`) is added to that group: it becomes a subwindow embedded in it.
+  * That holds for `X(x, y, w, h, title)` and `X()`, and is how subwindows are
+  * made. `X(w, h, title)` is always top-level, like FLTK's `Fl_Window(w, h)`:
+  * it clears the current group first, so a forgotten `end()` can't embed a
+  * dialog in another window (docs/FINDINGS.md §13).
   */
 abstract class WindowCompanion[W <: WindowExt](ops: WidgetOps, wrap: Raw => W) extends WidgetCompanion[W](ops, wrap):
   def apply(w: Int, h: Int, title: String): W =
+    Group.setCurrent(None) // top-level, like Fl_Window(w, h); the new window becomes current
     val win = apply(0, 0, w, h, title)
     win.freePosition()
     win
