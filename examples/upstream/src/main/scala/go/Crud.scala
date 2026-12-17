@@ -1,3 +1,9 @@
+// Ported from go-fltk `examples/7GUIs/crud/main.go`
+//   https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/crud/main.go
+//   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/upstream/licenses/go-fltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package go
 
 import scala.collection.mutable.ArrayBuffer
@@ -8,13 +14,19 @@ import fltk.*
   * surname-prefix filter. Each browser line carries the user id as data.
   */
 object Crud extends harness.Example:
-  def source = "go-fltk/7GUIs/crud/main.go"
+  def source = harness.Source.goFltk("examples/7GUIs/crud/main.go")
 
   val WidgetHeight  = 25
   val WidgetPadding = 5
   val WidgetWidth   = 80
 
-  private def row(): Flex = Flex(0, 0, 0, 0).withType(FlexType.Row.code)
+  // go-fltk's NewFlex keeps FLTK's defaults (a column, no gap); our Flex(...)
+  // follows Rust (a row, 5 px gap), so spell FLTK's defaults out.
+  private def flex(x: Int, y: Int, w: Int, h: Int, t: FlexType = FlexType.Column): Flex =
+    val f = Flex(x, y, w, h).withType(t.code)
+    f.pad = 0
+    f
+  private def row(): Flex = flex(0, 0, 0, 0, FlexType.Row)
   private def label(s: String): Frame = Frame(0, 0, 0, 0, s).withAlign(Align.Inside | Align.Left)
 
   final case class User(id: Int, var name: String, var surname: String)
@@ -50,7 +62,7 @@ object Crud extends harness.Example:
     var deleteBtn: Button        = null
 
     win.begin()
-    private val col = Flex(WidgetPadding, WidgetPadding, win.w - WidgetPadding * 2, win.h - WidgetPadding * 2)
+    private val col = flex(WidgetPadding, WidgetPadding, win.w - WidgetPadding * 2, win.h - WidgetPadding * 2)
     col.pad = WidgetPadding
 
     locally {
@@ -68,7 +80,7 @@ object Crud extends harness.Example:
       r.pad = WidgetPadding
       listBrowser = HoldBrowser(0, 0, 0, 0)
       locally {
-        val c = Flex(0, 0, 0, 0)
+        val c = flex(0, 0, 0, 0)
         locally {
           val r = row()
           c.fixed(r, WidgetHeight)

@@ -1,3 +1,9 @@
+// Ported from zfltk `examples/customwidget.zig`
+//   https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/customwidget.zig
+//   Copyright (c) 2021 Mohammed Alyousef. MIT: examples/upstream/licenses/zfltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package zfltk
 
 import scala.scalanative.unsafe.*
@@ -13,7 +19,7 @@ import fltk.*
   * event handler; here a 16 ms timer moves the knob, so the UI isn't blocked.
   */
 object CustomSwitch extends harness.Example:
-  def source = "zfltk/examples/customwidget.zig"
+  def source = harness.Source.zfltk("examples/customwidget.zig")
 
   // the custom box type: a down box inset into the free box area
   private val drawBox: CFuncPtr5[CInt, CInt, CInt, CInt, CUnsignedInt, Unit] =

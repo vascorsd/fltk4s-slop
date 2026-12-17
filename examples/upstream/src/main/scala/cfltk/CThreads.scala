@@ -1,3 +1,9 @@
+// Ported from cfltk `examples/cthreads.cpp`
+//   https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/cthreads.cpp
+//   Copyright (c) 2019 Mohammed Alyousef. MIT: examples/upstream/licenses/cfltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package cfltk
 
 import scala.scalanative.unsafe.*
@@ -13,7 +19,7 @@ import fltk.sys.*
   * annotation (the lock is recursive, so with it held they never wait).
   */
 object CThreads extends harness.Example:
-  def source = "cfltk/examples/cthreads.cpp"
+  def source = harness.Source.cfltk("examples/cthreads.cpp")
 
   private var box: Ptr[Fl_Box] = null
   @volatile private var written = 0

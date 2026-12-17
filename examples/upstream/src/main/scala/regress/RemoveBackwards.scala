@@ -10,7 +10,12 @@ import fltk.*
   * out-of-range indexes into no-ops, never crashes.
   */
 object RemoveBackwards extends harness.Example:
-  def source = "regression: removing children backwards by index"
+  def source = harness.Source.regression(
+    "removing children backwards by index",
+    harness.Ref("MoonFLTK PR #10: memory corruption removing children", "https://github.com/stetre/moonfltk/pull/10"),
+    harness.Ref("MoonFLTK groupclear removes backwards", harness.Project.MoonFltk.url("src/group.cc#L28-L43")),
+    harness.Ref("FLTK Fl_Group::remove(int) shifts the rest down", harness.Project.Fltk.url("src/Fl_Group.cxx#L585-L607")),
+  )
 
   private var b: Browser     = null
   private var tree: Tree     = null

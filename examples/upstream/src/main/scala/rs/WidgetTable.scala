@@ -1,3 +1,9 @@
+// Ported from fltk-rs `fltk/examples/widget_table.rs`
+//   https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/widget_table.rs
+//   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/upstream/licenses/fltk-rs-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package rs
 
 import fltk.*
@@ -6,7 +12,7 @@ import fltk.*
   * cells, using the table as a group.
   */
 object WidgetTable extends harness.Example:
-  def source = "fltk-rs/fltk/examples/widget_table.rs"
+  def source = harness.Source.fltkRs("fltk/examples/widget_table.rs")
 
   private var table: fltk.Table = null
 

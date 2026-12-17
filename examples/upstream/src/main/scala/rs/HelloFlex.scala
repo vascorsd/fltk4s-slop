@@ -1,10 +1,16 @@
+// Ported from fltk-rs `fltk/examples/hello_flex.rs`
+//   https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/hello_flex.rs
+//   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/upstream/licenses/fltk-rs-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package rs
 
 import fltk.*
 
 /** fltk-rs examples/hello_flex.rs. */
 object HelloFlex extends harness.Example:
-  def source = "fltk-rs/fltk/examples/hello_flex.rs"
+  def source = harness.Source.fltkRs("fltk/examples/hello_flex.rs")
 
   private var frame: Frame = null
   private var but: Button  = null

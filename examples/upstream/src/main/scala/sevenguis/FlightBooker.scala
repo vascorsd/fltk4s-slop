@@ -1,3 +1,9 @@
+// Ported from go-fltk `examples/7GUIs/flightbooker/main.go`
+//   https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/flightbooker/main.go
+//   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/upstream/licenses/go-fltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package sevenguis
 
 import fltk.*
@@ -11,7 +17,7 @@ import scala.util.Try
   * runs the Choice's callback.
   */
 object FlightBooker extends harness.Example:
-  def source = "go-fltk/examples/7GUIs/flightbooker/main.go"
+  def source = harness.Source.goFltk("examples/7GUIs/flightbooker/main.go")
 
   val Height = 25; val Padding = 5; val Width = 200
   private val fmt = DateTimeFormatter.ofPattern("dd.MM.uuuu").withResolverStyle(java.time.format.ResolverStyle.STRICT)

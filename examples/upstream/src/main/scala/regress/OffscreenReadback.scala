@@ -11,7 +11,14 @@ import fltk.*
   * freed with `delete[]`; surfaces must be popped before they're deleted.
   */
 object OffscreenReadback extends harness.Example:
-  def source = "regression test: offscreen and image-surface readback"
+  def source = harness.Source.regression(
+    "offscreen and image-surface readback",
+    harness.Ref("cfltk Fl_capture_window_part returns the image's data, not a copy", harness.Project.Cfltk.url("src/cfl_draw.cpp#L623-L629")),
+    harness.Ref("FLTK fl_read_image: NULL buffer is allocated with new[]", harness.Project.Fltk.url("src/fl_read_image.cxx#L29-L31")),
+    harness.Ref("go-fltk: fl_create_offscreen needs fl_open_display", harness.Project.GoFltk.url("drawings.cxx#L437-L440")),
+    harness.Ref("our Offscreen and readback", "modules/fltk-core/src/main/scala/fltk/Draw.scala"),
+    harness.Ref("our ImageSurface", "modules/fltk-core/src/main/scala/fltk/Surface.scala"),
+  )
 
   private var win: Window = null
   private var offs: Offscreen = null

@@ -9,7 +9,12 @@ import fltk.*
   * Same for the tree's `drawItemContent` hook.
   */
 object TableDrawCellThrows extends harness.Example:
-  def source = "regression: drawCell/drawItemContent hooks throwing"
+  def source = harness.Source.regression(
+    "drawCell/drawItemContent hooks throwing",
+    harness.Ref("fltk-rs draw_cell shim wraps the closure in catch_unwind", harness.Project.FltkRs.url("fltk/src/macros/table.rs#L394-L411")),
+    harness.Ref("fltk-rs draw_item_content shim, same", harness.Project.FltkRs.url("fltk/src/tree.rs#L1195-L1205")),
+    harness.Ref("our trampolines' guard", "modules/fltk-core/src/main/scala/fltk/Callbacks.scala"),
+  )
 
   private var table: Table = null
   private var tree: Tree   = null

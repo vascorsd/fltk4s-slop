@@ -8,7 +8,14 @@ import fltk.*
   * closure exactly once (research report: timers, "2000+ timers").
   */
 object ManyTimeouts extends harness.Example:
-  def source = "regression: research report '2000+ timers'"
+  def source = harness.Source.regression(
+    "2000+ timers through one trampoline",
+    harness.Ref("FLTK remove_timeout: NULL data is a wildcard, removes all matches", harness.Project.Fltk.url("src/Fl_Timeout.cxx#L276-L300")),
+    harness.Ref("MoonFLTK: one C timeout plus a Lua wheel because of this", harness.Project.MoonFltk.url("src/handlers.cc#L33-L41")),
+    harness.Ref("zfltk addTimeoutEx: frees the data after firing (breaks repeat)", harness.Project.Zfltk.url("src/app.zig#L228-L247")),
+    harness.Ref("zfltk #42: one leaked container per timeout", "https://github.com/MoAlyousef/zfltk/issues/42"),
+    harness.Ref("our Timeout registry", "modules/fltk-core/src/main/scala/fltk/App.scala"),
+  )
 
   private val N = 2500
   private val fired = Array.fill(N)(0)

@@ -9,7 +9,12 @@ import fltk.*
   * caller changes or closes its own, and must keep drawing afterwards.
   */
 object SetImageCopies extends harness.Example:
-  def source = "regression test: set_image copies the image"
+  def source = harness.Source.regression(
+    "set_image copies the image",
+    harness.Ref("cfltk set_image copies the image", harness.Project.Cfltk.url("include/cfltk/cfl_macros.h#L253-L255")),
+    harness.Ref("cfltk set_deimage copies too", harness.Project.Cfltk.url("include/cfltk/cfl_macros.h#L384-L387")),
+    harness.Ref("go-fltk (raw FLTK) passes the caller's image", harness.Project.GoFltk.url("widget.go#L184-L189")),
+  )
 
   private var frame: Frame = null
   private var original: PngImage = null

@@ -1,3 +1,9 @@
+// Ported from cfltk `examples/img.c`
+//   https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/img.c
+//   Copyright (c) 2019 Mohammed Alyousef. MIT: examples/upstream/licenses/cfltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package cfltk
 
 import scala.scalanative.unsafe.*
@@ -13,7 +19,7 @@ import fltk.sys.*
   *    so the loaded image is ours to delete afterwards. The C example leaks it.
   */
 object Img extends harness.Example:
-  def source = "cfltk/examples/img.c"
+  def source = harness.Source.cfltk("examples/img.c")
 
   private var b: Ptr[Fl_Box] = null
 

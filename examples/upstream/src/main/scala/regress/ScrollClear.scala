@@ -8,7 +8,12 @@ import fltk.*
   * `Fl_Scroll::clear`) and `contents` must leave the scrollbars alone.
   */
 object ScrollClear extends harness.Example:
-  def source = "regression: go-fltk #105, moonfltk group.cc:45-62, research report 'Fl_Scroll clear'"
+  def source = harness.Source.regression(
+    "Fl_Scroll clear keeps its scrollbars",
+    harness.Ref("go-fltk #105: removing all children removed the scrollbars", "https://github.com/pwiecz/go-fltk/issues/105"),
+    harness.Ref("MoonFLTK scrollclear skips the scrollbars", harness.Project.MoonFltk.url("src/group.cc#L45-L63")),
+    harness.Ref("FLTK Fl_Scroll::clear keeps them", harness.Project.Fltk.url("src/Fl_Scroll.cxx#L23-L34")),
+  )
 
   private var scroll: Scroll = null
 

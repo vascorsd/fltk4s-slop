@@ -7,7 +7,14 @@ import fltk.*
   * `App.onError`, counted, and drawing must go on.
   */
 object DrawHookThrows extends harness.Example:
-  def source = "regression test: a draw hook that throws is reported, no crash"
+  def source = harness.Source.regression(
+    "a draw hook that throws is reported, no crash",
+    harness.Ref("fltk-rs draw shim wraps the closure in catch_unwind", harness.Project.FltkRs.url("fltk/src/macros/widget.rs#L923-L932")),
+    harness.Ref("MoonFLTK subclass.cc: lua_error longjmps through FLTK draw", harness.Project.MoonFltk.url("src/subclass.cc#L44-L58")),
+    harness.Ref("go-fltk text_test.go: a panic unwinding through Run()", harness.Project.GoFltk.url("text_test.go#L8-L35")),
+    harness.Ref("fltkhs #148: uncaught exception in a callback killed apps", "https://github.com/deech/fltkhs/issues/148"),
+    harness.Ref("our trampolines' guard", "modules/fltk-core/src/main/scala/fltk/Callbacks.scala"),
+  )
 
   private var bad: Frame  = null
   private var good: Frame = null

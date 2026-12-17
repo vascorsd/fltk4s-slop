@@ -1,10 +1,16 @@
+// Ported from fltk-rs `fltk/examples/table.rs`
+//   https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/table.rs
+//   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/upstream/licenses/fltk-rs-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package rs
 
 import fltk.*
 
 /** fltk-rs examples/table.rs: a 30x26 table drawn cell by cell in drawCell. */
 object Table extends harness.Example:
-  def source = "fltk-rs/fltk/examples/table.rs"
+  def source = harness.Source.fltkRs("fltk/examples/table.rs")
 
   private var table: fltk.Table = null
   private var drawn             = Map.empty[TableContext, Int]

@@ -1,3 +1,9 @@
+// Ported from fltkhs-demos `src/Examples/clock.hs`
+//   https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/clock.hs
+//   Copyright (c) 2015 Aditya Siram. MIT: examples/upstream/licenses/fltkhs-demos-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package fltkhs
 
 import fltk.*
@@ -6,7 +12,7 @@ import fltk.*
   * test/clock.cxx: a square and a round clock in two resizable windows.
   */
 object Clock extends harness.Example:
-  def source = "fltkhs-demos/src/Examples/clock.hs"
+  def source = harness.Source.fltkhsDemos("src/Examples/clock.hs")
 
   private var w1: DoubleWindow = null
   private var c1: fltk.Clock   = null

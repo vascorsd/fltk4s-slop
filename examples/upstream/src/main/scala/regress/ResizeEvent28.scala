@@ -8,7 +8,11 @@ import fltk.*
   * `Event(28)`, and everything that names events must cope.
   */
 object ResizeEvent28 extends harness.Example:
-  def source = "regression: cfl_widget.hpp:58-65, zfltk enums FILLER, research report 'event 28'"
+  def source = harness.Source.regression(
+    "event 28 on window resize",
+    harness.Ref("cfltk resize() sends Fl::handle(28, top_window())", harness.Project.Cfltk.url("include/cfltk/cfl_widget.hpp#L58-L65")),
+    harness.Ref("zfltk Event.FILLER for event 28", harness.Project.Zfltk.url("src/enums.zig#L328-L330")),
+  )
 
   private var win: Window = null
   private var seen: List[Event] = Nil

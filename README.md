@@ -1,6 +1,14 @@
 > [!WARNING]
-> **This is all fully AI-slopped. The code has not been looked at or edited at all by a human.
-> No idea about copyright under these circumstances. Made for learning and as a proof of concept.**
+> **Fully AI-generated ("slopped"). No human has looked at or edited this code.**
+>
+> Everything here was produced by AI agents. They mechanically transformed and translated
+> existing open-source work into Scala, and iterated on that output until it compiled and the tests
+> passed. That work is FLTK, cfltk, fltk-rs and the other bindings whose examples were ported.
+>
+> **We claim no copyright on any of it.** Rights in the material it was derived from stay with its
+> authors, under their licenses. See [NOTICE.md](NOTICE.md) for every source, its license and the
+> compatibility notes. It was made for learning and as a proof of concept. Expect bugs, and verify
+> anything before you rely on it.
 
 # scala-native-fltk
 
@@ -115,7 +123,20 @@ scala-cli run tools/bindgen -- native/fltk-sys-1.5.24/cfltk/include \
 7. **Exceptions never cross C frames.** Every trampoline catches them and reports to `App.onError`; the smoke test fails on them.
 8. **Nested event loops** (modal dialogs, popups): queued GUI work keeps running inside them (`examples/stress` phase 3), and the effect layer snapshots event data when a callback starts.
 
+## Documentation
+
+| File | What it holds |
+|---|---|
+| [docs/EXAMPLES.md](docs/EXAMPLES.md) | Every example and regression test: origin, pinned upstream link, copyright, license, references, screenshot |
+| [docs/FINDINGS.md](docs/FINDINGS.md) | FLTK/cfltk/fltk-rs bugs and quirks with source links, effects and workarounds. Useful for any FLTK binding |
+| [docs/JOURNAL.md](docs/JOURNAL.md) | Why and how this was built, the decisions and their reasons, how to verify it, open ends |
+| [docs/upstream-reports.md](docs/upstream-reports.md) | Draft bug reports for cfltk, fltk-rs and FLTK (not filed) |
+| [docs/research/other-bindings.md](docs/research/other-bindings.md) | Survey of 15 other FLTK bindings: their bugs, workarounds and testing ideas |
+| [NOTICE.md](NOTICE.md) | Third-party material, licenses, compatibility analysis, attribution statements |
+
 ## FLTK / cfltk quirks found on the way
+
+The summary is below. The full list, with links to source lines, is in [docs/FINDINGS.md](docs/FINDINGS.md).
 
 All were verified against the FLTK 1.4 / cfltk 1.5.24 sources; most have a regression example.
 

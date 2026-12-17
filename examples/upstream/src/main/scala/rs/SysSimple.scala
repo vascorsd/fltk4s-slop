@@ -1,3 +1,9 @@
+// Ported from fltk-rs `fltk-sys/examples/sys_simple.rs`
+//   https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk-sys/examples/sys_simple.rs
+//   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/upstream/licenses/fltk-rs-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package rs
 
 import scala.scalanative.unsafe.*
@@ -6,7 +12,7 @@ import fltk.sys.*
 
 /** fltk-sys examples/sys_simple.rs: the raw layer, like Rust's fltk-sys. */
 object SysSimple extends harness.Example:
-  def source = "fltk-rs/fltk-sys/examples/sys_simple.rs"
+  def source = harness.Source.fltkRs("fltk-sys/examples/sys_simple.rs")
 
   private var frm: Ptr[Fl_Box]    = null
   private var but: Ptr[Fl_Button] = null

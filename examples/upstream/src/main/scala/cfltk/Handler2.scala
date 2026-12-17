@@ -1,3 +1,9 @@
+// Ported from cfltk `examples/handler2.c`
+//   https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/handler2.c
+//   Copyright (c) 2019 Mohammed Alyousef. MIT: examples/upstream/licenses/cfltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package cfltk
 
 import scala.scalanative.unsafe.*
@@ -8,7 +14,7 @@ import fltk.sys.*
   * window with `Fl::handle` reaches a box's handler.
   */
 object Handler2 extends harness.Example:
-  def source = "cfltk/examples/handler2.c"
+  def source = harness.Source.cfltk("examples/handler2.c")
 
   private val Push = fltk.Event.Push.code
   private var win: Ptr[Fl_Window] = null

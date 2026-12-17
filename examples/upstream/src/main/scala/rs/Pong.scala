@@ -1,3 +1,9 @@
+// Ported from fltk-rs `fltk/examples/pong.rs`
+//   https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/pong.rs
+//   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/upstream/licenses/fltk-rs-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package rs
 
 import fltk.*
@@ -7,7 +13,7 @@ import fltk.*
   * with `app::sleep(0.016)` is a 16 ms repeating timer here.
   */
 object Pong extends harness.Example:
-  def source = "fltk-rs/fltk/examples/pong.rs"
+  def source = harness.Source.fltkRs("fltk/examples/pong.rs")
 
   private val KeyA = Key.fromChar('a')
   private val KeyD = Key.fromChar('d')

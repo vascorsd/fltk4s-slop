@@ -10,7 +10,14 @@ import fltk.*
   * leaking the copy. The binding must range-check all of them.
   */
 object BrowserLineRange extends harness.Example:
-  def source = "regression: browser line 0 / out of range"
+  def source = harness.Source.regression(
+    "browser line 0 / out of range",
+    harness.Ref("c3-cfltk fl_file_browser01: crashes with line 0", harness.Project.C3Cfltk.url("examples/fl_file_browser01.c3#L16-L17")),
+    harness.Ref("FLTK Fl_Browser::find_line returns NULL out of range", harness.Project.Fltk.url("src/Fl_Browser.cxx#L140-L160")),
+    harness.Ref("FLTK Fl_Browser::show/hide dereference find_line unchecked", harness.Project.Fltk.url("src/Fl_Browser.cxx#L768-L793")),
+    harness.Ref("fltk-rs browser range check (line <= size + 1)", harness.Project.FltkRs.url("fltk/src/macros/browser.rs#L10")),
+    harness.Ref("cfltk set_icon copies the image before FLTK checks the line", harness.Project.Cfltk.url("src/cfl_browser.cpp#L75-L81")),
+  )
 
   private var b: HoldBrowser   = null
   private var cb: CheckBrowser = null

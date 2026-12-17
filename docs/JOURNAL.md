@@ -1,0 +1,120 @@
+# Journal: why and how this was built
+
+Written so the work can be picked up later, and so that anyone doing the same thing (FLTK from a
+GC'd language, Scala Native FFI, or a new cfltk binding) can reuse the reasoning. Bugs and quirks
+are in [FINDINGS.md](FINDINGS.md). This file covers the process and the decisions.
+
+All of it was done by AI agents (Claude) driven by one person's prompts over about two days
+(2026-12-15 to 2026-12-17). No human edited the code.
+
+## Why
+
+- To learn whether Scala Native can drive a real native GUI toolkit comfortably. That covers its
+  FFI, its GC and threads, and a cats-effect/fs2 layer on top.
+- FLTK is small, statically linkable and fast to build. **cfltk** gives it a flat C API, and
+  **fltk-rs** shows a mature, safe binding over that C API. The Rust crates were treated as the
+  reference: "we know the Rust part is solid".
+
+## How, in phases
+
+The tags and commits are listed in the README's "History" section.
+
+1. **First window** (`exp/01-first-window`)
+   - scala-cli with hand-written `@extern` declarations, linked against cfltk's prebuilt static
+     libraries for macOS arm64.
+   - `native/fetch.sh` downloads them, pinned by sha256.
+2. **Toolchain pinned to latest:** Scala Native 0.5.13, Scala 3.10.1, JDK 25, later sbt 2.1.3.
+3. **cats-effect prototype** (`exp/02`)
+   - The FLTK event loop runs on the main thread as an `ExecutionContext`.
+   - The first GC stress test showed that a thread blocked in C must be `@blocking` (FINDINGS 1.1).
+4. **Layers** (`exp/03`): sbt modules.
+   - `fltk-sys` is generated from the cfltk headers.
+   - `fltk-core` is the synchronous, typed layer.
+   - `fltk-effect` uses IO, Resource and fs2 Streams.
+   - Each layer depends only on the one below it.
+5. **Bindgen matched to Rust**
+   - `tools/bindgen` parses cfltk's headers.
+   - Its output was diffed against Rust's `fltk-sys` until the signatures were identical, about
+     10.4k functions.
+   - Long-running C calls (event loops, dialogs, menu popups) are marked `@blocking`.
+6. **Core redesign**
+   - The generator also emits:
+     - per-type `ops` objects that implement family traits (Rust's `WidgetExt`, `GroupExt`, …)
+     - widget and image classes
+     - enums as opaque `Int`s, checked against FLTK's `Enumerations.H` through clang
+   - Hand-written `trait XMethods` / `XStatics` are mixed in automatically.
+7. **Parallel agents**
+   - About four agents, each in its own git worktree, filled in API areas:
+     - browsers, tree and tables
+     - menus, text, terminal and file dialogs
+     - dialogs, groups, misc widgets, app extras and preferences
+     - images, drawing, surfaces and custom widgets
+   - Each one also ported the matching upstream examples and wrote regression tests.
+   - Their branches were merged one by one, with a full smoke run after each merge.
+8. **Surveying other bindings**
+   - An agent read the code and issue trackers of 15 other FLTK bindings (zfltk, PasFLTK, fltkhs,
+     go-fltk, pyFltk, MoonFLTK, FLTK.jl, Lightfast, …), several hundred issues in total.
+   - The result is [research/other-bindings.md](research/other-bindings.md). Each finding was then
+     checked against this code or turned into a regression test.
+9. **Provenance pass** (this commit)
+   - Every example names its exact upstream file at a pinned commit, with copyright and license.
+   - Regression tests link their evidence.
+   - The catalog [EXAMPLES.md](EXAMPLES.md), screenshots, [NOTICE.md](../NOTICE.md), this journal,
+     [FINDINGS.md](FINDINGS.md) and the [draft upstream reports](upstream-reports.md) were added.
+
+## Key decisions, and why
+
+| Decision | Why | Alternatives rejected |
+|---|---|---|
+| Bind **cfltk** (C) rather than FLTK's C++ | Scala Native's FFI is C-only. cfltk is maintained, versioned with fltk-rs, and ships prebuilt static libraries. | Our own C++ shim (more work, a second thing to maintain) |
+| Use **fltk-rs as the design reference** | It solves the same problems over the same C API: ownership, callbacks, threading. Following it gives the same mental model and makes ports nearly mechanical. | Designing from scratch |
+| **Generate** `fltk-sys` and the per-type ops | About 10k functions. Generation keeps them exact, and a diff against Rust's `fltk-sys` catches mistakes. | Hand-written bindings (exp/01 only) |
+| **C++ owns widgets.** Handles are looked up by pointer; a deletion callback or `Fl_Widget_Tracker` marks them dead | FLTK deletes children with their parent. A GC-owned model would have to fight that. go-fltk, FLTK.jl and fltk-rs converged on the same model (research B1). | GC finalizers that delete widgets (they run on the wrong thread and race FLTK) |
+| **No Scala object pointers in C.** Integer ids and registries, one static trampoline per C signature | The Scala Native GC moves nothing, but it can't see C references. Ids make stale callbacks harmless. | Passing `Ptr`s to boxed closures (zfltk-style), which leak or dangle |
+| Foreign widgets wrapped by their **real class**, with hooks refused | cfltk's hook setters cast without checking (FINDINGS 8.2) | Treating every widget as `Widget` |
+| **Enums are opaque `Int`s** with named constants | Conversions must be total (event 28, unknown keys). Checked against FLTK headers at generation time. | Scala `enum` (crashes on unknown values) |
+| **`@blocking` on `Fl_lock` and every blocking call; lock once** | GC safepoints (FINDINGS 1.1, 1.2) | |
+| **One GUI thread.** Other threads use `App.execute` / `Channel` / `gui.exec` | FLTK isn't thread-safe, and macOS requires the main thread | Locking around every call from any thread (it works, but is slow and fragile) |
+| Effect layer as a **thin shell** over core | Every effectful call goes `IO` → GUI thread → core. Event data is snapshotted when a callback starts, because nested loops change it. | A separate binding |
+| Examples as **ports with self-checks**, run headless-ish by a smoke driver | Every example runs in CI-like conditions, and each one asserts its own result (`selfTest`, `finalCheck`). Screenshots come from FLTK's own image surface. | Manual clicking |
+| **Pinned commits everywhere** | Links never rot, and line numbers stay valid | Linking `main` |
+
+## How to verify the whole thing
+
+```sh
+native/fetch.sh                  # prebuilt libs + fltk-sys crate (headers for bindgen)
+sbt --batch clean compile        # clean, because sbt 2's cache once hid a compile error
+examples/upstream/smoke.sh       # 114 examples, each self-checking
+sbt --batch stress/run           # GC + threads stress
+docs/gen-examples.sh             # regenerates docs/EXAMPLES.md + screenshots
+```
+
+A fresh clone was tested the same way, and regenerating the bindings gave no diff.
+
+## Lessons about the process
+
+- **Check incremental builds with a clean build.** A duplicate enum compiled incrementally for
+  hours and broke `sbt clean compile`.
+- **Use worktrees for agents.** Parallel agents in separate git worktrees, merged one at a time
+  with a smoke run in between, gave very few conflicts. The one real conflict, `Draw.drawTextBox`,
+  turned out to be two independent fixes of the same cfltk bug.
+- **Regression tests from other people's bug trackers are cheap and valuable.** Most of the 27
+  regression tests come from bugs that other bindings hit. Several exposed real issues here:
+  - the menu callback leak
+  - the timer registry leak
+  - the `Font.set` dangling string
+- **Screenshots find what self-checks don't.** The first full screenshot run showed `go/crud` laid out
+  sideways: Rust and FLTK disagree on `Flex` defaults (FINDINGS 8.6). Its self-test passed anyway.
+- **Read the C code, not the header docs.** Most cfltk bugs in FINDINGS are visible in a few lines
+  of `src/cfl_*.cpp`, but not from the headers.
+
+## Picking this up later
+
+Open ends:
+- Linux and Windows. Only macOS arm64 has been built and run. `fetch.sh` and `build.sbt` would
+  need the other cfltk release archives.
+- The null-label crash in `TreeItem.label` (FINDINGS 2.7) is not guarded.
+- File the [draft upstream reports](upstream-reports.md), after review.
+- More examples. FLTK's own `test/` (about 147 files) and `examples/` (about 51) are the obvious
+  next source; see [EXAMPLES.md](EXAMPLES.md) for what's covered.
+- The missing cfltk functions (FINDINGS §9) need cfltk changes or a small C shim.

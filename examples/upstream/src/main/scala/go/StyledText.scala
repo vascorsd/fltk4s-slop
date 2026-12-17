@@ -1,3 +1,9 @@
+// Ported from go-fltk `examples/styled_text/main.go`
+//   https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/styled_text/main.go
+//   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/upstream/licenses/go-fltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package go
 
 import fltk.*
@@ -6,7 +12,7 @@ import fltk.*
   * (two styles, one per line).
   */
 object StyledText extends harness.Example:
-  def source = "go-fltk/examples/styled_text/main.go"
+  def source = harness.Source.goFltk("examples/styled_text/main.go")
 
   private var disp: TextDisplay = null
   private var buf, sbuf: TextBuffer = null

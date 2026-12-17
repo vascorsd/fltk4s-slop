@@ -1,10 +1,16 @@
+// Ported from go-fltk `examples/grid/main.go`
+//   https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/grid/main.go
+//   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/upstream/licenses/go-fltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package go
 
 import fltk.*
 
 /** go-fltk examples/grid (MIT, Piotr Wieczorek): five buttons in a 3x3 Grid. */
 object Grid extends harness.Example:
-  def source = "go-fltk/examples/grid/main.go"
+  def source = harness.Source.goFltk("examples/grid/main.go")
 
   private var grid: fltk.Grid       = null
   private var buttons: Seq[Button] = Nil

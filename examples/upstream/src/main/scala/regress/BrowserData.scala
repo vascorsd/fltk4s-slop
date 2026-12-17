@@ -10,7 +10,12 @@ import fltk.*
   * using it there must be refused rather than corrupt FLTK's pointer.
   */
 object BrowserData extends harness.Example:
-  def source = "regression: browser data registry freed on remove/clear/load"
+  def source = harness.Source.regression(
+    "browser data registry freed on remove/clear/load",
+    harness.Ref("go-fltk Browser: icons map keyed by line number", harness.Project.GoFltk.url("browser.go#L15")),
+    harness.Ref("go-fltk Browser.SetIcon: line-keyed map goes stale on insert/remove", harness.Project.GoFltk.url("browser.go#L153-L165")),
+    harness.Ref("our per-browser data registry", "modules/fltk-core/src/main/scala/fltk/Browser.scala"),
+  )
 
   private var b: MultiBrowser = null
   private var fb: FileBrowser = null

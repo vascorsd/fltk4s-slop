@@ -10,9 +10,10 @@ root=$(cd ../.. && pwd)
 filter=${1:-.}
 secs=${2:-1.0}
 
+mkdir -p "$root/target"
 if [[ -z "${SKIP_LINK:-}" ]]; then
-  (cd "$root" && sbt --batch upstream/nativeLink) >/tmp/upstream-link.log 2>&1 \
-    || { tail -40 /tmp/upstream-link.log; exit 1; }
+  (cd "$root" && sbt --batch upstream/nativeLink) >"$root/target/upstream-link.log" 2>&1 \
+    || { tail -40 "$root/target/upstream-link.log"; exit 1; }
 fi
 bin=$(ls "$root"/target/out/native*/scala-*/upstream/upstream 2>/dev/null | head -1)
 [[ -x "$bin" ]] || { echo "binary not found"; exit 1; }

@@ -1,3 +1,9 @@
+// Ported from fltk-rs `fltk/examples/terminal.rs`
+//   https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/terminal.rs
+//   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/upstream/licenses/fltk-rs-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package rs
 
 import java.nio.charset.StandardCharsets.UTF_8
@@ -15,7 +21,7 @@ import fltk.*
   * against 9 px (font dependent).
   */
 object Terminal extends harness.Example:
-  def source = "fltk-rs/fltk/examples/terminal.rs"
+  def source = harness.Source.fltkRs("fltk/examples/terminal.rs")
 
   private val WinWidth  = 900
   private val WinHeight = 600

@@ -1,3 +1,12 @@
+// Ported from MoonFLTK `examples/fltk/menubar-add.lua`
+//   https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/menubar-add.lua
+//   Copyright (c) 2016 Stefano Trettel. MIT: examples/upstream/licenses/moonfltk-MIT.txt
+// which was itself ported from FLTK `examples/menubar-add.cxx`
+//   https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/menubar-add.cxx
+//   Copyright 1998-2025 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/upstream/licenses/FLTK-COPYING.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package moonfltk
 
 import fltk.*
@@ -7,7 +16,7 @@ import fltk.*
   * prints what was picked.
   */
 object MenubarAdd extends harness.Example:
-  def source = "moonfltk/examples/fltk/menubar-add.lua"
+  def source = harness.Source.moonFltk("examples/fltk/menubar-add.lua", harness.Source.fltk("examples/menubar-add.cxx"))
 
   private var menu: MenuBar = null
   private val picks = collection.mutable.ArrayBuffer.empty[(String, String, Option[Boolean])]

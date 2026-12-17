@@ -8,7 +8,13 @@ import java.util.concurrent.atomic.AtomicInteger
   * arrive anyway (App.execute queues on our side and coalesces wake-ups).
   */
 object AwakeBurst extends harness.Example:
-  def source = "regression: Fl_lock.cxx awake ring (1024), research report 'more than 1024 awakes'"
+  def source = harness.Source.regression(
+    "more than 1024 awakes from a worker burst",
+    harness.Ref("FLTK Fl_lock.cxx: awake ring of 1024, full ring drops the item", harness.Project.Fltk.url("src/Fl_lock.cxx#L67-L99")),
+    harness.Ref("MoonFLTK fl.cc: frees the message when Fl::awake fails", harness.Project.MoonFltk.url("src/fl.cc#L172-L176")),
+    harness.Ref("go-fltk Awake: leaks the registry entry when the ring is full", harness.Project.GoFltk.url("fltk.go#L156-L159")),
+    harness.Ref("our App.execute: own queue, coalesced Fl_awake", "modules/fltk-core/src/main/scala/fltk/App.scala"),
+  )
 
   private val Threads = 8
   private val PerThread = 1000

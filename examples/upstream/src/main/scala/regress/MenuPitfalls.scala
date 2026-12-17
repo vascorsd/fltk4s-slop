@@ -7,7 +7,12 @@ import fltk.*
   * Also a standalone empty popup array.
   */
 object EmptyMenuPopup extends harness.Example:
-  def source = "regression: popup on an empty menu"
+  def source = harness.Source.regression(
+    "popup on an empty menu",
+    harness.Ref("go-fltk #64: popup() on an empty menu crashes", "https://github.com/pwiecz/go-fltk/issues/64"),
+    harness.Ref("go-fltk MenuButton.Popup guard", harness.Project.GoFltk.url("menu.go#L179-L185")),
+    harness.Ref("fltk-rs MenuButton::popup guard", harness.Project.FltkRs.url("fltk/src/menu.rs#L86-L89")),
+  )
 
   private var mb: MenuButton = null
 
@@ -34,7 +39,14 @@ object EmptyMenuPopup extends harness.Example:
   * the old one would leak), and deleting the menu.
   */
 object MenuCallbacksFreed extends harness.Example:
-  def source = "regression: menu item callbacks freed on clear/remove/re-add/delete"
+  def source = harness.Source.regression(
+    "menu item callbacks freed on clear/remove/re-add/delete",
+    harness.Ref("go-fltk: item callbacks freed only on menu deletion", harness.Project.GoFltk.url("menu.go#L24-L34")),
+    harness.Ref("go-fltk Remove/Clear keep the item callbacks", harness.Project.GoFltk.url("menu.go#L86-L95")),
+    harness.Ref("zfltk addEx: heap container never freed", harness.Project.Zfltk.url("src/menu.zig#L117-L122")),
+    harness.Ref("fltkhs: a C_to_Fl_Callback per item, never freed", harness.Project.Fltkhs.url("c-src/Fl_Menu_C.cpp#L508-L520")),
+    harness.Ref("our per-menu callback registry", "modules/fltk-core/src/main/scala/fltk/MenuItem.scala"),
+  )
 
   private var bar: MenuBar = null
   private var hits         = 0
@@ -82,7 +94,12 @@ object MenuCallbacksFreed extends harness.Example:
   * reading freed memory; fresh lookups work and the new callbacks run.
   */
 object RebuildSubmenu extends harness.Example:
-  def source = "regression: rebuilding a submenu (clear_submenu + add)"
+  def source = harness.Source.regression(
+    "rebuilding a submenu (clear_submenu + add)",
+    harness.Ref("go-fltk #95: rebuilt submenu crashed on keyboard navigation", "https://github.com/pwiecz/go-fltk/issues/95"),
+    harness.Ref("MoonFLTK addresses menu items by path, not pointer", harness.Project.MoonFltk.url("doc/menu.adoc#L12-L18")),
+    harness.Ref("our stale MenuItem handles", "modules/fltk-core/src/main/scala/fltk/MenuItem.scala"),
+  )
 
   private var bar: MenuBar = null
   private val log          = collection.mutable.ArrayBuffer.empty[String]

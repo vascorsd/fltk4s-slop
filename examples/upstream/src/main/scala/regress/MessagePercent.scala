@@ -7,7 +7,12 @@ import fltk.*
   * with "%s", so the text must arrive verbatim (and we must not escape it).
   */
 object MessagePercent extends harness.Example:
-  def source = "regression: fltkhs #140, research report 'a label containing %'"
+  def source = harness.Source.regression(
+    "dialog text containing %",
+    harness.Ref("fltkhs #140: % in dialog text used as a printf format", "https://github.com/deech/fltkhs/issues/140"),
+    harness.Ref("cfltk dialogs already format with \"%s\"", harness.Project.Cfltk.url("src/cfl_dialog.cpp#L111-L180")),
+    harness.Ref("go-fltk dialogs pass \"%s\" too", harness.Project.GoFltk.url("dialogs.cxx#L6-L13")),
+  )
 
   import DialogDriver.*
 

@@ -8,7 +8,11 @@ import fltk.*
   * null cursor pointer to `Fl_Text_Buffer::undo`; FLTK must cope.)
   */
 object UndoFreshEditor extends harness.Example:
-  def source = "regression: undo on a fresh editor"
+  def source = harness.Source.regression(
+    "undo on a fresh editor",
+    harness.Ref("go-fltk #92: Ctrl+Z on a fresh editor crashed", "https://github.com/pwiecz/go-fltk/issues/92"),
+    harness.Ref("cfltk Fl_Text_Buffer_undo passes a null cursor", harness.Project.Cfltk.url("src/cfl_text.cpp#L397-L401")),
+  )
 
   private var ed: TextEditor = null
   private var buf: TextBuffer = null
@@ -48,7 +52,15 @@ object UndoFreshEditor extends harness.Example:
   * valid after the buffer changes (it isn't a view).
   */
 object TextBufferTextFreed extends harness.Example:
-  def source = "regression: text buffer text() copied and freed"
+  def source = harness.Source.regression(
+    "text buffer text() copied and freed",
+    harness.Ref("FLTK Fl_Text_Buffer::text() returns a malloc'd copy", harness.Project.Fltk.url("src/Fl_Text_Buffer.cxx#L261-L262")),
+    harness.Ref("cfltk Fl_Text_Buffer_text passes it through", harness.Project.Cfltk.url("src/cfl_text.cpp#L345-L348")),
+    harness.Ref("cfltk Fl_free_str", harness.Project.Cfltk.url("src/cfl_term.cpp#L922-L924")),
+    harness.Ref("zfltk text(): never freed", harness.Project.Zfltk.url("src/text.zig#L57-L59")),
+    harness.Ref("go-fltk Text(): copied and freed", harness.Project.GoFltk.url("text.go#L167-L178")),
+    harness.Ref("our owned-string helper", "modules/fltk-core/src/main/scala/fltk/NativeStrings.scala"),
+  )
 
   private var buf: TextBuffer = null
 
@@ -84,7 +96,12 @@ object TextBufferTextFreed extends harness.Example:
   * pointer. Once detached (or the display is gone) it can be closed.
   */
 object CloseAttachedBuffer extends harness.Example:
-  def source = "regression: closing a text buffer still used by a display"
+  def source = harness.Source.regression(
+    "closing a text buffer still used by a display",
+    harness.Ref("fltk-rs TextBuffer::delete: must not be deleted while a display needs it", harness.Project.FltkRs.url("fltk/src/text.rs#L96-L111")),
+    harness.Ref("go-fltk SetBuffer keeps no reference to the buffer", harness.Project.GoFltk.url("text.go#L298-L300")),
+    harness.Ref("our TextBuffer ownership check", "modules/fltk-core/src/main/scala/fltk/TextBuffer.scala"),
+  )
 
   private var d: TextDisplay = null
 

@@ -1,3 +1,12 @@
+// Ported from fltkhs `c-examples/tree-simple.c`
+//   https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/tree-simple.c
+//   Copyright (c) 2013 Aditya Siram. MIT: examples/upstream/licenses/fltkhs-MIT.txt
+// which was itself ported from FLTK `examples/tree-simple.cxx`
+//   https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-simple.cxx
+//   Copyright 1998-2025 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/upstream/licenses/FLTK-COPYING.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package fltkhs
 
 import fltk.*
@@ -7,7 +16,7 @@ import fltk.*
   * Paths with '/' or '\' in item names are escaped with '\'.
   */
 object TreeSimple extends harness.Example:
-  def source = "fltkhs/c-examples/tree-simple.c"
+  def source = harness.Source.fltkhs("c-examples/tree-simple.c", harness.Source.fltk("examples/tree-simple.cxx"))
 
   private var tree: Tree   = null
   private var log          = Vector.empty[String]

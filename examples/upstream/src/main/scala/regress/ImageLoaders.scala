@@ -10,7 +10,11 @@ import fltk.*
   * exception, not a NULL or a half-built image.
   */
 object ImageLoaders extends harness.Example:
-  def source = "regression test: typed image loaders (XBM, ICO, GIF, XPM, PNM, JPEG/PNG data, tiled)"
+  def source = harness.Source.regression(
+    "typed image loaders (XBM, ICO, GIF, XPM, PNM, JPEG/PNG data, tiled)",
+    harness.Ref("FLTK Fl_Image::fail(): non-zero for depth 0 (bitmaps)", harness.Project.Fltk.url("src/Fl_Image.cxx#L203-L212")),
+    harness.Ref("our loaders and ImageLoadException", "modules/fltk-core/src/main/scala/fltk/Image.scala"),
+  )
 
   private var frame: Frame = null
 

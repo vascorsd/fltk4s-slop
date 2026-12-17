@@ -8,7 +8,7 @@ package harness
   */
 trait Example:
   /** Where it was ported from (path or URL in the upstream repo). */
-  def source: String
+  def source: Source
 
   def run(): Unit
 

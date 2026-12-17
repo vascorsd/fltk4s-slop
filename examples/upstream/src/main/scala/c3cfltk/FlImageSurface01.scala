@@ -1,3 +1,9 @@
+// Ported from cfltk-c3-binding `examples/fl_image_surface01.c3`
+//   https://github.com/LukyGuyLucky/cfltk-c3-binding-/blob/d892e85403dce52c04fb0f4213aa07310197817b/examples/fl_image_surface01.c3
+//   Copyright (c) 2025 LukyGuyLucky. MIT: examples/upstream/licenses/c3-cfltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package c3cfltk
 
 import scala.util.Using
@@ -12,7 +18,7 @@ import fltk.*
   * and leaks the RGBA buffer; this port does what it means to.
   */
 object FlImageSurface01 extends harness.Example:
-  def source = "c3-cfltk/examples/fl_image_surface01.c3"
+  def source = harness.Source.c3Cfltk("examples/fl_image_surface01.c3")
 
   def getImage(w: Int, h: Int): RgbImage =
     Using.resource(ImageSurface(w, h)) { imgSurf =>

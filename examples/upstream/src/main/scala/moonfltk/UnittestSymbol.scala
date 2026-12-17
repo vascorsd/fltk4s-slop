@@ -1,3 +1,12 @@
+// Ported from MoonFLTK `examples/fltk/unittest_symbol.lua`
+//   https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/unittest_symbol.lua
+//   Copyright (c) 2016 Stefano Trettel. MIT: examples/upstream/licenses/moonfltk-MIT.txt
+// which was itself ported from FLTK `test/unittest_symbol.cxx`
+//   https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/unittest_symbol.cxx
+//   Copyright 1998-2025 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/upstream/licenses/FLTK-COPYING.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package moonfltk
 
 import scala.util.Using
@@ -10,7 +19,7 @@ import fltk.*
   * own through `Draw.addSymbol`.
   */
 object UnittestSymbol extends harness.Example:
-  def source = "moonfltk/examples/fltk/unittest_symbol.lua"
+  def source = harness.Source.moonFltk("examples/fltk/unittest_symbol.lua", harness.Source.fltk("test/unittest_symbol.cxx"))
 
   def drawTextAndBoxes(txt: String, x: Int, y: Int): Unit =
     val (wo, ho) = Draw.measure(txt, 0, drawSymbols = true)

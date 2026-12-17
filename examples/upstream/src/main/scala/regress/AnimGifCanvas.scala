@@ -8,7 +8,12 @@ import fltk.*
   * canvas must stop the image.
   */
 object AnimGifCanvas extends harness.Example:
-  def source = "regression test: animated GIF canvas lifecycle"
+  def source = harness.Source.regression(
+    "animated GIF canvas lifecycle",
+    harness.Ref("FLTK Fl_Anim_GIF_Image: decouple the canvas before deleting it", harness.Project.Fltk.url("src/Fl_Anim_GIF_Image.cxx#L519-L520")),
+    harness.Ref("FLTK Fl_Anim_GIF_Image::canvas() keeps a raw widget pointer", harness.Project.Fltk.url("src/Fl_Anim_GIF_Image.cxx#L639-L646")),
+    harness.Ref("our AnimGifImage keeps both pointers valid", "modules/fltk-core/src/main/scala/fltk/ImageTypes.scala"),
+  )
 
   private var win: Window = null
   private var canvas: Frame = null

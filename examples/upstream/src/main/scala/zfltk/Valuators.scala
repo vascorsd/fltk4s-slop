@@ -1,3 +1,9 @@
+// Ported from zfltk `examples/valuators.zig`
+//   https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/valuators.zig
+//   Copyright (c) 2021 Mohammed Alyousef. MIT: examples/upstream/licenses/zfltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package zfltk
 
 import fltk.*
@@ -6,7 +12,7 @@ import fltk.*
   * stacked in a Pack with 40px spacing.
   */
 object Valuators extends harness.Example:
-  def source = "zfltk/examples/valuators.zig"
+  def source = harness.Source.zfltk("examples/valuators.zig")
 
   private var pack: Pack           = null
   private var slider: HorNiceSlider = null

@@ -32,7 +32,11 @@ private[regress] object DialogDriver:
   * third button.
   */
 object DialogChoiceEmpty extends harness.Example:
-  def source = "regression: cfl_dialog.cpp strlen(b2), research report 'Fl_Choice with an empty third button'"
+  def source = harness.Source.regression(
+    "Fl_choice with an empty third button",
+    harness.Ref("cfltk Fl_choice*: strlen(b2) on the third button", harness.Project.Cfltk.url("src/cfl_dialog.cpp#L127-L169")),
+    harness.Ref("our Dialog.choice passes \"\" for no third button", "modules/fltk-core/src/main/scala/fltk/Dialog.scala"),
+  )
 
   import DialogDriver.*
 

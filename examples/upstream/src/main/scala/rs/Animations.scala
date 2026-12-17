@@ -1,3 +1,9 @@
+// Ported from fltk-rs `fltk/examples/animations.rs`
+//   https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/animations.rs
+//   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/upstream/licenses/fltk-rs-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package rs
 
 import scala.util.Using
@@ -6,7 +12,7 @@ import fltk.*
 
 /** fltk-rs examples/animations.rs: a Pixmap label image moved by a repeating timer. */
 object Animations extends harness.Example:
-  def source = "fltk-rs/fltk/examples/animations.rs"
+  def source = harness.Source.fltkRs("fltk/examples/animations.rs")
 
   val Pxm: Seq[String] = Seq(
     "50 34 4 1",

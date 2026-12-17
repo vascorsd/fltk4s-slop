@@ -8,7 +8,13 @@ import fltk.*
   * stuck in the queue until some unrelated event).
   */
 object ChannelManyThreads extends harness.Example:
-  def source = "regression: research report (thread_msg keeps one value; awake ring 1024)"
+  def source = harness.Source.regression(
+    "channel messages from many threads (thread_msg keeps one value; awake ring 1024)",
+    harness.Ref("FLTK POSIX driver: thread_message is a single static slot", harness.Project.Fltk.url("src/drivers/Posix/Fl_Posix_System_Driver.cxx#L377-L393")),
+    harness.Ref("FLTK Fl_lock.cxx: awake ring of 1024", harness.Project.Fltk.url("src/Fl_lock.cxx#L67-L99")),
+    harness.Ref("zfltk channels example: a message can't be 0", harness.Project.Zfltk.url("examples/channels.zig#L8-L12")),
+    harness.Ref("our Channel", "modules/fltk-core/src/main/scala/fltk/AppExtras.scala"),
+  )
 
   private val Threads   = 16
   private val PerThread = 200 // one message per loop turn: ~10k turns/s on macOS

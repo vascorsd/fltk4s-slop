@@ -18,8 +18,9 @@ object Main:
   def main(args: Array[String]): Unit =
     args.toList match
       case Nil | List("--list") => Examples.all.foreach((n, _) => println(n))
+      case List("--catalog", rel, disk) => print(Catalog.markdown(rel, disk))
       case List(name)           => runOne(name)
-      case _                    => Console.err.println("usage: upstream [--list | <example>]"); scala.sys.exit(2)
+      case _                    => Console.err.println("usage: upstream [--list | --catalog <shots-rel> <shots-dir> | <example>]"); scala.sys.exit(2)
 
   private def find(name: String): (String, Example) =
     val q = name.toLowerCase
@@ -46,6 +47,7 @@ private object Smoke:
   import fltk.sys.{fl, window => win}
 
   private var example: Example        = null
+  private var name                    = ""
   private var seconds                 = 1.0
   private var selfTestDone            = false
   private var failure: Throwable | Null = null
@@ -62,6 +64,12 @@ private object Smoke:
       Smoke.checked = true
       try Smoke.example.finalCheck()
       catch case e: (Exception | AssertionError) => if Smoke.failure == null then Smoke.failure = e
+      // FLTK_SCREENSHOTS=<dir>: save the windows (after the checks: this
+      // initialises fltk.App, which takes FLTK's lock, see above)
+      scala.sys.env.get("FLTK_SCREENSHOTS").foreach { dir =>
+        try Screenshots.capture(dir, Smoke.name).foreach(f => println(s"screenshot $f"))
+        catch case e: Exception => Console.err.println(s"screenshot failed: $e")
+      }
     var w = fl.Fl_first_window()
     while w != null do
       win.Fl_Window_hide(w.asInstanceOf[Ptr[fltk.sys.Fl_Window]])
@@ -72,6 +80,7 @@ private object Smoke:
 
   def run(n: String, ex: Example, secs: Double): Unit =
     example = ex
+    name = n
     seconds = secs
     fl.Fl_add_timeout(math.min(0.3, secs / 2), selfTestCb, null)
     fl.Fl_add_timeout(secs, closeCb, null)

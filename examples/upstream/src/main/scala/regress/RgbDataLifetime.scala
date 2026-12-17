@@ -9,7 +9,13 @@ import fltk.*
   * live [[PixelBuffer]] must not outlive the buffer.
   */
 object RgbDataLifetime extends harness.Example:
-  def source = "regression test: RGB data lifetime"
+  def source = harness.Source.regression(
+    "RGB data lifetime",
+    harness.Ref("cfltk Fl_RGB_Image_new copies, _from_data borrows", harness.Project.Cfltk.url("src/cfl_image.cpp#L142-L169")),
+    harness.Ref("go-fltk copies the pixels too", harness.Project.GoFltk.url("image.cxx#L102-L110")),
+    harness.Ref("fltkhs pins the vector, then copies the image", harness.Project.Fltkhs.url("src/Graphics/UI/FLTK/LowLevel/RGBImage.chs#L33-L42")),
+    harness.Ref("our RgbImage and PixelBuffer", "modules/fltk-core/src/main/scala/fltk/ImageTypes.scala"),
+  )
 
   private var frame: Frame = null
   private var buf: PixelBuffer = null

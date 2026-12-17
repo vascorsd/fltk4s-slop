@@ -14,7 +14,18 @@ import fltk.*
   *  - timeouts: cancelled and finished ones are freed
   */
 object WidgetLifecycle extends harness.Example:
-  def source = "regression: go-fltk widget_deletion_test.go, research report A2/B2/B3/B5"
+  def source = harness.Source.regression(
+    "widget lifetime: deletion, canonical handles, foreign widgets",
+    harness.Ref("go-fltk widget_deletion_test.go", harness.Project.GoFltk.url("widget_deletion_test.go")),
+    harness.Ref("go-fltk testGlobalMapsEmpty: every registry empty after teardown", harness.Project.GoFltk.url("widget_deletion_test.go#L24-L39")),
+    harness.Ref("go-fltk onDelete unregisters every closure", harness.Project.GoFltk.url("widget.go#L102-L125")),
+    harness.Ref("cfltk deletion callback: a single slot", harness.Project.Cfltk.url("include/cfltk/cfl_macros.h#L415-L420")),
+    harness.Ref("cfltk deleter fires before the group's children are destroyed", harness.Project.Cfltk.url("include/cfltk/cfl_widget.hpp#L105-L109")),
+    harness.Ref("cfltk X_delete: immediate, unchecked cast", harness.Project.Cfltk.url("include/cfltk/cfl_macros.h#L250-L252")),
+    harness.Ref("cfltk from_derived_dyn_ptr, to spot foreign widgets", harness.Project.Cfltk.url("include/cfltk/cfl_widget.hpp#L50-L52")),
+    harness.Ref("fltkhs #142: handle equality compares boxes", "https://github.com/deech/fltkhs/issues/142"),
+    harness.Ref("our widget registry", "modules/fltk-core/src/main/scala/fltk/Widget.scala"),
+  )
 
   private var win: Window = null
   private var baseline    = 0

@@ -1,3 +1,9 @@
+// Ported from fltkhs-demos `src/Examples/pack.hs`
+//   https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/pack.hs
+//   Copyright (c) 2015 Aditya Siram. MIT: examples/upstream/licenses/fltkhs-demos-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package fltkhs
 
 import fltk.*
@@ -7,7 +13,7 @@ import fltk.*
   * switch the pack direction, a slider sets the spacing.
   */
 object Pack extends harness.Example:
-  def source = "fltkhs-demos/src/Examples/pack.hs"
+  def source = harness.Source.fltkhsDemos("src/Examples/pack.hs")
 
   private var scrolled: Scroll   = null
   private var pack: fltk.Pack    = null

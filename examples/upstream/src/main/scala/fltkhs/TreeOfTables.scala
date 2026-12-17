@@ -1,3 +1,12 @@
+// Ported from fltkhs `c-examples/tree-of-tables.c`
+//   https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/tree-of-tables.c
+//   Copyright (c) 2013 Aditya Siram. MIT: examples/upstream/licenses/fltkhs-MIT.txt
+// which was itself ported from FLTK `examples/tree-of-tables.cxx`
+//   https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-of-tables.cxx
+//   Copyright 1998-2025 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/upstream/licenses/FLTK-COPYING.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package fltkhs
 
 import fltk.*
@@ -7,7 +16,7 @@ import fltk.*
   * The original's `resize` override (max width 718) becomes a resize hook.
   */
 object TreeOfTables extends harness.Example:
-  def source = "fltkhs/c-examples/tree-of-tables.c"
+  def source = harness.Source.fltkhs("c-examples/tree-of-tables.c", harness.Source.fltk("examples/tree-of-tables.cxx"))
 
   private var tree: Tree             = null
   private var tables: Map[String, Table] = Map.empty

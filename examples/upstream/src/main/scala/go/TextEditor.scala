@@ -1,3 +1,9 @@
+// Ported from go-fltk `examples/texteditor/main.go`
+//   https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/texteditor/main.go
+//   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/upstream/licenses/go-fltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package go
 
 import java.nio.file.{Files, Paths}
@@ -11,7 +17,7 @@ import fltk.*
   * The original's `menuBar.SetType(FLAT_BOX)` is meant as the box.
   */
 object TextEditor extends harness.Example:
-  def source = "go-fltk/examples/texteditor/main.go"
+  def source = harness.Source.goFltk("examples/texteditor/main.go")
 
   private val WidgetHeight  = 400
   private val WidgetPadding = 0

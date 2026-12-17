@@ -1,3 +1,9 @@
+// Ported from zfltk `examples/threadawake.zig`
+//   https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/threadawake.zig
+//   Copyright (c) 2021 Mohammed Alyousef. MIT: examples/upstream/licenses/zfltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package zfltk
 
 import fltk.*
@@ -10,7 +16,7 @@ import fltk.*
   * elsewhere throws), so the worker hands each update to `App.awakeCallback`.
   */
 object ThreadAwake extends harness.Example:
-  def source = "zfltk/examples/threadawake.zig"
+  def source = harness.Source.zfltk("examples/threadawake.zig")
 
   @volatile private var count = 0
   @volatile private var applied = 0

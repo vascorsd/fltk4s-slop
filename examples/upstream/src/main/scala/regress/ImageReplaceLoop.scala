@@ -16,7 +16,12 @@ import fltk.*
   * macOS; elsewhere only the loop runs).
   */
 object ImageReplaceLoop extends harness.Example:
-  def source = "regression test: image replaced every frame keeps memory flat"
+  def source = harness.Source.regression(
+    "image replaced every frame keeps memory flat",
+    harness.Ref("MoonFLTK #23: a new PNG every frame grew memory until GC", "https://github.com/stetre/moonfltk/issues/23"),
+    harness.Ref("cfltk set_image copies the image", harness.Project.Cfltk.url("include/cfltk/cfl_macros.h#L253-L255")),
+    harness.Ref("cfltk image delete is release()", harness.Project.Cfltk.url("src/cfl_image.cpp#L87-L89")),
+  )
 
   private var frame: Frame = null
 

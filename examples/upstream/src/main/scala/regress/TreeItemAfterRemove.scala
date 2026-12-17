@@ -10,7 +10,12 @@ import fltk.*
   * reuses the freed address.
   */
 object TreeItemAfterRemove extends harness.Example:
-  def source = "regression: tree item handle after the item was removed"
+  def source = harness.Source.regression(
+    "tree item handle after the item was removed",
+    harness.Ref("go-fltk TreeItem is a raw pointer; Remove/Clear free it", harness.Project.GoFltk.url("tree.go#L28-L46")),
+    harness.Ref("fltk-rs TreeItem::was_deleted reads the parent", harness.Project.FltkRs.url("fltk/src/tree.rs#L1699-L1712")),
+    harness.Ref("our TreeItem liveness", "modules/fltk-core/src/main/scala/fltk/Tree.scala"),
+  )
 
   private var tree: Tree = null
 

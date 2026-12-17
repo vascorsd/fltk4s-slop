@@ -1,3 +1,9 @@
+// Ported from go-fltk `examples/7GUIs/timer/main.go`
+//   https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/timer/main.go
+//   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/upstream/licenses/go-fltk-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package sevenguis
 
 import fltk.*
@@ -9,7 +15,7 @@ import fltk.*
   * worker threads.)
   */
 object Timer extends harness.Example:
-  def source = "go-fltk/examples/7GUIs/timer/main.go"
+  def source = harness.Source.goFltk("examples/7GUIs/timer/main.go")
 
   val Height = 25; val Padding = 10; val Width = 180; val LabelWidth = 110
   val DurationDefault = 15.0; val DurationMaximum = 30.0

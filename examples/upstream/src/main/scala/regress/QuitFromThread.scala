@@ -9,7 +9,12 @@ import fltk.*
   * deadline (the smoke driver would otherwise close the windows at ~1s).
   */
 object QuitFromThread extends harness.Example:
-  def source = "regression: lightfast api_runtime.cpp:167-184, research report 'Quit from another thread'"
+  def source = harness.Source.regression(
+    "quit from another thread",
+    harness.Ref("Lightfast: quit from another thread goes through Fl::awake", "https://github.com/lambda-symbolics/lightfast/blob/38df2965/native/api_runtime.cpp#L167-L184"),
+    harness.Ref("go-fltk #126: macOS UI off the main thread", "https://github.com/pwiecz/go-fltk/issues/126"),
+    harness.Ref("our thread-safe App.quit", "modules/fltk-core/src/main/scala/fltk/App.scala"),
+  )
 
   def run(): Unit =
     val win = Window(300, 100, "quit from thread")

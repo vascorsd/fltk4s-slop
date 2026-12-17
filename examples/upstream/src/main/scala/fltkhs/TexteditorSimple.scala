@@ -1,3 +1,9 @@
+// Ported from fltkhs-demos `src/Examples/texteditor-simple.hs`
+//   https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/texteditor-simple.hs
+//   Copyright (c) 2015 Aditya Siram. MIT: examples/upstream/licenses/fltkhs-demos-MIT.txt
+// Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
+// the notices above apply. See NOTICE.md and docs/EXAMPLES.md.
+
 package fltkhs
 
 import fltk.*
@@ -6,7 +12,7 @@ import fltk.*
   * lines of text.
   */
 object TexteditorSimple extends harness.Example:
-  def source = "fltkhs-demos/src/Examples/texteditor-simple.hs"
+  def source = harness.Source.fltkhsDemos("src/Examples/texteditor-simple.hs")
 
   private var edit: TextEditor = null
   private var buff: TextBuffer = null
