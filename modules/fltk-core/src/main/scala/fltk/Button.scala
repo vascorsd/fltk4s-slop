@@ -97,7 +97,7 @@ trait ValuatorExt extends Widget:
   /** Values are rounded to multiples of `a / b`. */
   final def setStep(a: Double, b: Int = 1): Unit = valuatorOps.set_step(p, a, b)
   /** Rounds to 10^-digits. */
-  final def precision_=(digits: Int): Unit = valuatorOps.set_precision(p, digits)
+  final def setPrecision(digits: Int): Unit = valuatorOps.set_precision(p, digits) // FLTK has no getter
   /** The value as text, as the widget would show it. */
   final def format: String =
     val q = p

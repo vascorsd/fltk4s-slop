@@ -29,10 +29,10 @@ object NativefilechooserSimple extends harness.Example:
     if gChooser == null then
       val c = NativeFileChooser()
       c.directory = "."                                  // directory to start browsing with
-      c.presetFile_=("nativefilechooser-simple.cxx")      // file to start with
+      c.presetFile = "nativefilechooser-simple.cxx"      // file to start with
       c.filter = "C++\t*.{cxx,cpp,h,H}\n"
-      c.kind_=(FileDialogType.BrowseFile)                 // only picks files that exist
-      c.title_=("Pick a file please..")                   // custom title for chooser window
+      c.kind = FileDialogType.BrowseFile                 // only picks files that exist
+      c.title = "Pick a file please.."                   // custom title for chooser window
       gChooser = c
     gChooser.nn
 
@@ -49,7 +49,7 @@ object NativefilechooserSimple extends harness.Example:
           case NativeFileChooser.Result.Cancelled => ()  // Cancel
           case NativeFileChooser.Result.Picked =>        // Choice
             val f = c.filename.getOrElse("")
-            c.presetFile_=(f)
+            c.presetFile = f
             Dialog.message(s"You chose: $f")
       catch case _: IllegalStateException => ()          // Error
 

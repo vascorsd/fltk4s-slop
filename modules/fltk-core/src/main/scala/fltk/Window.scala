@@ -52,7 +52,7 @@ trait WindowExt extends GroupExt:
   /** Window opacity, 0 (transparent) to 255. */
   final def opacity: Int                 = windowOps.alpha(p).toInt
   final def opacity_=(a: Int): Unit      = windowOps.set_alpha(p, a.toUByte)
-  final def cursor_=(c: Cursor): Unit    = windowOps.set_cursor(p, c.code)
+  final def setCursor(c: Cursor): Unit   = windowOps.set_cursor(p, c.code) // FLTK has no getter
   final def defaultCursor(c: Cursor): Unit = windowOps.default_cursor(p, c.code)
   /** Uses `img` as mouse cursor, with its hot spot at (hotX, hotY). */
   final def setCursorImage(img: Image, hotX: Int, hotY: Int): Unit =

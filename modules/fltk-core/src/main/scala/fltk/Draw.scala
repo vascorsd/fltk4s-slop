@@ -354,7 +354,7 @@ object Draw:
     Symbols.add(name, scalable, draw)
 
   // -------------------------------------------------------------- cursor ----
-  /** Sets the mouse cursor of the current window (prefer `window.cursor = ...`). */
+  /** Sets the mouse cursor of the current window (prefer `window.setCursor(...)`). */
   def setCursor(c: Cursor): Unit = { App.checkThread(); d.Fl_set_cursor(c.code) }
   def setCursorWithColor(c: Cursor, fg: Color, bg: Color): Unit =
     App.checkThread(); d.Fl_set_cursor2(c.code, fg.code, bg.code)

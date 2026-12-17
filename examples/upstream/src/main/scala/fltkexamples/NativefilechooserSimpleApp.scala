@@ -59,19 +59,19 @@ object NativefilechooserSimpleApp extends harness.Example:
           case NativeFileChooser.Result.Cancelled => None // Cancel
           case NativeFileChooser.Result.Picked =>         // Choice
             val f = fc.filename.getOrElse("")
-            fc.presetFile_=(f)
+            fc.presetFile = f
             Some(f)
       catch case _: IllegalStateException => None         // Error
 
     // Handle an 'Open' request from the menu
     private def openCb(): Unit =
-      fc.title_=("Open")
-      fc.kind_=(FileDialogType.BrowseFile)                 // only picks files that exist
+      fc.title = "Open"
+      fc.kind = FileDialogType.BrowseFile                 // only picks files that exist
       pick().foreach(open)
     // Handle a 'Save as' request from the menu
     private def saveasCb(): Unit =
-      fc.title_=("Save As")
-      fc.kind_=(FileDialogType.BrowseSaveFile)             // need this if file doesn't exist yet
+      fc.title = "Save As"
+      fc.kind = FileDialogType.BrowseSaveFile             // need this if file doesn't exist yet
       pick().foreach(save)
     // Handle a 'Save' request from the menu
     private def saveCb(): Unit =
@@ -109,7 +109,7 @@ object NativefilechooserSimpleApp extends harness.Example:
     // Initialize the file chooser
     fc = NativeFileChooser()
     fc.filter = "Text\t*.txt\n"
-    fc.presetFile_=(untitledDefault())
+    fc.presetFile = untitledDefault()
     widget.end()
 
   private var app: Application = null

@@ -42,17 +42,27 @@ final class NativeFileChooser private (ptr0: Ptr[Fl_Native_File_Chooser]) extend
   /** Starting directory. */
   def directory: Option[String] = NativeStrings.borrowed(d.Fl_Native_File_Chooser_directory(p))
   def directory_=(dir: String): Unit = { val q = p; Zone(d.Fl_Native_File_Chooser_set_directory(q, toCString(dir))) }
-  def options_=(o: FileDialogOptions): Unit = d.Fl_Native_File_Chooser_set_option(p, o.code)
+  // cfltk has no getters for options, type, title and preset file: these
+  // remember the last value set, so `fc.title = ...` works like elsewhere.
+  private var options0  = FileDialogOptions(0)
+  private var kind0     = FileDialogType(0)
+  private var title0    = ""
+  private var preset0   = ""
+  def options: FileDialogOptions = options0
+  def options_=(o: FileDialogOptions): Unit = { d.Fl_Native_File_Chooser_set_option(p, o.code); options0 = o }
   def setOption(o: FileDialogOptions): Unit = options_=(o)
-  def kind_=(t: FileDialogType): Unit = d.Fl_Native_File_Chooser_set_type(p, t.code)
-  def title_=(s: String): Unit = { val q = p; Zone(d.Fl_Native_File_Chooser_set_title(q, toCString(s))) }
+  def kind: FileDialogType = kind0
+  def kind_=(t: FileDialogType): Unit = { d.Fl_Native_File_Chooser_set_type(p, t.code); kind0 = t }
+  def title: String = title0
+  def title_=(s: String): Unit = { val q = p; Zone(d.Fl_Native_File_Chooser_set_title(q, toCString(s))); title0 = s }
   /** Filters, e.g. "*.txt" or "Text\t*.txt\nC files\t*.{c,h}". */
   def filter: Option[String] = NativeStrings.borrowed(d.Fl_Native_File_Chooser_filter(p))
   def filter_=(f: String): Unit = { val q = p; Zone(d.Fl_Native_File_Chooser_set_filter(q, toCString(f))) }
   def filterValue: Int = d.Fl_Native_File_Chooser_filter_value(p)
   def filterValue_=(i: Int): Unit = d.Fl_Native_File_Chooser_set_filter_value(p, i)
   /** Default file name for save dialogs. */
-  def presetFile_=(f: String): Unit = { val q = p; Zone(d.Fl_Native_File_Chooser_set_preset_file(q, toCString(f))) }
+  def presetFile: String = preset0
+  def presetFile_=(f: String): Unit = { val q = p; Zone(d.Fl_Native_File_Chooser_set_preset_file(q, toCString(f))); preset0 = f }
   def errmsg: Option[String] = NativeStrings.borrowed(d.Fl_Native_File_Chooser_errmsg(p))
 
   def close(): Unit =
