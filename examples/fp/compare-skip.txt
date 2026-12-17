@@ -3,3 +3,5 @@ sevenguis/timer
 regress/.*
 # the clock faces show the current time
 fltkhs/clock
+# the label counts ticks of a 10 ms timer and its colour steps with them
+zfltk/thread_awake
