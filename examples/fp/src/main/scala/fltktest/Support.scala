@@ -3,7 +3,8 @@
 
 package fltktest
 
-import cats.effect.{IO, Resource}
+import cats.effect.{FiberIO, IO, Outcome, Resource}
+import fs2.concurrent.SignallingRef
 import cats.syntax.all.*
 import scala.util.Using
 
@@ -53,6 +54,29 @@ private[fltktest] object Support:
       surf.draw(w)
       Using.resource(surf.image())(img => (img.toRgbData, img.w, img.h))
     }
+
+  /** A state machine over a stream of messages, for programs whose
+    * reactions are effects (a dialog, a cursor change) rather than a view of
+    * a model: `step` handles one message at a time and gives the next state.
+    * Like [[harness.Mvu]], `after(action)` waits until the message `action`
+    * produces has been handled.
+    */
+  final class Machine[S] private (state: SignallingRef[IO, (S, Long)], fiber: FiberIO[Unit]):
+    def get: IO[S] = state.get.map(_._1)
+    def failed: IO[Nothing] = fiber.join.flatMap {
+      case Outcome.Errored(e) => IO.raiseError(e)
+      case _                  => IO.never
+    }
+    def after(action: IO[Unit]): IO[S] =
+      state.get.flatMap((_, n) => action >> IO.race(state.waitUntil(_._2 > n), failed) >> get)
+
+  object Machine:
+    def apply[S, M](init: S, messages: fs2.Stream[IO, M])(step: (S, M) => IO[S]): Resource[IO, Machine[S]] =
+      for
+        state <- Resource.eval(SignallingRef[IO].of((init, 0L)))
+        loop   = messages.evalScan(init)((s, m) => step(s, m).flatTap(next => state.update((_, n) => (next, n + 1)))).compile.drain
+        fiber <- Resource.make(loop.start)(_.cancel)
+      yield new Machine(state, fiber)
 
   /** The label alignment toggles of bitmap.cxx, image.cxx and pixmap.cxx,
     * in their order: left, right, top, bottom, inside, text over, inactive.
