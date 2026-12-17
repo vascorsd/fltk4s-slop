@@ -1,3 +1,5 @@
 # fp examples whose screenshot depends on time; one regex per line
 sevenguis/timer
 regress/.*
+# the clock faces show the current time
+fltkhs/clock
