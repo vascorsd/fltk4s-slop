@@ -1,0 +1,89 @@
+package harness
+
+import cats.effect.{ExitCode, IO}
+import scala.concurrent.duration.*
+
+import fltk.App
+import fltk.effect.*
+
+/** Runs an fp example by name.
+  *
+  *   fp --list                 all example names
+  *   fp sevenguis/counter      run one (a unique suffix like `counter` is ambiguous
+  *                             here: rs/counter and sevenguis/counter)
+  *
+  * Smoke mode, used by examples/fp/smoke.sh: with FLTK_SMOKE=<seconds> the
+  * example's UI is built, `selfTest` runs once it's up, the windows stay
+  * until <seconds> have passed, then everything is released. Prints
+  * `SMOKE OK <name>` and exits 0 only if the test passed, nothing threw (in
+  * FLTK callbacks too: App.errorCount) and every widget was deleted.
+  */
+object Main extends FltkApp:
+  val all: List[FpExample] = List(
+    go.Crud,
+    rs.Counter,
+    rs.HelloButton,
+    sevenguis.Counter,
+    sevenguis.FlightBooker,
+    sevenguis.Temperature,
+    sevenguis.Timer,
+    regress.EffectAppQuit,
+    regress.EffectDialogCancel,
+    regress.EffectEventSnapshot,
+    regress.EffectNoLostEvents,
+    regress.EffectStreamEndsOnDelete
+  ).sortBy(_.name)
+
+  def run(gui: Gui, args: List[String]): IO[ExitCode] =
+    args match
+      case Nil | List("--list") => IO(all.foreach(e => println(e.name))).as(ExitCode.Success)
+      case List(name) =>
+        find(name) match
+          case Left(err) => IO.println(err).as(ExitCode(2))
+          case Right(ex) =>
+            scala.sys.env.get("FLTK_SMOKE").flatMap(_.toDoubleOption) match
+              case None       => ex.ui(gui).use(ex.awaitDone).as(ExitCode.Success)
+              case Some(secs) => smoke(gui, ex, secs)
+      case _ => IO.println("usage: fp [--list | <example>]").as(ExitCode(2))
+
+  private def find(name: String): Either[String, FpExample] =
+    val q = name.toLowerCase
+    all.find(_.name == q).map(Right(_)).getOrElse {
+      all.filter(_.name.endsWith("/" + q)) match
+        case List(one) => Right(one)
+        case Nil       => Left(s"no example '$name' (see --list)")
+        case many      => Left(s"ambiguous: ${many.map(_.name).mkString(", ")}")
+    }
+
+  private def smoke(gui: Gui, ex: FpExample, secs: Double): IO[ExitCode] =
+    val total = (secs * 1000).toLong.millis
+    // Every widget the example made is deleted when its resource is released.
+    val leftOver = gui.exec(fltk.Widget.liveCount).flatMap { n =>
+      Check(n == 0, s"$n widget(s) still alive after the UI was released")
+    }
+    val run =
+      IO.monotonic.flatMap { start =>
+        ex.ui(gui).use { ui =>
+          IO.sleep((total / 2).min(300.millis)) >>
+            ex.selfTest(gui, ui) >>
+            IO.monotonic.flatMap(now => IO.sleep((start + total - now).max(Duration.Zero)))
+        }
+      } >> leftOver
+    def report(result: Either[Throwable, Unit]): IO[ExitCode] =
+      val problems = List(
+        result.left.toOption.map(e => s"failed: $e"),
+        Option.when(App.errorCount > 0)(s"${App.errorCount} exception(s) in callbacks (printed above)")
+      ).flatten
+      result.left.foreach(_.printStackTrace())
+      if problems.isEmpty then IO.println(s"SMOKE OK ${ex.name}").as(ExitCode.Success)
+      else IO.consoleForIO.errorln(s"SMOKE FAIL ${ex.name}: ${problems.mkString("; ")}").as(ExitCode.Error)
+    // `App.quit()` makes FltkApp cancel this. Releasing the UI still needs
+    // the event loop: if it didn't run, this would hang (and smoke.sh's
+    // alarm would fail it).
+    val quitByApp =
+      if ex.endsWithQuit then leftOver.timeout(10.seconds).attempt.flatMap(report).void
+      else IO.consoleForIO.errorln(s"SMOKE FAIL ${ex.name}: cancelled (App.quit?)")
+    run.timeout(60.seconds).attempt.flatMap { r =>
+      if ex.endsWithQuit then report(r.flatMap(_ => Left(AssertionError("App.quit() didn't end the program"))))
+      else report(r)
+    }.onCancel(quitByApp)
