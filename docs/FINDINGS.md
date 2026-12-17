@@ -426,3 +426,26 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 | `import fltk.*` shadows `scala.sys`. | Use `scala.sys.exit`. |
 | `App.run()` slept forever on macOS after a timer hid the last window (1.10). | `hide()`/`delete()` wake the loop when no window is left. Found by `examples/soak`. |
 | The `go/crud` port inherited Rust's `Flex` defaults (8.6) and rendered sideways; `sevenguis/timer` had a stray 5 px gap. | Both found by screenshots. The ports now spell out FLTK's defaults, and timer asserts the geometry. |
+
+## 12. Seen while porting FLTK's own `test/` and `examples/` programs
+
+- **FLTK's `examples/texteditor-with-dynamic-colors.cxx` doesn't color replaced text (FLTK example bug).**
+  On a replacement (insert and delete at once), its modify callback inserts the new styles and then
+  removes the deleted length from the same position. The style buffer ends up the right size, but
+  the new characters keep the old ones' styles. The port keeps this behaviour and its `selfTest`
+  shows it.
+- **Gaps in `fltk-core` that the ports work around with raw calls.** Each is a candidate for a
+  typed wrapper:
+  - No `Fl::option` wrapper (`fltktest/navigation` calls `Fl_option`).
+  - No overlay hook on `OverlayWindow` (`fltktest/overlay` installs cfltk's `draw_overlay` callback).
+  - Event data (`Fl::e_text`, `e_keysym`, `e_state`, …) can be read but not set.
+    `fltkexamples/howto_remap_numpad_keyboard_keys` writes FLTK's static members through their
+    mangled C++ symbol names.
+  - `Fl_GIF_Image::animate` (load GIFs as animated) has no cfltk setter. `fltktest/help_dialog`
+    sets it through its mangled symbol.
+  - No `Fl_Scheme_Choice` in cfltk. `fltktest/FlSchemeChoice.scala` rebuilds it from a `Choice`.
+  - The mangled-symbol trick depends on FLTK's C++ ABI and on those statics being exported from
+    `libfltk.a`, so it is fine for examples but not for the core.
+- **Harness gap (fixed in the examples, not the harness).** The harness calls `finalCheck` only from
+  inside the event loop. A port whose `run()` returns without starting one (`fltktest/message`, which
+  only shows modal dialogs) must run its checks at the end of `run()` itself.

@@ -14,6 +14,7 @@ Both are CC0-1.0, like the rest of what was written here.
 | `fltkhs/` | [fltkhs](https://github.com/deech/fltkhs) and [fltkhs-demos](https://github.com/deech/fltkhs-demos) | MIT, © 2013/2015 Aditya Siram: `fltkhs-MIT.txt`, `fltkhs-demos-MIT.txt` |
 | `zfltk/` | [zfltk](https://github.com/MoAlyousef/zfltk) `examples/` | MIT, © 2021 Mohammed Alyousef: `zfltk-MIT.txt` |
 | `moonfltk/` | [MoonFLTK](https://github.com/stetre/moonfltk) `examples/` | MIT, © 2016 Stefano Trettel: `moonfltk-MIT.txt` |
+| `fltktest/`, `fltkexamples/` | [FLTK](https://github.com/fltk/fltk) 1.4.5 `test/` and `examples/` (`a4b9c297`, as bundled with cfltk) | LGPL-2.0 with the FLTK exceptions, © Bill Spitzak and others (each file header gives its years and any other authors): `FLTK-COPYING.txt` |
 | `c3cfltk/` | [cfltk-c3-binding](https://github.com/LukyGuyLucky/cfltk-c3-binding-) `examples/` | MIT, © 2025 LukyGuyLucky: `c3-cfltk-MIT.txt` |
 
 Several of these upstream examples are themselves ports of FLTK's own `test/` and `examples/` programs.
@@ -27,6 +28,9 @@ Assets:
   - `fluid.animated.gif` (`fluid/icons`)
   - `sudoku.ico` (`test`)
   - `ew.xbm` (`src`)
-  - `tile.xpm` and `porsche.xpm` (`test/pixmaps`)
+  - `tile.xpm`, `porsche.xpm` and `sorceress.xbm` (`test/pixmaps`)
+  - `compressed.xpm` (`fluid/pixmaps`)
+  - `fltk_animated.gif` (`test/images`)
+  - `help_dialog/help_dialog.html` (`test/help_dialog.html`) and `help_dialog/images/*` (`test/images`)
 
 Whatever copyright applies to AI-ported code is unclear; see the warning at the top of the main README.

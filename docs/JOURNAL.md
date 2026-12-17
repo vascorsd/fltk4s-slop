@@ -74,6 +74,17 @@ The tags and commits are listed in the README's "History" section.
     - Timing-sensitive checks (`go/timeout`, `regress/channel_many_threads`) no longer depend on
       machine load.
 
+11. **FLTK's own programs**
+    - `docs/gen-pending.py` lists FLTK's `test/` and `examples/` programs and sorts them into ported,
+      covered by an existing port, blocked (OpenGL, Cairo, `add_fd`, `Fl::args`), not a program, and
+      pending.
+    - Three agents ported the short ones in parallel worktrees: 42 into `fltktest/` and 15 into
+      `fltkexamples/`, with the FLTK assets they load. 8 more were marked as covered by earlier ports.
+    - What they ran into is in [FINDINGS §12](FINDINGS.md#12-seen-while-porting-fltks-own-test-and-examples-programs):
+      one FLTK example bug and a handful of core gaps worked around with raw calls.
+    - `fltkexamples/tree_as_container` failed once in a full run because the tree had not drawn yet.
+      Its `finalCheck` now draws the window offscreen first.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |
@@ -130,9 +141,9 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. FLTK's own `test/` and `examples/` programs are listed in
-  [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md). Next step: mark the ones that repeat what is already
-  ported, then port the rest that are easy.
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 51 FLTK programs still pending. The
+  easy ones are done; what is left is longer (over about 150 lines) or built with FLUID.
+- Typed wrappers for the gaps in FINDINGS §12 (`Fl::option`, overlay drawing, settable event data).
 - The missing cfltk functions (FINDINGS §9) need cfltk changes or a small C shim.
 - The fp layer covers the widgets the ports use. See [FP-VS-CORE.md](FP-VS-CORE.md) for its known
   limits: cancelling a dialog hides the topmost modal window, and `events` needs widgets created

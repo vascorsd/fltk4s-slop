@@ -77,7 +77,7 @@ object Cursor extends harness.Example:
     cursorSlider = slider1
     slider1.align = Align.Left
     slider1.setStep(1)
-    slider1.precision_=(0) // (core has the setter only, so no `= 0` syntax)
+    slider1.setPrecision(0)
     slider1.setBounds(0, 255)
     slider1.value = 0
     slider1.setCallback(setcursor)

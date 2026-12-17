@@ -21,7 +21,6 @@ COMMIT = "a4b9c2975a2d67435300e3f96a02c751dc458a04"
 # Same program (or same demo, same widgets and behaviour) already ported from
 # another source: not ported again.
 COVERED = {
-    "test/hello.cxx": "`cfltk/hello`, `rs/hello_button`",
     "test/clock.cxx": "`fltkhs/clock`",
     "examples/chart-simple.cxx": "`rs/charts` (a chart and a choice switching its type)",
     "examples/grid-simple.cxx": "`go/grid` (same 3x3 grid and buttons)",

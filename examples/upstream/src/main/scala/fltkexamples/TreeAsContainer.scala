@@ -89,6 +89,13 @@ object TreeAsContainer extends harness.Example:
   // The tree places each item's widget next to its label when it draws
   // (they are all created at 0,0); by now it has been drawn.
   override def finalCheck(): Unit =
+    // The tree places its item widgets when it draws. With 20000 rows the
+    // first real draw may not have happened yet on a busy machine, so draw
+    // the window offscreen once (Fl_Tree::draw does the placing) first.
+    tree.topWindow.foreach { win =>
+      val s = ImageSurface(win.w, win.h)
+      try s.drawing(s.draw(win)) finally s.close()
+    }
     val w0 = rows(0).widget
     assert(w0.x > tree.x && w0.y > tree.y && w0.y < tree.y + tree.h, s"first row's widget at ${w0.x},${w0.y}")
     val wl = rows(MaxRows - 1).widget

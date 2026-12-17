@@ -16,7 +16,7 @@
 FLTK GUIs from Scala Native, in three layers that mirror Rust's `fltk-sys` / `fltk`, plus a cats-effect + fs2 layer on top.
 
 ```
-examples/upstream (87 ports + 36 tests)              examples/demo  examples/stress  examples/plain  examples/soak
+examples/upstream (144 ports + 36 tests)             examples/demo  examples/stress  examples/plain  examples/soak
                      \                                      |               |              |
   modules/fltk-effect   cats-effect + fs2: IO, Resource, Streams          (package fltk.effect)
             |
@@ -87,10 +87,12 @@ Every example is a faithful port with a `selfTest()` that drives the UI (clicks,
 | `cfltk/` | cfltk's own C examples (hello, counter, deleter, handler, handler2, cthreads, img), ported at the `fltk.sys` level | 7 |
 | `go/`, `sevenguis/` | go-fltk examples and its 7GUIs (counter, temperature, flight booker, timer, CRUD) | 14 |
 | `fltkhs/`, `zfltk/`, `moonfltk/`, `c3cfltk/` | Haskell, Zig, Lua and C3 bindings' examples | 16 |
+| `fltktest/` | FLTK's own `test/` programs (C++), ported directly | 42 |
+| `fltkexamples/` | FLTK's own `examples/` programs (C++), ported directly | 15 |
 | `regress/` | Regression tests for bugs other bindings hit | 27 |
 | `upstreambugs/` | Upstream bugs from [docs/FINDINGS.md](docs/FINDINGS.md) shown to be still present, through the raw C API. Each fails once upstream fixes its bug | 9 |
 
-Not ported: 7GUIs circle drawer and cells; examples from projects without a license file (FLTK.jl, fltk4lua); FLTK's own C++ `test/` programs, which some ports above already derive from ([status](docs/PENDING-EXAMPLES.md)). Each example's origin, license and screenshot: [docs/EXAMPLES.md](docs/EXAMPLES.md).
+Not ported: 7GUIs circle drawer and cells; examples from projects without a license file (FLTK.jl, fltk4lua); the larger FLTK `test/` and `examples/` programs, those needing OpenGL or FLUID, and those already covered by another port ([status](docs/PENDING-EXAMPLES.md)). Each example's origin, license and screenshot: [docs/EXAMPLES.md](docs/EXAMPLES.md).
 
 ## Long-running test (`examples/soak`)
 
