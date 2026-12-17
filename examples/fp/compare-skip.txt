@@ -7,3 +7,5 @@ rs/pong
 rs/screens_info
 # a slideshow: the font shown depends on how long the run took
 rs/system_fonts
+# shows the working directory, which is examples/fp here and examples/upstream for the core version
+rs/tree
