@@ -33,7 +33,7 @@ Each layer depends only on the one below it, and sbt enforces this.
 |---|---|---|
 | `fltk-sys` | Rust `fltk-sys` | About 10.4k `@extern` functions, 1:1 with C. Unsafe: raw pointers, manual memory, any thread. Checked against Rust's `fltk-sys`: identical signatures. |
 | `fltk-core` | Rust `fltk` | One class per FLTK widget (77) and image type (15), plus family traits like Rust's `XxxExt` (`GroupExt`, `WindowExt`, `MenuExt`, `BrowserExt`, `TableExt`, `DisplayExt`...). Also menus, text buffers, trees, dialogs, drawing, surfaces, preferences and channels. It checks the thread and use-after-delete, and it owns the event loop (`App`). |
-| `fltk-effect` | | Every operation is an `IO`, widgets are `Resource`s, events are fs2 `Stream`s, and the app runs as an `IOApp` (`FltkApp`). |
+| `fltk-effect` | | Every operation is an `IO`, widgets (any core widget) are `Resource`s, callbacks and events are fs2 `Stream`s, dialogs are cancelable, and the app runs as an `IOApp` (`FltkApp`). |
 
 ## Run
 
@@ -43,6 +43,9 @@ native/fetch.sh   # once: prebuilt cfltk/FLTK libs + fltk-sys sources (pinned, s
 sbt demo/run      # Elm-style app: streams -> Msg -> pure update -> view
 sbt plain/run     # the same kind of app with callbacks + mutable state
 SCALANATIVE_MAX_HEAP_SIZE=32m sbt stress/run   # threading/GC torture test (~15s)
+
+sbt "fp/run --list"                 # fp-style (IO/Resource/fs2) versions of some of them
+examples/fp/smoke.sh                # ...each checking itself, plus fltk-effect regression tests
 
 sbt "upstream/run --list"           # the ported examples
 sbt "upstream/run rs/editor"        # run one
@@ -129,6 +132,7 @@ scala-cli run tools/bindgen -- native/fltk-sys-1.5.24/cfltk/include \
 | File | What it holds |
 |---|---|
 | [docs/EXAMPLES.md](docs/EXAMPLES.md) | Every example and regression test: origin, pinned upstream link, copyright, license, references, screenshot |
+| [docs/FP-VS-CORE.md](docs/FP-VS-CORE.md) | Seven examples in core style and in fp style side by side, and the fixes to `fltk-effect` |
 | [docs/FINDINGS.md](docs/FINDINGS.md) | FLTK/cfltk/fltk-rs bugs and quirks with source links, effects and workarounds. Useful for any FLTK binding |
 | [docs/JOURNAL.md](docs/JOURNAL.md) | Why and how this was built, the decisions and their reasons, how to verify it, open ends |
 | [docs/upstream-reports.md](docs/upstream-reports.md) | Draft bug reports for cfltk, fltk-rs and FLTK (not filed) |
