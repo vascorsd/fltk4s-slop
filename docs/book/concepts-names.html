@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a class="active" href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="names-fltk-cfltk-fltk-sys-fltk-core-fltk-rs"><a class="anchor" href="#names-fltk-cfltk-fltk-sys-fltk-core-fltk-rs">Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></h1>
+<p>One FLTK feature has up to six names: the C++ method, the cfltk C function, the <code>fltk-sys</code> binding,
+the <code>fltk-core</code> member, the <code>fltk-effect</code> helper, and the fltk-rs method you&#x27;ll find in Rust examples.
+The renaming follows fixed rules, so once you know them you can move between FLTK&#x27;s documentation, a
+Rust example and this library. The <a href="api-guide.html">API reference</a> lists, for every <code>fltk-core</code>
+member, the cfltk function it calls and that function&#x27;s C++ body.</p>
+<h2 id="one-example-through-every-layer"><a class="anchor" href="#one-example-through-every-layer">One example through every layer</a></h2>
+<p>The label size of a button:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Getter</th><th>Setter</th></tr></thead>
+<tbody>
+<tr><td>FLTK C++</td><td><code>Fl_Widget::labelsize()</code></td><td><code>Fl_Widget::labelsize(Fl_Fontsize)</code></td></tr>
+<tr><td>cfltk C</td><td><code>Fl_Button_label_size(Fl_Button*)</code></td><td><code>Fl_Button_set_label_size(Fl_Button*, int)</code></td></tr>
+<tr><td>fltk-sys</td><td><code>fltk.sys.button.Fl_Button_label_size</code></td><td><a href="api/sys/families.html#WIDGET_DEFINE.set_label_size"><code>fltk.sys.button.Fl_Button_set_label_size</code></a></td></tr>
+<tr><td>fltk-core</td><td><a href="api/core/Widget.html#labelSize"><code>w.labelSize</code></a></td><td><a href="api/core/Widget.html#labelSize_-eq"><code>w.labelSize = 14</code></a></td></tr>
+<tr><td>fltk-effect</td><td><code>w.exec(_.labelSize)</code></td><td><a href="api/effect/Widget.html#setLabelSize"><code>w.setLabelSize(14)</code></a></td></tr>
+<tr><td>fltk-rs</td><td><code>label_size()</code></td><td><code>set_label_size(14)</code></td></tr>
+</tbody></table></div>
+<p>The cfltk body of <code>Fl_Button_set_label_size</code> is <code>LOCK(self-&gt;labelsize(sz))</code>: it comes from the
+<code>WIDGET_DEFINE</code> macro in cfltk&#x27;s <code>include/cfltk/cfl_macros.h</code>, expanded once per widget type.</p>
+<h2 id="fltk-c-to-cfltk-c"><a class="anchor" href="#fltk-c-to-cfltk-c">FLTK C++ to cfltk C</a></h2>
+<p>cfltk wraps each FLTK class in C functions named <code>&lt;Class&gt;_&lt;method&gt;</code>:</p>
+<ul>
+<li><strong>One function per class.</strong> C has no inheritance, so every widget type gets its own copy of every
+inherited method: <code>Fl_Button_label_size</code>, <code>Fl_Input_label_size</code>, <code>Fl_Window_label_size</code> and so on.
+They are generated by macros, one per family: <code>WIDGET_DECLARE</code> for everything a widget has,
+<code>GROUP_DECLARE</code>, <code>WINDOW_DECLARE</code>, <code>BUTTON_DECLARE</code>, <code>INPUT_DECLARE</code>, <code>MENU_DECLARE</code>,
+<code>VALUATOR_DECLARE</code>, <code>BROWSER_DECLARE</code>, <code>DISPLAY_DECLARE</code>, <code>TABLE_DECLARE</code>, <code>IMAGE_DECLARE</code>.</li>
+<li><strong>Getter and setter.</strong> FLTK overloads one name (<code>labelsize()</code> / <code>labelsize(int)</code>). cfltk uses
+<code>label_size</code> and <code>set_label_size</code>, with words split by underscores.</li>
+<li><strong>Different words in places.</strong> <code>w()</code> / <code>h()</code> become <code>width</code> / <code>height</code>; <code>type()</code> becomes <code>get_type</code> /
+<code>set_type</code>; <code>copy_label</code> becomes <code>set_label</code>; <code>takesevents()</code> becomes <code>takes_events</code>. These
+can&#x27;t be derived by a rule. Read the cfltk body, which the API reference shows.</li>
+<li><strong>Free functions and statics.</strong> <code>Fl::run()</code> becomes <code>Fl_run</code>, <code>fl_rectf</code> becomes <code>Fl_rectf</code>,
+<code>fl_message</code> becomes <code>Fl_message</code>. Overloads get numbers: <code>Fl_draw</code>, <code>Fl_draw2</code>, <code>Fl_draw5</code>.</li>
+<li><strong>New things.</strong> cfltk adds functions that FLTK doesn&#x27;t have: hooks (<code>Fl_X_handle</code>, <code>Fl_X_draw</code>,
+<code>Fl_X_set_deletion_callback</code>), <code>from_dyn_ptr</code> casts, and <code>Fl_free_str</code>.</li>
+</ul>
+<h2 id="cfltk-c-to-fltk-sys"><a class="anchor" href="#cfltk-c-to-fltk-sys">cfltk C to fltk-sys</a></h2>
+<p><code>fltk-sys</code> is generated from cfltk&#x27;s headers by <code>tools/bindgen</code>. It keeps every C name as is:</p>
+<ul>
+<li>One Scala <code>object</code> per header, named after it: <code>cfl_button.h</code> → <code>fltk.sys.button</code>, <code>cfl_box.h</code> →
+<code>fltk.sys.frame</code>, <code>cfl.h</code> → <code>fltk.sys.fl</code>, <code>cfl_draw.h</code> → <code>fltk.sys.draw</code>. Each generated file says
+which header it came from on its first line.</li>
+<li>Each C function is an <code>@extern def</code> with the same name and C types (<code>CInt</code>, <code>CString</code>,
+<code>Ptr[Fl_Button]</code>). Functions that can block are marked <code>@blocking</code>
+(<a href="concepts-threading.html#fltks-lock-and-the-garbage-collector">Threads</a>).</li>
+<li>C enums are in <code>fltk.sys</code> too, but <code>fltk-core</code> has its own typed versions.</li>
+</ul>
+<h2 id="fltk-sys-to-fltk-core"><a class="anchor" href="#fltk-sys-to-fltk-core">fltk-sys to fltk-core</a></h2>
+<p><code>fltk-core</code> doesn&#x27;t call <code>fltk.sys</code> by name for the shared families. It goes through the generated
+<code>fltk.ops</code> objects in
+<a href="../../modules/fltk-core/src/main/scala/fltk/ops/ops.scala">ops.scala</a>: one object per cfltk type
+(<code>fltk.ops.Fl_Button</code>), implementing family traits (<code>WidgetOps</code>, <code>ButtonOps</code>). <code>Fl_Button.label_size</code>
+calls <code>fltk.sys.button.Fl_Button_label_size</code>. Each core widget holds its type&#x27;s ops object, so a
+<code>Button</code> always calls <code>Fl_Button_*</code> functions and a <code>Window</code> calls <code>Fl_Double_Window_*</code> ones.</p>
+<p>The Scala names follow these rules:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Rule</th><th>cfltk</th><th>fltk-core</th></tr></thead>
+<tbody>
+<tr><td>snake_case becomes camelCase</td><td><code>label_size</code></td><td><code>labelSize</code></td></tr>
+<tr><td>A getter/setter pair becomes a property</td><td><code>label_size</code> / <code>set_label_size</code></td><td><code>labelSize</code> / <code>labelSize_=</code> (write <code>w.labelSize = 14</code>)</td></tr>
+<tr><td>Booleans are <code>Boolean</code>, not <code>int</code></td><td><code>visible</code>, <code>active</code></td><td><code>visible: Boolean</code>, <code>active: Boolean</code></td></tr>
+<tr><td>Enums are typed</td><td><code>int</code> box type</td><td><a href="api/enums.html#BoxType"><code>BoxType</code></a>, <a href="api/enums.html#Color"><code>Color</code></a>, <a href="api/enums.html#Align"><code>Align</code></a>, <a href="api/enums.html#Event"><code>Event</code></a></td></tr>
+<tr><td>Pointers become handles or <code>Option</code></td><td><code>parent</code> returns <code>void*</code></td><td><a href="api/core/Widget.html#parent"><code>parent: Option[GroupExt]</code></a></td></tr>
+<tr><td>Actions are methods with <code>()</code></td><td><code>show</code>, <code>redraw</code></td><td><code>show()</code>, <code>redraw()</code></td></tr>
+<tr><td>Out-parameters become tuples</td><td><code>measure_label(self, int*, int*)</code></td><td><a href="api/core/Widget.html#measureLabel"><code>measureLabel: (Int, Int)</code></a></td></tr>
+</tbody></table></div>
+<p>A few names differ on purpose:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>FLTK</th><th>cfltk</th><th>fltk-core</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td><code>Fl_Box</code></td><td><code>Fl_Box_*</code></td><td><a href="api/core/Frame.html"><code>Frame</code></a></td><td>fltk-rs&#x27;s name</td></tr>
+<tr><td><code>Fl_Double_Window</code></td><td><code>Fl_Double_Window_*</code></td><td><a href="api/core/DoubleWindow.html"><code>Window</code></a> (an alias of <a href="api/core/DoubleWindow.html"><code>DoubleWindow</code></a>)</td><td>the scaladoc says it&#x27;s like Rust&#x27;s <code>window::Window</code></td></tr>
+<tr><td><code>Fl_Window</code></td><td><code>Fl_Window_*</code></td><td><a href="api/core/PlainWindow.html"><code>PlainWindow</code></a></td><td><code>Window</code> is taken</td></tr>
+<tr><td><code>Fl_Widget</code></td><td><code>Fl_Widget_*</code></td><td><a href="api/core/CustomWidget.html"><code>CustomWidget</code></a></td><td>a blank widget to draw yourself; <code>Widget</code> is the base class</td></tr>
+<tr><td><code>type()</code></td><td><code>get_type</code> / <code>set_type</code></td><td><a href="api/core/Widget.html#typeCode"><code>typeCode</code></a></td><td><code>type</code> is a Scala keyword</td></tr>
+<tr><td><code>box()</code></td><td><code>box</code> / <code>set_box</code></td><td><a href="api/core/Widget.html#box"><code>box</code></a></td><td>the scaladoc notes fltk-rs calls it <code>frame()</code></td></tr>
+<tr><td><code>when()</code></td><td><code>when</code> / <code>set_when</code></td><td><a href="api/core/Widget.html#when"><code>when</code></a></td><td>the scaladoc notes fltk-rs calls it <code>trigger()</code></td></tr>
+<tr><td><code>Fl_Flex::gap()</code></td><td><code>Fl_Flex_pad</code> / <code>set_pad</code></td><td><a href="api/core/Flex.html#pad"><code>pad</code></a>, <a href="api/core/Flex.html#spacing"><code>spacing</code></a></td><td>fltk-rs&#x27;s <code>pad</code> / <code>spacing</code></td></tr>
+</tbody></table></div>
+<p>The family traits are named after fltk-rs&#x27;s traits: <a href="api/core/GroupExt.html"><code>GroupExt</code></a>,
+<a href="api/core/WindowExt.html"><code>WindowExt</code></a>, <a href="api/core/ButtonExt.html"><code>ButtonExt</code></a>, <a href="api/core/InputExt.html"><code>InputExt</code></a>,
+<a href="api/core/ValuatorExt.html"><code>ValuatorExt</code></a>, <a href="api/core/MenuExt.html"><code>MenuExt</code></a>, <a href="api/core/BrowserExt.html"><code>BrowserExt</code></a>,
+<a href="api/core/DisplayExt.html"><code>DisplayExt</code></a>, <a href="api/core/TableExt.html"><code>TableExt</code></a>. Methods of one widget type are in
+hand-written <code>&lt;Class&gt;Methods</code> traits (<code>FlexMethods</code>), and its constructors and statics in
+<code>&lt;Class&gt;Statics</code> traits (<code>FlexStatics</code>), mixed into the generated class and companion.</p>
+<p>Constructors follow fltk-rs: <code>Button(x, y, w, h, &quot;label&quot;)</code> is Rust&#x27;s <code>Button::new</code>, and <code>Button()</code> (zero
+size, for the <code>withSize</code> / <code>centerOf</code> builder methods) is Rust&#x27;s <code>Button::default</code>.</p>
+<h2 id="fltk-core-to-fltk-effect"><a class="anchor" href="#fltk-core-to-fltk-effect">fltk-core to fltk-effect</a></h2>
+<p><code>fltk-effect</code> wraps any core widget <code>W</code> as <a href="api/effect/Widget.html"><code>effect.Widget[W]</code></a>. It has
+<code>IO</code> versions of the common setters, named <code>setX</code> (<code>setLabel</code>, <code>setLabelSize</code>, <code>setColor</code>, <code>setBox</code>),
+streams instead of callbacks (<code>callbacks</code>, <code>events</code>, <code>clicks</code>, <code>changes</code>), and <code>exec(f)</code> for
+everything else: <code>w.exec(_.labelFont = Font.Courier)</code> runs core code on the GUI thread. The aliases
+<code>effect.Window</code>, <code>effect.Button</code>, <code>effect.Frame</code> and <code>effect.Input</code> are <code>Widget[fltk.Window]</code> and so
+on. See <a href="concepts-fp-rules.html">Rules of the fp layer</a>.</p>
+<h2 id="fltk-rs"><a class="anchor" href="#fltk-rs">fltk-rs</a></h2>
+<p>fltk-rs (the Rust <code>fltk</code> crate) is built on the same cfltk, and its method names are generally the
+cfltk function&#x27;s suffix: cfltk&#x27;s <code>Fl_Widget_set_label_size</code> is fltk-rs&#x27;s <code>set_label_size</code>. fltk-rs&#x27;s
+own source isn&#x27;t in this repository, so the reference doesn&#x27;t claim an fltk-rs name for each member.
+Where the Scala documentation names the fltk-rs equivalent, the reference shows it. Some of those:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>fltk-rs</th><th>fltk-core</th></tr></thead>
+<tbody>
+<tr><td><code>WidgetExt</code>, <code>GroupExt</code>, <code>WindowExt</code>, <code>ButtonExt</code>, <code>InputExt</code>, <code>ValuatorExt</code>, <code>MenuExt</code>, <code>BrowserExt</code>, <code>DisplayExt</code>, <code>TableExt</code></td><td><a href="api/core/Widget.html"><code>Widget</code></a> and the traits of the same names</td></tr>
+<tr><td><code>frame()</code> (box type)</td><td><a href="api/core/Widget.html#box"><code>box</code></a></td></tr>
+<tr><td><code>trigger()</code></td><td><a href="api/core/Widget.html#when"><code>when</code></a></td></tr>
+<tr><td><code>app::channel</code></td><td><a href="api/core/AppExtras.html#channel"><code>App.channel</code></a></td></tr>
+<tr><td><code>app::awake_callback</code></td><td><a href="api/core/AppExtras.html#awakeCallback"><code>App.awakeCallback</code></a></td></tr>
+<tr><td><code>app::wait()</code></td><td><a href="api/core/App.html#waitEvent"><code>App.waitEvent()</code></a> (<code>wait</code> is taken by <code>Object.wait</code>)</td></tr>
+<tr><td><code>app::sleep</code></td><td><a href="api/core/AppExtras.html#sleep"><code>App.sleep</code></a></td></tr>
+<tr><td><code>X::default_fill()</code></td><td><code>X.defaultFill()</code></td></tr>
+<tr><td><code>emit</code></td><td><code>w.emit(sender, msg)</code></td></tr>
+<tr><td><code>with_id</code> / <code>widget_from_id</code></td><td><code>w.withId(id)</code></td></tr>
+<tr><td><code>RgbImage::new</code> / <code>from_data</code></td><td><a href="api/core/RgbImage.html#apply"><code>RgbImage(...)</code></a> / <a href="api/core/RgbImage.html#fromBuffer"><code>RgbImage.fromBuffer</code></a></td></tr>
+<tr><td><code>capture_window_part</code></td><td><a href="api/core/Draw.html#captureWindowPart"><code>Draw.captureWindowPart</code></a></td></tr>
+<tr><td><code>Flex</code> <code>pad</code> / <code>spacing</code></td><td><a href="api/core/Flex.html#pad"><code>pad</code></a> / <a href="api/core/Flex.html#spacing"><code>spacing</code></a></td></tr>
+<tr><td><code>widget_extends!</code></td><td><a href="api/core/WidgetWrapper.html"><code>WidgetWrapper</code></a></td></tr>
+</tbody></table></div>
+<p>Where fltk-rs and FLTK disagree, this library usually follows fltk-rs and says so in the
+scaladoc. The one that matters most is <code>Flex</code>: fltk-rs makes a row with a 5 px gap, FLTK a column with
+none (<a href="findings.html#86-fl_flex-defaults-differ-between-fltk-and-fltk-rs-binding-pitfall">Findings 8.6</a>).</p>
+<h2 id="enums"><a class="anchor" href="#enums">Enums</a></h2>
+<p>FLTK&#x27;s enums are C++ <code>enum</code>s and <code>#define</code>s (<code>FL_RED</code>, <code>FL_PUSH</code>, <code>FL_ALIGN_LEFT</code>). cfltk renames them
+in <code>cfl_enums.h</code> as <code>Fl_Color_Red</code>, and fltk-rs as <code>Color::Red</code>. In <code>fltk-core</code> each one is an opaque
+<code>Int</code> with named constants: <a href="api/enums.html#Color.Red"><code>Color.Red</code></a>, <code>Event.Push</code>, <code>Align.Left | Align.Inside</code>,
+<code>Shortcut.Ctrl | &#x27;s&#x27;</code>. Any value FLTK returns is accepted, named or not, and <code>.name</code> shows the constant&#x27;s
+name or <code>Event(28)</code> for an unnamed one. The values were checked against FLTK 1.4&#x27;s own
+<code>Enumerations.H</code>, which fixed cfltk&#x27;s out-of-date box types
+(<a href="versions.html">Versions</a>).</p>
+<h2 id="package-names"><a class="anchor" href="#package-names">Package names</a></h2>
+<p><code>import fltk.*</code> brings the core API into scope, and with it the raw package <code>fltk.sys</code>, which shadows
+Scala&#x27;s <code>sys</code>. Write <code>scala.sys.exit</code> after that import.</p>
+
+<nav class="pager"><a class="prev" href="concepts-fp-rules.html" title="Rules of the fp layer">&larr; Rules of the fp layer</a><a class="next" href="gotchas.html" title="Gotchas">Gotchas &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

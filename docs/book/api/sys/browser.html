@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fltk.sys.browser - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a class="active" href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/sys/browser.html">fltk.sys.browser</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="fltksysbrowser"><a class="anchor" href="#fltksysbrowser"><code>fltk.sys.browser</code></a></h1>
+<p>Generated from cfltk&#x27;s <code>cfltk/cfl_browser.h</code> · source: <a href="../../../../modules/fltk-sys/src/main/scala/fltk/sys/browser.scala"><code>browser.scala</code></a> · 775 functions</p>
+<h2 id="types-made-by-family-macros"><a class="anchor" href="#types-made-by-family-macros">Types made by family macros</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>cfltk type</th><th>Families</th></tr></thead>
+<tbody>
+<tr><td><code>Fl_Browser</code></td><td><a href="families.html#BROWSER_DEFINE"><code>BROWSER_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Check_Browser</code></td><td><a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_File_Browser</code></td><td><a href="families.html#BROWSER_DEFINE"><code>BROWSER_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Hold_Browser</code></td><td><a href="families.html#BROWSER_DEFINE"><code>BROWSER_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Multi_Browser</code></td><td><a href="families.html#BROWSER_DEFINE"><code>BROWSER_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Select_Browser</code></td><td><a href="families.html#BROWSER_DEFINE"><code>BROWSER_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+</tbody></table></div>
+<h2 id="functions"><a class="anchor" href="#functions">Functions</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Scala signature</th><th>FLTK C++ (from cfltk&#x27;s body)</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Fl_File_Browser_iconsize"></span><code>Fl_File_Browser_iconsize</code></td><td><code>(self: Ptr[Fl_File_Browser]): CUnsignedInt</code></td><td><code>Fl_File_Browser::iconsize</code> — <code>self-&gt;iconsize()</code></td><td><a href="../core/FileBrowser.html#iconSize"><code>FileBrowser.iconSize</code></a></td></tr>
+<tr><td><span class="target" id="Fl_File_Browser_set_iconsize"></span><code>Fl_File_Browser_set_iconsize</code></td><td><code>(self: Ptr[Fl_File_Browser], s: CUnsignedInt): Unit</code></td><td><code>Fl_File_Browser::iconsize</code> — <code>self-&gt;iconsize(s)</code></td><td><a href="../core/FileBrowser.html#iconSize_-eq"><code>FileBrowser.iconSize_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_File_Browser_set_filter"></span><code>Fl_File_Browser_set_filter</code></td><td><code>(self: Ptr[Fl_File_Browser], pattern: CString): Unit</code></td><td><code>Fl_File_Browser::filter</code> — <code>self-&gt;filter(pattern)</code></td><td><a href="../core/FileBrowser.html#filter_-eq"><code>FileBrowser.filter_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_File_Browser_filter"></span><code>Fl_File_Browser_filter</code></td><td><code>(self: Ptr[Fl_File_Browser]): CString</code></td><td><code>Fl_File_Browser::filter</code> — <code>self-&gt;filter()</code></td><td><a href="../core/FileBrowser.html#filter"><code>FileBrowser.filter</code></a></td></tr>
+<tr><td><span class="target" id="Fl_File_Browser_filetype"></span><code>Fl_File_Browser_filetype</code></td><td><code>(self: Ptr[Fl_File_Browser]): CInt</code></td><td><code>Fl_File_Browser::filetype</code> — <code>self-&gt;filetype()</code></td><td><a href="../core/FileBrowser.html#fileType"><code>FileBrowser.fileType</code></a></td></tr>
+<tr><td><span class="target" id="Fl_File_Browser_set_filetype"></span><code>Fl_File_Browser_set_filetype</code></td><td><code>(self: Ptr[Fl_File_Browser], t: CInt): Unit</code></td><td><code>Fl_File_Browser::filetype</code> — <code>self-&gt;filetype(t)</code></td><td><a href="../core/FileBrowser.html#fileType_-eq"><code>FileBrowser.fileType_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_add"></span><code>Fl_Check_Browser_add</code></td><td><code>(self: Ptr[Fl_Check_Browser], s: CString, b: CInt): CInt</code></td><td><code>Fl_Check_Browser::add</code> — <code>self-&gt;add(s, b)</code></td><td><a href="../core/CheckBrowser.html#add"><code>CheckBrowser.add</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_remove"></span><code>Fl_Check_Browser_remove</code></td><td><code>(self: Ptr[Fl_Check_Browser], item: CInt): CInt</code></td><td><code>Fl_Check_Browser::remove</code> — <code>self-&gt;remove(item)</code></td><td><a href="../core/CheckBrowser.html#remove"><code>CheckBrowser.remove</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_clear"></span><code>Fl_Check_Browser_clear</code></td><td><code>(self: Ptr[Fl_Check_Browser]): Unit</code></td><td><code>Fl_Check_Browser::clear</code> — <code>self-&gt;clear()</code></td><td><a href="../core/CheckBrowser.html#clear"><code>CheckBrowser.clear</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_nitems"></span><code>Fl_Check_Browser_nitems</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CInt</code></td><td><code>Fl_Check_Browser::nitems</code> — <code>self-&gt;nitems()</code></td><td><a href="../core/CheckBrowser.html#nitems"><code>CheckBrowser.nitems</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_nchecked"></span><code>Fl_Check_Browser_nchecked</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CInt</code></td><td><code>Fl_Check_Browser::nchecked</code> — <code>self-&gt;nchecked()</code></td><td><a href="../core/CheckBrowser.html#nchecked"><code>CheckBrowser.nchecked</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_checked"></span><code>Fl_Check_Browser_checked</code></td><td><code>(self: Ptr[Fl_Check_Browser], item: CInt): CInt</code></td><td><code>Fl_Check_Browser::checked</code> — <code>self-&gt;checked(item)</code></td><td><a href="../core/CheckBrowser.html#checked"><code>CheckBrowser.checked</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_set_checked"></span><code>Fl_Check_Browser_set_checked</code></td><td><code>(self: Ptr[Fl_Check_Browser], item: CInt): Unit</code></td><td><code>Fl_Check_Browser::set_checked</code> — <code>self-&gt;set_checked(item)</code></td><td><a href="../core/CheckBrowser.html#setChecked"><code>CheckBrowser.setChecked</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_check_all"></span><code>Fl_Check_Browser_check_all</code></td><td><code>(self: Ptr[Fl_Check_Browser]): Unit</code></td><td><code>Fl_Check_Browser::check_all</code> — <code>self-&gt;check_all()</code></td><td><a href="../core/CheckBrowser.html#checkAll"><code>CheckBrowser.checkAll</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_check_none"></span><code>Fl_Check_Browser_check_none</code></td><td><code>(self: Ptr[Fl_Check_Browser]): Unit</code></td><td><code>Fl_Check_Browser::check_none</code> — <code>self-&gt;check_none()</code></td><td><a href="../core/CheckBrowser.html#checkNone"><code>CheckBrowser.checkNone</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_value"></span><code>Fl_Check_Browser_value</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CInt</code></td><td><code>Fl_Check_Browser::value</code> — <code>self-&gt;value()</code></td><td><a href="../core/CheckBrowser.html#value"><code>CheckBrowser.value</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_text"></span><code>Fl_Check_Browser_text</code></td><td><code>(self: Ptr[Fl_Check_Browser], item: CInt): CString</code></td><td><code>Fl_Check_Browser::text</code> — <code>self-&gt;text(item)</code></td><td><a href="../core/CheckBrowser.html#text"><code>CheckBrowser.text</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_position"></span><code>Fl_Check_Browser_position</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CInt</code></td><td><code>Fl_Check_Browser::vposition</code> — <code>self-&gt;vposition()</code></td><td><a href="../core/CheckBrowser.html#position"><code>CheckBrowser.position</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_set_position"></span><code>Fl_Check_Browser_set_position</code></td><td><code>(self: Ptr[Fl_Check_Browser], pos: CInt): Unit</code></td><td><code>Fl_Check_Browser::vposition</code> — <code>self-&gt;vposition(pos)</code></td><td><a href="../core/CheckBrowser.html#position_-eq"><code>CheckBrowser.position_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_hposition"></span><code>Fl_Check_Browser_hposition</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CInt</code></td><td><code>Fl_Check_Browser::hposition</code> — <code>self-&gt;hposition()</code></td><td><a href="../core/CheckBrowser.html#hposition"><code>CheckBrowser.hposition</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_set_hposition"></span><code>Fl_Check_Browser_set_hposition</code></td><td><code>(self: Ptr[Fl_Check_Browser], arg1: CInt): Unit</code></td><td><code>Fl_Check_Browser::hposition</code> — <code>self-&gt;hposition(pos)</code></td><td><a href="../core/CheckBrowser.html#hposition_-eq"><code>CheckBrowser.hposition_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_has_scrollbar"></span><code>Fl_Check_Browser_has_scrollbar</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CUnsignedChar</code></td><td><code>Fl_Check_Browser::has_scrollbar</code> — <code>self-&gt;has_scrollbar()</code></td><td><a href="../core/CheckBrowser.html#hasScrollbar"><code>CheckBrowser.hasScrollbar</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_scrollbar"></span><code>Fl_Check_Browser_scrollbar</code></td><td><code>(self: Ptr[Fl_Check_Browser]): Ptr[Byte]</code></td><td><code>&amp;self-&gt;scrollbar</code></td><td><a href="../core/CheckBrowser.html#scrollbar"><code>CheckBrowser.scrollbar</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_hscrollbar"></span><code>Fl_Check_Browser_hscrollbar</code></td><td><code>(self: Ptr[Fl_Check_Browser]): Ptr[Byte]</code></td><td><code>&amp;self-&gt;hscrollbar</code></td><td><a href="../core/CheckBrowser.html#hscrollbar"><code>CheckBrowser.hscrollbar</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_set_has_scrollbar"></span><code>Fl_Check_Browser_set_has_scrollbar</code></td><td><code>(self: Ptr[Fl_Check_Browser], mode: CUnsignedChar): Unit</code></td><td><code>Fl_Check_Browser::has_scrollbar</code> — <code>self-&gt;has_scrollbar(mode)</code></td><td><a href="../core/CheckBrowser.html#hasScrollbar_-eq"><code>CheckBrowser.hasScrollbar_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_scrollbar_size"></span><code>Fl_Check_Browser_scrollbar_size</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CInt</code></td><td><code>Fl_Check_Browser::scrollbar_size</code> — <code>self-&gt;scrollbar_size()</code></td><td><a href="../core/CheckBrowser.html#scrollbarSize"><code>CheckBrowser.scrollbarSize</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_set_scrollbar_size"></span><code>Fl_Check_Browser_set_scrollbar_size</code></td><td><code>(self: Ptr[Fl_Check_Browser], newSize: CInt): Unit</code></td><td><code>Fl_Check_Browser::scrollbar_size</code> — <code>self-&gt;scrollbar_size(newSize)</code></td><td><a href="../core/CheckBrowser.html#scrollbarSize_-eq"><code>CheckBrowser.scrollbarSize_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_sort"></span><code>Fl_Check_Browser_sort</code></td><td><code>(self: Ptr[Fl_Check_Browser]): Unit</code></td><td><code>Fl_Check_Browser::sort</code> — <code>self-&gt;sort()</code></td><td><a href="../core/CheckBrowser.html#sort"><code>CheckBrowser.sort</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_set_text_color"></span><code>Fl_Check_Browser_set_text_color</code></td><td><code>(self: Ptr[Fl_Check_Browser], c: CUnsignedInt): Unit</code></td><td><code>Fl_Check_Browser::textcolor</code> — <code>self-&gt;textcolor(c)</code></td><td><a href="../core/CheckBrowser.html#textColor_-eq"><code>CheckBrowser.textColor_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_text_color"></span><code>Fl_Check_Browser_text_color</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CUnsignedInt</code></td><td><code>Fl_Check_Browser::textcolor</code> — <code>self-&gt;textcolor()</code></td><td><a href="../core/CheckBrowser.html#textColor"><code>CheckBrowser.textColor</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_set_text_font"></span><code>Fl_Check_Browser_set_text_font</code></td><td><code>(self: Ptr[Fl_Check_Browser], f: CInt): Unit</code></td><td><code>Fl_Check_Browser::textfont</code> — <code>self-&gt;textfont(f)</code></td><td><a href="../core/CheckBrowser.html#textFont_-eq"><code>CheckBrowser.textFont_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_text_font"></span><code>Fl_Check_Browser_text_font</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CInt</code></td><td><code>Fl_Check_Browser::textfont</code> — <code>self-&gt;textfont()</code></td><td><a href="../core/CheckBrowser.html#textFont"><code>CheckBrowser.textFont</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_set_text_size"></span><code>Fl_Check_Browser_set_text_size</code></td><td><code>(self: Ptr[Fl_Check_Browser], s: CInt): Unit</code></td><td><code>Fl_Check_Browser::textsize</code> — <code>self-&gt;textsize(s)</code></td><td><a href="../core/CheckBrowser.html#textSize_-eq"><code>CheckBrowser.textSize_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Check_Browser_text_size"></span><code>Fl_Check_Browser_text_size</code></td><td><code>(self: Ptr[Fl_Check_Browser]): CInt</code></td><td><code>Fl_Check_Browser::textsize</code> — <code>self-&gt;textsize()</code></td><td><a href="../core/CheckBrowser.html#textSize"><code>CheckBrowser.textSize</code></a></td></tr>
+</tbody></table></div>
+
+<nav class="pager"><a class="prev" href="families.html" title="cfltk families">&larr; cfltk families</a><a class="next" href="button.html" title="fltk.sys.button">fltk.sys.button &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

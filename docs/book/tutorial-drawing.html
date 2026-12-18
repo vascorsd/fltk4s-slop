@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing and custom widgets - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="drawing-and-custom-widgets"><a class="anchor" href="#drawing-and-custom-widgets">Drawing and custom widgets</a></h1>
+<p>In C++ you make a custom FLTK widget by subclassing <code>Fl_Widget</code> and overriding <code>draw()</code> and <code>handle()</code>.
+Scala can&#x27;t subclass a C++ class, and fltk-rs can&#x27;t either. Instead, you take an existing widget and
+attach hooks to it:</p>
+<ul>
+<li><a href="api/core/Widget.html#draw"><code>draw</code></a> for your own drawing;</li>
+<li><a href="api/core/Widget.html#handle"><code>handle</code></a> for events (see <a href="tutorial-callbacks.html">Callbacks and events</a>);</li>
+<li><a href="api/core/Widget.html#resizeCallback"><code>resizeCallback</code></a> to react to resizing.</li>
+</ul>
+<p>A custom widget is then a plain Scala class that wraps the widget and keeps the state. This is fltk-rs&#x27;s
+<code>widget_extends!</code> pattern, and here it is <a href="api/core/WidgetWrapper.html"><code>WidgetWrapper</code></a>.</p>
+<h2 id="the-draw-hook"><a class="anchor" href="#the-draw-hook">The draw hook</a></h2>
+<p>FLTK&#x27;s <code>howto-draw-an-x</code> draws an X from corner to corner, and keeps doing so when the window is resized
+(<a href="../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala">fltkexamples/HowtoDrawAnX.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">private</span> <span class="k">def</span> drawX(x: Int, y: Int, w: Int, h: Int): CustomWidget =
+  <span class="k">val</span> d = CustomWidget(x, y, w, h)
+  d.draw({ d =&gt;
+    <span class="c">// Draw background - a white filled rectangle</span>
+    Draw.setDrawColor(Color.White); Draw.rectf(d.x, d.y, d.w, d.h)
+    <span class="c">// Draw black &#x27;X&#x27; over base widget&#x27;s background</span>
+    Draw.setDrawColor(Color.Black)
+    <span class="k">val</span> (x1, y1) = (d.x, d.y)
+    <span class="k">val</span> (x2, y2) = (d.x + d.w - 1, d.y + d.h - 1)
+    Draw.line(x1, y1, x2, y2)
+    Draw.line(x1, y2, x2, y1)
+  }, superDraw = false)
+  d
+
+<span class="k">def</span> run(): Unit =
+  win = DoubleWindow(200, 200, <span class="s">&quot;Draw X&quot;</span>)
+  drawx = drawX(10, 10, win.w - 20, win.h - 20) <span class="c">// put our widget 10 pixels within window edges</span>
+  drawx.color = Color.White                    <span class="c">// make widget&#x27;s background white</span>
+  win.end()
+  win.resizable(drawx)
+  win.show()
+  App.run()</code></pre>
+<p><img src="../screenshots/fltkexamples_howto_draw_an_x.png" alt="fltkexamples/howto_draw_an_x"></p>
+<ul>
+<li><a href="api/core/CustomWidget.html"><code>CustomWidget</code></a> is a blank <code>Fl_Widget</code> that draws nothing by itself.</li>
+<li><code>draw(f, superDraw, superFirst)</code> takes the widget, typed as its own class. With <code>superDraw = true</code> (the
+default), FLTK&#x27;s own drawing of the widget runs first and yours goes on top. Pass <code>superFirst = false</code>
+to draw before it, or <code>superDraw = false</code> to replace it.</li>
+<li><strong>Coordinates are window-relative.</strong> The widget&#x27;s own area is <code>(d.x, d.y, d.w, d.h)</code>, not <code>(0, 0, w, h)</code>.</li>
+<li>A widget has one draw hook. Setting another replaces it.</li>
+</ul>
+<p>FLTK calls the hook whenever the widget needs repainting. To ask for that, call
+<a href="api/core/Widget.html#redraw"><code>redraw()</code></a>. Don&#x27;t draw from a callback directly.</p>
+<div class="admonition warning"><p class="admonition-title">Warning</p>
+<p><a href="api/core/Draw.html"><code>Draw</code></a> calls are only valid <strong>while FLTK is drawing</strong>: inside a draw hook, or while a
+surface is current (see below). Anywhere else there is no graphics context, and FLTK may crash.</p>
+</div>
+<h2 id="the-draw-api"><a class="anchor" href="#the-draw-api">The Draw API</a></h2>
+<p><a href="api/core/Draw.html"><code>Draw</code></a> is FLTK&#x27;s <code>fl_draw.H</code> (Rust&#x27;s <code>fltk::draw</code>). The main groups:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Group</th><th>Calls</th></tr></thead>
+<tbody>
+<tr><td>colour</td><td><code>setDrawColor(c)</code>, <code>setDrawRgbColor(r, g, b)</code>, <code>setDrawHexColor(0xRRGGBB)</code></td></tr>
+<tr><td>lines and shapes</td><td><code>line</code>, <code>rect</code>, <code>rectf</code>, <code>roundedRect</code>, <code>loop</code>, <code>polygon</code>, <code>arc</code>, <code>pie</code>, <code>point</code></td></tr>
+<tr><td>line style</td><td><code>setLineStyle(LineStyle.Solid, width)</code></td></tr>
+<tr><td>paths</td><td><code>beginLine</code> / <code>beginPolygon</code> ... <code>vertex(x, y)</code> ... <code>endLine</code> / <code>endPolygon</code>, <code>curve</code>, <code>circle</code></td></tr>
+<tr><td>transforms</td><td><code>pushMatrix</code>, <code>translate</code>, <code>scale</code>, <code>rotate</code>, <code>popMatrix</code></td></tr>
+<tr><td>text</td><td><code>setFont(font, size)</code>, <code>drawText(s, x, y)</code>, <code>drawTextBox(s, x, y, w, h, align)</code>, <code>width(s)</code>, <code>measure(s)</code></td></tr>
+<tr><td>boxes</td><td><code>drawBox(boxType, x, y, w, h, color)</code> draws any FLTK box type</td></tr>
+<tr><td>clipping</td><td><code>pushClip</code>, <code>popClip</code>, <code>clipped(x, y, w, h) { ... }</code></td></tr>
+<tr><td>images</td><td><code>drawImage(pixels, x, y, w, h, depth)</code>; <code>image.draw(x, y, w, h)</code> on an image</td></tr>
+</tbody></table></div>
+<p>fltk-rs&#x27;s <code>pong</code> draws its paddle from a window draw hook
+(<a href="../../examples/upstream/src/main/scala/rs/Pong.scala">rs/Pong.scala</a>):</p>
+<pre><code class="language-scala">wind.draw { _ =&gt;
+  paddleDraws += 1
+  Draw.setDrawColor(Color.White)
+  Draw.rectf(paddlePos, 540, 160, 20)
+}</code></pre>
+<p>A timer moves the ball and calls <code>wind.redraw()</code> (<a href="tutorial-timers-threads.html">Timers and threads</a>).</p>
+<h2 id="a-custom-widget-class"><a class="anchor" href="#a-custom-widget-class">A custom widget class</a></h2>
+<p>Combine a group, some children, a draw hook and some state, and you have a widget. fltk-rs&#x27;s
+<code>custom_dial</code> (<a href="../../examples/upstream/src/main/scala/rs/CustomDial.scala">rs/CustomDial.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> MyDial(x: Int, y: Int, w: Int, h: Int, label: String) <span class="k">extends</span> WidgetWrapper[Group]:
+  <span class="k">private</span> <span class="k">var</span> value0 = 0
+  <span class="k">val</span> widget: Group  = Group(x, y, w, h).withLabel(label).withAlign(Align.Top)
+  <span class="k">private</span> <span class="k">val</span> valueFrame = Frame(widget.x, widget.y + 80, widget.w, 40, <span class="s">&quot;0&quot;</span>)
+  valueFrame.labelSize = 26
+  widget.end()
+  widget.draw { w =&gt;
+    Draw.setDrawRgbColor(230, 230, 230)
+    Draw.pie(w.x, w.y, w.w, w.h, 0, 180)
+    Draw.setDrawHexColor(0xb0bf1a)
+    Draw.pie(w.x, w.y, w.w, w.h, (100 - value0) * 1.8, 180)
+    Draw.setDrawColor(Color.White)
+    Draw.pie(w.x - 50 + w.w / 2, w.y - 50 + w.h / 2, 100, 100, 0, 360)
+    w.drawChildren()
+  }
+  <span class="k">export</span> widget.{labelSize, labelSize_=, labelColor, labelColor_=, redraw}
+
+  <span class="k">def</span> value: Int = value0
+  <span class="k">def</span> setValue(v: Int): Unit =
+    value0 = v
+    valueFrame.label = v.toString
+    widget.redraw()</code></pre>
+<p><img src="../screenshots/rs_custom_dial.png" alt="rs/custom_dial"></p>
+<ul>
+<li><code>WidgetWrapper[Group]</code> only requires <code>def widget: Group</code>. Where a widget is expected, pass
+<code>dial.widget</code>. This plays the role of Rust&#x27;s <code>Deref</code>. There is deliberately no implicit conversion.</li>
+<li><code>export widget.{...}</code> makes some of the wrapped widget&#x27;s members part of your class&#x27;s API.</li>
+<li>The draw hook draws the dial, then calls <a href="api/core/GroupExt.html#drawChildren"><code>drawChildren()</code></a> so the value
+label is drawn on top.</li>
+<li>The C++ group belongs to its parent window, as usual. The wrapper is a plain Scala object that the
+hooks can reach.</li>
+</ul>
+<p>For a widget that reacts to the mouse, add a <code>handle</code> hook. fltk-rs&#x27;s <code>paint</code> turns a <code>Frame</code> into a
+canvas: <code>Push</code> puts a dot and <code>Drag</code> draws a line
+(<a href="../../examples/upstream/src/main/scala/rs/Paint.scala">rs/Paint.scala</a>):</p>
+<pre><code class="language-scala">widget.handle { (f, ev) =&gt;
+  ev <span class="k">match</span>
+    <span class="k">case</span> Event.Push =&gt; dot(App.eventX - f.x, App.eventY - f.y); true
+    <span class="k">case</span> Event.Drag =&gt; lineTo(App.eventX - f.x, App.eventY - f.y); true
+    <span class="k">case</span> _          =&gt; false
+}</code></pre>
+<p>Returning <code>true</code> for <code>Push</code> is what makes FLTK send the <code>Drag</code> events.</p>
+<h2 id="drawing-into-an-image-surfaces"><a class="anchor" href="#drawing-into-an-image-surfaces">Drawing into an image: surfaces</a></h2>
+<p><code>paint</code> doesn&#x27;t redraw every stroke on each paint. It draws strokes into an
+<a href="api/core/ImageSurface.html"><code>ImageSurface</code></a>, an offscreen image, and its draw hook copies that image to the
+screen:</p>
+<pre><code class="language-scala"><span class="k">val</span> surf = ImageSurface(widget.w, widget.h)
+surf.drawing(Draw.rectfWithColor(0, 0, w, h, Color.White))
+widget.onDelete(() =&gt; surf.close())
+
+widget.draw { f =&gt;
+  Using.resource(surf.image())(_.draw(f.x, f.y, f.w, f.h))
+}</code></pre>
+<ul>
+<li><a href="api/core/SurfaceDevice.html#drawing"><code>surf.drawing { ... }</code></a> makes the surface the drawing target for the
+block, so <code>Draw</code> calls go into the image. Inside, coordinates start at <code>(0, 0)</code>.</li>
+<li><a href="api/core/ImageSurface.html#image"><code>surf.image()</code></a> returns a new <a href="api/core/RgbImage.html"><code>RgbImage</code></a> snapshot. It is
+<code>AutoCloseable</code>, so close it after drawing (<code>Using.resource</code>).</li>
+<li>The surface is closed when the widget is deleted (<code>onDelete</code>).</li>
+</ul>
+<p><code>ImageSurface</code> is also how the example self-tests check what a widget draws: <code>surf.draw(widget)</code>
+renders it offscreen, and <code>image().toRgbData</code> gives the pixels. <a href="concepts-drawing.html">Drawing and surfaces</a>
+covers surfaces in depth: offscreen buffers, SVG files, printing, and the cfltk bugs around them.</p>
+<h2 id="in-the-fp-layer"><a class="anchor" href="#in-the-fp-layer">In the fp layer</a></h2>
+<p>Drawing is synchronous by nature, so a custom widget stays core code that runs on the GUI thread. The fp
+port of <code>custom_dial</code>
+(<a href="../../examples/fp/src/main/scala/rs/CustomDial.scala">examples/fp/src/main/scala/rs/CustomDial.scala</a>)
+keeps <code>MyDial</code> as a core class. It builds it inside <code>gui.exec</code>, and gives the rest of the program a small
+<code>Dial</code> class whose operations are <code>IO</code>s:</p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Dial(<span class="k">val</span> group: Widget[fltk.Group], d: MyDial):
+  <span class="k">def</span> value: IO[Int]             = group.gui.exec(d.value)
+  <span class="k">def</span> valueText: IO[String]      = group.gui.exec(d.valueFrame.label)
+  <span class="k">def</span> setValue(v: Int): IO[Unit] = group.gui.exec(d.setValue(v))</code></pre>
+
+<nav class="pager"><a class="prev" href="tutorial-text-editor.html" title="A text editor">&larr; A text editor</a><a class="next" href="tutorial-images.html" title="Images">Images &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

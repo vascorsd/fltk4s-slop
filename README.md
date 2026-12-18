@@ -141,6 +141,11 @@ scala-cli run tools/bindgen -- native/fltk-sys-1.5.24/cfltk/include \
 
 ## Documentation
 
+**The manual: open [docs/book/index.html](docs/book/index.html) in a browser** (works from `file://`, no server or network).
+It has a tutorial, concepts, gotchas, recipes, and an API reference generated from the sources that maps every
+fltk-core method to its fltk-sys binding, cfltk C function and FLTK C++ call. Sources: `docs/manual/*.md`;
+regenerate with `python3 -I tools/gen-book.py` (it checks every link).
+
 | File | What it holds |
 |---|---|
 | [docs/EXAMPLES.md](docs/EXAMPLES.md) | Every example and regression test: origin, pinned upstream link, copyright, license, references, screenshot |

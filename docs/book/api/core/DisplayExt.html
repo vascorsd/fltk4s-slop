@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DisplayExt - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/DisplayExt.html">DisplayExt</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="displayext"><a class="anchor" href="#displayext"><code>DisplayExt</code></a></h1>
+<p><strong>trait</strong> <code>fltk.DisplayExt</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Display.scala"><code>Display.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">trait</span> DisplayExt <span class="k">extends</span> Widget</code></pre>
+<p>Text views (Rust&#x27;s <code>DisplayExt</code>): TextDisplay, TextEditor, SimpleTerminal.</p>
+<p>A display shows a <a href="TextBuffer.html"><code>TextBuffer</code></a> it does not own (see TextBuffer for the
+rules). TextDisplay and TextEditor start without one: <code>setBuffer</code> first,
+most calls throw otherwise. Positions are byte offsets in the buffer.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="buffer"><a class="anchor" href="#buffer"><code>buffer</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> buffer: Option[TextBuffer]</code></pre>
+<p>The buffer shown, if any.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>wrapBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Text_Editor_get_buffer"><code>Fl_Text_Editor_get_buffer</code></a> → C++ <code>Fl_Text_Editor::buffer</code> — cfltk: <code>self-&gt;buffer()</code> <em>(via <code>getBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Simple_Terminal_get_buffer"><code>Fl_Simple_Terminal_get_buffer</code></a> → C++ <code>Fl_Simple_Terminal::buffer</code> — cfltk: <code>self-&gt;buffer()</code> <em>(via <code>getBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Text_Display_get_buffer"><code>Fl_Text_Display_get_buffer</code></a> → C++ <code>Fl_Text_Display::buffer</code> — cfltk: <code>self-&gt;buffer()</code> <em>(via <code>getBuffer</code>)</em></li>
+</ul>
+<h3 id="hasBuffer"><a class="anchor" href="#hasBuffer"><code>hasBuffer</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hasBuffer: Boolean</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Editor_get_buffer"><code>Fl_Text_Editor_get_buffer</code></a> → C++ <code>Fl_Text_Editor::buffer</code> — cfltk: <code>self-&gt;buffer()</code> <em>(via <code>getBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Simple_Terminal_get_buffer"><code>Fl_Simple_Terminal_get_buffer</code></a> → C++ <code>Fl_Simple_Terminal::buffer</code> — cfltk: <code>self-&gt;buffer()</code> <em>(via <code>getBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Text_Display_get_buffer"><code>Fl_Text_Display_get_buffer</code></a> → C++ <code>Fl_Text_Display::buffer</code> — cfltk: <code>self-&gt;buffer()</code> <em>(via <code>getBuffer</code>)</em></li>
+</ul>
+<h3 id="setBuffer"><a class="anchor" href="#setBuffer"><code>setBuffer</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBuffer(b: Option[TextBuffer]): Unit</code></pre>
+<p>Shows <code>b</code> (None: no buffer). The display doesn&#x27;t own it: keep it open
+while it&#x27;s shown.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Editor_set_buffer"><code>Fl_Text_Editor_set_buffer</code></a> → C++ <code>Fl_Text_Editor::buffer</code> — cfltk: <code>self-&gt;buffer(buf)</code> <em>(via <code>setBufferRaw</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Simple_Terminal_set_buffer"><code>Fl_Simple_Terminal_set_buffer</code></a> → C++ <code>Fl_Simple_Terminal::buffer</code> — cfltk: <code>self-&gt;buffer(buf)</code> <em>(via <code>setBufferRaw</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Text_Display_set_buffer"><code>Fl_Text_Display_set_buffer</code></a> → C++ <code>Fl_Text_Display::buffer</code> — cfltk: <code>self-&gt;buffer(buf)</code> <em>(via <code>setBufferRaw</code>)</em></li>
+</ul>
+<h3 id="setBuffer-2"><a class="anchor" href="#setBuffer-2"><code>setBuffer</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBuffer(b: TextBuffer): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Editor_set_buffer"><code>Fl_Text_Editor_set_buffer</code></a> → C++ <code>Fl_Text_Editor::buffer</code> — cfltk: <code>self-&gt;buffer(buf)</code> <em>(via <code>setBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Simple_Terminal_set_buffer"><code>Fl_Simple_Terminal_set_buffer</code></a> → C++ <code>Fl_Simple_Terminal::buffer</code> — cfltk: <code>self-&gt;buffer(buf)</code> <em>(via <code>setBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Text_Display_set_buffer"><code>Fl_Text_Display_set_buffer</code></a> → C++ <code>Fl_Text_Display::buffer</code> — cfltk: <code>self-&gt;buffer(buf)</code> <em>(via <code>setBuffer</code>)</em></li>
+</ul>
+<h3 id="buffer_-eq"><a class="anchor" href="#buffer_-eq"><code>buffer_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> buffer_=(b: Option[TextBuffer]): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Editor_set_buffer"><code>Fl_Text_Editor_set_buffer</code></a> → C++ <code>Fl_Text_Editor::buffer</code> — cfltk: <code>self-&gt;buffer(buf)</code> <em>(via <code>setBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Simple_Terminal_set_buffer"><code>Fl_Simple_Terminal_set_buffer</code></a> → C++ <code>Fl_Simple_Terminal::buffer</code> — cfltk: <code>self-&gt;buffer(buf)</code> <em>(via <code>setBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Text_Display_set_buffer"><code>Fl_Text_Display_set_buffer</code></a> → C++ <code>Fl_Text_Display::buffer</code> — cfltk: <code>self-&gt;buffer(buf)</code> <em>(via <code>setBuffer</code>)</em></li>
+</ul>
+<h3 id="styleBuffer"><a class="anchor" href="#styleBuffer"><code>styleBuffer</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> styleBuffer: Option[TextBuffer]</code></pre>
+<p>The style buffer set by <a href="DisplayExt.html#setHighlightData"><code>setHighlightData</code></a>, if any.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>wrapBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Text_Editor_get_style_buffer"><code>Fl_Text_Editor_get_style_buffer</code></a> → C++ <code>Fl_Text_Editor::style_buffer</code> — cfltk: <code>self-&gt;style_buffer()</code> <em>(via <code>getStyleBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Simple_Terminal_get_style_buffer"><code>Fl_Simple_Terminal_get_style_buffer</code></a> → C++ <code>Fl_Simple_Terminal::style_buffer</code> — cfltk: <code>self-&gt;style_buffer()</code> <em>(via <code>getStyleBuffer</code>)</em></li>
+<li><a href="../sys/text.html#Fl_Text_Display_get_style_buffer"><code>Fl_Text_Display_get_style_buffer</code></a> → C++ <code>Fl_Text_Display::style_buffer</code> — cfltk: <code>self-&gt;style_buffer()</code> <em>(via <code>getStyleBuffer</code>)</em></li>
+</ul>
+<h3 id="setHighlightData"><a class="anchor" href="#setHighlightData"><code>setHighlightData</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setHighlightData(styleBuffer: TextBuffer, entries: Seq[StyleTableEntry]): Unit</code></pre>
+<p>Styles the text: byte i of <code>styleBuffer</code> (&#x27;A&#x27; + n) selects
+<code>entries(n)</code> for byte i of the text. The display doesn&#x27;t own the style
+buffer: keep it open while used. (cfltk allocates a new style table per
+call and never frees the old one, so calling it again with the same
+buffer and entries is skipped.)</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_highlight_data"><code>Fl_*_set_highlight_data</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_highlight_data</code>) → C++ <code>T::highlight_data</code> — cfltk: 6-line body in <code>cfl_text.cpp</code></li>
+</ul>
+<h3 id="textFont"><a class="anchor" href="#textFont"><code>textFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont: Font</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.text_font"><code>Fl_*_text_font</code></a> (one per display type, e.g. <code>Fl_Text_Display_text_font</code>) → C++ <code>T::textfont</code> — cfltk: <code>self-&gt;textfont()</code></li>
+</ul>
+<h3 id="textFont_-eq"><a class="anchor" href="#textFont_-eq"><code>textFont_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont_=(f: Font): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_text_font"><code>Fl_*_set_text_font</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_text_font</code>) → C++ <code>T::textfont</code> — cfltk: <code>self-&gt;textfont(s)</code></li>
+</ul>
+<h3 id="textSize"><a class="anchor" href="#textSize"><code>textSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.text_size"><code>Fl_*_text_size</code></a> (one per display type, e.g. <code>Fl_Text_Display_text_size</code>) → C++ <code>T::textsize</code> — cfltk: <code>self-&gt;textsize()</code></li>
+</ul>
+<h3 id="textSize_-eq"><a class="anchor" href="#textSize_-eq"><code>textSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize_=(s: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_text_size"><code>Fl_*_set_text_size</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_text_size</code>) → C++ <code>T::textsize</code> — cfltk: <code>self-&gt;textsize(s)</code></li>
+</ul>
+<h3 id="textColor"><a class="anchor" href="#textColor"><code>textColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.text_color"><code>Fl_*_text_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_text_color</code>) → C++ <code>T::textcolor</code> — cfltk: <code>self-&gt;textcolor()</code></li>
+</ul>
+<h3 id="textColor_-eq"><a class="anchor" href="#textColor_-eq"><code>textColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_text_color"><code>Fl_*_set_text_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_text_color</code>) → C++ <code>T::textcolor</code> — cfltk: <code>self-&gt;textcolor(n)</code></li>
+</ul>
+<h3 id="scroll"><a class="anchor" href="#scroll"><code>scroll</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scroll(topLine: Int, hOffset: Int): Unit</code></pre>
+<p>Scrolls so that line <code>topLine</code> (1-based) is at the top, <code>hOffset</code> px right.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.scroll"><code>Fl_*_scroll</code></a> (one per display type, e.g. <code>Fl_Text_Display_scroll</code>) → C++ <code>T::scroll</code> — cfltk: <code>self-&gt;scroll(topLineNum, horizOffset)</code></li>
+</ul>
+<h3 id="insert"><a class="anchor" href="#insert"><code>insert</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insert(text: String): Unit</code></pre>
+<p>Inserts at the cursor.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.insert"><code>Fl_*_insert</code></a> (one per display type, e.g. <code>Fl_Text_Display_insert</code>) → C++ <code>T::insert</code> — cfltk: <code>((Fl_Text_Display *)self)-&gt;insert(text)</code></li>
+</ul>
+<h3 id="overstrike"><a class="anchor" href="#overstrike"><code>overstrike</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> overstrike(text: String): Unit</code></pre>
+<p>Types over the text at the cursor.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.overstrike"><code>Fl_*_overstrike</code></a> (one per display type, e.g. <code>Fl_Text_Display_overstrike</code>) → C++ <code>T::overstrike</code> — cfltk: <code>self-&gt;overstrike(text)</code></li>
+</ul>
+<h3 id="insertPosition"><a class="anchor" href="#insertPosition"><code>insertPosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insertPosition: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.insert_position"><code>Fl_*_insert_position</code></a> (one per display type, e.g. <code>Fl_Text_Display_insert_position</code>) → C++ <code>T::insert_position</code> — cfltk: <code>self-&gt;insert_position()</code></li>
+</ul>
+<h3 id="insertPosition_-eq"><a class="anchor" href="#insertPosition_-eq"><code>insertPosition_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insertPosition_=(pos: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_insert_position"><code>Fl_*_set_insert_position</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_insert_position</code>) → C++ <code>T::insert_position</code> — cfltk: <code>self-&gt;insert_position(newPos)</code></li>
+</ul>
+<h3 id="setInsertPosition"><a class="anchor" href="#setInsertPosition"><code>setInsertPosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setInsertPosition(pos: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_insert_position"><code>Fl_*_set_insert_position</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_insert_position</code>) → C++ <code>T::insert_position</code> — cfltk: <code>self-&gt;insert_position(newPos)</code> <em>(via <code>insertPosition_=</code>)</em></li>
+</ul>
+<h3 id="showInsertPosition"><a class="anchor" href="#showInsertPosition"><code>showInsertPosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showInsertPosition(): Unit</code></pre>
+<p>Scrolls so that the cursor is visible.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.show_insert_position"><code>Fl_*_show_insert_position</code></a> (one per display type, e.g. <code>Fl_Text_Display_show_insert_position</code>) → C++ <code>T::show_insert_position</code> — cfltk: <code>self-&gt;show_insert_position()</code></li>
+</ul>
+<h3 id="showCursor"><a class="anchor" href="#showCursor"><code>showCursor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showCursor(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.show_cursor"><code>Fl_*_show_cursor</code></a> (one per display type, e.g. <code>Fl_Text_Display_show_cursor</code>) → C++ <code>T::show_cursor</code>, <code>T::hide_cursor</code> — cfltk: <code>if (boolean) self-&gt;show_cursor(); else self-&gt;hide_cursor()</code></li>
+</ul>
+<h3 id="cursorStyle"><a class="anchor" href="#cursorStyle"><code>cursorStyle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorStyle: TextCursor</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.cursor_style"><code>Fl_*_cursor_style</code></a> (one per display type, e.g. <code>Fl_Text_Display_cursor_style</code>) → C++ <code>T::cursor_style</code> — cfltk: <code>self-&gt;cursor_style()</code></li>
+</ul>
+<h3 id="cursorStyle_-eq"><a class="anchor" href="#cursorStyle_-eq"><code>cursorStyle_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorStyle_=(s: TextCursor): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_cursor_style"><code>Fl_*_set_cursor_style</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_cursor_style</code>) → C++ <code>T::cursor_style</code> — cfltk: <code>self-&gt;cursor_style(style)</code></li>
+</ul>
+<h3 id="cursorColor"><a class="anchor" href="#cursorColor"><code>cursorColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.cursor_color"><code>Fl_*_cursor_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_cursor_color</code>) → C++ <code>T::cursor_color</code> — cfltk: <code>self-&gt;cursor_color()</code></li>
+</ul>
+<h3 id="cursorColor_-eq"><a class="anchor" href="#cursorColor_-eq"><code>cursorColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_cursor_color"><code>Fl_*_set_cursor_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_cursor_color</code>) → C++ <code>T::cursor_color</code> — cfltk: <code>self-&gt;cursor_color(color)</code></li>
+</ul>
+<h3 id="moveRight"><a class="anchor" href="#moveRight"><code>moveRight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> moveRight(): Boolean</code></pre>
+<p>Moves the cursor; false if it couldn&#x27;t.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.move_right"><code>Fl_*_move_right</code></a> (one per display type, e.g. <code>Fl_Text_Display_move_right</code>) → C++ <code>T::move_right</code> — cfltk: <code>self-&gt;move_right()</code></li>
+</ul>
+<h3 id="moveLeft"><a class="anchor" href="#moveLeft"><code>moveLeft</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> moveLeft(): Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.move_left"><code>Fl_*_move_left</code></a> (one per display type, e.g. <code>Fl_Text_Display_move_left</code>) → C++ <code>T::move_left</code> — cfltk: <code>self-&gt;move_left()</code></li>
+</ul>
+<h3 id="moveUp"><a class="anchor" href="#moveUp"><code>moveUp</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> moveUp(): Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.move_up"><code>Fl_*_move_up</code></a> (one per display type, e.g. <code>Fl_Text_Display_move_up</code>) → C++ <code>T::move_up</code> — cfltk: <code>self-&gt;move_up()</code></li>
+</ul>
+<h3 id="moveDown"><a class="anchor" href="#moveDown"><code>moveDown</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> moveDown(): Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.move_down"><code>Fl_*_move_down</code></a> (one per display type, e.g. <code>Fl_Text_Display_move_down</code>) → C++ <code>T::move_down</code> — cfltk: <code>self-&gt;move_down()</code></li>
+</ul>
+<h3 id="nextWord"><a class="anchor" href="#nextWord"><code>nextWord</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> nextWord(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.next_word"><code>Fl_*_next_word</code></a> (one per display type, e.g. <code>Fl_Text_Display_next_word</code>) → C++ <code>T::next_word</code> — cfltk: <code>self-&gt;next_word()</code></li>
+</ul>
+<h3 id="previousWord"><a class="anchor" href="#previousWord"><code>previousWord</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> previousWord(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.previous_word"><code>Fl_*_previous_word</code></a> (one per display type, e.g. <code>Fl_Text_Display_previous_word</code>) → C++ <code>T::previous_word</code> — cfltk: <code>self-&gt;previous_word()</code></li>
+</ul>
+<h3 id="positionToXy"><a class="anchor" href="#positionToXy"><code>positionToXy</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> positionToXy(pos: Int): Option[(Int, Int)]</code></pre>
+<p>Window coordinates of position <code>pos</code>; None if it isn&#x27;t visible.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.position_to_xy"><code>Fl_*_position_to_xy</code></a> (one per display type, e.g. <code>Fl_Text_Display_position_to_xy</code>) → C++ <code>T::position_to_xy</code> — cfltk: <code>self-&gt;position_to_xy(pos, x, y)</code></li>
+</ul>
+<h3 id="xyToPosition"><a class="anchor" href="#xyToPosition"><code>xyToPosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> xyToPosition(x: Int, y: Int, kind: PositionType = PositionType.Cursor): Int</code></pre>
+<p>Buffer position at window coordinates (x, y).</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.xy_to_position"><code>Fl_*_xy_to_position</code></a> (one per display type, e.g. <code>Fl_Text_Display_xy_to_position</code>) → C++ <code>T::xy_to_position</code> — cfltk: <code>((Fl_Text_Display_Accessor *)self) -&gt;xy_to_position(x, y, PosType)</code></li>
+</ul>
+<h3 id="xyToRowCol"><a class="anchor" href="#xyToRowCol"><code>xyToRowCol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> xyToRowCol(x: Int, y: Int, kind: PositionType = PositionType.Cursor): (Int, Int)</code></pre>
+<p>(row, column) at window coordinates (x, y).</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.xy_to_rowcol"><code>Fl_*_xy_to_rowcol</code></a> (one per display type, e.g. <code>Fl_Text_Display_xy_to_rowcol</code>) → C++ <code>T::xy_to_rowcol</code> — cfltk: <code>((Fl_Text_Display_Accessor *)self) -&gt;xy_to_rowcol(x, y, row, column, PosType)</code></li>
+</ul>
+<h3 id="countLines"><a class="anchor" href="#countLines"><code>countLines</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> countLines(start: Int, end: Int, startIsLineStart: Boolean): Int</code></pre>
+<p>Lines between start and end (as displayed, so wrapping counts).</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.count_lines"><code>Fl_*_count_lines</code></a> (one per display type, e.g. <code>Fl_Text_Display_count_lines</code>) → C++ <code>T::count_lines</code> — cfltk: <code>self-&gt;count_lines(start, end, start_pos_is_line_start)</code></li>
+</ul>
+<h3 id="lineStart"><a class="anchor" href="#lineStart"><code>lineStart</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lineStart(pos: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.line_start"><code>Fl_*_line_start</code></a> (one per display type, e.g. <code>Fl_Text_Display_line_start</code>) → C++ <code>T::line_start</code> — cfltk: <code>self-&gt;line_start(pos)</code></li>
+</ul>
+<h3 id="lineEnd"><a class="anchor" href="#lineEnd"><code>lineEnd</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lineEnd(pos: Int, startIsLineStart: Boolean): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.line_end"><code>Fl_*_line_end</code></a> (one per display type, e.g. <code>Fl_Text_Display_line_end</code>) → C++ <code>T::line_end</code> — cfltk: <code>self-&gt;line_end(startPos, startPosIsLineStart)</code></li>
+</ul>
+<h3 id="skipLines"><a class="anchor" href="#skipLines"><code>skipLines</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> skipLines(pos: Int, lines: Int, startIsLineStart: Boolean): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.skip_lines"><code>Fl_*_skip_lines</code></a> (one per display type, e.g. <code>Fl_Text_Display_skip_lines</code>) → C++ <code>T::skip_lines</code> — cfltk: <code>self-&gt;skip_lines(startPos, nLines, startPosIsLineStart)</code></li>
+</ul>
+<h3 id="rewindLines"><a class="anchor" href="#rewindLines"><code>rewindLines</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rewindLines(pos: Int, lines: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.rewind_lines"><code>Fl_*_rewind_lines</code></a> (one per display type, e.g. <code>Fl_Text_Display_rewind_lines</code>) → C++ <code>T::rewind_lines</code> — cfltk: <code>self-&gt;rewind_lines(startPos, nLines)</code></li>
+</ul>
+<h3 id="wordStart"><a class="anchor" href="#wordStart"><code>wordStart</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wordStart(pos: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.word_start"><code>Fl_*_word_start</code></a> (one per display type, e.g. <code>Fl_Text_Display_word_start</code>) → C++ <code>T::word_start</code> — cfltk: <code>self-&gt;word_start(pos)</code></li>
+</ul>
+<h3 id="wordEnd"><a class="anchor" href="#wordEnd"><code>wordEnd</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wordEnd(pos: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.word_end"><code>Fl_*_word_end</code></a> (one per display type, e.g. <code>Fl_Text_Display_word_end</code>) → C++ <code>T::word_end</code> — cfltk: <code>self-&gt;word_end(pos)</code></li>
+</ul>
+<h3 id="xToCol"><a class="anchor" href="#xToCol"><code>xToCol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> xToCol(x: Double): Double</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.x_to_col"><code>Fl_*_x_to_col</code></a> (one per display type, e.g. <code>Fl_Text_Display_x_to_col</code>) → C++ <code>T::x_to_col</code> — cfltk: <code>self-&gt;x_to_col(x)</code></li>
+</ul>
+<h3 id="colToX"><a class="anchor" href="#colToX"><code>colToX</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colToX(col: Double): Double</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.col_to_x"><code>Fl_*_col_to_x</code></a> (one per display type, e.g. <code>Fl_Text_Display_col_to_x</code>) → C++ <code>T::col_to_x</code> — cfltk: <code>self-&gt;col_to_x(col)</code></li>
+</ul>
+<h3 id="inSelection"><a class="anchor" href="#inSelection"><code>inSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> inSelection(x: Int, y: Int): Boolean</code></pre>
+<p>True if window coordinates (x, y) are in the selection.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.in_selection"><code>Fl_*_in_selection</code></a> (one per display type, e.g. <code>Fl_Text_Display_in_selection</code>) → C++ <code>T::in_selection</code> — cfltk: <code>self-&gt;in_selection(x, y)</code></li>
+</ul>
+<h3 id="positionStyle"><a class="anchor" href="#positionStyle"><code>positionStyle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> positionStyle(lineStartPos: Int, lineLen: Int, lineIndex: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.position_style"><code>Fl_*_position_style</code></a> (one per display type, e.g. <code>Fl_Text_Display_position_style</code>) → C++ <code>T::position_style</code> — cfltk: <code>self-&gt;position_style(lineStartPos, lineLen, lineIndex)</code></li>
+</ul>
+<h3 id="redisplayRange"><a class="anchor" href="#redisplayRange"><code>redisplayRange</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redisplayRange(start: Int, end: Int): Unit</code></pre>
+<p>Redraws bytes [start, end).</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.redisplay_range"><code>Fl_*_redisplay_range</code></a> (one per display type, e.g. <code>Fl_Text_Display_redisplay_range</code>) → C++ <code>T::redisplay_range</code> — cfltk: <code>self-&gt;redisplay_range(start, end)</code></li>
+</ul>
+<h3 id="scrollRow"><a class="anchor" href="#scrollRow"><code>scrollRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollRow: Int</code></pre>
+<p>First visible line (1-based) and first visible column.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.scroll_row"><code>Fl_*_scroll_row</code></a> (one per display type, e.g. <code>Fl_Text_Display_scroll_row</code>) → C++ <code>T::scroll_row</code> — cfltk: <code>((Fl_Text_Display_Accessor *)self)-&gt;scroll_row()</code></li>
+</ul>
+<h3 id="scrollCol"><a class="anchor" href="#scrollCol"><code>scrollCol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollCol: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.scroll_col"><code>Fl_*_scroll_col</code></a> (one per display type, e.g. <code>Fl_Text_Display_scroll_col</code>) → C++ <code>T::scroll_col</code> — cfltk: <code>((Fl_Text_Display_Accessor *)self)-&gt;scroll_col()</code></li>
+</ul>
+<h3 id="maintainAbsoluteTopLineNumber"><a class="anchor" href="#maintainAbsoluteTopLineNumber"><code>maintainAbsoluteTopLineNumber</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> maintainAbsoluteTopLineNumber(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.maintain_absolute_top_line_number"><code>Fl_*_maintain_absolute_top_line_number</code></a> (one per display type, e.g. <code>Fl_Text_Display_maintain_absolute_top_line_number</code>) → C++ <code>T::maintain_absolute_top_line_number</code> — cfltk: <code>((Fl_Text_Display_Accessor *)self) -&gt;maintain_absolute_top_line_number(state)</code></li>
+</ul>
+<h3 id="absoluteTopLineNumber"><a class="anchor" href="#absoluteTopLineNumber"><code>absoluteTopLineNumber</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> absoluteTopLineNumber: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.get_absolute_top_line_number"><code>Fl_*_get_absolute_top_line_number</code></a> (one per display type, e.g. <code>Fl_Text_Display_get_absolute_top_line_number</code>) → C++ <code>T::get_absolute_top_line_number</code> — cfltk: <code>self-&gt;get_absolute_top_line_number()</code></li>
+</ul>
+<h3 id="absoluteTopLineNumber-2"><a class="anchor" href="#absoluteTopLineNumber-2"><code>absoluteTopLineNumber</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> absoluteTopLineNumber(oldFirstChar: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.absolute_top_line_number"><code>Fl_*_absolute_top_line_number</code></a> (one per display type, e.g. <code>Fl_Text_Display_absolute_top_line_number</code>) → C++ <code>T::absolute_top_line_number</code> — cfltk: <code>((Fl_Text_Display_Accessor *)self) -&gt;absolute_top_line_number(oldFirstChar)</code></li>
+</ul>
+<h3 id="maintainingAbsoluteTopLineNumber"><a class="anchor" href="#maintainingAbsoluteTopLineNumber"><code>maintainingAbsoluteTopLineNumber</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> maintainingAbsoluteTopLineNumber: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.maintaining_absolute_top_line_number"><code>Fl_*_maintaining_absolute_top_line_number</code></a> (one per display type, e.g. <code>Fl_Text_Display_maintaining_absolute_top_line_number</code>) → C++ <code>T::maintaining_absolute_top_line_number</code> — cfltk: <code>((Fl_Text_Display_Accessor *)self) -&gt;maintaining_absolute_top_line_number()</code></li>
+</ul>
+<h3 id="resetAbsoluteTopLineNumber"><a class="anchor" href="#resetAbsoluteTopLineNumber"><code>resetAbsoluteTopLineNumber</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> resetAbsoluteTopLineNumber(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.reset_absolute_top_line_number"><code>Fl_*_reset_absolute_top_line_number</code></a> (one per display type, e.g. <code>Fl_Text_Display_reset_absolute_top_line_number</code>) → C++ <code>T::reset_absolute_top_line_number</code> — cfltk: <code>((Fl_Text_Display_Accessor *)self) -&gt;reset_absolute_top_line_number()</code></li>
+</ul>
+<h3 id="wrapMode"><a class="anchor" href="#wrapMode"><code>wrapMode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wrapMode(mode: WrapMode, margin: Int = 0): Unit</code></pre>
+<p>Line wrapping: at a column (<code>margin</code> chars), a pixel width, or the widget&#x27;s width.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.wrap_mode"><code>Fl_*_wrap_mode</code></a> (one per display type, e.g. <code>Fl_Text_Display_wrap_mode</code>) → C++ <code>T::wrap_mode</code> — cfltk: <code>self-&gt;wrap_mode(wrap, wrap_margin)</code></li>
+</ul>
+<h3 id="wrappedColumn"><a class="anchor" href="#wrappedColumn"><code>wrappedColumn</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wrappedColumn(row: Int, column: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.wrapped_column"><code>Fl_*_wrapped_column</code></a> (one per display type, e.g. <code>Fl_Text_Display_wrapped_column</code>) → C++ <code>T::wrapped_column</code> — cfltk: <code>self-&gt;wrapped_column(row, column)</code></li>
+</ul>
+<h3 id="wrappedRow"><a class="anchor" href="#wrappedRow"><code>wrappedRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wrappedRow(row: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.wrapped_row"><code>Fl_*_wrapped_row</code></a> (one per display type, e.g. <code>Fl_Text_Display_wrapped_row</code>) → C++ <code>T::wrapped_row</code> — cfltk: <code>self-&gt;wrapped_row(row)</code></li>
+</ul>
+<h3 id="scrollbarSize"><a class="anchor" href="#scrollbarSize"><code>scrollbarSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.scrollbar_size"><code>Fl_*_scrollbar_size</code></a> (one per display type, e.g. <code>Fl_Text_Display_scrollbar_size</code>) → C++ <code>T::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size()</code></li>
+</ul>
+<h3 id="scrollbarSize_-eq"><a class="anchor" href="#scrollbarSize_-eq"><code>scrollbarSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize_=(px: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_scrollbar_size"><code>Fl_*_set_scrollbar_size</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_scrollbar_size</code>) → C++ <code>T::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size(newSize)</code></li>
+</ul>
+<h3 id="scrollbarAlign"><a class="anchor" href="#scrollbarAlign"><code>scrollbarAlign</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarAlign: Align</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.scrollbar_align"><code>Fl_*_scrollbar_align</code></a> (one per display type, e.g. <code>Fl_Text_Display_scrollbar_align</code>) → C++ <code>T::scrollbar_align</code> — cfltk: <code>self-&gt;scrollbar_align()</code></li>
+</ul>
+<h3 id="scrollbarAlign_-eq"><a class="anchor" href="#scrollbarAlign_-eq"><code>scrollbarAlign_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarAlign_=(a: Align): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_scrollbar_align"><code>Fl_*_set_scrollbar_align</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_scrollbar_align</code>) → C++ <code>T::scrollbar_align</code> — cfltk: <code>self-&gt;scrollbar_align(align)</code></li>
+</ul>
+<h3 id="linenumberWidth"><a class="anchor" href="#linenumberWidth"><code>linenumberWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberWidth: Int</code></pre>
+<p>Width of the line-number column (0 hides it).</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.linenumber_width"><code>Fl_*_linenumber_width</code></a> (one per display type, e.g. <code>Fl_Text_Display_linenumber_width</code>) → C++ <code>T::linenumber_width</code> — cfltk: <code>self-&gt;linenumber_width()</code></li>
+</ul>
+<h3 id="linenumberWidth_-eq"><a class="anchor" href="#linenumberWidth_-eq"><code>linenumberWidth_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberWidth_=(px: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_linenumber_width"><code>Fl_*_set_linenumber_width</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_linenumber_width</code>) → C++ <code>T::linenumber_width</code> — cfltk: <code>self-&gt;linenumber_width(width)</code></li>
+</ul>
+<h3 id="linenumberFont"><a class="anchor" href="#linenumberFont"><code>linenumberFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberFont: Font</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.linenumber_font"><code>Fl_*_linenumber_font</code></a> (one per display type, e.g. <code>Fl_Text_Display_linenumber_font</code>) → C++ <code>T::linenumber_font</code> — cfltk: <code>self-&gt;linenumber_font()</code></li>
+</ul>
+<h3 id="linenumberFont_-eq"><a class="anchor" href="#linenumberFont_-eq"><code>linenumberFont_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberFont_=(f: Font): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_linenumber_font"><code>Fl_*_set_linenumber_font</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_linenumber_font</code>) → C++ <code>T::linenumber_font</code> — cfltk: <code>self-&gt;linenumber_font(val)</code></li>
+</ul>
+<h3 id="linenumberSize"><a class="anchor" href="#linenumberSize"><code>linenumberSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberSize: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.linenumber_size"><code>Fl_*_linenumber_size</code></a> (one per display type, e.g. <code>Fl_Text_Display_linenumber_size</code>) → C++ <code>T::linenumber_size</code> — cfltk: <code>self-&gt;linenumber_size()</code></li>
+</ul>
+<h3 id="linenumberSize_-eq"><a class="anchor" href="#linenumberSize_-eq"><code>linenumberSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberSize_=(s: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_linenumber_size"><code>Fl_*_set_linenumber_size</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_linenumber_size</code>) → C++ <code>T::linenumber_size</code> — cfltk: <code>self-&gt;linenumber_size(val)</code></li>
+</ul>
+<h3 id="linenumberFgColor"><a class="anchor" href="#linenumberFgColor"><code>linenumberFgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberFgColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.linenumber_fgcolor"><code>Fl_*_linenumber_fgcolor</code></a> (one per display type, e.g. <code>Fl_Text_Display_linenumber_fgcolor</code>) → C++ <code>T::linenumber_fgcolor</code> — cfltk: <code>self-&gt;linenumber_fgcolor()</code></li>
+</ul>
+<h3 id="linenumberFgColor_-eq"><a class="anchor" href="#linenumberFgColor_-eq"><code>linenumberFgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberFgColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_linenumber_fgcolor"><code>Fl_*_set_linenumber_fgcolor</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_linenumber_fgcolor</code>) → C++ <code>T::linenumber_fgcolor</code> — cfltk: <code>self-&gt;linenumber_fgcolor(val)</code></li>
+</ul>
+<h3 id="linenumberBgColor"><a class="anchor" href="#linenumberBgColor"><code>linenumberBgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberBgColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.linenumber_bgcolor"><code>Fl_*_linenumber_bgcolor</code></a> (one per display type, e.g. <code>Fl_Text_Display_linenumber_bgcolor</code>) → C++ <code>T::linenumber_bgcolor</code> — cfltk: <code>self-&gt;linenumber_bgcolor()</code></li>
+</ul>
+<h3 id="linenumberBgColor_-eq"><a class="anchor" href="#linenumberBgColor_-eq"><code>linenumberBgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberBgColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_linenumber_bgcolor"><code>Fl_*_set_linenumber_bgcolor</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_linenumber_bgcolor</code>) → C++ <code>T::linenumber_bgcolor</code> — cfltk: <code>self-&gt;linenumber_bgcolor(val)</code></li>
+</ul>
+<h3 id="linenumberAlign"><a class="anchor" href="#linenumberAlign"><code>linenumberAlign</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberAlign: Align</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.linenumber_align"><code>Fl_*_linenumber_align</code></a> (one per display type, e.g. <code>Fl_Text_Display_linenumber_align</code>) → C++ <code>T::linenumber_align</code> — cfltk: <code>self-&gt;linenumber_align()</code></li>
+</ul>
+<h3 id="linenumberAlign_-eq"><a class="anchor" href="#linenumberAlign_-eq"><code>linenumberAlign_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberAlign_=(a: Align): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_linenumber_align"><code>Fl_*_set_linenumber_align</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_linenumber_align</code>) → C++ <code>T::linenumber_align</code> — cfltk: <code>self-&gt;linenumber_align(val)</code></li>
+</ul>
+<h3 id="linenumberFormat"><a class="anchor" href="#linenumberFormat"><code>linenumberFormat</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberFormat: Option[String]</code></pre>
+<p>printf format of line numbers, e.g. &quot;%d&quot; (FLTK copies it).</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.linenumber_format"><code>Fl_*_linenumber_format</code></a> (one per display type, e.g. <code>Fl_Text_Display_linenumber_format</code>) → C++ <code>T::linenumber_format</code> — cfltk: <code>self-&gt;linenumber_format()</code></li>
+</ul>
+<h3 id="linenumberFormat_-eq"><a class="anchor" href="#linenumberFormat_-eq"><code>linenumberFormat_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> linenumberFormat_=(fmt: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_linenumber_format"><code>Fl_*_set_linenumber_format</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_linenumber_format</code>) → C++ <code>T::linenumber_format</code> — cfltk: <code>self-&gt;linenumber_format(val)</code></li>
+</ul>
+<h3 id="grammarUnderlineColor"><a class="anchor" href="#grammarUnderlineColor"><code>grammarUnderlineColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> grammarUnderlineColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.grammar_underline_color"><code>Fl_*_grammar_underline_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_grammar_underline_color</code>) → C++ <code>T::grammar_underline_color</code> — cfltk: <code>self-&gt;grammar_underline_color()</code></li>
+</ul>
+<h3 id="grammarUnderlineColor_-eq"><a class="anchor" href="#grammarUnderlineColor_-eq"><code>grammarUnderlineColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> grammarUnderlineColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_grammar_underline_color"><code>Fl_*_set_grammar_underline_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_grammar_underline_color</code>) → C++ <code>T::grammar_underline_color</code> — cfltk: <code>self-&gt;grammar_underline_color((Fl_Color)color)</code></li>
+</ul>
+<h3 id="spellingUnderlineColor"><a class="anchor" href="#spellingUnderlineColor"><code>spellingUnderlineColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> spellingUnderlineColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.spelling_underline_color"><code>Fl_*_spelling_underline_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_spelling_underline_color</code>) → C++ <code>T::spelling_underline_color</code> — cfltk: <code>self-&gt;spelling_underline_color()</code></li>
+</ul>
+<h3 id="spellingUnderlineColor_-eq"><a class="anchor" href="#spellingUnderlineColor_-eq"><code>spellingUnderlineColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> spellingUnderlineColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_spelling_underline_color"><code>Fl_*_set_spelling_underline_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_spelling_underline_color</code>) → C++ <code>T::spelling_underline_color</code> — cfltk: <code>self-&gt;spelling_underline_color((Fl_Color)color)</code></li>
+</ul>
+<h3 id="secondarySelectionColor"><a class="anchor" href="#secondarySelectionColor"><code>secondarySelectionColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> secondarySelectionColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.secondary_selection_color"><code>Fl_*_secondary_selection_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_secondary_selection_color</code>) → C++ <code>T::secondary_selection_color</code> — cfltk: <code>self-&gt;secondary_selection_color()</code></li>
+</ul>
+<h3 id="secondarySelectionColor_-eq"><a class="anchor" href="#secondarySelectionColor_-eq"><code>secondarySelectionColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> secondarySelectionColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_secondary_selection_color"><code>Fl_*_set_secondary_selection_color</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_secondary_selection_color</code>) → C++ <code>T::secondary_selection_color</code> — cfltk: <code>self-&gt;secondary_selection_color((Fl_Color)color)</code></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="Dialog.html" title="Dialog">&larr; Dialog</a><a class="next" href="DoubleWindow.html" title="DoubleWindow">DoubleWindow &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

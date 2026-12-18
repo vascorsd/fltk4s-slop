@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MenuExt - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/MenuExt.html">MenuExt</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="menuext"><a class="anchor" href="#menuext"><code>MenuExt</code></a></h1>
+<p><strong>trait</strong> <code>fltk.MenuExt</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Menu.scala"><code>Menu.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">trait</span> MenuExt <span class="k">extends</span> Widget</code></pre>
+<p>Menus (Rust&#x27;s <code>MenuExt</code>): MenuBar, MenuButton, Choice, SysMenuBar.</p>
+<p>Items are addressed by index (into FLTK&#x27;s flat array, where a submenu is
+its title item, its items, then an empty terminator item) or by path
+(&quot;File/Open...&quot;). <code>add</code> and <code>insert</code> copy the label and parse &quot;/&quot; into
+submenus; &quot;\/&quot; is a literal slash.</p>
+<p>Item callbacks live in a registry (the C side keeps an integer id). They
+are freed when their item disappears (<code>remove</code>, <code>clear</code>, <code>clearSubmenu</code>,
+re-<code>add</code> of the same path) and when the menu widget is deleted.
+<a href="MenuItem.html"><code>MenuItem</code></a> handles go stale (throw) once the menu changes: get them
+again after <code>add</code>/<code>insert</code>/<code>remove</code>/<code>clear</code>.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="add"><a class="anchor" href="#add"><code>add</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> add(name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal)(cb: this.<span class="k">type</span> =&gt; Unit): Int</code></pre>
+<p>Adds an item (or replaces the one with the same path) and returns its
+index. <code>cb</code> gets this menu when the item is picked.
+{{{
+menu.add(&quot;&amp;File/&amp;Open...\t&quot;, Shortcut.Ctrl | &#x27;o&#x27;, MenuFlag.Normal)(m =&gt; open())
+}}}</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+<li><a href="../sys/families.html#MENU_DEFINE.add"><code>Fl_*_add</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_add</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add(name, shortcut, cb, data, flag)</code></li>
+</ul>
+<h3 id="addItem"><a class="anchor" href="#addItem"><code>addItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addItem(name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal): Int</code></pre>
+<p>Adds an item without its own callback: picking it runs the menu
+widget&#x27;s callback (<code>setCallback</code>), where <code>value</code>/<code>choice</code>/<code>itemPathname</code>
+tell which one.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+<li><a href="../sys/families.html#MENU_DEFINE.add"><code>Fl_*_add</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_add</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add(name, shortcut, cb, data, flag)</code></li>
+</ul>
+<h3 id="insert"><a class="anchor" href="#insert"><code>insert</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insert(index: Int, name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal)(cb: this.<span class="k">type</span> =&gt; Unit): Int</code></pre>
+<p>Inserts an item at <code>index</code> (clamped like Rust). With a path containing
+&quot;/&quot; FLTK ignores the index. Returns the new item&#x27;s index.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+<li><a href="../sys/families.html#MENU_DEFINE.insert"><code>Fl_*_insert</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_insert</code>) → C++ <code>T::insert</code> — cfltk: <code>self-&gt;insert(index, name, shortcut, cb, data, flag)</code></li>
+</ul>
+<h3 id="addChoice"><a class="anchor" href="#addChoice"><code>addChoice</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addChoice(text: String): Int</code></pre>
+<p>Adds items separated by &quot;|&quot; (&quot;One|Two|Three&quot;), without callbacks.
+Returns the index of the last one.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.add_choice"><code>Fl_*_add_choice</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_add_choice</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add(str)</code></li>
+</ul>
+<h3 id="remove"><a class="anchor" href="#remove"><code>remove</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> remove(index: Int): Unit</code></pre>
+<p>Removes item <code>index</code> (a submenu title removes the whole submenu).</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+<li><a href="../sys/families.html#MENU_DEFINE.remove"><code>Fl_*_remove</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_remove</code>) → C++ <code>T::remove</code> — cfltk: <code>self-&gt;remove(idx)</code></li>
+</ul>
+<h3 id="clear"><a class="anchor" href="#clear"><code>clear</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clear(): Unit</code></pre>
+<p>Removes every item. Not allowed while a menu is open (FLTK would crash).</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.clear"><code>Fl_*_clear</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_clear</code>) → C++ <code>T::clear</code> — cfltk: <code>self-&gt;clear()</code></li>
+<li><a href="../sys/fl.html#Fl_grab"><code>Fl_grab</code></a> → C++ <code>Fl::grab</code> — cfltk: <code>return Fl::grab()</code></li>
+</ul>
+<h3 id="clearSubmenu"><a class="anchor" href="#clearSubmenu"><code>clearSubmenu</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearSubmenu(index: Int): Boolean</code></pre>
+<p>Removes the items of submenu <code>index</code>, keeping its title. False if
+<code>index</code> isn&#x27;t a submenu.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+<li><a href="../sys/families.html#MENU_DEFINE.clear_submenu"><code>Fl_*_clear_submenu</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_clear_submenu</code>) → C++ <code>T::clear_submenu</code> — cfltk: <code>self-&gt;clear_submenu(index)</code></li>
+<li><a href="../sys/fl.html#Fl_grab"><code>Fl_grab</code></a> → C++ <code>Fl::grab</code> — cfltk: <code>return Fl::grab()</code></li>
+</ul>
+<h3 id="size"><a class="anchor" href="#size"><code>size</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> size: Int</code></pre>
+<p>Number of entries of the array, including submenu terminators and the
+final one (0 for an empty menu).</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+</ul>
+<h3 id="at"><a class="anchor" href="#at"><code>at</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> at(index: Int): Option[MenuItem]</code></pre>
+<p>The entry at <code>index</code>.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+<li><a href="../sys/families.html#MENU_DEFINE.at"><code>Fl_*_at</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_at</code>) → C++ <code>T::menu</code> — cfltk: <code>&amp;self-&gt;menu()[idx]</code></li>
+</ul>
+<h3 id="items"><a class="anchor" href="#items"><code>items</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> items: IndexedSeq[MenuItem]</code></pre>
+<p>All entries, as <code>at(0 until size)</code> (Rust&#x27;s <code>into_iter</code>).</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code> <em>(via <code>size</code>)</em></li>
+<li><a href="../sys/families.html#MENU_DEFINE.at"><code>Fl_*_at</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_at</code>) → C++ <code>T::menu</code> — cfltk: <code>&amp;self-&gt;menu()[idx]</code> <em>(via <code>at</code>)</em></li>
+</ul>
+<h3 id="findItem"><a class="anchor" href="#findItem"><code>findItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> findItem(path: String): Option[MenuItem]</code></pre>
+<p>The item with this path (&quot;File/Open...&quot;), if any.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.get_item"><code>Fl_*_get_item</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_get_item</code>) → C++ <code>T::find_item</code> — cfltk: <code>(Fl_Menu_Item *)self-&gt;find_item(name)</code></li>
+</ul>
+<h3 id="findIndex"><a class="anchor" href="#findIndex"><code>findIndex</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> findIndex(path: String): Int</code></pre>
+<p>Index of the item with this path, or -1.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.find_index"><code>Fl_*_find_index</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_find_index</code>) → C++ <code>T::find_index</code> — cfltk: <code>self-&gt;find_index(label)</code></li>
+</ul>
+<h3 id="text"><a class="anchor" href="#text"><code>text</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> text(index: Int): Option[String]</code></pre>
+<p>Label of entry <code>index</code> (None for terminators).</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+<li><a href="../sys/families.html#MENU_DEFINE.text"><code>Fl_*_text</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_text</code>) → C++ <code>T::text</code> — cfltk: <code>self-&gt;text(idx)</code></li>
+</ul>
+<h3 id="itemPathname"><a class="anchor" href="#itemPathname"><code>itemPathname</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemPathname(item: Option[MenuItem] = None): Option[String]</code></pre>
+<p>Path of <code>item</code> (default: the last picked one), e.g. &quot;&amp;File/&amp;Open...\t&quot;.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.item_pathname"><code>Fl_*_item_pathname</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_item_pathname</code>) → C++ <code>T::item_pathname</code> — cfltk: 4-line body in <code>cfl_menu.cpp</code></li>
+</ul>
+<h3 id="value"><a class="anchor" href="#value"><code>value</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> value: Int</code></pre>
+<p>Index of the last picked item (Choice: the shown one), -1 if none.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.value"><code>Fl_*_value</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_value</code>) → C++ <code>T::value</code> — cfltk: <code>self-&gt;value()</code></li>
+</ul>
+<h3 id="setValue"><a class="anchor" href="#setValue"><code>setValue</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setValue(index: Int): Boolean</code></pre>
+<p>Picks item <code>index</code> (no callback). False if it didn&#x27;t change.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_value"><code>Fl_*_set_value</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_value</code>) → C++ <code>T::value</code> — cfltk: <code>self-&gt;value(v)</code></li>
+</ul>
+<h3 id="value_-eq"><a class="anchor" href="#value_-eq"><code>value_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> value_=(index: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_value"><code>Fl_*_set_value</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_value</code>) → C++ <code>T::value</code> — cfltk: <code>self-&gt;value(v)</code> <em>(via <code>setValue</code>)</em></li>
+</ul>
+<h3 id="setItem"><a class="anchor" href="#setItem"><code>setItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setItem(item: MenuItem): Boolean</code></pre>
+<p>Makes <code>item</code> the value.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_item"><code>Fl_*_set_item</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_item</code>) → C++ <code>T::value</code> — cfltk: <code>self-&gt;value(item)</code></li>
+</ul>
+<h3 id="choice"><a class="anchor" href="#choice"><code>choice</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> choice: Option[String]</code></pre>
+<p>Label of the last picked item.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.get_choice"><code>Fl_*_get_choice</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_get_choice</code>) → C++ <code>T::text</code> — cfltk: <code>self-&gt;text()</code></li>
+</ul>
+<h3 id="mvalue"><a class="anchor" href="#mvalue"><code>mvalue</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> mvalue: Option[MenuItem]</code></pre>
+<p>The last picked item.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.mvalue"><code>Fl_*_mvalue</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_mvalue</code>) → C++ <code>T::mvalue</code> — cfltk: <code>self-&gt;mvalue()); return (Fl_Menu_Item *ret</code></li>
+</ul>
+<h3 id="prevMvalue"><a class="anchor" href="#prevMvalue"><code>prevMvalue</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> prevMvalue: Option[MenuItem]</code></pre>
+<p>The item picked before that.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.prev_mvalue"><code>Fl_*_prev_mvalue</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_prev_mvalue</code>) → C++ <code>T::prev_mvalue</code> — cfltk: <code>self-&gt;prev_mvalue()); return (Fl_Menu_Item *ret</code></li>
+</ul>
+<h3 id="mode"><a class="anchor" href="#mode"><code>mode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> mode(index: Int): MenuFlag</code></pre>
+<p>Flags of entry <code>index</code>.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+<li><a href="../sys/families.html#MENU_DEFINE.mode"><code>Fl_*_mode</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_mode</code>) → C++ <code>T::mode</code> — cfltk: <code>self-&gt;mode(i)</code></li>
+</ul>
+<h3 id="setMode"><a class="anchor" href="#setMode"><code>setMode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setMode(index: Int, flag: MenuFlag): Unit</code></pre>
+<p>Sets the flags of entry <code>index</code>. (cfltk&#x27;s <code>set_mode</code> ignores the index,
+so this sets the item&#x27;s flags directly.)</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+<li><a href="../sys/families.html#MENU_DEFINE.at"><code>Fl_*_at</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_at</code>) → C++ <code>T::menu</code> — cfltk: <code>&amp;self-&gt;menu()[idx]</code></li>
+<li><a href="../sys/menu.html#Fl_Menu_Item_set_flag"><code>Fl_Menu_Item_set_flag</code></a> → C++ cfltk: <code>self-&gt;flags = flag</code></li>
+</ul>
+<h3 id="textFont"><a class="anchor" href="#textFont"><code>textFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont: Font</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.text_font"><code>Fl_*_text_font</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_text_font</code>) → C++ <code>T::textfont</code> — cfltk: <code>self-&gt;textfont()</code></li>
+</ul>
+<h3 id="textFont_-eq"><a class="anchor" href="#textFont_-eq"><code>textFont_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont_=(f: Font): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_text_font"><code>Fl_*_set_text_font</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_text_font</code>) → C++ <code>T::textfont</code> — cfltk: <code>self-&gt;textfont(c)</code></li>
+</ul>
+<h3 id="textSize"><a class="anchor" href="#textSize"><code>textSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.text_size"><code>Fl_*_text_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_text_size</code>) → C++ <code>T::textsize</code> — cfltk: <code>self-&gt;textsize()</code></li>
+</ul>
+<h3 id="textSize_-eq"><a class="anchor" href="#textSize_-eq"><code>textSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize_=(s: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_text_size"><code>Fl_*_set_text_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_text_size</code>) → C++ <code>T::textsize</code> — cfltk: <code>self-&gt;textsize(c)</code></li>
+</ul>
+<h3 id="textColor"><a class="anchor" href="#textColor"><code>textColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.text_color"><code>Fl_*_text_color</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_text_color</code>) → C++ <code>T::textcolor</code> — cfltk: <code>self-&gt;textcolor()</code></li>
+</ul>
+<h3 id="textColor_-eq"><a class="anchor" href="#textColor_-eq"><code>textColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_text_color"><code>Fl_*_set_text_color</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_text_color</code>) → C++ <code>T::textcolor</code> — cfltk: <code>self-&gt;textcolor(c)</code></li>
+</ul>
+<h3 id="downBox"><a class="anchor" href="#downBox"><code>downBox</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> downBox: BoxType</code></pre>
+<p>Box of checked/radio items (Rust&#x27;s <code>down_frame</code>).</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.down_box"><code>Fl_*_down_box</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_down_box</code>) → C++ <code>T::down_box</code> — cfltk: <code>self-&gt;down_box()</code></li>
+</ul>
+<h3 id="downBox_-eq"><a class="anchor" href="#downBox_-eq"><code>downBox_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> downBox_=(b: BoxType): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_down_box"><code>Fl_*_set_down_box</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_down_box</code>) → C++ <code>T::down_box</code> — cfltk: <code>self-&gt;down_box(static_cast&lt;Fl_Boxtype&gt;(box))</code></li>
+</ul>
+<h3 id="menuBox"><a class="anchor" href="#menuBox"><code>menuBox</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> menuBox: BoxType</code></pre>
+<p>Box of the pulled-down menu (Rust&#x27;s <code>menu_frame</code>).</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.menu_box"><code>Fl_*_menu_box</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_menu_box</code>) → C++ <code>T::menu_box</code> — cfltk: <code>self-&gt;menu_box()</code></li>
+</ul>
+<h3 id="menuBox_-eq"><a class="anchor" href="#menuBox_-eq"><code>menuBox_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> menuBox_=(b: BoxType): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_menu_box"><code>Fl_*_set_menu_box</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_menu_box</code>) → C++ <code>T::menu_box</code> — cfltk: <code>self-&gt;menu_box((Fl_Boxtype)b)</code></li>
+</ul>
+<h3 id="global"><a class="anchor" href="#global"><code>global</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> global(): Unit</code></pre>
+<p>Makes the item shortcuts work in every window of the app.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.global"><code>Fl_*_global</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_global</code>) → C++ <code>T::global</code> — cfltk: <code>self-&gt;global()</code></li>
+</ul>
+<h3 id="menu"><a class="anchor" href="#menu"><code>menu</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> menu: Option[MenuItem]</code></pre>
+<p>The first entry of the array (None if empty).</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.menu"><code>Fl_*_menu</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_menu</code>) → C++ <code>T::menu</code> — cfltk: <code>self-&gt;menu()</code></li>
+</ul>
+<h3 id="menu_-eq"><a class="anchor" href="#menu_-eq"><code>menu_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> menu_=(items: MenuItem): Unit</code></pre>
+<p>Uses a standalone array from <code>MenuItem(...)</code> as this menu&#x27;s items. FLTK
+does not copy it: the array can&#x27;t be closed while this menu uses it.</p>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_menu"><code>Fl_*_set_menu</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_menu</code>) → C++ <code>T::menu</code> — cfltk: <code>self-&gt;menu(item)</code> <em>(via <code>setMenu</code>)</em></li>
+</ul>
+<h3 id="setMenu"><a class="anchor" href="#setMenu"><code>setMenu</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setMenu(items: MenuItem): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#MENU_DEFINE.set_menu"><code>Fl_*_set_menu</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_set_menu</code>) → C++ <code>T::menu</code> — cfltk: <code>self-&gt;menu(item)</code></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="MenuButton.html" title="MenuButton">&larr; MenuButton</a><a class="next" href="MenuItem.html" title="MenuItem">MenuItem &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

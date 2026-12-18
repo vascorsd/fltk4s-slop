@@ -1,0 +1,51 @@
+# Glossary
+
+- **`@blocking`**: A Scala Native annotation on an `@extern` function. While a thread is inside the function, the garbage collector doesn't wait for it. `fltk-sys` puts it on every function that can block: `Fl_lock`, the event loop, dialogs, popups. See [Threads](concepts-threading.md#fltks-lock-and-the-garbage-collector).
+- **`@extern`**: Scala Native's way to declare a C function. Every function in `fltk-sys` is one.
+- **Awake**: FLTK's `Fl::awake()`: wakes the event loop from another thread. [`App.awake`](api:App.awake). FLTK's `Fl::awake(cb, data)` variant has a 1024-entry ring that drops messages; the library uses its own queues instead ([Findings 1.3](../FINDINGS.md#13-the-awake-ring-holds-1024-entries-extra-awakes-are-dropped-fltk-behaviour)).
+- **Borrowed image**: An image FLTK owns, such as `widget.image`. Valid until the widget changes it; `close()` does nothing. See [Images](concepts-images.md).
+- **Box type**: How FLTK draws a widget's background and border: [`BoxType`](api:BoxType), FLTK's `Fl_Boxtype`, set with [`box`](api:Widget.box) (fltk-rs: `frame`).
+- **Callback**: A widget's main action (button pressed, input edited, window close requested), one per widget, set with `setCallback`. When it runs is decided by [`when`](api:Widget.when).
+- **cfltk**: The C API over FLTK's C++ classes, by the author of fltk-rs. Every `fltk-sys` function is a cfltk function. Version 1.5.24 here.
+- **Channel**: A thread-safe queue to the GUI thread (fltk-rs's `app::channel`): [`Channel`](api:Channel).
+- **Claimed event**: In `fltk-effect`, a low-level event a widget takes, by returning true from its `handle` hook, so that FLTK sends it the events that follow (Drag after Push). [`subscribeClaimedEvents`](api:effect.Widget.subscribeClaimedEvents).
+- **Current group**: The group new widgets are added to. Creating a group or window makes it current until `end()`. [`Group.current`](api:GroupStatics.current).
+- **Damage**: FLTK's record of which parts of a widget need redrawing: [`Damage`](api:Damage).
+- **Deferred deletion**: Deleting a widget inside a callback goes through `Fl::delete_widget`, which deletes it the next time the event loop runs. See [Ownership](concepts-ownership.md#deleting-widgets).
+- **Derived widget**: A widget created from Scala, a cfltk `Widget_Derived<T>`. It supports hooks and reports its own deletion. [`Widget.isDerived`](api:Widget.isDerived). The opposite of a foreign widget.
+- **Deletion callback**: cfltk's per-widget callback run from the C++ destructor. The library uses it to mark handles dead and free their registrations.
+- **`Diagnostics`**: Sizes of the library's internal registries, for leak tests: [`Diagnostics.counts`](api:Diagnostics.counts).
+- **Emitter**: In `fltk-effect`, a stream fed by plain callbacks: [`Emitter`](api:effect.Emitter).
+- **Event**: A low-level input FLTK delivers to a widget's `handle`: Push, Drag, KeyDown, Focus... [`Event`](api:Event).
+- **`EventInfo`**: A copy of FLTK's event state (event, position, key, button, modifiers, text) taken at one moment: [`EventInfo`](api:EventInfo), from [`App.eventInfo()`](api:App.eventInfo).
+- **Event loop**: The loop that waits for input and runs callbacks: `App.run()`, FLTK's `Fl::run()`. See [Threads](concepts-threading.md#the-event-loop).
+- **Family trait**: A trait for a group of widget types with the same API, named after fltk-rs's traits: [`GroupExt`](api:GroupExt), [`WindowExt`](api:WindowExt), [`ButtonExt`](api:ButtonExt), [`InputExt`](api:InputExt), [`ValuatorExt`](api:ValuatorExt), [`MenuExt`](api:MenuExt), [`BrowserExt`](api:BrowserExt), [`DisplayExt`](api:DisplayExt), [`TableExt`](api:TableExt).
+- **FLTK**: The Fast Light Toolkit, a C++ GUI library. Version 1.4.5 here.
+- **fltk-core**: This repository's typed, synchronous layer, modelled on fltk-rs (package `fltk`).
+- **fltk-effect**: This repository's cats-effect and fs2 layer (package `fltk.effect`).
+- **fltk-rs**: The Rust bindings to FLTK (crates `fltk-sys` and `fltk`), built on cfltk. This library mirrors their structure and most of their names.
+- **fltk-sys**: This repository's raw bindings, one `@extern` function per cfltk function (package `fltk.sys`). Also the name of fltk-rs's raw crate, which this layer was checked against.
+- **`FltkApp`**: The `IOApp` for `fltk-effect` programs: [`FltkApp`](api:effect.FltkApp).
+- **Foreign widget**: A widget FLTK created itself (a scroll's scrollbars, a dialog's buttons). Wrapped as its real class and tracked with `Fl_Widget_Tracker`. Hooks are refused on it.
+- **GUI thread**: The one thread allowed to touch FLTK: the first thread that uses it, the main thread on macOS.
+- **`gui.exec`**: Runs a block on the GUI thread from cats-effect code: [`Gui.exec`](api:effect.Gui.exec).
+- **Hook**: A function the library installs into cfltk for a widget: `handle` (events), `draw`, `resizeCallback`. Only on derived widgets.
+- **Hub**: The `fltk-effect` internal that turns one GUI-thread callback into any number of streams, each with its own queue.
+- **Label type**: How a label is drawn (normal, shadowed, engraved, an image...): [`LabelType`](api:LabelType).
+- **Modal**: A window that blocks the others while shown. Modal dialogs run a nested event loop. [`Gui.modal`](api:effect.Gui.modal) makes one cancelable.
+- **Nested event loop**: An event loop run inside a callback by a modal dialog, popup menu or drag and drop. Other callbacks and queued tasks run inside it.
+- **Offscreen**: A drawing buffer outside the screen: [`Offscreen`](api:Offscreen), FLTK's `Fl_Offscreen`.
+- **Opaque enum**: How `fltk-core` types FLTK's enums: an opaque `Int` with named constants, so any value FLTK returns is accepted. `Color.Red`, `Event.Push`.
+- **ops**: The generated objects in `fltk.ops`, one per cfltk type, that `fltk-core` calls `fltk-sys` through ([ops.scala](../../modules/fltk-core/src/main/scala/fltk/ops/ops.scala)).
+- **Owned image**: An image you created. You must close it.
+- **`PixelBuffer`**: C memory for pixels that an image or a framebuffer draws from without copying: [`PixelBuffer`](api:PixelBuffer).
+- **Registry**: The library's maps from C++ pointers and integer ids to Scala objects, so that C never holds a pointer into the Scala heap.
+- **`Resource`**: cats-effect's acquire/release value. `fltk-effect` widgets are resources that delete the widget on release.
+- **Scheme**: FLTK's overall look: `Scheme.Base` (classic), `Gtk`, `Gleam`, `Plastic`, `Oxy`. [`Scheme`](api:Scheme), set with [`App.setScheme`](api:App.setScheme).
+- **Shortcut**: A key combination that triggers a button or menu item: [`Shortcut`](api:Shortcut), e.g. `Shortcut.Ctrl | 's'`.
+- **Snapshot**: In `fltk-effect`, the function a callback stream runs on the GUI thread when the callback starts, to read widget or event state at that moment.
+- **Surface**: Something FLTK can draw to: the screen, an image, an SVG file, a printer. [`SurfaceDevice`](api:SurfaceDevice).
+- **Trampoline**: A C-callable function pointer made from Scala (`CFuncPtr`) that cfltk calls back, looks up the right Scala object and runs it, catching every exception.
+- **`Widget_Derived<T>`**: cfltk's C++ subclass template for every widget it creates, which adds the hook slots and the deletion callback (`include/cfltk/cfl_widget.hpp`).
+- **`WidgetDeletedException`**: Thrown when a handle is used after its C++ widget was deleted.
+- **`Zone`**: Scala Native's scoped allocator for C memory. Fine for strings C copies, wrong for strings C keeps. See [Strings and C memory](concepts-strings-memory.md).

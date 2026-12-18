@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preferences - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Preferences.html">Preferences</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="preferences"><a class="anchor" href="#preferences"><code>Preferences</code></a></h1>
+<p><strong>class</strong> <code>fltk.Preferences</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Preferences.scala"><code>Preferences.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Preferences <span class="k">private</span> (<span class="k">private</span> <span class="k">var</span> ptr: Ptr[Fl_Preferences], parent: Preferences | Null)</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> Preferences</code></pre>
+<p>A preferences database or one of its groups (FLTK&#x27;s <code>Fl_Preferences</code>,
+Rust&#x27;s <code>app::Preferences</code>): typed values under string keys, in nested
+groups, written to a text file.</p>
+<p>The file is written when the root is <a href="Preferences.html#close"><code>close</code></a>d (cfltk has no
+<code>flush()</code>). Closing the root closes its groups too; using a closed
+object throws. Thread-safe: calls on a database and its groups are
+serialised (it doesn&#x27;t touch the GUI).</p>
+<p>{{{
+val prefs = Preferences(PrefsRoot.UserL, &quot;example.org&quot;, &quot;myapp&quot;)
+val opts  = prefs.group(&quot;Options&quot;)
+opts.setInt(&quot;winsize&quot;, 400)
+val size  = opts.getInt(&quot;winsize&quot;, 300)
+prefs.close()   // writes ~/.../example.org/myapp.prefs
+}}}</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="group"><a class="anchor" href="#group"><code>group</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> group(name: String): Preferences</code></pre>
+<p>The group <code>name</code> of this one (created if needed; <code>&quot;a/b&quot;</code> for nested).</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_from_parent_group"><code>Fl_Preferences_from_parent_group</code></a> → C++ <code>new Fl_Preferences</code> — cfltk: <code>return new Fl_Preferences(parent, group)</code></li>
+</ul>
+<h3 id="group-2"><a class="anchor" href="#group-2"><code>group</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> group(index: Int): Preferences</code></pre>
+<p>Group number <code>index</code> (see <a href="Preferences.html#groupNames"><code>groupNames</code></a>).</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_from_parent_idx"><code>Fl_Preferences_from_parent_idx</code></a> → C++ <code>new Fl_Preferences</code> — cfltk: <code>return new Fl_Preferences(parent, groupIndex)</code></li>
+</ul>
+<h3 id="newGroup"><a class="anchor" href="#newGroup"><code>newGroup</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> newGroup(name: String): Preferences</code></pre>
+<p>Rust&#x27;s <code>new_group</code>.</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_from_parent_group"><code>Fl_Preferences_from_parent_group</code></a> → C++ <code>new Fl_Preferences</code> — cfltk: <code>return new Fl_Preferences(parent, group)</code> <em>(via <code>group</code>)</em></li>
+</ul>
+<h3 id="name"><a class="anchor" href="#name"><code>name</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> name: Option[String]</code></pre>
+<p>This group&#x27;s name (&quot;.&quot; for the root).</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_name"><code>Fl_Preferences_name</code></a> → C++ cfltk: <code>return prefs-&gt;name()</code></li>
+</ul>
+<h3 id="path"><a class="anchor" href="#path"><code>path</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> path: String</code></pre>
+<p>The full path of this group in the database.</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_path"><code>Fl_Preferences_path</code></a> → C++ cfltk: <code>return prefs-&gt;path()</code></li>
+</ul>
+<h3 id="filename"><a class="anchor" href="#filename"><code>filename</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> filename: Option[String]</code></pre>
+<p>The file it&#x27;s stored in (may not exist until written). None for memory.</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_filename"><code>Fl_Preferences_filename</code></a> → C++ cfltk: <code>return prefs-&gt;filename(buffer, buffer_size)</code></li>
+</ul>
+<h3 id="userdataPath"><a class="anchor" href="#userdataPath"><code>userdataPath</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> userdataPath: Option[String]</code></pre>
+<p>A folder for the application&#x27;s own data files, next to the preferences.</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_get_userdata_path"><code>Fl_Preferences_get_userdata_path</code></a> → C++ cfltk: <code>return prefs-&gt;get_userdata_path(path, pathlen)</code></li>
+</ul>
+<h3 id="groupCount"><a class="anchor" href="#groupCount"><code>groupCount</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> groupCount: Int</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_groups"><code>Fl_Preferences_groups</code></a> → C++ cfltk: <code>return prefs-&gt;groups()</code></li>
+</ul>
+<h3 id="groupNames"><a class="anchor" href="#groupNames"><code>groupNames</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> groupNames: IndexedSeq[String]</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_groups"><code>Fl_Preferences_groups</code></a> → C++ cfltk: <code>return prefs-&gt;groups()</code></li>
+<li><a href="../sys/prefs.html#Fl_Preferences_group"><code>Fl_Preferences_group</code></a> → C++ cfltk: <code>return prefs-&gt;group(num_group)</code></li>
+</ul>
+<h3 id="groupExists"><a class="anchor" href="#groupExists"><code>groupExists</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> groupExists(name: String): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_group_exists"><code>Fl_Preferences_group_exists</code></a> → C++ cfltk: <code>return prefs-&gt;group_exists(key)</code></li>
+</ul>
+<h3 id="deleteGroup"><a class="anchor" href="#deleteGroup"><code>deleteGroup</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deleteGroup(name: String): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_delete_group"><code>Fl_Preferences_delete_group</code></a> → C++ cfltk: <code>return prefs-&gt;delete_group(group)</code></li>
+</ul>
+<h3 id="deleteAllGroups"><a class="anchor" href="#deleteAllGroups"><code>deleteAllGroups</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deleteAllGroups(): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_delete_all_groups"><code>Fl_Preferences_delete_all_groups</code></a> → C++ cfltk: <code>return prefs-&gt;delete_all_groups()</code></li>
+</ul>
+<h3 id="entryCount"><a class="anchor" href="#entryCount"><code>entryCount</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> entryCount: Int</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_entries"><code>Fl_Preferences_entries</code></a> → C++ cfltk: <code>return prefs-&gt;entries()</code></li>
+</ul>
+<h3 id="entries"><a class="anchor" href="#entries"><code>entries</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> entries: IndexedSeq[String]</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_entries"><code>Fl_Preferences_entries</code></a> → C++ cfltk: <code>return prefs-&gt;entries()</code></li>
+<li><a href="../sys/prefs.html#Fl_Preferences_entry"><code>Fl_Preferences_entry</code></a> → C++ cfltk: <code>return prefs-&gt;entry(index)</code></li>
+</ul>
+<h3 id="entryExists"><a class="anchor" href="#entryExists"><code>entryExists</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> entryExists(key: String): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_entry_exists"><code>Fl_Preferences_entry_exists</code></a> → C++ cfltk: <code>return prefs-&gt;entry_exists(key)</code></li>
+</ul>
+<h3 id="deleteEntry"><a class="anchor" href="#deleteEntry"><code>deleteEntry</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deleteEntry(key: String): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_delete_entry"><code>Fl_Preferences_delete_entry</code></a> → C++ cfltk: <code>return prefs-&gt;delete_entry(entry)</code></li>
+</ul>
+<h3 id="deleteAllEntries"><a class="anchor" href="#deleteAllEntries"><code>deleteAllEntries</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deleteAllEntries(): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_delete_all_entries"><code>Fl_Preferences_delete_all_entries</code></a> → C++ cfltk: <code>return prefs-&gt;delete_all_entries()</code></li>
+</ul>
+<h3 id="clear"><a class="anchor" href="#clear"><code>clear</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clear(): Boolean</code></pre>
+<p>Deletes all entries and groups of this group.</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_clear"><code>Fl_Preferences_clear</code></a> → C++ cfltk: <code>return prefs-&gt;clear()</code></li>
+</ul>
+<h3 id="setInt"><a class="anchor" href="#setInt"><code>setInt</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setInt(key: String, v: Int): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_seti"><code>Fl_Preferences_seti</code></a> → C++ cfltk: <code>return prefs-&gt;set(entry, value)</code></li>
+</ul>
+<h3 id="setFloat"><a class="anchor" href="#setFloat"><code>setFloat</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFloat(key: String, v: Float): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_setf"><code>Fl_Preferences_setf</code></a> → C++ cfltk: <code>return prefs-&gt;set(entry, value)</code></li>
+</ul>
+<h3 id="setFloat-2"><a class="anchor" href="#setFloat-2"><code>setFloat</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFloat(key: String, v: Float, precision: Int): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_setfp"><code>Fl_Preferences_setfp</code></a> → C++ cfltk: <code>return prefs-&gt;set(entry, value, precision)</code></li>
+</ul>
+<h3 id="setDouble"><a class="anchor" href="#setDouble"><code>setDouble</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDouble(key: String, v: Double): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_setd"><code>Fl_Preferences_setd</code></a> → C++ cfltk: <code>return prefs-&gt;set(entry, value)</code></li>
+</ul>
+<h3 id="setDouble-2"><a class="anchor" href="#setDouble-2"><code>setDouble</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDouble(key: String, v: Double, precision: Int): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_setdp"><code>Fl_Preferences_setdp</code></a> → C++ cfltk: <code>return prefs-&gt;set(entry, value, precision)</code></li>
+</ul>
+<h3 id="setString"><a class="anchor" href="#setString"><code>setString</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setString(key: String, v: String): Boolean</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_sets"><code>Fl_Preferences_sets</code></a> → C++ cfltk: <code>return prefs-&gt;set(entry, value)</code></li>
+</ul>
+<h3 id="setBytes"><a class="anchor" href="#setBytes"><code>setBytes</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBytes(key: String, v: Array[Byte]): Boolean</code></pre>
+<p>Stores raw bytes (hex-encoded in the file).</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_setv"><code>Fl_Preferences_setv</code></a> → C++ cfltk: <code>return prefs-&gt;set(entry, value, size)</code></li>
+</ul>
+<h3 id="getInt"><a class="anchor" href="#getInt"><code>getInt</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getInt(key: String): Option[Int]</code></pre>
+<p>The value, if the entry exists (and parses).</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_geti"><code>Fl_Preferences_geti</code></a> → C++ cfltk: <code>return prefs-&gt;get(entry, *value, defaultValue)</code></li>
+</ul>
+<h3 id="getInt-2"><a class="anchor" href="#getInt-2"><code>getInt</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getInt(key: String, default: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_geti"><code>Fl_Preferences_geti</code></a> → C++ cfltk: <code>return prefs-&gt;get(entry, *value, defaultValue)</code> <em>(via <code>getInt</code>)</em></li>
+</ul>
+<h3 id="getFloat"><a class="anchor" href="#getFloat"><code>getFloat</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getFloat(key: String): Option[Float]</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_getf"><code>Fl_Preferences_getf</code></a> → C++ cfltk: <code>return prefs-&gt;get(entry, *value, defaultValue)</code></li>
+</ul>
+<h3 id="getFloat-2"><a class="anchor" href="#getFloat-2"><code>getFloat</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getFloat(key: String, default: Float): Float</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_getf"><code>Fl_Preferences_getf</code></a> → C++ cfltk: <code>return prefs-&gt;get(entry, *value, defaultValue)</code> <em>(via <code>getFloat</code>)</em></li>
+</ul>
+<h3 id="getDouble"><a class="anchor" href="#getDouble"><code>getDouble</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getDouble(key: String): Option[Double]</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_getd"><code>Fl_Preferences_getd</code></a> → C++ cfltk: <code>return prefs-&gt;get(entry, *value, defaultValue)</code></li>
+</ul>
+<h3 id="getDouble-2"><a class="anchor" href="#getDouble-2"><code>getDouble</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getDouble(key: String, default: Double): Double</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_getd"><code>Fl_Preferences_getd</code></a> → C++ cfltk: <code>return prefs-&gt;get(entry, *value, defaultValue)</code> <em>(via <code>getDouble</code>)</em></li>
+</ul>
+<h3 id="getString"><a class="anchor" href="#getString"><code>getString</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getString(key: String): Option[String]</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_entry_exists"><code>Fl_Preferences_entry_exists</code></a> → C++ cfltk: <code>return prefs-&gt;entry_exists(key)</code></li>
+<li><a href="../sys/prefs.html#Fl_Preferences_size"><code>Fl_Preferences_size</code></a> → C++ cfltk: <code>return prefs-&gt;size(entry)</code></li>
+<li><a href="../sys/prefs.html#Fl_Preferences_gets"><code>Fl_Preferences_gets</code></a> → C++ cfltk: <code>return prefs-&gt;get(entry, value, defaultValue, maxSize)</code></li>
+</ul>
+<h3 id="getString-2"><a class="anchor" href="#getString-2"><code>getString</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getString(key: String, default: String): String</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_entry_exists"><code>Fl_Preferences_entry_exists</code></a> → C++ cfltk: <code>return prefs-&gt;entry_exists(key)</code> <em>(via <code>getString</code>)</em></li>
+<li><a href="../sys/prefs.html#Fl_Preferences_size"><code>Fl_Preferences_size</code></a> → C++ cfltk: <code>return prefs-&gt;size(entry)</code> <em>(via <code>getString</code>)</em></li>
+<li><a href="../sys/prefs.html#Fl_Preferences_gets"><code>Fl_Preferences_gets</code></a> → C++ cfltk: <code>return prefs-&gt;get(entry, value, defaultValue, maxSize)</code> <em>(via <code>getString</code>)</em></li>
+</ul>
+<h3 id="getBytes"><a class="anchor" href="#getBytes"><code>getBytes</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getBytes(key: String): Option[Array[Byte]]</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_entry_exists"><code>Fl_Preferences_entry_exists</code></a> → C++ cfltk: <code>return prefs-&gt;entry_exists(key)</code></li>
+<li><a href="../sys/prefs.html#Fl_Preferences_size"><code>Fl_Preferences_size</code></a> → C++ cfltk: <code>return prefs-&gt;size(entry)</code></li>
+<li><a href="../sys/prefs.html#Fl_Preferences_getv2"><code>Fl_Preferences_getv2</code></a> → C++ cfltk: <code>return prefs-&gt;get(entry, value, defaultValue, defaultSize, size)</code></li>
+</ul>
+<h3 id="size"><a class="anchor" href="#size"><code>size</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> size(key: String): Int</code></pre>
+<p>Size in bytes of a value.</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_size"><code>Fl_Preferences_size</code></a> → C++ cfltk: <code>return prefs-&gt;size(entry)</code></li>
+</ul>
+<h3 id="close"><a class="anchor" href="#close"><code>close</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> close(): Unit</code></pre>
+<p>Closes this group, or for the root: closes its groups and writes the
+file. Idempotent.</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_delete"><code>Fl_Preferences_delete</code></a> → C++ cfltk: <code>delete self_</code></li>
+</ul>
+<h3 id="isClosed"><a class="anchor" href="#isClosed"><code>isClosed</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isClosed: Boolean</code></pre>
+<h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
+<h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> apply(root: PrefsRoot, vendor: String, application: String): Preferences</code></pre>
+<p>Opens (or starts) <code>vendor</code>/<code>application</code>&#x27;s database under <code>root</code>.</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_new"><code>Fl_Preferences_new</code></a> → C++ <code>new Fl_Preferences</code> — cfltk: <code>return new Fl_Preferences((Fl_Preferences::Root)root, vendor, application)</code></li>
+</ul>
+<h3 id="fromPath"><a class="anchor" href="#fromPath"><code>fromPath</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fromPath(path: String, vendor: String, application: String): Preferences</code></pre>
+<p>A database in folder <code>path</code>: the file is <code>path/application.prefs</code> (<code>vendor</code> is only written into its header).</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_from_path"><code>Fl_Preferences_from_path</code></a> → C++ <code>new Fl_Preferences</code> — cfltk: <code>return new Fl_Preferences(path, vendor, application)</code></li>
+</ul>
+<h3 id="fileAccess"><a class="anchor" href="#fileAccess"><code>fileAccess</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fileAccess: Int</code></pre>
+<p>Which roots may be read/written (FLTK&#x27;s <code>Fl_Preferences::file_access</code>).</p>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_file_access"><code>Fl_Preferences_file_access</code></a> → C++ <code>Fl_Preferences::file_access</code> — cfltk: <code>return Fl_Preferences::file_access()</code></li>
+</ul>
+<h3 id="fileAccess_-eq"><a class="anchor" href="#fileAccess_-eq"><code>fileAccess_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fileAccess_=(flags: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_set_file_access"><code>Fl_Preferences_set_file_access</code></a> → C++ <code>Fl_Preferences::file_access</code> — cfltk: <code>Fl_Preferences::file_access(flags)</code> <em>(via <code>setFileAccess</code>)</em></li>
+</ul>
+<h3 id="setFileAccess"><a class="anchor" href="#setFileAccess"><code>setFileAccess</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFileAccess(flags: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/prefs.html#Fl_Preferences_set_file_access"><code>Fl_Preferences_set_file_access</code></a> → C++ <code>Fl_Preferences::file_access</code> — cfltk: <code>Fl_Preferences::file_access(flags)</code></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="PnmImage.html" title="PnmImage">&larr; PnmImage</a><a class="next" href="Printer.html" title="Printer">Printer &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

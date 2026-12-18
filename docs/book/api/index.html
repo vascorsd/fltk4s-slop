@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type index - scala-native-fltk</title>
+<link rel="stylesheet" href="../book.css">
+</head>
+<body data-root="../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a class="active" href="../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="type-index"><a class="anchor" href="#type-index">Type index</a></h1>
+<p>Every public type of fltk-core (<code>fltk</code>) and fltk-effect (<code>fltk.effect</code>), A to Z.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Type</th><th>Layer</th><th>Kind</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><a href="core/Adjuster.html"><code>Adjuster</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Adjuster</code>.</td></tr>
+<tr><td><a href="enums.html#Align"><code>Align</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Align</code>.</td></tr>
+<tr><td><a href="effect/Align.html"><code>Align</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="enums.html#AnimGifFlags"><code>AnimGifFlags</code></a></td><td>fltk-core</td><td>enum</td><td>Options for <a href="core/AnimGifImage.html"><code>AnimGifImage</code></a> (FLTK&#x27;s <code>Fl_Anim_GIF_Image</code> flags).</td></tr>
+<tr><td><a href="core/AnimGifImage.html"><code>AnimGifImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_Anim_GIF_Image</code>.</td></tr>
+<tr><td><a href="core/App.html"><code>App</code></a></td><td>fltk-core</td><td>object</td><td>The application: FLTK initialisation, the event loop and the GUI thread.</td></tr>
+<tr><td><a href="core/AppExtras.html"><code>AppExtras</code></a></td><td>fltk-core</td><td>trait</td><td>Mixed into <code>object App</code>: everything here is <code>App.xxx</code>.</td></tr>
+<tr><td><a href="enums.html#Attrib"><code>Attrib</code></a></td><td>fltk-core</td><td>enum</td><td>Text attributes of terminal cells (<code>Fl_Terminal::Attrib</code>).</td></tr>
+<tr><td><a href="enums.html#BeepType"><code>BeepType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_BeepType</code>.</td></tr>
+<tr><td><a href="core/BmpImage.html"><code>BmpImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_BMP_Image</code>.</td></tr>
+<tr><td><a href="enums.html#BoxType"><code>BoxType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_BoxType</code>.</td></tr>
+<tr><td><a href="effect/BoxType.html"><code>BoxType</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="core/Browser.html"><code>Browser</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Browser</code>.</td></tr>
+<tr><td><a href="core/BrowserExt.html"><code>BrowserExt</code></a></td><td>fltk-core</td><td>trait</td><td>Line lists (Rust&#x27;s <code>BrowserExt</code>): Browser, HoldBrowser, SelectBrowser, MultiBrowser, FileBrowser.</td></tr>
+<tr><td><a href="enums.html#BrowserScrollbar"><code>BrowserScrollbar</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_BrowserScrollbar</code>.</td></tr>
+<tr><td><a href="enums.html#BrowserType"><code>BrowserType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_BrowserType</code>.</td></tr>
+<tr><td><a href="core/BuffRow.html"><code>BuffRow</code></a></td><td>fltk-core</td><td>class</td><td>A row of terminal cells (a view, valid until the terminal changes).</td></tr>
+<tr><td><a href="core/Button.html"><code>Button</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Button</code>.</td></tr>
+<tr><td><a href="effect/Widget.html"><code>Button</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="core/ButtonExt.html"><code>ButtonExt</code></a></td><td>fltk-core</td><td>trait</td><td>Buttons (Rust&#x27;s <code>ButtonExt</code>): Button, CheckButton, RadioButton, ToggleButton, LightButton, RoundButton, ReturnButton, RepeatButton...</td></tr>
+<tr><td><a href="enums.html#ButtonType"><code>ButtonType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_ButtonType</code>.</td></tr>
+<tr><td><a href="enums.html#CallbackReason"><code>CallbackReason</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK 1.4&#x27;s <code>Fl_Callback_Reason</code> (<code>Enumerations.H</code>); cfltk has no enum for it.</td></tr>
+<tr><td><a href="enums.html#CallbackTrigger"><code>CallbackTrigger</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_CallbackTrigger</code>.</td></tr>
+<tr><td><a href="effect/CallbackTrigger.html"><code>CallbackTrigger</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="core/Channel.html"><code>Channel</code></a></td><td>fltk-core</td><td>class</td><td>A message queue from any thread to the GUI thread (Rust&#x27;s <code>app::channel</code>).</td></tr>
+<tr><td><a href="core/Channel.Receiver.html"><code>Channel.Receiver</code></a></td><td>fltk-core</td><td>class</td><td>The receiving end.</td></tr>
+<tr><td><a href="core/Channel.Sender.html"><code>Channel.Sender</code></a></td><td>fltk-core</td><td>class</td><td>The sending end: thread-safe, can be shared freely.</td></tr>
+<tr><td><a href="enums.html#CharFlags"><code>CharFlags</code></a></td><td>fltk-core</td><td>enum</td><td>Per-cell color flags (<code>Fl_Terminal::CharFlags</code>).</td></tr>
+<tr><td><a href="core/Chart.html"><code>Chart</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Chart</code>.</td></tr>
+<tr><td><a href="enums.html#ChartType"><code>ChartType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_ChartType</code>.</td></tr>
+<tr><td><a href="core/CheckBrowser.html"><code>CheckBrowser</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Check_Browser</code>.</td></tr>
+<tr><td><a href="core/CheckButton.html"><code>CheckButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Check_Button</code>.</td></tr>
+<tr><td><a href="core/Choice.html"><code>Choice</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Choice</code>.</td></tr>
+<tr><td><a href="core/Clock.html"><code>Clock</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Clock</code>.</td></tr>
+<tr><td><a href="enums.html#ClockType"><code>ClockType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_ClockType</code>.</td></tr>
+<tr><td><a href="enums.html#Color"><code>Color</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Color</code>.</td></tr>
+<tr><td><a href="effect/Color.html"><code>Color</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="core/ColorChooser.html"><code>ColorChooser</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Color_Chooser</code>.</td></tr>
+<tr><td><a href="enums.html#ColorDepth"><code>ColorDepth</code></a></td><td>fltk-core</td><td>enum</td><td>Bytes per pixel of raw image data (Rust&#x27;s <code>ColorDepth</code>).</td></tr>
+<tr><td><a href="core/ColorExtras.html"><code>ColorExtras</code></a></td><td>fltk-core</td><td>trait</td><td></td></tr>
+<tr><td><a href="enums.html#ColorMode"><code>ColorMode</code></a></td><td>fltk-core</td><td>enum</td><td>Mode of <a href="core/Dialog.html#colorChooser"><code>Dialog.colorChooser</code></a>&#x27;s value fields.</td></tr>
+<tr><td><a href="core/Counter.html"><code>Counter</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Counter</code>.</td></tr>
+<tr><td><a href="enums.html#CounterType"><code>CounterType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_CounterType</code>.</td></tr>
+<tr><td><a href="enums.html#Cursor"><code>Cursor</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Cursor</code>.</td></tr>
+<tr><td><a href="core/CustomWidget.html"><code>CustomWidget</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Widget</code>.</td></tr>
+<tr><td><a href="enums.html#Damage"><code>Damage</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Damage</code>.</td></tr>
+<tr><td><a href="core/Diagnostics.html"><code>Diagnostics</code></a></td><td>fltk-core</td><td>object</td><td>Sizes of the binding&#x27;s global registries, for leak tests (<code>examples/soak</code>, <code>regress/widget_lifecycle</code>).</td></tr>
+<tr><td><a href="core/Dial.html"><code>Dial</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Dial</code>.</td></tr>
+<tr><td><a href="core/DialLike.html"><code>DialLike</code></a></td><td>fltk-core</td><td>trait</td><td>Dials (FLTK&#x27;s <code>Fl_Dial</code>, <code>Fl_Line_Dial</code>, <code>Fl_Fill_Dial</code>).</td></tr>
+<tr><td><a href="core/Dialog.html"><code>Dialog</code></a></td><td>fltk-core</td><td>object</td><td>Modal dialogs (FLTK&#x27;s <code>fl_ask.H</code>, Rust&#x27;s <code>fltk::dialog</code>).</td></tr>
+<tr><td><a href="enums.html#DialType"><code>DialType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_DialType</code>.</td></tr>
+<tr><td><a href="core/DisplayExt.html"><code>DisplayExt</code></a></td><td>fltk-core</td><td>trait</td><td>Text views (Rust&#x27;s <code>DisplayExt</code>): TextDisplay, TextEditor, SimpleTerminal.</td></tr>
+<tr><td><a href="core/DoubleWindow.html"><code>DoubleWindow</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Double_Window</code>.</td></tr>
+<tr><td><a href="enums.html#DragType"><code>DragType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_DragType</code>.</td></tr>
+<tr><td><a href="core/Draw.html"><code>Draw</code></a></td><td>fltk-core</td><td>object</td><td>FLTK&#x27;s drawing functions (<code>fl_draw.H</code>, Rust&#x27;s <code>fltk::draw</code>).</td></tr>
+<tr><td><a href="effect/Emitter.html"><code>Emitter</code></a></td><td>fltk-effect</td><td>class</td><td>A stream fed by plain callbacks, for the event sources fltk-effect has no stream of its own for: menu items, tree / table / text-buffer callbacks, handle and draw hooks, FLTK timeouts.</td></tr>
+<tr><td><a href="enums.html#Event"><code>Event</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Event</code>.</td></tr>
+<tr><td><a href="effect/Event.html"><code>Event</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="core/EventExtras.html"><code>EventExtras</code></a></td><td>fltk-core</td><td>trait</td><td></td></tr>
+<tr><td><a href="core/EventInfo.html"><code>EventInfo</code></a></td><td>fltk-core</td><td>class</td><td>A snapshot of FLTK&#x27;s current event (see <a href="core/App.html#eventInfo"><code>App.eventInfo</code></a>).</td></tr>
+<tr><td><a href="core/FileBrowser.html"><code>FileBrowser</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_File_Browser</code>.</td></tr>
+<tr><td><a href="core/FileChooser.html"><code>FileChooser</code></a></td><td>fltk-core</td><td>class</td><td>FLTK&#x27;s own file chooser window (<code>Fl_File_Chooser</code>, Rust&#x27;s <code>dialog::FileChooser</code>).</td></tr>
+<tr><td><a href="enums.html#FileChooserType"><code>FileChooserType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_FileChooserType</code>.</td></tr>
+<tr><td><a href="enums.html#FileDialogOptions"><code>FileDialogOptions</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_FileDialogOptions</code>.</td></tr>
+<tr><td><a href="core/FileDialogs.html"><code>FileDialogs</code></a></td><td>fltk-core</td><td>object</td><td>FLTK&#x27;s one-call file dialogs (<code>fl_file_chooser</code>, <code>fl_dir_chooser</code>): modal, nested event loop.</td></tr>
+<tr><td><a href="enums.html#FileDialogType"><code>FileDialogType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_FileDialogType</code>.</td></tr>
+<tr><td><a href="core/FileInput.html"><code>FileInput</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_File_Input</code>.</td></tr>
+<tr><td><a href="enums.html#FileType"><code>FileType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_FileType</code>.</td></tr>
+<tr><td><a href="core/FillDial.html"><code>FillDial</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Fill_Dial</code>.</td></tr>
+<tr><td><a href="core/FillSlider.html"><code>FillSlider</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Fill_Slider</code>.</td></tr>
+<tr><td><a href="core/Flex.html"><code>Flex</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Flex</code>.</td></tr>
+<tr><td><a href="enums.html#FlexType"><code>FlexType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_FlexType</code>.</td></tr>
+<tr><td><a href="core/FloatInput.html"><code>FloatInput</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Float_Input</code>.</td></tr>
+<tr><td><a href="effect/FltkApp.html"><code>FltkApp</code></a></td><td>fltk-effect</td><td>trait</td><td><code>IOApp</code> for FLTK programs.</td></tr>
+<tr><td><a href="effect/FltkApp.Simple.html"><code>FltkApp.Simple</code></a></td><td>fltk-effect</td><td>trait</td><td></td></tr>
+<tr><td><a href="enums.html#Font"><code>Font</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Font</code>.</td></tr>
+<tr><td><a href="effect/Font.html"><code>Font</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="core/FontExtras.html"><code>FontExtras</code></a></td><td>fltk-core</td><td>trait</td><td></td></tr>
+<tr><td><a href="core/Frame.html"><code>Frame</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Box</code>.</td></tr>
+<tr><td><a href="effect/Widget.html"><code>Frame</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="core/GifImage.html"><code>GifImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_GIF_Image</code>.</td></tr>
+<tr><td><a href="core/GlobalState.html"><code>GlobalState</code></a></td><td>fltk-core</td><td>class</td><td>Global data reachable from anywhere by its type (Rust&#x27;s <code>app::GlobalState</code>).</td></tr>
+<tr><td><a href="core/Grid.html"><code>Grid</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Grid</code>.</td></tr>
+<tr><td><a href="enums.html#GridAlign"><code>GridAlign</code></a></td><td>fltk-core</td><td>enum</td><td>Alignment of a widget in a <a href="core/Grid.html"><code>Grid</code></a> cell (FLTK&#x27;s <code>Fl_Grid_Align</code>).</td></tr>
+<tr><td><a href="core/Group.html"><code>Group</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Group</code>.</td></tr>
+<tr><td><a href="core/GroupExt.html"><code>GroupExt</code></a></td><td>fltk-core</td><td>trait</td><td>Widgets containing other widgets (Rust&#x27;s <code>GroupExt</code>): Group, windows, Flex, Grid, Pack, Scroll, Tabs, Tile, Wizard, Table, Terminal...</td></tr>
+<tr><td><a href="effect/Gui.html"><code>Gui</code></a></td><td>fltk-effect</td><td>class</td><td>Capability to use the GUI from cats-effect.</td></tr>
+<tr><td><a href="effect/GuiStoppedException.html"><code>GuiStoppedException</code></a></td><td>fltk-effect</td><td>exception</td><td>Thrown by <a href="effect/Gui.html#exec"><code>Gui.exec</code></a> once FLTK&#x27;s event loop has died (it threw), since nothing would ever run the work.</td></tr>
+<tr><td><a href="core/HelpDialog.html"><code>HelpDialog</code></a></td><td>fltk-core</td><td>class</td><td>FLTK&#x27;s HTML help viewer window (<code>Fl_Help_Dialog</code>), not modal.</td></tr>
+<tr><td><a href="core/HelpView.html"><code>HelpView</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Help_View</code>.</td></tr>
+<tr><td><a href="core/HoldBrowser.html"><code>HoldBrowser</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Hold_Browser</code>.</td></tr>
+<tr><td><a href="core/HorFillSlider.html"><code>HorFillSlider</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Hor_Fill_Slider</code>.</td></tr>
+<tr><td><a href="core/HorNiceSlider.html"><code>HorNiceSlider</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Hor_Nice_Slider</code>.</td></tr>
+<tr><td><a href="core/HorSlider.html"><code>HorSlider</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Hor_Slider</code>.</td></tr>
+<tr><td><a href="core/HorValueSlider.html"><code>HorValueSlider</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Hor_Value_Slider</code>.</td></tr>
+<tr><td><a href="core/IcoImage.html"><code>IcoImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_ICO_Image</code>.</td></tr>
+<tr><td><a href="core/IdleHandle.html"><code>IdleHandle</code></a></td><td>fltk-core</td><td>class</td><td>An idle or check callback from <a href="core/AppExtras.html#addIdle"><code>AppExtras.addIdle</code></a> / <a href="core/AppExtras.html#addCheck"><code>AppExtras.addCheck</code></a>.</td></tr>
+<tr><td><a href="core/IdleHandle.Kind.html"><code>IdleHandle.Kind</code></a></td><td>fltk-core</td><td>class</td><td></td></tr>
+<tr><td><a href="core/Image.html"><code>Image</code></a></td><td>fltk-core</td><td>class</td><td>An FLTK image (Rust&#x27;s <code>ImageExt</code>).</td></tr>
+<tr><td><a href="core/ImageClosedException.html"><code>ImageClosedException</code></a></td><td>fltk-core</td><td>exception</td><td></td></tr>
+<tr><td><a href="core/ImageCompanion.html"><code>ImageCompanion</code></a></td><td>fltk-core</td><td>class</td><td>Companion helper for image types; their loaders live in ImageTypes.scala.</td></tr>
+<tr><td><a href="core/ImageLoadException.html"><code>ImageLoadException</code></a></td><td>fltk-core</td><td>exception</td><td></td></tr>
+<tr><td><a href="core/ImageSurface.html"><code>ImageSurface</code></a></td><td>fltk-core</td><td>class</td><td>Draws into an image instead of the screen (FLTK&#x27;s <code>Fl_Image_Surface</code>).</td></tr>
+<tr><td><a href="core/Input.html"><code>Input</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Input</code>.</td></tr>
+<tr><td><a href="effect/Widget.html"><code>Input</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="core/InputChoice.html"><code>InputChoice</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Input_Choice</code>.</td></tr>
+<tr><td><a href="core/InputExt.html"><code>InputExt</code></a></td><td>fltk-core</td><td>trait</td><td>Text inputs and outputs (Rust&#x27;s <code>InputExt</code>): Input, IntInput, FloatInput, MultilineInput, SecretInput, FileInput, Output, MultilineOutput.</td></tr>
+<tr><td><a href="enums.html#InputType"><code>InputType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_InputType</code>.</td></tr>
+<tr><td><a href="core/IntInput.html"><code>IntInput</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Int_Input</code>.</td></tr>
+<tr><td><a href="core/JpegImage.html"><code>JpegImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_JPEG_Image</code>.</td></tr>
+<tr><td><a href="enums.html#Key"><code>Key</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Key</code>.</td></tr>
+<tr><td><a href="core/KeyExtras.html"><code>KeyExtras</code></a></td><td>fltk-core</td><td>trait</td><td></td></tr>
+<tr><td><a href="core/Labels.html"><code>Labels</code></a></td><td>fltk-core</td><td>object</td><td>Label text helpers.</td></tr>
+<tr><td><a href="enums.html#LabelType"><code>LabelType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_LabelType</code>.</td></tr>
+<tr><td><a href="core/LightButton.html"><code>LightButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Light_Button</code>.</td></tr>
+<tr><td><a href="core/LineDial.html"><code>LineDial</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Line_Dial</code>.</td></tr>
+<tr><td><a href="enums.html#LineStyle"><code>LineStyle</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_LineStyle</code>.</td></tr>
+<tr><td><a href="core/MacAppMenu.html"><code>MacAppMenu</code></a></td><td>fltk-core</td><td>object</td><td>The macOS application menu (FLTK&#x27;s <code>Fl_Mac_App_Menu</code>); no-ops elsewhere.</td></tr>
+<tr><td><a href="core/MenuBar.html"><code>MenuBar</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Menu_Bar</code>.</td></tr>
+<tr><td><a href="core/MenuButton.html"><code>MenuButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Menu_Button</code>.</td></tr>
+<tr><td><a href="enums.html#MenuButtonType"><code>MenuButtonType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_MenuButtonType</code>.</td></tr>
+<tr><td><a href="effect/MenuEntry.html"><code>MenuEntry</code></a></td><td>fltk-effect</td><td>class</td><td>A menu item to add with <code>subscribeItems</code>: picking it emits <code>value</code>.</td></tr>
+<tr><td><a href="core/MenuExt.html"><code>MenuExt</code></a></td><td>fltk-core</td><td>trait</td><td>Menus (Rust&#x27;s <code>MenuExt</code>): MenuBar, MenuButton, Choice, SysMenuBar.</td></tr>
+<tr><td><a href="enums.html#MenuFlag"><code>MenuFlag</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_MenuFlag</code>.</td></tr>
+<tr><td><a href="core/MenuItem.html"><code>MenuItem</code></a></td><td>fltk-core</td><td>class</td><td>An entry of a menu (FLTK&#x27;s <code>Fl_Menu_Item</code>, Rust&#x27;s <code>MenuItem</code>).</td></tr>
+<tr><td><a href="core/MenuWindow.html"><code>MenuWindow</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Menu_Window</code>.</td></tr>
+<tr><td><a href="enums.html#Mode"><code>Mode</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Mode</code>.</td></tr>
+<tr><td><a href="core/MultiBrowser.html"><code>MultiBrowser</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Multi_Browser</code>.</td></tr>
+<tr><td><a href="core/MultilineInput.html"><code>MultilineInput</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Multiline_Input</code>.</td></tr>
+<tr><td><a href="core/MultilineOutput.html"><code>MultilineOutput</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Multiline_Output</code>.</td></tr>
+<tr><td><a href="core/NativeFileChooser.html"><code>NativeFileChooser</code></a></td><td>fltk-core</td><td>class</td><td>The platform&#x27;s file dialog (FLTK&#x27;s <code>Fl_Native_File_Chooser</code>, Rust&#x27;s <code>dialog::NativeFileChooser</code>): GTK/zenity/kdialog, Cocoa or Win32.</td></tr>
+<tr><td><a href="enums.html#NativeFileChooser.Result"><code>NativeFileChooser.Result</code></a></td><td>fltk-core</td><td>enum</td><td></td></tr>
+<tr><td><a href="core/NiceSlider.html"><code>NiceSlider</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Nice_Slider</code>.</td></tr>
+<tr><td><a href="core/NotOnGuiThreadException.html"><code>NotOnGuiThreadException</code></a></td><td>fltk-core</td><td>exception</td><td></td></tr>
+<tr><td><a href="core/Offscreen.html"><code>Offscreen</code></a></td><td>fltk-core</td><td>class</td><td>An offscreen drawing buffer (FLTK&#x27;s <code>Fl_Offscreen</code>, Rust&#x27;s <code>draw::Offscreen</code>): draw into it between <code>begin()</code>/<code>end()</code> (or inside <code>drawing { }</code>), and copy it to a window in a <code>draw</code> hook with <code>copy</code>.</td></tr>
+<tr><td><a href="enums.html#OutFlags"><code>OutFlags</code></a></td><td>fltk-core</td><td>enum</td><td>Output CR/LF translation (<code>Fl_Terminal::OutFlags</code>).</td></tr>
+<tr><td><a href="core/Output.html"><code>Output</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Output</code>.</td></tr>
+<tr><td><a href="enums.html#OutputType"><code>OutputType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_OutputType</code>.</td></tr>
+<tr><td><a href="core/OverlayGroup.html"><code>OverlayGroup</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Overlay_Group</code>.</td></tr>
+<tr><td><a href="core/OverlayWindow.html"><code>OverlayWindow</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Overlay_Window</code>.</td></tr>
+<tr><td><a href="core/Pack.html"><code>Pack</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Pack</code>.</td></tr>
+<tr><td><a href="enums.html#PackType"><code>PackType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_PackType</code>.</td></tr>
+<tr><td><a href="core/PixelBuffer.html"><code>PixelBuffer</code></a></td><td>fltk-core</td><td>class</td><td>Pixel memory owned by C (malloc&#x27;d), for images that draw from it without copying (<a href="core/RgbImage.html#fromBuffer"><code>RgbImage.fromBuffer</code></a>, <a href="core/Draw.html#drawRgba"><code>Draw.drawRgba</code></a>): write pixels, then <code>uncache()</code> the image (if...</td></tr>
+<tr><td><a href="core/Pixmap.html"><code>Pixmap</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_Pixmap</code>.</td></tr>
+<tr><td><a href="core/PlainImage.html"><code>PlainImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_Image</code>.</td></tr>
+<tr><td><a href="core/PlainWindow.html"><code>PlainWindow</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Window</code>.</td></tr>
+<tr><td><a href="core/PngImage.html"><code>PngImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_PNG_Image</code>.</td></tr>
+<tr><td><a href="core/PnmImage.html"><code>PnmImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_PNM_Image</code>.</td></tr>
+<tr><td><a href="enums.html#PositionType"><code>PositionType</code></a></td><td>fltk-core</td><td>enum</td><td>Whether a position is a cursor (between characters) or a character.</td></tr>
+<tr><td><a href="core/Preferences.html"><code>Preferences</code></a></td><td>fltk-core</td><td>class</td><td>A preferences database or one of its groups (FLTK&#x27;s <code>Fl_Preferences</code>, Rust&#x27;s <code>app::Preferences</code>): typed values under string keys, in nested groups, written to a text file.</td></tr>
+<tr><td><a href="enums.html#PrefsRoot"><code>PrefsRoot</code></a></td><td>fltk-core</td><td>enum</td><td>Where a preferences database lives (FLTK&#x27;s <code>Fl_Preferences::Root</code>).</td></tr>
+<tr><td><a href="core/Printer.html"><code>Printer</code></a></td><td>fltk-core</td><td>class</td><td>Prints widgets (FLTK&#x27;s <code>Fl_Printer</code>, Rust&#x27;s <code>printer::Printer</code>): while a page is open, drawing (and <code>printWidget</code>) goes to the printer.</td></tr>
+<tr><td><a href="core/PrinterException.html"><code>PrinterException</code></a></td><td>fltk-core</td><td>exception</td><td></td></tr>
+<tr><td><a href="core/Progress.html"><code>Progress</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Progress</code>.</td></tr>
+<tr><td><a href="core/RadioButton.html"><code>RadioButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Radio_Button</code>.</td></tr>
+<tr><td><a href="core/RadioLightButton.html"><code>RadioLightButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Radio_Light_Button</code>.</td></tr>
+<tr><td><a href="core/RadioRoundButton.html"><code>RadioRoundButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Radio_Round_Button</code>.</td></tr>
+<tr><td><a href="enums.html#RedrawStyle"><code>RedrawStyle</code></a></td><td>fltk-core</td><td>enum</td><td><code>Fl_Terminal::RedrawStyle</code>.</td></tr>
+<tr><td><a href="core/Region.html"><code>Region</code></a></td><td>fltk-core</td><td>class</td><td>A platform clip region (FLTK&#x27;s <code>Fl_Region</code>), from <a href="core/Draw.html#clipRegion"><code>Draw.clipRegion</code></a>.</td></tr>
+<tr><td><a href="core/RepeatButton.html"><code>RepeatButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Repeat_Button</code>.</td></tr>
+<tr><td><a href="core/ReturnButton.html"><code>ReturnButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Return_Button</code>.</td></tr>
+<tr><td><a href="core/RgbImage.html"><code>RgbImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_RGB_Image</code>.</td></tr>
+<tr><td><a href="enums.html#RgbScaling"><code>RgbScaling</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_RgbScaling</code>.</td></tr>
+<tr><td><a href="core/Roller.html"><code>Roller</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Roller</code>.</td></tr>
+<tr><td><a href="core/RoundButton.html"><code>RoundButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Round_Button</code>.</td></tr>
+<tr><td><a href="enums.html#Scheme"><code>Scheme</code></a></td><td>fltk-core</td><td>enum</td><td></td></tr>
+<tr><td><a href="core/Screen.html"><code>Screen</code></a></td><td>fltk-core</td><td>object</td><td>Monitors.</td></tr>
+<tr><td><a href="core/ScreenExtras.html"><code>ScreenExtras</code></a></td><td>fltk-core</td><td>trait</td><td>Mixed into <code>object Screen</code>.</td></tr>
+<tr><td><a href="core/ScreenInfo.html"><code>ScreenInfo</code></a></td><td>fltk-core</td><td>class</td><td>Information about one screen (Rust&#x27;s <code>app::Screen</code>).</td></tr>
+<tr><td><a href="core/Scroll.html"><code>Scroll</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Scroll</code>.</td></tr>
+<tr><td><a href="core/Scrollbar.html"><code>Scrollbar</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Scrollbar</code>.</td></tr>
+<tr><td><a href="enums.html#ScrollbarStyle"><code>ScrollbarStyle</code></a></td><td>fltk-core</td><td>enum</td><td><code>Fl_Terminal::ScrollbarStyle</code>.</td></tr>
+<tr><td><a href="enums.html#ScrollbarType"><code>ScrollbarType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_ScrollbarType</code>.</td></tr>
+<tr><td><a href="enums.html#ScrollType"><code>ScrollType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_ScrollType</code>.</td></tr>
+<tr><td><a href="core/SecretInput.html"><code>SecretInput</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Secret_Input</code>.</td></tr>
+<tr><td><a href="core/SelectBrowser.html"><code>SelectBrowser</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Select_Browser</code>.</td></tr>
+<tr><td><a href="core/SharedImage.html"><code>SharedImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_Shared_Image</code>.</td></tr>
+<tr><td><a href="enums.html#Shortcut"><code>Shortcut</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Shortcut</code>.</td></tr>
+<tr><td><a href="core/ShortcutButton.html"><code>ShortcutButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Shortcut_Button</code>.</td></tr>
+<tr><td><a href="core/ShortcutExtras.html"><code>ShortcutExtras</code></a></td><td>fltk-core</td><td>trait</td><td></td></tr>
+<tr><td><a href="core/SimpleCounter.html"><code>SimpleCounter</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Simple_Counter</code>.</td></tr>
+<tr><td><a href="core/SimpleTerminal.html"><code>SimpleTerminal</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Simple_Terminal</code>.</td></tr>
+<tr><td><a href="core/SingleWindow.html"><code>SingleWindow</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Single_Window</code>.</td></tr>
+<tr><td><a href="core/Slider.html"><code>Slider</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Slider</code>.</td></tr>
+<tr><td><a href="core/SliderLike.html"><code>SliderLike</code></a></td><td>fltk-core</td><td>trait</td><td>Sliders and scrollbars (FLTK&#x27;s <code>Fl_Slider</code> and subclasses).</td></tr>
+<tr><td><a href="enums.html#SliderType"><code>SliderType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_SliderType</code>.</td></tr>
+<tr><td><a href="core/Spinner.html"><code>Spinner</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Spinner</code>.</td></tr>
+<tr><td><a href="core/StaleMenuItemException.html"><code>StaleMenuItemException</code></a></td><td>fltk-core</td><td>exception</td><td></td></tr>
+<tr><td><a href="core/StyleTableEntry.html"><code>StyleTableEntry</code></a></td><td>fltk-core</td><td>class</td><td>One style of <a href="core/DisplayExt.html#setHighlightData"><code>DisplayExt.setHighlightData</code></a> (Rust&#x27;s <code>StyleTableEntry</code> and <code>StyleTableEntryExt</code> in one).</td></tr>
+<tr><td><a href="core/SurfaceDevice.html"><code>SurfaceDevice</code></a></td><td>fltk-core</td><td>trait</td><td>Something FLTK can draw to (Rust&#x27;s <code>SurfaceDevice</code>): the screen, an <a href="core/ImageSurface.html"><code>ImageSurface</code></a>, an <a href="core/SvgFileSurface.html"><code>SvgFileSurface</code></a> or a printer.</td></tr>
+<tr><td><a href="core/SvgFileSurface.html"><code>SvgFileSurface</code></a></td><td>fltk-core</td><td>class</td><td>Draws into an SVG file (FLTK&#x27;s <code>Fl_SVG_File_Surface</code>).</td></tr>
+<tr><td><a href="core/SvgImage.html"><code>SvgImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_SVG_Image</code>.</td></tr>
+<tr><td><a href="core/SysMenuBar.html"><code>SysMenuBar</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Sys_Menu_Bar</code>.</td></tr>
+<tr><td><a href="core/Table.html"><code>Table</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Table</code>.</td></tr>
+<tr><td><a href="enums.html#TableContext"><code>TableContext</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TableContext</code>.</td></tr>
+<tr><td><a href="core/TableExt.html"><code>TableExt</code></a></td><td>fltk-core</td><td>trait</td><td>Cell grids (Rust&#x27;s <code>TableExt</code>): Table, TableRow.</td></tr>
+<tr><td><a href="enums.html#TableResizeFlag"><code>TableResizeFlag</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_Table_ResizeFlag</code>.</td></tr>
+<tr><td><a href="core/TableRow.html"><code>TableRow</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Table_Row</code>.</td></tr>
+<tr><td><a href="enums.html#TableRowSelectFlag"><code>TableRowSelectFlag</code></a></td><td>fltk-core</td><td>enum</td><td>The <code>flag</code> of <code>Fl_Table_Row::select_row</code>: 0 deselect, 1 select, 2 toggle.</td></tr>
+<tr><td><a href="enums.html#TableRowSelectMode"><code>TableRowSelectMode</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TableRowSelectMode</code>.</td></tr>
+<tr><td><a href="core/Tabs.html"><code>Tabs</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Tabs</code>.</td></tr>
+<tr><td><a href="enums.html#TabsOverflow"><code>TabsOverflow</code></a></td><td>fltk-core</td><td>enum</td><td>What Tabs do when the tabs don&#x27;t fit (FLTK&#x27;s <code>Fl_Tabs::OVERFLOW_*</code>).</td></tr>
+<tr><td><a href="core/Terminal.html"><code>Terminal</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Terminal</code>.</td></tr>
+<tr><td><a href="enums.html#TextAttr"><code>TextAttr</code></a></td><td>fltk-core</td><td>enum</td><td>Extra decoration of a style (<code>Fl_Text_Display::ATTR_*</code>).</td></tr>
+<tr><td><a href="core/TextBuffer.html"><code>TextBuffer</code></a></td><td>fltk-core</td><td>class</td><td>FLTK&#x27;s <code>Fl_Text_Buffer</code> (Rust&#x27;s <code>TextBuffer</code>): the text shown and edited by TextDisplay/TextEditor.</td></tr>
+<tr><td><a href="core/TextBuffer.Registration.html"><code>TextBuffer.Registration</code></a></td><td>fltk-core</td><td>class</td><td>Callback handles from <a href="core/TextBuffer.html#addModifyCallback"><code>TextBuffer.addModifyCallback</code></a> and co.</td></tr>
+<tr><td><a href="core/TextBufferClosedException.html"><code>TextBufferClosedException</code></a></td><td>fltk-core</td><td>exception</td><td></td></tr>
+<tr><td><a href="enums.html#TextCursor"><code>TextCursor</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TextCursor</code>.</td></tr>
+<tr><td><a href="core/TextDisplay.html"><code>TextDisplay</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Text_Display</code>.</td></tr>
+<tr><td><a href="core/TextEditor.html"><code>TextEditor</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Text_Editor</code>.</td></tr>
+<tr><td><a href="core/Tile.html"><code>Tile</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Tile</code>.</td></tr>
+<tr><td><a href="core/TiledImage.html"><code>TiledImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_Tiled_Image</code>.</td></tr>
+<tr><td><a href="core/Timeout.html"><code>Timeout</code></a></td><td>fltk-core</td><td>class</td><td>A timer from <a href="core/App.html#addTimeout"><code>App.addTimeout</code></a>.</td></tr>
+<tr><td><a href="core/ToggleButton.html"><code>ToggleButton</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Toggle_Button</code>.</td></tr>
+<tr><td><a href="core/Toggles.html"><code>Toggles</code></a></td><td>fltk-core</td><td>trait</td><td>Rust&#x27;s <code>toggle(on)</code> / <code>is_toggled</code> for two-state buttons (FLTK&#x27;s <code>value</code>).</td></tr>
+<tr><td><a href="core/Tooltip.html"><code>Tooltip</code></a></td><td>fltk-core</td><td>object</td><td>FLTK&#x27;s global tooltip settings (<code>Fl_Tooltip</code>).</td></tr>
+<tr><td><a href="core/Tree.html"><code>Tree</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Tree</code>.</td></tr>
+<tr><td><a href="enums.html#TreeConnectorStyle"><code>TreeConnectorStyle</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TreeConnectorStyle</code>.</td></tr>
+<tr><td><a href="core/TreeItem.html"><code>TreeItem</code></a></td><td>fltk-core</td><td>class</td><td>An item of a <a href="core/Tree.html"><code>Tree</code></a> (FLTK&#x27;s <code>Fl_Tree_Item</code>).</td></tr>
+<tr><td><a href="core/TreeItemDeletedException.html"><code>TreeItemDeletedException</code></a></td><td>fltk-core</td><td>exception</td><td></td></tr>
+<tr><td><a href="enums.html#TreeItemDrawMode"><code>TreeItemDrawMode</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TreeItemDrawMode</code>.</td></tr>
+<tr><td><a href="enums.html#TreeItemReselectMode"><code>TreeItemReselectMode</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TreeItemReselectMode</code>.</td></tr>
+<tr><td><a href="enums.html#TreeItemSelect"><code>TreeItemSelect</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TreeItemSelect</code>.</td></tr>
+<tr><td><a href="enums.html#TreeReason"><code>TreeReason</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TreeReason</code>.</td></tr>
+<tr><td><a href="enums.html#TreeSelect"><code>TreeSelect</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TreeSelect</code>.</td></tr>
+<tr><td><a href="enums.html#TreeSort"><code>TreeSort</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_TreeSort</code>.</td></tr>
+<tr><td><a href="core/Utf8Char.html"><code>Utf8Char</code></a></td><td>fltk-core</td><td>class</td><td>A character cell of a Terminal (FLTK&#x27;s <code>Fl_Terminal::Utf8Char</code>): a view into the terminal&#x27;s ring buffer, valid until the terminal changes.</td></tr>
+<tr><td><a href="core/Utils.html"><code>Utils</code></a></td><td>fltk-core</td><td>object</td><td>Small helpers from Rust&#x27;s <code>fltk::utils</code> (pure functions, any thread).</td></tr>
+<tr><td><a href="core/ValuatorExt.html"><code>ValuatorExt</code></a></td><td>fltk-core</td><td>trait</td><td>Number pickers (Rust&#x27;s <code>ValuatorExt</code>): sliders, dials, counters, rollers, scrollbars, value inputs/outputs, adjusters.</td></tr>
+<tr><td><a href="core/ValueInput.html"><code>ValueInput</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Value_Input</code>.</td></tr>
+<tr><td><a href="core/ValueOutput.html"><code>ValueOutput</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Value_Output</code>.</td></tr>
+<tr><td><a href="core/ValueSlider.html"><code>ValueSlider</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Value_Slider</code>.</td></tr>
+<tr><td><a href="core/ValueTextLike.html"><code>ValueTextLike</code></a></td><td>fltk-core</td><td>trait</td><td>Value sliders, value inputs and value outputs: they show their value as text.</td></tr>
+<tr><td><a href="core/Widget.html"><code>Widget</code></a></td><td>fltk-core</td><td>class</td><td>A safe handle to a C++ FLTK widget: the Scala version of the Rust fltk crate&#x27;s <code>WidgetExt</code>.</td></tr>
+<tr><td><a href="effect/Widget.html"><code>Widget</code></a></td><td>fltk-effect</td><td>class</td><td>Any <code>fltk</code> core widget <code>W</code>, for cats-effect code: every operation is an <code>IO</code>, every event source is an fs2 <code>Stream</code>.</td></tr>
+<tr><td><a href="core/WidgetCompanion.html"><code>WidgetCompanion</code></a></td><td>fltk-core</td><td>class</td><td>Companion helper for concrete widget types: <code>Button(x, y, w, h, &quot;label&quot;)</code> and <code>Button()</code> (zero-sized, for the builder helpers), like Rust&#x27;s <code>Button::new</code> and <code>Button::default</code>.</td></tr>
+<tr><td><a href="core/WidgetDeletedException.html"><code>WidgetDeletedException</code></a></td><td>fltk-core</td><td>exception</td><td></td></tr>
+<tr><td><a href="core/WidgetWrapper.html"><code>WidgetWrapper</code></a></td><td>fltk-core</td><td>trait</td><td>Custom widgets, the Rust way (<code>widget_extends!</code>): FLTK classes can&#x27;t be subclassed from Scala, so a custom widget is a plain class that <em>wraps</em> a widget (a <a href="core/CustomWidget.html"><code>CustomWidget</code></a> for a blank one, a...</td></tr>
+<tr><td><a href="core/DoubleWindow.html"><code>Window</code></a></td><td>fltk-core</td><td>type alias</td><td>A double-buffered window, like Rust&#x27;s <code>window::Window</code>.</td></tr>
+<tr><td><a href="effect/Widget.html"><code>Window</code></a></td><td>fltk-effect</td><td>type alias</td><td></td></tr>
+<tr><td><a href="core/WindowCompanion.html"><code>WindowCompanion</code></a></td><td>fltk-core</td><td>class</td><td>Window constructors: <code>X(x, y, w, h, title)</code>, <code>X(w, h, title)</code> (placed by the OS) and <code>X()</code> (zero-sized and placed by the OS, for the builder helpers), like Rust&#x27;s <code>new</code> and <code>default</code>.</td></tr>
+<tr><td><a href="core/WindowExt.html"><code>WindowExt</code></a></td><td>fltk-core</td><td>trait</td><td>Top-level (or sub-) windows (Rust&#x27;s <code>WindowExt</code>).</td></tr>
+<tr><td><a href="enums.html#WindowMenuStyle"><code>WindowMenuStyle</code></a></td><td>fltk-core</td><td>enum</td><td><code>Fl_Sys_Menu_Bar::window_menu_style_enum</code> (macOS).</td></tr>
+<tr><td><a href="core/Windows.html"><code>Windows</code></a></td><td>fltk-core</td><td>object</td><td></td></tr>
+<tr><td><a href="enums.html#WindowType"><code>WindowType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_WindowType</code>.</td></tr>
+<tr><td><a href="core/Wizard.html"><code>Wizard</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Wizard</code>.</td></tr>
+<tr><td><a href="enums.html#WrapMode"><code>WrapMode</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_WrapMode</code>.</td></tr>
+<tr><td><a href="core/XbmImage.html"><code>XbmImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_XBM_Image</code>.</td></tr>
+<tr><td><a href="core/XpmImage.html"><code>XpmImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_XPM_Image</code>.</td></tr>
+<tr><td><a href="enums.html#XtermColor"><code>XtermColor</code></a></td><td>fltk-core</td><td>enum</td><td>The 8 xterm colors (indexes for <code>setTextFgColorXterm</code>), and the colors Fl_Terminal uses for them (Rust&#x27;s <code>Color::Xterm*</code>).</td></tr>
+</tbody></table></div>
+
+<nav class="pager"><a class="prev" href="../api-guide.html" title="How to read the reference">&larr; How to read the reference</a><a class="next" href="core/index.html" title="fltk-core">fltk-core &rarr;</a></nav>
+</main>
+</div>
+<script src="../search-index.js"></script>
+<script src="../book.js"></script>
+</body>
+</html>

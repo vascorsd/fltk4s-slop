@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ownership and deletion - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a class="active" href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="ownership-and-deletion"><a class="anchor" href="#ownership-and-deletion">Ownership and deletion</a></h1>
+<p>FLTK is a C++ library with its own ownership rules, and Scala has a garbage collector. This chapter
+explains who owns what, when C++ objects are deleted, and what a Scala handle does once its object
+is gone. The rules follow Rust&#x27;s fltk-rs, which faces the same problem.</p>
+<h2 id="the-short-version"><a class="anchor" href="#the-short-version">The short version</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Object</th><th>Owner</th><th>Freed when</th><th>Scala handle after that</th></tr></thead>
+<tbody>
+<tr><td>A widget inside a group</td><td>its parent group</td><td>the parent is deleted, <code>clear()</code>ed, or you call <code>delete()</code></td><td><code>isDeleted</code> is true, any use throws <code>WidgetDeletedException</code></td></tr>
+<tr><td>A window or other widget with no parent</td><td>you</td><td>you call <code>delete()</code> (or the process ends)</td><td>same</td></tr>
+<tr><td>An image you created</td><td>you</td><td>you call <code>close()</code></td><td><code>isClosed</code> is true, any use throws <code>ImageClosedException</code></td></tr>
+<tr><td>An image you got from FLTK (<code>widget.image</code>)</td><td>the widget</td><td>the widget drops or replaces it</td><td>borrowed: <code>close()</code> does nothing</td></tr>
+<tr><td>A <code>TextBuffer</code> you created</td><td>you</td><td>you call <code>close()</code>, once no display uses it</td><td>throws <code>TextBufferClosedException</code></td></tr>
+<tr><td>A tree item</td><td>its <code>Tree</code></td><td>it&#x27;s removed or the tree is cleared</td><td><code>isDeleted</code> is true, use throws <code>TreeItemDeletedException</code></td></tr>
+<tr><td><code>Offscreen</code>, <code>ImageSurface</code>, <code>PixelBuffer</code>, <code>Preferences</code>, file choosers</td><td>you</td><td>you call <code>close()</code></td><td>throws</td></tr>
+</tbody></table></div>
+<p>The garbage collector never frees a C++ object. Dropping the last Scala reference to a widget
+doesn&#x27;t delete it, and keeping a reference doesn&#x27;t keep it alive.</p>
+<h2 id="widgets-belong-to-their-parent-group"><a class="anchor" href="#widgets-belong-to-their-parent-group">Widgets belong to their parent group</a></h2>
+<p>FLTK&#x27;s rule: a widget belongs to the group it was added to, and deleting a group deletes all its
+children. A new widget is added to the <em>current group</em>. Creating a group or window makes it the
+current group until you call <code>end()</code>:</p>
+<pre><code class="language-scala"><span class="k">val</span> win = Window(100, 100, 400, 300, <span class="s">&quot;Hi&quot;</span>)
+<span class="k">val</span> btn = Button(160, 210, 80, 40, <span class="s">&quot;Click&quot;</span>) <span class="c">// added to win</span>
+win.end()
+win.show()</code></pre>
+<p>This is the example from <a href="api/core/GroupExt.html"><code>GroupExt</code></a>&#x27;s documentation in
+<a href="../../modules/fltk-core/src/main/scala/fltk/Group.scala">Group.scala</a>. Other ways to set the parent:</p>
+<ul>
+<li><a href="api/core/GroupExt.html#add"><code>GroupExt.add</code></a> moves a widget into a group, out of its previous one.</li>
+<li><a href="api/core/GroupExt.html#remove"><code>GroupExt.remove</code></a> takes it out without deleting it. It then has no parent,
+so nobody frees it but you.</li>
+<li><a href="api/core/GroupExt.html#within"><code>GroupExt.within</code></a> runs a block with the group as the current group and
+<code>end()</code>s it.</li>
+<li><a href="api/core/Group.html#unparented"><code>Group.unparented</code></a> runs a block with no current group.</li>
+<li><code>Window(w, h, title)</code> (without a position) always makes a top-level window, even if a group is
+current. <code>Window(x, y, w, h, title)</code> joins the current group, which is how subwindows are made
+(see <a href="gotchas.html#a-window-created-inside-another-windows-group">Gotchas</a>).</li>
+</ul>
+<p><a href="api/core/GroupExt.html#clear"><code>GroupExt.clear</code></a> deletes all children.</p>
+<h2 id="deleting-widgets"><a class="anchor" href="#deleting-widgets">Deleting widgets</a></h2>
+<p><a href="api/core/Widget.html#delete"><code>Widget.delete</code></a> removes the widget from its parent and deletes the C++ object
+and its children. The handle is dead at once: <code>isDeleted</code> is true and every later call throws
+<code>WidgetDeletedException</code> instead of touching freed memory.</p>
+<p>Inside a callback (any FLTK callback, including timers and <code>handle</code>/<code>draw</code> hooks), the C++ deletion is
+<em>deferred</em>: it goes through FLTK&#x27;s <code>Fl::delete_widget</code>, which deletes the widget the next time the event
+loop runs. Deleting it immediately would free the widget whose callback is running. Two consequences:</p>
+<ul>
+<li><p>A widget can delete itself from its own callback. The regression test does exactly that:</p>
+<pre><code class="language-scala"><span class="k">val</span> self = Button(10, 160, 80, 30, <span class="s">&quot;bye&quot;</span>)
+win.end()
+self.setCallback(b =&gt; b.delete())
+self.doCallback()
+expect(self.isDeleted, <span class="s">&quot;self-deleting button not marked deleted&quot;</span>)</code></pre>
+<p>(<a href="../../examples/upstream/src/main/scala/regress/WidgetLifecycle.scala">WidgetLifecycle.scala</a>)</p></li>
+<li><p>Resources shared with the deleted widget are still in use until the loop runs. A <code>TextBuffer</code>
+shown by an editor inside a window you just deleted can&#x27;t be closed yet. Detach it first
+(<code>editor.setBuffer(None)</code>), then delete, then close
+(<a href="findings.html#87-delete-inside-a-callback-is-deferred-so-shared-resources-cant-be-released-right-away-binding-pitfall">Findings 8.7</a>).</p></li>
+</ul>
+<p>The deferred deletion runs at the next <code>Fl::wait</code>, <code>Fl::check</code>, <code>Fl::flush</code> or modal dialog, even one
+later in the same callback. Delete after any dialog in that callback, not before
+(<a href="examples.html#regress-delete-then-nested-loop"><code>regress/delete_then_nested_loop</code></a>).</p>
+<h2 id="how-handles-learn-that-their-widget-is-gone"><a class="anchor" href="#how-handles-learn-that-their-widget-is-gone">How handles learn that their widget is gone</a></h2>
+<p>There are two kinds of widget handles. <a href="api/core/Widget.html#isDerived"><code>Widget.isDerived</code></a> tells them apart.</p>
+<p><strong>Widgets created from Scala</strong> (<code>Button(...)</code>, <code>Window(...)</code>) are cfltk <code>Widget_Derived&lt;T&gt;</code> objects.
+When the handle is made, the library installs cfltk&#x27;s deletion callback on the widget. It runs in the
+C++ destructor, whoever deletes the widget: you, its parent, <code>clear()</code>, or FLTK. It marks the handle
+dead, drops the closures registered for it (callback, <code>handle</code>, <code>draw</code> and resize hooks), and runs
+the listeners you added with <a href="api/core/Widget.html#onDelete"><code>Widget.onDelete</code></a>. Only these widgets accept the
+<code>handle</code>, <code>draw</code> and <code>resizeCallback</code> hooks.</p>
+<p><strong>Widgets FLTK created itself</strong>: a scroll&#x27;s scrollbars, the parts of an <code>InputChoice</code>, a dialog&#x27;s
+buttons. You reach them through <code>parent</code>, <code>children</code>, <code>child(i)</code> or
+<a href="api/core/Widget.html#fromRaw"><code>Widget.fromRaw</code></a>. They are wrapped as their real C++ class (found with
+<code>dynamic_cast</code>) and watched with FLTK&#x27;s <code>Fl_Widget_Tracker</code>, a weak pointer, because no callback tells
+anyone when they go. Their deletion is noticed the next time the handle is used. Installing a hook on
+one throws <code>UnsupportedOperationException</code>: cfltk&#x27;s hook setters assume their own subclass and would
+corrupt memory (<a href="findings.html#82-cfltk-hooks-on-fltk-created-widgets-corrupt-memory-cfltk-design">Findings 8.2</a>).</p>
+<p>Handles are canonical: there is one Scala object per C++ widget, so <code>child(0)</code>, <code>parent</code> and a
+callback&#x27;s argument are the same object you created (<code>eq</code>), and <code>==</code> compares the C++ pointer.</p>
+<p><code>onDelete</code> is the place to free things tied to a widget&#x27;s life. From
+<a href="../../examples/upstream/src/main/scala/rs/RoundedImages.scala">RoundedImages.scala</a>:</p>
+<pre><code class="language-scala"><span class="k">val</span> widget: Frame = Frame(0, 0, radius * 2, radius * 2)
+widget.box = BoxType.FlatBox
+widget.onDelete(() =&gt; image.close())</code></pre>
+<h2 id="images-buffers-and-other-closeable-objects"><a class="anchor" href="#images-buffers-and-other-closeable-objects">Images, buffers and other closeable objects</a></h2>
+<p>Objects that aren&#x27;t widgets have no parent, so nothing frees them for you. Call <code>close()</code>. Images,
+<code>TextBuffer</code>, <code>PixelBuffer</code>, <code>Offscreen</code>, surfaces, <code>Printer</code> and the file choosers are
+<code>AutoCloseable</code>, so <code>scala.util.Using</code> works with them (<code>Preferences</code> has <code>close()</code> but isn&#x27;t). From
+<a href="../../examples/upstream/src/main/scala/rs/Animations.scala">Animations.scala</a>:</p>
+<pre><code class="language-scala">Using.resource(Pixmap(Pxm)) { pxm =&gt;
+  pxm.scale(200, 200, proportional = true, canExpand = true)
+  frame.image = Some(pxm) <span class="c">// a copy</span>
+}</code></pre>
+<p>Setting an image on a widget gives FLTK a <em>copy</em>, so closing yours afterwards is fine. An image read
+back from a widget (<code>widget.image</code>) is <em>borrowed</em>: the widget owns it and closing it does nothing. See
+<a href="concepts-images.html">Images and pixel buffers</a>.</p>
+<p>A <a href="api/core/TextBuffer.html"><code>TextBuffer</code></a> is used by the displays it is attached to, even in their
+destructors, so <code>close()</code> throws while any display still uses it
+(<a href="examples.html#regress-close-attached-buffer"><code>regress/close_attached_buffer</code></a>).</p>
+<p>In <code>fltk-effect</code>, <code>gui.owned(create)</code> makes any such object a <code>Resource</code> that is closed on the GUI
+thread. See <a href="concepts-fp-rules.html">Rules of the fp layer</a>.</p>
+<h2 id="finding-leaks"><a class="anchor" href="#finding-leaks">Finding leaks</a></h2>
+<p>The library keeps every callback in Scala-side registries keyed by integers or C++ pointers, never by
+pointers into the Scala heap. Two counters let tests check that the registries shrink back:</p>
+<ul>
+<li><a href="api/core/Widget.html#liveCount"><code>Widget.liveCount</code></a>: widgets created from Scala whose C++ object still
+exists.</li>
+<li><a href="api/core/App.html#pendingTimeouts"><code>App.pendingTimeouts</code></a>: timers that are armed.</li>
+<li><a href="api/core/Diagnostics.html#counts"><code>Diagnostics.counts</code></a>: the size of every registry (widgets, timers, idle
+callbacks, menu callbacks, text buffers, key bindings, file chooser callbacks), and
+<code>Diagnostics.grown(baseline)</code> for the ones that grew.</li>
+</ul>
+<p><a href="examples.html#regress-widget-lifecycle"><code>regress/widget_lifecycle</code></a> deletes a group of 23
+widgets with callbacks and checks that <code>Widget.liveCount</code> is back to its baseline. <code>examples/soak</code>
+does the same for five minutes, with every registry.</p>
+<h2 id="why-it-works-this-way"><a class="anchor" href="#why-it-works-this-way">Why it works this way</a></h2>
+<ul>
+<li>C never holds a reference into the Scala heap. Each callback receives the C++ widget pointer, and
+the library looks the handle up in a registry. Timers, menu items, browser lines, awake callbacks
+and symbols use integer ids, so an unknown id does nothing.</li>
+<li>The deletion callback frees a widget&#x27;s registrations whoever deletes it. Without it, widgets
+deleted by their parent would leak their closures, which happened in go-fltk and fltk-rs
+(<a href="findings.html#81-widgets-deleted-by-their-parent-binding-pitfall-high">Findings 8.1</a>).</li>
+<li>The design and its history are in the <a href="journal.html">Journal</a>.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="tutorial-fp.html" title="The fp layer: IO, Resource, Stream">&larr; The fp layer: IO, Resource, Stream</a><a class="next" href="concepts-threading.html" title="Threads and the event loop">Threads and the event loop &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fltk.sys.valuator - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a class="active" href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/sys/valuator.html">fltk.sys.valuator</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="fltksysvaluator"><a class="anchor" href="#fltksysvaluator"><code>fltk.sys.valuator</code></a></h1>
+<p>Generated from cfltk&#x27;s <code>cfltk/cfl_valuator.h</code> · source: <a href="../../../../modules/fltk-sys/src/main/scala/fltk/sys/valuator.scala"><code>valuator.scala</code></a> · 1856 functions</p>
+<h2 id="types-made-by-family-macros"><a class="anchor" href="#types-made-by-family-macros">Types made by family macros</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>cfltk type</th><th>Families</th></tr></thead>
+<tbody>
+<tr><td><code>Fl_Adjuster</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Counter</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Dial</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Fill_Dial</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Fill_Slider</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Hor_Fill_Slider</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Hor_Nice_Slider</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Hor_Slider</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Hor_Value_Slider</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Line_Dial</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Nice_Slider</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Roller</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Scrollbar</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Simple_Counter</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Slider</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Value_Input</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Value_Output</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Value_Slider</code></td><td><a href="families.html#VALUATOR_DEFINE"><code>VALUATOR_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+</tbody></table></div>
+<h2 id="functions"><a class="anchor" href="#functions">Functions</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Scala signature</th><th>FLTK C++ (from cfltk&#x27;s body)</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Fl_Slider_slider_size"></span><code>Fl_Slider_slider_size</code></td><td><code>(self: Ptr[Fl_Slider]): CFloat</code></td><td><code>Fl_Slider::slider_size</code> — <code>self-&gt;slider_size()</code></td><td><a href="../core/SliderLike.html#sliderSize"><code>SliderLike.sliderSize</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Slider_set_slider_size"></span><code>Fl_Slider_set_slider_size</code></td><td><code>(self: Ptr[Fl_Slider], v: CFloat): Unit</code></td><td><code>Fl_Slider::slider_size</code> — <code>self-&gt;slider_size((double)v)</code></td><td><a href="../core/SliderLike.html#sliderSize_-eq"><code>SliderLike.sliderSize_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Slider_slider_box"></span><code>Fl_Slider_slider_box</code></td><td><code>(self: Ptr[Fl_Slider]): CInt</code></td><td><code>Fl_Slider::slider</code> — <code>(int)self-&gt;slider()</code></td><td><a href="../core/SliderLike.html#sliderBox"><code>SliderLike.sliderBox</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Slider_set_slider_box"></span><code>Fl_Slider_set_slider_box</code></td><td><code>(self: Ptr[Fl_Slider], c: CInt): Unit</code></td><td><code>Fl_Slider::slider</code> — <code>self-&gt;slider((Fl_Boxtype)c)</code></td><td><a href="../core/SliderLike.html#sliderBox_-eq"><code>SliderLike.sliderBox_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Slider_scroll_value"></span><code>Fl_Slider_scroll_value</code></td><td><code>(self: Ptr[Fl_Slider], pos: CInt, windowSize: CInt, first_line: CInt, total_lines: CInt): CInt</code></td><td><code>Fl_Slider::scrollvalue</code> — <code>self-&gt;scrollvalue(pos, windowSize, first_line, total_lines)</code></td><td><a href="../core/SliderLike.html#scrollValue"><code>SliderLike.scrollValue</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Dial_angle1"></span><code>Fl_Dial_angle1</code></td><td><code>(self: Ptr[Fl_Dial]): CShort</code></td><td><code>Fl_Dial::angle1</code> — <code>self-&gt;angle1()</code></td><td><a href="../core/DialLike.html#angles"><code>DialLike.angles</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Dial_angle2"></span><code>Fl_Dial_angle2</code></td><td><code>(self: Ptr[Fl_Dial]): CShort</code></td><td><code>Fl_Dial::angle2</code> — <code>self-&gt;angle2()</code></td><td><a href="../core/DialLike.html#angles"><code>DialLike.angles</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Dial_set_angle1"></span><code>Fl_Dial_set_angle1</code></td><td><code>(self: Ptr[Fl_Dial], val: CShort): Unit</code></td><td><code>Fl_Dial::angle1</code> — <code>self-&gt;angle1(val)</code></td><td><a href="../core/DialLike.html#setAngles"><code>DialLike.setAngles</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Dial_set_angle2"></span><code>Fl_Dial_set_angle2</code></td><td><code>(self: Ptr[Fl_Dial], val: CShort): Unit</code></td><td><code>Fl_Dial::angle2</code> — <code>self-&gt;angle2(val)</code></td><td><a href="../core/DialLike.html#setAngles"><code>DialLike.setAngles</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Scrollbar_set_linesize"></span><code>Fl_Scrollbar_set_linesize</code></td><td><code>(self: Ptr[Fl_Scrollbar], sz: CInt): Unit</code></td><td><code>Fl_Scrollbar::linesize</code> — <code>self-&gt;linesize(sz)</code></td><td><a href="../core/Scrollbar.html#linesize_-eq"><code>Scrollbar.linesize_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Scrollbar_linesize"></span><code>Fl_Scrollbar_linesize</code></td><td><code>(self: Ptr[Fl_Scrollbar]): CInt</code></td><td><code>Fl_Scrollbar::linesize</code> — <code>self-&gt;linesize()</code></td><td><a href="../core/Scrollbar.html#linesize"><code>Scrollbar.linesize</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Scrollbar_scroll_value"></span><code>Fl_Scrollbar_scroll_value</code></td><td><code>(self: Ptr[Fl_Scrollbar], pos: CInt, windowSize: CInt, first_line: CInt, total_lines: CInt): CInt</code></td><td><code>Fl_Scrollbar::value</code> — <code>self-&gt;value(pos, windowSize, first_line, total_lines)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Slider_set_text_color"></span><code>Fl_Value_Slider_set_text_color</code></td><td><code>(self: Ptr[Fl_Value_Slider], c: CUnsignedInt): Unit</code></td><td><code>Fl_Value_Slider::textcolor</code> — <code>self-&gt;textcolor(c)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Slider_text_color"></span><code>Fl_Value_Slider_text_color</code></td><td><code>(self: Ptr[Fl_Value_Slider]): CUnsignedInt</code></td><td><code>Fl_Value_Slider::textcolor</code> — <code>self-&gt;textcolor()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Slider_set_text_font"></span><code>Fl_Value_Slider_set_text_font</code></td><td><code>(self: Ptr[Fl_Value_Slider], f: CInt): Unit</code></td><td><code>Fl_Value_Slider::textfont</code> — <code>self-&gt;textfont(f)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Slider_text_font"></span><code>Fl_Value_Slider_text_font</code></td><td><code>(self: Ptr[Fl_Value_Slider]): CInt</code></td><td><code>Fl_Value_Slider::textfont</code> — <code>self-&gt;textfont()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Slider_set_text_size"></span><code>Fl_Value_Slider_set_text_size</code></td><td><code>(self: Ptr[Fl_Value_Slider], s: CInt): Unit</code></td><td><code>Fl_Value_Slider::textsize</code> — <code>self-&gt;textsize(s)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Slider_text_size"></span><code>Fl_Value_Slider_text_size</code></td><td><code>(self: Ptr[Fl_Value_Slider]): CInt</code></td><td><code>Fl_Value_Slider::textsize</code> — <code>self-&gt;textsize()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Input_set_text_color"></span><code>Fl_Value_Input_set_text_color</code></td><td><code>(self: Ptr[Fl_Value_Input], c: CUnsignedInt): Unit</code></td><td><code>Fl_Value_Input::textcolor</code> — <code>self-&gt;textcolor(c)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Input_text_color"></span><code>Fl_Value_Input_text_color</code></td><td><code>(self: Ptr[Fl_Value_Input]): CUnsignedInt</code></td><td><code>Fl_Value_Input::textcolor</code> — <code>self-&gt;textcolor()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Input_set_text_font"></span><code>Fl_Value_Input_set_text_font</code></td><td><code>(self: Ptr[Fl_Value_Input], f: CInt): Unit</code></td><td><code>Fl_Value_Input::textfont</code> — <code>self-&gt;textfont(f)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Input_text_font"></span><code>Fl_Value_Input_text_font</code></td><td><code>(self: Ptr[Fl_Value_Input]): CInt</code></td><td><code>Fl_Value_Input::textfont</code> — <code>self-&gt;textfont()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Input_set_text_size"></span><code>Fl_Value_Input_set_text_size</code></td><td><code>(self: Ptr[Fl_Value_Input], s: CInt): Unit</code></td><td><code>Fl_Value_Input::textsize</code> — <code>self-&gt;textsize(s)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Input_text_size"></span><code>Fl_Value_Input_text_size</code></td><td><code>(self: Ptr[Fl_Value_Input]): CInt</code></td><td><code>Fl_Value_Input::textsize</code> — <code>self-&gt;textsize()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Input_set_soft"></span><code>Fl_Value_Input_set_soft</code></td><td><code>(self: Ptr[Fl_Value_Input], val: CChar): Unit</code></td><td><code>Fl_Value_Input::soft</code> — <code>self-&gt;soft(val)</code></td><td><a href="../core/ValueInput.html#soft_-eq"><code>ValueInput.soft_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Value_Input_soft"></span><code>Fl_Value_Input_soft</code></td><td><code>(self: Ptr[Fl_Value_Input]): CChar</code></td><td><code>Fl_Value_Input::soft</code> — <code>self-&gt;soft()</code></td><td><a href="../core/ValueInput.html#soft"><code>ValueInput.soft</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Value_Output_set_text_color"></span><code>Fl_Value_Output_set_text_color</code></td><td><code>(self: Ptr[Fl_Value_Output], c: CUnsignedInt): Unit</code></td><td><code>Fl_Value_Output::textcolor</code> — <code>self-&gt;textcolor(c)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Output_text_color"></span><code>Fl_Value_Output_text_color</code></td><td><code>(self: Ptr[Fl_Value_Output]): CUnsignedInt</code></td><td><code>Fl_Value_Output::textcolor</code> — <code>self-&gt;textcolor()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Output_set_text_font"></span><code>Fl_Value_Output_set_text_font</code></td><td><code>(self: Ptr[Fl_Value_Output], f: CInt): Unit</code></td><td><code>Fl_Value_Output::textfont</code> — <code>self-&gt;textfont(f)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Output_text_font"></span><code>Fl_Value_Output_text_font</code></td><td><code>(self: Ptr[Fl_Value_Output]): CInt</code></td><td><code>Fl_Value_Output::textfont</code> — <code>self-&gt;textfont()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Output_set_text_size"></span><code>Fl_Value_Output_set_text_size</code></td><td><code>(self: Ptr[Fl_Value_Output], s: CInt): Unit</code></td><td><code>Fl_Value_Output::textsize</code> — <code>self-&gt;textsize(s)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Value_Output_text_size"></span><code>Fl_Value_Output_text_size</code></td><td><code>(self: Ptr[Fl_Value_Output]): CInt</code></td><td><code>Fl_Value_Output::textsize</code> — <code>self-&gt;textsize()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Hor_Value_Slider_set_text_color"></span><code>Fl_Hor_Value_Slider_set_text_color</code></td><td><code>(self: Ptr[Fl_Hor_Value_Slider], c: CUnsignedInt): Unit</code></td><td><code>Fl_Hor_Value_Slider::textcolor</code> — <code>self-&gt;textcolor(c)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Hor_Value_Slider_text_color"></span><code>Fl_Hor_Value_Slider_text_color</code></td><td><code>(self: Ptr[Fl_Hor_Value_Slider]): CUnsignedInt</code></td><td><code>Fl_Hor_Value_Slider::textcolor</code> — <code>self-&gt;textcolor()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Hor_Value_Slider_set_text_font"></span><code>Fl_Hor_Value_Slider_set_text_font</code></td><td><code>(self: Ptr[Fl_Hor_Value_Slider], f: CInt): Unit</code></td><td><code>Fl_Hor_Value_Slider::textfont</code> — <code>self-&gt;textfont(f)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Hor_Value_Slider_text_font"></span><code>Fl_Hor_Value_Slider_text_font</code></td><td><code>(self: Ptr[Fl_Hor_Value_Slider]): CInt</code></td><td><code>Fl_Hor_Value_Slider::textfont</code> — <code>self-&gt;textfont()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Hor_Value_Slider_set_text_size"></span><code>Fl_Hor_Value_Slider_set_text_size</code></td><td><code>(self: Ptr[Fl_Hor_Value_Slider], s: CInt): Unit</code></td><td><code>Fl_Hor_Value_Slider::textsize</code> — <code>self-&gt;textsize(s)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Hor_Value_Slider_text_size"></span><code>Fl_Hor_Value_Slider_text_size</code></td><td><code>(self: Ptr[Fl_Hor_Value_Slider]): CInt</code></td><td><code>Fl_Hor_Value_Slider::textsize</code> — <code>self-&gt;textsize()</code></td><td></td></tr>
+</tbody></table></div>
+
+<nav class="pager"><a class="prev" href="utils.html" title="fltk.sys.utils">&larr; fltk.sys.utils</a><a class="next" href="widget.html" title="fltk.sys.widget">fltk.sys.widget &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

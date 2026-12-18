@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawing and surfaces - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a class="active" href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="drawing-and-surfaces"><a class="anchor" href="#drawing-and-surfaces">Drawing and surfaces</a></h1>
+<p>FLTK draws through a <em>current drawing target</em>: normally the window being redrawn, or an offscreen
+buffer, an image, an SVG file or a printer page. The functions in <a href="api/core/Draw.html"><code>Draw</code></a> (FLTK&#x27;s
+<code>fl_draw.H</code>, fltk-rs&#x27;s <code>fltk::draw</code>) always draw to the current target. This chapter explains when
+there is one, how coordinates work, and how to draw somewhere other than the screen.</p>
+<h2 id="when-you-may-draw"><a class="anchor" href="#when-you-may-draw">When you may draw</a></h2>
+<p><code>Draw</code> calls are valid only while FLTK has a graphics context:</p>
+<ol>
+<li>Inside a widget&#x27;s <code>draw</code> hook, while FLTK redraws the window.</li>
+<li>Between <code>begin()</code> and <code>end()</code> of an <a href="api/core/Offscreen.html"><code>Offscreen</code></a>, or inside its <code>drawing { }</code>.</li>
+<li>While a surface is current: inside <code>surface.drawing { }</code> of an <a href="api/core/ImageSurface.html"><code>ImageSurface</code></a>,
+an <a href="api/core/SvgFileSurface.html"><code>SvgFileSurface</code></a>, or after a <code>Printer</code>&#x27;s <code>beginPage()</code>.</li>
+<li>After <code>window.makeCurrent()</code> on a shown window, for reading pixels back.</li>
+</ol>
+<p>Outside of those there is no graphics context, and FLTK may crash. Drawing on the screen from a
+callback or a timer doesn&#x27;t work either: change your state and call <code>redraw()</code>, and FLTK calls your
+<code>draw</code> hook when it next draws.</p>
+<h2 id="the-draw-hook"><a class="anchor" href="#the-draw-hook">The <code>draw</code> hook</a></h2>
+<p><code>widget.draw(f, superDraw = true, superFirst = true)</code> installs a hook that FLTK calls whenever the
+widget is drawn. By default FLTK draws the widget first and your hook draws on top. With
+<code>superDraw = false</code>, your hook replaces FLTK&#x27;s drawing. A blank <a href="api/core/CustomWidget.html"><code>CustomWidget</code></a>
+(FLTK&#x27;s <code>Fl_Widget</code>) with a replacing hook is how you write a widget of your own. From
+<a href="../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala">HowtoDrawAnX.scala</a>:</p>
+<pre><code class="language-scala"><span class="k">val</span> d = CustomWidget(x, y, w, h)
+d.draw({ d =&gt;
+  <span class="c">// Draw background - a white filled rectangle</span>
+  Draw.setDrawColor(Color.White); Draw.rectf(d.x, d.y, d.w, d.h)
+  <span class="c">// Draw black &#x27;X&#x27; over base widget&#x27;s background</span>
+  Draw.setDrawColor(Color.Black)
+  <span class="k">val</span> (x1, y1) = (d.x, d.y)
+  <span class="k">val</span> (x2, y2) = (d.x + d.w - 1, d.y + d.h - 1)
+  Draw.line(x1, y1, x2, y2)
+  Draw.line(x1, y2, x2, y1)
+}, superDraw = false)</code></pre>
+<p><strong>Coordinates are window-relative.</strong> A widget&#x27;s own area is <code>(w.x, w.y, w.w, w.h)</code>, so offset every
+shape by <code>w.x</code> and <code>w.y</code>. A subwindow starts its own coordinate system.</p>
+<p>A group&#x27;s hook that replaces FLTK&#x27;s drawing must draw the children itself:
+<a href="api/core/GroupExt.html#drawChildren"><code>drawChildren()</code></a>, or <a href="api/core/GroupExt.html#drawChild"><code>drawChild</code></a> for one.</p>
+<p>Rules for hooks:</p>
+<ul>
+<li>Hooks can only be installed on widgets created from Scala, not on ones FLTK made
+(<a href="concepts-ownership.html#how-handles-learn-that-their-widget-is-gone">Ownership</a>).</li>
+<li>A hook that throws doesn&#x27;t crash FLTK. The exception goes to <code>App.onError</code>, and the drawing is cut
+short (<a href="examples.html#regress-draw-hook-throws"><code>regress/draw_hook_throws</code></a>).</li>
+<li>Drawing state is global. Restore what you change: the line style
+(<code>Draw.setLineStyle(LineStyle.Solid)</code>), the clip region (<code>pushClip</code> / <code>popClip</code>, or
+<a href="api/core/Draw.html#clipped"><code>Draw.clipped</code></a>), the transformation matrix (<code>pushMatrix</code> / <code>popMatrix</code>).</li>
+<li>Dash patterns come in (dash, gap) pairs. <a href="api/core/Draw.html#setLineStyle"><code>Draw.setLineStyle</code></a> rejects an odd
+count (<a href="examples.html#regress-line-style-dashes"><code>regress/line_style_dashes</code></a>).</li>
+</ul>
+<p>For whole custom widgets with state, see <a href="api/core/WidgetWrapper.html"><code>WidgetWrapper</code></a> and the
+<a href="tutorial-drawing.html">drawing tutorial</a>.</p>
+<h2 id="what-draw-has"><a class="anchor" href="#what-draw-has">What <code>Draw</code> has</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Group</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Color</td><td><code>setDrawColor</code>, <code>setDrawRgbColor</code>, <code>setDrawHexColor</code></td></tr>
+<tr><td>Shapes</td><td><code>rect</code>, <code>rectf</code>, <code>roundedRect</code>, <code>line</code>, <code>polygon</code>, <code>arc</code>, <code>pie</code>, <code>drawCircle</code>, <code>drawBox</code></td></tr>
+<tr><td>Paths</td><td><code>beginLine</code> / <code>beginPolygon</code> / <code>beginComplexPolygon</code>, <code>vertex</code>, <code>curve</code>, <code>arc2</code>, <code>circle</code>, <code>end...</code></td></tr>
+<tr><td>Transforms</td><td><code>pushMatrix</code>, <code>popMatrix</code>, <code>translate</code>, <code>scale</code>, <code>rotate</code>, <code>multMatrix</code></td></tr>
+<tr><td>Text</td><td><code>setFont</code>, <code>drawText</code>, <code>drawTextAngled</code>, <code>drawTextBox</code>, <code>measure</code>, <code>width</code>, <code>height</code>, <code>descent</code></td></tr>
+<tr><td>Clipping</td><td><code>pushClip</code>, <code>popClip</code>, <code>clipped</code>, <code>notClipped</code>, <code>clipBox</code></td></tr>
+<tr><td>Pixels</td><td><code>drawImage</code>, <code>drawImageMono</code>, <code>drawRgba</code>, <code>drawPixmap</code></td></tr>
+<tr><td>Read back</td><td><code>readImage</code>, <code>captureImage</code>, <code>captureWindow</code>, <code>captureOffscreen</code></td></tr>
+<tr><td>Other</td><td><code>setCursor</code>, <code>addSymbol</code>, <code>overlayRect</code>, <code>shortcutLabel</code></td></tr>
+</tbody></table></div>
+<p>Each is one cfltk call (<code>Draw.rectf</code> is <code>Fl_rectf</code>, FLTK&#x27;s <code>fl_rectf</code>). The <a href="api/core/Draw.html">API reference</a>
+lists them all with the function each one calls.</p>
+<h2 id="offscreen-buffers"><a class="anchor" href="#offscreen-buffers">Offscreen buffers</a></h2>
+<p>An <a href="api/core/Offscreen.html"><code>Offscreen</code></a> (FLTK&#x27;s <code>Fl_Offscreen</code>) is a buffer the size of part of a window:
+draw into it once, then copy it to the window in a <code>draw</code> hook. It needs a display, so create it after
+a window is shown, and close it. From
+<a href="../../examples/upstream/src/main/scala/regress/OffscreenReadback.scala">OffscreenReadback.scala</a>:</p>
+<pre><code class="language-scala">win.makeCurrent()
+offs = Offscreen(64, 32)
+offs.drawing {
+  Draw.rectfWithColor(0, 0, 64, 32, Color.White)
+  Draw.rectfWithColor(10, 10, 20, 10, Color.Red)
+}
+<span class="c">// draw it on the window from a draw hook, as FLTK requires</span>
+box.draw { b =&gt; offs.copy(b.x, b.y, 64, 32) }
+box.onDelete(() =&gt; offs.close())</code></pre>
+<p>Inside the offscreen, coordinates start at (0, 0). After the screen scale changes, call <code>rescale()</code>
+(not between <code>begin</code> and <code>end</code>).</p>
+<h2 id="surfaces"><a class="anchor" href="#surfaces">Surfaces</a></h2>
+<p>A <em>surface device</em> (<a href="api/core/SurfaceDevice.html"><code>SurfaceDevice</code></a>, fltk-rs&#x27;s <code>SurfaceDevice</code>) is anything FLTK
+can draw to. <code>surface.drawing { ... }</code> makes it current for the block, then restores the previous one.
+cfltk&#x27;s <code>Fl_Surface_Device_pop_current</code> always returns <code>NULL</code>, so the library keeps its own stack
+(<a href="findings.html#42-fl_surface_device_pop_current-always-returns-null-cfltk-bug">Findings 4.2</a>). A
+surface closed while still current is popped first, so FLTK never draws to a deleted surface.</p>
+<ul>
+<li><a href="api/core/ImageSurface.html"><code>ImageSurface(w, h)</code></a> draws into an image. <code>image()</code> returns an owned
+<code>RgbImage</code> of what was drawn, and <code>draw(widget, dx, dy)</code> renders a widget, with its children, without
+showing it. This is how the smoke tests take their screenshots.</li>
+<li><a href="api/core/SvgFileSurface.html"><code>SvgFileSurface(w, h, path)</code></a> writes an SVG file. The library opens the path
+itself first and throws <code>IOException</code> if it can&#x27;t be written; cfltk doesn&#x27;t check
+(<a href="findings.html#43-fl_svg_file_surface_new-doesnt-check-fopen-cfltk-bug">Findings 4.3</a>).</li>
+<li><a href="api/core/Printer.html"><code>Printer</code></a> prints: <code>beginJob()</code> shows the print dialog (a nested event loop), then
+<code>beginPage()</code>, draw, <code>endPage()</code>, <code>endJob()</code>.</li>
+</ul>
+<p>An <code>ImageSurface</code> as a canvas that keeps what was painted, from
+<a href="../../examples/upstream/src/main/scala/rs/Paint.scala">Paint.scala</a>:</p>
+<pre><code class="language-scala"><span class="k">val</span> surf = ImageSurface(widget.w, widget.h)
+surf.drawing(Draw.rectfWithColor(0, 0, w, h, Color.White))
+widget.onDelete(() =&gt; surf.close())
+
+widget.draw { f =&gt;
+  Using.resource(surf.image())(_.draw(f.x, f.y, f.w, f.h))
+}</code></pre>
+<p>Each mouse event draws into <code>surf</code> with <code>surf.drawing { ... }</code> and then calls <code>widget.redraw()</code>.</p>
+<h2 id="reading-pixels-back"><a class="anchor" href="#reading-pixels-back">Reading pixels back</a></h2>
+<p><a href="api/core/Draw.html#readImage"><code>Draw.readImage(x, y, w, h, alpha)</code></a> reads the current target: a window after
+<code>makeCurrent()</code>, an offscreen inside <code>drawing</code>, or an image surface inside <code>drawing</code>. It returns RGB
+bytes, or RGBA when <code>alpha</code> isn&#x27;t 0. On macOS FLTK leaves alpha at 0 for RGBA reads, so the library
+writes the requested alpha into every pixel
+(<a href="findings.html#37-fl_read_image-leaves-alpha-at-0-on-macos-rgba-reads-fltk-behaviour-macos">Findings 3.7</a>).</p>
+<p><a href="api/core/Draw.html#captureWindow"><code>Draw.captureWindow</code></a> and
+<a href="api/core/Draw.html#captureWindowPart"><code>Draw.captureWindowPart</code></a> return an <code>RgbImage</code> of a shown window. They
+don&#x27;t use cfltk&#x27;s <code>Fl_capture_window_part</code>, which returns the wrong pointer and leaks
+(<a href="findings.html#36-fl_capture_window_part-returns-the-wrong-thing-and-leaks-cfltk-bug">Findings 3.6</a>).
+<a href="api/core/Draw.html#captureOffscreen"><code>Draw.captureOffscreen</code></a> does the same for an offscreen.</p>
+<h2 id="rendering-differs-with-the-environment"><a class="anchor" href="#rendering-differs-with-the-environment">Rendering differs with the environment</a></h2>
+<p>What FLTK draws depends on the scheme (<code>FLTK_SCHEME</code>, <a href="api/core/App.html#setScheme"><code>App.setScheme</code></a>), the
+screen scale (<code>FLTK_SCALING_FACTOR</code>, Cmd +/−/0), and on whether the window is active, because focus
+boxes and text cursors are drawn only then. Pixel comparisons must control all of these, as the
+screenshot tests do (<a href="findings.html#13-from-fltks-and-fltk-rss-own-documentation">Findings 13</a>).</p>
+
+<nav class="pager"><a class="prev" href="concepts-images.html" title="Images and pixel buffers">&larr; Images and pixel buffers</a><a class="next" href="concepts-fp-rules.html" title="Rules of the fp layer">Rules of the fp layer &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

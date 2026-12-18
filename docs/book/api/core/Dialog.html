@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialog - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Dialog.html">Dialog</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="dialog"><a class="anchor" href="#dialog"><code>Dialog</code></a></h1>
+<p><strong>object</strong> <code>fltk.Dialog</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Dialog.scala"><code>Dialog.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">object</span> Dialog</code></pre>
+<p>Modal dialogs (FLTK&#x27;s <code>fl_ask.H</code>, Rust&#x27;s <code>fltk::dialog</code>). Each call runs a
+nested event loop and returns when the user answers. Meanwhile the rest of
+the UI keeps redrawing, timers and other callbacks keep running (they may
+re-enter your code), and work queued with <code>App.execute</code> keeps running.
+GUI thread only.</p>
+<p>The texts are shown as is: cfltk passes them through a <code>&quot;%s&quot;</code> format, so
+<code>%</code> needs no escaping.</p>
+<p>The <code>(x, y, ...)</code> variants place the dialog at (x, y); the others center
+it on the mouse (FLTK&#x27;s &quot;hotspot&quot;, see <a href="Dialog.html#hotspot"><code>hotspot</code></a>) or the screen.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="message"><a class="anchor" href="#message"><code>message</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> message(text: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message2"><code>Fl_message2</code></a> <em>(blocking)</em> → C++ <code>fl_message</code> — cfltk: <code>fl_message(&quot;%s&quot;, txt)</code></li>
+</ul>
+<h3 id="obj-message"><a class="anchor" href="#obj-message"><code>message</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> message(x: Int, y: Int, text: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message"><code>Fl_message</code></a> <em>(blocking)</em> → C++ <code>fl_message_position</code>, <code>fl_message</code> — cfltk: <code>fl_message_position(x, y, 0); fl_message(&quot;%s&quot;, txt)</code></li>
+</ul>
+<h3 id="alert"><a class="anchor" href="#alert"><code>alert</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> alert(text: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_alert2"><code>Fl_alert2</code></a> <em>(blocking)</em> → C++ <code>fl_alert</code> — cfltk: <code>fl_alert(&quot;%s&quot;, txt)</code></li>
+</ul>
+<h3 id="obj-alert"><a class="anchor" href="#obj-alert"><code>alert</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> alert(x: Int, y: Int, text: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_alert"><code>Fl_alert</code></a> <em>(blocking)</em> → C++ <code>fl_message_position</code>, <code>fl_alert</code> — cfltk: <code>fl_message_position(x, y, 0); fl_alert(&quot;%s&quot;, txt)</code></li>
+</ul>
+<h3 id="messageDefault"><a class="anchor" href="#messageDefault"><code>messageDefault</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> messageDefault(text: String): Unit</code></pre>
+<p>Rust&#x27;s names for the default-position variants.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message2"><code>Fl_message2</code></a> <em>(blocking)</em> → C++ <code>fl_message</code> — cfltk: <code>fl_message(&quot;%s&quot;, txt)</code> <em>(via <code>message</code>)</em></li>
+</ul>
+<h3 id="alertDefault"><a class="anchor" href="#alertDefault"><code>alertDefault</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> alertDefault(text: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_alert2"><code>Fl_alert2</code></a> <em>(blocking)</em> → C++ <code>fl_alert</code> — cfltk: <code>fl_alert(&quot;%s&quot;, txt)</code> <em>(via <code>alert</code>)</em></li>
+</ul>
+<h3 id="choice"><a class="anchor" href="#choice"><code>choice</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> choice(text: String, button0: String, button1: String, button2: String = <span class="s">&quot;&quot;</span>): Int</code></pre>
+<p>Up to three buttons, right to left: <code>button1</code> is the default one
+(Enter). An empty <code>button2</code> isn&#x27;t shown (an empty <code>button1</code> shows as a
+blank button: only the third one is optional in cfltk). Returns the index
+of the button clicked; closing the dialog (Esc, close button) counts as
+button 0.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_choice2"><code>Fl_choice2</code></a> <em>(blocking)</em> → C++ <code>fl_choice</code> — cfltk: <code>if (strlen(b2) == 0) b2 = nullptr; (fl_choice(&quot;%s&quot;, b0, b1, b2, txt))</code></li>
+</ul>
+<h3 id="obj-choice"><a class="anchor" href="#obj-choice"><code>choice</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> choice(x: Int, y: Int, text: String, button0: String, button1: String, button2: String): Int</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_choice"><code>Fl_choice</code></a> <em>(blocking)</em> → C++ <code>fl_message_position</code>, <code>fl_choice</code> — cfltk: <code>fl_message_position(x, y, 0); if (strlen(b2) == 0) b2 = nullptr; fl_choice(&quot;%s&quot;, b0, b1, b2, txt)</code></li>
+</ul>
+<h3 id="choice2"><a class="anchor" href="#choice2"><code>choice2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> choice2(text: String, button0: String, button1: String, button2: String = <span class="s">&quot;&quot;</span>): Option[Int]</code></pre>
+<p>Like <a href="Dialog.html#choice"><code>choice</code></a>, but closing the dialog gives None (Rust&#x27;s <code>choice2</code>).</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_choice2_n"><code>Fl_choice2_n</code></a> <em>(blocking)</em> → C++ <code>fl_choice_n</code> — cfltk: <code>if (strlen(b2) == 0) b2 = nullptr; (fl_choice_n(&quot;%s&quot;, b0, b1, b2, txt))</code></li>
+</ul>
+<h3 id="obj-choice2"><a class="anchor" href="#obj-choice2"><code>choice2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> choice2(x: Int, y: Int, text: String, button0: String, button1: String, button2: String): Option[Int]</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_choice_n"><code>Fl_choice_n</code></a> <em>(blocking)</em> → C++ <code>fl_message_position</code>, <code>fl_choice_n</code> — cfltk: <code>fl_message_position(x, y, 0); if (strlen(b2) == 0) b2 = nullptr; fl_choice_n(&quot;%s&quot;, b0, b1, b2, txt)</code></li>
+</ul>
+<h3 id="choice2Default"><a class="anchor" href="#choice2Default"><code>choice2Default</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> choice2Default(text: String, button0: String, button1: String, button2: String = <span class="s">&quot;&quot;</span>): Option[Int]</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_choice2_n"><code>Fl_choice2_n</code></a> <em>(blocking)</em> → C++ <code>fl_choice_n</code> — cfltk: <code>if (strlen(b2) == 0) b2 = nullptr; (fl_choice_n(&quot;%s&quot;, b0, b1, b2, txt))</code> <em>(via <code>choice2</code>)</em></li>
+</ul>
+<h3 id="input"><a class="anchor" href="#input"><code>input</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> input(text: String, default: String = <span class="s">&quot;&quot;</span>): Option[String]</code></pre>
+<p>A text prompt. None if cancelled.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_input2"><code>Fl_input2</code></a> <em>(blocking)</em> → C++ <code>fl_input</code> — cfltk: <code>fl_input(&quot;%s&quot;, deflt, txt)</code></li>
+</ul>
+<h3 id="obj-input"><a class="anchor" href="#obj-input"><code>input</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> input(x: Int, y: Int, text: String, default: String): Option[String]</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_input"><code>Fl_input</code></a> <em>(blocking)</em> → C++ <code>fl_message_position</code>, <code>fl_input</code> — cfltk: <code>fl_message_position(x, y, 0); (fl_input(&quot;%s&quot;, deflt, txt))</code></li>
+</ul>
+<h3 id="password"><a class="anchor" href="#password"><code>password</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> password(text: String, default: String = <span class="s">&quot;&quot;</span>): Option[String]</code></pre>
+<p>A prompt with a hidden-text field. None if cancelled.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_password2"><code>Fl_password2</code></a> <em>(blocking)</em> → C++ <code>fl_password</code> — cfltk: <code>fl_password(&quot;%s&quot;, deflt, txt)</code></li>
+</ul>
+<h3 id="obj-password"><a class="anchor" href="#obj-password"><code>password</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> password(x: Int, y: Int, text: String, default: String): Option[String]</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_password"><code>Fl_password</code></a> <em>(blocking)</em> → C++ <code>fl_message_position</code>, <code>fl_password</code> — cfltk: <code>fl_message_position(x, y, 0); (fl_password(&quot;%s&quot;, deflt, txt))</code></li>
+</ul>
+<h3 id="inputDefault"><a class="anchor" href="#inputDefault"><code>inputDefault</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> inputDefault(text: String, default: String): Option[String]</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_input2"><code>Fl_input2</code></a> <em>(blocking)</em> → C++ <code>fl_input</code> — cfltk: <code>fl_input(&quot;%s&quot;, deflt, txt)</code> <em>(via <code>input</code>)</em></li>
+</ul>
+<h3 id="passwordDefault"><a class="anchor" href="#passwordDefault"><code>passwordDefault</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> passwordDefault(text: String, default: String): Option[String]</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_password2"><code>Fl_password2</code></a> <em>(blocking)</em> → C++ <code>fl_password</code> — cfltk: <code>fl_password(&quot;%s&quot;, deflt, txt)</code> <em>(via <code>password</code>)</em></li>
+</ul>
+<h3 id="colorChooser"><a class="anchor" href="#colorChooser"><code>colorChooser</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colorChooser(title: String, mode: ColorMode = ColorMode.Rgb, initial: (Int, Int, Int) = (255, 255, 255)): Option[(Int, Int, Int)]</code></pre>
+<p>FLTK&#x27;s color chooser dialog, starting at (r, g, b). The chosen color,
+or None if cancelled.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_color_chooser"><code>Fl_color_chooser</code></a> <em>(blocking)</em> → C++ <code>fl_color_chooser</code> — cfltk: <code>fl_color_chooser(name, *r, *g, *b, cmode)</code></li>
+</ul>
+<h3 id="colorChooserWithDefault"><a class="anchor" href="#colorChooserWithDefault"><code>colorChooserWithDefault</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colorChooserWithDefault(title: String, mode: ColorMode, initial: (Int, Int, Int)): (Int, Int, Int)</code></pre>
+<p>Like <a href="Dialog.html#colorChooser"><code>colorChooser</code></a>, but cancelling gives back <code>initial</code> (Rust&#x27;s <code>color_chooser_with_default</code>).</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_color_chooser"><code>Fl_color_chooser</code></a> <em>(blocking)</em> → C++ <code>fl_color_chooser</code> — cfltk: <code>fl_color_chooser(name, *r, *g, *b, cmode)</code> <em>(via <code>colorChooser</code>)</em></li>
+</ul>
+<h3 id="showColormap"><a class="anchor" href="#showColormap"><code>showColormap</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showColormap(old: Color): Color</code></pre>
+<p>FLTK&#x27;s 256-color palette popup (<code>fl_show_colormap</code>), under the mouse.
+Returns the chosen color, or <code>old</code> if cancelled (Esc).</p>
+<p>Caution: unlike other dialogs it only ends on a click or a key, not when
+its window is hidden (FLTK loops <code>while (!done) Fl::wait()</code>): hiding it
+from code makes it spin until the user presses a key.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_show_colormap"><code>Fl_show_colormap</code></a> <em>(blocking)</em> → C++ <code>fl_open_display</code>, <code>fl_show_colormap</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_show_colormap((Fl_Color)old_col)</code></li>
+</ul>
+<h3 id="beep"><a class="anchor" href="#beep"><code>beep</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> beep(kind: BeepType = BeepType.Default): Unit</code></pre>
+<p>The system&#x27;s alert sound (or a bell).</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_beep"><code>Fl_beep</code></a> → C++ <code>fl_beep</code> — cfltk: <code>fl_beep(type)</code></li>
+</ul>
+<h3 id="messageTitle"><a class="anchor" href="#messageTitle"><code>messageTitle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> messageTitle(title: String): Unit</code></pre>
+<p>Title of the NEXT dialog only (copied).</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message_title"><code>Fl_message_title</code></a> → C++ <code>fl_message_title</code> — cfltk: <code>fl_message_title(title)</code></li>
+</ul>
+<h3 id="messageTitleDefault"><a class="anchor" href="#messageTitleDefault"><code>messageTitleDefault</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> messageTitleDefault(title: String): Unit</code></pre>
+<p>Title of all dialogs without a <a href="Dialog.html#messageTitle"><code>messageTitle</code></a> (copied).</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message_title_default"><code>Fl_message_title_default</code></a> → C++ <code>fl_message_title_default</code> — cfltk: <code>fl_message_title_default(title)</code></li>
+</ul>
+<h3 id="hotspot"><a class="anchor" href="#hotspot"><code>hotspot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hotspot: Boolean</code></pre>
+<p>Whether dialogs open under the mouse (true, the default) or centered.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message_hotspot"><code>Fl_message_hotspot</code></a> → C++ <code>fl_message_hotspot</code> — cfltk: <code>fl_message_hotspot()</code></li>
+</ul>
+<h3 id="hotspot_-eq"><a class="anchor" href="#hotspot_-eq"><code>hotspot_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hotspot_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message_set_hotspot"><code>Fl_message_set_hotspot</code></a> → C++ <code>fl_message_hotspot</code> — cfltk: <code>fl_message_hotspot(enable)</code></li>
+</ul>
+<h3 id="setHotspot"><a class="anchor" href="#setHotspot"><code>setHotspot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setHotspot(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message_set_hotspot"><code>Fl_message_set_hotspot</code></a> → C++ <code>fl_message_hotspot</code> — cfltk: <code>fl_message_hotspot(enable)</code> <em>(via <code>hotspot_=</code>)</em></li>
+</ul>
+<h3 id="setFont"><a class="anchor" href="#setFont"><code>setFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFont(font: Font, size: Int): Unit</code></pre>
+<p>Font and size of the dialogs&#x27; message text.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message_set_font"><code>Fl_message_set_font</code></a> → C++ <code>fl_message_font</code> — cfltk: <code>fl_message_font((Fl_Font)f, (Fl_Fontsize)s)</code></li>
+</ul>
+<h3 id="messageIcon"><a class="anchor" href="#messageIcon"><code>messageIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> messageIcon: Option[Widget]</code></pre>
+<p>The icon box of the dialogs (FLTK-owned): change its look, e.g.
+<code>messageIcon.foreach(_.color = Color.Red)</code>.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message_icon"><code>Fl_message_icon</code></a> → C++ <code>fl_message_icon</code> — cfltk: <code>fl_message_icon()</code></li>
+</ul>
+<h3 id="messageIconLabel"><a class="anchor" href="#messageIconLabel"><code>messageIconLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> messageIconLabel(label: String): Unit</code></pre>
+<p>The icon&#x27;s text (&quot;!&quot;, &quot;?&quot;, &quot;i&quot;...) for the NEXT dialog only.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_message_icon_label"><code>Fl_message_icon_label</code></a> → C++ <code>fl_message_icon_label</code> — cfltk: <code>fl_message_icon_label(label)</code></li>
+</ul>
+<h3 id="noLabel"><a class="anchor" href="#noLabel"><code>noLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> noLabel: String</code></pre>
+<p>Labels of the standard buttons (to translate them). cfltk copies them.</p>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_no_label"><code>Fl_dialog_no_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+<h3 id="yesLabel"><a class="anchor" href="#yesLabel"><code>yesLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> yesLabel: String</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_yes_label"><code>Fl_dialog_yes_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+<h3 id="okLabel"><a class="anchor" href="#okLabel"><code>okLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> okLabel: String</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_ok_label"><code>Fl_dialog_ok_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+<h3 id="cancelLabel"><a class="anchor" href="#cancelLabel"><code>cancelLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cancelLabel: String</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_cancel_label"><code>Fl_dialog_cancel_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+<h3 id="closeLabel"><a class="anchor" href="#closeLabel"><code>closeLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> closeLabel: String</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_close_label"><code>Fl_dialog_close_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+<h3 id="noLabel_-eq"><a class="anchor" href="#noLabel_-eq"><code>noLabel_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> noLabel_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_no_label"><code>Fl_dialog_set_no_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>) <em>(via <code>setNoLabel</code>)</em></li>
+</ul>
+<h3 id="setNoLabel"><a class="anchor" href="#setNoLabel"><code>setNoLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setNoLabel(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_no_label"><code>Fl_dialog_set_no_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+<h3 id="yesLabel_-eq"><a class="anchor" href="#yesLabel_-eq"><code>yesLabel_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> yesLabel_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_yes_label"><code>Fl_dialog_set_yes_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>) <em>(via <code>setYesLabel</code>)</em></li>
+</ul>
+<h3 id="setYesLabel"><a class="anchor" href="#setYesLabel"><code>setYesLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setYesLabel(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_yes_label"><code>Fl_dialog_set_yes_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+<h3 id="okLabel_-eq"><a class="anchor" href="#okLabel_-eq"><code>okLabel_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> okLabel_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_ok_label"><code>Fl_dialog_set_ok_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>) <em>(via <code>setOkLabel</code>)</em></li>
+</ul>
+<h3 id="setOkLabel"><a class="anchor" href="#setOkLabel"><code>setOkLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setOkLabel(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_ok_label"><code>Fl_dialog_set_ok_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+<h3 id="cancelLabel_-eq"><a class="anchor" href="#cancelLabel_-eq"><code>cancelLabel_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cancelLabel_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_cancel_label"><code>Fl_dialog_set_cancel_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>) <em>(via <code>setCancelLabel</code>)</em></li>
+</ul>
+<h3 id="setCancelLabel"><a class="anchor" href="#setCancelLabel"><code>setCancelLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCancelLabel(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_cancel_label"><code>Fl_dialog_set_cancel_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+<h3 id="closeLabel_-eq"><a class="anchor" href="#closeLabel_-eq"><code>closeLabel_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> closeLabel_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_close_label"><code>Fl_dialog_set_close_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>) <em>(via <code>setCloseLabel</code>)</em></li>
+</ul>
+<h3 id="setCloseLabel"><a class="anchor" href="#setCloseLabel"><code>setCloseLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCloseLabel(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/dialog.html#Fl_dialog_set_close_label"><code>Fl_dialog_set_close_label</code></a> → C++: not found in cfltk&#x27;s sources (see <code>cfltk/cfl_dialog.h</code>)</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="DialLike.html" title="DialLike">&larr; DialLike</a><a class="next" href="DisplayExt.html" title="DisplayExt">DisplayExt &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

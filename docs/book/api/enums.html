@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enums - scala-native-fltk</title>
+<link rel="stylesheet" href="../book.css">
+</head>
+<body data-root="../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a class="active" href="../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="enums"><a class="anchor" href="#enums">Enums</a></h1>
+<p>Generated from <code>enums.scala</code> (made by <code>tools/bindgen</code> from cfltk&#x27;s <code>cfl_enums.h</code>; values computed by the C compiler) and the hand-written opaque types and Scala enums of fltk-core.</p>
+<p>Every opaque enum is an <code>Int</code>: values without a name (from FLTK, or combined with <code>|</code>) pass through unchanged; <code>.code</code> gives the <code>Int</code>, <code>.name</code> the constant&#x27;s name.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Enum</th><th style="text-align:right">Constants</th><th>Summary</th></tr></thead>
+<tbody>
+<tr><td><a href="enums.html#Align"><code>Align</code></a></td><td style="text-align:right">24</td><td>FLTK&#x27;s <code>Fl_Align</code>.</td></tr>
+<tr><td><a href="enums.html#AnimGifFlags"><code>AnimGifFlags</code></a></td><td style="text-align:right">7</td><td>Options for <a href="core/AnimGifImage.html"><code>AnimGifImage</code></a> (FLTK&#x27;s <code>Fl_Anim_GIF_Image</code> flags).</td></tr>
+<tr><td><a href="enums.html#Attrib"><code>Attrib</code></a></td><td style="text-align:right">7</td><td>Text attributes of terminal cells (<code>Fl_Terminal::Attrib</code>).</td></tr>
+<tr><td><a href="enums.html#BeepType"><code>BeepType</code></a></td><td style="text-align:right">6</td><td>FLTK&#x27;s <code>Fl_BeepType</code>.</td></tr>
+<tr><td><a href="enums.html#BoxType"><code>BoxType</code></a></td><td style="text-align:right">71</td><td>FLTK&#x27;s <code>Fl_BoxType</code>.</td></tr>
+<tr><td><a href="enums.html#BrowserScrollbar"><code>BrowserScrollbar</code></a></td><td style="text-align:right">8</td><td>FLTK&#x27;s <code>Fl_BrowserScrollbar</code>.</td></tr>
+<tr><td><a href="enums.html#BrowserType"><code>BrowserType</code></a></td><td style="text-align:right">4</td><td>FLTK&#x27;s <code>Fl_BrowserType</code>.</td></tr>
+<tr><td><a href="enums.html#ButtonType"><code>ButtonType</code></a></td><td style="text-align:right">4</td><td>FLTK&#x27;s <code>Fl_ButtonType</code>.</td></tr>
+<tr><td><a href="enums.html#CallbackReason"><code>CallbackReason</code></a></td><td style="text-align:right">14</td><td>FLTK 1.4&#x27;s <code>Fl_Callback_Reason</code> (<code>Enumerations.H</code>); cfltk has no enum for it.</td></tr>
+<tr><td><a href="enums.html#CallbackTrigger"><code>CallbackTrigger</code></a></td><td style="text-align:right">8</td><td>FLTK&#x27;s <code>Fl_CallbackTrigger</code>.</td></tr>
+<tr><td><a href="enums.html#CharFlags"><code>CharFlags</code></a></td><td style="text-align:right">3</td><td>Per-cell color flags (<code>Fl_Terminal::CharFlags</code>).</td></tr>
+<tr><td><a href="enums.html#ChartType"><code>ChartType</code></a></td><td style="text-align:right">7</td><td>FLTK&#x27;s <code>Fl_ChartType</code>.</td></tr>
+<tr><td><a href="enums.html#ClockType"><code>ClockType</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_ClockType</code>.</td></tr>
+<tr><td><a href="enums.html#Color"><code>Color</code></a></td><td style="text-align:right">30</td><td>FLTK&#x27;s <code>Fl_Color</code>.</td></tr>
+<tr><td><a href="enums.html#ColorDepth"><code>ColorDepth</code></a></td><td style="text-align:right">4</td><td>Bytes per pixel of raw image data (Rust&#x27;s <code>ColorDepth</code>).</td></tr>
+<tr><td><a href="enums.html#ColorMode"><code>ColorMode</code></a></td><td style="text-align:right">4</td><td>Mode of <a href="core/Dialog.html#colorChooser"><code>Dialog.colorChooser</code></a>&#x27;s value fields.</td></tr>
+<tr><td><a href="enums.html#CounterType"><code>CounterType</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_CounterType</code>.</td></tr>
+<tr><td><a href="enums.html#Cursor"><code>Cursor</code></a></td><td style="text-align:right">21</td><td>FLTK&#x27;s <code>Fl_Cursor</code>.</td></tr>
+<tr><td><a href="enums.html#Damage"><code>Damage</code></a></td><td style="text-align:right">7</td><td>FLTK&#x27;s <code>Fl_Damage</code>.</td></tr>
+<tr><td><a href="enums.html#DialType"><code>DialType</code></a></td><td style="text-align:right">3</td><td>FLTK&#x27;s <code>Fl_DialType</code>.</td></tr>
+<tr><td><a href="enums.html#DragType"><code>DragType</code></a></td><td style="text-align:right">5</td><td>FLTK&#x27;s <code>Fl_DragType</code>.</td></tr>
+<tr><td><a href="enums.html#Event"><code>Event</code></a></td><td style="text-align:right">29</td><td>FLTK&#x27;s <code>Fl_Event</code>.</td></tr>
+<tr><td><a href="enums.html#FileChooserType"><code>FileChooserType</code></a></td><td style="text-align:right">4</td><td>FLTK&#x27;s <code>Fl_FileChooserType</code>.</td></tr>
+<tr><td><a href="enums.html#FileDialogOptions"><code>FileDialogOptions</code></a></td><td style="text-align:right">5</td><td>FLTK&#x27;s <code>Fl_FileDialogOptions</code>.</td></tr>
+<tr><td><a href="enums.html#FileDialogType"><code>FileDialogType</code></a></td><td style="text-align:right">6</td><td>FLTK&#x27;s <code>Fl_FileDialogType</code>.</td></tr>
+<tr><td><a href="enums.html#FileType"><code>FileType</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_FileType</code>.</td></tr>
+<tr><td><a href="enums.html#FlexType"><code>FlexType</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_FlexType</code>.</td></tr>
+<tr><td><a href="enums.html#Font"><code>Font</code></a></td><td style="text-align:right">16</td><td>FLTK&#x27;s <code>Fl_Font</code>.</td></tr>
+<tr><td><a href="enums.html#GridAlign"><code>GridAlign</code></a></td><td style="text-align:right">9</td><td>Alignment of a widget in a <a href="core/Grid.html"><code>Grid</code></a> cell (FLTK&#x27;s <code>Fl_Grid_Align</code>).</td></tr>
+<tr><td><a href="enums.html#InputType"><code>InputType</code></a></td><td style="text-align:right">8</td><td>FLTK&#x27;s <code>Fl_InputType</code>.</td></tr>
+<tr><td><a href="enums.html#Key"><code>Key</code></a></td><td style="text-align:right">52</td><td>FLTK&#x27;s <code>Fl_Key</code>.</td></tr>
+<tr><td><a href="enums.html#LabelType"><code>LabelType</code></a></td><td style="text-align:right">9</td><td>FLTK&#x27;s <code>Fl_LabelType</code>.</td></tr>
+<tr><td><a href="enums.html#LineStyle"><code>LineStyle</code></a></td><td style="text-align:right">11</td><td>FLTK&#x27;s <code>Fl_LineStyle</code>.</td></tr>
+<tr><td><a href="enums.html#MenuButtonType"><code>MenuButtonType</code></a></td><td style="text-align:right">7</td><td>FLTK&#x27;s <code>Fl_MenuButtonType</code>.</td></tr>
+<tr><td><a href="enums.html#MenuFlag"><code>MenuFlag</code></a></td><td style="text-align:right">10</td><td>FLTK&#x27;s <code>Fl_MenuFlag</code>.</td></tr>
+<tr><td><a href="enums.html#Mode"><code>Mode</code></a></td><td style="text-align:right">12</td><td>FLTK&#x27;s <code>Fl_Mode</code>.</td></tr>
+<tr><td><a href="enums.html#NativeFileChooser.Result"><code>NativeFileChooser.Result</code></a></td><td style="text-align:right">2</td><td></td></tr>
+<tr><td><a href="enums.html#OutFlags"><code>OutFlags</code></a></td><td style="text-align:right">4</td><td>Output CR/LF translation (<code>Fl_Terminal::OutFlags</code>).</td></tr>
+<tr><td><a href="enums.html#OutputType"><code>OutputType</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_OutputType</code>.</td></tr>
+<tr><td><a href="enums.html#PackType"><code>PackType</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_PackType</code>.</td></tr>
+<tr><td><a href="enums.html#PositionType"><code>PositionType</code></a></td><td style="text-align:right">2</td><td>Whether a position is a cursor (between characters) or a character.</td></tr>
+<tr><td><a href="enums.html#PrefsRoot"><code>PrefsRoot</code></a></td><td style="text-align:right">5</td><td>Where a preferences database lives (FLTK&#x27;s <code>Fl_Preferences::Root</code>).</td></tr>
+<tr><td><a href="enums.html#RedrawStyle"><code>RedrawStyle</code></a></td><td style="text-align:right">3</td><td><code>Fl_Terminal::RedrawStyle</code>.</td></tr>
+<tr><td><a href="enums.html#RgbScaling"><code>RgbScaling</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_RgbScaling</code>.</td></tr>
+<tr><td><a href="enums.html#Scheme"><code>Scheme</code></a></td><td style="text-align:right">5</td><td></td></tr>
+<tr><td><a href="enums.html#ScrollbarStyle"><code>ScrollbarStyle</code></a></td><td style="text-align:right">3</td><td><code>Fl_Terminal::ScrollbarStyle</code>.</td></tr>
+<tr><td><a href="enums.html#ScrollbarType"><code>ScrollbarType</code></a></td><td style="text-align:right">6</td><td>FLTK&#x27;s <code>Fl_ScrollbarType</code>.</td></tr>
+<tr><td><a href="enums.html#ScrollType"><code>ScrollType</code></a></td><td style="text-align:right">8</td><td>FLTK&#x27;s <code>Fl_ScrollType</code>.</td></tr>
+<tr><td><a href="enums.html#Shortcut"><code>Shortcut</code></a></td><td style="text-align:right">10</td><td>FLTK&#x27;s <code>Fl_Shortcut</code>.</td></tr>
+<tr><td><a href="enums.html#SliderType"><code>SliderType</code></a></td><td style="text-align:right">6</td><td>FLTK&#x27;s <code>Fl_SliderType</code>.</td></tr>
+<tr><td><a href="enums.html#TableContext"><code>TableContext</code></a></td><td style="text-align:right">8</td><td>FLTK&#x27;s <code>Fl_TableContext</code>.</td></tr>
+<tr><td><a href="enums.html#TableResizeFlag"><code>TableResizeFlag</code></a></td><td style="text-align:right">5</td><td>FLTK&#x27;s <code>Fl_Table_ResizeFlag</code>.</td></tr>
+<tr><td><a href="enums.html#TableRowSelectFlag"><code>TableRowSelectFlag</code></a></td><td style="text-align:right">3</td><td>The <code>flag</code> of <code>Fl_Table_Row::select_row</code>: 0 deselect, 1 select, 2 toggle.</td></tr>
+<tr><td><a href="enums.html#TableRowSelectMode"><code>TableRowSelectMode</code></a></td><td style="text-align:right">3</td><td>FLTK&#x27;s <code>Fl_TableRowSelectMode</code>.</td></tr>
+<tr><td><a href="enums.html#TabsOverflow"><code>TabsOverflow</code></a></td><td style="text-align:right">4</td><td>What Tabs do when the tabs don&#x27;t fit (FLTK&#x27;s <code>Fl_Tabs::OVERFLOW_*</code>).</td></tr>
+<tr><td><a href="enums.html#TextAttr"><code>TextAttr</code></a></td><td style="text-align:right">7</td><td>Extra decoration of a style (<code>Fl_Text_Display::ATTR_*</code>).</td></tr>
+<tr><td><a href="enums.html#TextCursor"><code>TextCursor</code></a></td><td style="text-align:right">6</td><td>FLTK&#x27;s <code>Fl_TextCursor</code>.</td></tr>
+<tr><td><a href="enums.html#TreeConnectorStyle"><code>TreeConnectorStyle</code></a></td><td style="text-align:right">3</td><td>FLTK&#x27;s <code>Fl_TreeConnectorStyle</code>.</td></tr>
+<tr><td><a href="enums.html#TreeItemDrawMode"><code>TreeItemDrawMode</code></a></td><td style="text-align:right">3</td><td>FLTK&#x27;s <code>Fl_TreeItemDrawMode</code>.</td></tr>
+<tr><td><a href="enums.html#TreeItemReselectMode"><code>TreeItemReselectMode</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_TreeItemReselectMode</code>.</td></tr>
+<tr><td><a href="enums.html#TreeItemSelect"><code>TreeItemSelect</code></a></td><td style="text-align:right">3</td><td>FLTK&#x27;s <code>Fl_TreeItemSelect</code>.</td></tr>
+<tr><td><a href="enums.html#TreeReason"><code>TreeReason</code></a></td><td style="text-align:right">7</td><td>FLTK&#x27;s <code>Fl_TreeReason</code>.</td></tr>
+<tr><td><a href="enums.html#TreeSelect"><code>TreeSelect</code></a></td><td style="text-align:right">4</td><td>FLTK&#x27;s <code>Fl_TreeSelect</code>.</td></tr>
+<tr><td><a href="enums.html#TreeSort"><code>TreeSort</code></a></td><td style="text-align:right">3</td><td>FLTK&#x27;s <code>Fl_TreeSort</code>.</td></tr>
+<tr><td><a href="enums.html#WindowMenuStyle"><code>WindowMenuStyle</code></a></td><td style="text-align:right">4</td><td><code>Fl_Sys_Menu_Bar::window_menu_style_enum</code> (macOS).</td></tr>
+<tr><td><a href="enums.html#WindowType"><code>WindowType</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_WindowType</code>.</td></tr>
+<tr><td><a href="enums.html#WrapMode"><code>WrapMode</code></a></td><td style="text-align:right">4</td><td>FLTK&#x27;s <code>Fl_WrapMode</code>.</td></tr>
+<tr><td><a href="enums.html#XtermColor"><code>XtermColor</code></a></td><td style="text-align:right">8</td><td>The 8 xterm colors (indexes for <code>setTextFgColorXterm</code>), and the colors Fl_Terminal uses for them (Rust&#x27;s <code>Color::Xterm*</code>).</td></tr>
+</tbody></table></div>
+<h2 id="Align"><a class="anchor" href="#Align"><code>Align</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Align</code>. An opaque Int: any value FLTK returns is kept as is. Combine with <code>|</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Align.Center"></span><code>Center</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.Top"></span><code>Top</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.Bottom"></span><code>Bottom</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.Left"></span><code>Left</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.Right"></span><code>Right</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.Inside"></span><code>Inside</code></td><td><code>16</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.TextOverImage"></span><code>TextOverImage</code></td><td><code>32</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.ImageOverText"></span><code>ImageOverText</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.NoWrap"></span><code>NoWrap</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.Clip"></span><code>Clip</code></td><td><code>64</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.Wrap"></span><code>Wrap</code></td><td><code>128</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.ImageNextToText"></span><code>ImageNextToText</code></td><td><code>256</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.TextNextToImage"></span><code>TextNextToImage</code></td><td><code>288</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.ImageBackdrop"></span><code>ImageBackdrop</code></td><td><code>512</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.TopLeft"></span><code>TopLeft</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.TopRight"></span><code>TopRight</code></td><td><code>9</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.BottomLeft"></span><code>BottomLeft</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.BottomRight"></span><code>BottomRight</code></td><td><code>10</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.LeftTop"></span><code>LeftTop</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.RightTop"></span><code>RightTop</code></td><td><code>11</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.LeftBottom"></span><code>LeftBottom</code></td><td><code>13</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.RightBottom"></span><code>RightBottom</code></td><td><code>14</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.PositionMask"></span><code>PositionMask</code></td><td><code>15</code></td><td></td></tr>
+<tr><td><span class="target" id="Align.ImageMask"></span><code>ImageMask</code></td><td><code>800</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Align.apply"></span><code>def apply(code: Int): Align</code></li>
+<li><span class="target" id="Align.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Align.bar"></span><code>def |(o: Align): Align</code></li>
+<li><span class="target" id="Align.amp"></span><code>def &amp;(o: Align): Align</code></li>
+<li><span class="target" id="Align.has"></span><code>def has(o: Align): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="Align.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>Align(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="AnimGifFlags"><a class="anchor" href="#AnimGifFlags"><code>AnimGifFlags</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/ImageTypes.scala"><code>ImageTypes.scala</code></a></p>
+<p>Options for <a href="core/AnimGifImage.html"><code>AnimGifImage</code></a> (FLTK&#x27;s <code>Fl_Anim_GIF_Image</code> flags).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="AnimGifFlags.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="AnimGifFlags.DontStart"></span><code>DontStart</code></td><td><code>1</code></td><td>Don&#x27;t start playing after loading.</td></tr>
+<tr><td><span class="target" id="AnimGifFlags.DontResizeCanvas"></span><code>DontResizeCanvas</code></td><td><code>2</code></td><td>Don&#x27;t resize the canvas widget to the animation.</td></tr>
+<tr><td><span class="target" id="AnimGifFlags.DontSetAsImage"></span><code>DontSetAsImage</code></td><td><code>4</code></td><td>Don&#x27;t make the animation the canvas&#x27; image.</td></tr>
+<tr><td><span class="target" id="AnimGifFlags.OptimizeMemory"></span><code>OptimizeMemory</code></td><td><code>8</code></td><td>Store frames at their own size (less memory, more CPU).</td></tr>
+<tr><td><span class="target" id="AnimGifFlags.Log"></span><code>Log</code></td><td><code>64</code></td><td></td></tr>
+<tr><td><span class="target" id="AnimGifFlags.Debug"></span><code>Debug</code></td><td><code>128</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="AnimGifFlags.bar"></span><code>def |(o: AnimGifFlags): AnimGifFlags</code></li>
+<li><span class="target" id="AnimGifFlags.code"></span><code>def code: Int</code></li>
+</ul>
+<h2 id="Attrib"><a class="anchor" href="#Attrib"><code>Attrib</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Terminal.scala"><code>Terminal.scala</code></a></p>
+<p>Text attributes of terminal cells (<code>Fl_Terminal::Attrib</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Attrib.Normal"></span><code>Normal</code></td><td><code>0x00</code></td><td></td></tr>
+<tr><td><span class="target" id="Attrib.Bold"></span><code>Bold</code></td><td><code>0x01</code></td><td></td></tr>
+<tr><td><span class="target" id="Attrib.Dim"></span><code>Dim</code></td><td><code>0x02</code></td><td></td></tr>
+<tr><td><span class="target" id="Attrib.Italic"></span><code>Italic</code></td><td><code>0x04</code></td><td></td></tr>
+<tr><td><span class="target" id="Attrib.Underline"></span><code>Underline</code></td><td><code>0x08</code></td><td></td></tr>
+<tr><td><span class="target" id="Attrib.Inverse"></span><code>Inverse</code></td><td><code>0x20</code></td><td></td></tr>
+<tr><td><span class="target" id="Attrib.Strikeout"></span><code>Strikeout</code></td><td><code>0x80</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Attrib.apply"></span><code>def apply(code: Int): Attrib</code></li>
+<li><span class="target" id="Attrib.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Attrib.bar"></span><code>def |(o: Attrib): Attrib</code></li>
+<li><span class="target" id="Attrib.has"></span><code>def has(o: Attrib): Boolean</code></li>
+</ul>
+<h2 id="BeepType"><a class="anchor" href="#BeepType"><code>BeepType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_BeepType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="BeepType.Default"></span><code>Default</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="BeepType.Message"></span><code>Message</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="BeepType.Error"></span><code>Error</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="BeepType.Question"></span><code>Question</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="BeepType.Password"></span><code>Password</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="BeepType.Notification"></span><code>Notification</code></td><td><code>5</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="BeepType.apply"></span><code>def apply(code: Int): BeepType</code></li>
+<li><span class="target" id="BeepType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="BeepType.bar"></span><code>def |(o: BeepType): BeepType</code></li>
+<li><span class="target" id="BeepType.amp"></span><code>def &amp;(o: BeepType): BeepType</code></li>
+<li><span class="target" id="BeepType.has"></span><code>def has(o: BeepType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="BeepType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>BeepType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="BoxType"><a class="anchor" href="#BoxType"><code>BoxType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_BoxType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="BoxType.NoBox"></span><code>NoBox</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.FlatBox"></span><code>FlatBox</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.UpBox"></span><code>UpBox</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.DownBox"></span><code>DownBox</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.UpFrame"></span><code>UpFrame</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.DownFrame"></span><code>DownFrame</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.ThinUpBox"></span><code>ThinUpBox</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.ThinDownBox"></span><code>ThinDownBox</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.ThinUpFrame"></span><code>ThinUpFrame</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.ThinDownFrame"></span><code>ThinDownFrame</code></td><td><code>9</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.EngravedBox"></span><code>EngravedBox</code></td><td><code>10</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.EmbossedBox"></span><code>EmbossedBox</code></td><td><code>11</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.EngravedFrame"></span><code>EngravedFrame</code></td><td><code>12</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.EmbossedFrame"></span><code>EmbossedFrame</code></td><td><code>13</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.BorderBox"></span><code>BorderBox</code></td><td><code>14</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.ShadowBox"></span><code>ShadowBox</code></td><td><code>15</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.BorderFrame"></span><code>BorderFrame</code></td><td><code>16</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.ShadowFrame"></span><code>ShadowFrame</code></td><td><code>17</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.RoundedBox"></span><code>RoundedBox</code></td><td><code>18</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.RShadowBox"></span><code>RShadowBox</code></td><td><code>19</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.RoundedFrame"></span><code>RoundedFrame</code></td><td><code>20</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.RFlatBox"></span><code>RFlatBox</code></td><td><code>21</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.RoundUpBox"></span><code>RoundUpBox</code></td><td><code>22</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.RoundDownBox"></span><code>RoundDownBox</code></td><td><code>23</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.DiamondUpBox"></span><code>DiamondUpBox</code></td><td><code>24</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.DiamondDownBox"></span><code>DiamondDownBox</code></td><td><code>25</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OvalBox"></span><code>OvalBox</code></td><td><code>26</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OShadowBox"></span><code>OShadowBox</code></td><td><code>27</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OvalFrame"></span><code>OvalFrame</code></td><td><code>28</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OFlatBox"></span><code>OFlatBox</code></td><td><code>29</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.PlasticUpBox"></span><code>PlasticUpBox</code></td><td><code>30</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.PlasticDownBox"></span><code>PlasticDownBox</code></td><td><code>31</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.PlasticUpFrame"></span><code>PlasticUpFrame</code></td><td><code>32</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.PlasticDownFrame"></span><code>PlasticDownFrame</code></td><td><code>33</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.PlasticThinUpBox"></span><code>PlasticThinUpBox</code></td><td><code>34</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.PlasticThinDownBox"></span><code>PlasticThinDownBox</code></td><td><code>35</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.PlasticRoundUpBox"></span><code>PlasticRoundUpBox</code></td><td><code>36</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.PlasticRoundDownBox"></span><code>PlasticRoundDownBox</code></td><td><code>37</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkUpBox"></span><code>GtkUpBox</code></td><td><code>38</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkDownBox"></span><code>GtkDownBox</code></td><td><code>39</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkUpFrame"></span><code>GtkUpFrame</code></td><td><code>40</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkDownFrame"></span><code>GtkDownFrame</code></td><td><code>41</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkThinUpBox"></span><code>GtkThinUpBox</code></td><td><code>42</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkThinDownBox"></span><code>GtkThinDownBox</code></td><td><code>43</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkThinUpFrame"></span><code>GtkThinUpFrame</code></td><td><code>44</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkThinDownFrame"></span><code>GtkThinDownFrame</code></td><td><code>45</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkRoundUpBox"></span><code>GtkRoundUpBox</code></td><td><code>46</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkRoundUpFrame"></span><code>GtkRoundUpFrame</code></td><td><code>46</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkRoundDownBox"></span><code>GtkRoundDownBox</code></td><td><code>47</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GtkRoundDownFrame"></span><code>GtkRoundDownFrame</code></td><td><code>47</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GleamUpBox"></span><code>GleamUpBox</code></td><td><code>48</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GleamDownBox"></span><code>GleamDownBox</code></td><td><code>49</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GleamUpFrame"></span><code>GleamUpFrame</code></td><td><code>50</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GleamDownFrame"></span><code>GleamDownFrame</code></td><td><code>51</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GleamThinUpBox"></span><code>GleamThinUpBox</code></td><td><code>52</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GleamThinDownBox"></span><code>GleamThinDownBox</code></td><td><code>53</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GleamRoundUpBox"></span><code>GleamRoundUpBox</code></td><td><code>54</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.GleamRoundDownBox"></span><code>GleamRoundDownBox</code></td><td><code>55</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyUpBox"></span><code>OxyUpBox</code></td><td><code>56</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyDownBox"></span><code>OxyDownBox</code></td><td><code>57</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyUpFrame"></span><code>OxyUpFrame</code></td><td><code>58</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyDownFrame"></span><code>OxyDownFrame</code></td><td><code>59</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyThinUpBox"></span><code>OxyThinUpBox</code></td><td><code>60</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyThinDownBox"></span><code>OxyThinDownBox</code></td><td><code>61</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyThinUpFrame"></span><code>OxyThinUpFrame</code></td><td><code>62</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyThinDownFrame"></span><code>OxyThinDownFrame</code></td><td><code>63</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyRoundUpBox"></span><code>OxyRoundUpBox</code></td><td><code>64</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyRoundDownBox"></span><code>OxyRoundDownBox</code></td><td><code>65</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyButtonUpBox"></span><code>OxyButtonUpBox</code></td><td><code>66</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.OxyButtonDownBox"></span><code>OxyButtonDownBox</code></td><td><code>67</code></td><td></td></tr>
+<tr><td><span class="target" id="BoxType.FreeBoxType"></span><code>FreeBoxType</code></td><td><code>68</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="BoxType.apply"></span><code>def apply(code: Int): BoxType</code></li>
+<li><span class="target" id="BoxType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="BoxType.bar"></span><code>def |(o: BoxType): BoxType</code></li>
+<li><span class="target" id="BoxType.amp"></span><code>def &amp;(o: BoxType): BoxType</code></li>
+<li><span class="target" id="BoxType.has"></span><code>def has(o: BoxType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="BoxType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>BoxType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="BrowserScrollbar"><a class="anchor" href="#BrowserScrollbar"><code>BrowserScrollbar</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_BrowserScrollbar</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="BrowserScrollbar.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserScrollbar.Horizontal"></span><code>Horizontal</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserScrollbar.Vertical"></span><code>Vertical</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserScrollbar.Both"></span><code>Both</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserScrollbar.AlwaysOn"></span><code>AlwaysOn</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserScrollbar.HorizontalAlways"></span><code>HorizontalAlways</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserScrollbar.VerticalAlways"></span><code>VerticalAlways</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserScrollbar.BothAlways"></span><code>BothAlways</code></td><td><code>7</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="BrowserScrollbar.apply"></span><code>def apply(code: Int): BrowserScrollbar</code></li>
+<li><span class="target" id="BrowserScrollbar.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="BrowserScrollbar.bar"></span><code>def |(o: BrowserScrollbar): BrowserScrollbar</code></li>
+<li><span class="target" id="BrowserScrollbar.amp"></span><code>def &amp;(o: BrowserScrollbar): BrowserScrollbar</code></li>
+<li><span class="target" id="BrowserScrollbar.has"></span><code>def has(o: BrowserScrollbar): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="BrowserScrollbar.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>BrowserScrollbar(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="BrowserType"><a class="anchor" href="#BrowserType"><code>BrowserType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_BrowserType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="BrowserType.Normal"></span><code>Normal</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserType.Select"></span><code>Select</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserType.Hold"></span><code>Hold</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="BrowserType.Multi"></span><code>Multi</code></td><td><code>3</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="BrowserType.apply"></span><code>def apply(code: Int): BrowserType</code></li>
+<li><span class="target" id="BrowserType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="BrowserType.bar"></span><code>def |(o: BrowserType): BrowserType</code></li>
+<li><span class="target" id="BrowserType.amp"></span><code>def &amp;(o: BrowserType): BrowserType</code></li>
+<li><span class="target" id="BrowserType.has"></span><code>def has(o: BrowserType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="BrowserType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>BrowserType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="ButtonType"><a class="anchor" href="#ButtonType"><code>ButtonType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_ButtonType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="ButtonType.Normal"></span><code>Normal</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="ButtonType.Toggle"></span><code>Toggle</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="ButtonType.Radio"></span><code>Radio</code></td><td><code>102</code></td><td></td></tr>
+<tr><td><span class="target" id="ButtonType.Hidden"></span><code>Hidden</code></td><td><code>3</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="ButtonType.apply"></span><code>def apply(code: Int): ButtonType</code></li>
+<li><span class="target" id="ButtonType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="ButtonType.bar"></span><code>def |(o: ButtonType): ButtonType</code></li>
+<li><span class="target" id="ButtonType.amp"></span><code>def &amp;(o: ButtonType): ButtonType</code></li>
+<li><span class="target" id="ButtonType.has"></span><code>def has(o: ButtonType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="ButtonType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>ButtonType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="CallbackReason"><a class="anchor" href="#CallbackReason"><code>CallbackReason</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/EnumExtras.scala"><code>EnumExtras.scala</code></a></p>
+<p>FLTK 1.4&#x27;s <code>Fl_Callback_Reason</code> (<code>Enumerations.H</code>); cfltk has no enum for it.
+Values come straight from FLTK. An opaque Int, so unknown values pass through.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="CallbackReason.Unknown"></span><code>Unknown</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.Selected"></span><code>Selected</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.Deselected"></span><code>Deselected</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.Reselected"></span><code>Reselected</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.Opened"></span><code>Opened</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.Closed"></span><code>Closed</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.Dragged"></span><code>Dragged</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.Cancelled"></span><code>Cancelled</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.Changed"></span><code>Changed</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.GotFocus"></span><code>GotFocus</code></td><td><code>9</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.LostFocus"></span><code>LostFocus</code></td><td><code>10</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.Released"></span><code>Released</code></td><td><code>11</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.EnterKey"></span><code>EnterKey</code></td><td><code>12</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackReason.User"></span><code>User</code></td><td><code>32</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="CallbackReason.apply"></span><code>def apply(code: Int): CallbackReason</code></li>
+<li><span class="target" id="CallbackReason.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="CallbackReason.name"></span><code>def name: String</code></li>
+</ul>
+<h2 id="CallbackTrigger"><a class="anchor" href="#CallbackTrigger"><code>CallbackTrigger</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_CallbackTrigger</code>. An opaque Int: any value FLTK returns is kept as is. Combine with <code>|</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="CallbackTrigger.Never"></span><code>Never</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackTrigger.Changed"></span><code>Changed</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackTrigger.NotChanged"></span><code>NotChanged</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackTrigger.Release"></span><code>Release</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackTrigger.ReleaseAlways"></span><code>ReleaseAlways</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackTrigger.EnterKey"></span><code>EnterKey</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackTrigger.EnterKeyAlways"></span><code>EnterKeyAlways</code></td><td><code>10</code></td><td></td></tr>
+<tr><td><span class="target" id="CallbackTrigger.EnterKeyChanged"></span><code>EnterKeyChanged</code></td><td><code>11</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="CallbackTrigger.apply"></span><code>def apply(code: Int): CallbackTrigger</code></li>
+<li><span class="target" id="CallbackTrigger.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="CallbackTrigger.bar"></span><code>def |(o: CallbackTrigger): CallbackTrigger</code></li>
+<li><span class="target" id="CallbackTrigger.amp"></span><code>def &amp;(o: CallbackTrigger): CallbackTrigger</code></li>
+<li><span class="target" id="CallbackTrigger.has"></span><code>def has(o: CallbackTrigger): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="CallbackTrigger.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>CallbackTrigger(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="CharFlags"><a class="anchor" href="#CharFlags"><code>CharFlags</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Terminal.scala"><code>Terminal.scala</code></a></p>
+<p>Per-cell color flags (<code>Fl_Terminal::CharFlags</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="CharFlags.None"></span><code>None</code></td><td><code>0x00</code></td><td></td></tr>
+<tr><td><span class="target" id="CharFlags.FgXterm"></span><code>FgXterm</code></td><td><code>0x01</code></td><td></td></tr>
+<tr><td><span class="target" id="CharFlags.BgXterm"></span><code>BgXterm</code></td><td><code>0x02</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="CharFlags.apply"></span><code>def apply(code: Int): CharFlags</code></li>
+<li><span class="target" id="CharFlags.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="CharFlags.bar"></span><code>def |(o: CharFlags): CharFlags</code></li>
+</ul>
+<h2 id="ChartType"><a class="anchor" href="#ChartType"><code>ChartType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_ChartType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="ChartType.Bar"></span><code>Bar</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="ChartType.HorizontalBar"></span><code>HorizontalBar</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="ChartType.Line"></span><code>Line</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="ChartType.Fill"></span><code>Fill</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="ChartType.Spike"></span><code>Spike</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="ChartType.Pie"></span><code>Pie</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="ChartType.SpecialPie"></span><code>SpecialPie</code></td><td><code>6</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="ChartType.apply"></span><code>def apply(code: Int): ChartType</code></li>
+<li><span class="target" id="ChartType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="ChartType.bar"></span><code>def |(o: ChartType): ChartType</code></li>
+<li><span class="target" id="ChartType.amp"></span><code>def &amp;(o: ChartType): ChartType</code></li>
+<li><span class="target" id="ChartType.has"></span><code>def has(o: ChartType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="ChartType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>ChartType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="ClockType"><a class="anchor" href="#ClockType"><code>ClockType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_ClockType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="ClockType.Square"></span><code>Square</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="ClockType.Round"></span><code>Round</code></td><td><code>1</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="ClockType.apply"></span><code>def apply(code: Int): ClockType</code></li>
+<li><span class="target" id="ClockType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="ClockType.bar"></span><code>def |(o: ClockType): ClockType</code></li>
+<li><span class="target" id="ClockType.amp"></span><code>def &amp;(o: ClockType): ClockType</code></li>
+<li><span class="target" id="ClockType.has"></span><code>def has(o: ClockType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="ClockType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>ClockType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="Color"><a class="anchor" href="#Color"><code>Color</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Color</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Color.ForeGround"></span><code>ForeGround</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Foreground"></span><code>Foreground</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.BackGround2"></span><code>BackGround2</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Background2"></span><code>Background2</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Inactive"></span><code>Inactive</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Selection"></span><code>Selection</code></td><td><code>15</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Gray0"></span><code>Gray0</code></td><td><code>32</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Dark3"></span><code>Dark3</code></td><td><code>39</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Dark2"></span><code>Dark2</code></td><td><code>45</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Dark1"></span><code>Dark1</code></td><td><code>47</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.FrameDefault"></span><code>FrameDefault</code></td><td><code>49</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.BackGround"></span><code>BackGround</code></td><td><code>49</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Background"></span><code>Background</code></td><td><code>49</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Light1"></span><code>Light1</code></td><td><code>50</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Light2"></span><code>Light2</code></td><td><code>52</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Light3"></span><code>Light3</code></td><td><code>54</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Black"></span><code>Black</code></td><td><code>56</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Red"></span><code>Red</code></td><td><code>88</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Green"></span><code>Green</code></td><td><code>63</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Yellow"></span><code>Yellow</code></td><td><code>95</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Blue"></span><code>Blue</code></td><td><code>216</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Magenta"></span><code>Magenta</code></td><td><code>248</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.Cyan"></span><code>Cyan</code></td><td><code>223</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.DarkRed"></span><code>DarkRed</code></td><td><code>72</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.DarkGreen"></span><code>DarkGreen</code></td><td><code>60</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.DarkYellow"></span><code>DarkYellow</code></td><td><code>76</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.DarkBlue"></span><code>DarkBlue</code></td><td><code>136</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.DarkMagenta"></span><code>DarkMagenta</code></td><td><code>152</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.DarkCyan"></span><code>DarkCyan</code></td><td><code>140</code></td><td></td></tr>
+<tr><td><span class="target" id="Color.White"></span><code>White</code></td><td><code>255</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Color.apply"></span><code>def apply(code: Int): Color</code></li>
+<li><span class="target" id="Color.rgb"></span><code>def rgb(r: Int, g: Int, b: Int): Color</code>: A true-color value (FLTK&#x27;s <code>fl_rgb_color</code>: 0xRRGGBB00; black is index 56).</li>
+<li><span class="target" id="Color.fromHex"></span><code>def fromHex(rgbHex: Int): Color</code>: From 0xRRGGBB.</li>
+<li><span class="target" id="Color.fromHexString"></span><code>def fromHexString(s: String): Color</code>: From &quot;#rrggbb&quot; or &quot;rrggbb&quot;.</li>
+<li><span class="target" id="Color.byIndex"></span><code>def byIndex(i: Int): Color</code>: An entry of FLTK&#x27;s 256-color map.</li>
+<li><span class="target" id="Color.grayRamp"></span><code>def grayRamp(i: Int): Color</code>: One of FLTK&#x27;s 24 grays (0 = black ..</li>
+<li><span class="target" id="Color.setIndex"></span><code>def setIndex(i: Int, r: Int, g: Int, b: Int): Unit</code>: Changes a colormap entry (affects everything drawn with that index).</li>
+<li><span class="target" id="Color.average"></span><code>def average(a: Color, b: Color, weight: Double): Color</code>: A blend: <code>weight</code> of <code>a</code>, the rest of <code>b</code>.</li>
+<li><span class="target" id="Color.toRgb"></span><code>def toRgb: (Int, Int, Int)</code>: (r, g, b) of this color, looking indexed colors up in the colormap.</li>
+<li><span class="target" id="Color.toHexString"></span><code>def toHexString: String</code></li>
+<li><span class="target" id="Color.darker"></span><code>def darker: Color</code></li>
+<li><span class="target" id="Color.lighter"></span><code>def lighter: Color</code></li>
+<li><span class="target" id="Color.inactive"></span><code>def inactive: Color</code></li>
+<li><span class="target" id="Color.contrast"></span><code>def contrast(background: Color): Color</code>: <code>c</code>, or black/white if <code>c</code> wouldn&#x27;t be readable on <code>background</code>.</li>
+<li><span class="target" id="Color.isRgb"></span><code>def isRgb: Boolean</code>: True for 0xRRGGBB00 colors, false for colormap indexes.</li>
+<li><span class="target" id="Color.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Color.bar"></span><code>def |(o: Color): Color</code></li>
+<li><span class="target" id="Color.amp"></span><code>def &amp;(o: Color): Color</code></li>
+<li><span class="target" id="Color.has"></span><code>def has(o: Color): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="Color.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>Color(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="ColorDepth"><a class="anchor" href="#ColorDepth"><code>ColorDepth</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Image.scala"><code>Image.scala</code></a></p>
+<p>Bytes per pixel of raw image data (Rust&#x27;s <code>ColorDepth</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="ColorDepth.L8"></span><code>L8</code></td><td></td><td></td></tr>
+<tr><td><span class="target" id="ColorDepth.La8"></span><code>La8</code></td><td></td><td></td></tr>
+<tr><td><span class="target" id="ColorDepth.Rgb8"></span><code>Rgb8</code></td><td></td><td></td></tr>
+<tr><td><span class="target" id="ColorDepth.Rgba8"></span><code>Rgba8</code></td><td></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="ColorDepth.fromCode"></span><code>def fromCode(d: Int): ColorDepth</code></li>
+</ul>
+<h2 id="ColorMode"><a class="anchor" href="#ColorMode"><code>ColorMode</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Dialog.scala"><code>Dialog.scala</code></a></p>
+<p>Mode of <a href="core/Dialog.html#colorChooser"><code>Dialog.colorChooser</code></a>&#x27;s value fields.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="ColorMode.Rgb"></span><code>Rgb</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="ColorMode.Byte"></span><code>Byte</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="ColorMode.Hex"></span><code>Hex</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="ColorMode.Hsv"></span><code>Hsv</code></td><td><code>3</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="ColorMode.apply"></span><code>def apply(code: Int): ColorMode</code></li>
+<li><span class="target" id="ColorMode.code"></span><code>def code: Int</code></li>
+</ul>
+<h2 id="CounterType"><a class="anchor" href="#CounterType"><code>CounterType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_CounterType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="CounterType.Normal"></span><code>Normal</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="CounterType.Simple"></span><code>Simple</code></td><td><code>1</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="CounterType.apply"></span><code>def apply(code: Int): CounterType</code></li>
+<li><span class="target" id="CounterType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="CounterType.bar"></span><code>def |(o: CounterType): CounterType</code></li>
+<li><span class="target" id="CounterType.amp"></span><code>def &amp;(o: CounterType): CounterType</code></li>
+<li><span class="target" id="CounterType.has"></span><code>def has(o: CounterType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="CounterType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>CounterType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="Cursor"><a class="anchor" href="#Cursor"><code>Cursor</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Cursor</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Cursor.Default"></span><code>Default</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.Arrow"></span><code>Arrow</code></td><td><code>35</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.Cross"></span><code>Cross</code></td><td><code>66</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.Wait"></span><code>Wait</code></td><td><code>76</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.Insert"></span><code>Insert</code></td><td><code>77</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.Hand"></span><code>Hand</code></td><td><code>31</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.Help"></span><code>Help</code></td><td><code>47</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.Move"></span><code>Move</code></td><td><code>27</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.NS"></span><code>NS</code></td><td><code>78</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.WE"></span><code>WE</code></td><td><code>79</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.NWSE"></span><code>NWSE</code></td><td><code>80</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.NESW"></span><code>NESW</code></td><td><code>81</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.N"></span><code>N</code></td><td><code>70</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.NE"></span><code>NE</code></td><td><code>69</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.E"></span><code>E</code></td><td><code>49</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.SE"></span><code>SE</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.S"></span><code>S</code></td><td><code>9</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.SW"></span><code>SW</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.W"></span><code>W</code></td><td><code>36</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.NW"></span><code>NW</code></td><td><code>68</code></td><td></td></tr>
+<tr><td><span class="target" id="Cursor.None"></span><code>None</code></td><td><code>255</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Cursor.apply"></span><code>def apply(code: Int): Cursor</code></li>
+<li><span class="target" id="Cursor.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Cursor.bar"></span><code>def |(o: Cursor): Cursor</code></li>
+<li><span class="target" id="Cursor.amp"></span><code>def &amp;(o: Cursor): Cursor</code></li>
+<li><span class="target" id="Cursor.has"></span><code>def has(o: Cursor): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="Cursor.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>Cursor(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="Damage"><a class="anchor" href="#Damage"><code>Damage</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Damage</code>. An opaque Int: any value FLTK returns is kept as is. Combine with <code>|</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Damage.Child"></span><code>Child</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="Damage.Expose"></span><code>Expose</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="Damage.Scroll"></span><code>Scroll</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="Damage.Overlay"></span><code>Overlay</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="Damage.User1"></span><code>User1</code></td><td><code>16</code></td><td></td></tr>
+<tr><td><span class="target" id="Damage.User2"></span><code>User2</code></td><td><code>32</code></td><td></td></tr>
+<tr><td><span class="target" id="Damage.All"></span><code>All</code></td><td><code>128</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Damage.apply"></span><code>def apply(code: Int): Damage</code></li>
+<li><span class="target" id="Damage.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Damage.bar"></span><code>def |(o: Damage): Damage</code></li>
+<li><span class="target" id="Damage.amp"></span><code>def &amp;(o: Damage): Damage</code></li>
+<li><span class="target" id="Damage.has"></span><code>def has(o: Damage): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="Damage.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>Damage(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="DialType"><a class="anchor" href="#DialType"><code>DialType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_DialType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="DialType.Normal"></span><code>Normal</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="DialType.Line"></span><code>Line</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="DialType.Fill"></span><code>Fill</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="DialType.apply"></span><code>def apply(code: Int): DialType</code></li>
+<li><span class="target" id="DialType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="DialType.bar"></span><code>def |(o: DialType): DialType</code></li>
+<li><span class="target" id="DialType.amp"></span><code>def &amp;(o: DialType): DialType</code></li>
+<li><span class="target" id="DialType.has"></span><code>def has(o: DialType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="DialType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>DialType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="DragType"><a class="anchor" href="#DragType"><code>DragType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_DragType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="DragType.None"></span><code>None</code></td><td><code>-2</code></td><td></td></tr>
+<tr><td><span class="target" id="DragType.StartDnd"></span><code>StartDnd</code></td><td><code>-1</code></td><td></td></tr>
+<tr><td><span class="target" id="DragType.Char"></span><code>Char</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="DragType.Word"></span><code>Word</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="DragType.Line"></span><code>Line</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="DragType.apply"></span><code>def apply(code: Int): DragType</code></li>
+<li><span class="target" id="DragType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="DragType.bar"></span><code>def |(o: DragType): DragType</code></li>
+<li><span class="target" id="DragType.amp"></span><code>def &amp;(o: DragType): DragType</code></li>
+<li><span class="target" id="DragType.has"></span><code>def has(o: DragType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="DragType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>DragType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="Event"><a class="anchor" href="#Event"><code>Event</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Event</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Event.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Push"></span><code>Push</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Released"></span><code>Released</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Enter"></span><code>Enter</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Leave"></span><code>Leave</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Drag"></span><code>Drag</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Focus"></span><code>Focus</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Unfocus"></span><code>Unfocus</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.KeyDown"></span><code>KeyDown</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.KeyUp"></span><code>KeyUp</code></td><td><code>9</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Close"></span><code>Close</code></td><td><code>10</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Move"></span><code>Move</code></td><td><code>11</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Shortcut"></span><code>Shortcut</code></td><td><code>12</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Deactivate"></span><code>Deactivate</code></td><td><code>13</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Activate"></span><code>Activate</code></td><td><code>14</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Hide"></span><code>Hide</code></td><td><code>15</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Show"></span><code>Show</code></td><td><code>16</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Paste"></span><code>Paste</code></td><td><code>17</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.SelectionClear"></span><code>SelectionClear</code></td><td><code>18</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.MouseWheel"></span><code>MouseWheel</code></td><td><code>19</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.DndEnter"></span><code>DndEnter</code></td><td><code>20</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.DndDrag"></span><code>DndDrag</code></td><td><code>21</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.DndLeave"></span><code>DndLeave</code></td><td><code>22</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.DndRelease"></span><code>DndRelease</code></td><td><code>23</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.ScreenConfigChanged"></span><code>ScreenConfigChanged</code></td><td><code>24</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Fullscreen"></span><code>Fullscreen</code></td><td><code>25</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.ZoomGesture"></span><code>ZoomGesture</code></td><td><code>26</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.ZoomEvent"></span><code>ZoomEvent</code></td><td><code>27</code></td><td></td></tr>
+<tr><td><span class="target" id="Event.Resize"></span><code>Resize</code></td><td><code>28</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Event.apply"></span><code>def apply(code: Int): Event</code></li>
+<li><span class="target" id="Event.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Event.bar"></span><code>def |(o: Event): Event</code></li>
+<li><span class="target" id="Event.amp"></span><code>def &amp;(o: Event): Event</code></li>
+<li><span class="target" id="Event.has"></span><code>def has(o: Event): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="Event.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>Event(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="FileChooserType"><a class="anchor" href="#FileChooserType"><code>FileChooserType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_FileChooserType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="FileChooserType.Single"></span><code>Single</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="FileChooserType.Multi"></span><code>Multi</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="FileChooserType.Create"></span><code>Create</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="FileChooserType.Directory"></span><code>Directory</code></td><td><code>4</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="FileChooserType.apply"></span><code>def apply(code: Int): FileChooserType</code></li>
+<li><span class="target" id="FileChooserType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="FileChooserType.bar"></span><code>def |(o: FileChooserType): FileChooserType</code></li>
+<li><span class="target" id="FileChooserType.amp"></span><code>def &amp;(o: FileChooserType): FileChooserType</code></li>
+<li><span class="target" id="FileChooserType.has"></span><code>def has(o: FileChooserType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="FileChooserType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>FileChooserType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="FileDialogOptions"><a class="anchor" href="#FileDialogOptions"><code>FileDialogOptions</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_FileDialogOptions</code>. An opaque Int: any value FLTK returns is kept as is. Combine with <code>|</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="FileDialogOptions.NoOptions"></span><code>NoOptions</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="FileDialogOptions.SaveAsConfirm"></span><code>SaveAsConfirm</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="FileDialogOptions.NewFolder"></span><code>NewFolder</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="FileDialogOptions.Preview"></span><code>Preview</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="FileDialogOptions.UseFilterExt"></span><code>UseFilterExt</code></td><td><code>8</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="FileDialogOptions.apply"></span><code>def apply(code: Int): FileDialogOptions</code></li>
+<li><span class="target" id="FileDialogOptions.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="FileDialogOptions.bar"></span><code>def |(o: FileDialogOptions): FileDialogOptions</code></li>
+<li><span class="target" id="FileDialogOptions.amp"></span><code>def &amp;(o: FileDialogOptions): FileDialogOptions</code></li>
+<li><span class="target" id="FileDialogOptions.has"></span><code>def has(o: FileDialogOptions): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="FileDialogOptions.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>FileDialogOptions(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="FileDialogType"><a class="anchor" href="#FileDialogType"><code>FileDialogType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_FileDialogType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="FileDialogType.BrowseFile"></span><code>BrowseFile</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="FileDialogType.BrowseDir"></span><code>BrowseDir</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="FileDialogType.BrowseMultiFile"></span><code>BrowseMultiFile</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="FileDialogType.BrowseMultiDir"></span><code>BrowseMultiDir</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="FileDialogType.BrowseSaveFile"></span><code>BrowseSaveFile</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="FileDialogType.BrowseSaveDir"></span><code>BrowseSaveDir</code></td><td><code>5</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="FileDialogType.apply"></span><code>def apply(code: Int): FileDialogType</code></li>
+<li><span class="target" id="FileDialogType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="FileDialogType.bar"></span><code>def |(o: FileDialogType): FileDialogType</code></li>
+<li><span class="target" id="FileDialogType.amp"></span><code>def &amp;(o: FileDialogType): FileDialogType</code></li>
+<li><span class="target" id="FileDialogType.has"></span><code>def has(o: FileDialogType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="FileDialogType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>FileDialogType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="FileType"><a class="anchor" href="#FileType"><code>FileType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_FileType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="FileType.Files"></span><code>Files</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="FileType.Dirs"></span><code>Dirs</code></td><td><code>1</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="FileType.apply"></span><code>def apply(code: Int): FileType</code></li>
+<li><span class="target" id="FileType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="FileType.bar"></span><code>def |(o: FileType): FileType</code></li>
+<li><span class="target" id="FileType.amp"></span><code>def &amp;(o: FileType): FileType</code></li>
+<li><span class="target" id="FileType.has"></span><code>def has(o: FileType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="FileType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>FileType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="FlexType"><a class="anchor" href="#FlexType"><code>FlexType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_FlexType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="FlexType.Column"></span><code>Column</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="FlexType.Row"></span><code>Row</code></td><td><code>1</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="FlexType.apply"></span><code>def apply(code: Int): FlexType</code></li>
+<li><span class="target" id="FlexType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="FlexType.bar"></span><code>def |(o: FlexType): FlexType</code></li>
+<li><span class="target" id="FlexType.amp"></span><code>def &amp;(o: FlexType): FlexType</code></li>
+<li><span class="target" id="FlexType.has"></span><code>def has(o: FlexType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="FlexType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>FlexType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="Font"><a class="anchor" href="#Font"><code>Font</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Font</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Font.Helvetica"></span><code>Helvetica</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.HelveticaBold"></span><code>HelveticaBold</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.HelveticaItalic"></span><code>HelveticaItalic</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.HelveticaBoldItalic"></span><code>HelveticaBoldItalic</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.Courier"></span><code>Courier</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.CourierBold"></span><code>CourierBold</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.CourierItalic"></span><code>CourierItalic</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.CourierBoldItalic"></span><code>CourierBoldItalic</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.Times"></span><code>Times</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.TimesBold"></span><code>TimesBold</code></td><td><code>9</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.TimesItalic"></span><code>TimesItalic</code></td><td><code>10</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.TimesBoldItalic"></span><code>TimesBoldItalic</code></td><td><code>11</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.Symbol"></span><code>Symbol</code></td><td><code>12</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.Screen"></span><code>Screen</code></td><td><code>13</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.ScreenBold"></span><code>ScreenBold</code></td><td><code>14</code></td><td></td></tr>
+<tr><td><span class="target" id="Font.Zapfdingbats"></span><code>Zapfdingbats</code></td><td><code>15</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Font.apply"></span><code>def apply(code: Int): Font</code></li>
+<li><span class="target" id="Font.byIndex"></span><code>def byIndex(i: Int): Font</code>: Font <code>i</code> (0-15 built in; more after <code>Font.loadSystemFonts()</code>).</li>
+<li><span class="target" id="Font.loadSystemFonts"></span><code>def loadSystemFonts(): Int</code>: Loads the system&#x27;s fonts into FLTK&#x27;s table; returns how many fonts there are.</li>
+<li><span class="target" id="Font.count"></span><code>def count: Int</code>: Number of fonts in FLTK&#x27;s table: 16 until <code>loadSystemFonts()</code>.</li>
+<li><span class="target" id="Font.all"></span><code>def all: IndexedSeq[String]</code>: Names of all fonts in FLTK&#x27;s table, by index.</li>
+<li><span class="target" id="Font.byName"></span><code>def byName(name: String): Option[Font]</code>: The font with that name (as in <code>all</code>), if loaded.</li>
+<li><span class="target" id="Font.set"></span><code>def set(slot: Font, name: String): Unit</code>: Replaces font <code>slot</code> with a system font by name (e.g.</li>
+<li><span class="target" id="Font.fontName"></span><code>def fontName: String</code>: FLTK&#x27;s name for it.</li>
+<li><span class="target" id="Font.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Font.bar"></span><code>def |(o: Font): Font</code></li>
+<li><span class="target" id="Font.amp"></span><code>def &amp;(o: Font): Font</code></li>
+<li><span class="target" id="Font.has"></span><code>def has(o: Font): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="Font.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>Font(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="GridAlign"><a class="anchor" href="#GridAlign"><code>GridAlign</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Groups.scala"><code>Groups.scala</code></a></p>
+<p>Alignment of a widget in a <a href="core/Grid.html"><code>Grid</code></a> cell (FLTK&#x27;s <code>Fl_Grid_Align</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="GridAlign.Center"></span><code>Center</code></td><td><code>0x0000</code></td><td></td></tr>
+<tr><td><span class="target" id="GridAlign.Top"></span><code>Top</code></td><td><code>0x0001</code></td><td></td></tr>
+<tr><td><span class="target" id="GridAlign.Bottom"></span><code>Bottom</code></td><td><code>0x0002</code></td><td></td></tr>
+<tr><td><span class="target" id="GridAlign.Left"></span><code>Left</code></td><td><code>0x0004</code></td><td></td></tr>
+<tr><td><span class="target" id="GridAlign.Right"></span><code>Right</code></td><td><code>0x0008</code></td><td></td></tr>
+<tr><td><span class="target" id="GridAlign.Horizontal"></span><code>Horizontal</code></td><td><code>0x0010</code></td><td></td></tr>
+<tr><td><span class="target" id="GridAlign.Vertical"></span><code>Vertical</code></td><td><code>0x0020</code></td><td></td></tr>
+<tr><td><span class="target" id="GridAlign.Fill"></span><code>Fill</code></td><td><code>0x0030</code></td><td></td></tr>
+<tr><td><span class="target" id="GridAlign.Proportional"></span><code>Proportional</code></td><td><code>0x0040</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="GridAlign.apply"></span><code>def apply(code: Int): GridAlign</code></li>
+<li><span class="target" id="GridAlign.TopLeft"></span><code>val TopLeft: GridAlign</code></li>
+<li><span class="target" id="GridAlign.TopRight"></span><code>val TopRight: GridAlign</code></li>
+<li><span class="target" id="GridAlign.BottomLeft"></span><code>val BottomLeft: GridAlign</code></li>
+<li><span class="target" id="GridAlign.BottomRight"></span><code>val BottomRight: GridAlign</code></li>
+<li><span class="target" id="GridAlign.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="GridAlign.bar"></span><code>def |(o: GridAlign): GridAlign</code></li>
+</ul>
+<h2 id="InputType"><a class="anchor" href="#InputType"><code>InputType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_InputType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="InputType.Normal"></span><code>Normal</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="InputType.Float"></span><code>Float</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="InputType.Int"></span><code>Int</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="InputType.Multiline"></span><code>Multiline</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="InputType.Secret"></span><code>Secret</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="InputType.Input"></span><code>Input</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="InputType.Readonly"></span><code>Readonly</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="InputType.Wrap"></span><code>Wrap</code></td><td><code>16</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="InputType.apply"></span><code>def apply(code: Int): InputType</code></li>
+<li><span class="target" id="InputType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="InputType.bar"></span><code>def |(o: InputType): InputType</code></li>
+<li><span class="target" id="InputType.amp"></span><code>def &amp;(o: InputType): InputType</code></li>
+<li><span class="target" id="InputType.has"></span><code>def has(o: InputType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="InputType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>InputType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="Key"><a class="anchor" href="#Key"><code>Key</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Key</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Key.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Button"></span><code>Button</code></td><td><code>65256</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.BackSpace"></span><code>BackSpace</code></td><td><code>65288</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Tab"></span><code>Tab</code></td><td><code>65289</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.IsoKey"></span><code>IsoKey</code></td><td><code>65292</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Enter"></span><code>Enter</code></td><td><code>65293</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Pause"></span><code>Pause</code></td><td><code>65299</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.ScrollLock"></span><code>ScrollLock</code></td><td><code>65300</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Escape"></span><code>Escape</code></td><td><code>65307</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Kana"></span><code>Kana</code></td><td><code>65326</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Eisu"></span><code>Eisu</code></td><td><code>65327</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Yen"></span><code>Yen</code></td><td><code>65328</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.JISUnderscore"></span><code>JISUnderscore</code></td><td><code>65329</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Home"></span><code>Home</code></td><td><code>65360</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Left"></span><code>Left</code></td><td><code>65361</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Up"></span><code>Up</code></td><td><code>65362</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Right"></span><code>Right</code></td><td><code>65363</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Down"></span><code>Down</code></td><td><code>65364</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.PageUp"></span><code>PageUp</code></td><td><code>65365</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.PageDown"></span><code>PageDown</code></td><td><code>65366</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.End"></span><code>End</code></td><td><code>65367</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Print"></span><code>Print</code></td><td><code>65377</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Insert"></span><code>Insert</code></td><td><code>65379</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Menu"></span><code>Menu</code></td><td><code>65383</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Help"></span><code>Help</code></td><td><code>65384</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.NumLock"></span><code>NumLock</code></td><td><code>65407</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.KP"></span><code>KP</code></td><td><code>65408</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.KPEnter"></span><code>KPEnter</code></td><td><code>65421</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.KPLast"></span><code>KPLast</code></td><td><code>65469</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F1"></span><code>F1</code></td><td><code>65470</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F2"></span><code>F2</code></td><td><code>65471</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F3"></span><code>F3</code></td><td><code>65472</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F4"></span><code>F4</code></td><td><code>65473</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F5"></span><code>F5</code></td><td><code>65474</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F6"></span><code>F6</code></td><td><code>65475</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F7"></span><code>F7</code></td><td><code>65476</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F8"></span><code>F8</code></td><td><code>65477</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F9"></span><code>F9</code></td><td><code>65478</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F10"></span><code>F10</code></td><td><code>65479</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F11"></span><code>F11</code></td><td><code>65480</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.F12"></span><code>F12</code></td><td><code>65481</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.FLast"></span><code>FLast</code></td><td><code>65504</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.ShiftL"></span><code>ShiftL</code></td><td><code>65505</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.ShiftR"></span><code>ShiftR</code></td><td><code>65506</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.ControlL"></span><code>ControlL</code></td><td><code>65507</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.ControlR"></span><code>ControlR</code></td><td><code>65508</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.CapsLock"></span><code>CapsLock</code></td><td><code>65509</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.MetaL"></span><code>MetaL</code></td><td><code>65511</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.MetaR"></span><code>MetaR</code></td><td><code>65512</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.AltL"></span><code>AltL</code></td><td><code>65513</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.AltR"></span><code>AltR</code></td><td><code>65514</code></td><td></td></tr>
+<tr><td><span class="target" id="Key.Delete"></span><code>Delete</code></td><td><code>65535</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Key.apply"></span><code>def apply(code: Int): Key</code></li>
+<li><span class="target" id="Key.fromChar"></span><code>def fromChar(c: Char): Key</code>: The key that types <code>c</code> (FLTK uses ASCII/Unicode codes for those).</li>
+<li><span class="target" id="Key.F"></span><code>def F(n: Int): Key</code>: Function key F<code>n</code>.</li>
+<li><span class="target" id="Key.toChar"></span><code>def toChar: Option[Char]</code>: The character, for printable keys.</li>
+<li><span class="target" id="Key.isFunctionKey"></span><code>def isFunctionKey: Boolean</code></li>
+<li><span class="target" id="Key.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Key.bar"></span><code>def |(o: Key): Key</code></li>
+<li><span class="target" id="Key.amp"></span><code>def &amp;(o: Key): Key</code></li>
+<li><span class="target" id="Key.has"></span><code>def has(o: Key): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="Key.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>Key(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="LabelType"><a class="anchor" href="#LabelType"><code>LabelType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_LabelType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="LabelType.Normal"></span><code>Normal</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="LabelType.None"></span><code>None</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="LabelType.Shadow"></span><code>Shadow</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="LabelType.Engraved"></span><code>Engraved</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="LabelType.Embossed"></span><code>Embossed</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="LabelType.Multi"></span><code>Multi</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="LabelType.Icon"></span><code>Icon</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="LabelType.Image"></span><code>Image</code></td><td><code>7</code></td><td></td></tr>
+<tr><td><span class="target" id="LabelType.FreeType"></span><code>FreeType</code></td><td><code>8</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="LabelType.apply"></span><code>def apply(code: Int): LabelType</code></li>
+<li><span class="target" id="LabelType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="LabelType.bar"></span><code>def |(o: LabelType): LabelType</code></li>
+<li><span class="target" id="LabelType.amp"></span><code>def &amp;(o: LabelType): LabelType</code></li>
+<li><span class="target" id="LabelType.has"></span><code>def has(o: LabelType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="LabelType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>LabelType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="LineStyle"><a class="anchor" href="#LineStyle"><code>LineStyle</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_LineStyle</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="LineStyle.Solid"></span><code>Solid</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.Dash"></span><code>Dash</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.Dot"></span><code>Dot</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.DashDot"></span><code>DashDot</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.DashDotDot"></span><code>DashDotDot</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.CapFlat"></span><code>CapFlat</code></td><td><code>100</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.CapRound"></span><code>CapRound</code></td><td><code>200</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.CapSquare"></span><code>CapSquare</code></td><td><code>300</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.JoinMiter"></span><code>JoinMiter</code></td><td><code>1000</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.JoinRound"></span><code>JoinRound</code></td><td><code>2000</code></td><td></td></tr>
+<tr><td><span class="target" id="LineStyle.JoinBevel"></span><code>JoinBevel</code></td><td><code>3000</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="LineStyle.apply"></span><code>def apply(code: Int): LineStyle</code></li>
+<li><span class="target" id="LineStyle.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="LineStyle.bar"></span><code>def |(o: LineStyle): LineStyle</code></li>
+<li><span class="target" id="LineStyle.amp"></span><code>def &amp;(o: LineStyle): LineStyle</code></li>
+<li><span class="target" id="LineStyle.has"></span><code>def has(o: LineStyle): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="LineStyle.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>LineStyle(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="MenuButtonType"><a class="anchor" href="#MenuButtonType"><code>MenuButtonType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_MenuButtonType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="MenuButtonType.Popup1"></span><code>Popup1</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuButtonType.Popup2"></span><code>Popup2</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuButtonType.Popup12"></span><code>Popup12</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuButtonType.Popup3"></span><code>Popup3</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuButtonType.Popup13"></span><code>Popup13</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuButtonType.Popup23"></span><code>Popup23</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuButtonType.Popup123"></span><code>Popup123</code></td><td><code>7</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="MenuButtonType.apply"></span><code>def apply(code: Int): MenuButtonType</code></li>
+<li><span class="target" id="MenuButtonType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="MenuButtonType.bar"></span><code>def |(o: MenuButtonType): MenuButtonType</code></li>
+<li><span class="target" id="MenuButtonType.amp"></span><code>def &amp;(o: MenuButtonType): MenuButtonType</code></li>
+<li><span class="target" id="MenuButtonType.has"></span><code>def has(o: MenuButtonType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="MenuButtonType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>MenuButtonType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="MenuFlag"><a class="anchor" href="#MenuFlag"><code>MenuFlag</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_MenuFlag</code>. An opaque Int: any value FLTK returns is kept as is. Combine with <code>|</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="MenuFlag.Normal"></span><code>Normal</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuFlag.Inactive"></span><code>Inactive</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuFlag.Toggle"></span><code>Toggle</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuFlag.Value"></span><code>Value</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuFlag.Radio"></span><code>Radio</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuFlag.Invisible"></span><code>Invisible</code></td><td><code>16</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuFlag.SubmenuPointer"></span><code>SubmenuPointer</code></td><td><code>32</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuFlag.Submenu"></span><code>Submenu</code></td><td><code>64</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuFlag.MenuDivider"></span><code>MenuDivider</code></td><td><code>128</code></td><td></td></tr>
+<tr><td><span class="target" id="MenuFlag.MenuHorizontal"></span><code>MenuHorizontal</code></td><td><code>256</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="MenuFlag.apply"></span><code>def apply(code: Int): MenuFlag</code></li>
+<li><span class="target" id="MenuFlag.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="MenuFlag.bar"></span><code>def |(o: MenuFlag): MenuFlag</code></li>
+<li><span class="target" id="MenuFlag.amp"></span><code>def &amp;(o: MenuFlag): MenuFlag</code></li>
+<li><span class="target" id="MenuFlag.has"></span><code>def has(o: MenuFlag): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="MenuFlag.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>MenuFlag(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="Mode"><a class="anchor" href="#Mode"><code>Mode</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Mode</code>. An opaque Int: any value FLTK returns is kept as is. Combine with <code>|</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Mode.Rgb"></span><code>Rgb</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.Index"></span><code>Index</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.Double"></span><code>Double</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.Accum"></span><code>Accum</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.Alpha"></span><code>Alpha</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.Depth"></span><code>Depth</code></td><td><code>16</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.Stencil"></span><code>Stencil</code></td><td><code>32</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.Rgb8"></span><code>Rgb8</code></td><td><code>64</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.MultiSample"></span><code>MultiSample</code></td><td><code>128</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.Stereo"></span><code>Stereo</code></td><td><code>256</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.FakeSingle"></span><code>FakeSingle</code></td><td><code>512</code></td><td></td></tr>
+<tr><td><span class="target" id="Mode.Opengl3"></span><code>Opengl3</code></td><td><code>1024</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Mode.apply"></span><code>def apply(code: Int): Mode</code></li>
+<li><span class="target" id="Mode.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Mode.bar"></span><code>def |(o: Mode): Mode</code></li>
+<li><span class="target" id="Mode.amp"></span><code>def &amp;(o: Mode): Mode</code></li>
+<li><span class="target" id="Mode.has"></span><code>def has(o: Mode): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="Mode.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>Mode(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="NativeFileChooser.Result"><a class="anchor" href="#NativeFileChooser.Result"><code>NativeFileChooser.Result</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/FileDialogs.scala"><code>FileDialogs.scala</code></a></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="NativeFileChooser.Result.Picked"></span><code>Picked</code></td><td></td><td></td></tr>
+<tr><td><span class="target" id="NativeFileChooser.Result.Cancelled"></span><code>Cancelled</code></td><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="OutFlags"><a class="anchor" href="#OutFlags"><code>OutFlags</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Terminal.scala"><code>Terminal.scala</code></a></p>
+<p>Output CR/LF translation (<code>Fl_Terminal::OutFlags</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="OutFlags.Off"></span><code>Off</code></td><td><code>0x00</code></td><td></td></tr>
+<tr><td><span class="target" id="OutFlags.CrToLf"></span><code>CrToLf</code></td><td><code>0x01</code></td><td></td></tr>
+<tr><td><span class="target" id="OutFlags.LfToCr"></span><code>LfToCr</code></td><td><code>0x02</code></td><td></td></tr>
+<tr><td><span class="target" id="OutFlags.LfToCrlf"></span><code>LfToCrlf</code></td><td><code>0x04</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="OutFlags.apply"></span><code>def apply(code: Int): OutFlags</code></li>
+<li><span class="target" id="OutFlags.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="OutFlags.bar"></span><code>def |(o: OutFlags): OutFlags</code></li>
+</ul>
+<h2 id="OutputType"><a class="anchor" href="#OutputType"><code>OutputType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_OutputType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="OutputType.Normal"></span><code>Normal</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="OutputType.Multiline"></span><code>Multiline</code></td><td><code>12</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="OutputType.apply"></span><code>def apply(code: Int): OutputType</code></li>
+<li><span class="target" id="OutputType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="OutputType.bar"></span><code>def |(o: OutputType): OutputType</code></li>
+<li><span class="target" id="OutputType.amp"></span><code>def &amp;(o: OutputType): OutputType</code></li>
+<li><span class="target" id="OutputType.has"></span><code>def has(o: OutputType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="OutputType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>OutputType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="PackType"><a class="anchor" href="#PackType"><code>PackType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_PackType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="PackType.Vertical"></span><code>Vertical</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="PackType.Horizontal"></span><code>Horizontal</code></td><td><code>1</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="PackType.apply"></span><code>def apply(code: Int): PackType</code></li>
+<li><span class="target" id="PackType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="PackType.bar"></span><code>def |(o: PackType): PackType</code></li>
+<li><span class="target" id="PackType.amp"></span><code>def &amp;(o: PackType): PackType</code></li>
+<li><span class="target" id="PackType.has"></span><code>def has(o: PackType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="PackType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>PackType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="PositionType"><a class="anchor" href="#PositionType"><code>PositionType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Display.scala"><code>Display.scala</code></a></p>
+<p>Whether a position is a cursor (between characters) or a character.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="PositionType.Cursor"></span><code>Cursor</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="PositionType.Character"></span><code>Character</code></td><td><code>1</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="PositionType.apply"></span><code>def apply(code: Int): PositionType</code></li>
+<li><span class="target" id="PositionType.code"></span><code>def code: Int</code></li>
+</ul>
+<h2 id="PrefsRoot"><a class="anchor" href="#PrefsRoot"><code>PrefsRoot</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Preferences.scala"><code>Preferences.scala</code></a></p>
+<p>Where a preferences database lives (FLTK&#x27;s <code>Fl_Preferences::Root</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="PrefsRoot.System"></span><code>System</code></td><td><code>0</code></td><td>Shared by all users (may not be writable).</td></tr>
+<tr><td><span class="target" id="PrefsRoot.User"></span><code>User</code></td><td><code>1</code></td><td>The user&#x27;s preferences folder.</td></tr>
+<tr><td><span class="target" id="PrefsRoot.Memory"></span><code>Memory</code></td><td><code>2</code></td><td>Not stored at all.</td></tr>
+<tr><td><span class="target" id="PrefsRoot.CLocale"></span><code>CLocale</code></td><td><code>0x1000</code></td><td>Flag: numbers are written in the C locale (portable files).</td></tr>
+<tr><td><span class="target" id="PrefsRoot.Core"></span><code>Core</code></td><td><code>0x0100</code></td><td>Flag: FLTK&#x27;s own preferences (vendor &quot;fltk.org&quot;).</td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="PrefsRoot.apply"></span><code>def apply(code: Int): PrefsRoot</code></li>
+<li><span class="target" id="PrefsRoot.SystemL"></span><code>val SystemL: PrefsRoot</code></li>
+<li><span class="target" id="PrefsRoot.UserL"></span><code>val UserL: PrefsRoot</code></li>
+<li><span class="target" id="PrefsRoot.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="PrefsRoot.bar"></span><code>def |(o: PrefsRoot): PrefsRoot</code></li>
+</ul>
+<h2 id="RedrawStyle"><a class="anchor" href="#RedrawStyle"><code>RedrawStyle</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Terminal.scala"><code>Terminal.scala</code></a></p>
+<p><code>Fl_Terminal::RedrawStyle</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="RedrawStyle.NoRedraw"></span><code>NoRedraw</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="RedrawStyle.RateLimited"></span><code>RateLimited</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="RedrawStyle.PerWrite"></span><code>PerWrite</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="RedrawStyle.apply"></span><code>def apply(code: Int): RedrawStyle</code></li>
+<li><span class="target" id="RedrawStyle.code"></span><code>def code: Int</code></li>
+</ul>
+<h2 id="RgbScaling"><a class="anchor" href="#RgbScaling"><code>RgbScaling</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_RgbScaling</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="RgbScaling.Nearest"></span><code>Nearest</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="RgbScaling.Bilinear"></span><code>Bilinear</code></td><td><code>1</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="RgbScaling.apply"></span><code>def apply(code: Int): RgbScaling</code></li>
+<li><span class="target" id="RgbScaling.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="RgbScaling.bar"></span><code>def |(o: RgbScaling): RgbScaling</code></li>
+<li><span class="target" id="RgbScaling.amp"></span><code>def &amp;(o: RgbScaling): RgbScaling</code></li>
+<li><span class="target" id="RgbScaling.has"></span><code>def has(o: RgbScaling): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="RgbScaling.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>RgbScaling(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="Scheme"><a class="anchor" href="#Scheme"><code>Scheme</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/App.scala"><code>App.scala</code></a></p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Scheme.Base"></span><code>Base</code></td><td></td><td></td></tr>
+<tr><td><span class="target" id="Scheme.Gtk"></span><code>Gtk</code></td><td></td><td></td></tr>
+<tr><td><span class="target" id="Scheme.Gleam"></span><code>Gleam</code></td><td></td><td></td></tr>
+<tr><td><span class="target" id="Scheme.Plastic"></span><code>Plastic</code></td><td></td><td></td></tr>
+<tr><td><span class="target" id="Scheme.Oxy"></span><code>Oxy</code></td><td></td><td></td></tr>
+</tbody></table></div>
+<h2 id="ScrollbarStyle"><a class="anchor" href="#ScrollbarStyle"><code>ScrollbarStyle</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Terminal.scala"><code>Terminal.scala</code></a></p>
+<p><code>Fl_Terminal::ScrollbarStyle</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="ScrollbarStyle.Off"></span><code>Off</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollbarStyle.Auto"></span><code>Auto</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollbarStyle.On"></span><code>On</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="ScrollbarStyle.apply"></span><code>def apply(code: Int): ScrollbarStyle</code></li>
+<li><span class="target" id="ScrollbarStyle.code"></span><code>def code: Int</code></li>
+</ul>
+<h2 id="ScrollbarType"><a class="anchor" href="#ScrollbarType"><code>ScrollbarType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_ScrollbarType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="ScrollbarType.Vertical"></span><code>Vertical</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollbarType.Horizontal"></span><code>Horizontal</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollbarType.VerticalFill"></span><code>VerticalFill</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollbarType.HorizontalFill"></span><code>HorizontalFill</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollbarType.VerticalNice"></span><code>VerticalNice</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollbarType.HorizontalNice"></span><code>HorizontalNice</code></td><td><code>5</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="ScrollbarType.apply"></span><code>def apply(code: Int): ScrollbarType</code></li>
+<li><span class="target" id="ScrollbarType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="ScrollbarType.bar"></span><code>def |(o: ScrollbarType): ScrollbarType</code></li>
+<li><span class="target" id="ScrollbarType.amp"></span><code>def &amp;(o: ScrollbarType): ScrollbarType</code></li>
+<li><span class="target" id="ScrollbarType.has"></span><code>def has(o: ScrollbarType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="ScrollbarType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>ScrollbarType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="ScrollType"><a class="anchor" href="#ScrollType"><code>ScrollType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_ScrollType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="ScrollType.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollType.Horizontal"></span><code>Horizontal</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollType.Vertical"></span><code>Vertical</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollType.Both"></span><code>Both</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollType.AlwaysOn"></span><code>AlwaysOn</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollType.HorizontalAlways"></span><code>HorizontalAlways</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollType.VerticalAlways"></span><code>VerticalAlways</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="ScrollType.BothAlways"></span><code>BothAlways</code></td><td><code>7</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="ScrollType.apply"></span><code>def apply(code: Int): ScrollType</code></li>
+<li><span class="target" id="ScrollType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="ScrollType.bar"></span><code>def |(o: ScrollType): ScrollType</code></li>
+<li><span class="target" id="ScrollType.amp"></span><code>def &amp;(o: ScrollType): ScrollType</code></li>
+<li><span class="target" id="ScrollType.has"></span><code>def has(o: ScrollType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="ScrollType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>ScrollType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="Shortcut"><a class="anchor" href="#Shortcut"><code>Shortcut</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Shortcut</code>. An opaque Int: any value FLTK returns is kept as is. Combine with <code>|</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Shortcut.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="Shortcut.Shift"></span><code>Shift</code></td><td><code>65536</code></td><td></td></tr>
+<tr><td><span class="target" id="Shortcut.CapsLock"></span><code>CapsLock</code></td><td><code>131072</code></td><td></td></tr>
+<tr><td><span class="target" id="Shortcut.Ctrl"></span><code>Ctrl</code></td><td><code>262144</code></td><td></td></tr>
+<tr><td><span class="target" id="Shortcut.Alt"></span><code>Alt</code></td><td><code>524288</code></td><td></td></tr>
+<tr><td><span class="target" id="Shortcut.Meta"></span><code>Meta</code></td><td><code>4194304</code></td><td></td></tr>
+<tr><td><span class="target" id="Shortcut.Button1"></span><code>Button1</code></td><td><code>16777216</code></td><td></td></tr>
+<tr><td><span class="target" id="Shortcut.Button2"></span><code>Button2</code></td><td><code>33554432</code></td><td></td></tr>
+<tr><td><span class="target" id="Shortcut.Button3"></span><code>Button3</code></td><td><code>67108864</code></td><td></td></tr>
+<tr><td><span class="target" id="Shortcut.Buttons"></span><code>Buttons</code></td><td><code>520093696</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="Shortcut.apply"></span><code>def apply(code: Int): Shortcut</code></li>
+<li><span class="target" id="x-Shortcut-apply-515"></span><code>def apply(c: Char): Shortcut</code>: A plain character key as shortcut: <code>Shortcut(&#x27;s&#x27;)</code>.</li>
+<li><span class="target" id="Shortcut.key"></span><code>def key(k: Key): Shortcut</code></li>
+<li><span class="target" id="Shortcut.plus"></span><code>def +(k: Key): Shortcut</code>: <code>Shortcut.Ctrl + Key.F1</code>.</li>
+<li><span class="target" id="Shortcut.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="Shortcut.bar"></span><code>def |(o: Shortcut): Shortcut</code></li>
+<li><span class="target" id="Shortcut.amp"></span><code>def &amp;(o: Shortcut): Shortcut</code>: <code>Shortcut.Ctrl | &#x27;s&#x27;</code>, as in Rust.</li>
+<li><span class="target" id="Shortcut.has"></span><code>def has(o: Shortcut): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="Shortcut.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>Shortcut(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="SliderType"><a class="anchor" href="#SliderType"><code>SliderType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_SliderType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="SliderType.Vertical"></span><code>Vertical</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="SliderType.Horizontal"></span><code>Horizontal</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="SliderType.VerticalFill"></span><code>VerticalFill</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="SliderType.HorizontalFill"></span><code>HorizontalFill</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="SliderType.VerticalNice"></span><code>VerticalNice</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="SliderType.HorizontalNice"></span><code>HorizontalNice</code></td><td><code>5</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="SliderType.apply"></span><code>def apply(code: Int): SliderType</code></li>
+<li><span class="target" id="SliderType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="SliderType.bar"></span><code>def |(o: SliderType): SliderType</code></li>
+<li><span class="target" id="SliderType.amp"></span><code>def &amp;(o: SliderType): SliderType</code></li>
+<li><span class="target" id="SliderType.has"></span><code>def has(o: SliderType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="SliderType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>SliderType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TableContext"><a class="anchor" href="#TableContext"><code>TableContext</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TableContext</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TableContext.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TableContext.StartPage"></span><code>StartPage</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TableContext.EndPage"></span><code>EndPage</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="TableContext.RowHeader"></span><code>RowHeader</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="TableContext.ColHeader"></span><code>ColHeader</code></td><td><code>8</code></td><td></td></tr>
+<tr><td><span class="target" id="TableContext.Cell"></span><code>Cell</code></td><td><code>16</code></td><td></td></tr>
+<tr><td><span class="target" id="TableContext.Table"></span><code>Table</code></td><td><code>32</code></td><td></td></tr>
+<tr><td><span class="target" id="TableContext.RcResize"></span><code>RcResize</code></td><td><code>64</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TableContext.apply"></span><code>def apply(code: Int): TableContext</code></li>
+<li><span class="target" id="TableContext.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TableContext.bar"></span><code>def |(o: TableContext): TableContext</code></li>
+<li><span class="target" id="TableContext.amp"></span><code>def &amp;(o: TableContext): TableContext</code></li>
+<li><span class="target" id="TableContext.has"></span><code>def has(o: TableContext): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TableContext.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TableContext(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TableResizeFlag"><a class="anchor" href="#TableResizeFlag"><code>TableResizeFlag</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_Table_ResizeFlag</code>. An opaque Int: any value FLTK returns is kept as is. Combine with <code>|</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TableResizeFlag.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TableResizeFlag.ColLeft"></span><code>ColLeft</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TableResizeFlag.ColRight"></span><code>ColRight</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="TableResizeFlag.RowAbove"></span><code>RowAbove</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="TableResizeFlag.RowBelow"></span><code>RowBelow</code></td><td><code>4</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TableResizeFlag.apply"></span><code>def apply(code: Int): TableResizeFlag</code></li>
+<li><span class="target" id="TableResizeFlag.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TableResizeFlag.bar"></span><code>def |(o: TableResizeFlag): TableResizeFlag</code></li>
+<li><span class="target" id="TableResizeFlag.amp"></span><code>def &amp;(o: TableResizeFlag): TableResizeFlag</code></li>
+<li><span class="target" id="TableResizeFlag.has"></span><code>def has(o: TableResizeFlag): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TableResizeFlag.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TableResizeFlag(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TableRowSelectFlag"><a class="anchor" href="#TableRowSelectFlag"><code>TableRowSelectFlag</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Table.scala"><code>Table.scala</code></a></p>
+<p>The <code>flag</code> of <code>Fl_Table_Row::select_row</code>: 0 deselect, 1 select, 2 toggle.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TableRowSelectFlag.Deselect"></span><code>Deselect</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TableRowSelectFlag.Select"></span><code>Select</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TableRowSelectFlag.Toggle"></span><code>Toggle</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TableRowSelectFlag.apply"></span><code>def apply(code: Int): TableRowSelectFlag</code></li>
+<li><span class="target" id="TableRowSelectFlag.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TableRowSelectFlag.name"></span><code>def name: String</code></li>
+</ul>
+<h2 id="TableRowSelectMode"><a class="anchor" href="#TableRowSelectMode"><code>TableRowSelectMode</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TableRowSelectMode</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TableRowSelectMode.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TableRowSelectMode.Single"></span><code>Single</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TableRowSelectMode.Multi"></span><code>Multi</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TableRowSelectMode.apply"></span><code>def apply(code: Int): TableRowSelectMode</code></li>
+<li><span class="target" id="TableRowSelectMode.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TableRowSelectMode.bar"></span><code>def |(o: TableRowSelectMode): TableRowSelectMode</code></li>
+<li><span class="target" id="TableRowSelectMode.amp"></span><code>def &amp;(o: TableRowSelectMode): TableRowSelectMode</code></li>
+<li><span class="target" id="TableRowSelectMode.has"></span><code>def has(o: TableRowSelectMode): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TableRowSelectMode.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TableRowSelectMode(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TabsOverflow"><a class="anchor" href="#TabsOverflow"><code>TabsOverflow</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Groups.scala"><code>Groups.scala</code></a></p>
+<p>What Tabs do when the tabs don&#x27;t fit (FLTK&#x27;s <code>Fl_Tabs::OVERFLOW_*</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TabsOverflow.Compress"></span><code>Compress</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TabsOverflow.Clip"></span><code>Clip</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TabsOverflow.Pulldown"></span><code>Pulldown</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="TabsOverflow.Drag"></span><code>Drag</code></td><td><code>3</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TabsOverflow.apply"></span><code>def apply(code: Int): TabsOverflow</code></li>
+<li><span class="target" id="TabsOverflow.code"></span><code>def code: Int</code></li>
+</ul>
+<h2 id="TextAttr"><a class="anchor" href="#TextAttr"><code>TextAttr</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Display.scala"><code>Display.scala</code></a></p>
+<p>Extra decoration of a style (<code>Fl_Text_Display::ATTR_*</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TextAttr.None"></span><code>None</code></td><td><code>0x0000</code></td><td></td></tr>
+<tr><td><span class="target" id="TextAttr.BgColor"></span><code>BgColor</code></td><td><code>0x0001</code></td><td>Use the entry&#x27;s background color.</td></tr>
+<tr><td><span class="target" id="TextAttr.BgColorExt"></span><code>BgColorExt</code></td><td><code>0x0003</code></td><td>Background color across the whole line.</td></tr>
+<tr><td><span class="target" id="TextAttr.Underline"></span><code>Underline</code></td><td><code>0x0004</code></td><td></td></tr>
+<tr><td><span class="target" id="TextAttr.Grammar"></span><code>Grammar</code></td><td><code>0x0008</code></td><td>Grammar suggestion (blue dotted underline).</td></tr>
+<tr><td><span class="target" id="TextAttr.Spelling"></span><code>Spelling</code></td><td><code>0x000c</code></td><td>Spelling suggestion (red dotted underline).</td></tr>
+<tr><td><span class="target" id="TextAttr.StrikeThrough"></span><code>StrikeThrough</code></td><td><code>0x0010</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TextAttr.apply"></span><code>def apply(code: Int): TextAttr</code></li>
+<li><span class="target" id="TextAttr.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TextAttr.bar"></span><code>def |(o: TextAttr): TextAttr</code></li>
+</ul>
+<h2 id="TextCursor"><a class="anchor" href="#TextCursor"><code>TextCursor</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TextCursor</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TextCursor.Normal"></span><code>Normal</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TextCursor.Caret"></span><code>Caret</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TextCursor.Dim"></span><code>Dim</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="TextCursor.Block"></span><code>Block</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="TextCursor.Heavy"></span><code>Heavy</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="TextCursor.Simple"></span><code>Simple</code></td><td><code>5</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TextCursor.apply"></span><code>def apply(code: Int): TextCursor</code></li>
+<li><span class="target" id="TextCursor.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TextCursor.bar"></span><code>def |(o: TextCursor): TextCursor</code></li>
+<li><span class="target" id="TextCursor.amp"></span><code>def &amp;(o: TextCursor): TextCursor</code></li>
+<li><span class="target" id="TextCursor.has"></span><code>def has(o: TextCursor): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TextCursor.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TextCursor(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TreeConnectorStyle"><a class="anchor" href="#TreeConnectorStyle"><code>TreeConnectorStyle</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TreeConnectorStyle</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TreeConnectorStyle.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeConnectorStyle.Dotted"></span><code>Dotted</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeConnectorStyle.Solid"></span><code>Solid</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TreeConnectorStyle.apply"></span><code>def apply(code: Int): TreeConnectorStyle</code></li>
+<li><span class="target" id="TreeConnectorStyle.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TreeConnectorStyle.bar"></span><code>def |(o: TreeConnectorStyle): TreeConnectorStyle</code></li>
+<li><span class="target" id="TreeConnectorStyle.amp"></span><code>def &amp;(o: TreeConnectorStyle): TreeConnectorStyle</code></li>
+<li><span class="target" id="TreeConnectorStyle.has"></span><code>def has(o: TreeConnectorStyle): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TreeConnectorStyle.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TreeConnectorStyle(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TreeItemDrawMode"><a class="anchor" href="#TreeItemDrawMode"><code>TreeItemDrawMode</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TreeItemDrawMode</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TreeItemDrawMode.Default"></span><code>Default</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeItemDrawMode.LabelAndWidget"></span><code>LabelAndWidget</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeItemDrawMode.HeightFromWidget"></span><code>HeightFromWidget</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TreeItemDrawMode.apply"></span><code>def apply(code: Int): TreeItemDrawMode</code></li>
+<li><span class="target" id="TreeItemDrawMode.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TreeItemDrawMode.bar"></span><code>def |(o: TreeItemDrawMode): TreeItemDrawMode</code></li>
+<li><span class="target" id="TreeItemDrawMode.amp"></span><code>def &amp;(o: TreeItemDrawMode): TreeItemDrawMode</code></li>
+<li><span class="target" id="TreeItemDrawMode.has"></span><code>def has(o: TreeItemDrawMode): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TreeItemDrawMode.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TreeItemDrawMode(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TreeItemReselectMode"><a class="anchor" href="#TreeItemReselectMode"><code>TreeItemReselectMode</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TreeItemReselectMode</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TreeItemReselectMode.Once"></span><code>Once</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeItemReselectMode.Always"></span><code>Always</code></td><td><code>1</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TreeItemReselectMode.apply"></span><code>def apply(code: Int): TreeItemReselectMode</code></li>
+<li><span class="target" id="TreeItemReselectMode.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TreeItemReselectMode.bar"></span><code>def |(o: TreeItemReselectMode): TreeItemReselectMode</code></li>
+<li><span class="target" id="TreeItemReselectMode.amp"></span><code>def &amp;(o: TreeItemReselectMode): TreeItemReselectMode</code></li>
+<li><span class="target" id="TreeItemReselectMode.has"></span><code>def has(o: TreeItemReselectMode): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TreeItemReselectMode.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TreeItemReselectMode(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TreeItemSelect"><a class="anchor" href="#TreeItemSelect"><code>TreeItemSelect</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TreeItemSelect</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TreeItemSelect.Deselect"></span><code>Deselect</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeItemSelect.Select"></span><code>Select</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeItemSelect.Toggle"></span><code>Toggle</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TreeItemSelect.apply"></span><code>def apply(code: Int): TreeItemSelect</code></li>
+<li><span class="target" id="TreeItemSelect.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TreeItemSelect.bar"></span><code>def |(o: TreeItemSelect): TreeItemSelect</code></li>
+<li><span class="target" id="TreeItemSelect.amp"></span><code>def &amp;(o: TreeItemSelect): TreeItemSelect</code></li>
+<li><span class="target" id="TreeItemSelect.has"></span><code>def has(o: TreeItemSelect): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TreeItemSelect.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TreeItemSelect(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TreeReason"><a class="anchor" href="#TreeReason"><code>TreeReason</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TreeReason</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TreeReason.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeReason.Selected"></span><code>Selected</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeReason.Deselected"></span><code>Deselected</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeReason.Reselected"></span><code>Reselected</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeReason.Opened"></span><code>Opened</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeReason.Closed"></span><code>Closed</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeReason.Dragged"></span><code>Dragged</code></td><td><code>6</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TreeReason.apply"></span><code>def apply(code: Int): TreeReason</code></li>
+<li><span class="target" id="TreeReason.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TreeReason.bar"></span><code>def |(o: TreeReason): TreeReason</code></li>
+<li><span class="target" id="TreeReason.amp"></span><code>def &amp;(o: TreeReason): TreeReason</code></li>
+<li><span class="target" id="TreeReason.has"></span><code>def has(o: TreeReason): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TreeReason.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TreeReason(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TreeSelect"><a class="anchor" href="#TreeSelect"><code>TreeSelect</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TreeSelect</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TreeSelect.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeSelect.Single"></span><code>Single</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeSelect.Multi"></span><code>Multi</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeSelect.SingleDraggable"></span><code>SingleDraggable</code></td><td><code>3</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TreeSelect.apply"></span><code>def apply(code: Int): TreeSelect</code></li>
+<li><span class="target" id="TreeSelect.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TreeSelect.bar"></span><code>def |(o: TreeSelect): TreeSelect</code></li>
+<li><span class="target" id="TreeSelect.amp"></span><code>def &amp;(o: TreeSelect): TreeSelect</code></li>
+<li><span class="target" id="TreeSelect.has"></span><code>def has(o: TreeSelect): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TreeSelect.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TreeSelect(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="TreeSort"><a class="anchor" href="#TreeSort"><code>TreeSort</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_TreeSort</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="TreeSort.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeSort.Ascending"></span><code>Ascending</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="TreeSort.Descending"></span><code>Descending</code></td><td><code>2</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="TreeSort.apply"></span><code>def apply(code: Int): TreeSort</code></li>
+<li><span class="target" id="TreeSort.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="TreeSort.bar"></span><code>def |(o: TreeSort): TreeSort</code></li>
+<li><span class="target" id="TreeSort.amp"></span><code>def &amp;(o: TreeSort): TreeSort</code></li>
+<li><span class="target" id="TreeSort.has"></span><code>def has(o: TreeSort): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="TreeSort.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>TreeSort(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="WindowMenuStyle"><a class="anchor" href="#WindowMenuStyle"><code>WindowMenuStyle</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Menu.scala"><code>Menu.scala</code></a></p>
+<p><code>Fl_Sys_Menu_Bar::window_menu_style_enum</code> (macOS).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="WindowMenuStyle.NoWindowMenu"></span><code>NoWindowMenu</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="WindowMenuStyle.TabbingModeNone"></span><code>TabbingModeNone</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="WindowMenuStyle.TabbingModeAutomatic"></span><code>TabbingModeAutomatic</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="WindowMenuStyle.TabbingModePreferred"></span><code>TabbingModePreferred</code></td><td><code>3</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="WindowMenuStyle.apply"></span><code>def apply(code: Int): WindowMenuStyle</code></li>
+<li><span class="target" id="WindowMenuStyle.code"></span><code>def code: Int</code></li>
+</ul>
+<h2 id="WindowType"><a class="anchor" href="#WindowType"><code>WindowType</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_WindowType</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="WindowType.Normal"></span><code>Normal</code></td><td><code>240</code></td><td></td></tr>
+<tr><td><span class="target" id="WindowType.Double"></span><code>Double</code></td><td><code>241</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="WindowType.apply"></span><code>def apply(code: Int): WindowType</code></li>
+<li><span class="target" id="WindowType.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="WindowType.bar"></span><code>def |(o: WindowType): WindowType</code></li>
+<li><span class="target" id="WindowType.amp"></span><code>def &amp;(o: WindowType): WindowType</code></li>
+<li><span class="target" id="WindowType.has"></span><code>def has(o: WindowType): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="WindowType.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>WindowType(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="WrapMode"><a class="anchor" href="#WrapMode"><code>WrapMode</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>
+<p>FLTK&#x27;s <code>Fl_WrapMode</code>. An opaque Int: any value FLTK returns is kept as is.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="WrapMode.None"></span><code>None</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="WrapMode.AtColumn"></span><code>AtColumn</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="WrapMode.AtPixel"></span><code>AtPixel</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="WrapMode.AtBounds"></span><code>AtBounds</code></td><td><code>3</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="WrapMode.apply"></span><code>def apply(code: Int): WrapMode</code></li>
+<li><span class="target" id="WrapMode.code"></span><code>def code: Int</code></li>
+<li><span class="target" id="WrapMode.bar"></span><code>def |(o: WrapMode): WrapMode</code></li>
+<li><span class="target" id="WrapMode.amp"></span><code>def &amp;(o: WrapMode): WrapMode</code></li>
+<li><span class="target" id="WrapMode.has"></span><code>def has(o: WrapMode): Boolean</code>: True if all bits of <code>o</code> are set in this value.</li>
+<li><span class="target" id="WrapMode.name"></span><code>def name: String</code>: The constant&#x27;s name, or <code>WrapMode(&lt;code&gt;)</code> for values without one.</li>
+</ul>
+<h2 id="XtermColor"><a class="anchor" href="#XtermColor"><code>XtermColor</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Terminal.scala"><code>Terminal.scala</code></a></p>
+<p>The 8 xterm colors (indexes for <code>setTextFgColorXterm</code>), and the colors
+Fl_Terminal uses for them (Rust&#x27;s <code>Color::Xterm*</code>).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="XtermColor.Black"></span><code>Black</code></td><td><code>0</code></td><td></td></tr>
+<tr><td><span class="target" id="XtermColor.Red"></span><code>Red</code></td><td><code>1</code></td><td></td></tr>
+<tr><td><span class="target" id="XtermColor.Green"></span><code>Green</code></td><td><code>2</code></td><td></td></tr>
+<tr><td><span class="target" id="XtermColor.Yellow"></span><code>Yellow</code></td><td><code>3</code></td><td></td></tr>
+<tr><td><span class="target" id="XtermColor.Blue"></span><code>Blue</code></td><td><code>4</code></td><td></td></tr>
+<tr><td><span class="target" id="XtermColor.Magenta"></span><code>Magenta</code></td><td><code>5</code></td><td></td></tr>
+<tr><td><span class="target" id="XtermColor.Cyan"></span><code>Cyan</code></td><td><code>6</code></td><td></td></tr>
+<tr><td><span class="target" id="XtermColor.White"></span><code>White</code></td><td><code>7</code></td><td></td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="XtermColor.apply"></span><code>def apply(code: Int): XtermColor</code></li>
+<li><span class="target" id="XtermColor.FgBlack"></span><code>val FgBlack: Color</code></li>
+<li><span class="target" id="XtermColor.FgRed"></span><code>val FgRed: Color</code></li>
+<li><span class="target" id="XtermColor.FgGreen"></span><code>val FgGreen: Color</code></li>
+<li><span class="target" id="XtermColor.FgYellow"></span><code>val FgYellow: Color</code></li>
+<li><span class="target" id="XtermColor.FgBlue"></span><code>val FgBlue: Color</code></li>
+<li><span class="target" id="XtermColor.FgMagenta"></span><code>val FgMagenta: Color</code></li>
+<li><span class="target" id="XtermColor.FgCyan"></span><code>val FgCyan: Color</code></li>
+<li><span class="target" id="XtermColor.FgWhite"></span><code>val FgWhite: Color</code></li>
+<li><span class="target" id="XtermColor.BgRed"></span><code>val BgRed: Color</code></li>
+<li><span class="target" id="XtermColor.BgGreen"></span><code>val BgGreen: Color</code></li>
+<li><span class="target" id="XtermColor.BgYellow"></span><code>val BgYellow: Color</code></li>
+<li><span class="target" id="XtermColor.BgBlue"></span><code>val BgBlue: Color</code></li>
+<li><span class="target" id="XtermColor.BgMagenta"></span><code>val BgMagenta: Color</code></li>
+<li><span class="target" id="XtermColor.BgCyan"></span><code>val BgCyan: Color</code></li>
+<li><span class="target" id="XtermColor.BgWhite"></span><code>val BgWhite: Color</code></li>
+<li><span class="target" id="XtermColor.TransparentBg"></span><code>val TransparentBg: Color</code>: &quot;See-through&quot; background: the widget&#x27;s color shows.</li>
+<li><span class="target" id="XtermColor.code"></span><code>def code: Int</code></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="core/XpmImage.html" title="XpmImage">&larr; XpmImage</a><a class="next" href="effect/index.html" title="fltk-effect">fltk-effect &rarr;</a></nav>
+</main>
+</div>
+<script src="../search-index.js"></script>
+<script src="../book.js"></script>
+</body>
+</html>

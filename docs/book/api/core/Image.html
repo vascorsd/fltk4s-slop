@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Image.html">Image</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="image"><a class="anchor" href="#image"><code>Image</code></a></h1>
+<p><strong>class</strong> <code>fltk.Image</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Image.scala"><code>Image.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">abstract</span> <span class="k">class</span> Image <span class="k">private</span>[fltk] (ptr0: Raw, <span class="k">private</span>[fltk] <span class="k">val</span> ops: ImageOps, <span class="k">val</span> owned: Boolean) <span class="k">extends</span> AutoCloseable</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> Image</code></pre>
+<p>An FLTK image (Rust&#x27;s <code>ImageExt</code>). Images aren&#x27;t widgets: nothing owns
+them, so an image you create must be closed (<code>close()</code>, or <code>use</code> with
+<code>scala.util.Using</code>). Giving one to a widget (<code>widget.image = Some(img)</code>)
+hands FLTK a copy, so closing yours afterwards is fine.</p>
+<p>Images returned by FLTK (<code>widget.image</code>, <code>window.shape</code>...) are <em>borrowed</em>:
+owned by the widget, valid until it changes or goes; closing them does
+nothing.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="owned"><a class="anchor" href="#owned"><code>owned</code></a></h3>
+<pre><code class="language-scala"><span class="k">val</span> owned: Boolean</code></pre>
+<h3 id="isClosed"><a class="anchor" href="#isClosed"><code>isClosed</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isClosed: Boolean</code></pre>
+<h3 id="raw"><a class="anchor" href="#raw"><code>raw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> raw: Raw</code></pre>
+<h3 id="imagePtr"><a class="anchor" href="#imagePtr"><code>imagePtr</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> imagePtr: Ptr[Fl_Image]</code></pre>
+<h3 id="close"><a class="anchor" href="#close"><code>close</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> close(): Unit</code></pre>
+<p>Frees the C++ image (if we own it). Idempotent.</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.delete"><code>Fl_*_delete</code></a> (one per image type, e.g. <code>Fl_Image_delete</code>) → C++ <code>T::release</code> — cfltk: <code>self-&gt;release()</code></li>
+</ul>
+<h3 id="width"><a class="anchor" href="#width"><code>width</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> width: Int</code></pre>
+<p>Displayed size (after <code>scale</code>).</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.width"><code>Fl_*_width</code></a> (one per image type, e.g. <code>Fl_Image_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code></li>
+</ul>
+<h3 id="height"><a class="anchor" href="#height"><code>height</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> height: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.height"><code>Fl_*_height</code></a> (one per image type, e.g. <code>Fl_Image_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code></li>
+</ul>
+<h3 id="w"><a class="anchor" href="#w"><code>w</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> w: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.width"><code>Fl_*_width</code></a> (one per image type, e.g. <code>Fl_Image_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>width</code>)</em></li>
+</ul>
+<h3 id="h"><a class="anchor" href="#h"><code>h</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> h: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.height"><code>Fl_*_height</code></a> (one per image type, e.g. <code>Fl_Image_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>height</code>)</em></li>
+</ul>
+<h3 id="dataW"><a class="anchor" href="#dataW"><code>dataW</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> dataW: Int</code></pre>
+<p>Size of the pixel data.</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.data_w"><code>Fl_*_data_w</code></a> (one per image type, e.g. <code>Fl_Image_data_w</code>) → C++ <code>T::data_w</code> — cfltk: <code>self-&gt;data_w()</code></li>
+</ul>
+<h3 id="dataH"><a class="anchor" href="#dataH"><code>dataH</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> dataH: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.data_h"><code>Fl_*_data_h</code></a> (one per image type, e.g. <code>Fl_Image_data_h</code>) → C++ <code>T::data_h</code> — cfltk: <code>self-&gt;data_h()</code></li>
+</ul>
+<h3 id="depth"><a class="anchor" href="#depth"><code>depth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> depth: Int</code></pre>
+<p>Bytes per pixel (depth).</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.d"><code>Fl_*_d</code></a> (one per image type, e.g. <code>Fl_Image_d</code>) → C++ <code>T::d</code> — cfltk: <code>self-&gt;d()</code></li>
+</ul>
+<h3 id="lineData"><a class="anchor" href="#lineData"><code>lineData</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lineData: Int</code></pre>
+<p>Bytes per line of pixel data (0 = width * depth).</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.ld"><code>Fl_*_ld</code></a> (one per image type, e.g. <code>Fl_Image_ld</code>) → C++ <code>T::ld</code> — cfltk: <code>self-&gt;ld()</code></li>
+</ul>
+<h3 id="count"><a class="anchor" href="#count"><code>count</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> count: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.count"><code>Fl_*_count</code></a> (one per image type, e.g. <code>Fl_Image_count</code>) → C++ <code>T::count</code> — cfltk: <code>self-&gt;count()</code></li>
+</ul>
+<h3 id="failed"><a class="anchor" href="#failed"><code>failed</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> failed: Boolean</code></pre>
+<p>True if loading failed (bad file/data).</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.fail"><code>Fl_*_fail</code></a> (one per image type, e.g. <code>Fl_Image_fail</code>) → C++ <code>T::fail</code> — cfltk: <code>self-&gt;fail()</code></li>
+</ul>
+<h3 id="draw"><a class="anchor" href="#draw"><code>draw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> draw(x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<p>Draws it at (x, y), clipped to w x h. Only inside a <code>draw</code> hook or after <code>makeCurrent</code>.</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.draw"><code>Fl_*_draw</code></a> (one per image type, e.g. <code>Fl_Image_draw</code>) → C++ <code>T::draw</code> — cfltk: <code>self-&gt;draw(X, Y, W, H)</code></li>
+</ul>
+<h3 id="drawExt"><a class="anchor" href="#drawExt"><code>drawExt</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawExt(x: Int, y: Int, w: Int, h: Int, cx: Int, cy: Int): Unit</code></pre>
+<p>Draws the part starting at (cx, cy) of the image.</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.draw_ext"><code>Fl_*_draw_ext</code></a> (one per image type, e.g. <code>Fl_Image_draw_ext</code>) → C++ <code>T::draw</code> — cfltk: <code>self-&gt;draw(X, Y, W, H, cx, cy)</code></li>
+</ul>
+<h3 id="scale"><a class="anchor" href="#scale"><code>scale</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scale(width: Int, height: Int, proportional: Boolean, canExpand: Boolean): Unit</code></pre>
+<p>Changes the displayed size, keeping the data (sizes below 1 count as 1).
+<code>proportional</code> keeps the aspect ratio; <code>canExpand</code> allows growing past
+the data size.</p>
+<p>Copying a scaled image (which <code>widget.image = ...</code> does) resamples it to
+the displayed size, losing HiDPI detail: to show a large image smaller,
+set it first and scale the widget&#x27;s copy (<code>widget.image.foreach(_.scale(...))</code>).</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.scale"><code>Fl_*_scale</code></a> (one per image type, e.g. <code>Fl_Image_scale</code>) → C++ <code>T::scale</code> — cfltk: <code>self-&gt;scale(width, height, proportional, can_expand)</code></li>
+</ul>
+<h3 id="inactive"><a class="anchor" href="#inactive"><code>inactive</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> inactive(): Unit</code></pre>
+<p>Makes it look inactive (greyed out), in place.</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.inactive"><code>Fl_*_inactive</code></a> (one per image type, e.g. <code>Fl_Image_inactive</code>) → C++ <code>T::inactive</code> — cfltk: <code>self-&gt;inactive()</code></li>
+</ul>
+<h3 id="colorAverage"><a class="anchor" href="#colorAverage"><code>colorAverage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colorAverage(c: Color, weight: Float): Unit</code></pre>
+<p>Blends every pixel with <code>c</code>: <code>weight</code> 1 keeps the image, 0 gives plain <code>c</code>. In place.</p>
+<ul>
+<li><a href="../sys/image.html#Fl_Image_color_average"><code>Fl_Image_color_average</code></a> → C++ <code>Fl_Image::color_average</code> — cfltk: <code>self-&gt;color_average((Fl_Color)c, i)</code></li>
+</ul>
+<h3 id="desaturate"><a class="anchor" href="#desaturate"><code>desaturate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> desaturate(): Unit</code></pre>
+<p>Converts it to grayscale, in place.</p>
+<ul>
+<li><a href="../sys/image.html#Fl_Image_desaturate"><code>Fl_Image_desaturate</code></a> → C++ <code>Fl_Image::desaturate</code> — cfltk: <code>self-&gt;desaturate()</code></li>
+</ul>
+<h3 id="uncache"><a class="anchor" href="#uncache"><code>uncache</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> uncache(): Unit</code></pre>
+<p>Drops FLTK&#x27;s cached screen copy (texture), e.g. after changing the pixels
+of an <a href="RgbImage.html"><code>RgbImage</code></a> made from a <a href="PixelBuffer.html"><code>PixelBuffer</code></a>.</p>
+<ul>
+<li><a href="../sys/image.html#Fl_Image_uncache"><code>Fl_Image_uncache</code></a> → C++ <code>Fl_Image::uncache</code> — cfltk: <code>self-&gt;uncache()</code></li>
+</ul>
+<h3 id="toRgbData"><a class="anchor" href="#toRgbData"><code>toRgbData</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> toRgbData: Array[Byte]</code></pre>
+<p>A copy of the pixel data: <code>dataW * dataH * depth</code> bytes, rows top to
+bottom, no padding (depth 1 gray, 2 gray+alpha, 3 RGB, 4 RGBA).</p>
+<p>Works for RGB-type images (PNG, JPEG, BMP, SVG, ...; an SVG is rasterized
+first) and pixmaps (GIF, XPM: converted to RGBA). Bitmaps (XBM) have no
+such data: UnsupportedOperationException.</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.data_w"><code>Fl_*_data_w</code></a> (one per image type, e.g. <code>Fl_Image_data_w</code>) → C++ <code>T::data_w</code> — cfltk: <code>self-&gt;data_w()</code></li>
+<li><a href="../sys/families.html#IMAGE_DEFINE.data_h"><code>Fl_*_data_h</code></a> (one per image type, e.g. <code>Fl_Image_data_h</code>) → C++ <code>T::data_h</code> — cfltk: <code>self-&gt;data_h()</code></li>
+<li><a href="../sys/families.html#IMAGE_DEFINE.d"><code>Fl_*_d</code></a> (one per image type, e.g. <code>Fl_Image_d</code>) → C++ <code>T::d</code> — cfltk: <code>self-&gt;d()</code></li>
+<li><a href="../sys/families.html#IMAGE_DEFINE.data"><code>Fl_*_data</code></a> (one per image type, e.g. <code>Fl_Image_data</code>) → C++ <code>T::data</code> — cfltk: <code>self-&gt;data()</code></li>
+<li><a href="../sys/families.html#IMAGE_DEFINE.count"><code>Fl_*_count</code></a> (one per image type, e.g. <code>Fl_Image_count</code>) → C++ <code>T::count</code> — cfltk: <code>self-&gt;count()</code></li>
+<li><a href="../sys/families.html#IMAGE_DEFINE.ld"><code>Fl_*_ld</code></a> (one per image type, e.g. <code>Fl_Image_ld</code>) → C++ <code>T::ld</code> — cfltk: <code>self-&gt;ld()</code></li>
+<li><a href="../sys/image.html#Fl_SVG_Image_normalize"><code>Fl_SVG_Image_normalize</code></a> → C++ <code>Fl_SVG_Image::normalize</code> — cfltk: <code>self-&gt;normalize()</code></li>
+</ul>
+<h3 id="toRgb"><a class="anchor" href="#toRgb"><code>toRgb</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> toRgb: RgbImage</code></pre>
+<p>An owned <a href="RgbImage.html"><code>RgbImage</code></a> with the same pixels and displayed size (Rust&#x27;s
+<code>to_rgb</code>). See <a href="Image.html#toRgbData"><code>toRgbData</code></a> for which images have pixels.</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.data_w"><code>Fl_*_data_w</code></a> (one per image type, e.g. <code>Fl_Image_data_w</code>) → C++ <code>T::data_w</code> — cfltk: <code>self-&gt;data_w()</code></li>
+<li><a href="../sys/families.html#IMAGE_DEFINE.data_h"><code>Fl_*_data_h</code></a> (one per image type, e.g. <code>Fl_Image_data_h</code>) → C++ <code>T::data_h</code> — cfltk: <code>self-&gt;data_h()</code></li>
+<li><a href="../sys/families.html#IMAGE_DEFINE.d"><code>Fl_*_d</code></a> (one per image type, e.g. <code>Fl_Image_d</code>) → C++ <code>T::d</code> — cfltk: <code>self-&gt;d()</code></li>
+<li><a href="../sys/families.html#IMAGE_DEFINE.width"><code>Fl_*_width</code></a> (one per image type, e.g. <code>Fl_Image_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code></li>
+<li><a href="../sys/families.html#IMAGE_DEFINE.height"><code>Fl_*_height</code></a> (one per image type, e.g. <code>Fl_Image_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code></li>
+<li><a href="../sys/image.html#Fl_RGB_Image_from_pixmap"><code>Fl_RGB_Image_from_pixmap</code></a> → C++ <code>new Fl_RGB_Image</code>, <code>fl_convert_pixmap</code> — cfltk: 6-line body in <code>cfl_image.cpp</code></li>
+</ul>
+<h3 id="copy"><a class="anchor" href="#copy"><code>copy</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> copy(): Image</code></pre>
+<p>An owned copy (of the same type).</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.copy"><code>Fl_*_copy</code></a> (one per image type, e.g. <code>Fl_Image_copy</code>) → C++ <code>T::copy</code> — cfltk: <code>return (image *)self-&gt;copy()</code></li>
+</ul>
+<h3 id="copySized"><a class="anchor" href="#copySized"><code>copySized</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> copySized(w: Int, h: Int): Image</code></pre>
+<p>An owned copy with resized pixel data.</p>
+<ul>
+<li><a href="../sys/families.html#IMAGE_DEFINE.copy_sized"><code>Fl_*_copy_sized</code></a> (one per image type, e.g. <code>Fl_Image_copy_sized</code>) → C++ <code>T::copy</code> — cfltk: <code>return (image *)self-&gt;copy(W, H)</code></li>
+</ul>
+<h3 id="toString"><a class="anchor" href="#toString"><code>toString</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> toString: String</code></pre>
+<h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
+<h3 id="unsafeFromRaw"><a class="anchor" href="#unsafeFromRaw"><code>unsafeFromRaw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> unsafeFromRaw(r: Raw): Option[Image]</code></pre>
+<p>Takes ownership of an image pointer from <code>fltk.sys</code> (it will be freed on close).</p>
+<h3 id="scalingAlgorithm"><a class="anchor" href="#scalingAlgorithm"><code>scalingAlgorithm</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scalingAlgorithm: RgbScaling</code></pre>
+<p>How images are resized when drawn at another size (FLTK&#x27;s <code>Fl_Image::scaling_algorithm</code>).</p>
+<ul>
+<li><a href="../sys/image.html#Fl_Image_scaling_algorithm"><code>Fl_Image_scaling_algorithm</code></a> → C++ <code>Fl_Image::scaling_algorithm</code> — cfltk: <code>Fl_Image::scaling_algorithm()); return (intret</code></li>
+</ul>
+<h3 id="scalingAlgorithm_-eq"><a class="anchor" href="#scalingAlgorithm_-eq"><code>scalingAlgorithm_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scalingAlgorithm_=(a: RgbScaling): Unit</code></pre>
+<ul>
+<li><a href="../sys/image.html#Fl_Image_set_scaling_algorithm"><code>Fl_Image_set_scaling_algorithm</code></a> → C++ <code>Fl_Image::scaling_algorithm</code> — cfltk: <code>Fl_Image::scaling_algorithm((Fl_RGB_Scaling)algorithm)</code> <em>(via <code>setScalingAlgorithm</code>)</em></li>
+</ul>
+<h3 id="setScalingAlgorithm"><a class="anchor" href="#setScalingAlgorithm"><code>setScalingAlgorithm</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setScalingAlgorithm(a: RgbScaling): Unit</code></pre>
+<ul>
+<li><a href="../sys/image.html#Fl_Image_set_scaling_algorithm"><code>Fl_Image_set_scaling_algorithm</code></a> → C++ <code>Fl_Image::scaling_algorithm</code> — cfltk: <code>Fl_Image::scaling_algorithm((Fl_RGB_Scaling)algorithm)</code></li>
+</ul>
+<h3 id="registerImages"><a class="anchor" href="#registerImages"><code>registerImages</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> registerImages(): Unit</code></pre>
+<p>Registers FLTK&#x27;s image file formats with <a href="SharedImage.html"><code>SharedImage</code></a> (and the file
+chooser&#x27;s preview). <a href="App.html#init"><code>App.init</code></a> already does it, so this only makes
+sure FLTK is initialised. Idempotent.</p>
+<ul>
+<li><a href="../sys/image.html#Fl_register_images"><code>Fl_register_images</code></a> → C++ <code>fl_register_images</code> — cfltk: <code>fl_register_images()</code></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="IdleHandle.Kind.html" title="IdleHandle.Kind">&larr; IdleHandle.Kind</a><a class="next" href="ImageClosedException.html" title="ImageClosedException">ImageClosedException &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

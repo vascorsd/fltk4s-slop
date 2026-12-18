@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tree - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Tree.html">Tree</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="tree"><a class="anchor" href="#tree"><code>Tree</code></a></h1>
+<p><strong>widget class</strong> <code>fltk.Tree</code> · FLTK C++ class <code>Fl_Tree</code> · cfltk <code>Fl_Tree_*</code> in <code>fltk.sys.tree</code> (from <code>cfltk/cfl_tree.h</code>) · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/widgets.scala"><code>widgets.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Tree <span class="k">private</span>[fltk] (r: Raw, created: Boolean) <span class="k">extends</span> Widget(r, fltk.ops.Fl_Tree, created), TreeMethods</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> Tree <span class="k">extends</span> WidgetCompanion[Tree](fltk.ops.Fl_Tree, <span class="k">new</span> Tree(_, true))</code></pre>
+<p>FLTK&#x27;s <code>Fl_Tree</code>.</p>
+<h2 id="constructors"><a class="anchor" href="#constructors">Constructors</a></h2>
+<p>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <code>Tree(x, y, w, h, label = &quot;&quot;)</code> and <code>Tree()</code> (all zero; size it later or put it in a layout). The new widget is added to the current group.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.new"><code>Fl_Tree_new</code></a> → C++ <code>new Fl_Tree</code> — cfltk: <code>new T_Derived(x, y, width, height, title)</code></li>
+</ul>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="begin"><a class="anchor" href="#begin"><code>begin</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> begin(): Unit</code></pre>
+<p>Makes the tree the current group (for item widgets).</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_begin"><code>Fl_Tree_begin</code></a> → C++ <code>Fl_Tree::begin</code> — cfltk: <code>self-&gt;begin()</code></li>
+</ul>
+<h3 id="end"><a class="anchor" href="#end"><code>end</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> end(): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_end"><code>Fl_Tree_end</code></a> → C++ <code>Fl_Tree::end</code> — cfltk: <code>self-&gt;end()</code></li>
+</ul>
+<h3 id="showSelf"><a class="anchor" href="#showSelf"><code>showSelf</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showSelf(): Unit</code></pre>
+<p>Prints the tree to stdout (debugging).</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_show_self"><code>Fl_Tree_show_self</code></a> → C++ <code>Fl_Tree::show_self</code> — cfltk: <code>self-&gt;show_self()</code></li>
+</ul>
+<h3 id="setRootLabel"><a class="anchor" href="#setRootLabel"><code>setRootLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setRootLabel(label: String): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_root_label"><code>Fl_Tree_root_label</code></a> → C++ <code>Fl_Tree::root_label</code> — cfltk: <code>self-&gt;root_label(new_label)</code></li>
+</ul>
+<h3 id="root"><a class="anchor" href="#root"><code>root</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> root: Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_root"><code>Fl_Tree_root</code></a> → C++ <code>Fl_Tree::root</code> — cfltk: <code>self-&gt;root()</code></li>
+</ul>
+<h3 id="root_-eq"><a class="anchor" href="#root_-eq"><code>root_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> root_=(newRoot: Option[TreeItem]): Unit</code></pre>
+<p>Replaces the whole tree (deleting the old items) with <code>newRoot</code>, an item
+made with <code>TreeItem(tree, label)</code>; None leaves the tree empty.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_root"><code>Fl_Tree_root</code></a> → C++ <code>Fl_Tree::root</code> — cfltk: <code>self-&gt;root()</code> <em>(via <code>setRoot</code>)</em></li>
+<li><a href="../sys/tree.html#Fl_Tree_set_root"><code>Fl_Tree_set_root</code></a> → C++ <code>Fl_Tree::root</code> — cfltk: <code>self-&gt;root(newitem)</code> <em>(via <code>setRoot</code>)</em></li>
+</ul>
+<h3 id="setRoot"><a class="anchor" href="#setRoot"><code>setRoot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setRoot(newRoot: Option[TreeItem]): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_root"><code>Fl_Tree_root</code></a> → C++ <code>Fl_Tree::root</code> — cfltk: <code>self-&gt;root()</code></li>
+<li><a href="../sys/tree.html#Fl_Tree_set_root"><code>Fl_Tree_set_root</code></a> → C++ <code>Fl_Tree::root</code> — cfltk: <code>self-&gt;root(newitem)</code></li>
+</ul>
+<h3 id="add"><a class="anchor" href="#add"><code>add</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> add(path: String): Option[TreeItem]</code></pre>
+<p>Adds an item (and missing parents) by path; returns it.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_add"><code>Fl_Tree_add</code></a> → C++ <code>Fl_Tree::add</code> — cfltk: <code>self-&gt;add(name)</code></li>
+</ul>
+<h3 id="addItem"><a class="anchor" href="#addItem"><code>addItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addItem(path: String, it: TreeItem): Option[TreeItem]</code></pre>
+<p>Adds an item made with <code>TreeItem(tree, label)</code> at <code>path</code>.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_add_item"><code>Fl_Tree_add_item</code></a> → C++ <code>Fl_Tree::add</code> — cfltk: <code>self-&gt;add(name, item)</code></li>
+</ul>
+<h3 id="addToParent"><a class="anchor" href="#addToParent"><code>addToParent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addToParent(parent: TreeItem, name: String): Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_add_to_parent"><code>Fl_Tree_add_to_parent</code></a> → C++ <code>Fl_Tree::add</code> — cfltk: <code>self-&gt;add(parent_item, name)</code></li>
+</ul>
+<h3 id="insertAbove"><a class="anchor" href="#insertAbove"><code>insertAbove</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insertAbove(above: TreeItem, name: String): Option[TreeItem]</code></pre>
+<p>Inserts a sibling just above <code>above</code>.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_insert_above"><code>Fl_Tree_insert_above</code></a> → C++ <code>Fl_Tree::insert_above</code> — cfltk: <code>self-&gt;insert_above(above, name)</code></li>
+</ul>
+<h3 id="insert"><a class="anchor" href="#insert"><code>insert</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insert(parent: TreeItem, name: String, pos: Int): Option[TreeItem]</code></pre>
+<p>Inserts a child of <code>parent</code> at index <code>pos</code>.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_insert"><code>Fl_Tree_insert</code></a> → C++ <code>Fl_Tree::insert</code> — cfltk: <code>self-&gt;insert(item, name, pos)</code></li>
+</ul>
+<h3 id="remove"><a class="anchor" href="#remove"><code>remove</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> remove(it: TreeItem): Boolean</code></pre>
+<p>Deletes an item and its children (the root: everything). False if it isn&#x27;t in the tree.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_root"><code>Fl_Tree_root</code></a> → C++ <code>Fl_Tree::root</code> — cfltk: <code>self-&gt;root()</code></li>
+<li><a href="../sys/tree.html#Fl_Tree_Item_parent"><code>Fl_Tree_Item_parent</code></a> → C++ <code>Fl_Tree_Item::parent</code> — cfltk: <code>self-&gt;parent()</code></li>
+<li><a href="../sys/tree.html#Fl_Tree_remove"><code>Fl_Tree_remove</code></a> → C++ <code>Fl_Tree::remove</code> — cfltk: <code>self-&gt;remove(item)</code></li>
+</ul>
+<h3 id="clear"><a class="anchor" href="#clear"><code>clear</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clear(): Unit</code></pre>
+<p>Deletes every item, the root too.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_root"><code>Fl_Tree_root</code></a> → C++ <code>Fl_Tree::root</code> — cfltk: <code>self-&gt;root()</code></li>
+<li><a href="../sys/tree.html#Fl_Tree_clear"><code>Fl_Tree_clear</code></a> → C++ <code>Fl_Tree::clear</code> — cfltk: <code>self-&gt;clear()</code></li>
+</ul>
+<h3 id="clearChildren"><a class="anchor" href="#clearChildren"><code>clearChildren</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearChildren(it: TreeItem): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_clear_children"><code>Fl_Tree_clear_children</code></a> → C++ <code>Fl_Tree::clear_children</code> — cfltk: <code>self-&gt;clear_children(item)</code></li>
+</ul>
+<h3 id="findItem"><a class="anchor" href="#findItem"><code>findItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> findItem(path: String): Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_find_item_mut"><code>Fl_Tree_find_item_mut</code></a> → C++ <code>Fl_Tree::find_item</code> — cfltk: <code>if (!path || strlen(path) == 0) return nullptr; (Fl_Tree_Item *item = self-&gt;find_item(path)); return item</code></li>
+</ul>
+<h3 id="findClicked"><a class="anchor" href="#findClicked"><code>findClicked</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> findClicked(yOnly: Boolean = false): Option[TreeItem]</code></pre>
+<p>The item under the mouse (in a handle hook); <code>yOnly</code> ignores x.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_find_clicked"><code>Fl_Tree_find_clicked</code></a> → C++ <code>Fl_Tree::find_clicked</code> — cfltk: <code>self-&gt;find_clicked(yonly)</code></li>
+</ul>
+<h3 id="first"><a class="anchor" href="#first"><code>first</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> first: Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_first"><code>Fl_Tree_first</code></a> → C++ <code>Fl_Tree::first</code> — cfltk: <code>self-&gt;first()</code></li>
+</ul>
+<h3 id="last"><a class="anchor" href="#last"><code>last</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> last: Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_last"><code>Fl_Tree_last</code></a> → C++ <code>Fl_Tree::last</code> — cfltk: <code>self-&gt;last()</code></li>
+</ul>
+<h3 id="firstVisibleItem"><a class="anchor" href="#firstVisibleItem"><code>firstVisibleItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> firstVisibleItem: Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_first_visible_item"><code>Fl_Tree_first_visible_item</code></a> → C++ <code>Fl_Tree::first_visible_item</code> — cfltk: <code>self-&gt;first_visible_item()</code></li>
+</ul>
+<h3 id="lastVisibleItem"><a class="anchor" href="#lastVisibleItem"><code>lastVisibleItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lastVisibleItem: Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_last_visible_item"><code>Fl_Tree_last_visible_item</code></a> → C++ <code>Fl_Tree::last_visible_item</code> — cfltk: <code>self-&gt;last_visible_item()</code></li>
+</ul>
+<h3 id="next"><a class="anchor" href="#next"><code>next</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> next(it: TreeItem): Option[TreeItem]</code></pre>
+<p>The item after <code>it</code> in depth-first order (opened or not).</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_next"><code>Fl_Tree_next</code></a> → C++ <code>Fl_Tree::next</code> — cfltk: <code>self-&gt;next(item)</code></li>
+</ul>
+<h3 id="prev"><a class="anchor" href="#prev"><code>prev</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> prev(it: TreeItem): Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_prev"><code>Fl_Tree_prev</code></a> → C++ <code>Fl_Tree::prev</code> — cfltk: <code>self-&gt;prev(item)</code></li>
+</ul>
+<h3 id="nextVisibleItem"><a class="anchor" href="#nextVisibleItem"><code>nextVisibleItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> nextVisibleItem(start: TreeItem, dir: Key): Option[TreeItem]</code></pre>
+<p>Next visible item in direction <code>dir</code> (Key.Up / Key.Down).</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_next_visible_item"><code>Fl_Tree_next_visible_item</code></a> → C++ <code>Fl_Tree::next_visible_item</code> — cfltk: <code>self-&gt;next_visible_item(start, dir)</code></li>
+</ul>
+<h3 id="nextItem"><a class="anchor" href="#nextItem"><code>nextItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> nextItem(it: TreeItem, dir: Key, visible: Boolean): Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_next_item"><code>Fl_Tree_next_item</code></a> → C++ <code>Fl_Tree::next_item</code> — cfltk: <code>self-&gt;next_item(item, dir, visible)</code></li>
+</ul>
+<h3 id="firstSelectedItem"><a class="anchor" href="#firstSelectedItem"><code>firstSelectedItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> firstSelectedItem: Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_first_selected_item"><code>Fl_Tree_first_selected_item</code></a> → C++ <code>Fl_Tree::first_selected_item</code> — cfltk: <code>self-&gt;first_selected_item()</code></li>
+</ul>
+<h3 id="lastSelectedItem"><a class="anchor" href="#lastSelectedItem"><code>lastSelectedItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lastSelectedItem: Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_last_selected_item"><code>Fl_Tree_last_selected_item</code></a> → C++ <code>Fl_Tree::last_selected_item</code> — cfltk: <code>self-&gt;last_selected_item()</code></li>
+</ul>
+<h3 id="nextSelectedItem"><a class="anchor" href="#nextSelectedItem"><code>nextSelectedItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> nextSelectedItem(it: TreeItem, dir: Key): Option[TreeItem]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_next_selected_item"><code>Fl_Tree_next_selected_item</code></a> → C++ <code>Fl_Tree::next_selected_item</code> — cfltk: <code>self-&gt;next_selected_item(item, dir)</code></li>
+</ul>
+<h3 id="items"><a class="anchor" href="#items"><code>items</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> items: IndexedSeq[TreeItem]</code></pre>
+<p>All items, depth-first (Rust&#x27;s <code>get_items</code>).</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_first"><code>Fl_Tree_first</code></a> → C++ <code>Fl_Tree::first</code> — cfltk: <code>self-&gt;first()</code> <em>(via <code>first</code>)</em></li>
+<li><a href="../sys/tree.html#Fl_Tree_next"><code>Fl_Tree_next</code></a> → C++ <code>Fl_Tree::next</code> — cfltk: <code>self-&gt;next(item)</code> <em>(via <code>next</code>)</em></li>
+</ul>
+<h3 id="selectedItems"><a class="anchor" href="#selectedItems"><code>selectedItems</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectedItems: IndexedSeq[TreeItem]</code></pre>
+<p>Selected items, top to bottom (Rust&#x27;s <code>get_selected_items</code>).</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_first_selected_item"><code>Fl_Tree_first_selected_item</code></a> → C++ <code>Fl_Tree::first_selected_item</code> — cfltk: <code>self-&gt;first_selected_item()</code> <em>(via <code>firstSelectedItem</code>)</em></li>
+<li><a href="../sys/tree.html#Fl_Tree_next_selected_item"><code>Fl_Tree_next_selected_item</code></a> → C++ <code>Fl_Tree::next_selected_item</code> — cfltk: <code>self-&gt;next_selected_item(item, dir)</code> <em>(via <code>nextSelectedItem</code>)</em></li>
+</ul>
+<h3 id="itemPathname"><a class="anchor" href="#itemPathname"><code>itemPathname</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemPathname(it: TreeItem): Option[String]</code></pre>
+<p>The item&#x27;s path (&quot;Fruit/Apple&quot;), None if it isn&#x27;t in this tree.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_item_pathname"><code>Fl_Tree_item_pathname</code></a> → C++ <code>Fl_Tree::item_pathname</code> — cfltk: 4-line body in <code>cfl_tree.cpp</code></li>
+</ul>
+<h3 id="open"><a class="anchor" href="#open"><code>open</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> open(path: String, doCallback: Boolean = false): Boolean</code></pre>
+<p>Opens the item at <code>path</code>: true if found.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_open"><code>Fl_Tree_open</code></a> → C++ <code>Fl_Tree::open</code> — cfltk: <code>if (!path) return 0; (self-&gt;open(path, docallback))</code></li>
+</ul>
+<h3 id="openToggle"><a class="anchor" href="#openToggle"><code>openToggle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> openToggle(it: TreeItem, doCallback: Boolean = false): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_open_toggle"><code>Fl_Tree_open_toggle</code></a> → C++ <code>Fl_Tree::open_toggle</code> — cfltk: <code>self-&gt;open_toggle(item, docallback)</code></li>
+</ul>
+<h3 id="close"><a class="anchor" href="#close"><code>close</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> close(path: String): Boolean</code></pre>
+<p>Closes the item at <code>path</code>: true if found. NB: cfltk always runs the callback.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_close"><code>Fl_Tree_close</code></a> → C++ <code>Fl_Tree::close</code> — cfltk: <code>self-&gt;close(path, 1)</code></li>
+</ul>
+<h3 id="isOpen"><a class="anchor" href="#isOpen"><code>isOpen</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isOpen(path: String): Boolean</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_is_open"><code>Fl_Tree_is_open</code></a> → C++ <code>Fl_Tree::is_open</code> — cfltk: <code>self-&gt;is_open(path)</code></li>
+</ul>
+<h3 id="isClose"><a class="anchor" href="#isClose"><code>isClose</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isClose(path: String): Boolean</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_is_close"><code>Fl_Tree_is_close</code></a> → C++ <code>Fl_Tree::is_close</code> — cfltk: <code>self-&gt;is_close(path)</code></li>
+</ul>
+<h3 id="select"><a class="anchor" href="#select"><code>select</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> select(path: String, doCallback: Boolean = false): Boolean</code></pre>
+<p>Selects the item at <code>path</code>: true if found.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_select"><code>Fl_Tree_select</code></a> → C++ <code>Fl_Tree::select</code> — cfltk: <code>self-&gt;select(path, docallback)</code></li>
+</ul>
+<h3 id="selectToggle"><a class="anchor" href="#selectToggle"><code>selectToggle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectToggle(it: TreeItem, doCallback: Boolean = false): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_select_toggle"><code>Fl_Tree_select_toggle</code></a> → C++ <code>Fl_Tree::select_toggle</code> — cfltk: <code>self-&gt;select_toggle(item, docallback)</code></li>
+</ul>
+<h3 id="deselect"><a class="anchor" href="#deselect"><code>deselect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deselect(path: String, doCallback: Boolean = false): Boolean</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_deselect"><code>Fl_Tree_deselect</code></a> → C++ <code>Fl_Tree::deselect</code> — cfltk: <code>self-&gt;deselect(path, docallback)</code></li>
+</ul>
+<h3 id="deselectAll"><a class="anchor" href="#deselectAll"><code>deselectAll</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deselectAll(it: Option[TreeItem] = None, doCallback: Boolean = false): Int</code></pre>
+<p>Deselects <code>it</code> and its children (None: everything); returns how many changed.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_deselect_all"><code>Fl_Tree_deselect_all</code></a> → C++ <code>Fl_Tree::deselect_all</code> — cfltk: <code>self-&gt;deselect_all(item, docallback)</code></li>
+</ul>
+<h3 id="selectAll"><a class="anchor" href="#selectAll"><code>selectAll</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectAll(it: Option[TreeItem] = None, doCallback: Boolean = false): Int</code></pre>
+<p>Selects <code>it</code> and its children (None: everything); returns how many changed.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_select_all"><code>Fl_Tree_select_all</code></a> → C++ <code>Fl_Tree::select_all</code> — cfltk: <code>self-&gt;select_all(item, docallback)</code></li>
+</ul>
+<h3 id="selectOnly"><a class="anchor" href="#selectOnly"><code>selectOnly</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectOnly(it: TreeItem, doCallback: Boolean = false): Int</code></pre>
+<p>Selects only <code>it</code>; returns how many items changed.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_select_only"><code>Fl_Tree_select_only</code></a> → C++ <code>Fl_Tree::select_only</code> — cfltk: <code>self-&gt;select_only(selitem, docallback)</code></li>
+</ul>
+<h3 id="extendSelectionDir"><a class="anchor" href="#extendSelectionDir"><code>extendSelectionDir</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> extendSelectionDir(from: TreeItem, to: TreeItem, dir: Key, select: TreeItemSelect, visible: Boolean): Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_extend_selection_dir"><code>Fl_Tree_extend_selection_dir</code></a> → C++ <code>Fl_Tree::extend_selection_dir</code> — cfltk: <code>self-&gt;extend_selection_dir(from, to, dir, val, visible)</code></li>
+</ul>
+<h3 id="extendSelection"><a class="anchor" href="#extendSelection"><code>extendSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> extendSelection(from: TreeItem, to: TreeItem, select: TreeItemSelect, visible: Boolean): Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_extend_selection"><code>Fl_Tree_extend_selection</code></a> → C++ <code>Fl_Tree::extend_selection</code> — cfltk: <code>self-&gt;extend_selection(from, to, val, visible)</code></li>
+</ul>
+<h3 id="isSelected"><a class="anchor" href="#isSelected"><code>isSelected</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isSelected(path: String): Boolean</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_is_selected"><code>Fl_Tree_is_selected</code></a> → C++ <code>Fl_Tree::is_selected</code> — cfltk: <code>self-&gt;is_selected(path)</code></li>
+</ul>
+<h3 id="itemFocus"><a class="anchor" href="#itemFocus"><code>itemFocus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemFocus: Option[TreeItem]</code></pre>
+<p>The item with the keyboard focus.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_get_item_focus"><code>Fl_Tree_get_item_focus</code></a> → C++ <code>Fl_Tree::get_item_focus</code> — cfltk: <code>self-&gt;get_item_focus()</code></li>
+</ul>
+<h3 id="itemFocus_-eq"><a class="anchor" href="#itemFocus_-eq"><code>itemFocus_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemFocus_=(it: TreeItem): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_item_focus"><code>Fl_Tree_set_item_focus</code></a> → C++ <code>Fl_Tree::set_item_focus</code> — cfltk: <code>self-&gt;set_item_focus(item)</code> <em>(via <code>setItemFocus</code>)</em></li>
+</ul>
+<h3 id="setItemFocus"><a class="anchor" href="#setItemFocus"><code>setItemFocus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setItemFocus(it: TreeItem): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_item_focus"><code>Fl_Tree_set_item_focus</code></a> → C++ <code>Fl_Tree::set_item_focus</code> — cfltk: <code>self-&gt;set_item_focus(item)</code></li>
+</ul>
+<h3 id="callbackItem"><a class="anchor" href="#callbackItem"><code>callbackItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callbackItem: Option[TreeItem]</code></pre>
+<p>In the callback: the item it&#x27;s about.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_callback_item"><code>Fl_Tree_callback_item</code></a> → C++ <code>Fl_Tree::callback_item</code> — cfltk: <code>self-&gt;callback_item()</code></li>
+</ul>
+<h3 id="callbackItem_-eq"><a class="anchor" href="#callbackItem_-eq"><code>callbackItem_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callbackItem_=(it: TreeItem): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_callback_item"><code>Fl_Tree_set_callback_item</code></a> → C++ <code>Fl_Tree::callback_item</code> — cfltk: <code>self-&gt;callback_item(item)</code> <em>(via <code>setCallbackItem</code>)</em></li>
+</ul>
+<h3 id="setCallbackItem"><a class="anchor" href="#setCallbackItem"><code>setCallbackItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCallbackItem(it: TreeItem): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_callback_item"><code>Fl_Tree_set_callback_item</code></a> → C++ <code>Fl_Tree::callback_item</code> — cfltk: <code>self-&gt;callback_item(item)</code></li>
+</ul>
+<h3 id="callbackReason"><a class="anchor" href="#callbackReason"><code>callbackReason</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callbackReason: TreeReason</code></pre>
+<p>In the callback: why it runs.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_callback_reason"><code>Fl_Tree_callback_reason</code></a> → C++ <code>Fl_Tree::callback_reason</code> — cfltk: <code>self-&gt;callback_reason()</code></li>
+</ul>
+<h3 id="callbackReason_-eq"><a class="anchor" href="#callbackReason_-eq"><code>callbackReason_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callbackReason_=(r: TreeReason): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_callback_reason"><code>Fl_Tree_set_callback_reason</code></a> → C++ <code>Fl_Tree::callback_reason</code> — cfltk: <code>self-&gt;callback_reason((Fl_Tree_Reason)reason)</code> <em>(via <code>setCallbackReason</code>)</em></li>
+</ul>
+<h3 id="setCallbackReason"><a class="anchor" href="#setCallbackReason"><code>setCallbackReason</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCallbackReason(r: TreeReason): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_callback_reason"><code>Fl_Tree_set_callback_reason</code></a> → C++ <code>Fl_Tree::callback_reason</code> — cfltk: <code>self-&gt;callback_reason((Fl_Tree_Reason)reason)</code></li>
+</ul>
+<h3 id="itemLabelFont"><a class="anchor" href="#itemLabelFont"><code>itemLabelFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemLabelFont: Font</code></pre>
+<p>Defaults for new items.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_item_labelfont"><code>Fl_Tree_item_labelfont</code></a> → C++ <code>Fl_Tree::item_labelfont</code> — cfltk: <code>self-&gt;item_labelfont()</code></li>
+</ul>
+<h3 id="itemLabelFont_-eq"><a class="anchor" href="#itemLabelFont_-eq"><code>itemLabelFont_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemLabelFont_=(f: Font): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_item_labelfont"><code>Fl_Tree_set_item_labelfont</code></a> → C++ <code>Fl_Tree::item_labelfont</code> — cfltk: <code>self-&gt;item_labelfont(val)</code></li>
+</ul>
+<h3 id="itemLabelSize"><a class="anchor" href="#itemLabelSize"><code>itemLabelSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemLabelSize: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_item_labelsize"><code>Fl_Tree_item_labelsize</code></a> → C++ <code>Fl_Tree::item_labelsize</code> — cfltk: <code>self-&gt;item_labelsize()</code></li>
+</ul>
+<h3 id="itemLabelSize_-eq"><a class="anchor" href="#itemLabelSize_-eq"><code>itemLabelSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemLabelSize_=(s: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_item_labelsize"><code>Fl_Tree_set_item_labelsize</code></a> → C++ <code>Fl_Tree::item_labelsize</code> — cfltk: <code>self-&gt;item_labelsize(val)</code></li>
+</ul>
+<h3 id="itemLabelFgColor"><a class="anchor" href="#itemLabelFgColor"><code>itemLabelFgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemLabelFgColor: Color</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_item_labelfgcolor"><code>Fl_Tree_item_labelfgcolor</code></a> → C++ <code>Fl_Tree::item_labelfgcolor</code> — cfltk: <code>self-&gt;item_labelfgcolor()</code></li>
+</ul>
+<h3 id="itemLabelFgColor_-eq"><a class="anchor" href="#itemLabelFgColor_-eq"><code>itemLabelFgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemLabelFgColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_item_labelfgcolor"><code>Fl_Tree_set_item_labelfgcolor</code></a> → C++ <code>Fl_Tree::item_labelfgcolor</code> — cfltk: <code>self-&gt;item_labelfgcolor(val)</code></li>
+</ul>
+<h3 id="itemLabelBgColor"><a class="anchor" href="#itemLabelBgColor"><code>itemLabelBgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemLabelBgColor: Color</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_item_labelbgcolor"><code>Fl_Tree_item_labelbgcolor</code></a> → C++ <code>Fl_Tree::item_labelbgcolor</code> — cfltk: <code>self-&gt;item_labelbgcolor()</code></li>
+</ul>
+<h3 id="itemLabelBgColor_-eq"><a class="anchor" href="#itemLabelBgColor_-eq"><code>itemLabelBgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemLabelBgColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_item_labelbgcolor"><code>Fl_Tree_set_item_labelbgcolor</code></a> → C++ <code>Fl_Tree::item_labelbgcolor</code> — cfltk: <code>self-&gt;item_labelbgcolor(val)</code></li>
+</ul>
+<h3 id="connectorColor"><a class="anchor" href="#connectorColor"><code>connectorColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> connectorColor: Color</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_connectorcolor"><code>Fl_Tree_connectorcolor</code></a> → C++ <code>Fl_Tree::connectorcolor</code> — cfltk: <code>self-&gt;connectorcolor()</code></li>
+</ul>
+<h3 id="connectorColor_-eq"><a class="anchor" href="#connectorColor_-eq"><code>connectorColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> connectorColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_connectorcolor"><code>Fl_Tree_set_connectorcolor</code></a> → C++ <code>Fl_Tree::connectorcolor</code> — cfltk: <code>self-&gt;connectorcolor(val)</code></li>
+</ul>
+<h3 id="marginLeft"><a class="anchor" href="#marginLeft"><code>marginLeft</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginLeft: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_marginleft"><code>Fl_Tree_marginleft</code></a> → C++ <code>Fl_Tree::marginleft</code> — cfltk: <code>self-&gt;marginleft()</code></li>
+</ul>
+<h3 id="marginLeft_-eq"><a class="anchor" href="#marginLeft_-eq"><code>marginLeft_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginLeft_=(v: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_marginleft"><code>Fl_Tree_set_marginleft</code></a> → C++ <code>Fl_Tree::marginleft</code> — cfltk: <code>self-&gt;marginleft(val)</code></li>
+</ul>
+<h3 id="marginTop"><a class="anchor" href="#marginTop"><code>marginTop</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginTop: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_margintop"><code>Fl_Tree_margintop</code></a> → C++ <code>Fl_Tree::margintop</code> — cfltk: <code>self-&gt;margintop()</code></li>
+</ul>
+<h3 id="marginTop_-eq"><a class="anchor" href="#marginTop_-eq"><code>marginTop_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginTop_=(v: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_margintop"><code>Fl_Tree_set_margintop</code></a> → C++ <code>Fl_Tree::margintop</code> — cfltk: <code>self-&gt;margintop(val)</code></li>
+</ul>
+<h3 id="marginBottom"><a class="anchor" href="#marginBottom"><code>marginBottom</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginBottom: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_marginbottom"><code>Fl_Tree_marginbottom</code></a> → C++ <code>Fl_Tree::marginbottom</code> — cfltk: <code>self-&gt;marginbottom()</code></li>
+</ul>
+<h3 id="marginBottom_-eq"><a class="anchor" href="#marginBottom_-eq"><code>marginBottom_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginBottom_=(v: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_marginbottom"><code>Fl_Tree_set_marginbottom</code></a> → C++ <code>Fl_Tree::marginbottom</code> — cfltk: <code>self-&gt;marginbottom(val)</code></li>
+</ul>
+<h3 id="lineSpacing"><a class="anchor" href="#lineSpacing"><code>lineSpacing</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lineSpacing: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_linespacing"><code>Fl_Tree_linespacing</code></a> → C++ <code>Fl_Tree::linespacing</code> — cfltk: <code>self-&gt;linespacing()</code></li>
+</ul>
+<h3 id="lineSpacing_-eq"><a class="anchor" href="#lineSpacing_-eq"><code>lineSpacing_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lineSpacing_=(v: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_linespacing"><code>Fl_Tree_set_linespacing</code></a> → C++ <code>Fl_Tree::linespacing</code> — cfltk: <code>self-&gt;linespacing(val)</code></li>
+</ul>
+<h3 id="openChildMarginBottom"><a class="anchor" href="#openChildMarginBottom"><code>openChildMarginBottom</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> openChildMarginBottom: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_openchild_marginbottom"><code>Fl_Tree_openchild_marginbottom</code></a> → C++ <code>Fl_Tree::openchild_marginbottom</code> — cfltk: <code>self-&gt;openchild_marginbottom()</code></li>
+</ul>
+<h3 id="openChildMarginBottom_-eq"><a class="anchor" href="#openChildMarginBottom_-eq"><code>openChildMarginBottom_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> openChildMarginBottom_=(v: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_openchild_marginbottom"><code>Fl_Tree_set_openchild_marginbottom</code></a> → C++ <code>Fl_Tree::openchild_marginbottom</code> — cfltk: <code>self-&gt;openchild_marginbottom(val)</code></li>
+</ul>
+<h3 id="userIconMarginLeft"><a class="anchor" href="#userIconMarginLeft"><code>userIconMarginLeft</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> userIconMarginLeft: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_usericonmarginleft"><code>Fl_Tree_usericonmarginleft</code></a> → C++ <code>Fl_Tree::usericonmarginleft</code> — cfltk: <code>self-&gt;usericonmarginleft()</code></li>
+</ul>
+<h3 id="userIconMarginLeft_-eq"><a class="anchor" href="#userIconMarginLeft_-eq"><code>userIconMarginLeft_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> userIconMarginLeft_=(v: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_usericonmarginleft"><code>Fl_Tree_set_usericonmarginleft</code></a> → C++ <code>Fl_Tree::usericonmarginleft</code> — cfltk: <code>self-&gt;usericonmarginleft(val)</code></li>
+</ul>
+<h3 id="labelMarginLeft"><a class="anchor" href="#labelMarginLeft"><code>labelMarginLeft</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelMarginLeft: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_labelmarginleft"><code>Fl_Tree_labelmarginleft</code></a> → C++ <code>Fl_Tree::labelmarginleft</code> — cfltk: <code>self-&gt;labelmarginleft()</code></li>
+</ul>
+<h3 id="labelMarginLeft_-eq"><a class="anchor" href="#labelMarginLeft_-eq"><code>labelMarginLeft_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelMarginLeft_=(v: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_labelmarginleft"><code>Fl_Tree_set_labelmarginleft</code></a> → C++ <code>Fl_Tree::labelmarginleft</code> — cfltk: <code>self-&gt;labelmarginleft(val)</code></li>
+</ul>
+<h3 id="widgetMarginLeft"><a class="anchor" href="#widgetMarginLeft"><code>widgetMarginLeft</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> widgetMarginLeft: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_widgetmarginleft"><code>Fl_Tree_widgetmarginleft</code></a> → C++ <code>Fl_Tree::widgetmarginleft</code> — cfltk: <code>self-&gt;widgetmarginleft()</code></li>
+</ul>
+<h3 id="widgetMarginLeft_-eq"><a class="anchor" href="#widgetMarginLeft_-eq"><code>widgetMarginLeft_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> widgetMarginLeft_=(v: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_widgetmarginleft"><code>Fl_Tree_set_widgetmarginleft</code></a> → C++ <code>Fl_Tree::widgetmarginleft</code> — cfltk: <code>self-&gt;widgetmarginleft(val)</code></li>
+</ul>
+<h3 id="connectorWidth"><a class="anchor" href="#connectorWidth"><code>connectorWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> connectorWidth: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_connectorwidth"><code>Fl_Tree_connectorwidth</code></a> → C++ <code>Fl_Tree::connectorwidth</code> — cfltk: <code>self-&gt;connectorwidth()</code></li>
+</ul>
+<h3 id="connectorWidth_-eq"><a class="anchor" href="#connectorWidth_-eq"><code>connectorWidth_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> connectorWidth_=(v: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_connectorwidth"><code>Fl_Tree_set_connectorwidth</code></a> → C++ <code>Fl_Tree::connectorwidth</code> — cfltk: <code>self-&gt;connectorwidth(val)</code></li>
+</ul>
+<h3 id="connectorStyle"><a class="anchor" href="#connectorStyle"><code>connectorStyle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> connectorStyle: TreeConnectorStyle</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_connectorstyle"><code>Fl_Tree_connectorstyle</code></a> → C++ <code>Fl_Tree::connectorstyle</code> — cfltk: <code>self-&gt;connectorstyle()</code></li>
+</ul>
+<h3 id="connectorStyle_-eq"><a class="anchor" href="#connectorStyle_-eq"><code>connectorStyle_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> connectorStyle_=(s: TreeConnectorStyle): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_connectorstyle"><code>Fl_Tree_set_connectorstyle</code></a> → C++ <code>Fl_Tree::connectorstyle</code> — cfltk: <code>self-&gt;connectorstyle((Fl_Tree_Connector)val)</code></li>
+</ul>
+<h3 id="showCollapse"><a class="anchor" href="#showCollapse"><code>showCollapse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showCollapse: Boolean</code></pre>
+<p>Whether items get [+]/[-] open/close buttons.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_showcollapse"><code>Fl_Tree_showcollapse</code></a> → C++ <code>Fl_Tree::showcollapse</code> — cfltk: <code>self-&gt;showcollapse()</code></li>
+</ul>
+<h3 id="showCollapse_-eq"><a class="anchor" href="#showCollapse_-eq"><code>showCollapse_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showCollapse_=(on: Boolean): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_showcollapse"><code>Fl_Tree_set_showcollapse</code></a> → C++ <code>Fl_Tree::showcollapse</code> — cfltk: <code>self-&gt;showcollapse(val)</code></li>
+</ul>
+<h3 id="showRoot"><a class="anchor" href="#showRoot"><code>showRoot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showRoot: Boolean</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_showroot"><code>Fl_Tree_showroot</code></a> → C++ <code>Fl_Tree::showroot</code> — cfltk: <code>self-&gt;showroot()</code></li>
+</ul>
+<h3 id="showRoot_-eq"><a class="anchor" href="#showRoot_-eq"><code>showRoot_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showRoot_=(on: Boolean): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_showroot"><code>Fl_Tree_set_showroot</code></a> → C++ <code>Fl_Tree::showroot</code> — cfltk: <code>self-&gt;showroot(val)</code></li>
+</ul>
+<h3 id="sortOrder"><a class="anchor" href="#sortOrder"><code>sortOrder</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> sortOrder: TreeSort</code></pre>
+<p>How new items are sorted when added.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_sortorder"><code>Fl_Tree_sortorder</code></a> → C++ <code>Fl_Tree::sortorder</code> — cfltk: <code>self-&gt;sortorder()</code></li>
+</ul>
+<h3 id="sortOrder_-eq"><a class="anchor" href="#sortOrder_-eq"><code>sortOrder_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> sortOrder_=(s: TreeSort): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_sortorder"><code>Fl_Tree_set_sortorder</code></a> → C++ <code>Fl_Tree::sortorder</code> — cfltk: <code>self-&gt;sortorder((Fl_Tree_Sort)val)</code></li>
+</ul>
+<h3 id="selectBox"><a class="anchor" href="#selectBox"><code>selectBox</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectBox: BoxType</code></pre>
+<p>Box drawn behind selected items (Rust&#x27;s <code>select_frame</code>).</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_selectbox"><code>Fl_Tree_selectbox</code></a> → C++ <code>Fl_Tree::selectbox</code> — cfltk: <code>self-&gt;selectbox()</code></li>
+</ul>
+<h3 id="selectBox_-eq"><a class="anchor" href="#selectBox_-eq"><code>selectBox_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectBox_=(bx: BoxType): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_selectbox"><code>Fl_Tree_set_selectbox</code></a> → C++ <code>Fl_Tree::selectbox</code> — cfltk: <code>self-&gt;selectbox((Fl_Boxtype)val)</code></li>
+</ul>
+<h3 id="selectMode"><a class="anchor" href="#selectMode"><code>selectMode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectMode: TreeSelect</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_selectmode"><code>Fl_Tree_selectmode</code></a> → C++ <code>Fl_Tree::selectmode</code> — cfltk: <code>self-&gt;selectmode()</code></li>
+</ul>
+<h3 id="selectMode_-eq"><a class="anchor" href="#selectMode_-eq"><code>selectMode_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectMode_=(m: TreeSelect): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_selectmode"><code>Fl_Tree_set_selectmode</code></a> → C++ <code>Fl_Tree::selectmode</code> — cfltk: <code>self-&gt;selectmode((Fl_Tree_Select)val)</code></li>
+</ul>
+<h3 id="itemReselectMode"><a class="anchor" href="#itemReselectMode"><code>itemReselectMode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemReselectMode: TreeItemReselectMode</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_item_reselect_mode"><code>Fl_Tree_item_reselect_mode</code></a> → C++ <code>Fl_Tree::item_reselect_mode</code> — cfltk: <code>self-&gt;item_reselect_mode()</code></li>
+</ul>
+<h3 id="itemReselectMode_-eq"><a class="anchor" href="#itemReselectMode_-eq"><code>itemReselectMode_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemReselectMode_=(m: TreeItemReselectMode): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_item_reselect_mode"><code>Fl_Tree_set_item_reselect_mode</code></a> → C++ <code>Fl_Tree::item_reselect_mode</code> — cfltk: <code>self-&gt;item_reselect_mode((Fl_Tree_Item_Reselect_Mode)mode)</code></li>
+</ul>
+<h3 id="itemDrawMode"><a class="anchor" href="#itemDrawMode"><code>itemDrawMode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemDrawMode: TreeItemDrawMode</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_item_draw_mode"><code>Fl_Tree_item_draw_mode</code></a> → C++ <code>Fl_Tree::item_draw_mode</code> — cfltk: <code>self-&gt;item_draw_mode()</code></li>
+</ul>
+<h3 id="itemDrawMode_-eq"><a class="anchor" href="#itemDrawMode_-eq"><code>itemDrawMode_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> itemDrawMode_=(m: TreeItemDrawMode): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_item_draw_mode"><code>Fl_Tree_set_item_draw_mode</code></a> → C++ <code>Fl_Tree::item_draw_mode</code> — cfltk: <code>self-&gt;item_draw_mode(mode)</code></li>
+</ul>
+<h3 id="userIcon"><a class="anchor" href="#userIcon"><code>userIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> userIcon: Option[Image]</code></pre>
+<p>Default icon of items (a copy, yours to close).</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_usericon"><code>Fl_Tree_usericon</code></a> → C++ <code>Fl_Tree::usericon</code>, <code>Fl_Tree::copy</code> — cfltk: <code>(self-&gt;usericon()); if (!temp) return nullptr; (((Fl_Image *)temp)-&gt;copy())</code></li>
+</ul>
+<h3 id="userIcon_-eq"><a class="anchor" href="#userIcon_-eq"><code>userIcon_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> userIcon_=(img: Option[Image]): Unit</code></pre>
+<p>FLTK keeps a copy, so <code>img</code> can be closed afterwards.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_usericon"><code>Fl_Tree_set_usericon</code></a> → C++ <code>Fl_Tree::usericon</code>, <code>Fl_Tree::copy</code> — cfltk: 4-line body in <code>cfl_tree.cpp</code> <em>(via <code>setUserIcon</code>)</em></li>
+</ul>
+<h3 id="setUserIcon"><a class="anchor" href="#setUserIcon"><code>setUserIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setUserIcon(img: Option[Image]): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_usericon"><code>Fl_Tree_set_usericon</code></a> → C++ <code>Fl_Tree::usericon</code>, <code>Fl_Tree::copy</code> — cfltk: 4-line body in <code>cfl_tree.cpp</code></li>
+</ul>
+<h3 id="openIcon"><a class="anchor" href="#openIcon"><code>openIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> openIcon: Option[Image]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_openicon"><code>Fl_Tree_openicon</code></a> → C++ <code>Fl_Tree::openicon</code>, <code>Fl_Tree::copy</code> — cfltk: <code>(self-&gt;openicon()); if (!temp) return nullptr; (((Fl_Image *)temp)-&gt;copy())</code></li>
+</ul>
+<h3 id="openIcon_-eq"><a class="anchor" href="#openIcon_-eq"><code>openIcon_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> openIcon_=(img: Image): Unit</code></pre>
+<p>The &quot;open&quot; ([+]) button image; FLTK keeps a copy. (cfltk can&#x27;t reset it to
+the default, and it leaks the previous copy.)</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_openicon"><code>Fl_Tree_set_openicon</code></a> → C++ <code>Fl_Tree::openicon</code>, <code>Fl_Tree::copy</code> — cfltk: <code>self-&gt;openicon(((Fl_Image *)val)-&gt;copy())</code> <em>(via <code>setOpenIcon</code>)</em></li>
+</ul>
+<h3 id="setOpenIcon"><a class="anchor" href="#setOpenIcon"><code>setOpenIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setOpenIcon(img: Image): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_openicon"><code>Fl_Tree_set_openicon</code></a> → C++ <code>Fl_Tree::openicon</code>, <code>Fl_Tree::copy</code> — cfltk: <code>self-&gt;openicon(((Fl_Image *)val)-&gt;copy())</code></li>
+</ul>
+<h3 id="closeIcon"><a class="anchor" href="#closeIcon"><code>closeIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> closeIcon: Option[Image]</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_closeicon"><code>Fl_Tree_closeicon</code></a> → C++ <code>Fl_Tree::closeicon</code>, <code>Fl_Tree::copy</code> — cfltk: <code>(self-&gt;closeicon()); if (!temp) return nullptr; (((Fl_Image *)temp)-&gt;copy())</code></li>
+</ul>
+<h3 id="closeIcon_-eq"><a class="anchor" href="#closeIcon_-eq"><code>closeIcon_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> closeIcon_=(img: Image): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_closeicon"><code>Fl_Tree_set_closeicon</code></a> → C++ <code>Fl_Tree::closeicon</code>, <code>Fl_Tree::copy</code> — cfltk: <code>self-&gt;closeicon(((Fl_Image *)val)-&gt;copy())</code> <em>(via <code>setCloseIcon</code>)</em></li>
+</ul>
+<h3 id="setCloseIcon"><a class="anchor" href="#setCloseIcon"><code>setCloseIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCloseIcon(img: Image): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_closeicon"><code>Fl_Tree_set_closeicon</code></a> → C++ <code>Fl_Tree::closeicon</code>, <code>Fl_Tree::copy</code> — cfltk: <code>self-&gt;closeicon(((Fl_Image *)val)-&gt;copy())</code></li>
+</ul>
+<h3 id="calcDimensions"><a class="anchor" href="#calcDimensions"><code>calcDimensions</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> calcDimensions(): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_calc_dimensions"><code>Fl_Tree_calc_dimensions</code></a> → C++ <code>Fl_Tree::calc_dimensions</code> — cfltk: <code>self-&gt;calc_dimensions()</code></li>
+</ul>
+<h3 id="calcTree"><a class="anchor" href="#calcTree"><code>calcTree</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> calcTree(): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_calc_tree"><code>Fl_Tree_calc_tree</code></a> → C++ <code>Fl_Tree::calc_tree</code> — cfltk: <code>self-&gt;calc_tree()</code></li>
+</ul>
+<h3 id="recalcTree"><a class="anchor" href="#recalcTree"><code>recalcTree</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> recalcTree(): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_recalc_tree"><code>Fl_Tree_recalc_tree</code></a> → C++ <code>Fl_Tree::recalc_tree</code> — cfltk: <code>self-&gt;recalc_tree()</code></li>
+</ul>
+<h3 id="displayed"><a class="anchor" href="#displayed"><code>displayed</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> displayed(it: TreeItem): Boolean</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_displayed"><code>Fl_Tree_displayed</code></a> → C++ <code>Fl_Tree::displayed</code> — cfltk: <code>self-&gt;displayed(item)</code></li>
+</ul>
+<h3 id="showItem"><a class="anchor" href="#showItem"><code>showItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showItem(it: TreeItem, yOffset: Int): Unit</code></pre>
+<p>Scrolls so that <code>it</code> is <code>yOffset</code> pixels below the top.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_show_item"><code>Fl_Tree_show_item</code></a> → C++ <code>Fl_Tree::show_item</code> — cfltk: <code>self-&gt;show_item(item, yoff)</code></li>
+</ul>
+<h3 id="showItemTop"><a class="anchor" href="#showItemTop"><code>showItemTop</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showItemTop(it: TreeItem): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_show_item_top"><code>Fl_Tree_show_item_top</code></a> → C++ <code>Fl_Tree::show_item_top</code> — cfltk: <code>self-&gt;show_item_top(item)</code></li>
+</ul>
+<h3 id="showItemMiddle"><a class="anchor" href="#showItemMiddle"><code>showItemMiddle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showItemMiddle(it: TreeItem): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_show_item_middle"><code>Fl_Tree_show_item_middle</code></a> → C++ <code>Fl_Tree::show_item_middle</code> — cfltk: <code>self-&gt;show_item_middle(item)</code></li>
+</ul>
+<h3 id="showItemBottom"><a class="anchor" href="#showItemBottom"><code>showItemBottom</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showItemBottom(it: TreeItem): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_show_item_bottom"><code>Fl_Tree_show_item_bottom</code></a> → C++ <code>Fl_Tree::show_item_bottom</code> — cfltk: <code>self-&gt;show_item_bottom(item)</code></li>
+</ul>
+<h3 id="display"><a class="anchor" href="#display"><code>display</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> display(it: TreeItem): Unit</code></pre>
+<p>Scrolls <code>it</code> into view, centered if it wasn&#x27;t visible.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_display"><code>Fl_Tree_display</code></a> → C++ <code>Fl_Tree::display</code> — cfltk: <code>self-&gt;display(item)</code></li>
+</ul>
+<h3 id="vposition"><a class="anchor" href="#vposition"><code>vposition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> vposition: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_vposition"><code>Fl_Tree_vposition</code></a> → C++ <code>Fl_Tree::vposition</code> — cfltk: <code>self-&gt;vposition()</code></li>
+</ul>
+<h3 id="vposition_-eq"><a class="anchor" href="#vposition_-eq"><code>vposition_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> vposition_=(pos: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_vposition"><code>Fl_Tree_set_vposition</code></a> → C++ <code>Fl_Tree::vposition</code> — cfltk: <code>self-&gt;vposition(pos)</code></li>
+</ul>
+<h3 id="hposition"><a class="anchor" href="#hposition"><code>hposition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hposition: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_hposition"><code>Fl_Tree_hposition</code></a> → C++ <code>Fl_Tree::hposition</code> — cfltk: <code>self-&gt;hposition()</code></li>
+</ul>
+<h3 id="hposition_-eq"><a class="anchor" href="#hposition_-eq"><code>hposition_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hposition_=(pos: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_hposition"><code>Fl_Tree_set_hposition</code></a> → C++ <code>Fl_Tree::hposition</code> — cfltk: <code>self-&gt;hposition(pos)</code></li>
+</ul>
+<h3 id="isScrollbar"><a class="anchor" href="#isScrollbar"><code>isScrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isScrollbar(w: Widget): Boolean</code></pre>
+<p>True if <code>w</code> is one of the tree&#x27;s own scrollbars.</p>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_is_scrollbar"><code>Fl_Tree_is_scrollbar</code></a> → C++ <code>Fl_Tree::is_scrollbar</code> — cfltk: <code>self-&gt;is_scrollbar(w)</code></li>
+</ul>
+<h3 id="scrollbarSize"><a class="anchor" href="#scrollbarSize"><code>scrollbarSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize: Int</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_scrollbar_size"><code>Fl_Tree_scrollbar_size</code></a> → C++ <code>Fl_Tree::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size()</code></li>
+</ul>
+<h3 id="scrollbarSize_-eq"><a class="anchor" href="#scrollbarSize_-eq"><code>scrollbarSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize_=(s: Int): Unit</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_set_scrollbar_size"><code>Fl_Tree_set_scrollbar_size</code></a> → C++ <code>Fl_Tree::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size(size)</code></li>
+</ul>
+<h3 id="isVscrollVisible"><a class="anchor" href="#isVscrollVisible"><code>isVscrollVisible</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isVscrollVisible: Boolean</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_is_vscroll_visible"><code>Fl_Tree_is_vscroll_visible</code></a> → C++ <code>Fl_Tree::is_vscroll_visible</code> — cfltk: <code>self-&gt;is_vscroll_visible()</code></li>
+</ul>
+<h3 id="isHscrollVisible"><a class="anchor" href="#isHscrollVisible"><code>isHscrollVisible</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isHscrollVisible: Boolean</code></pre>
+<p><em>From <code>TreeMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/tree.html#Fl_Tree_is_hscroll_visible"><code>Fl_Tree_is_hscroll_visible</code></a> → C++ <code>Fl_Tree::is_hscroll_visible</code> — cfltk: <code>self-&gt;is_hscroll_visible()</code></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+<li>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <a href="WidgetCompanion.html#apply"><code>apply</code></a>, <a href="WidgetCompanion.html#unsafeFromRaw"><code>unsafeFromRaw</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="Tooltip.html" title="Tooltip">&larr; Tooltip</a><a class="next" href="TreeItem.html" title="TreeItem">TreeItem &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

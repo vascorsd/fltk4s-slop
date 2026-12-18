@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduction - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a class="active" href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="introduction"><a class="anchor" href="#introduction">Introduction</a></h1>
+<div class="admonition warning"><p class="admonition-title">Warning</p>
+<p><strong>This code was generated entirely by AI. No human has reviewed or edited it.</strong></p>
+<p>AI agents produced everything in this repository, the manual included. They mechanically translated
+existing open-source work into Scala: FLTK, cfltk, fltk-rs and the other bindings whose examples were
+ported. Then they iterated until it compiled and the tests passed. No copyright is claimed on any of
+it. Rights in the source material stay with its authors, under their licenses. Anything original is
+public domain under CC0-1.0. <a href="notice.html">Licenses and notices</a> lists every source and its license.
+This is a learning project and a proof of concept. Expect bugs, and check anything before you rely on it.</p>
+</div>
+<p><strong>scala-native-fltk</strong> lets you write desktop GUIs in <a href="https://scala-native.org/">Scala Native</a> with
+<a href="https://www.fltk.org/">FLTK</a>, the small, fast C++ toolkit. It doesn&#x27;t wrap FLTK&#x27;s C++ directly.
+It goes through <a href="https://github.com/MoAlyousef/cfltk">cfltk</a>, the C API that Rust&#x27;s
+<a href="https://github.com/fltk-rs/fltk-rs">fltk-rs</a> is built on, and its design follows fltk-rs.
+If you know fltk-rs, most names will look familiar.</p>
+<p>The book is meant to be enough on its own. It covers:</p>
+<ul>
+<li>how to use the library, in a tutorial and a set of recipes;</li>
+<li>how it works: ownership, threads, C memory, drawing;</li>
+<li>what goes wrong, in the gotchas chapter, built from the bug and quirk list in <a href="findings.html">Findings</a>;</li>
+<li>an API reference generated from the source. It shows, for each Scala method, the cfltk C function it calls,
+the matching <code>fltk-sys</code> binding, and the C++ that cfltk runs.</li>
+</ul>
+<h2 id="versions"><a class="anchor" href="#versions">Versions</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Piece</th><th>Version</th></tr></thead>
+<tbody>
+<tr><td>FLTK</td><td>1.4.5, through cfltk&#x27;s prebuilt static libraries</td></tr>
+<tr><td>cfltk</td><td>1.5.24, the version bundled with fltk-sys 1.5.24</td></tr>
+<tr><td>fltk-rs (the API model)</td><td>1.5.24</td></tr>
+<tr><td>Scala / Scala Native</td><td>3.10.1 / 0.5.13</td></tr>
+<tr><td>sbt / JDK (build only)</td><td>2.1.3 / 25</td></tr>
+<tr><td>cats-effect / fs2 (fp layer only)</td><td>3.7.1 / 3.16.0</td></tr>
+<tr><td>Platform</td><td>macOS on Apple Silicon (arm64) only</td></tr>
+</tbody></table></div>
+<p>Outside material written for FLTK 1.3 or for older fltk-rs releases can be out of date.
+<a href="versions.html">Versions and older documentation</a> lists the differences known so far.</p>
+<h2 id="the-layers"><a class="anchor" href="#the-layers">The layers</a></h2>
+<pre><code class="language-text"> your app
+    |
+ fltk-effect   cats-effect + fs2: IO, Resource, Stream          package fltk.effect
+    |
+ fltk-core     typed, synchronous, GUI-thread-confined           package fltk
+    |          (like Rust&#x27;s `fltk` crate)
+ fltk-sys      raw @extern bindings, 1:1 with cfltk&#x27;s C API      package fltk.sys
+    |          (like Rust&#x27;s `fltk-sys` crate, generated)
+ cfltk         C API over FLTK (prebuilt static library)
+    |
+ FLTK 1.4      the C++ toolkit</code></pre>
+<p>Each layer depends only on the layer below it, and the build enforces that. Most programs use
+<code>fltk-core</code>. Some use <code>fltk-effect</code> on top of it. You drop down to <code>fltk-sys</code> only for something
+core doesn&#x27;t wrap. <a href="layers.html">The three layers</a> explains each layer and follows one call from top to bottom.</p>
+<h2 id="a-taste"><a class="anchor" href="#a-taste">A taste</a></h2>
+<p>This is fltk-rs&#x27;s <code>hello_button</code> example, ported to <code>fltk-core</code>
+(<a href="../../examples/upstream/src/main/scala/rs/HelloButton.scala">source</a>):</p>
+<pre><code class="language-scala"><span class="k">import</span> fltk.*
+
+<span class="k">val</span> wind = Window(100, 100, 400, 300, <span class="s">&quot;Hello from rust&quot;</span>)
+frame = Frame(0, 0, 400, 200, <span class="s">&quot;&quot;</span>)
+button = Button(160, 210, 80, 40, <span class="s">&quot;Click me!&quot;</span>)
+wind.end()
+wind.show()
+button.setCallback(_ =&gt; frame.label = <span class="s">&quot;Hello World!&quot;</span>)
+App.run()</code></pre>
+<p><code>frame</code> and <code>button</code> are fields of the example object, so its self-test can reach them.</p>
+<p>Here is the same program in the fp layer, where widgets are <code>Resource</code>s and clicks are a <code>Stream</code>
+(<a href="../../examples/fp/src/main/scala/rs/HelloButton.scala">source</a>). The
+<a href="tutorial-fp.html">fp tutorial</a> covers it.</p>
+<h2 id="where-to-go-next"><a class="anchor" href="#where-to-go-next">Where to go next</a></h2>
+<ul>
+<li>New here: <a href="getting-started.html">Building and running</a>, then the tutorial, starting at
+<a href="tutorial-first-window.html">A first window</a>.</li>
+<li>Coming from fltk-rs or FLTK C++: <a href="concepts-names.html">Names</a> and
+<a href="api-guide.html">How to read the reference</a>.</li>
+<li>Looking for something that works already: the <a href="examples.html">Examples catalog</a> has 188 runnable,
+self-checking programs. <a href="recipes.html">Recipes</a> points to the right one for common tasks.</li>
+<li>Hit something strange: <a href="gotchas.html">Gotchas</a> and <a href="findings.html">Findings</a>.</li>
+</ul>
+
+<nav class="pager"><a class="next" href="getting-started.html" title="Building and running">Building and running &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

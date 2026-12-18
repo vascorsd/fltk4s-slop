@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A text editor - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="a-text-editor"><a class="anchor" href="#a-text-editor">A text editor</a></h1>
+<p>FLTK&#x27;s text widgets separate the text from the widget that shows it:</p>
+<ul>
+<li>a <a href="api/core/TextBuffer.html"><code>TextBuffer</code></a> (<code>Fl_Text_Buffer</code>) holds the text, the selection, undo and the
+change callbacks;</li>
+<li>a <a href="api/core/TextDisplay.html"><code>TextDisplay</code></a> (<code>Fl_Text_Display</code>) shows a buffer, read-only;</li>
+<li>a <a href="api/core/TextEditor.html"><code>TextEditor</code></a> (<code>Fl_Text_Editor</code>) shows a buffer and edits it.</li>
+</ul>
+<p>Both widgets share the <a href="api/core/DisplayExt.html"><code>DisplayExt</code></a> API, which is fltk-rs&#x27;s <code>DisplayExt</code>. This
+chapter follows fltk-rs&#x27;s <code>editor</code> example, ported in
+<a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. Run it with
+<code>sbt &quot;upstream/run rs/editor&quot;</code>.</p>
+<p><img src="../screenshots/rs_editor.png" alt="rs/editor"></p>
+<h2 id="buffer-and-editor"><a class="anchor" href="#buffer-and-editor">Buffer and editor</a></h2>
+<pre><code class="language-scala">App.setScheme(Scheme.Oxy)
+App.getSystemColors()
+
+<span class="k">val</span> buf = TextBuffer()
+buf.tabDistance = 4
+State.buf = buf
+
+<span class="k">val</span> w = Window().withSize(Width, Height).withLabel(<span class="s">&quot;Ted&quot;</span>)
+w.xclass = <span class="s">&quot;ted&quot;</span>
+locally {
+  <span class="k">val</span> col = Flex(0, 0, Width, Height).withType(FlexType.Column.code)
+  col.pad = 0
+  menu = SysMenuBar()
+  initMenu(menu)
+  ed = TextEditor()
+  ed.setBuffer(buf)
+  ed.linenumberWidth = 40
+  ed.textFont = Font.Courier
+  ed.when = CallbackTrigger.Changed
+  ed.setCallback(_ =&gt; State.saved = false)
+  <span class="c">// ...</span>
+  w.resizable(col)</code></pre>
+<ul>
+<li><code>TextBuffer()</code> creates a buffer <strong>you own</strong>.</li>
+<li><a href="api/core/DisplayExt.html#setBuffer"><code>setBuffer</code></a> attaches it to the editor. A display does not own its buffer.</li>
+<li><a href="api/core/DisplayExt.html#linenumberWidth"><code>linenumberWidth</code></a> turns on the line-number column.
+<a href="api/core/DisplayExt.html#textFont"><code>textFont</code></a>, <a href="api/core/DisplayExt.html#textSize"><code>textSize</code></a> and
+<a href="api/core/DisplayExt.html#textColor"><code>textColor</code></a> style the text.</li>
+<li>With <code>CallbackTrigger.Changed</code>, the editor&#x27;s callback runs on every edit. The example uses it to mark
+the file as unsaved.</li>
+<li>The <code>SysMenuBar</code> and its callbacks are in <a href="tutorial-menus.html">Menus</a>.</li>
+</ul>
+<h2 id="working-with-the-text"><a class="anchor" href="#working-with-the-text">Working with the text</a></h2>
+<p>Positions in a buffer are <strong>byte offsets into the UTF-8 text</strong>, not character indices. The most used
+calls on <a href="api/core/TextBuffer.html"><code>TextBuffer</code></a>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Call</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><code>text</code> / <code>text = s</code></td><td>the whole text</td></tr>
+<tr><td><code>append(s)</code>, <code>insert(pos, s)</code>, <code>remove(start, end)</code>, <code>replace(start, end, s)</code></td><td>edit</td></tr>
+<tr><td><code>textRange(start, end)</code></td><td>part of the text, <code>Option[String]</code></td></tr>
+<tr><td><code>length</code></td><td>length in bytes</td></tr>
+<tr><td><code>lineStart(pos)</code>, <code>lineEnd(pos)</code>, <code>wordStart(pos)</code>, <code>wordEnd(pos)</code>, <code>countLines(start, end)</code></td><td>navigation</td></tr>
+<tr><td><code>select(start, end)</code>, <code>selectionText</code>, <code>selectionPosition</code>, <code>removeSelection()</code></td><td>the selection</td></tr>
+<tr><td><code>searchForward(start, s)</code>, <code>searchBackward(start, s)</code></td><td>search, <code>Option[Int]</code></td></tr>
+<tr><td><code>undo()</code>, <code>redo()</code>, <code>canUndo</code></td><td>undo</td></tr>
+<tr><td><code>loadFile(path)</code>, <code>saveFile(path)</code></td><td>file I/O</td></tr>
+</tbody></table></div>
+<p>The editor itself has the clipboard and key commands: <a href="api/core/TextEditor.html#cut"><code>cut()</code></a>,
+<a href="api/core/TextEditor.html#copy"><code>copy()</code></a>, <a href="api/core/TextEditor.html#paste"><code>paste()</code></a> and
+<a href="api/core/TextEditor.html#undo"><code>undo()</code></a>. These are FLTK&#x27;s <code>kf_*</code> key functions. The menu callback in the
+example calls them:</p>
+<pre><code class="language-scala"><span class="k">case</span> <span class="s">&quot;&amp;Edit/Cu&amp;t\t&quot;</span>   =&gt; ed.cut()
+<span class="k">case</span> <span class="s">&quot;&amp;Edit/&amp;Copy\t&quot;</span>  =&gt; ed.copy()
+<span class="k">case</span> <span class="s">&quot;&amp;Edit/&amp;Paste\t&quot;</span> =&gt; ed.paste()</code></pre>
+<p>The <em>Open</em> item reads a file chosen in a <a href="tutorial-dialogs.html#choosing-files"><code>NativeFileChooser</code></a> and
+puts it in the buffer:</p>
+<pre><code class="language-scala"><span class="k">case</span> <span class="s">&quot;&amp;File/&amp;Open...\t&quot;</span> =&gt;
+  nfcGetFile(FileDialogType.BrowseFile).foreach { c =&gt;
+    <span class="k">val</span> text = <span class="k">try</span> Some(Files.readString(c)) <span class="k">catch</span> <span class="k">case</span> _: java.io.IOException =&gt; None
+    text.foreach { t =&gt;
+      State.buf.text = t
+      State.saved = false
+      State.currentFile = c
+    }
+  }</code></pre>
+<h2 id="reacting-to-changes"><a class="anchor" href="#reacting-to-changes">Reacting to changes</a></h2>
+<p><a href="api/core/TextBuffer.html#addModifyCallback"><code>addModifyCallback</code></a> runs a function after every change:
+<code>(pos, inserted, deleted, restyled, deletedText)</code>. It returns a
+<a href="api/core/TextBuffer.Registration.html"><code>Registration</code></a> with a <code>remove()</code>. fltk-rs&#x27;s <code>format_text</code> keeps a style
+buffer in step with the text this way
+(<a href="../../examples/upstream/src/main/scala/rs/FormatText.scala">rs/FormatText.scala</a>):</p>
+<pre><code class="language-scala">textEditor.buffer.get.addModifyCallback { (pos, insItems, delItems, _, _) =&gt;</code></pre>
+<p>fltk-rs&#x27;s own <code>remove_modify_callback</code> can never remove anything
+(<a href="findings.html#62-rusts-remove_modify_callback-can-never-remove-anything-fltk-rs-bug">Findings §6.2</a>).
+Here the callback lives in a registry under an integer id, and <code>remove()</code> really removes it.</p>
+<h2 id="colours-the-style-buffer"><a class="anchor" href="#colours-the-style-buffer">Colours: the style buffer</a></h2>
+<p>To colour text, use a second buffer, the <em>style buffer</em>, with one byte per byte of text. <code>&#x27;A&#x27;</code> selects
+the first entry of a style table, <code>&#x27;B&#x27;</code> the second, and so on. From FLTK&#x27;s
+<code>textdisplay-with-colors</code>, through MoonFLTK
+(<a href="../../examples/upstream/src/main/scala/moonfltk/TextdisplayWithColors.scala">moonfltk/TextdisplayWithColors.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">private</span> <span class="k">val</span> stable = List(
+  <span class="c">// FONT COLOR      FONT FACE     FONT SIZE</span>
+  StyleTableEntry(Color.Red, Font.Courier, 18),        <span class="c">// A - Red</span>
+  StyleTableEntry(Color.DarkYellow, Font.Courier, 18), <span class="c">// B - Yellow</span>
+  StyleTableEntry(Color.DarkGreen, Font.Courier, 18),  <span class="c">// C - Green</span>
+  StyleTableEntry(Color.Blue, Font.Courier, 18)        <span class="c">// D - Blue</span>
+)
+
+<span class="k">val</span> win = Window(640, 480, <span class="s">&quot;Simple Text Display With Colors&quot;</span>)
+disp = TextDisplay(20, 20, 640 - 40, 480 - 40)
+
+tbuff = TextBuffer() <span class="c">// text buffer</span>
+sbuff = TextBuffer() <span class="c">// style buffer</span>
+disp.setBuffer(tbuff)
+disp.setHighlightData(sbuff, stable)
+
+<span class="c">// Text</span>
+tbuff.text = <span class="s">&quot;Red Line 1\nYel Line 2\nGrn Line 3\nBlu Line 4\n&quot;</span> +
+  <span class="s">&quot;Red Line 5\nYel Line 6\nGrn Line 7\nBlu Line 8\n&quot;</span>
+<span class="c">// Style for text</span>
+sbuff.text = <span class="s">&quot;AAAAAAAAAA\nBBBBBBBBBB\nCCCCCCCCCC\nDDDDDDDDDD\n&quot;</span> +
+  <span class="s">&quot;AAAAAAAAAA\nBBBBBBBBBB\nCCCCCCCCCC\nDDDDDDDDDD\n&quot;</span></code></pre>
+<p><img src="../screenshots/moonfltk_textdisplay_with_colors.png" alt="moonfltk/textdisplay_with_colors"></p>
+<p>A <a href="api/core/StyleTableEntry.html"><code>StyleTableEntry</code></a> has a colour, a font, a size, an optional
+<a href="api/enums.html#TextAttr"><code>TextAttr</code></a> (underline, background colour, grammar or spelling marks) and a background
+colour. cfltk allocates a new style table on every <code>set_highlight_data</code> call and never frees the old
+one (<a href="findings.html#61-set_highlight_data-leaks-a-style-table-per-call-cfltk-bug">Findings §6.1</a>).
+<a href="api/core/DisplayExt.html#setHighlightData"><code>setHighlightData</code></a> therefore skips the call when the buffer and
+entries haven&#x27;t changed. Still, don&#x27;t call it on every keystroke with new entries.</p>
+<p>For colours that follow the edits, see FLTK&#x27;s <code>texteditor-with-dynamic-colors</code>
+(<a href="../../examples/upstream/src/main/scala/fltkexamples/TexteditorWithDynamicColors.scala">fltkexamples/TexteditorWithDynamicColors.scala</a>).
+It restyles in a modify callback.</p>
+<h2 id="wrapping-cursor-and-scrolling"><a class="anchor" href="#wrapping-cursor-and-scrolling">Wrapping, cursor and scrolling</a></h2>
+<ul>
+<li><a href="api/core/DisplayExt.html#wrapMode"><code>wrapMode(mode, margin)</code></a> sets the wrapping, with a <a href="api/enums.html#WrapMode"><code>WrapMode</code></a>:
+<code>None</code>, <code>AtColumn</code>, <code>AtPixel</code> or <code>AtBounds</code>.</li>
+<li><a href="api/core/DisplayExt.html#insertPosition"><code>insertPosition</code></a> is the cursor position, and
+<a href="api/core/DisplayExt.html#showInsertPosition"><code>showInsertPosition()</code></a> scrolls to it.</li>
+<li><a href="api/core/DisplayExt.html#cursorStyle"><code>cursorStyle</code></a> and <a href="api/core/DisplayExt.html#cursorColor"><code>cursorColor</code></a> set the
+cursor&#x27;s look.</li>
+<li><a href="api/core/DisplayExt.html#scroll"><code>scroll(topLine, hOffset)</code></a> scrolls the view.</li>
+</ul>
+<h2 id="who-frees-the-buffer"><a class="anchor" href="#who-frees-the-buffer">Who frees the buffer?</a></h2>
+<p>This is where text widgets bite in every binding:</p>
+<ul>
+<li><strong>A display uses its buffer until it is deleted, even in its destructor</strong>
+(<a href="findings.html#63-a-text-display-uses-its-buffer-in-its-destructor-fltk-behaviour">Findings §6.3</a>).
+So a buffer must outlive every display that shows it.</li>
+<li>Here, <a href="api/core/TextBuffer.html#close"><code>TextBuffer.close()</code></a> <strong>throws</strong> while a live display still uses the buffer.
+You get an exception instead of a use-after-free.</li>
+<li>Deleting a window from inside a callback is <strong>deferred</strong> until the callback returns
+(<a href="findings.html#87-delete-inside-a-callback-is-deferred-so-shared-resources-cant-be-released-right-away-binding-pitfall">Findings §8.7</a>),
+so the editor still exists right after <code>delete()</code>. Detach first, then delete, then close:
+<code>editor.setBuffer(None)</code>, then <code>win.delete()</code>, then <code>buf.close()</code>.</li>
+<li>A buffer you never close lives until the program exits. The fltk-rs examples do that, and it&#x27;s fine
+for a buffer that lives as long as the app.</li>
+<li>Buffers the widget created itself, such as <code>SimpleTerminal</code>&#x27;s, are <em>borrowed</em>: <code>close()</code> does
+nothing for them.</li>
+</ul>
+<p><a href="concepts-ownership.html">Ownership and deletion</a> has the general rules.</p>
+<h2 id="in-the-fp-layer"><a class="anchor" href="#in-the-fp-layer">In the fp layer</a></h2>
+<p>The fp version of the editor,
+<a href="../../examples/fp/src/main/scala/rs/Editor.scala">examples/fp/src/main/scala/rs/Editor.scala</a>, keeps
+the buffer as a <code>Resource</code>, so it is closed after the editor is released.
+<a href="fp-vs-core.html">fp and core side by side</a> compares the two versions.</p>
+
+<nav class="pager"><a class="prev" href="tutorial-dialogs.html" title="Dialogs">&larr; Dialogs</a><a class="next" href="tutorial-drawing.html" title="Drawing and custom widgets">Drawing and custom widgets &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

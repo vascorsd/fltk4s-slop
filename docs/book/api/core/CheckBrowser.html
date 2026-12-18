@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CheckBrowser - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/CheckBrowser.html">CheckBrowser</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="checkbrowser"><a class="anchor" href="#checkbrowser"><code>CheckBrowser</code></a></h1>
+<p><strong>widget class</strong> <code>fltk.CheckBrowser</code> · FLTK C++ class <code>Fl_Check_Browser</code> · cfltk <code>Fl_Check_Browser_*</code> in <code>fltk.sys.browser</code> (from <code>cfltk/cfl_browser.h</code>) · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/widgets.scala"><code>widgets.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> CheckBrowser <span class="k">private</span>[fltk] (r: Raw, created: Boolean) <span class="k">extends</span> Widget(r, fltk.ops.Fl_Check_Browser, created), CheckBrowserMethods</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> CheckBrowser <span class="k">extends</span> WidgetCompanion[CheckBrowser](fltk.ops.Fl_Check_Browser, <span class="k">new</span> CheckBrowser(_, true))</code></pre>
+<p>FLTK&#x27;s <code>Fl_Check_Browser</code>.</p>
+<h2 id="constructors"><a class="anchor" href="#constructors">Constructors</a></h2>
+<p>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <code>CheckBrowser(x, y, w, h, label = &quot;&quot;)</code> and <code>CheckBrowser()</code> (all zero; size it later or put it in a layout). The new widget is added to the current group.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.new"><code>Fl_Check_Browser_new</code></a> → C++ <code>new Fl_Check_Browser</code> — cfltk: <code>new T_Derived(x, y, width, height, title)</code></li>
+</ul>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="add"><a class="anchor" href="#add"><code>add</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> add(s: String, checked: Boolean = false): Int</code></pre>
+<p>Adds an item; returns the number of items.</p>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_add"><code>Fl_Check_Browser_add</code></a> → C++ <code>Fl_Check_Browser::add</code> — cfltk: <code>self-&gt;add(s, b)</code></li>
+</ul>
+<h3 id="remove"><a class="anchor" href="#remove"><code>remove</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> remove(item: Int): Int</code></pre>
+<p>Removes an item; returns the number of items left.</p>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_remove"><code>Fl_Check_Browser_remove</code></a> → C++ <code>Fl_Check_Browser::remove</code> — cfltk: <code>self-&gt;remove(item)</code></li>
+</ul>
+<h3 id="clear"><a class="anchor" href="#clear"><code>clear</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clear(): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_clear"><code>Fl_Check_Browser_clear</code></a> → C++ <code>Fl_Check_Browser::clear</code> — cfltk: <code>self-&gt;clear()</code></li>
+</ul>
+<h3 id="nitems"><a class="anchor" href="#nitems"><code>nitems</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> nitems: Int</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_nitems"><code>Fl_Check_Browser_nitems</code></a> → C++ <code>Fl_Check_Browser::nitems</code> — cfltk: <code>self-&gt;nitems()</code></li>
+</ul>
+<h3 id="size"><a class="anchor" href="#size"><code>size</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> size: Int</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_nitems"><code>Fl_Check_Browser_nitems</code></a> → C++ <code>Fl_Check_Browser::nitems</code> — cfltk: <code>self-&gt;nitems()</code> <em>(via <code>nitems</code>)</em></li>
+</ul>
+<h3 id="nchecked"><a class="anchor" href="#nchecked"><code>nchecked</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> nchecked: Int</code></pre>
+<p>Number of checked items.</p>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_nchecked"><code>Fl_Check_Browser_nchecked</code></a> → C++ <code>Fl_Check_Browser::nchecked</code> — cfltk: <code>self-&gt;nchecked()</code></li>
+</ul>
+<h3 id="checked"><a class="anchor" href="#checked"><code>checked</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> checked(item: Int): Boolean</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_checked"><code>Fl_Check_Browser_checked</code></a> → C++ <code>Fl_Check_Browser::checked</code> — cfltk: <code>self-&gt;checked(item)</code></li>
+</ul>
+<h3 id="setChecked"><a class="anchor" href="#setChecked"><code>setChecked</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setChecked(item: Int): Unit</code></pre>
+<p>Checks an item (cfltk has no call to uncheck a single item; see <code>checkNone</code>).</p>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_set_checked"><code>Fl_Check_Browser_set_checked</code></a> → C++ <code>Fl_Check_Browser::set_checked</code> — cfltk: <code>self-&gt;set_checked(item)</code></li>
+</ul>
+<h3 id="checkAll"><a class="anchor" href="#checkAll"><code>checkAll</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> checkAll(): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_check_all"><code>Fl_Check_Browser_check_all</code></a> → C++ <code>Fl_Check_Browser::check_all</code> — cfltk: <code>self-&gt;check_all()</code></li>
+</ul>
+<h3 id="checkNone"><a class="anchor" href="#checkNone"><code>checkNone</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> checkNone(): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_check_none"><code>Fl_Check_Browser_check_none</code></a> → C++ <code>Fl_Check_Browser::check_none</code> — cfltk: <code>self-&gt;check_none()</code></li>
+</ul>
+<h3 id="value"><a class="anchor" href="#value"><code>value</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> value: Int</code></pre>
+<p>The selected (highlighted) item, or 0.</p>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_value"><code>Fl_Check_Browser_value</code></a> → C++ <code>Fl_Check_Browser::value</code> — cfltk: <code>self-&gt;value()</code></li>
+</ul>
+<h3 id="text"><a class="anchor" href="#text"><code>text</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> text(item: Int): Option[String]</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_text"><code>Fl_Check_Browser_text</code></a> → C++ <code>Fl_Check_Browser::text</code> — cfltk: <code>self-&gt;text(item)</code></li>
+</ul>
+<h3 id="textFont"><a class="anchor" href="#textFont"><code>textFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont: Font</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_text_font"><code>Fl_Check_Browser_text_font</code></a> → C++ <code>Fl_Check_Browser::textfont</code> — cfltk: <code>self-&gt;textfont()</code></li>
+</ul>
+<h3 id="textFont_-eq"><a class="anchor" href="#textFont_-eq"><code>textFont_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont_=(f: Font): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_set_text_font"><code>Fl_Check_Browser_set_text_font</code></a> → C++ <code>Fl_Check_Browser::textfont</code> — cfltk: <code>self-&gt;textfont(f)</code></li>
+</ul>
+<h3 id="textSize"><a class="anchor" href="#textSize"><code>textSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize: Int</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_text_size"><code>Fl_Check_Browser_text_size</code></a> → C++ <code>Fl_Check_Browser::textsize</code> — cfltk: <code>self-&gt;textsize()</code></li>
+</ul>
+<h3 id="textSize_-eq"><a class="anchor" href="#textSize_-eq"><code>textSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize_=(s: Int): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_set_text_size"><code>Fl_Check_Browser_set_text_size</code></a> → C++ <code>Fl_Check_Browser::textsize</code> — cfltk: <code>self-&gt;textsize(s)</code></li>
+</ul>
+<h3 id="textColor"><a class="anchor" href="#textColor"><code>textColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor: Color</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_text_color"><code>Fl_Check_Browser_text_color</code></a> → C++ <code>Fl_Check_Browser::textcolor</code> — cfltk: <code>self-&gt;textcolor()</code></li>
+</ul>
+<h3 id="textColor_-eq"><a class="anchor" href="#textColor_-eq"><code>textColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_set_text_color"><code>Fl_Check_Browser_set_text_color</code></a> → C++ <code>Fl_Check_Browser::textcolor</code> — cfltk: <code>self-&gt;textcolor(c)</code></li>
+</ul>
+<h3 id="position"><a class="anchor" href="#position"><code>position</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> position: Int</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_position"><code>Fl_Check_Browser_position</code></a> → C++ <code>Fl_Check_Browser::vposition</code> — cfltk: <code>self-&gt;vposition()</code></li>
+</ul>
+<h3 id="position_-eq"><a class="anchor" href="#position_-eq"><code>position_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> position_=(pos: Int): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_set_position"><code>Fl_Check_Browser_set_position</code></a> → C++ <code>Fl_Check_Browser::vposition</code> — cfltk: <code>self-&gt;vposition(pos)</code></li>
+</ul>
+<h3 id="hposition"><a class="anchor" href="#hposition"><code>hposition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hposition: Int</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_hposition"><code>Fl_Check_Browser_hposition</code></a> → C++ <code>Fl_Check_Browser::hposition</code> — cfltk: <code>self-&gt;hposition()</code></li>
+</ul>
+<h3 id="hposition_-eq"><a class="anchor" href="#hposition_-eq"><code>hposition_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hposition_=(pos: Int): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_set_hposition"><code>Fl_Check_Browser_set_hposition</code></a> → C++ <code>Fl_Check_Browser::hposition</code> — cfltk: <code>self-&gt;hposition(pos)</code></li>
+</ul>
+<h3 id="hasScrollbar"><a class="anchor" href="#hasScrollbar"><code>hasScrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hasScrollbar: BrowserScrollbar</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_has_scrollbar"><code>Fl_Check_Browser_has_scrollbar</code></a> → C++ <code>Fl_Check_Browser::has_scrollbar</code> — cfltk: <code>self-&gt;has_scrollbar()</code></li>
+</ul>
+<h3 id="hasScrollbar_-eq"><a class="anchor" href="#hasScrollbar_-eq"><code>hasScrollbar_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hasScrollbar_=(mode: BrowserScrollbar): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_set_has_scrollbar"><code>Fl_Check_Browser_set_has_scrollbar</code></a> → C++ <code>Fl_Check_Browser::has_scrollbar</code> — cfltk: <code>self-&gt;has_scrollbar(mode)</code></li>
+</ul>
+<h3 id="scrollbarSize"><a class="anchor" href="#scrollbarSize"><code>scrollbarSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize: Int</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_scrollbar_size"><code>Fl_Check_Browser_scrollbar_size</code></a> → C++ <code>Fl_Check_Browser::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size()</code></li>
+</ul>
+<h3 id="scrollbarSize_-eq"><a class="anchor" href="#scrollbarSize_-eq"><code>scrollbarSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize_=(s: Int): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_set_scrollbar_size"><code>Fl_Check_Browser_set_scrollbar_size</code></a> → C++ <code>Fl_Check_Browser::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size(newSize)</code></li>
+</ul>
+<h3 id="sort"><a class="anchor" href="#sort"><code>sort</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> sort(): Unit</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_sort"><code>Fl_Check_Browser_sort</code></a> → C++ <code>Fl_Check_Browser::sort</code> — cfltk: <code>self-&gt;sort()</code></li>
+</ul>
+<h3 id="scrollbar"><a class="anchor" href="#scrollbar"><code>scrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbar: Scrollbar</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_scrollbar"><code>Fl_Check_Browser_scrollbar</code></a> → C++ cfltk: <code>&amp;self-&gt;scrollbar</code></li>
+</ul>
+<h3 id="hscrollbar"><a class="anchor" href="#hscrollbar"><code>hscrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hscrollbar: Scrollbar</code></pre>
+<p><em>From <code>CheckBrowserMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/browser.html#Fl_Check_Browser_hscrollbar"><code>Fl_Check_Browser_hscrollbar</code></a> → C++ cfltk: <code>&amp;self-&gt;hscrollbar</code></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+<li>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <a href="WidgetCompanion.html#apply"><code>apply</code></a>, <a href="WidgetCompanion.html#unsafeFromRaw"><code>unsafeFromRaw</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="Chart.html" title="Chart">&larr; Chart</a><a class="next" href="CheckButton.html" title="CheckButton">CheckButton &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

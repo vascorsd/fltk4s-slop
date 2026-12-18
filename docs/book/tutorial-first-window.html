@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A first window - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a class="active" href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="a-first-window"><a class="anchor" href="#a-first-window">A first window</a></h1>
+<p>This chapter builds a window with a few widgets and runs it. It uses <code>fltk-core</code>, the package <code>fltk</code>.</p>
+<h2 id="the-smallest-program"><a class="anchor" href="#the-smallest-program">The smallest program</a></h2>
+<p>FLTK&#x27;s own <code>test/hello.cxx</code>, ported
+(<a href="../../examples/upstream/src/main/scala/fltktest/Hello.scala">fltktest/Hello.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">import</span> fltk.*
+
+<span class="k">val</span> window = Window(340, 180, <span class="s">&quot;hello&quot;</span>)
+box = Frame(20, 40, 300, 100, <span class="s">&quot;Hello, World!&quot;</span>)
+box.box = BoxType.UpBox
+box.labelFont = Font.HelveticaBoldItalic <span class="c">// FL_BOLD + FL_ITALIC</span>
+box.labelSize = 36
+box.labelType = LabelType.Shadow
+window.end()
+window.show()
+App.run()</code></pre>
+<p>Run it with <code>sbt &quot;upstream/run fltktest/hello&quot;</code>.</p>
+<p><img src="../screenshots/fltktest_hello.png" alt="fltktest/hello"></p>
+<p>The program does five things:</p>
+<ol>
+<li><strong><code>Window(340, 180, &quot;hello&quot;)</code></strong> creates a top-level window, 340×180, and lets the OS place it.
+<code>Window</code> is an alias for <a href="api/core/DoubleWindow.html"><code>DoubleWindow</code></a> (double-buffered), as in fltk-rs.</li>
+<li><strong><code>Frame(...)</code></strong> creates FLTK&#x27;s <code>Fl_Box</code>: a widget that only draws a box and a label. fltk-rs calls
+it <code>Frame</code> too. Every widget is created with <code>(x, y, w, h, label)</code>. Inside a window, coordinates are
+relative to the window&#x27;s top-left corner.</li>
+<li><strong><code>box.box = ...</code></strong>, <strong><code>labelFont</code></strong>, <strong><code>labelSize</code></strong>, <strong><code>labelType</code></strong> are Scala properties. Each
+getter has a setter <code>xxx_=</code>. They match FLTK&#x27;s <code>box()</code>, <code>labelfont()</code>, <code>labelsize()</code>,
+<code>labeltype()</code>. See <a href="api/core/Widget.html"><code>Widget</code></a> for the full list.</li>
+<li><strong><code>window.end()</code></strong> closes the window as a container. A new window or group is the <em>current group</em>,
+and every widget created while it is current is added to it, until <code>end()</code>. FLTK C++ and fltk-rs
+work the same way.</li>
+<li><strong><code>window.show()</code></strong> then <strong><code>App.run()</code></strong>: show the window and run the event loop.
+<a href="api/core/App.html#run"><code>App.run</code></a> returns when the last window is closed or hidden.</li>
+</ol>
+<p>There is no explicit initialisation. The first fltk call, here the <code>Window</code> constructor, runs
+<a href="api/core/App.html#init"><code>App.init</code></a>. It initialises FLTK, and the calling thread becomes the <em>GUI thread</em>.
+From then on every fltk-core call checks that it runs on that thread. On macOS it must be the main
+thread. <a href="concepts-threading.html">Threads and the event loop</a> explains the rule.</p>
+<h2 id="widgets-live-in-groups"><a class="anchor" href="#widgets-live-in-groups">Widgets live in groups</a></h2>
+<p>FLTK owns the widgets. A window owns its children, and deleting it (or closing the program) deletes
+them. The Scala values <code>window</code> and <code>box</code> are <em>handles</em> to C++ objects. You don&#x27;t need to keep them
+for the widgets to stay alive. If you do keep one and the C++ widget is deleted, using the handle
+throws a <code>WidgetDeletedException</code> instead of crashing. See <a href="concepts-ownership.html">Ownership and deletion</a>.</p>
+<p>If you forget <code>end()</code>, the next widget you create still goes into that window. To build a window&#x27;s
+contents in one block, use <a href="api/core/GroupExt.html#within"><code>within</code></a>. It makes the group current, runs the block,
+then calls <code>end()</code>.</p>
+<h2 id="builder-style"><a class="anchor" href="#builder-style">Builder style</a></h2>
+<p>fltk-rs has a builder style: <code>Frame::default().with_size(...).with_label(...)</code>. The same exists here.
+<code>X()</code> with no arguments creates a zero-sized widget, and the <code>withXxx</code> methods set it up and return it.
+This is the start of fltk-rs&#x27;s <code>counter</code> example
+(<a href="../../examples/upstream/src/main/scala/rs/Counter.scala">rs/Counter.scala</a>):</p>
+<pre><code class="language-scala">App.setScheme(Scheme.Gtk)
+App.background(0x62, 0x00, 0xee)
+App.setVisibleFocus(false)
+<span class="k">var</span> count = 0
+
+<span class="k">val</span> wind = Window().withSize(160, 200).withLabel(<span class="s">&quot;Counter&quot;</span>)
+<span class="k">val</span> flex = Flex.defaultFill().column()
+flex.setMargins(30, 40, 30, 40)
+flex.setPad(10)
+butInc = Button().withLabel(<span class="s">&quot;+&quot;</span>)
+frame = Frame().withLabel(count.toString)
+butDec = Button().withLabel(<span class="s">&quot;-&quot;</span>)
+flex.end()
+wind.end()
+wind.show()</code></pre>
+<p>The builder helpers are on every widget: <a href="api/core/Widget.html#withSize"><code>withSize</code></a>, <a href="api/core/Widget.html#withLabel"><code>withLabel</code></a>,
+<a href="api/core/Widget.html#withPos"><code>withPos</code></a>, <a href="api/core/Widget.html#withAlign"><code>withAlign</code></a>, <a href="api/core/Widget.html#withType"><code>withType</code></a>,
+<a href="api/core/Widget.html#centerOf"><code>centerOf</code></a>, <a href="api/core/Widget.html#belowOf"><code>belowOf</code></a>, <a href="api/core/Widget.html#rightOf"><code>rightOf</code></a>,
+<a href="api/core/Widget.html#sizeOfParent"><code>sizeOfParent</code></a>. <code>X.defaultFill()</code> creates a widget that fills the current
+group, like Rust&#x27;s <code>default_fill()</code>. A <a href="api/core/Flex.html"><code>Flex</code></a> lays out its children in a row or a column.
+The <a href="tutorial-layouts.html">layouts chapter</a> covers it.</p>
+<h2 id="looks-colours-boxes-schemes"><a class="anchor" href="#looks-colours-boxes-schemes">Looks: colours, boxes, schemes</a></h2>
+<p>The rest of the counter example sets its looks:</p>
+<pre><code class="language-scala">wind.color = Color.White
+butInc.color = Color.fromHex(0x304ffe)
+butInc.selectionColor = Color.Green
+butInc.labelSize = 20
+butInc.box = BoxType.FlatBox
+butInc.labelColor = Color.White</code></pre>
+<ul>
+<li><a href="api/enums.html#Color"><code>Color</code></a> is an opaque <code>Int</code>. Its constants are FLTK&#x27;s colour indices (<code>Color.Red</code>,
+<code>Color.White</code>, ...). <code>Color.fromHex(0xRRGGBB)</code> and <code>Color.rgb(r, g, b)</code> make 24-bit colours.</li>
+<li><a href="api/enums.html#BoxType"><code>BoxType</code></a> is the frame or background style: FLTK&#x27;s <code>Fl_Boxtype</code> (<code>UpBox</code>, <code>FlatBox</code>, ...).
+FLTK calls the property <code>box()</code>, and fltk-rs calls it <code>frame()</code>.</li>
+<li>A <a href="api/enums.html#Scheme"><code>Scheme</code></a> sets the overall look: <code>Base</code>, <code>Gtk</code>, <code>Gleam</code>, <code>Plastic</code>, <code>Oxy</code>. Set it
+with <a href="api/core/App.html#setScheme"><code>App.setScheme</code></a> before showing windows.</li>
+<li><a href="api/core/App.html#background"><code>App.background</code></a> changes the default background colour of every widget.</li>
+</ul>
+<p><img src="../screenshots/rs_counter.png" alt="rs/counter"></p>
+<h2 id="making-a-window-resizable"><a class="anchor" href="#making-a-window-resizable">Making a window resizable</a></h2>
+<p>By default the user can&#x27;t resize a window. To allow it, give the window a <em>resizable</em> child:
+<a href="api/core/GroupExt.html#resizable"><code>resizable(w)</code></a>. When the window grows, that child grows with it, and the
+others move or stay as FLTK&#x27;s resize rules say. From go-fltk&#x27;s grid example
+(<a href="../../examples/upstream/src/main/scala/go/Grid.scala">go/Grid.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">val</span> win = Window(320, 180, <span class="s">&quot;&quot;</span>)
+grid = fltk.Grid(0, 0, win.w, win.h)
+<span class="c">// ... buttons placed in the grid ...</span>
+grid.end()
+win.end()
+win.resizable(grid)
+win.show()
+App.run()</code></pre>
+<p><code>win.resizable(win)</code> makes everything in the window scale with it. FLTK&#x27;s resize rules have their
+own ported tests in <a href="../../examples/upstream/src/main/scala/fltktest">fltktest</a>: <code>resize_example1</code> to
+<code>resize_example5c</code> and <code>resize_rule</code>.</p>
+<h2 id="closing-the-window"><a class="anchor" href="#closing-the-window">Closing the window</a></h2>
+<p>When the user clicks the close button, FLTK runs the window&#x27;s <em>callback</em>. The default callback hides
+the window, and <code>App.run()</code> returns once no window is shown. To ask first, or to quit the whole
+program, set your own callback. FLTK also runs a window&#x27;s callback when Escape is pressed, so check
+which event triggered it. From <a href="../../examples/upstream/src/main/scala/rs/Spreadsheet.scala">rs/Spreadsheet.scala</a>:</p>
+<pre><code class="language-scala">wind.setCallback { _ =&gt;
+  <span class="k">if</span> App.event == Event.Close <span class="k">then</span> App.quit() <span class="c">// Close only when the close button is clicked</span>
+}</code></pre>
+<p><a href="api/core/App.html#event"><code>App.event</code></a> is the event being handled now. <a href="api/core/App.html#quit"><code>App.quit</code></a> makes
+<code>App.run()</code> return even if windows are still shown. <a href="tutorial-callbacks.html">Callbacks and events</a>
+covers callbacks in general.</p>
+<h2 id="a-complete-program"><a class="anchor" href="#a-complete-program">A complete program</a></h2>
+<p>The <a href="../../examples/plain/src/main/scala/Plain.scala">plain</a> example is a standalone program with a
+<code>main</code>. It has an input, a label, two buttons and a confirm dialog:</p>
+<pre><code class="language-scala"><span class="k">import</span> fltk.*
+
+<span class="k">object</span> Plain:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    App.setScheme(Scheme.Gtk)
+
+    <span class="k">val</span> win   = Window(340, 200, <span class="s">&quot;Plain FLTK: callbacks + mutable state&quot;</span>)
+    <span class="k">val</span> name  = Input(110, 20, 200, 30, <span class="s">&quot;Your name:&quot;</span>)
+    <span class="k">val</span> label = Frame(10, 60, 320, 60, <span class="s">&quot;Nobody greeted yet&quot;</span>)
+    <span class="k">val</span> greet = Button(60, 140, 100, 40, <span class="s">&quot;Greet&quot;</span>)
+    <span class="k">val</span> quit  = Button(180, 140, 100, 40, <span class="s">&quot;Quit&quot;</span>)
+    win.end()
+    label.labelSize = 18
+
+    <span class="k">var</span> greetings = 0
+
+    greet.setCallback { _ =&gt;
+      greetings += 1
+      <span class="k">val</span> who = <span class="k">if</span> name.value.isBlank <span class="k">then</span> <span class="s">&quot;stranger&quot;</span> <span class="k">else</span> name.value.trim
+      label.label = s<span class="s">&quot;Hello, $who! (#$greetings)&quot;</span>
+    }
+
+    quit.setCallback { _ =&gt;
+      <span class="k">if</span> Dialog.choice(<span class="s">&quot;Really quit?&quot;</span>, <span class="s">&quot;No&quot;</span>, <span class="s">&quot;Yes&quot;</span>) == 1 <span class="k">then</span> win.hide()
+    }
+
+    win.show()
+    App.run() <span class="c">// returns when the last window is closed/hidden</span></code></pre>
+<p>The listing above leaves out a few lines of the source. Run it with <code>sbt plain/run</code>. An <a href="api/core/Input.html"><code>Input</code></a> shows its label on its left by default, which is
+why it starts at x = 110. The <a href="tutorial-callbacks.html">next chapter</a> explains the callbacks.</p>
+
+<nav class="pager"><a class="prev" href="layers.html" title="The three layers">&larr; The three layers</a><a class="next" href="tutorial-callbacks.html" title="Callbacks and events">Callbacks and events &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

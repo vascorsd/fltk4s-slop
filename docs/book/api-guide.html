@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read the reference - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a class="active" href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="how-to-read-the-reference"><a class="anchor" href="#how-to-read-the-reference">How to read the reference</a></h1>
+<p>The API pages are generated by <a href="../../tools/gen-book.py"><code>tools/gen-book.py</code></a> from the sources, never
+written by hand. Rerun it after changing the code:</p>
+<pre><code class="language-sh">python3 -I tools/gen-book.py</code></pre>
+<p>It fails, and writes nothing, if any link or anchor in the book doesn&#x27;t resolve.</p>
+<h2 id="what-each-page-is-made-from"><a class="anchor" href="#what-each-page-is-made-from">What each page is made from</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Page</th><th>Made from</th></tr></thead>
+<tbody>
+<tr><td><a href="api/core/Widget.html">fltk-core</a> types</td><td>the Scala sources in <a href="../../modules/fltk-core"><code>modules/fltk-core</code></a>: every public class, trait and object, its members, their signatures and scaladoc</td></tr>
+<tr><td><a href="api/enums.html#Color">Enums</a></td><td><code>enums.scala</code> (generated from cfltk&#x27;s <code>cfl_enums.h</code>) and the hand-written opaque types</td></tr>
+<tr><td><a href="api/effect/Gui.html">fltk-effect</a> types</td><td>the Scala sources in <a href="../../modules/fltk-effect"><code>modules/fltk-effect</code></a></td></tr>
+<tr><td><a href="api/sys/fl.html#Fl_run">fltk-sys and cfltk</a></td><td>the <code>@extern</code> objects in <a href="../../modules/fltk-sys"><code>modules/fltk-sys</code></a> and cfltk&#x27;s own C++ sources</td></tr>
+</tbody></table></div>
+<h2 id="the-mapping-lines-under-each-member"><a class="anchor" href="#the-mapping-lines-under-each-member">The mapping lines under each member</a></h2>
+<p>Most fltk-core members end with one or more lines like this one, from
+<a href="api/core/Widget.html#label_-eq"><code>Widget.label_=</code></a>:</p>
+<ul>
+<li><a href="api/sys/families.html#WIDGET_DEFINE.set_label"><code>Fl_*_set_label</code></a> (one per widget type, e.g. <code>Fl_Widget_set_label</code>) → C++ <code>T::copy_label</code> — cfltk: <code>self-&gt;copy_label(title)</code></li>
+</ul>
+<p>Read it as a chain through the layers:</p>
+<ol>
+<li><strong>fltk-core</strong>: <code>label_=</code> calls <code>ops.set_label(p, ...)</code>. <code>ops</code> is the widget&#x27;s object in the
+generated <a href="../../modules/fltk-core/src/main/scala/fltk/ops/ops.scala"><code>ops.scala</code></a>, one per cfltk
+type (<code>fltk.ops.Fl_Button</code>, <code>fltk.ops.Fl_Flex</code>, ...).</li>
+<li><strong>fltk-sys / cfltk</strong>: that object forwards to the C function of the widget&#x27;s own type
+(<code>fltk.sys.button.Fl_Button_set_label</code> for a <code>Button</code>). <code>Fl_*_set_label</code> means &quot;the one for the
+widget&#x27;s type&quot;; the link goes to the function&#x27;s family on the <a href="api/sys/families.html#WIDGET_DEFINE.set_label">families page</a>.</li>
+<li><strong>FLTK C++</strong>: what cfltk&#x27;s implementation of that C function calls. <code>T::copy_label</code> is a method
+of the cfltk type <code>T</code> (here inherited from <code>Fl_Widget</code>); the text after <code>cfltk:</code> is the body of the
+C function, without its <code>LOCK(...)</code> wrapper, when it is short.</li>
+</ol>
+<p>Other forms:</p>
+<ul>
+<li>A function that isn&#x27;t part of a family is shown by its own name, e.g.
+<a href="api/sys/group.html#Fl_Flex_set_size"><code>Fl_Flex_set_size</code></a> → C++ <code>Fl_Flex::fixed</code> under <a href="api/core/Flex.html#fixed"><code>Flex.fixed</code></a>.</li>
+<li><em>(via <code>x</code>)</em>: the member has no C call of its own; it calls <code>x</code>, another member of the type or of its
+parents, and these are <code>x</code>&#x27;s calls. They are found by name, so check the source when in doubt.</li>
+<li><em>(blocking)</em>: the fltk-sys binding is <code>@blocking</code>: it may wait (event loops, dialogs, <code>Fl_lock</code>),
+and Scala Native&#x27;s GC may run while it does. See <a href="concepts-threading.html">threads and the event loop</a>.</li>
+<li>No mapping line: the member is pure Scala (a convenience, a check, a registry) or reaches C through
+something the parser doesn&#x27;t follow (another class, a closure). The coverage counts are on the
+<a href="api/core/index.html">fltk-core index</a>.</li>
+</ul>
+<h2 id="how-the-c-is-derived-and-its-limits"><a class="anchor" href="#how-the-c-is-derived-and-its-limits">How the C++ is derived, and its limits</a></h2>
+<p>cfltk defines most functions with per-family macros: <code>WIDGET_DEFINE(Fl_Button)</code> in cfltk&#x27;s
+<code>src/cfl_button.cpp</code> makes <code>Fl_Button_x</code>, <code>Fl_Button_set_label</code> and so on from the bodies in
+<code>include/cfltk/cfl_macros.h</code>. The generator reads those macros and the plain function definitions
+in <code>native/fltk-sys-1.5.24/cfltk/src</code>, and lists:</p>
+<ul>
+<li><code>self-&gt;m(...)</code> calls as <code>T::m</code> (a method on the cfltk type, possibly inherited from a base class);</li>
+<li><code>Fl::f(...)</code> and <code>Fl_X::f(...)</code> calls as written;</li>
+<li><code>new X(...)</code> (constructors: cfltk builds <code>X_Derived</code>, its subclass with the hook slots);</li>
+<li><code>fl_f(...)</code> free functions (drawing, dialogs).</li>
+</ul>
+<p>It does not resolve overloads: <code>Fl_Flex::margin</code> stands for both the getter and the setter, and the
+argument list in the cfltk body tells them apart. It does not know which base class declares a
+method. When cfltk&#x27;s body is long, only the calls are listed; read the body in cfltk&#x27;s sources
+(<code>native/fltk-sys-1.5.24/cfltk/src/</code>, downloaded by <code>native/fetch.sh</code>). A handful of functions are
+made by other macros and show <em>not found in cfltk&#x27;s sources</em>; their header is named instead.</p>
+<p>FLTK&#x27;s own documentation for a C++ method (<code>Fl_Widget::copy_label</code>, <code>Fl_Flex::fixed</code>, ...) is in the
+FLTK headers, <code>native/fltk-sys-1.5.24/cfltk/fltk/FL/*.H</code>, and online for FLTK 1.4. Older FLTK 1.3
+documents can differ: see <a href="versions.html">versions</a>.</p>
+<h2 id="names"><a class="anchor" href="#names">Names</a></h2>
+<p>fltk-core uses Scala names: getters without <code>get</code>, setters as <code>x_=</code> (so <code>w.label = &quot;Hi&quot;</code> works), and
+camelCase. The C name is the cfltk name, which is generally also fltk-rs&#x27;s name: see
+<a href="concepts-names.html">the naming chapter</a> and the generated <a href="api/rs-names.html">fltk-rs names table</a>.</p>
+<h2 id="searching"><a class="anchor" href="#searching">Searching</a></h2>
+<p>The search box in the sidebar covers chapter headings, every type, member and enum constant of
+fltk-core and fltk-effect, and the cfltk functions fltk-core calls. It runs from the generated
+<code>search-index.js</code>, so it works from <code>file://</code> with no server. Press <code>s</code> to focus it; the left and
+right arrow keys go to the previous and next page.</p>
+
+<nav class="pager"><a class="prev" href="recipes.html" title="Recipes">&larr; Recipes</a><a class="next" href="api/index.html" title="Type index">Type index &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

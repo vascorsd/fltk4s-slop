@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fp and core side by side - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a class="active" href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="the-same-examples-in-core-style-and-in-fp-style"><a class="anchor" href="#the-same-examples-in-core-style-and-in-fp-style">The same examples in core style and in fp style</a></h1>
+<p><em>Rendered from <a href="fp-vs-core.html"><code>docs/FP-VS-CORE.md</code></a> in the repository.</em></p>
+<p><code>examples/upstream</code> has core-style ports: synchronous <code>fltk</code> code with callbacks and mutable state,
+driven by <code>App.run()</code>. <code>examples/fp</code> has fp-style versions of 139 of them, every port except the 7
+<code>cfltk/</code> ones, which are written against the raw C API on purpose. They use cats-effect <code>IO</code>,
+<code>Resource</code> and fs2 <code>Stream</code>s over <code>fltk-effect</code>. Each pair has the same UI, the same behaviour and
+the same self-checks, so the two styles can be compared directly.</p>
+<p><code>examples/fp/fp-compare.sh</code> checks that they look the same. It runs the fp versions and then the core
+versions in the same session, saves FLTK&#x27;s rendering of every window, and compares each pair byte
+for byte. Examples whose picture depends on time (clocks, animations, random seeds) are listed with
+the reason in <code>examples/fp/compare-skip.txt</code>. Comparing against <code>docs/screenshots/</code> instead would
+give false differences, because whether a text cursor or focus box is drawn depends on which window
+is active, and that changes between sessions and when other programs take focus.</p>
+<pre><code class="language-sh">sbt <span class="s">&quot;fp/run --list&quot;</span>              <span class="c"># the fp versions (same names as in upstream --list)</span>
+sbt <span class="s">&quot;fp/run sevenguis/timer&quot;</span>     <span class="c"># run one</span>
+examples/fp/smoke.sh             <span class="c"># all of them, each checking itself, plus the effect-layer regressions</span>
+examples/fp/fp-compare.sh         <span class="c"># fp and core versions side by side: screenshots must be identical</span></code></pre>
+<p>Like the rest of the repo, this was written by AI agents and no human has reviewed it.</p>
+<h2 id="how-the-fp-examples-are-built"><a class="anchor" href="#how-the-fp-examples-are-built">How the fp examples are built</a></h2>
+<ul>
+<li><strong>One <code>Resource</code> per UI.</strong> <code>ui(gui): Resource[IO, Ui]</code> creates the window and its widgets as nested
+resources (<code>win.child(...)</code>, <code>gui.window(...)</code>). It subscribes to the callbacks it needs, then
+starts the logic in the background. Releasing the resource stops the logic and deletes the
+windows. The smoke test checks that <code>Widget.liveCount</code> is back to 0 afterwards.</li>
+<li><strong>Model / update / view</strong> where it fits (counters, flight booker, timer, CRUD). It is a small loop
+in <a href="../../examples/fp/src/main/scala/harness/Mvu.scala"><code>harness/Mvu.scala</code></a>: messages, then a pure
+<code>update</code>, then <code>view(previous, next)</code>. Each message is drawn before the next one is handled.
+Temperature and HelloButton are plain stream pipelines.</li>
+<li><strong>Snapshots.</strong> <code>widget.callbacks(f)</code> / <code>subscribeCallbacks(f)</code> run <code>f</code> on the GUI thread when the
+callback starts, so <code>f</code> reads widget state at the same moment a core callback would
+(<code>slider.callbacks(_.value)</code>, or the CRUD &quot;Update&quot; button reading the selection and both fields).</li>
+<li><strong>Self-tests</strong> drive the UI the same way the core ones do: set a value, <code>doCallback()</code>, check the
+result. The difference is that the result arrives asynchronously, so every step waits for it
+(<code>mvu.after(action)</code> waits until that action&#x27;s message is on screen, and <code>Check.eventually</code>
+retries). Core self-tests are synchronous: when <code>doCallback()</code> returns, everything is done.</li>
+</ul>
+<h2 id="the-pairs"><a class="anchor" href="#the-pairs">The pairs</a></h2>
+<p>Line counts are whole files, with the provenance header in brackets (5 lines in core files, 7 in
+fp files, which add a line naming their core twin).</p>
+<h3 id="7guis-counter-sevenguiscounter"><a class="anchor" href="#7guis-counter-sevenguiscounter">7GUIs Counter: <code>sevenguis/counter</code></a></h3>
+<p><a href="../../examples/upstream/src/main/scala/sevenguis/Counter.scala">core</a> 40 (35) ·
+<a href="../../examples/fp/src/main/scala/sevenguis/Counter.scala">fp</a> 52 (45)</p>
+<p>The fp version is <code>Mvu(0, clicks)(_ + 1)(show)</code>. Most of its extra lines are layout as resources and
+the asynchronous test. With logic this small, the core version is easier to read. No behaviour
+differences.</p>
+<h3 id="7guis-temperature-converter-sevenguistemperature"><a class="anchor" href="#7guis-temperature-converter-sevenguistemperature">7GUIs Temperature Converter: <code>sevenguis/temperature</code></a></h3>
+<p><a href="../../examples/upstream/src/main/scala/sevenguis/Temperature.scala">core</a> 65 (60) ·
+<a href="../../examples/fp/src/main/scala/sevenguis/Temperature.scala">fp</a> 95 (88)</p>
+<ul>
+<li><strong>fp:</strong> two streams, <code>cEdits → convert → fInput.setValue</code> and the reverse. As in core, a value set
+from code doesn&#x27;t fire the other field&#x27;s callback, so there&#x27;s no feedback loop.</li>
+<li><strong>Harder in fp:</strong> the negative check (&quot;invalid input leaves the other field alone&quot;) needs to know
+that the edit was handled. Nothing visible changes, so the fp version counts handled edits in a
+<code>SignallingRef</code> that exists only for the test.</li>
+<li><strong>Behaviour difference:</strong> the conversion is written to the other field asynchronously. If the user
+edits field A and then, within the same few milliseconds, starts typing in field B, the
+conversion from A can overwrite B. The synchronous core version can&#x27;t do this. It doesn&#x27;t happen
+at human speed, but it is a real race that core doesn&#x27;t have.</li>
+</ul>
+<h3 id="7guis-flight-booker-sevenguisflight_booker"><a class="anchor" href="#7guis-flight-booker-sevenguisflight_booker">7GUIs Flight Booker: <code>sevenguis/flight_booker</code></a></h3>
+<p><a href="../../examples/upstream/src/main/scala/sevenguis/FlightBooker.scala">core</a> 107 (102) ·
+<a href="../../examples/fp/src/main/scala/sevenguis/FlightBooker.scala">fp</a> 143 (136)</p>
+<ul>
+<li><strong>Easier in fp:</strong> validation is a pure function of the model (<code>bookable</code>), so it can be tested
+without a GUI. The view recomputes the colours and active states from the model.</li>
+<li><strong>The dialog:</strong> core shows it inside the button callback, a nested event loop inside a callback.
+Its test books from a timer and checks the dialog in <code>finalCheck</code>, at the deadline, because the
+callback doesn&#x27;t return until the dialog closes. In fp the dialog runs in a fiber with
+<code>gui.message</code>. The test checks that it is up, and releasing the UI cancels the fiber, which
+closes the dialog. This was only possible after making dialogs cancelable (below).</li>
+<li><strong>Booking:</strong> like core, clicking &quot;Book&quot; reads the three widgets in its snapshot.</li>
+<li><strong>Behaviour difference:</strong> the Book button&#x27;s active state follows the model, one async hop behind
+the typing. Right after an invalid edit there is a moment (well under a frame) when &quot;Book&quot; is
+still active. In core it is deactivated in the same callback.</li>
+</ul>
+<h3 id="7guis-timer-sevenguistimer"><a class="anchor" href="#7guis-timer-sevenguistimer">7GUIs Timer: <code>sevenguis/timer</code></a></h3>
+<p><a href="../../examples/upstream/src/main/scala/sevenguis/Timer.scala">core</a> 94 (89) ·
+<a href="../../examples/fp/src/main/scala/sevenguis/Timer.scala">fp</a> 115 (108)</p>
+<ul>
+<li><strong>Core</strong> has a daemon ticker thread, <code>@volatile</code> fields, a stop flag and <code>App.awakeCallback</code> hops.
+It is correct, but there are three kinds of shared state to reason about.</li>
+<li><strong>fp:</strong> ticks are <code>Stream.fixedRate(100.millis)</code>, cats-effect&#x27;s own timer. There is no thread of
+our own and no shared mutable state. The model holds start time, duration, elapsed time and the
+tick count.
+<ul>
+<li>&quot;Reset&quot; takes <code>System.nanoTime()</code> in its callback snapshot, so the time comes from when the
+callback ran.</li>
+<li>The fp version is clearly easier to get right.</li>
+</ul></li>
+<li><strong>Test:</strong> core checks the bar in <code>finalCheck</code> at the smoke deadline. The fp test simply sleeps
+0.7 s and checks.</li>
+<li>Same behaviour, including the core quirk that Reset zeroes the bar but leaves the label until the
+next tick.</li>
+</ul>
+<h3 id="7guis-crud-gocrud"><a class="anchor" href="#7guis-crud-gocrud">7GUIs CRUD: <code>go/crud</code></a></h3>
+<p><a href="../../examples/upstream/src/main/scala/go/Crud.scala">core</a> 201 (196) ·
+<a href="../../examples/fp/src/main/scala/go/Crud.scala">fp</a> 200 (193)</p>
+<ul>
+<li><strong>Layout is harder in fp.</strong> The nested Flex rows and columns are a for-comprehension of child
+resources, with explicit <code>fixed(...)</code> calls. Core&#x27;s <code>begin</code>/<code>end</code> nesting reads more like the
+widget tree.</li>
+<li><strong>Logic is easier in fp.</strong> The &quot;database&quot; is part of the immutable model, and every operation is
+a pure <code>update</code> case.</li>
+<li><strong>Two subtleties that core handles by accident:</strong>
+<ol>
+<li>Core&#x27;s <code>reflushList</code> rebuilds the browser, which clears the selection and so deactivates the
+buttons. The model reproduces this with <code>listVersion</code> and <code>selected = None</code>. Without them,
+&quot;Update&quot; with an unchanged name would leave the old line selected while the buttons are
+disabled.</li>
+<li>The view must not write the name/surname fields on every model change, or it would write back
+what the user is typing. It fills them only when the selection changes (<code>view(previous,
+next)</code>). This is the general pitfall of an Elm-style view over stateful widgets.</li>
+</ol></li>
+<li><strong>Inherited quirk, in both versions:</strong> go-fltk&#x27;s <code>deleteUser</code> deletes the <em>last</em> user when the id
+isn&#x27;t found.</li>
+</ul>
+<h3 id="fltk-rs-counter-rscounter"><a class="anchor" href="#fltk-rs-counter-rscounter">fltk-rs counter: <code>rs/counter</code></a></h3>
+<p><a href="../../examples/upstream/src/main/scala/rs/Counter.scala">core</a> 60 (55) ·
+<a href="../../examples/fp/src/main/scala/rs/Counter.scala">fp</a> 78 (71)</p>
+<ul>
+<li>Global theming and per-widget styling are one <code>gui.exec</code> block each, which is core code inside
+<code>exec</code>.</li>
+<li>Rust&#x27;s <code>Flex::default_fill()</code> sizes a widget to the <em>current group</em>. Children added with <code>child</code>
+have no current group, so the fp version gives the Flex the window&#x27;s size explicitly. The
+implicit-parent helpers (<code>defaultFill</code>, <code>sizeOfParent</code> before adding) don&#x27;t carry over to
+explicit parenting.</li>
+</ul>
+<h3 id="fltk-rs-hello_button-rshello_button"><a class="anchor" href="#fltk-rs-hello_button-rshello_button">fltk-rs hello_button: <code>rs/hello_button</code></a></h3>
+<p><a href="../../examples/upstream/src/main/scala/rs/HelloButton.scala">core</a> 29 (24) ·
+<a href="../../examples/fp/src/main/scala/rs/HelloButton.scala">fp</a> 39 (32)</p>
+<p><code>button.subscribeCallbacks(_ =&gt; &quot;Hello World!&quot;).through(frame.labels)</code>. Identical behaviour.</p>
+<h3 id="overall"><a class="anchor" href="#overall">Overall</a></h3>
+<ul>
+<li><strong>fp wins</strong> where the logic has state that changes over time or depends on concurrency: the
+timer, CRUD&#x27;s data, and dialogs that must be cancelled. Those are the places where core code
+needs threads, volatile fields and ordering arguments.</li>
+<li><strong>Core wins</strong> for layout and for tiny apps: there is less code, and its self-tests are
+synchronous.</li>
+<li><strong>The real cost of fp</strong> is that the view is asynchronous. A widget can show a state one hop old,
+and a write from the program can race with the user (temperature, flight booker). Core can&#x27;t
+have these races because everything happens in one callback.</li>
+</ul>
+<h2 id="changes-to-fltk-effect"><a class="anchor" href="#changes-to-fltk-effect">Changes to fltk-effect</a></h2>
+<p>The layer was written early, when core had little more than buttons and inputs. This audit checked it
+against the current core and the rules in <a href="findings.html">FINDINGS.md</a>. It is still a thin shell:
+every operation is <code>gui.exec</code> (an <code>evalOn</code> to the GUI thread) around core calls. Core was not
+changed.</p>
+<p>Bugs fixed. Each has a regression test in
+<a href="../../examples/fp/src/main/scala/regress/EffectRegressions.scala"><code>examples/fp/src/main/scala/regress</code></a>,
+run by <code>examples/fp/smoke.sh</code>. The first three tests were also run against the old behaviour,
+restored temporarily, and they failed as expected: wrong events, a hang, a hang.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Problem in the old layer</th><th>Fix</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td><code>events</code> reported FLTK&#x27;s global <code>Fl::event()</code>, not the event being handled. That is wrong for <code>handle(e)</code> sent directly: the old code reported <code>6</code> (Focus, the last event dispatched) for both Enter and Leave. The hook also ran <em>after</em> the widget&#x27;s own handling, which can run a nested loop (a menu popup) that changes the event state.</td><td>Use the hook&#x27;s event argument, and observe before the widget&#x27;s own handling (<code>superHandleFirst(false)</code> plus returning false, so the result is FLTK&#x27;s as before).</td><td><code>regress/effect_event_snapshot</code></td></tr>
+<tr><td><code>App.quit()</code>, for example from core-style code or a smoke driver, ended FLTK&#x27;s loop for good. Every later <code>gui.exec</code>, including deleting windows on release, waited forever, and the app never exited.</td><td>The loop restarts after a quit and reports it (<code>gui.quitRequested</code>). <code>FltkApp</code> then cancels the program, its resources are released, and it exits with success. If the loop <em>dies</em> (throws), <code>gui.exec</code> fails fast and the app fails instead of hanging.</td><td><code>regress/effect_app_quit</code></td></tr>
+<tr><td>Modal dialogs weren&#x27;t cancelable. <code>timeout</code>, <code>interruptWhen</code>, Ctrl+C and shutdown all waited for the user to answer.</td><td><code>gui.modal(...)</code>, used by <code>message</code>/<code>alert</code>/<code>choice</code>/<code>prompt</code>: cancelling hides the dialog, or skips it if it hasn&#x27;t shown yet.</td><td><code>regress/effect_dialog_cancel</code></td></tr>
+<tr><td>Streams subscribed asynchronously, when they started running, so callbacks fired before that were lost. <code>examples/stress</code> shows it: 1885 programmatic clicks, 1875 seen by its <code>clicks</code> stream.</td><td><code>subscribeCallbacks</code> / <code>subscribeEvents</code> return <code>Resource[IO, Stream]</code>. Once acquired, nothing is lost. The stream versions remain for convenience.</td><td><code>regress/effect_no_lost_events</code></td></tr>
+<tr><td>An exception in event-data code went to <code>App.onError</code> (printed), not to the stream&#x27;s consumer.</td><td>Each subscriber&#x27;s snapshot function runs in a <code>try</code>, and its error fails only that subscriber&#x27;s stream.</td><td><code>regress/effect_no_lost_events</code></td></tr>
+<tr><td><code>export fltk.Align</code> (and the other opaque enums) made <code>Align.Inside | Align.Left</code> an <code>Int</code>, so it couldn&#x27;t be passed back to <code>setAlign</code>.</td><td>Type and value aliases instead of <code>export</code>.</td><td>compile-time (the ports use it)</td></tr>
+<tr><td>Only <code>Button</code>, <code>Input</code>, <code>Frame</code> and <code>Window</code> could be used. Sliders, browsers, choices, flexes, progress bars and so on had no effect handle.</td><td><code>Widget[W]</code> for any core widget: <code>group.child(create)</code>, <code>gui.window(create)</code>, <code>gui.wrap(w)</code>, and <code>callbacks(snapshot)</code> for any widget&#x27;s callback. <code>Button</code>/<code>Input</code>/<code>Frame</code>/<code>Window</code> are aliases, and <code>clicks</code>, <code>changes</code>, <code>value</code> and <code>closeRequests</code> are extensions for their families. The demo and the stress test compile unchanged.</td><td>all ports</td></tr>
+<tr><td>The handle hook and the callback were installed on every widget at creation, so every event of every effect widget went through Scala. A user&#x27;s own <code>exec(_.setCallback(...))</code> silently fought with the layer&#x27;s.</td><td>Hooks are installed lazily, on the first subscription. <code>gui.wrap</code> gives one handle per core widget, so only one owner installs them. Ownership is documented: don&#x27;t set the callback or the handle hook yourself on a widget whose <code>callbacks</code> or <code>events</code> you use.</td><td><code>regress/effect_no_lost_events</code> (wrap)</td></tr>
+<tr><td><code>group.child(create)</code> created the widget parentless, then added it. FLTK marks a window created without a parent hidden (<code>Fl_Window</code>: <code>if (!parent()) clear_visible()</code>), so a subwindow made with <code>child</code> wasn&#x27;t shown with its parent, and the keyboard focus went to the subwindow instead of the widget in it. Found by the fp <code>fltktest/doublebuffer</code>, whose screenshot differed from core&#x27;s (no focus box on the slider).</td><td><code>child</code> creates the widget with its group as the current group, as core code does.</td><td><code>regress/effect_child_window</code> (failed before the fix: the subwindow wasn&#x27;t visible)</td></tr>
+</tbody></table></div>
+<p>Kept as they were, and checked:</p>
+<ul>
+<li>Streams end when the widget is deleted, by its resource, by its parent or by FLTK
+(<code>regress/effect_stream_ends_on_delete</code>, using <code>Group.clear()</code>).</li>
+<li>Subscribing to a deleted widget gives an empty stream, and using it raises <code>WidgetDeletedException</code>.</li>
+<li>Widgets are released children before parents.</li>
+<li>GUI work queued from fibers keeps running inside nested loops (<code>examples/stress</code> phase 3, and the
+flight booker test, which reads the GUI while the dialog&#x27;s loop runs).</li>
+</ul>
+<p>Considered but not added:</p>
+<ul>
+<li><strong>Timers as streams.</strong> cats-effect&#x27;s timers plus one <code>gui.exec</code> per tick are enough (see the
+Timer port), and they keep the layer thin. FLTK timers would only matter for work that must run
+on the GUI thread at exact times.</li>
+<li><strong>The <code>Mvu</code> loop</strong> stays in the examples&#x27; harness, not the library. It isn&#x27;t GUI-specific.</li>
+</ul>
+<p>Known limits:</p>
+<ul>
+<li>Cancelling a dialog hides the <em>top</em> modal window. If another modal window was opened over it,
+that one is hidden instead.</li>
+<li><code>events</code> needs a widget created from Scala, because core refuses hooks on widgets FLTK created.
+The deletion of an FLTK-created widget is only noticed when it is next used (<code>Fl_Widget_Tracker</code>),
+so its streams end late.</li>
+<li>A <code>gui.exec</code> thunk isn&#x27;t interruptible once it runs. Keep it short, and use <code>gui.modal</code> for
+blocking calls.</li>
+</ul>
+<h2 id="more-fltk-rs-pairs-animations--hello_svg"><a class="anchor" href="#more-fltk-rs-pairs-animations--hello_svg">More fltk-rs pairs (animations … hello_svg)</a></h2>
+<p>The fp versions of <code>rs/animations</code>, <code>calculator</code>, <code>calculator2</code>, <code>charts</code>, <code>closable_tab</code>,
+<code>closable_tabs2</code>, <code>composite_widgets</code>, <code>counter2</code>–<code>counter4</code>, <code>custom_choice</code>, <code>custom_dial</code>,
+<code>custom_popup</code>, <code>defaults</code>, <code>editor</code>, <code>editor2</code>, <code>fb</code>, <code>flex</code>, <code>format_text</code>, <code>frames</code>, <code>gradients</code>,
+<code>hello_flex</code> and <code>hello_svg</code> are in <a href="../../examples/fp/src/main/scala/rs"><code>examples/fp/src/main/scala/rs</code></a>.
+Each makes the core version&#x27;s checks (selfTest and finalCheck), and <code>examples/fp/fp-compare.sh</code>
+finds their screenshots identical to the core baselines, except the ones listed in
+<code>examples/fp/compare-skip.txt</code> (animated, or hover colours that follow the real pointer).</p>
+<p>What carried over, and what didn&#x27;t:</p>
+<ul>
+<li><strong>Message loops</strong> (<code>App.channel</code> + <code>waitEvent</code>: counter2, calculator, closable_tabs2, editor2)
+become merged streams of the widgets&#x27; messages; the loop body becomes a pure <code>update</code> (Mvu) or,
+when it shows dialogs or does file I/O (the editors), one <code>foreach</code> that handles one message at
+a time, like the loop.</li>
+<li><strong>Things FLTK needs answered synchronously stay core code</strong> inside <code>gui.exec</code>: draw hooks
+(counter3, custom_dial, gradients), <code>handle</code> hooks whose return value matters (composite_widgets&#x27;
+push-to-callback, the editors&#x27; drag-and-drop), and format_text&#x27;s buffer modify callback, which must
+update the style buffer in the same moment as the text (its styling logic is a pure function).</li>
+<li><strong>Nested loops</strong> (custom_popup, custom_choice: a popup window with a <code>waitFor</code> loop) run with
+<code>gui.modal</code>, from a stream, instead of inside a callback or a handler.</li>
+<li><strong>Timers</strong> (animations, fb) are <code>Stream.fixedRate</code>; fb&#x27;s world is an immutable value scanned
+forward.</li>
+<li><strong>Draw hooks set after <code>show()</code></strong> may never run if nothing redraws the widget: core code sets them
+before its loop starts, i.e. before the first draw. The fp counter3 shows the window after theming.</li>
+</ul>
+<p>New in fltk-effect for these:</p>
+<ul>
+<li><code>menu.subscribeItems(entries)</code> (<a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Menus.scala">Menus.scala</a>):
+menu items as a stream of their values; each item keeps its own callback.</li>
+<li><code>widget.subscribeEventsWith(snapshot)</code>: like <code>subscribeEvents</code>, with a snapshot function that runs
+when the event arrives, for event state <code>EventInfo</code> hasn&#x27;t got (custom_popup reads
+<code>App.eventXRoot</code>).</li>
+<li><strong>Fix:</strong> on macOS FLTK takes a <code>SysMenuBar</code> out of its parent group (its items go to the system
+menu bar). <code>child(...)</code> added it back, so in a Flex it took 30 px of the window that core code
+leaves to the editor. <code>child</code> no longer adds it there (<code>regress/effect_sys_menu_bar</code>).</li>
+</ul>
+<h2 id="the-other-pairs-rs-image_example--wizard-fltktest-fltkexamples-go-fltkhs-zfltk-moonfltk-c3cfltk"><a class="anchor" href="#the-other-pairs-rs-image_example--wizard-fltktest-fltkexamples-go-fltkhs-zfltk-moonfltk-c3cfltk">The other pairs: rs/ (image_example … wizard), fltktest/, fltkexamples/, go/, fltkhs/, zfltk/, moonfltk/, c3cfltk/</a></h2>
+<p>These were written by three more agents, one per group, in the same way: same names, every core
+check ported, screenshots compared with a fresh core run.</p>
+<p>Patterns, beyond the ones above:</p>
+<ul>
+<li><strong>Static layouts</strong> (the 10 FLTK resize demos, coordinates, tile, flex_login, the table and tree
+demos) are built with core code inside <code>gui.exec</code>. They have no program logic to make fp.</li>
+<li><strong>State machines with effects</strong> (dialogs, file I/O) use an effectful step <code>(S, Msg) =&gt; IO[S]</code>
+(<code>harness/Loop.scala</code>, and <code>Support.Machine</code> in fltktest). Messages that arrive while a dialog step
+is open wait until it closes. In core, other callbacks still run inside the dialog&#x27;s nested loop.</li>
+<li><strong>Handle hooks that must answer FLTK at once</strong> (draggable_group, custom_switch, shapedwindow, the
+numpad remapper) stay thin core shells that emit into streams. draggable_group&#x27;s decision logic is
+a pure function.</li>
+<li><strong>Workers</strong> (threads_windows, thread_awake, the wizard windows) are fibers in a <code>Supervisor</code>.</li>
+<li><strong>terminal</strong> reuses the core version&#x27;s widget-test functions as GUI-thread code (about 600 lines).
+Only the program around them is fp.</li>
+</ul>
+<p>New in fltk-effect for these (new files; no existing file had to change for them):</p>
+<ul>
+<li><a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Claim.scala"><code>Claim.scala</code></a>:
+<code>subscribeHandledEvents(snapshot)(claim)</code> and <code>subscribeClaimedEvents(claim)</code>. <code>events</code> only
+observes (its hook returns false), but FLTK sends Drag, Release and key events only to a widget that
+claimed the Push or Focus before. paint, pong, spreadsheet, tree and terminal need it. It owns the
+widget&#x27;s handle hook while in use, so it can&#x27;t be combined with <code>events</code> on the same widget
+(<code>regress/effect_claimed_events</code>).</li>
+<li><a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Emitter.scala"><code>Emitter.scala</code></a>: turns plain
+core callbacks (menu items, tree, table and text-buffer callbacks, draw and handle hooks) into a
+stream. <code>emit</code> doesn&#x27;t block, works from any thread, keeps order and loses nothing; the stream ends
+on release (<code>regress/effect_emitter</code>).</li>
+<li><a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Owned.scala"><code>Owned.scala</code></a>: <code>gui.owned(create)</code>
+makes a GUI-thread <code>AutoCloseable</code> (text buffer, image, file chooser) a resource, created and closed
+on the GUI thread. Acquire it before the widgets that use it, so they are deleted first (FINDINGS 8.7).</li>
+<li>The <code>child</code> fix in the table above (<code>regress/effect_child_window</code>).</li>
+</ul>
+<p>Small differences from core, each written in the file&#x27;s doc comment:</p>
+<ul>
+<li><strong>coordinates:</strong> the core handle hook returns true for the events it handles. The fp event hook
+only observes, so FLTK&#x27;s own result stands. The status line behaves the same.</li>
+<li><strong>input_choice:</strong> a check button&#x27;s <code>changed()</code> flag is cleared a moment later, in the stream handler.</li>
+<li><strong>shapedwindow_taskbar:</strong> the dock window still takes focus while quitting, and the stream ignores it.</li>
+<li><strong>table_spreadsheet:</strong> a typed key replaces the input&#x27;s selection instead of being passed on as
+FLTK&#x27;s event, which is what core&#x27;s own test does.</li>
+<li><strong>Reactions run one async step after the callback</strong>, as in every fp port.</li>
+</ul>
+<p>Found by comparing the pairs:</p>
+<ul>
+<li>Core <code>rs/editor</code> and <code>rs/editor2</code>: Java&#x27;s <code>Files.exists(Paths.get(&quot;&quot;))</code> is true (the current
+directory), Rust&#x27;s <code>PathBuf::new().exists()</code> is false. Save with no file open tried to write over
+the current directory. Fixed in core.</li>
+<li>The <code>child</code> and SysMenuBar bugs in fltk-effect, above.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="examples.html" title="Examples catalog">&larr; Examples catalog</a><a class="next" href="findings.html" title="Findings: bugs and quirks">Findings: bugs and quirks &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

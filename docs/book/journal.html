@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a class="active" href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="journal-why-and-how-this-was-built"><a class="anchor" href="#journal-why-and-how-this-was-built">Journal: why and how this was built</a></h1>
+<p><em>Rendered from <a href="journal.html"><code>docs/JOURNAL.md</code></a> in the repository.</em></p>
+<p>Written so the work can be picked up later, and so that anyone doing the same thing (FLTK from a
+GC&#x27;d language, Scala Native FFI, or a new cfltk binding) can reuse the reasoning. Bugs and quirks
+are in <a href="findings.html">FINDINGS.md</a>. This file covers the process and the decisions.</p>
+<p>All of it was done by AI agents (Claude) driven by one person&#x27;s prompts over about two days
+(2026-12-15 to 2026-12-17). No human edited the code.</p>
+<h2 id="why"><a class="anchor" href="#why">Why</a></h2>
+<ul>
+<li>To learn whether Scala Native can drive a real native GUI toolkit comfortably. That covers its
+FFI, its GC and threads, and a cats-effect/fs2 layer on top.</li>
+<li>FLTK is small, statically linkable and fast to build. <strong>cfltk</strong> gives it a flat C API, and
+<strong>fltk-rs</strong> shows a mature, safe binding over that C API. The Rust crates were treated as the
+reference: &quot;we know the Rust part is solid&quot;.</li>
+</ul>
+<h2 id="how-in-phases"><a class="anchor" href="#how-in-phases">How, in phases</a></h2>
+<p>The tags and commits are listed in the README&#x27;s &quot;History&quot; section.</p>
+<ol>
+<li><p><strong>First window</strong> (<code>exp/01-first-window</code>)</p>
+<ul>
+<li>scala-cli with hand-written <code>@extern</code> declarations, linked against cfltk&#x27;s prebuilt static
+libraries for macOS arm64.</li>
+<li><code>native/fetch.sh</code> downloads them, pinned by sha256.</li>
+</ul></li>
+<li><p><strong>Toolchain pinned to latest:</strong> Scala Native 0.5.13, Scala 3.10.1, JDK 25, later sbt 2.1.3.</p></li>
+<li><p><strong>cats-effect prototype</strong> (<code>exp/02</code>)</p>
+<ul>
+<li>The FLTK event loop runs on the main thread as an <code>ExecutionContext</code>.</li>
+<li>The first GC stress test showed that a thread blocked in C must be <code>@blocking</code> (FINDINGS 1.1).</li>
+</ul></li>
+<li><p><strong>Layers</strong> (<code>exp/03</code>): sbt modules.</p>
+<ul>
+<li><code>fltk-sys</code> is generated from the cfltk headers.</li>
+<li><code>fltk-core</code> is the synchronous, typed layer.</li>
+<li><code>fltk-effect</code> uses IO, Resource and fs2 Streams.</li>
+<li>Each layer depends only on the one below it.</li>
+</ul></li>
+<li><p><strong>Bindgen matched to Rust</strong></p>
+<ul>
+<li><code>tools/bindgen</code> parses cfltk&#x27;s headers.</li>
+<li>Its output was diffed against Rust&#x27;s <code>fltk-sys</code> until the signatures were identical, about
+10.4k functions.</li>
+<li>Long-running C calls (event loops, dialogs, menu popups) are marked <code>@blocking</code>.</li>
+</ul></li>
+<li><p><strong>Core redesign</strong></p>
+<ul>
+<li>The generator also emits:
+<ul>
+<li>per-type <code>ops</code> objects that implement family traits (Rust&#x27;s <code>WidgetExt</code>, <code>GroupExt</code>, …)</li>
+<li>widget and image classes</li>
+<li>enums as opaque <code>Int</code>s, checked against FLTK&#x27;s <code>Enumerations.H</code> through clang</li>
+</ul></li>
+<li>Hand-written <code>trait XMethods</code> / <code>XStatics</code> are mixed in automatically.</li>
+</ul></li>
+<li><p><strong>Parallel agents</strong></p>
+<ul>
+<li>About four agents, each in its own git worktree, filled in API areas:
+<ul>
+<li>browsers, tree and tables</li>
+<li>menus, text, terminal and file dialogs</li>
+<li>dialogs, groups, misc widgets, app extras and preferences</li>
+<li>images, drawing, surfaces and custom widgets</li>
+</ul></li>
+<li>Each one also ported the matching upstream examples and wrote regression tests.</li>
+<li>Their branches were merged one by one, with a full smoke run after each merge.</li>
+</ul></li>
+<li><p><strong>Surveying other bindings</strong></p>
+<ul>
+<li>An agent read the code and issue trackers of 15 other FLTK bindings (zfltk, PasFLTK, fltkhs,
+go-fltk, pyFltk, MoonFLTK, FLTK.jl, Lightfast, …), several hundred issues in total.</li>
+<li>The result is <a href="other-bindings.html">research/other-bindings.md</a>. Each finding was then
+checked against this code or turned into a regression test.</li>
+</ul></li>
+<li><p><strong>Provenance pass</strong></p>
+<ul>
+<li>Every example names its exact upstream file at a pinned commit, with copyright and license.</li>
+<li>Regression tests link their evidence.</li>
+<li>The catalog <a href="examples.html">EXAMPLES.md</a>, screenshots, <a href="notice.html">NOTICE.md</a>, this journal,
+<a href="findings.html">FINDINGS.md</a> and the <a href="upstream-reports.html">draft upstream reports</a> were added.</li>
+</ul></li>
+<li><p><strong>Hardening round</strong></p>
+<ul>
+<li><code>upstreambugs/</code>: 9 tests that show cfltk/FLTK bugs from FINDINGS are still present. Each fails
+once upstream fixes its bug.</li>
+<li><code>examples/soak</code>: 5 minutes of building and deleting windows while workers post work. It found
+the macOS last-window hang (FINDINGS 1.10, fixed) and the deferred-delete trap (8.7).</li>
+<li>Core consistency: <code>x_=</code> for every single-value property, plus <code>fltk.Diagnostics</code>.</li>
+<li>An agent audited <code>fltk-effect</code> and fixed it, and added <code>examples/fp</code>: the 7GUIs and two fltk-rs
+examples written with IO/Resource/fs2, next to their core versions, plus effect regression
+tests. The comparison is in <a href="fp-vs-core.html">FP-VS-CORE.md</a>.</li>
+<li>Timing-sensitive checks (<code>go/timeout</code>, <code>regress/channel_many_threads</code>) no longer depend on
+machine load.</li>
+</ul></li>
+<li><p><strong>FLTK&#x27;s own programs</strong></p>
+<ul>
+<li><code>docs/gen-pending.py</code> lists FLTK&#x27;s <code>test/</code> and <code>examples/</code> programs and sorts them into ported,
+covered by an existing port, blocked (OpenGL, Cairo, <code>add_fd</code>, <code>Fl::args</code>), not a program, and
+pending.</li>
+<li>Three agents ported the short ones in parallel worktrees: 42 into <code>fltktest/</code> and 15 into
+<code>fltkexamples/</code>, with the FLTK assets they load. 8 more were marked as covered by earlier ports.</li>
+<li>What they ran into is in <a href="findings.html#12-seen-while-porting-fltks-own-test-and-examples-programs">FINDINGS §12</a>:
+one FLTK example bug and a handful of core gaps worked around with raw calls.</li>
+<li><code>fltkexamples/tree_as_container</code> failed once in a full run because the tree had not drawn yet.
+Its <code>finalCheck</code> now draws the window offscreen first.</li>
+<li>Two bigger ones followed (<code>table_spreadsheet</code>, <code>draggable_group</code>), picked after a scan for
+file, process, network, clipboard and argv use.</li>
+<li>The catalog records each example&#x27;s memory and CPU, and screenshots became baselines that are
+not regenerated.</li>
+<li><a href="findings.html#13-from-fltks-and-fltk-rss-own-documentation">FINDINGS §13</a> collects gotchas from the
+FLTK manual and the fltk-rs book.</li>
+</ul></li>
+<li><p><strong>Everything in fp style too</strong></p>
+<ul>
+<li>FINDINGS §13 gotchas got tests (<code>regress/ManualGotchas.scala</code>) and, where it made sense, code:
+<code>Window(w, h, title)</code> is always top-level, <code>setLineStyle</code> rejects odd dash lists,
+<code>Labels.escape</code>.</li>
+<li>Four agents wrote fp versions of every core port except <code>cfltk/</code> (139), with every core check.
+<code>examples/fp/fp-compare.sh</code> runs both versions in the same session and compares their
+screenshots byte for byte.</li>
+<li>Comparing them found real bugs: two in <code>fltk-effect</code> (<code>child</code> and subwindows, <code>child</code> and the
+macOS system menu bar) and one in the core <code>rs/editor</code> port (Save with no file open). The layer
+gained claimed events, <code>Emitter</code>, <code>owned</code> and menu streams. Details in <a href="fp-vs-core.html">FP-VS-CORE.md</a>.</li>
+<li>Lesson: screenshots of focus-dependent things (text cursor, focus box) only compare reliably
+when both sides are captured in the same session, with no other GUI programs running.</li>
+</ul></li>
+</ol>
+<h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Decision</th><th>Why</th><th>Alternatives rejected</th></tr></thead>
+<tbody>
+<tr><td>Bind <strong>cfltk</strong> (C) rather than FLTK&#x27;s C++</td><td>Scala Native&#x27;s FFI is C-only. cfltk is maintained, versioned with fltk-rs, and ships prebuilt static libraries.</td><td>Our own C++ shim (more work, a second thing to maintain)</td></tr>
+<tr><td>Use <strong>fltk-rs as the design reference</strong></td><td>It solves the same problems over the same C API: ownership, callbacks, threading. Following it gives the same mental model and makes ports nearly mechanical.</td><td>Designing from scratch</td></tr>
+<tr><td><strong>Generate</strong> <code>fltk-sys</code> and the per-type ops</td><td>About 10k functions. Generation keeps them exact, and a diff against Rust&#x27;s <code>fltk-sys</code> catches mistakes.</td><td>Hand-written bindings (exp/01 only)</td></tr>
+<tr><td><strong>C++ owns widgets.</strong> Handles are looked up by pointer; a deletion callback or <code>Fl_Widget_Tracker</code> marks them dead</td><td>FLTK deletes children with their parent. A GC-owned model would have to fight that. go-fltk, FLTK.jl and fltk-rs converged on the same model (research B1).</td><td>GC finalizers that delete widgets (they run on the wrong thread and race FLTK)</td></tr>
+<tr><td><strong>No Scala object pointers in C.</strong> Integer ids and registries, one static trampoline per C signature</td><td>The Scala Native GC moves nothing, but it can&#x27;t see C references. Ids make stale callbacks harmless.</td><td>Passing <code>Ptr</code>s to boxed closures (zfltk-style), which leak or dangle</td></tr>
+<tr><td>Foreign widgets wrapped by their <strong>real class</strong>, with hooks refused</td><td>cfltk&#x27;s hook setters cast without checking (FINDINGS 8.2)</td><td>Treating every widget as <code>Widget</code></td></tr>
+<tr><td><strong>Enums are opaque <code>Int</code>s</strong> with named constants</td><td>Conversions must be total (event 28, unknown keys). Checked against FLTK headers at generation time.</td><td>Scala <code>enum</code> (crashes on unknown values)</td></tr>
+<tr><td><strong><code>@blocking</code> on <code>Fl_lock</code> and every blocking call; lock once</strong></td><td>GC safepoints (FINDINGS 1.1, 1.2)</td><td></td></tr>
+<tr><td><strong>One GUI thread.</strong> Other threads use <code>App.execute</code> / <code>Channel</code> / <code>gui.exec</code></td><td>FLTK isn&#x27;t thread-safe, and macOS requires the main thread</td><td>Locking around every call from any thread (it works, but is slow and fragile)</td></tr>
+<tr><td>Effect layer as a <strong>thin shell</strong> over core</td><td>Every effectful call goes <code>IO</code> → GUI thread → core. Event data is snapshotted when a callback starts, because nested loops change it.</td><td>A separate binding</td></tr>
+<tr><td>Examples as <strong>ports with self-checks</strong>, run headless-ish by a smoke driver</td><td>Every example runs in CI-like conditions, and each one asserts its own result (<code>selfTest</code>, <code>finalCheck</code>). Screenshots come from FLTK&#x27;s own image surface.</td><td>Manual clicking</td></tr>
+<tr><td><strong>Pinned commits everywhere</strong></td><td>Links never rot, and line numbers stay valid</td><td>Linking <code>main</code></td></tr>
+</tbody></table></div>
+<h2 id="how-to-verify-the-whole-thing"><a class="anchor" href="#how-to-verify-the-whole-thing">How to verify the whole thing</a></h2>
+<pre><code class="language-sh">native/fetch.sh                  <span class="c"># prebuilt libs + fltk-sys crate (headers for bindgen)</span>
+sbt --batch <span class="s">&quot;clean; compile&quot;</span>     <span class="c"># clean, because sbt 2&#x27;s cache once hid a compile error</span>
+examples/upstream/smoke.sh       <span class="c"># 114 examples, each self-checking</span>
+sbt --batch stress/run           <span class="c"># GC + threads stress</span>
+docs/gen-examples.sh             <span class="c"># regenerates docs/EXAMPLES.md + screenshots</span></code></pre>
+<p>A fresh clone was tested the same way, and regenerating the bindings gave no diff.</p>
+<h2 id="lessons-about-the-process"><a class="anchor" href="#lessons-about-the-process">Lessons about the process</a></h2>
+<ul>
+<li><strong>Check incremental builds with a clean build.</strong> A duplicate enum compiled incrementally for
+hours and broke <code>sbt clean compile</code>.</li>
+<li><strong>Use worktrees for agents.</strong> Parallel agents in separate git worktrees, merged one at a time
+with a smoke run in between, gave very few conflicts. The one real conflict, <code>Draw.drawTextBox</code>,
+turned out to be two independent fixes of the same cfltk bug.</li>
+<li><strong>Regression tests from other people&#x27;s bug trackers are cheap and valuable.</strong> Most of the 27
+regression tests come from bugs that other bindings hit. Several exposed real issues here:
+<ul>
+<li>the menu callback leak</li>
+<li>the timer registry leak</li>
+<li>the <code>Font.set</code> dangling string</li>
+</ul></li>
+<li><strong>Screenshots find what self-checks don&#x27;t.</strong> The first full screenshot run showed <code>go/crud</code> laid out
+sideways: Rust and FLTK disagree on <code>Flex</code> defaults (FINDINGS 8.6). Its self-test passed anyway.</li>
+<li><strong>Read the C code, not the header docs.</strong> Most cfltk bugs in FINDINGS are visible in a few lines
+of <code>src/cfl_*.cpp</code>, but not from the headers.</li>
+</ul>
+<h2 id="picking-this-up-later"><a class="anchor" href="#picking-this-up-later">Picking this up later</a></h2>
+<p>Decided out of scope for now:</p>
+<ul>
+<li>Linux and Windows. Only macOS arm64 has been built and run. <code>fetch.sh</code> and <code>build.sbt</code> would
+need the other cfltk release archives.</li>
+<li>CI.</li>
+<li>Publishing.</li>
+<li>Reporting anything upstream. <a href="upstream-reports.html">upstream-reports.md</a> stays a set of drafts.</li>
+</ul>
+<p>Open ends:</p>
+<ul>
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 49 FLTK programs still pending. The
+easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
+a bigger one, read it whole and skip anything that touches files, processes, the network, the
+clipboard or argv: the examples run unconstrained on a real desktop.</li>
+<li>Typed wrappers for the gaps in FINDINGS §12 (<code>Fl::option</code>, overlay drawing, settable event data).</li>
+<li>The missing cfltk functions (FINDINGS §9) need cfltk changes or a small C shim.</li>
+<li>The fp layer covers what the 139 fp ports use. See <a href="fp-vs-core.html">FP-VS-CORE.md</a> for its known
+limits: cancelling a dialog hides the topmost modal window, and <code>events</code> needs widgets created
+from Scala.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="pending-examples.html" title="Examples not ported yet">&larr; Examples not ported yet</a><a class="next" href="upstream-reports.html" title="Draft upstream reports">Draft upstream reports &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

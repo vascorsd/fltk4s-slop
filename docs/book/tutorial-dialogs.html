@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialogs - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="dialogs"><a class="anchor" href="#dialogs">Dialogs</a></h1>
+<p>FLTK has ready-made modal dialogs (<code>fl_ask.H</code>): messages, yes/no questions, text prompts, and colour and
+file choosers. In <code>fltk-core</code> the common ones are in the <a href="api/core/Dialog.html"><code>Dialog</code></a> object, which
+corresponds to fltk-rs&#x27;s <code>fltk::dialog</code>. The file choosers are the classes
+<a href="api/core/NativeFileChooser.html"><code>NativeFileChooser</code></a> and <a href="api/core/FileChooser.html"><code>FileChooser</code></a>.</p>
+<h2 id="how-a-modal-dialog-runs"><a class="anchor" href="#how-a-modal-dialog-runs">How a modal dialog runs</a></h2>
+<p>Each dialog call <strong>runs a nested event loop</strong> and returns when the user answers. While it is open:</p>
+<ul>
+<li>the rest of the UI keeps redrawing;</li>
+<li>timers and other callbacks keep running, and they can re-enter your code;</li>
+<li>work queued from other threads with <code>App.execute</code> keeps running.</li>
+</ul>
+<p>Like everything in core, dialogs must be called on the GUI thread. A callback is the usual place.</p>
+<h2 id="messages-and-questions"><a class="anchor" href="#messages-and-questions">Messages and questions</a></h2>
+<p>FLTK&#x27;s <code>test/message.cxx</code> shows them one after another
+(<a href="../../examples/upstream/src/main/scala/fltktest/Message.scala">fltktest/Message.scala</a>):</p>
+<pre><code class="language-scala">Dialog.message(s<span class="s">&quot;Spelling check sucessful, ${1002} errors found with ${g(100 * (15 / 77.0))}% confidence&quot;</span>)
+
+Dialog.alert(<span class="s">&quot;Quantum fluctuations in the space-time continuum detected,\n&quot;</span> +
+  s<span class="s">&quot;you have ${g(10.0)} seconds to comply.\n\n&quot;</span> + <span class="c">/* ... */</span> <span class="s">&quot;&quot;</span>)
+
+printf(s<span class="s">&quot;fl_choice returned ${Dialog.choice(&quot;</span>Do you really want to continue?<span class="s">&quot;, &quot;</span>No<span class="s">&quot;, &quot;</span>Yes<span class="s">&quot;)}&quot;</span>)
+
+printf(s<span class="s">&quot;fl_choice returned ${Dialog.choice(&quot;</span>Choose one of the following:<span class="s">&quot;, &quot;</span>choice0<span class="s">&quot;, &quot;</span>choice1<span class="s">&quot;, &quot;</span>choice2<span class="s">&quot;)}&quot;</span>)
+
+<span class="k">var</span> r = Dialog.input(<span class="s">&quot;Please enter a string for &#x27;testing&#x27;:&quot;</span>, <span class="s">&quot;this is the default value&quot;</span>)
+printf(s<span class="s">&quot;fl_input returned \&quot;</span>${r.getOrElse(<span class="s">&quot;NULL&quot;</span>)}\<span class="s">&quot;&quot;</span>)
+
+r = Dialog.password(<span class="s">&quot;Enter somebody&#x27;s password:&quot;</span>, <span class="s">&quot;&quot;</span>)
+printf(s<span class="s">&quot;fl_password returned \&quot;</span>${r.getOrElse(<span class="s">&quot;NULL&quot;</span>)}\<span class="s">&quot;&quot;</span>)</code></pre>
+<p>(<code>g</code> and <code>printf</code> are small helpers in the example. The real <code>alert</code> text is longer.)</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Call</th><th>FLTK</th><th>Returns</th></tr></thead>
+<tbody>
+<tr><td><a href="api/core/Dialog.html#message"><code>Dialog.message(text)</code></a></td><td><code>fl_message</code></td><td><code>Unit</code></td></tr>
+<tr><td><a href="api/core/Dialog.html#alert"><code>Dialog.alert(text)</code></a></td><td><code>fl_alert</code></td><td><code>Unit</code></td></tr>
+<tr><td><a href="api/core/Dialog.html#choice"><code>Dialog.choice(text, b0, b1, b2 = &quot;&quot;)</code></a></td><td><code>fl_choice</code></td><td>the index of the button clicked</td></tr>
+<tr><td><a href="api/core/Dialog.html#choice2"><code>Dialog.choice2(...)</code></a></td><td><code>fl_choice_n</code></td><td><code>Some(index)</code>, or <code>None</code> if the dialog was closed</td></tr>
+<tr><td><a href="api/core/Dialog.html#input"><code>Dialog.input(text, default)</code></a></td><td><code>fl_input</code></td><td><code>Some(text)</code>, or <code>None</code> if cancelled</td></tr>
+<tr><td><a href="api/core/Dialog.html#password"><code>Dialog.password(text, default)</code></a></td><td><code>fl_password</code></td><td><code>Some(text)</code>, or <code>None</code> if cancelled</td></tr>
+</tbody></table></div>
+<p>Details that trip people up:</p>
+<ul>
+<li><strong>Button order.</strong> <code>choice</code>&#x27;s buttons are laid out <strong>right to left</strong>: <code>button0</code> is the rightmost.
+<code>button1</code> is the default, so Enter picks it. An empty <code>button2</code> isn&#x27;t shown.</li>
+<li><strong>Closing the dialog</strong> with Esc or the close button counts as button 0 for <code>choice</code>. Use <code>choice2</code> to
+tell the two apart.</li>
+<li><strong>No <code>%</code> escaping needed.</strong> FLTK formats dialog texts printf-style, but cfltk passes them through
+<code>&quot;%s&quot;</code>, so the text is shown as is
+(<a href="findings.html#25--in-dialog-messages-fltk-behaviour">Findings §2.5</a>).</li>
+<li><strong>Position.</strong> Without coordinates, dialogs open under the mouse (FLTK&#x27;s &quot;hotspot&quot;) or centered.
+<a href="api/core/Dialog.html#hotspot"><code>Dialog.hotspot</code></a> switches between the two. Every call also has an
+<code>(x, y, ...)</code> variant.</li>
+</ul>
+<p>The plain example confirms quitting like this
+(<a href="../../examples/plain/src/main/scala/Plain.scala">Plain.scala</a>):</p>
+<pre><code class="language-scala">quit.setCallback { _ =&gt;
+  <span class="k">if</span> Dialog.choice(<span class="s">&quot;Really quit?&quot;</span>, <span class="s">&quot;No&quot;</span>, <span class="s">&quot;Yes&quot;</span>) == 1 <span class="k">then</span> win.hide()
+}</code></pre>
+<h3 id="customising-the-dialogs"><a class="anchor" href="#customising-the-dialogs">Customising the dialogs</a></h3>
+<ul>
+<li><a href="api/core/Dialog.html#messageTitle"><code>messageTitle(t)</code></a> sets the title of the <em>next</em> dialog only.
+<a href="api/core/Dialog.html#messageTitleDefault"><code>messageTitleDefault(t)</code></a> sets it for all of them.</li>
+<li><a href="api/core/Dialog.html#setFont"><code>setFont(font, size)</code></a> sets the message text&#x27;s font.</li>
+<li><a href="api/core/Dialog.html#messageIcon"><code>messageIcon</code></a> is the icon box, and
+<a href="api/core/Dialog.html#messageIconLabel"><code>messageIconLabel</code></a> changes its text for the next dialog.</li>
+<li><code>yesLabel</code>, <code>noLabel</code>, <code>okLabel</code>, <code>cancelLabel</code> and <code>closeLabel</code> translate the standard buttons.</li>
+<li><a href="api/core/Dialog.html#beep"><code>Dialog.beep()</code></a> plays the system alert sound.</li>
+</ul>
+<h2 id="choosing-a-colour"><a class="anchor" href="#choosing-a-colour">Choosing a colour</a></h2>
+<p><a href="api/core/Dialog.html#colorChooser"><code>Dialog.colorChooser(title, mode, (r, g, b))</code></a> opens FLTK&#x27;s colour chooser.
+It returns <code>Some((r, g, b))</code>, or <code>None</code> if cancelled. <a href="api/core/Dialog.html#showColormap"><code>Dialog.showColormap(old)</code></a>
+shows the 256-colour palette. From FLTK&#x27;s <code>test/color_chooser.cxx</code>
+(<a href="../../examples/upstream/src/main/scala/fltktest/ColorChooser.scala">fltktest/ColorChooser.scala</a>):</p>
+<pre><code class="language-scala">c = Dialog.showColormap(c)
+<span class="c">// ...</span>
+Dialog.colorChooser(<span class="s">&quot;New color:&quot;</span>, ColorMode.Hsv, c.toRgb) <span class="k">match</span></code></pre>
+<h2 id="choosing-files"><a class="anchor" href="#choosing-files">Choosing files</a></h2>
+<p><a href="api/core/NativeFileChooser.html"><code>NativeFileChooser</code></a> uses the operating system&#x27;s dialog (an <code>NSOpenPanel</code> on
+macOS). It is <code>AutoCloseable</code>. Create it, set it up, call <code>show()</code> (a nested loop), read the result,
+and close it. From fltk-rs&#x27;s <code>editor</code>
+(<a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">private</span> <span class="k">def</span> nfcGetFile(mode: FileDialogType): Option[Path] =
+  <span class="k">val</span> nfc = NativeFileChooser(mode)
+  <span class="k">try</span>
+    <span class="k">if</span> mode == FileDialogType.BrowseSaveFile <span class="k">then</span> nfc.setOption(FileDialogOptions.SaveAsConfirm)
+    <span class="k">else</span> <span class="k">if</span> mode == FileDialogType.BrowseFile <span class="k">then</span>
+      nfc.setOption(FileDialogOptions.NoOptions)
+      nfc.filter = <span class="s">&quot;*.{txt,rs,toml}&quot;</span>
+    <span class="k">try</span>
+      nfc.show() <span class="k">match</span>
+        <span class="k">case</span> NativeFileChooser.Result.Picked =&gt;
+          nfc.filename.filter(_.nonEmpty) <span class="k">match</span>
+            <span class="k">case</span> None       =&gt; Dialog.alert(<span class="s">&quot;Please specify a file!&quot;</span>); None
+            <span class="k">case</span> Some(name) =&gt; Some(Paths.get(name))
+        <span class="k">case</span> NativeFileChooser.Result.Cancelled =&gt; None
+    <span class="k">catch</span> <span class="k">case</span> e: IllegalStateException =&gt; Console.err.println(e.getMessage); None
+  <span class="k">finally</span> nfc.close()</code></pre>
+<ul>
+<li><a href="api/enums.html#FileDialogType"><code>FileDialogType</code></a> selects what to pick: <code>BrowseFile</code>, <code>BrowseSaveFile</code>,
+directories, or several files.</li>
+<li><code>show()</code> returns <code>Picked</code> or <code>Cancelled</code>. It <strong>throws</strong> <code>IllegalStateException</code> with FLTK&#x27;s message
+if the dialog couldn&#x27;t be shown.</li>
+<li><a href="api/core/NativeFileChooser.html#filename"><code>filename</code></a> is the first picked path.
+<a href="api/core/NativeFileChooser.html#filenames"><code>filenames</code></a> holds all of them.</li>
+</ul>
+<p><a href="api/core/FileChooser.html"><code>FileChooser</code></a> is FLTK&#x27;s own chooser window, drawn by FLTK. Its <code>show()</code> returns at
+once; <a href="api/core/FileChooser.html#showAndWait"><code>showAndWait()</code></a> waits and returns the picked paths. FLTK keeps
+pointers to some of its strings (title, labels), so the class copies them and frees them in <code>close()</code>
+(<a href="findings.html#22-setters-that-keep-pointers-browsercolumn_widths-file_browserfilter-file_chooser-strings-fl_add_symbol-names-fltk-behaviour">Findings §2.2</a>).</p>
+<div class="admonition note"><p class="admonition-title">Note</p>
+<p>The examples in this repo never open real file dialogs during the smoke tests. Their self-tests
+check the dialog setup and answer modal dialogs from a timer. The safety rules for running examples
+on a real desktop forbid writing files outside a temporary directory.</p>
+</div>
+<h2 id="your-own-dialog-window"><a class="anchor" href="#your-own-dialog-window">Your own dialog window</a></h2>
+<p>A dialog is just a window. To make it modal, call <a href="api/core/WindowExt.html#makeModal"><code>makeModal(true)</code></a>, then run a
+nested event loop until it is hidden. fltk-rs&#x27;s <code>custom_popup</code> builds a popup menu this way, from a
+borderless modal window full of buttons. Each button stores its label and hides the window
+(<a href="../../examples/upstream/src/main/scala/rs/CustomPopup.scala">rs/CustomPopup.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">val</span> win: Window   = Window().withSize(120, choices.length * 25)
+<span class="k">private</span> <span class="k">val</span> pack  = Pack().sizeOfParent()
+<span class="c">// ...</span>
+win.border = false
+win.makeModal(true)
+win.end()
+<span class="c">// ... one button per choice: its callback sets `value` and calls win.hide() ...</span>
+
+<span class="k">def</span> popup(x: Int, y: Int): String =
+  win.show()
+  win.setPos(x, y)
+  win.redraw()
+  <span class="k">while</span> win.shown <span class="k">do</span> App.waitFor(1e6) <span class="c">// a nested event loop, like Rust&#x27;s app::wait()</span>
+  value</code></pre>
+<p><a href="api/core/App.html#waitFor"><code>App.waitFor(seconds)</code></a> runs one turn of the event loop and waits at most that long.
+<code>Window(w, h, title)</code> (three arguments) always creates a <strong>top-level</strong> window, even inside another
+window&#x27;s <code>begin()</code>/<code>end()</code>. A dialog created that way is never embedded by accident
+(<a href="findings.html#13-from-fltks-and-fltk-rss-own-documentation">Findings §13</a>).</p>
+<h2 id="in-the-fp-layer"><a class="anchor" href="#in-the-fp-layer">In the fp layer</a></h2>
+<p>Dialogs are cancelable <code>IO</code>s on <a href="api/effect/Gui.html"><code>Gui</code></a>. The demo asks before quitting
+(<a href="../../examples/demo/src/main/scala/Demo.scala">Demo.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">val</span> quitConfirmed: IO[Unit] =
+  ui.win.closeRequests
+    .evalFilter(_ =&gt; gui.choice(<span class="s">&quot;Quit the demo?&quot;</span>, <span class="s">&quot;No&quot;</span>, <span class="s">&quot;Yes&quot;</span>).map(_ == 1))
+    .head
+    .compile
+    .drain</code></pre>
+<p>While the dialog is open, the rest of the app (timers, rendering) keeps running.</p>
+
+<nav class="pager"><a class="prev" href="tutorial-menus.html" title="Menus">&larr; Menus</a><a class="next" href="tutorial-text-editor.html" title="A text editor">A text editor &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

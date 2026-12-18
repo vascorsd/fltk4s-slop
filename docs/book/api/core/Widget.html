@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widget - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Widget.html">Widget</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="widget"><a class="anchor" href="#widget"><code>Widget</code></a></h1>
+<p><strong>class</strong> <code>fltk.Widget</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Widget.scala"><code>Widget.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">abstract</span> <span class="k">class</span> Widget <span class="k">private</span>[fltk] (<span class="k">private</span>[fltk] <span class="k">val</span> ptr0: Raw, <span class="k">private</span>[fltk] <span class="k">val</span> ops: WidgetOps, created: Boolean)</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> Widget</code></pre>
+<p>A safe handle to a C++ FLTK widget: the Scala version of the Rust fltk
+crate&#x27;s <code>WidgetExt</code>. Synchronous and mutable like FLTK itself.</p>
+<p>Every call checks it runs on the GUI thread and that the C++ widget still
+exists, so mistakes are exceptions instead of crashes.</p>
+<p>Two kinds of handles:</p>
+<ul>
+<li>widgets created from Scala (<code>Button(...)</code>): cfltk&#x27;s <code>Widget_Derived&lt;T&gt;</code>
+objects. We get told when they are deleted (by anyone), and they
+support <code>handle</code>, <code>draw</code> and <code>resizeCallback</code> hooks.</li>
+<li>widgets FLTK created itself (a Scroll&#x27;s scrollbars, ...), reached through
+<code>parent</code>, <code>children</code>, <code>Widget.fromRaw</code>: tracked with FLTK&#x27;s
+<code>Fl_Widget_Tracker</code>; they don&#x27;t support those hooks (cfltk would treat
+the object as a type it isn&#x27;t).</li>
+</ul>
+<p>Ownership follows FLTK: a widget belongs to its parent group, and deleting
+a group deletes its children. A widget is added to the &quot;current group&quot; when
+created: groups and windows become current when created, until <code>end()</code>.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="isDerived"><a class="anchor" href="#isDerived"><code>isDerived</code></a></h3>
+<pre><code class="language-scala"><span class="k">val</span> isDerived: Boolean</code></pre>
+<p>False for widgets FLTK created itself (see the class comment).</p>
+<h3 id="isDeleted"><a class="anchor" href="#isDeleted"><code>isDeleted</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isDeleted: Boolean</code></pre>
+<p>True once the C++ widget is gone (or <code>delete</code> was called).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_Widget_Tracker_deleted"><code>Fl_Widget_Tracker_deleted</code></a> → C++ <code>Fl_Widget_Tracker::deleted</code> — cfltk: <code>self-&gt;deleted()</code></li>
+</ul>
+<h3 id="raw"><a class="anchor" href="#raw"><code>raw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> raw: Raw</code></pre>
+<p>The C++ pointer, for calling <code>fltk.sys</code> directly.</p>
+<h3 id="widgetPtr"><a class="anchor" href="#widgetPtr"><code>widgetPtr</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> widgetPtr: Ptr[Fl_Widget]</code></pre>
+<p>The C++ pointer typed as <code>Fl_Widget*</code>.</p>
+<h3 id="equals"><a class="anchor" href="#equals"><code>equals</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> equals(o: Any): Boolean</code></pre>
+<p>Same C++ widget (two handles to one widget are <code>==</code> too).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+</ul>
+<h3 id="hashCode"><a class="anchor" href="#hashCode"><code>hashCode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hashCode: Int</code></pre>
+<h3 id="toString"><a class="anchor" href="#toString"><code>toString</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> toString: String</code></pre>
+<h3 id="x"><a class="anchor" href="#x"><code>x</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> x: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code></li>
+</ul>
+<h3 id="y"><a class="anchor" href="#y"><code>y</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> y: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Widget_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code></li>
+</ul>
+<h3 id="width"><a class="anchor" href="#width"><code>width</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> width: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code></li>
+</ul>
+<h3 id="height"><a class="anchor" href="#height"><code>height</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> height: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code></li>
+</ul>
+<h3 id="w"><a class="anchor" href="#w"><code>w</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> w: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>width</code>)</em></li>
+</ul>
+<h3 id="h"><a class="anchor" href="#h"><code>h</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> h: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>height</code>)</em></li>
+</ul>
+<h3 id="resize"><a class="anchor" href="#resize"><code>resize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> resize(x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<p>Moves/resizes the widget (a group also moves/resizes its children).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code></li>
+</ul>
+<h3 id="widgetResize"><a class="anchor" href="#widgetResize"><code>widgetResize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> widgetResize(x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<p>Resizes only this widget, not a group&#x27;s children.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.widget_resize"><code>Fl_*_widget_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_widget_resize</code>) → C++ <code>T::widget_resize</code> — cfltk: <code>((T_Derived *)self)-&gt;widget_resize(x, y, width, height)</code></li>
+</ul>
+<h3 id="setPos"><a class="anchor" href="#setPos"><code>setPos</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setPos(x: Int, y: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+</ul>
+<h3 id="setSize"><a class="anchor" href="#setSize"><code>setSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setSize(w: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>x</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Widget_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code> <em>(via <code>y</code>)</em></li>
+</ul>
+<h3 id="withPos"><a class="anchor" href="#withPos"><code>withPos</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> withPos(x: Int, y: Int): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+</ul>
+<h3 id="withSize"><a class="anchor" href="#withSize"><code>withSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> withSize(width: Int, height: Int): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.widget_resize"><code>Fl_*_widget_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_widget_resize</code>) → C++ <code>T::widget_resize</code> — cfltk: <code>((T_Derived *)self)-&gt;widget_resize(x, y, width, height)</code> <em>(via <code>widgetResize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>x</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Widget_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code> <em>(via <code>y</code>)</em></li>
+</ul>
+<h3 id="withLabel"><a class="anchor" href="#withLabel"><code>withLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> withLabel(s: String): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_label"><code>Fl_*_set_label</code></a> (one per widget type, e.g. <code>Fl_Widget_set_label</code>) → C++ <code>T::copy_label</code> — cfltk: <code>self-&gt;copy_label(title)</code> <em>(via <code>label_=</code>)</em></li>
+</ul>
+<h3 id="withAlign"><a class="anchor" href="#withAlign"><code>withAlign</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> withAlign(a: Align): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_align"><code>Fl_*_set_align</code></a> (one per widget type, e.g. <code>Fl_Widget_set_align</code>) → C++ <code>T::align</code> — cfltk: <code>self-&gt;align(typ)</code> <em>(via <code>align_=</code>)</em></li>
+</ul>
+<h3 id="withType"><a class="anchor" href="#withType"><code>withType</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> withType(code: Int): this.<span class="k">type</span></code></pre>
+<p>Sets FLTK&#x27;s <code>type()</code> (widget-specific: ButtonType, FlexType, ...).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_type"><code>Fl_*_set_type</code></a> (one per widget type, e.g. <code>Fl_Widget_set_type</code>) → C++ <code>T::type</code> — cfltk: <code>self-&gt;type((decltype(self-&gt;type()))typ)</code> <em>(via <code>typeCode_=</code>)</em></li>
+</ul>
+<h3 id="belowOf"><a class="anchor" href="#belowOf"><code>belowOf</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> belowOf(o: Widget, padding: Int = 0): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+</ul>
+<h3 id="aboveOf"><a class="anchor" href="#aboveOf"><code>aboveOf</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> aboveOf(o: Widget, padding: Int = 0): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+</ul>
+<h3 id="rightOf"><a class="anchor" href="#rightOf"><code>rightOf</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rightOf(o: Widget, padding: Int = 0): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+</ul>
+<h3 id="leftOf"><a class="anchor" href="#leftOf"><code>leftOf</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> leftOf(o: Widget, padding: Int = 0): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+</ul>
+<h3 id="centerOf"><a class="anchor" href="#centerOf"><code>centerOf</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> centerOf(o: Widget): this.<span class="k">type</span></code></pre>
+<p>Centers on <code>o</code>. A window&#x27;s children use window coordinates, so a window
+counts as being at (0, 0).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.redraw"><code>Fl_*_redraw</code></a> (one per widget type, e.g. <code>Fl_Widget_redraw</code>) → C++ <code>T::redraw</code> — cfltk: <code>self-&gt;redraw()</code> <em>(via <code>redraw</code>)</em></li>
+</ul>
+<h3 id="centerX"><a class="anchor" href="#centerX"><code>centerX</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> centerX(o: Widget): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Widget_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code> <em>(via <code>y</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.redraw"><code>Fl_*_redraw</code></a> (one per widget type, e.g. <code>Fl_Widget_redraw</code>) → C++ <code>T::redraw</code> — cfltk: <code>self-&gt;redraw()</code> <em>(via <code>redraw</code>)</em></li>
+</ul>
+<h3 id="centerY"><a class="anchor" href="#centerY"><code>centerY</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> centerY(o: Widget): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>x</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.redraw"><code>Fl_*_redraw</code></a> (one per widget type, e.g. <code>Fl_Widget_redraw</code>) → C++ <code>T::redraw</code> — cfltk: <code>self-&gt;redraw()</code> <em>(via <code>redraw</code>)</em></li>
+</ul>
+<h3 id="centerOfParent"><a class="anchor" href="#centerOfParent"><code>centerOfParent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> centerOfParent(): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.parent"><code>Fl_*_parent</code></a> (one per widget type, e.g. <code>Fl_Widget_parent</code>) → C++ <code>T::parent</code> — cfltk: <code>(Fl_Group *)self-&gt;parent()</code> <em>(via <code>parent</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>centerOf</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.redraw"><code>Fl_*_redraw</code></a> (one per widget type, e.g. <code>Fl_Widget_redraw</code>) → C++ <code>T::redraw</code> — cfltk: <code>self-&gt;redraw()</code> <em>(via <code>centerOf</code>)</em></li>
+</ul>
+<h3 id="sizeOf"><a class="anchor" href="#sizeOf"><code>sizeOf</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> sizeOf(o: Widget): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>x</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Widget_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code> <em>(via <code>y</code>)</em></li>
+</ul>
+<h3 id="sizeOfParent"><a class="anchor" href="#sizeOfParent"><code>sizeOfParent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> sizeOfParent(): this.<span class="k">type</span></code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.parent"><code>Fl_*_parent</code></a> (one per widget type, e.g. <code>Fl_Widget_parent</code>) → C++ <code>T::parent</code> — cfltk: <code>(Fl_Group *)self-&gt;parent()</code> <em>(via <code>parent</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>sizeOf</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>sizeOf</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Widget_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code> <em>(via <code>sizeOf</code>)</em></li>
+</ul>
+<h3 id="label"><a class="anchor" href="#label"><code>label</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> label: String</code></pre>
+<p>The label. Setting it copies the string (FLTK&#x27;s <code>copy_label</code>).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.label"><code>Fl_*_label</code></a> (one per widget type, e.g. <code>Fl_Widget_label</code>) → C++ <code>T::label</code> — cfltk: <code>self-&gt;label()</code></li>
+</ul>
+<h3 id="label_-eq"><a class="anchor" href="#label_-eq"><code>label_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> label_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_label"><code>Fl_*_set_label</code></a> (one per widget type, e.g. <code>Fl_Widget_set_label</code>) → C++ <code>T::copy_label</code> — cfltk: <code>self-&gt;copy_label(title)</code></li>
+</ul>
+<h3 id="measureLabel"><a class="anchor" href="#measureLabel"><code>measureLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> measureLabel: (Int, Int)</code></pre>
+<p>Size the label needs, as (width, height).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.measure_label"><code>Fl_*_measure_label</code></a> (one per widget type, e.g. <code>Fl_Widget_measure_label</code>) → C++ <code>T::measure_label</code> — cfltk: <code>self-&gt;measure_label(*x, *y)</code></li>
+</ul>
+<h3 id="labelSize"><a class="anchor" href="#labelSize"><code>labelSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelSize: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.label_size"><code>Fl_*_label_size</code></a> (one per widget type, e.g. <code>Fl_Widget_label_size</code>) → C++ <code>T::labelsize</code> — cfltk: <code>self-&gt;labelsize()</code></li>
+</ul>
+<h3 id="labelSize_-eq"><a class="anchor" href="#labelSize_-eq"><code>labelSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelSize_=(px: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_label_size"><code>Fl_*_set_label_size</code></a> (one per widget type, e.g. <code>Fl_Widget_set_label_size</code>) → C++ <code>T::labelsize</code> — cfltk: <code>self-&gt;labelsize(sz)</code></li>
+</ul>
+<h3 id="labelColor"><a class="anchor" href="#labelColor"><code>labelColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.label_color"><code>Fl_*_label_color</code></a> (one per widget type, e.g. <code>Fl_Widget_label_color</code>) → C++ <code>T::labelcolor</code> — cfltk: <code>self-&gt;labelcolor()</code></li>
+</ul>
+<h3 id="labelColor_-eq"><a class="anchor" href="#labelColor_-eq"><code>labelColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_label_color"><code>Fl_*_set_label_color</code></a> (one per widget type, e.g. <code>Fl_Widget_set_label_color</code>) → C++ <code>T::labelcolor</code> — cfltk: <code>self-&gt;labelcolor(color)</code></li>
+</ul>
+<h3 id="labelFont"><a class="anchor" href="#labelFont"><code>labelFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelFont: Font</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.label_font"><code>Fl_*_label_font</code></a> (one per widget type, e.g. <code>Fl_Widget_label_font</code>) → C++ <code>T::labelfont</code> — cfltk: <code>self-&gt;labelfont()</code></li>
+</ul>
+<h3 id="labelFont_-eq"><a class="anchor" href="#labelFont_-eq"><code>labelFont_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelFont_=(f: Font): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_label_font"><code>Fl_*_set_label_font</code></a> (one per widget type, e.g. <code>Fl_Widget_set_label_font</code>) → C++ <code>T::labelfont</code> — cfltk: <code>self-&gt;labelfont(font)</code></li>
+</ul>
+<h3 id="labelType"><a class="anchor" href="#labelType"><code>labelType</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelType: LabelType</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.label_type"><code>Fl_*_label_type</code></a> (one per widget type, e.g. <code>Fl_Widget_label_type</code>) → C++ <code>T::labeltype</code> — cfltk: <code>self-&gt;labeltype()</code></li>
+</ul>
+<h3 id="labelType_-eq"><a class="anchor" href="#labelType_-eq"><code>labelType_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labelType_=(t: LabelType): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_label_type"><code>Fl_*_set_label_type</code></a> (one per widget type, e.g. <code>Fl_Widget_set_label_type</code>) → C++ <code>T::labeltype</code> — cfltk: <code>self-&gt;labeltype(static_cast&lt;Fl_Labeltype&gt;(typ))</code></li>
+</ul>
+<h3 id="redrawLabel"><a class="anchor" href="#redrawLabel"><code>redrawLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redrawLabel(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.redraw_label"><code>Fl_*_redraw_label</code></a> (one per widget type, e.g. <code>Fl_Widget_redraw_label</code>) → C++ <code>T::redraw_label</code> — cfltk: <code>self-&gt;redraw_label()</code></li>
+</ul>
+<h3 id="align"><a class="anchor" href="#align"><code>align</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> align: Align</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.align"><code>Fl_*_align</code></a> (one per widget type, e.g. <code>Fl_Widget_align</code>) → C++ <code>T::align</code> — cfltk: <code>self-&gt;align()</code></li>
+</ul>
+<h3 id="align_-eq"><a class="anchor" href="#align_-eq"><code>align_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> align_=(a: Align): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_align"><code>Fl_*_set_align</code></a> (one per widget type, e.g. <code>Fl_Widget_set_align</code>) → C++ <code>T::align</code> — cfltk: <code>self-&gt;align(typ)</code></li>
+</ul>
+<h3 id="box"><a class="anchor" href="#box"><code>box</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> box: BoxType</code></pre>
+<p>The box (background/border) style. FLTK&#x27;s <code>box()</code>, Rust&#x27;s <code>frame()</code>.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.box"><code>Fl_*_box</code></a> (one per widget type, e.g. <code>Fl_Widget_box</code>) → C++ <code>T::box</code> — cfltk: <code>self-&gt;box()</code></li>
+</ul>
+<h3 id="box_-eq"><a class="anchor" href="#box_-eq"><code>box_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> box_=(b: BoxType): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_box"><code>Fl_*_set_box</code></a> (one per widget type, e.g. <code>Fl_Widget_set_box</code>) → C++ <code>T::box</code> — cfltk: <code>self-&gt;box(static_cast&lt;Fl_Boxtype&gt;(typ))</code></li>
+</ul>
+<h3 id="color"><a class="anchor" href="#color"><code>color</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> color: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.color"><code>Fl_*_color</code></a> (one per widget type, e.g. <code>Fl_Widget_color</code>) → C++ <code>T::color</code> — cfltk: <code>self-&gt;color()</code></li>
+</ul>
+<h3 id="color_-eq"><a class="anchor" href="#color_-eq"><code>color_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> color_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_color"><code>Fl_*_set_color</code></a> (one per widget type, e.g. <code>Fl_Widget_set_color</code>) → C++ <code>T::color</code> — cfltk: <code>self-&gt;color(color)</code></li>
+</ul>
+<h3 id="selectionColor"><a class="anchor" href="#selectionColor"><code>selectionColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.selection_color"><code>Fl_*_selection_color</code></a> (one per widget type, e.g. <code>Fl_Widget_selection_color</code>) → C++ <code>T::selection_color</code> — cfltk: <code>self-&gt;selection_color()</code></li>
+</ul>
+<h3 id="selectionColor_-eq"><a class="anchor" href="#selectionColor_-eq"><code>selectionColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_selection_color"><code>Fl_*_set_selection_color</code></a> (one per widget type, e.g. <code>Fl_Widget_set_selection_color</code>) → C++ <code>T::selection_color</code> — cfltk: <code>self-&gt;selection_color(color)</code></li>
+</ul>
+<h3 id="tooltip"><a class="anchor" href="#tooltip"><code>tooltip</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tooltip: String</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.tooltip"><code>Fl_*_tooltip</code></a> (one per widget type, e.g. <code>Fl_Widget_tooltip</code>) → C++ <code>T::tooltip</code> — cfltk: <code>self-&gt;tooltip()</code></li>
+</ul>
+<h3 id="tooltip_-eq"><a class="anchor" href="#tooltip_-eq"><code>tooltip_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tooltip_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_tooltip"><code>Fl_*_set_tooltip</code></a> (one per widget type, e.g. <code>Fl_Widget_set_tooltip</code>) → C++ <code>T::copy_tooltip</code> — cfltk: <code>self-&gt;copy_tooltip(txt)</code></li>
+</ul>
+<h3 id="typeCode"><a class="anchor" href="#typeCode"><code>typeCode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> typeCode: Int</code></pre>
+<p>FLTK&#x27;s widget-specific <code>type()</code> value.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.get_type"><code>Fl_*_get_type</code></a> (one per widget type, e.g. <code>Fl_Widget_get_type</code>) → C++ <code>T::type</code> — cfltk: <code>self-&gt;type()</code></li>
+</ul>
+<h3 id="typeCode_-eq"><a class="anchor" href="#typeCode_-eq"><code>typeCode_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> typeCode_=(t: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_type"><code>Fl_*_set_type</code></a> (one per widget type, e.g. <code>Fl_Widget_set_type</code>) → C++ <code>T::type</code> — cfltk: <code>self-&gt;type((decltype(self-&gt;type()))typ)</code></li>
+</ul>
+<h3 id="image"><a class="anchor" href="#image"><code>image</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> image: Option[Image]</code></pre>
+<p>The image drawn with the label, if any (a copy owned by the widget).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.image"><code>Fl_*_image</code></a> (one per widget type, e.g. <code>Fl_Widget_image</code>) → C++ <code>T::image</code> — cfltk: <code>self-&gt;image()</code></li>
+</ul>
+<h3 id="image_-eq"><a class="anchor" href="#image_-eq"><code>image_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> image_=(img: Option[Image]): Unit</code></pre>
+<p>Sets the image drawn with the label. FLTK keeps its own copy, so <code>img</code>
+can be closed afterwards. <code>None</code> removes it.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_image"><code>Fl_*_set_image</code></a> (one per widget type, e.g. <code>Fl_Widget_set_image</code>) → C++ <code>T::bind_image</code>, <code>T::copy</code> — cfltk: <code>self-&gt;bind_image(image ? ((Fl_Image *)image)-&gt;copy() : nullptr)</code></li>
+</ul>
+<h3 id="setImageScaled"><a class="anchor" href="#setImageScaled"><code>setImageScaled</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setImageScaled(img: Image): Unit</code></pre>
+<p>Sets <code>img</code>, drawn at the widget&#x27;s size. The widget&#x27;s copy is scaled,
+not <code>img</code>. Scaling first would make cfltk&#x27;s copy resample the pixels
+down to the drawing size (<code>copy()</code> is <code>copy(w(), h())</code>), losing HiDPI
+detail.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_image"><code>Fl_*_set_image</code></a> (one per widget type, e.g. <code>Fl_Widget_set_image</code>) → C++ <code>T::bind_image</code>, <code>T::copy</code> — cfltk: <code>self-&gt;bind_image(image ? ((Fl_Image *)image)-&gt;copy() : nullptr)</code> <em>(via <code>image_=</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.image"><code>Fl_*_image</code></a> (one per widget type, e.g. <code>Fl_Widget_image</code>) → C++ <code>T::image</code> — cfltk: <code>self-&gt;image()</code> <em>(via <code>image</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+</ul>
+<h3 id="deimage"><a class="anchor" href="#deimage"><code>deimage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deimage: Option[Image]</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.deimage"><code>Fl_*_deimage</code></a> (one per widget type, e.g. <code>Fl_Widget_deimage</code>) → C++ <code>T::deimage</code> — cfltk: <code>self-&gt;deimage()</code></li>
+</ul>
+<h3 id="deimage_-eq"><a class="anchor" href="#deimage_-eq"><code>deimage_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deimage_=(img: Option[Image]): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_deimage"><code>Fl_*_set_deimage</code></a> (one per widget type, e.g. <code>Fl_Widget_set_deimage</code>) → C++ <code>T::bind_deimage</code>, <code>T::copy</code> — cfltk: <code>self-&gt;bind_deimage(image ? ((Fl_Image *)image)-&gt;copy() : nullptr)</code></li>
+</ul>
+<h3 id="show"><a class="anchor" href="#show"><code>show</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> show(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.show"><code>Fl_*_show</code></a> (one per widget type, e.g. <code>Fl_Widget_show</code>) → C++ <code>T::show</code> — cfltk: <code>self-&gt;show()</code></li>
+</ul>
+<h3 id="hide"><a class="anchor" href="#hide"><code>hide</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hide(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.hide"><code>Fl_*_hide</code></a> (one per widget type, e.g. <code>Fl_Widget_hide</code>) → C++ <code>T::hide</code> — cfltk: <code>self-&gt;hide()</code></li>
+</ul>
+<h3 id="visible"><a class="anchor" href="#visible"><code>visible</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> visible: Boolean</code></pre>
+<p>Visible itself (its parents may still be hidden, see <a href="Widget.html#visibleR"><code>visibleR</code></a>).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.visible"><code>Fl_*_visible</code></a> (one per widget type, e.g. <code>Fl_Widget_visible</code>) → C++ <code>T::visible</code> — cfltk: <code>((Fl_Widget *)self)-&gt;visible()</code></li>
+</ul>
+<h3 id="visibleR"><a class="anchor" href="#visibleR"><code>visibleR</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> visibleR: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.visible_r"><code>Fl_*_visible_r</code></a> (one per widget type, e.g. <code>Fl_Widget_visible_r</code>) → C++ <code>T::visible_r</code> — cfltk: <code>self-&gt;visible_r()</code></li>
+</ul>
+<h3 id="active"><a class="anchor" href="#active"><code>active</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> active: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.active"><code>Fl_*_active</code></a> (one per widget type, e.g. <code>Fl_Widget_active</code>) → C++ <code>T::active</code> — cfltk: <code>self-&gt;active()</code></li>
+</ul>
+<h3 id="activeR"><a class="anchor" href="#activeR"><code>activeR</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> activeR: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.active_r"><code>Fl_*_active_r</code></a> (one per widget type, e.g. <code>Fl_Widget_active_r</code>) → C++ <code>T::active_r</code> — cfltk: <code>self-&gt;active_r()</code></li>
+</ul>
+<h3 id="active_-eq"><a class="anchor" href="#active_-eq"><code>active_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> active_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.activate"><code>Fl_*_activate</code></a> (one per widget type, e.g. <code>Fl_Widget_activate</code>) → C++ <code>T::activate</code> — cfltk: <code>self-&gt;activate()</code></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.deactivate"><code>Fl_*_deactivate</code></a> (one per widget type, e.g. <code>Fl_Widget_deactivate</code>) → C++ <code>T::deactivate</code> — cfltk: <code>self-&gt;deactivate()</code></li>
+</ul>
+<h3 id="activate"><a class="anchor" href="#activate"><code>activate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> activate(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.activate"><code>Fl_*_activate</code></a> (one per widget type, e.g. <code>Fl_Widget_activate</code>) → C++ <code>T::activate</code> — cfltk: <code>self-&gt;activate()</code></li>
+</ul>
+<h3 id="deactivate"><a class="anchor" href="#deactivate"><code>deactivate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deactivate(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.deactivate"><code>Fl_*_deactivate</code></a> (one per widget type, e.g. <code>Fl_Widget_deactivate</code>) → C++ <code>T::deactivate</code> — cfltk: <code>self-&gt;deactivate()</code></li>
+</ul>
+<h3 id="changed"><a class="anchor" href="#changed"><code>changed</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> changed: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.changed"><code>Fl_*_changed</code></a> (one per widget type, e.g. <code>Fl_Widget_changed</code>) → C++ <code>T::changed</code> — cfltk: <code>self-&gt;changed()</code></li>
+</ul>
+<h3 id="setChanged"><a class="anchor" href="#setChanged"><code>setChanged</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setChanged(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_changed"><code>Fl_*_set_changed</code></a> (one per widget type, e.g. <code>Fl_Widget_set_changed</code>) → C++ <code>T::set_changed</code> — cfltk: <code>self-&gt;set_changed()</code></li>
+</ul>
+<h3 id="clearChanged"><a class="anchor" href="#clearChanged"><code>clearChanged</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearChanged(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.clear_changed"><code>Fl_*_clear_changed</code></a> (one per widget type, e.g. <code>Fl_Widget_clear_changed</code>) → C++ <code>T::clear_changed</code> — cfltk: <code>self-&gt;clear_changed()</code></li>
+</ul>
+<h3 id="redraw"><a class="anchor" href="#redraw"><code>redraw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redraw(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.redraw"><code>Fl_*_redraw</code></a> (one per widget type, e.g. <code>Fl_Widget_redraw</code>) → C++ <code>T::redraw</code> — cfltk: <code>self-&gt;redraw()</code></li>
+</ul>
+<h3 id="when"><a class="anchor" href="#when"><code>when</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> when: CallbackTrigger</code></pre>
+<p>When the callback runs (FLTK&#x27;s <code>when()</code>, Rust&#x27;s <code>trigger()</code>).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.when"><code>Fl_*_when</code></a> (one per widget type, e.g. <code>Fl_Widget_when</code>) → C++ <code>T::when</code> — cfltk: <code>self-&gt;when()</code></li>
+</ul>
+<h3 id="when_-eq"><a class="anchor" href="#when_-eq"><code>when_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> when_=(t: CallbackTrigger): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_when"><code>Fl_*_set_when</code></a> (one per widget type, e.g. <code>Fl_Widget_set_when</code>) → C++ <code>T::when</code> — cfltk: <code>self-&gt;when(val)</code></li>
+</ul>
+<h3 id="takesEvents"><a class="anchor" href="#takesEvents"><code>takesEvents</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> takesEvents: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.takes_events"><code>Fl_*_takes_events</code></a> (one per widget type, e.g. <code>Fl_Widget_takes_events</code>) → C++ <code>T::takesevents</code> — cfltk: <code>self-&gt;takesevents()</code></li>
+</ul>
+<h3 id="takeFocus"><a class="anchor" href="#takeFocus"><code>takeFocus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> takeFocus(): Boolean</code></pre>
+<p>Gives it the keyboard focus. False if it doesn&#x27;t take focus.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.take_focus"><code>Fl_*_take_focus</code></a> (one per widget type, e.g. <code>Fl_Widget_take_focus</code>) → C++ <code>T::take_focus</code> — cfltk: <code>((Fl_Widget *)self)-&gt;take_focus()</code></li>
+</ul>
+<h3 id="hasFocus"><a class="anchor" href="#hasFocus"><code>hasFocus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hasFocus: Boolean</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_focus"><code>Fl_focus</code></a> → C++ <code>Fl::focus</code> — cfltk: <code>return Fl::focus()</code></li>
+</ul>
+<h3 id="visibleFocus"><a class="anchor" href="#visibleFocus"><code>visibleFocus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> visibleFocus: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.has_visible_focus"><code>Fl_*_has_visible_focus</code></a> (one per widget type, e.g. <code>Fl_Widget_has_visible_focus</code>) → C++ <code>T::visible_focus</code> — cfltk: <code>self-&gt;visible_focus()</code></li>
+</ul>
+<h3 id="visibleFocus_-eq"><a class="anchor" href="#visibleFocus_-eq"><code>visibleFocus_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> visibleFocus_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.visible_focus"><code>Fl_*_visible_focus</code></a> (one per widget type, e.g. <code>Fl_Widget_visible_focus</code>) → C++ <code>T::visible_focus</code> — cfltk: <code>self-&gt;visible_focus(v)</code></li>
+</ul>
+<h3 id="damage"><a class="anchor" href="#damage"><code>damage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> damage: Damage</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.damage"><code>Fl_*_damage</code></a> (one per widget type, e.g. <code>Fl_Widget_damage</code>) → C++ <code>T::damage</code> — cfltk: <code>self-&gt;damage()</code></li>
+</ul>
+<h3 id="damage_-eq"><a class="anchor" href="#damage_-eq"><code>damage_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> damage_=(d: Damage): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_damage"><code>Fl_*_set_damage</code></a> (one per widget type, e.g. <code>Fl_Widget_set_damage</code>) → C++ <code>T::damage</code> — cfltk: <code>self-&gt;damage(flag)</code></li>
+</ul>
+<h3 id="setDamageArea"><a class="anchor" href="#setDamageArea"><code>setDamageArea</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDamageArea(d: Damage, x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_damage_area"><code>Fl_*_set_damage_area</code></a> (one per widget type, e.g. <code>Fl_Widget_set_damage_area</code>) → C++ <code>T::damage</code> — cfltk: <code>self-&gt;damage(flag, x, y, w, h)</code></li>
+</ul>
+<h3 id="clearDamage"><a class="anchor" href="#clearDamage"><code>clearDamage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearDamage(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.clear_damage"><code>Fl_*_clear_damage</code></a> (one per widget type, e.g. <code>Fl_Widget_clear_damage</code>) → C++ <code>T::clear_damage</code> — cfltk: <code>self-&gt;clear_damage()</code></li>
+</ul>
+<h3 id="inside"><a class="anchor" href="#inside"><code>inside</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> inside(o: Widget): Boolean</code></pre>
+<p>True if <code>o</code> is this widget or one of its descendants.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.inside"><code>Fl_*_inside</code></a> (one per widget type, e.g. <code>Fl_Widget_inside</code>) → C++ <code>T::inside</code> — cfltk: <code>self-&gt;inside((Fl_Widget *)wid)</code></li>
+</ul>
+<h3 id="parent"><a class="anchor" href="#parent"><code>parent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> parent: Option[GroupExt]</code></pre>
+<p>The parent group, if it&#x27;s one we can treat as a group. Some C++ groups
+aren&#x27;t (<code>Tree</code> holds item widgets but has no group API in cfltk, as
+in Rust): see <a href="Widget.html#parentWidget"><code>parentWidget</code></a>.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.parent"><code>Fl_*_parent</code></a> (one per widget type, e.g. <code>Fl_Widget_parent</code>) → C++ <code>T::parent</code> — cfltk: <code>(Fl_Group *)self-&gt;parent()</code></li>
+</ul>
+<h3 id="parentWidget"><a class="anchor" href="#parentWidget"><code>parentWidget</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> parentWidget: Option[Widget]</code></pre>
+<p>The C++ parent, whatever its type.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.parent"><code>Fl_*_parent</code></a> (one per widget type, e.g. <code>Fl_Widget_parent</code>) → C++ <code>T::parent</code> — cfltk: <code>(Fl_Group *)self-&gt;parent()</code></li>
+</ul>
+<h3 id="window"><a class="anchor" href="#window"><code>window</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> window: Option[WindowExt]</code></pre>
+<p>The window this widget is in (not itself).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.window"><code>Fl_*_window</code></a> (one per widget type, e.g. <code>Fl_Widget_window</code>) → C++ <code>T::window</code> — cfltk: <code>(void *)self-&gt;window()</code></li>
+</ul>
+<h3 id="topWindow"><a class="anchor" href="#topWindow"><code>topWindow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> topWindow: Option[WindowExt]</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.top_window"><code>Fl_*_top_window</code></a> (one per widget type, e.g. <code>Fl_Widget_top_window</code>) → C++ <code>T::top_window</code> — cfltk: <code>(void *)self-&gt;top_window()</code></li>
+</ul>
+<h3 id="isWindow"><a class="anchor" href="#isWindow"><code>isWindow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isWindow: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.as_window"><code>Fl_*_as_window</code></a> (one per widget type, e.g. <code>Fl_Widget_as_window</code>) → C++ <code>T::as_window</code> — cfltk: <code>self-&gt;as_window()</code></li>
+</ul>
+<h3 id="isGroup"><a class="anchor" href="#isGroup"><code>isGroup</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isGroup: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.as_group"><code>Fl_*_as_group</code></a> (one per widget type, e.g. <code>Fl_Widget_as_group</code>) → C++ <code>T::as_group</code> — cfltk: <code>self-&gt;as_group()</code></li>
+</ul>
+<h3 id="asWindow"><a class="anchor" href="#asWindow"><code>asWindow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> asWindow: Option[WindowExt]</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.as_window"><code>Fl_*_as_window</code></a> (one per widget type, e.g. <code>Fl_Widget_as_window</code>) → C++ <code>T::as_window</code> — cfltk: <code>self-&gt;as_window()</code></li>
+</ul>
+<h3 id="asGroup"><a class="anchor" href="#asGroup"><code>asGroup</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> asGroup: Option[GroupExt]</code></pre>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.as_group"><code>Fl_*_as_group</code></a> (one per widget type, e.g. <code>Fl_Widget_as_group</code>) → C++ <code>T::as_group</code> — cfltk: <code>self-&gt;as_group()</code></li>
+</ul>
+<h3 id="doCallback"><a class="anchor" href="#doCallback"><code>doCallback</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> doCallback(): Unit</code></pre>
+<p>Runs the callback as if the user did it (FLTK&#x27;s <code>do_callback</code>).</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.do_callback"><code>Fl_*_do_callback</code></a> (one per widget type, e.g. <code>Fl_Widget_do_callback</code>) → C++ <code>T::do_callback</code> — cfltk: <code>((Fl_Widget *)self)-&gt;do_callback()</code></li>
+</ul>
+<h3 id="clearHandle"><a class="anchor" href="#clearHandle"><code>clearHandle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearHandle(): Unit</code></pre>
+<p>Removes the <code>handle</code> hook: events go to the widget&#x27;s own handling only.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.handle"><code>Fl_*_handle</code></a> (one per widget type, e.g. <code>Fl_Widget_handle</code>) → C++ cfltk: <code>((T_Derived *)self)-&gt;ev_data_ = data; ((T_Derived *)self)-&gt;inner_handler = cb</code></li>
+</ul>
+<h3 id="handleEvent"><a class="anchor" href="#handleEvent"><code>handleEvent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> handleEvent(e: Event): Boolean</code></pre>
+<p>Sends <code>e</code> to the widget as if FLTK dispatched it.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.handle_event"><code>Fl_*_handle_event</code></a> (one per widget type, e.g. <code>Fl_Widget_handle_event</code>) → C++ <code>T::handle</code> — cfltk: <code>((T_Derived *)self)-&gt;handle(event)</code></li>
+</ul>
+<h3 id="superHandleFirst"><a class="anchor" href="#superHandleFirst"><code>superHandleFirst</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> superHandleFirst(on: Boolean): Unit</code></pre>
+<p>Whether FLTK&#x27;s own <code>handle</code> runs before (default) or after the <code>handle</code> hook.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.super_handle_first"><code>Fl_*_super_handle_first</code></a> (one per widget type, e.g. <code>Fl_Widget_super_handle_first</code>) → C++ cfltk: <code>((T_Derived *)self)-&gt;super_handle_first = flag</code></li>
+</ul>
+<h3 id="onDelete"><a class="anchor" href="#onDelete"><code>onDelete</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> onDelete(f: () =&gt; Unit): Unit</code></pre>
+<p>Runs when the C++ widget is deleted (directly, with its parent, or by
+FLTK). The widget can no longer be used at that point.</p>
+<h3 id="delete"><a class="anchor" href="#delete"><code>delete</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> delete(): Unit</code></pre>
+<p>Deletes the C++ widget and its children. Using it afterwards throws.
+Inside a callback FLTK deletes it once the callback returns (its rule
+for deleting widgets in callbacks), but this handle is dead right away.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.delete"><code>Fl_*_delete</code></a> (one per widget type, e.g. <code>Fl_Widget_delete</code>) → C++ cfltk: <code>delete ((T_Derived *)self)</code></li>
+<li><a href="../sys/fl.html#Fl_delete_widget"><code>Fl_delete_widget</code></a> → C++ <code>Fl::delete_widget</code> — cfltk: <code>Fl::delete_widget(w)</code></li>
+</ul>
+<h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
+<h3 id="fromRaw"><a class="anchor" href="#fromRaw"><code>fromRaw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fromRaw(r: Raw | Ptr[Byte] | Ptr[Fl_Widget]): Option[Widget]</code></pre>
+<p>The handle for a C++ widget pointer: the existing one, or a new handle of
+the right family for widgets FLTK created itself. None for null.</p>
+<h3 id="liveCount"><a class="anchor" href="#liveCount"><code>liveCount</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> liveCount: Int</code></pre>
+<p>Diagnostics: widgets created from Scala whose C++ object still exists.
+Goes back down when FLTK deletes them (directly, or with their parent).</p>
+<h2 id="extension-methods"><a class="anchor" href="#extension-methods">Extension methods</a></h2>
+<h3 id="emit"><a class="anchor" href="#emit"><code>emit</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> emit[T](s: Channel.Sender[T], msg: T): Unit</code></pre>
+<p>Makes the widget&#x27;s callback send <code>msg</code> (Rust&#x27;s <code>emit</code>).</p>
+<p><em>Extension: <code>extension [W &lt;: Widget](w: W)</code>, in AppExtras.scala.</em></p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+</ul>
+<h3 id="withId"><a class="anchor" href="#withId"><code>withId</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> withId(id: String): W</code></pre>
+<p>Gives the widget an id for <a href="AppExtras.html#widgetFromId"><code>AppExtras.widgetFromId</code></a> (Rust&#x27;s <code>with_id</code>).</p>
+<p><em>Extension: <code>extension [W &lt;: Widget](w: W)</code>, in AppExtras.scala.</em></p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+</ul>
+<h3 id="setCallback"><a class="anchor" href="#setCallback"><code>setCallback</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCallback(f: W =&gt; Unit): Unit</code></pre>
+<p>Sets the widget&#x27;s main action (button pressed, input edited, window
+close requested...). Runs on the GUI thread: keep it short, the UI is
+frozen while it runs. Replaces the previous one.</p>
+<p><em>Extension: <code>extension [W &lt;: Widget](w: W)</code>, in Widget.scala.</em></p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+</ul>
+<h3 id="handle"><a class="anchor" href="#handle"><code>handle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> handle(f: (W, Event) =&gt; Boolean): Unit</code></pre>
+<p>Sees every low-level event the widget gets, after the widget&#x27;s own
+handling (unless <code>superHandleFirst(false)</code>). Return true if you used it:
+FLTK only sends some events (drag, release, keys) to widgets that
+returned true for the event before (push, focus).</p>
+<p><em>Extension: <code>extension [W &lt;: Widget](w: W)</code>, in Widget.scala.</em></p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+</ul>
+<h3 id="draw"><a class="anchor" href="#draw"><code>draw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> draw(f: W =&gt; Unit, superDraw: Boolean = true, superFirst: Boolean = true): Unit</code></pre>
+<p>Custom drawing with <code>fltk.Draw</code>, after FLTK&#x27;s own drawing of the widget
+(or instead of it if <code>superDraw = false</code>).</p>
+<p><em>Extension: <code>extension [W &lt;: Widget](w: W)</code>, in Widget.scala.</em></p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+</ul>
+<h3 id="resizeCallback"><a class="anchor" href="#resizeCallback"><code>resizeCallback</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> resizeCallback(f: (W, Int, Int, Int, Int) =&gt; Unit): Unit</code></pre>
+<p>Runs after the widget is moved or resized.</p>
+<p><em>Extension: <code>extension [W &lt;: Widget](w: W)</code>, in Widget.scala.</em></p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>x</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Widget_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code> <em>(via <code>y</code>)</em></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="ValueTextLike.html" title="ValueTextLike">&larr; ValueTextLike</a><a class="next" href="WidgetCompanion.html" title="WidgetCompanion">WidgetCompanion &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

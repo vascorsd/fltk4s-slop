@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draw - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Draw.html">Draw</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="draw"><a class="anchor" href="#draw"><code>Draw</code></a></h1>
+<p><strong>object</strong> <code>fltk.Draw</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Draw.scala"><code>Draw.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">object</span> Draw</code></pre>
+<p>FLTK&#x27;s drawing functions (<code>fl_draw.H</code>, Rust&#x27;s <code>fltk::draw</code>).</p>
+<p>Only valid while FLTK is drawing: inside a <code>draw</code> hook (<code>widget.draw(w =&gt;
+...)</code>), or between <code>begin</code>/<code>end</code> of an offscreen or image surface. Outside
+of those there&#x27;s no graphics context and FLTK may crash. Coordinates are
+window-relative (a widget&#x27;s own area is <code>w.x, w.y, w.w, w.h</code>).</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="drawColor_-eq"><a class="anchor" href="#drawColor_-eq"><code>drawColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_color_int"><code>Fl_set_color_int</code></a> → C++ <code>fl_color</code> — cfltk: <code>fl_color(c)</code> <em>(via <code>setDrawColor</code>)</em></li>
+</ul>
+<h3 id="setDrawColor"><a class="anchor" href="#setDrawColor"><code>setDrawColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDrawColor(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_color_int"><code>Fl_set_color_int</code></a> → C++ <code>fl_color</code> — cfltk: <code>fl_color(c)</code></li>
+</ul>
+<h3 id="setDrawRgbColor"><a class="anchor" href="#setDrawRgbColor"><code>setDrawRgbColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDrawRgbColor(r: Int, g: Int, b: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_color_rgb"><code>Fl_set_color_rgb</code></a> → C++ <code>fl_color</code> — cfltk: <code>fl_color(r, g, b)</code></li>
+</ul>
+<h3 id="drawColor"><a class="anchor" href="#drawColor"><code>drawColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawColor: Color</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_get_color"><code>Fl_get_color</code></a> → C++ <code>fl_color</code> — cfltk: <code>return fl_color()</code></li>
+</ul>
+<h3 id="pushClip"><a class="anchor" href="#pushClip"><code>pushClip</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> pushClip(x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_push_clip"><code>Fl_push_clip</code></a> → C++ <code>fl_open_display</code>, <code>fl_push_clip</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_push_clip(x, y, w, h)</code></li>
+</ul>
+<h3 id="pushNoClip"><a class="anchor" href="#pushNoClip"><code>pushNoClip</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> pushNoClip(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_push_no_clip"><code>Fl_push_no_clip</code></a> → C++ <code>fl_open_display</code>, <code>fl_push_no_clip</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_push_no_clip()</code></li>
+</ul>
+<h3 id="popClip"><a class="anchor" href="#popClip"><code>popClip</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> popClip(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_pop_clip"><code>Fl_pop_clip</code></a> → C++ <code>fl_open_display</code>, <code>fl_pop_clip</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_pop_clip()</code></li>
+</ul>
+<h3 id="clipped"><a class="anchor" href="#clipped"><code>clipped</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clipped[A](x: Int, y: Int, w: Int, h: Int)(body: =&gt; A): A</code></pre>
+<p>Runs <code>body</code> with drawing clipped to the rectangle.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_push_clip"><code>Fl_push_clip</code></a> → C++ <code>fl_open_display</code>, <code>fl_push_clip</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_push_clip(x, y, w, h)</code> <em>(via <code>pushClip</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_pop_clip"><code>Fl_pop_clip</code></a> → C++ <code>fl_open_display</code>, <code>fl_pop_clip</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_pop_clip()</code> <em>(via <code>popClip</code>)</em></li>
+</ul>
+<h3 id="notClipped"><a class="anchor" href="#notClipped"><code>notClipped</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> notClipped(x: Int, y: Int, w: Int, h: Int): Int</code></pre>
+<p>0: fully clipped, 1: fully visible, 2: partly visible.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_not_clipped"><code>Fl_not_clipped</code></a> → C++ <code>fl_open_display</code>, <code>fl_not_clipped</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_not_clipped(x, y, w, h)</code></li>
+</ul>
+<h3 id="clipBox"><a class="anchor" href="#clipBox"><code>clipBox</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clipBox(x: Int, y: Int, w: Int, h: Int): ((Int, Int, Int, Int), Boolean)</code></pre>
+<p>The visible part of the rectangle (x, y, w, h), and whether it differs from it.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_clip_box"><code>Fl_clip_box</code></a> → C++ <code>fl_open_display</code>, <code>fl_clip_box</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_clip_box(x, y, w, h, *X, *Y, *W, *H)</code></li>
+</ul>
+<h3 id="restoreClip"><a class="anchor" href="#restoreClip"><code>restoreClip</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> restoreClip(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_restore_clip"><code>Fl_restore_clip</code></a> → C++ <code>fl_open_display</code>, <code>fl_restore_clip</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_restore_clip()</code></li>
+</ul>
+<h3 id="setLineStyle"><a class="anchor" href="#setLineStyle"><code>setLineStyle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setLineStyle(style: LineStyle, width: Int = 0, dashes: Seq[Int] = Nil): Unit</code></pre>
+<p>Line style and width (0 = thinnest). <code>dashes</code>: on/off lengths, at most 9 pairs.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_line_style"><code>Fl_line_style</code></a> → C++ <code>fl_line_style</code> — cfltk: <code>fl_line_style(style, width, dashes)</code></li>
+</ul>
+<h3 id="point"><a class="anchor" href="#point"><code>point</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> point(x: Int, y: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_point"><code>Fl_point</code></a> → C++ <code>fl_open_display</code>, <code>fl_point</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_point(x, y)</code></li>
+</ul>
+<h3 id="rect"><a class="anchor" href="#rect"><code>rect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rect(x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_rect"><code>Fl_rect</code></a> → C++ <code>fl_open_display</code>, <code>fl_rect</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_rect(x, y, w, h)</code></li>
+</ul>
+<h3 id="rectWithColor"><a class="anchor" href="#rectWithColor"><code>rectWithColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rectWithColor(x: Int, y: Int, w: Int, h: Int, c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_rect_with_color"><code>Fl_rect_with_color</code></a> → C++ <code>fl_open_display</code>, <code>fl_rect</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_rect(x, y, w, h, c)</code></li>
+</ul>
+<h3 id="focusRect"><a class="anchor" href="#focusRect"><code>focusRect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> focusRect(x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_focus_rect"><code>Fl_focus_rect</code></a> → C++ <code>fl_open_display</code>, <code>fl_focus_rect</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_focus_rect(x, y, w, h)</code></li>
+</ul>
+<h3 id="rectf"><a class="anchor" href="#rectf"><code>rectf</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rectf(x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_rectf"><code>Fl_rectf</code></a> → C++ <code>fl_open_display</code>, <code>fl_rectf</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_rectf(x, y, w, h)</code></li>
+</ul>
+<h3 id="rectfWithColor"><a class="anchor" href="#rectfWithColor"><code>rectfWithColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rectfWithColor(x: Int, y: Int, w: Int, h: Int, c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_rectf_with_color"><code>Fl_rectf_with_color</code></a> → C++ <code>fl_open_display</code>, <code>fl_rectf</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_rectf(x, y, w, h, c)</code></li>
+</ul>
+<h3 id="rectfWithRgb"><a class="anchor" href="#rectfWithRgb"><code>rectfWithRgb</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rectfWithRgb(x: Int, y: Int, w: Int, h: Int, r: Int, g: Int, b: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_rectf_with_rgb"><code>Fl_rectf_with_rgb</code></a> → C++ <code>fl_open_display</code>, <code>fl_rectf</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_rectf(x, y, w, h, r, g, b)</code></li>
+</ul>
+<h3 id="roundedRect"><a class="anchor" href="#roundedRect"><code>roundedRect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> roundedRect(x: Int, y: Int, w: Int, h: Int, radius: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_rounded_rect"><code>Fl_rounded_rect</code></a> → C++ <code>fl_rounded_rect</code> — cfltk: <code>fl_rounded_rect(x, y, w, h, r)</code></li>
+</ul>
+<h3 id="roundedRectf"><a class="anchor" href="#roundedRectf"><code>roundedRectf</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> roundedRectf(x: Int, y: Int, w: Int, h: Int, radius: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_rounded_rectf"><code>Fl_rounded_rectf</code></a> → C++ <code>fl_rounded_rectf</code> — cfltk: <code>fl_rounded_rectf(x, y, w, h, r)</code></li>
+</ul>
+<h3 id="line"><a class="anchor" href="#line"><code>line</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> line(x1: Int, y1: Int, x2: Int, y2: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_line"><code>Fl_line</code></a> → C++ <code>fl_open_display</code>, <code>fl_line</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_line(x, y, x1, y1)</code></li>
+</ul>
+<h3 id="obj-line"><a class="anchor" href="#obj-line"><code>line</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> line(x1: Int, y1: Int, x2: Int, y2: Int, x3: Int, y3: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_line2"><code>Fl_line2</code></a> → C++ <code>fl_open_display</code>, <code>fl_line</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_line(x, y, x1, y1, x2, y2)</code></li>
+</ul>
+<h3 id="loop"><a class="anchor" href="#loop"><code>loop</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> loop(x1: Int, y1: Int, x2: Int, y2: Int, x3: Int, y3: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_loop"><code>Fl_loop</code></a> → C++ <code>fl_open_display</code>, <code>fl_loop</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_loop(x, y, x1, y1, x2, y2)</code></li>
+</ul>
+<h3 id="obj-loop"><a class="anchor" href="#obj-loop"><code>loop</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> loop(x1: Int, y1: Int, x2: Int, y2: Int, x3: Int, y3: Int, x4: Int, y4: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_loop2"><code>Fl_loop2</code></a> → C++ <code>fl_open_display</code>, <code>fl_loop</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_loop(x, y, x1, y1, x2, y2, x3, y3)</code></li>
+</ul>
+<h3 id="polygon"><a class="anchor" href="#polygon"><code>polygon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> polygon(x1: Int, y1: Int, x2: Int, y2: Int, x3: Int, y3: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_polygon"><code>Fl_polygon</code></a> → C++ <code>fl_open_display</code>, <code>fl_polygon</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_polygon(x, y, x1, y1, x2, y2)</code></li>
+</ul>
+<h3 id="obj-polygon"><a class="anchor" href="#obj-polygon"><code>polygon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> polygon(x1: Int, y1: Int, x2: Int, y2: Int, x3: Int, y3: Int, x4: Int, y4: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_polygon2"><code>Fl_polygon2</code></a> → C++ <code>fl_open_display</code>, <code>fl_polygon</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_polygon(x, y, x1, y1, x2, y2, x3, y3)</code></li>
+</ul>
+<h3 id="xyline"><a class="anchor" href="#xyline"><code>xyline</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> xyline(x: Int, y: Int, x1: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_xyline"><code>Fl_xyline</code></a> → C++ <code>fl_open_display</code>, <code>fl_xyline</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_xyline(x, y, x1)</code></li>
+</ul>
+<h3 id="yxline"><a class="anchor" href="#yxline"><code>yxline</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> yxline(x: Int, y: Int, y1: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_yxline"><code>Fl_yxline</code></a> → C++ <code>fl_open_display</code>, <code>fl_yxline</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_yxline(x, y, y1)</code></li>
+</ul>
+<h3 id="arc"><a class="anchor" href="#arc"><code>arc</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> arc(x: Int, y: Int, w: Int, h: Int, a1: Double, a2: Double): Unit</code></pre>
+<p>Arc/ellipse outline inside the box, angles in degrees counter-clockwise from 3 o&#x27;clock.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_arc"><code>Fl_arc</code></a> → C++ <code>fl_open_display</code>, <code>fl_arc</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_arc(x, y, w, h, a1, a2)</code></li>
+</ul>
+<h3 id="pie"><a class="anchor" href="#pie"><code>pie</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> pie(x: Int, y: Int, w: Int, h: Int, a1: Double, a2: Double): Unit</code></pre>
+<p>Filled pie slice.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_pie"><code>Fl_pie</code></a> → C++ <code>fl_open_display</code>, <code>fl_pie</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_pie(x, y, w, h, a1, a2)</code></li>
+</ul>
+<h3 id="drawCircle"><a class="anchor" href="#drawCircle"><code>drawCircle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawCircle(x: Int, y: Int, diameter: Int, c: Color): Unit</code></pre>
+<p>A filled circle of diameter <code>diameter</code> at (x, y) top-left.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw_circle"><code>Fl_draw_circle</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw_circle</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw_circle(x, y, d, (Fl_Color)c)</code></li>
+</ul>
+<h3 id="drawCheck"><a class="anchor" href="#drawCheck"><code>drawCheck</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawCheck(x: Int, y: Int, w: Int, h: Int, c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw_check"><code>Fl_draw_check</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw_check</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw_check(Fl_Rect(x, y, w, h), (Fl_Color)col)</code></li>
+</ul>
+<h3 id="drawBox"><a class="anchor" href="#drawBox"><code>drawBox</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawBox(box: BoxType, x: Int, y: Int, w: Int, h: Int, c: Color): Unit</code></pre>
+<p>Draws a box type (as widgets do for their background).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw_box"><code>Fl_draw_box</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw_box</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw_box((Fl_Boxtype)box_type, x, y, w, h, c)</code></li>
+</ul>
+<h3 id="beginPoints"><a class="anchor" href="#beginPoints"><code>beginPoints</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> beginPoints(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_begin_points"><code>Fl_begin_points</code></a> → C++ <code>fl_open_display</code>, <code>fl_begin_points</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_begin_points()</code></li>
+</ul>
+<h3 id="beginLine"><a class="anchor" href="#beginLine"><code>beginLine</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> beginLine(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_begin_line"><code>Fl_begin_line</code></a> → C++ <code>fl_open_display</code>, <code>fl_begin_line</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_begin_line()</code></li>
+</ul>
+<h3 id="beginLoop"><a class="anchor" href="#beginLoop"><code>beginLoop</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> beginLoop(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_begin_loop"><code>Fl_begin_loop</code></a> → C++ <code>fl_open_display</code>, <code>fl_begin_loop</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_begin_loop()</code></li>
+</ul>
+<h3 id="beginPolygon"><a class="anchor" href="#beginPolygon"><code>beginPolygon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> beginPolygon(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_begin_polygon"><code>Fl_begin_polygon</code></a> → C++ <code>fl_open_display</code>, <code>fl_begin_polygon</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_begin_polygon()</code></li>
+</ul>
+<h3 id="beginComplexPolygon"><a class="anchor" href="#beginComplexPolygon"><code>beginComplexPolygon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> beginComplexPolygon(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_begin_complex_polygon"><code>Fl_begin_complex_polygon</code></a> → C++ <code>fl_open_display</code>, <code>fl_begin_complex_polygon</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_begin_complex_polygon()</code></li>
+</ul>
+<h3 id="vertex"><a class="anchor" href="#vertex"><code>vertex</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> vertex(x: Double, y: Double): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_vertex"><code>Fl_vertex</code></a> → C++ <code>fl_open_display</code>, <code>fl_vertex</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_vertex(x, y)</code></li>
+</ul>
+<h3 id="curve"><a class="anchor" href="#curve"><code>curve</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> curve(x0: Double, y0: Double, x1: Double, y1: Double, x2: Double, y2: Double, x3: Double, y3: Double): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_curve"><code>Fl_curve</code></a> → C++ <code>fl_open_display</code>, <code>fl_curve</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_curve(X0, Y0, X1, Y1, X2, Y2, X3, Y3)</code></li>
+</ul>
+<h3 id="arc2"><a class="anchor" href="#arc2"><code>arc2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> arc2(x: Double, y: Double, r: Double, start: Double, end: Double): Unit</code></pre>
+<p>Arc of a circle (for use between begin/end), angles in degrees.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_arc2"><code>Fl_arc2</code></a> → C++ <code>fl_open_display</code>, <code>fl_arc</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_arc(x, y, r, start, end)</code></li>
+</ul>
+<h3 id="circle"><a class="anchor" href="#circle"><code>circle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> circle(x: Double, y: Double, r: Double): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_circle"><code>Fl_circle</code></a> → C++ <code>fl_open_display</code>, <code>fl_circle</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_circle(x, y, r)</code></li>
+</ul>
+<h3 id="gap"><a class="anchor" href="#gap"><code>gap</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> gap(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_gap"><code>Fl_gap</code></a> → C++ <code>fl_open_display</code>, <code>fl_gap</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_gap()</code></li>
+</ul>
+<h3 id="endPoints"><a class="anchor" href="#endPoints"><code>endPoints</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> endPoints(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_end_points"><code>Fl_end_points</code></a> → C++ <code>fl_open_display</code>, <code>fl_end_points</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_end_points()</code></li>
+</ul>
+<h3 id="endLine"><a class="anchor" href="#endLine"><code>endLine</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> endLine(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_end_line"><code>Fl_end_line</code></a> → C++ <code>fl_open_display</code>, <code>fl_end_line</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_end_line()</code></li>
+</ul>
+<h3 id="endLoop"><a class="anchor" href="#endLoop"><code>endLoop</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> endLoop(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_end_loop"><code>Fl_end_loop</code></a> → C++ <code>fl_open_display</code>, <code>fl_end_loop</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_end_loop()</code></li>
+</ul>
+<h3 id="endPolygon"><a class="anchor" href="#endPolygon"><code>endPolygon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> endPolygon(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_end_polygon"><code>Fl_end_polygon</code></a> → C++ <code>fl_open_display</code>, <code>fl_end_polygon</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_end_polygon()</code></li>
+</ul>
+<h3 id="endComplexPolygon"><a class="anchor" href="#endComplexPolygon"><code>endComplexPolygon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> endComplexPolygon(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_end_complex_polygon"><code>Fl_end_complex_polygon</code></a> → C++ <code>fl_open_display</code>, <code>fl_end_complex_polygon</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_end_complex_polygon()</code></li>
+</ul>
+<h3 id="pushMatrix"><a class="anchor" href="#pushMatrix"><code>pushMatrix</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> pushMatrix(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_push_matrix"><code>Fl_push_matrix</code></a> → C++ <code>fl_open_display</code>, <code>fl_push_matrix</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_push_matrix()</code></li>
+</ul>
+<h3 id="popMatrix"><a class="anchor" href="#popMatrix"><code>popMatrix</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> popMatrix(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_pop_matrix"><code>Fl_pop_matrix</code></a> → C++ <code>fl_open_display</code>, <code>fl_pop_matrix</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_pop_matrix()</code></li>
+</ul>
+<h3 id="withMatrix"><a class="anchor" href="#withMatrix"><code>withMatrix</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> withMatrix[A](body: =&gt; A): A</code></pre>
+<p>Runs <code>body</code> with its own copy of the transformation matrix.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_push_matrix"><code>Fl_push_matrix</code></a> → C++ <code>fl_open_display</code>, <code>fl_push_matrix</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_push_matrix()</code> <em>(via <code>pushMatrix</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_pop_matrix"><code>Fl_pop_matrix</code></a> → C++ <code>fl_open_display</code>, <code>fl_pop_matrix</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_pop_matrix()</code> <em>(via <code>popMatrix</code>)</em></li>
+</ul>
+<h3 id="scale"><a class="anchor" href="#scale"><code>scale</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scale(x: Double, y: Double): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_scale"><code>Fl_scale</code></a> → C++ <code>fl_open_display</code>, <code>fl_scale</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_scale(x, y)</code></li>
+</ul>
+<h3 id="obj-scale"><a class="anchor" href="#obj-scale"><code>scale</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scale(f: Double): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_scale2"><code>Fl_scale2</code></a> → C++ <code>fl_open_display</code>, <code>fl_scale</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_scale(x)</code></li>
+</ul>
+<h3 id="translate"><a class="anchor" href="#translate"><code>translate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> translate(x: Double, y: Double): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_translate"><code>Fl_translate</code></a> → C++ <code>fl_open_display</code>, <code>fl_translate</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_translate(x, y)</code></li>
+</ul>
+<h3 id="rotate"><a class="anchor" href="#rotate"><code>rotate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rotate(degrees: Double): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_rotate"><code>Fl_rotate</code></a> → C++ <code>fl_open_display</code>, <code>fl_rotate</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_rotate(d)</code></li>
+</ul>
+<h3 id="multMatrix"><a class="anchor" href="#multMatrix"><code>multMatrix</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> multMatrix(a: Double, b: Double, c: Double, dd: Double, x: Double, y: Double): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_mult_matrix"><code>Fl_mult_matrix</code></a> → C++ <code>fl_open_display</code>, <code>fl_mult_matrix</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_mult_matrix(a, b, c, d, x, y)</code></li>
+</ul>
+<h3 id="transformX"><a class="anchor" href="#transformX"><code>transformX</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> transformX(x: Double, y: Double): Double</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_transform_x"><code>Fl_transform_x</code></a> → C++ <code>fl_open_display</code>, <code>fl_transform_x</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_transform_x(x, y)</code></li>
+</ul>
+<h3 id="transformY"><a class="anchor" href="#transformY"><code>transformY</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> transformY(x: Double, y: Double): Double</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_transform_y"><code>Fl_transform_y</code></a> → C++ <code>fl_open_display</code>, <code>fl_transform_y</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_transform_y(x, y)</code></li>
+</ul>
+<h3 id="transformDx"><a class="anchor" href="#transformDx"><code>transformDx</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> transformDx(x: Double, y: Double): Double</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_transform_dx"><code>Fl_transform_dx</code></a> → C++ <code>fl_open_display</code>, <code>fl_transform_dx</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_transform_dx(x, y)</code></li>
+</ul>
+<h3 id="transformDy"><a class="anchor" href="#transformDy"><code>transformDy</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> transformDy(x: Double, y: Double): Double</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_transform_dy"><code>Fl_transform_dy</code></a> → C++ <code>fl_open_display</code>, <code>fl_transform_dy</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_transform_dy(x, y)</code></li>
+</ul>
+<h3 id="transformedVertex"><a class="anchor" href="#transformedVertex"><code>transformedVertex</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> transformedVertex(x: Double, y: Double): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_transformed_vertex"><code>Fl_transformed_vertex</code></a> → C++ <code>fl_open_display</code>, <code>fl_transformed_vertex</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_transformed_vertex(xf, yf)</code></li>
+</ul>
+<h3 id="setFont"><a class="anchor" href="#setFont"><code>setFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFont(f: Font, size: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_draw_font"><code>Fl_set_draw_font</code></a> → C++ <code>fl_font</code> — cfltk: <code>fl_font(face, fsize)</code></li>
+</ul>
+<h3 id="font"><a class="anchor" href="#font"><code>font</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> font: Font</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_font"><code>Fl_font</code></a> → C++ <code>fl_font</code> — cfltk: <code>return fl_font()</code></li>
+</ul>
+<h3 id="size"><a class="anchor" href="#size"><code>size</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> size: Int</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_size"><code>Fl_size</code></a> → C++ <code>fl_size</code> — cfltk: <code>if (!fl_graphics_driver) return 0; return fl_size()</code></li>
+</ul>
+<h3 id="height"><a class="anchor" href="#height"><code>height</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> height: Int</code></pre>
+<p>Recommended line spacing for the current font.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_height"><code>Fl_height</code></a> → C++ <code>fl_height</code> — cfltk: <code>return fl_height()</code></li>
+</ul>
+<h3 id="descent"><a class="anchor" href="#descent"><code>descent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> descent: Int</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_descent"><code>Fl_descent</code></a> → C++ <code>fl_open_display</code>, <code>fl_descent</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_descent()</code></li>
+</ul>
+<h3 id="width"><a class="anchor" href="#width"><code>width</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> width(s: String): Double</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_width"><code>Fl_width</code></a> → C++ <code>fl_width</code> — cfltk: <code>return fl_width(txt)</code></li>
+</ul>
+<h3 id="charWidth"><a class="anchor" href="#charWidth"><code>charWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> charWidth(c: Int): Double</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_width3"><code>Fl_width3</code></a> → C++ <code>fl_width</code> — cfltk: <code>return fl_width(c)</code></li>
+</ul>
+<h3 id="textExtents"><a class="anchor" href="#textExtents"><code>textExtents</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textExtents(s: String): (Int, Int, Int, Int)</code></pre>
+<p>Exact ink box of the text: (dx, dy, w, h) relative to the drawing origin.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_text_extents"><code>Fl_text_extents</code></a> → C++ <code>fl_text_extents</code> — cfltk: <code>return fl_text_extents(txt, *dx, *dy, *w, *h)</code></li>
+</ul>
+<h3 id="measure"><a class="anchor" href="#measure"><code>measure</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> measure(s: String, wrapWidth: Int = 0, drawSymbols: Boolean = true): (Int, Int)</code></pre>
+<p>Size of the text as <code>drawText</code> would lay it out, wrapping at <code>wrapWidth</code> (0 = no wrap).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_measure"><code>Fl_measure</code></a> → C++ <code>fl_open_display</code>, <code>fl_measure</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_measure(str, *x, *y, draw_symbols)</code></li>
+</ul>
+<h3 id="drawText"><a class="anchor" href="#drawText"><code>drawText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawText(s: String, x: Int, y: Int): Unit</code></pre>
+<p>Text with its baseline starting at (x, y).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw"><code>Fl_draw</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw(str, x, y)</code></li>
+</ul>
+<h3 id="drawTextAngled"><a class="anchor" href="#drawTextAngled"><code>drawTextAngled</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawTextAngled(angle: Int, s: String, x: Int, y: Int): Unit</code></pre>
+<p>Rotated text (degrees counter-clockwise).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw2"><code>Fl_draw2</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw(angle, str, x, y)</code></li>
+</ul>
+<h3 id="drawTextBox"><a class="anchor" href="#drawTextBox"><code>drawTextBox</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawTextBox(s: String, x: Int, y: Int, w: Int, h: Int, align: Align, drawSymbols: Boolean = true): Unit</code></pre>
+<p>Text aligned inside a box, with <code>@</code> symbols and line breaks (like labels).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw5"><code>Fl_draw5</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw</code> — cfltk: 3-line body in <code>cfl_draw.cpp</code></li>
+</ul>
+<h3 id="drawRtl"><a class="anchor" href="#drawRtl"><code>drawRtl</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawRtl(s: String, x: Int, y: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_rtl_draw"><code>Fl_rtl_draw</code></a> → C++ <code>fl_open_display</code>, <code>fl_rtl_draw</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_rtl_draw(str, n, x, y)</code></li>
+</ul>
+<h3 id="frame"><a class="anchor" href="#frame"><code>frame</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> frame(s: String, x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<p>A box drawn with FLTK&#x27;s gray-ramp letters (see <code>fl_frame</code>), e.g. &quot;AAWWHHTT&quot;.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_frame"><code>Fl_frame</code></a> → C++ <code>fl_open_display</code>, <code>fl_frame</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_frame(s, x, y, w, h)</code></li>
+</ul>
+<h3 id="frame2"><a class="anchor" href="#frame2"><code>frame2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> frame2(s: String, x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_frame2"><code>Fl_frame2</code></a> → C++ <code>fl_open_display</code>, <code>fl_frame2</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_frame2(s, x, y, w, h)</code></li>
+</ul>
+<h3 id="drawImage"><a class="anchor" href="#drawImage"><code>drawImage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawImage(pixels: Array[Byte], x: Int, y: Int, w: Int, h: Int, depth: Int, lineBytes: Int = 0): Unit</code></pre>
+<p>Draws raw pixels: <code>depth</code> bytes per pixel (1 gray, 2 gray+alpha, 3 RGB, 4 RGBA),
+rows of <code>lineBytes</code> (0 = w * depth). The buffer is only read during the call.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw_image"><code>Fl_draw_image</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw_image</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw_image(buf, X, Y, W, H, D, L)</code></li>
+</ul>
+<h3 id="canDoAlphaBlending"><a class="anchor" href="#canDoAlphaBlending"><code>canDoAlphaBlending</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> canDoAlphaBlending: Boolean</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_can_do_alpha_blending"><code>Fl_can_do_alpha_blending</code></a> → C++ <code>fl_can_do_alpha_blending</code> — cfltk: <code>return fl_can_do_alpha_blending()</code></li>
+</ul>
+<h3 id="shortcutLabel"><a class="anchor" href="#shortcutLabel"><code>shortcutLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> shortcutLabel(s: Shortcut): String</code></pre>
+<p>The label FLTK shows for a shortcut, e.g. &quot;Ctrl+S&quot; / &quot;⌘S&quot;.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_shortcut_label"><code>Fl_shortcut_label</code></a> → C++ <code>fl_shortcut_label</code> — cfltk: <code>return fl_shortcut_label(shortcut)</code></li>
+</ul>
+<h3 id="overlayRect"><a class="anchor" href="#overlayRect"><code>overlayRect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> overlayRect(x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_overlay_rect"><code>Fl_overlay_rect</code></a> → C++ <code>fl_open_display</code>, <code>fl_overlay_rect</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); return fl_overlay_rect(x, y, w, h)</code></li>
+</ul>
+<h3 id="overlayClear"><a class="anchor" href="#overlayClear"><code>overlayClear</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> overlayClear(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_overlay_clear"><code>Fl_overlay_clear</code></a> → C++ <code>fl_open_display</code>, <code>fl_overlay_clear</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); return fl_overlay_clear()</code></li>
+</ul>
+<h3 id="showColormap"><a class="anchor" href="#showColormap"><code>showColormap</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showColormap(old: Color): Color</code></pre>
+<p>FLTK&#x27;s color picker over the colormap (modal).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_show_colormap"><code>Fl_show_colormap</code></a> <em>(blocking)</em> → C++ <code>fl_open_display</code>, <code>fl_show_colormap</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_show_colormap((Fl_Color)old_col)</code></li>
+</ul>
+<h3 id="setDrawHexColor"><a class="anchor" href="#setDrawHexColor"><code>setDrawHexColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDrawHexColor(hex: Int): Unit</code></pre>
+<p>Sets the color from 0xRRGGBB.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_color_rgb"><code>Fl_set_color_rgb</code></a> → C++ <code>fl_color</code> — cfltk: <code>fl_color(r, g, b)</code> <em>(via <code>setDrawRgbColor</code>)</em></li>
+</ul>
+<h3 id="obj-xyline"><a class="anchor" href="#obj-xyline"><code>xyline</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> xyline(x: Int, y: Int, x1: Int, y2: Int): Unit</code></pre>
+<p>Horizontal then vertical line: (x, y) to (x1, y), then to (x1, y2).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_xyline2"><code>Fl_xyline2</code></a> → C++ <code>fl_open_display</code>, <code>fl_xyline</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_xyline(x, y, x1, y2)</code></li>
+</ul>
+<h3 id="obj-xyline-2"><a class="anchor" href="#obj-xyline-2"><code>xyline</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> xyline(x: Int, y: Int, x1: Int, y2: Int, x3: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_xyline3"><code>Fl_xyline3</code></a> → C++ <code>fl_open_display</code>, <code>fl_xyline</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_xyline(x, y, x1, y2, x3)</code></li>
+</ul>
+<h3 id="obj-yxline"><a class="anchor" href="#obj-yxline"><code>yxline</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> yxline(x: Int, y: Int, y1: Int, x2: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_yxline2"><code>Fl_yxline2</code></a> → C++ <code>fl_open_display</code>, <code>fl_yxline</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_yxline(x, y, y1, x2)</code></li>
+</ul>
+<h3 id="obj-yxline-2"><a class="anchor" href="#obj-yxline-2"><code>yxline</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> yxline(x: Int, y: Int, y1: Int, x2: Int, y3: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_yxline3"><code>Fl_yxline3</code></a> → C++ <code>fl_open_display</code>, <code>fl_yxline</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_yxline(x, y, y1, x2, y3)</code></li>
+</ul>
+<h3 id="drawRbox"><a class="anchor" href="#drawRbox"><code>drawRbox</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawRbox(x: Int, y: Int, w: Int, h: Int, maxRadius: Int, fill: Boolean, c: Color): Unit</code></pre>
+<p>Rust&#x27;s <code>draw_rbox</code>: a rounded box (outline or filled) with corners of at
+most <code>maxRadius</code>, drawn as a polygon (so it follows transformations).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_get_color"><code>Fl_get_color</code></a> → C++ <code>fl_color</code> — cfltk: <code>return fl_color()</code> <em>(via <code>drawColor</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_set_color_int"><code>Fl_set_color_int</code></a> → C++ <code>fl_color</code> — cfltk: <code>fl_color(c)</code> <em>(via <code>setDrawColor</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_begin_polygon"><code>Fl_begin_polygon</code></a> → C++ <code>fl_open_display</code>, <code>fl_begin_polygon</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_begin_polygon()</code> <em>(via <code>beginPolygon</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_begin_loop"><code>Fl_begin_loop</code></a> → C++ <code>fl_open_display</code>, <code>fl_begin_loop</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_begin_loop()</code> <em>(via <code>beginLoop</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_vertex"><code>Fl_vertex</code></a> → C++ <code>fl_open_display</code>, <code>fl_vertex</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_vertex(x, y)</code> <em>(via <code>vertex</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_end_polygon"><code>Fl_end_polygon</code></a> → C++ <code>fl_open_display</code>, <code>fl_end_polygon</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_end_polygon()</code> <em>(via <code>endPolygon</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_end_loop"><code>Fl_end_loop</code></a> → C++ <code>fl_open_display</code>, <code>fl_end_loop</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_end_loop()</code> <em>(via <code>endLoop</code>)</em></li>
+</ul>
+<h3 id="clipRegion"><a class="anchor" href="#clipRegion"><code>clipRegion</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clipRegion: Option[Region]</code></pre>
+<p>The current clip region (platform specific), if any. Only valid while drawing.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_clip_region"><code>Fl_clip_region</code></a> → C++ <code>fl_open_display</code>, <code>fl_clip_region</code> — cfltk: <code>if (!fl_graphics_driver) return nullptr; fl_open_display(); return (void *)fl_clip_region()</code></li>
+</ul>
+<h3 id="clipRegion_-eq"><a class="anchor" href="#clipRegion_-eq"><code>clipRegion_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clipRegion_=(r: Option[Region]): Unit</code></pre>
+<p>Replaces the current clip region (<code>None</code>: no clipping).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_clip_region"><code>Fl_set_clip_region</code></a> → C++ <code>fl_open_display</code>, <code>fl_clip_region</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_clip_region((Fl_Region)r)</code> <em>(via <code>setClipRegion</code>)</em></li>
+</ul>
+<h3 id="setClipRegion"><a class="anchor" href="#setClipRegion"><code>setClipRegion</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setClipRegion(r: Option[Region]): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_clip_region"><code>Fl_set_clip_region</code></a> → C++ <code>fl_open_display</code>, <code>fl_clip_region</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_clip_region((Fl_Region)r)</code></li>
+</ul>
+<h3 id="drawTextN"><a class="anchor" href="#drawTextN"><code>drawTextN</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawTextN(s: String, n: Int, x: Int, y: Int): Unit</code></pre>
+<p>The first <code>n</code> bytes of <code>s</code>, as <code>drawText</code> would.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw3"><code>Fl_draw3</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw(str, n, x, y)</code></li>
+</ul>
+<h3 id="drawText2"><a class="anchor" href="#drawText2"><code>drawText2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawText2(s: String, x: Int, y: Int, w: Int, h: Int, align: Align): Unit</code></pre>
+<p>Text aligned in a box, without <code>@</code> symbols (cfltk&#x27;s <code>Fl_draw_text2</code>, Rust&#x27;s <code>draw_text2</code>).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw_text2"><code>Fl_draw_text2</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw(str, x, y, w, h, (Fl_Align)align, nullptr, 0)</code></li>
+</ul>
+<h3 id="width2"><a class="anchor" href="#width2"><code>width2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> width2(s: String, n: Int): Double</code></pre>
+<p>Width of the first <code>n</code> bytes of <code>s</code>.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_width2"><code>Fl_width2</code></a> → C++ <code>fl_width</code> — cfltk: <code>return fl_width(txt, n)</code></li>
+</ul>
+<h3 id="fontHeight"><a class="anchor" href="#fontHeight"><code>fontHeight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fontHeight(font: Font, size: Int): Int</code></pre>
+<p>Line height of <code>font</code> at <code>size</code> (FLTK&#x27;s <code>fl_height(font, size)</code>).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_height"><code>Fl_set_height</code></a> → C++ <code>fl_height</code> — cfltk: <code>return fl_height(font, size)</code></li>
+</ul>
+<h3 id="expandText"><a class="anchor" href="#expandText"><code>expandText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> expandText(text: String, maxWidth: Double = 0, wrap: Boolean = false, drawSymbols: Boolean = true): (String, String, Double)</code></pre>
+<p>FLTK&#x27;s <code>fl_expand_text</code>: lays out the first line of <code>text</code> the way
+labels are drawn (tabs expanded, <code>@@</code> and control characters handled),
+up to <code>maxWidth</code> pixels when <code>wrap</code> is true. Returns the line, the text
+left for the next lines, and the line&#x27;s width in the current font.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_expand_text"><code>Fl_expand_text</code></a> → C++ <code>fl_open_display</code>, <code>fl_expand_text</code> — cfltk: 3-line body in <code>cfl_draw.cpp</code></li>
+</ul>
+<h3 id="drawImageMono"><a class="anchor" href="#drawImageMono"><code>drawImageMono</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawImageMono(pixels: Array[Byte], x: Int, y: Int, w: Int, h: Int, depth: Int = 1, lineBytes: Int = 0): Unit</code></pre>
+<p>Like <a href="Draw.html#drawImage"><code>drawImage</code></a>, but only each pixel&#x27;s first byte is drawn, as gray.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw_image_mono"><code>Fl_draw_image_mono</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw_image_mono</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw_image_mono(buf, X, Y, W, H, D, L)</code></li>
+</ul>
+<h3 id="drawRgba"><a class="anchor" href="#drawRgba"><code>drawRgba</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawRgba(widget: Widget, pixels: Array[Byte]): Unit</code></pre>
+<p>Shows <code>pixels</code> (RGBA, <code>w * h * 4</code> bytes for the widget&#x27;s current size)
+as the widget&#x27;s content, scaled to it (Rust&#x27;s <code>draw_rgba</code>). Copied now:
+later changes to the array don&#x27;t show, see the <a href="PixelBuffer.html"><code>PixelBuffer</code></a> overload.
+This is the widget&#x27;s draw hook: it replaces any <code>widget.draw { ... }</code>.</p>
+<h3 id="drawRgb"><a class="anchor" href="#drawRgb"><code>drawRgb</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawRgb(widget: Widget, pixels: Array[Byte]): Unit</code></pre>
+<h3 id="obj-drawRgba"><a class="anchor" href="#obj-drawRgba"><code>drawRgba</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawRgba(widget: Widget, buf: PixelBuffer): Unit</code></pre>
+<p>Shows the live contents of <code>buf</code> (RGBA for the widget&#x27;s current size)
+as the widget&#x27;s content (Rust&#x27;s <code>draw_rgba_nocopy</code>, made safe: the hook
+keeps the buffer reachable and fails cleanly once it&#x27;s closed). Change
+the pixels, then <code>redraw()</code>.</p>
+<h3 id="obj-drawRgb"><a class="anchor" href="#obj-drawRgb"><code>drawRgb</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawRgb(widget: Widget, buf: PixelBuffer): Unit</code></pre>
+<h3 id="drawPixmap"><a class="anchor" href="#drawPixmap"><code>drawPixmap</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawPixmap(xpm: Seq[String], x: Int, y: Int, bg: Color = Color.Gray0): Boolean</code></pre>
+<p>Draws XPM lines (see <a href="Pixmap.html"><code>Pixmap</code></a>) at (x, y); <code>bg</code> replaces transparent
+pixels where FLTK can&#x27;t do transparency. False if FLTK can&#x27;t parse them.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_draw_pixmap"><code>Fl_draw_pixmap</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw_pixmap</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_draw_pixmap(data, x, y, bg)</code></li>
+</ul>
+<h3 id="measurePixmap"><a class="anchor" href="#measurePixmap"><code>measurePixmap</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> measurePixmap(xpm: Seq[String]): (Int, Int)</code></pre>
+<p>(width, height) of XPM lines.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_measure_pixmap2"><code>Fl_measure_pixmap2</code></a> → C++ <code>fl_open_display</code>, <code>fl_measure_pixmap</code> — cfltk: <code>if (!fl_graphics_driver) return 0; fl_open_display(); return fl_measure_pixmap(cdata, *w, *h)</code></li>
+</ul>
+<h3 id="readImage"><a class="anchor" href="#readImage"><code>readImage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> readImage(x: Int, y: Int, w: Int, h: Int, alpha: Int = 0): Option[Array[Byte]]</code></pre>
+<p>Reads back pixels of the current drawing target: a window, an
+<a href="Offscreen.html"><code>Offscreen</code></a> or an <a href="ImageSurface.html"><code>ImageSurface</code></a> (FLTK&#x27;s <code>fl_read_image</code>). Returns
+<code>w * h * 3</code> bytes of RGB, or RGBA with every alpha set to <code>alpha</code> when
+it isn&#x27;t 0; None if FLTK can&#x27;t.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_read_image"><code>Fl_read_image</code></a> → C++ <code>fl_open_display</code>, <code>fl_read_image</code> — cfltk: <code>if (!fl_graphics_driver) return nullptr; fl_open_display(); return fl_read_image(p, X, Y, W, H, alpha)</code></li>
+</ul>
+<h3 id="captureImage"><a class="anchor" href="#captureImage"><code>captureImage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> captureImage(x: Int, y: Int, w: Int, h: Int): Option[RgbImage]</code></pre>
+<p><a href="Draw.html#readImage"><code>readImage</code></a> as an owned RGB image.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_read_image"><code>Fl_read_image</code></a> → C++ <code>fl_open_display</code>, <code>fl_read_image</code> — cfltk: <code>if (!fl_graphics_driver) return nullptr; fl_open_display(); return fl_read_image(p, X, Y, W, H, alpha)</code> <em>(via <code>readImage</code>)</em></li>
+</ul>
+<h3 id="captureWindowPart"><a class="anchor" href="#captureWindowPart"><code>captureWindowPart</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> captureWindowPart(win: WindowExt, x: Int, y: Int, w: Int, h: Int): Option[RgbImage]</code></pre>
+<p>Part of a shown window, as an owned RGB image (Rust&#x27;s <code>capture_window_part</code>).</p>
+<p>Not via cfltk&#x27;s <code>Fl_capture_window_part</code>: it returns <code>tmp-&gt;data()</code>,
+which for an <code>Fl_RGB_Image</code> is the address of its array pointer rather
+than the pixels, and leaks the image. This makes the window current and
+reads it back.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_read_image"><code>Fl_read_image</code></a> → C++ <code>fl_open_display</code>, <code>fl_read_image</code> — cfltk: <code>if (!fl_graphics_driver) return nullptr; fl_open_display(); return fl_read_image(p, X, Y, W, H, alpha)</code> <em>(via <code>captureImage</code>)</em></li>
+</ul>
+<h3 id="captureWindow"><a class="anchor" href="#captureWindow"><code>captureWindow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> captureWindow(win: WindowExt): Option[RgbImage]</code></pre>
+<h3 id="captureOffscreen"><a class="anchor" href="#captureOffscreen"><code>captureOffscreen</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> captureOffscreen(offs: Offscreen, w: Int, h: Int): Option[RgbImage]</code></pre>
+<p>The top-left w x h pixels of an offscreen.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_read_image"><code>Fl_read_image</code></a> → C++ <code>fl_open_display</code>, <code>fl_read_image</code> — cfltk: <code>if (!fl_graphics_driver) return nullptr; fl_open_display(); return fl_read_image(p, X, Y, W, H, alpha)</code> <em>(via <code>captureImage</code>)</em></li>
+</ul>
+<h3 id="addSymbol"><a class="anchor" href="#addSymbol"><code>addSymbol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addSymbol(name: String, scalable: Boolean = true)(draw: Color =&gt; Unit): Boolean</code></pre>
+<p>Adds a symbol for labels, used as <code>@name</code> (FLTK&#x27;s <code>fl_add_symbol</code>).
+<code>draw</code> gets the label color and draws in the square -1..1 (with
+<code>vertex</code> &amp; co: FLTK has set the transformation to the label&#x27;s box).
+Re-adding a name replaces its drawing. <code>scalable</code>: whether the size
+modifiers of <code>@</code> labels apply. False when the symbol table is full.</p>
+<h3 id="setCursor"><a class="anchor" href="#setCursor"><code>setCursor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCursor(c: Cursor): Unit</code></pre>
+<p>Sets the mouse cursor of the current window (prefer <code>window.setCursor(...)</code>).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_cursor"><code>Fl_set_cursor</code></a> → C++ <code>fl_open_display</code>, <code>fl_cursor</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); return fl_cursor((Fl_Cursor)cursor)</code></li>
+</ul>
+<h3 id="setCursorWithColor"><a class="anchor" href="#setCursorWithColor"><code>setCursorWithColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCursorWithColor(c: Cursor, fg: Color, bg: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_cursor2"><code>Fl_set_cursor2</code></a> → C++ <code>fl_open_display</code>, <code>fl_cursor</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); return fl_cursor((Fl_Cursor)cursor, fg, bg)</code></li>
+</ul>
+<h3 id="setSpot"><a class="anchor" href="#setSpot"><code>setSpot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setSpot(font: Font, size: Int, x: Int, y: Int, w: Int, h: Int, win: Option[WindowExt] = None): Unit</code></pre>
+<p>Tells input methods where the text cursor is (FLTK&#x27;s <code>fl_set_spot</code>).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_spot"><code>Fl_set_spot</code></a> → C++ <code>fl_open_display</code>, <code>fl_set_spot</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_set_spot(font, size, X, Y, W, H, (Fl_Window *)win)</code></li>
+</ul>
+<h3 id="resetSpot"><a class="anchor" href="#resetSpot"><code>resetSpot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> resetSpot(): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_reset_spot"><code>Fl_reset_spot</code></a> → C++ <code>fl_open_display</code>, <code>fl_reset_spot</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_reset_spot()</code></li>
+</ul>
+<h3 id="setStatus"><a class="anchor" href="#setStatus"><code>setStatus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setStatus(x: Int, y: Int, w: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_set_status"><code>Fl_set_status</code></a> → C++ <code>fl_open_display</code>, <code>fl_set_status</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_set_status(X, Y, W, H)</code></li>
+</ul>
+<h3 id="overrideScale"><a class="anchor" href="#overrideScale"><code>overrideScale</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> overrideScale(): Float</code></pre>
+<p>Turns off FLTK&#x27;s GUI scaling for the drawing that follows (one unit =
+one pixel); returns the previous scale, for <a href="Draw.html#restoreScale"><code>restoreScale</code></a>.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_override_scale"><code>Fl_override_scale</code></a> → C++ <code>fl_override_scale</code> — cfltk: <code>return fl_override_scale()</code></li>
+</ul>
+<h3 id="restoreScale"><a class="anchor" href="#restoreScale"><code>restoreScale</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> restoreScale(s: Float): Unit</code></pre>
+<ul>
+<li><a href="../sys/draw.html#Fl_restore_scale"><code>Fl_restore_scale</code></a> → C++ <code>fl_restore_scale</code> — cfltk: <code>fl_restore_scale(s)</code></li>
+</ul>
+<h3 id="unscaled"><a class="anchor" href="#unscaled"><code>unscaled</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> unscaled[A](body: =&gt; A): A</code></pre>
+<p>Runs <code>body</code> with GUI scaling turned off.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_override_scale"><code>Fl_override_scale</code></a> → C++ <code>fl_override_scale</code> — cfltk: <code>return fl_override_scale()</code> <em>(via <code>overrideScale</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_restore_scale"><code>Fl_restore_scale</code></a> → C++ <code>fl_restore_scale</code> — cfltk: <code>fl_restore_scale(s)</code> <em>(via <code>restoreScale</code>)</em></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="DoubleWindow.html" title="DoubleWindow">&larr; DoubleWindow</a><a class="next" href="EventExtras.html" title="EventExtras">EventExtras &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

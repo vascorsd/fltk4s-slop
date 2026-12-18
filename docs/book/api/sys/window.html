@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fltk.sys.window - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a class="active" href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/sys/window.html">fltk.sys.window</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="fltksyswindow"><a class="anchor" href="#fltksyswindow"><code>fltk.sys.window</code></a></h1>
+<p>Generated from cfltk&#x27;s <code>cfltk/cfl_window.h</code> · source: <a href="../../../../modules/fltk-sys/src/main/scala/fltk/sys/window.scala"><code>window.scala</code></a> · 1097 functions</p>
+<h2 id="types-made-by-family-macros"><a class="anchor" href="#types-made-by-family-macros">Types made by family macros</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>cfltk type</th><th>Families</th></tr></thead>
+<tbody>
+<tr><td><code>Fl_Double_Window</code></td><td><a href="families.html#GROUP_DEFINE"><code>GROUP_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a>, <a href="families.html#WINDOW_DEFINE"><code>WINDOW_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Gl_Window</code></td><td><a href="families.html#GROUP_DEFINE"><code>GROUP_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a>, <a href="families.html#WINDOW_DEFINE"><code>WINDOW_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Glut_Window</code></td><td><a href="families.html#GROUP_DEFINE"><code>GROUP_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a>, <a href="families.html#WINDOW_DEFINE"><code>WINDOW_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Menu_Window</code></td><td><a href="families.html#GROUP_DEFINE"><code>GROUP_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a>, <a href="families.html#WINDOW_DEFINE"><code>WINDOW_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Overlay_Window</code></td><td><a href="families.html#GROUP_DEFINE"><code>GROUP_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a>, <a href="families.html#WINDOW_DEFINE"><code>WINDOW_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Single_Window</code></td><td><a href="families.html#GROUP_DEFINE"><code>GROUP_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a>, <a href="families.html#WINDOW_DEFINE"><code>WINDOW_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Window</code></td><td><a href="families.html#GROUP_DEFINE"><code>GROUP_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a>, <a href="families.html#WINDOW_DEFINE"><code>WINDOW_DEFINE</code></a></td></tr>
+</tbody></table></div>
+<h2 id="functions"><a class="anchor" href="#functions">Functions</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Scala signature</th><th>FLTK C++ (from cfltk&#x27;s body)</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Fl_Window_new_wh"></span><code>Fl_Window_new_wh</code></td><td><code>(width: CInt, height: CInt, title: CString): Ptr[Fl_Window]</code></td><td><code>new Fl_Window</code> — <code>new Fl_Window(width, height, title)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Window_find_by_handle"></span><code>Fl_Window_find_by_handle</code></td><td><code>(handle: Ptr[Byte]): Ptr[Fl_Window]</code></td><td><code>fl_find</code> — <code>fl_find((Window)handle)</code></td><td><a href="../core/Windows.html#fromRawHandle"><code>Windows.fromRawHandle</code></a></td></tr>
+<tr><td><span class="target" id="resolve_raw_handle"></span><code>resolve_raw_handle</code></td><td><code>(handle: Ptr[Byte]): Ptr[Byte]</code></td><td><em>not found in cfltk&#x27;s sources</em></td><td></td></tr>
+<tr><td><span class="target" id="Fl_display"></span><code>Fl_display</code></td><td><code>(): Ptr[Byte]</code></td><td><code>fl_wl_display</code>, <code>fl_x11_display</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_gc"></span><code>Fl_gc</code></td><td><code>(): Ptr[Byte]</code></td><td><code>fl_wl_gc</code>, <code>fl_x11_gc</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_cairo_gc"></span><code>Fl_cairo_gc</code></td><td><code>(): Ptr[Byte]</code></td><td><code>fl_wl_gc</code>, <code>fl_cairo_gc</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Window_show_with_args"></span><code>Fl_Window_show_with_args</code></td><td><code>(w: Ptr[Fl_Window], argc: CInt, argv: Ptr[CString]): Unit</code></td><td><code>w-&gt;show(argc, argv)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Window_set_raw_handle"></span><code>Fl_Window_set_raw_handle</code></td><td><code>(self: Ptr[Fl_Window], handle: Ptr[Byte]): Unit</code></td><td><code>return</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Window_allow_expand_outside_parent"></span><code>Fl_Window_allow_expand_outside_parent</code></td><td><code>(self: Ptr[Fl_Window]): Unit</code></td><td><code>Fl_Window::allow_expand_outside_parent</code> — <code>self-&gt;allow_expand_outside_parent()</code></td><td><a href="../core/PlainWindow.html#allowExpandOutsideParent"><code>PlainWindow.allowExpandOutsideParent</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Window_os_id"></span><code>Fl_Window_os_id</code></td><td><code>(self: Ptr[Fl_Window]): CSize</code></td><td><code>Fl_Window::os_id</code> — <code>(uintptr_t)self-&gt;os_id()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Double_Window_flush"></span><code>Fl_Double_Window_flush</code></td><td><code>(w: Ptr[Fl_Double_Window]): Unit</code></td><td><code>w-&gt;flush()</code></td><td><a href="../core/DoubleWindow.html#flush"><code>DoubleWindow.flush</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Overlay_Window_draw_overlay"></span><code>Fl_Overlay_Window_draw_overlay</code></td><td><code>(self: Ptr[Fl_Overlay_Window], cb: custom_draw_callback, data: Ptr[Byte]): Unit</code></td><td>2-line body</td><td></td></tr>
+<tr><td><span class="target" id="Fl_Overlay_Window_overlay_draw_data"></span><code>Fl_Overlay_Window_overlay_draw_data</code></td><td><code>(self: Ptr[Fl_Overlay_Window]): Ptr[Byte]</code></td><td><code>((Fl_Overlay_Window_Derived *)self)-&gt;overlay_draw_data_</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Overlay_Window_redraw_overlay"></span><code>Fl_Overlay_Window_redraw_overlay</code></td><td><code>(self: Ptr[Fl_Overlay_Window]): Unit</code></td><td><code>Fl_Overlay_Window::redraw_overlay</code> — <code>self-&gt;redraw_overlay()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Overlay_Window_can_do_overlay"></span><code>Fl_Overlay_Window_can_do_overlay</code></td><td><code>(self: Ptr[Fl_Overlay_Window]): CInt</code></td><td><code>Fl_Overlay_Window::can_do_overlay</code> — <code>self-&gt;can_do_overlay()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_gl_start"></span><code>Fl_gl_start</code></td><td><code>(): Unit</code></td><td><code>gl_start()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_gl_finish"></span><code>Fl_gl_finish</code></td><td><code>(): Unit</code></td><td><code>gl_finish()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_flush"></span><code>Fl_Gl_Window_flush</code></td><td><code>(self: Ptr[Fl_Gl_Window]): Unit</code></td><td><code>Fl_Gl_Window::flush</code> — <code>self-&gt;flush()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_valid"></span><code>Fl_Gl_Window_valid</code></td><td><code>(self: Ptr[Fl_Gl_Window]): CChar</code></td><td><code>Fl_Gl_Window::valid</code> — <code>self-&gt;valid()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_set_valid"></span><code>Fl_Gl_Window_set_valid</code></td><td><code>(self: Ptr[Fl_Gl_Window], v: CChar): Unit</code></td><td><code>Fl_Gl_Window::valid</code> — <code>self-&gt;valid(v)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_context_valid"></span><code>Fl_Gl_Window_context_valid</code></td><td><code>(self: Ptr[Fl_Gl_Window]): CChar</code></td><td><code>Fl_Gl_Window::context_valid</code> — <code>self-&gt;context_valid()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_set_context_valid"></span><code>Fl_Gl_Window_set_context_valid</code></td><td><code>(self: Ptr[Fl_Gl_Window], v: CChar): Unit</code></td><td><code>Fl_Gl_Window::context_valid</code> — <code>self-&gt;context_valid(v)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_can_do"></span><code>Fl_Gl_Window_can_do</code></td><td><code>(self: Ptr[Fl_Gl_Window]): CInt</code></td><td><code>Fl_Gl_Window::can_do</code> — <code>self-&gt;can_do()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_context"></span><code>Fl_Gl_Window_context</code></td><td><code>(self: Ptr[Fl_Gl_Window]): Ptr[Byte]</code></td><td><code>Fl_Gl_Window::context</code> — <code>self-&gt;context()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_set_context"></span><code>Fl_Gl_Window_set_context</code></td><td><code>(self: Ptr[Fl_Gl_Window], ctx: Ptr[Byte], destroy_flag: CInt): Unit</code></td><td><code>Fl_Gl_Window::context</code> — <code>self-&gt;context((GLContext)ctx, destroy_flag)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_swap_buffers"></span><code>Fl_Gl_Window_swap_buffers</code></td><td><code>(self: Ptr[Fl_Gl_Window]): Unit</code></td><td><code>Fl_Gl_Window::swap_buffers</code> — <code>self-&gt;swap_buffers()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_set_swap_interval"></span><code>Fl_Gl_Window_set_swap_interval</code></td><td><code>(self: Ptr[Fl_Gl_Window], frames: CInt): Unit</code></td><td><code>Fl_Gl_Window::swap_interval</code> — <code>self-&gt;swap_interval(frames)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_swap_interval"></span><code>Fl_Gl_Window_swap_interval</code></td><td><code>(self: Ptr[Fl_Gl_Window]): CInt</code></td><td><code>Fl_Gl_Window::swap_interval</code> — <code>self-&gt;swap_interval()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_ortho"></span><code>Fl_Gl_Window_ortho</code></td><td><code>(self: Ptr[Fl_Gl_Window]): Unit</code></td><td><code>Fl_Gl_Window::ortho</code> — <code>self-&gt;ortho()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_can_do_overlay"></span><code>Fl_Gl_Window_can_do_overlay</code></td><td><code>(self: Ptr[Fl_Gl_Window]): CInt</code></td><td><code>Fl_Gl_Window::can_do_overlay</code> — <code>self-&gt;can_do_overlay()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_redraw_overlay"></span><code>Fl_Gl_Window_redraw_overlay</code></td><td><code>(self: Ptr[Fl_Gl_Window]): Unit</code></td><td><code>Fl_Gl_Window::redraw_overlay</code> — <code>self-&gt;redraw_overlay()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_hide_overlay"></span><code>Fl_Gl_Window_hide_overlay</code></td><td><code>(self: Ptr[Fl_Gl_Window]): Unit</code></td><td><code>Fl_Gl_Window::hide_overlay</code> — <code>self-&gt;hide_overlay()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_make_overlay_current"></span><code>Fl_Gl_Window_make_overlay_current</code></td><td><code>(self: Ptr[Fl_Gl_Window]): Unit</code></td><td><code>Fl_Gl_Window::make_overlay_current</code> — <code>self-&gt;make_overlay_current()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_pixels_per_unit"></span><code>Fl_Gl_Window_pixels_per_unit</code></td><td><code>(self: Ptr[Fl_Gl_Window]): CFloat</code></td><td><code>Fl_Gl_Window::pixels_per_unit</code> — <code>self-&gt;pixels_per_unit()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_pixel_w"></span><code>Fl_Gl_Window_pixel_w</code></td><td><code>(self: Ptr[Fl_Gl_Window]): CInt</code></td><td><code>Fl_Gl_Window::pixel_w</code> — <code>self-&gt;pixel_w()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_pixel_h"></span><code>Fl_Gl_Window_pixel_h</code></td><td><code>(self: Ptr[Fl_Gl_Window]): CInt</code></td><td><code>Fl_Gl_Window::pixel_h</code> — <code>self-&gt;pixel_h()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_mode"></span><code>Fl_Gl_Window_mode</code></td><td><code>(self: Ptr[Fl_Gl_Window]): CInt</code></td><td><code>Fl_Gl_Window::mode</code> — <code>self-&gt;mode()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_set_mode"></span><code>Fl_Gl_Window_set_mode</code></td><td><code>(self: Ptr[Fl_Gl_Window], mode: CInt): Unit</code></td><td><code>Fl_Gl_Window::mode</code> — <code>self-&gt;mode(mode)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Gl_Window_get_proc_address"></span><code>Fl_Gl_Window_get_proc_address</code></td><td><code>(self: Ptr[Fl_Gl_Window], s: CString): Ptr[Byte]</code></td><td><code>(void *)glutGetProcAddress(s)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_flush"></span><code>Fl_Glut_Window_flush</code></td><td><code>(self: Ptr[Fl_Glut_Window]): Unit</code></td><td><code>Fl_Glut_Window::flush</code> — <code>self-&gt;flush()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_valid"></span><code>Fl_Glut_Window_valid</code></td><td><code>(self: Ptr[Fl_Glut_Window]): CChar</code></td><td><code>Fl_Glut_Window::valid</code> — <code>self-&gt;valid()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_set_valid"></span><code>Fl_Glut_Window_set_valid</code></td><td><code>(self: Ptr[Fl_Glut_Window], v: CChar): Unit</code></td><td><code>Fl_Glut_Window::valid</code> — <code>self-&gt;valid(v)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_context_valid"></span><code>Fl_Glut_Window_context_valid</code></td><td><code>(self: Ptr[Fl_Glut_Window]): CChar</code></td><td><code>Fl_Glut_Window::context_valid</code> — <code>self-&gt;context_valid()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_set_context_valid"></span><code>Fl_Glut_Window_set_context_valid</code></td><td><code>(self: Ptr[Fl_Glut_Window], v: CChar): Unit</code></td><td><code>Fl_Glut_Window::context_valid</code> — <code>self-&gt;context_valid(v)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_can_do"></span><code>Fl_Glut_Window_can_do</code></td><td><code>(self: Ptr[Fl_Glut_Window]): CInt</code></td><td><code>Fl_Glut_Window::can_do</code> — <code>self-&gt;can_do()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_context"></span><code>Fl_Glut_Window_context</code></td><td><code>(self: Ptr[Fl_Glut_Window]): Ptr[Byte]</code></td><td><code>Fl_Glut_Window::context</code> — <code>self-&gt;context()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_set_context"></span><code>Fl_Glut_Window_set_context</code></td><td><code>(self: Ptr[Fl_Glut_Window], ctx: Ptr[Byte], destroy_flag: CInt): Unit</code></td><td><code>Fl_Glut_Window::context</code> — <code>self-&gt;context((GLContext)ctx, destroy_flag)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_swap_buffers"></span><code>Fl_Glut_Window_swap_buffers</code></td><td><code>(self: Ptr[Fl_Glut_Window]): Unit</code></td><td><code>Fl_Glut_Window::swap_buffers</code> — <code>self-&gt;swap_buffers()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_set_swap_interval"></span><code>Fl_Glut_Window_set_swap_interval</code></td><td><code>(self: Ptr[Fl_Glut_Window], frames: CInt): Unit</code></td><td><code>Fl_Glut_Window::swap_interval</code> — <code>self-&gt;swap_interval(frames)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_swap_interval"></span><code>Fl_Glut_Window_swap_interval</code></td><td><code>(self: Ptr[Fl_Glut_Window]): CInt</code></td><td><code>Fl_Glut_Window::swap_interval</code> — <code>self-&gt;swap_interval()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_ortho"></span><code>Fl_Glut_Window_ortho</code></td><td><code>(self: Ptr[Fl_Glut_Window]): Unit</code></td><td><code>Fl_Glut_Window::ortho</code> — <code>self-&gt;ortho()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_can_do_overlay"></span><code>Fl_Glut_Window_can_do_overlay</code></td><td><code>(self: Ptr[Fl_Glut_Window]): CInt</code></td><td><code>Fl_Glut_Window::can_do_overlay</code> — <code>self-&gt;can_do_overlay()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_redraw_overlay"></span><code>Fl_Glut_Window_redraw_overlay</code></td><td><code>(self: Ptr[Fl_Glut_Window]): Unit</code></td><td><code>Fl_Glut_Window::redraw_overlay</code> — <code>self-&gt;redraw_overlay()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_hide_overlay"></span><code>Fl_Glut_Window_hide_overlay</code></td><td><code>(self: Ptr[Fl_Glut_Window]): Unit</code></td><td><code>Fl_Glut_Window::hide_overlay</code> — <code>self-&gt;hide_overlay()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_make_overlay_current"></span><code>Fl_Glut_Window_make_overlay_current</code></td><td><code>(self: Ptr[Fl_Glut_Window]): Unit</code></td><td><code>Fl_Glut_Window::make_overlay_current</code> — <code>self-&gt;make_overlay_current()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_pixels_per_unit"></span><code>Fl_Glut_Window_pixels_per_unit</code></td><td><code>(self: Ptr[Fl_Glut_Window]): CFloat</code></td><td><code>Fl_Glut_Window::pixels_per_unit</code> — <code>self-&gt;pixels_per_unit()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_pixel_w"></span><code>Fl_Glut_Window_pixel_w</code></td><td><code>(self: Ptr[Fl_Glut_Window]): CInt</code></td><td><code>Fl_Glut_Window::pixel_w</code> — <code>self-&gt;pixel_w()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_pixel_h"></span><code>Fl_Glut_Window_pixel_h</code></td><td><code>(self: Ptr[Fl_Glut_Window]): CInt</code></td><td><code>Fl_Glut_Window::pixel_h</code> — <code>self-&gt;pixel_h()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_mode"></span><code>Fl_Glut_Window_mode</code></td><td><code>(self: Ptr[Fl_Glut_Window]): CInt</code></td><td><code>Fl_Glut_Window::mode</code> — <code>self-&gt;mode()</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_set_mode"></span><code>Fl_Glut_Window_set_mode</code></td><td><code>(self: Ptr[Fl_Glut_Window], mode: CInt): Unit</code></td><td><code>Fl_Glut_Window::mode</code> — <code>self-&gt;mode(mode)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Glut_Window_get_proc_address"></span><code>Fl_Glut_Window_get_proc_address</code></td><td><code>(self: Ptr[Fl_Glut_Window], s: CString): Ptr[Byte]</code></td><td><code>(void *)glutGetProcAddress(s)</code></td><td></td></tr>
+</tbody></table></div>
+
+<nav class="pager"><a class="prev" href="widget.html" title="fltk.sys.widget">&larr; fltk.sys.widget</a><a class="next" href="../cfltk-index.html" title="cfltk function index">cfltk function index &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

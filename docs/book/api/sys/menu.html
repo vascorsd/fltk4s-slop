@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fltk.sys.menu - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a class="active" href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/sys/menu.html">fltk.sys.menu</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="fltksysmenu"><a class="anchor" href="#fltksysmenu"><code>fltk.sys.menu</code></a></h1>
+<p>Generated from cfltk&#x27;s <code>cfltk/cfl_menu.h</code> · source: <a href="../../../../modules/fltk-sys/src/main/scala/fltk/sys/menu.scala"><code>menu.scala</code></a> · 532 functions</p>
+<h2 id="types-made-by-family-macros"><a class="anchor" href="#types-made-by-family-macros">Types made by family macros</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>cfltk type</th><th>Families</th></tr></thead>
+<tbody>
+<tr><td><code>Fl_Choice</code></td><td><a href="families.html#MENU_DEFINE"><code>MENU_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Menu_Bar</code></td><td><a href="families.html#MENU_DEFINE"><code>MENU_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Menu_Button</code></td><td><a href="families.html#MENU_DEFINE"><code>MENU_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Sys_Menu_Bar</code></td><td><a href="families.html#MENU_DEFINE"><code>MENU_DEFINE</code></a>, <a href="families.html#WIDGET_DEFINE"><code>WIDGET_DEFINE</code></a></td></tr>
+</tbody></table></div>
+<h2 id="functions"><a class="anchor" href="#functions">Functions</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Scala signature</th><th>FLTK C++ (from cfltk&#x27;s body)</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Fl_Menu_Button_popup"></span><code>Fl_Menu_Button_popup</code> <em>(blocking)</em></td><td><code>(self: Ptr[Fl_Menu_Button]): Ptr[Fl_Menu_Item]</code></td><td><code>Fl_Menu_Button::popup</code> — <code>self-&gt;popup()</code></td><td><a href="../core/MenuButton.html#popup"><code>MenuButton.popup</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Sys_Menu_Bar_set_window_menu_style"></span><code>Fl_Sys_Menu_Bar_set_window_menu_style</code></td><td><code>(style: CInt): Unit</code></td><td><code>Fl_Sys_Menu_Bar::window_menu_style</code> — <code>Fl_Sys_Menu_Bar::window_menu_style( (Fl_Sys_Menu_Bar::window_menu_style_enum)style )</code></td><td><a href="../core/SysMenuBar.html#setWindowMenuStyle"><code>SysMenuBar.setWindowMenuStyle</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Sys_Menu_Bar_about"></span><code>Fl_Sys_Menu_Bar_about</code></td><td><code>(self: Ptr[Fl_Sys_Menu_Bar], cb: Fl_Callback, data: Ptr[Byte]): Unit</code></td><td><code>Fl_Sys_Menu_Bar::about</code> — <code>self-&gt;about(cb, data)</code></td><td><a href="../core/SysMenuBar.html#setAboutCallback"><code>SysMenuBar.setAboutCallback</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_new"></span><code>Fl_Menu_Item_new</code></td><td><code>(args: Ptr[CString], sz: CInt): Ptr[Fl_Menu_Item]</code></td><td>7-line body</td><td><a href="../core/MenuItem.html#apply"><code>MenuItem.apply</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_new2"></span><code>Fl_Menu_Item_new2</code></td><td><code>(args: Ptr[CString], shortcuts: Ptr[CInt], cb: Ptr[Fl_Callback], flags: Ptr[CInt], labeltype: Ptr[CInt], labelfont: Ptr[CInt], labelsize: Ptr[CInt], labelcolor: Ptr[CUnsignedInt], sz: CInt): Ptr[Fl_Menu_Item]</code></td><td>7-line body</td><td></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_delete"></span><code>Fl_Menu_Item_delete</code></td><td><code>(self: Ptr[Fl_Menu_Item]): Unit</code></td><td><code>delete[] self</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_popup"></span><code>Fl_Menu_Item_popup</code> <em>(blocking)</em></td><td><code>(self: Ptr[Fl_Menu_Item], x: CInt, y: CInt): Ptr[Fl_Menu_Item]</code></td><td><code>Fl_Menu_Item::popup</code> — <code>self-&gt;popup(x, y)</code></td><td><a href="../core/MenuItem.html#popup"><code>MenuItem.popup</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_pulldown"></span><code>Fl_Menu_Item_pulldown</code> <em>(blocking)</em></td><td><code>(self: Ptr[Fl_Menu_Item], X: CInt, Y: CInt, W: CInt, H: CInt, picked: Ptr[Fl_Menu_Item], arg6: Ptr[Byte], title: Ptr[Fl_Menu_Item], menubar: CInt): Ptr[Fl_Menu_Item]</code></td><td><code>Fl_Menu_Item::pulldown</code> — <code>self-&gt;pulldown( X, Y, W, H, picked, (const Fl_Menu_ *)menu, title, menubar )</code></td><td><a href="../core/MenuItem.html#pulldown"><code>MenuItem.pulldown</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_label"></span><code>Fl_Menu_Item_label</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): CString</code></td><td><code>Fl_Menu_Item::label</code> — <code>self-&gt;label()</code></td><td><a href="../core/MenuItem.html#label"><code>MenuItem.label</code></a>, <a href="../core/MenuItem.html#next"><code>MenuItem.next</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set_label"></span><code>Fl_Menu_Item_set_label</code></td><td><code>(arg0: Ptr[Fl_Menu_Item], a: CString): Unit</code></td><td><code>Fl_Menu_Item::label</code> — <code>self-&gt;label(a)</code></td><td><a href="../core/MenuItem.html#label_-eq"><code>MenuItem.label_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_label_type"></span><code>Fl_Menu_Item_label_type</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::labeltype</code> — <code>self-&gt;labeltype()</code></td><td><a href="../core/MenuItem.html#labelType"><code>MenuItem.labelType</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set_label_type"></span><code>Fl_Menu_Item_set_label_type</code></td><td><code>(arg0: Ptr[Fl_Menu_Item], a: CInt): Unit</code></td><td><code>Fl_Menu_Item::labeltype</code> — <code>self-&gt;labeltype(static_cast&lt;Fl_Labeltype&gt;(a))</code></td><td><a href="../core/MenuItem.html#labelType_-eq"><code>MenuItem.labelType_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_label_color"></span><code>Fl_Menu_Item_label_color</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): CUnsignedInt</code></td><td><code>Fl_Menu_Item::labelcolor</code> — <code>self-&gt;labelcolor()</code></td><td><a href="../core/MenuItem.html#labelColor"><code>MenuItem.labelColor</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set_label_color"></span><code>Fl_Menu_Item_set_label_color</code></td><td><code>(arg0: Ptr[Fl_Menu_Item], a: CUnsignedInt): Unit</code></td><td><code>Fl_Menu_Item::labelcolor</code> — <code>self-&gt;labelcolor(a)</code></td><td><a href="../core/MenuItem.html#labelColor_-eq"><code>MenuItem.labelColor_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_label_font"></span><code>Fl_Menu_Item_label_font</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::labelfont</code> — <code>self-&gt;labelfont()</code></td><td><a href="../core/MenuItem.html#labelFont"><code>MenuItem.labelFont</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set_label_font"></span><code>Fl_Menu_Item_set_label_font</code></td><td><code>(arg0: Ptr[Fl_Menu_Item], a: CInt): Unit</code></td><td><code>Fl_Menu_Item::labelfont</code> — <code>self-&gt;labelfont(a)</code></td><td><a href="../core/MenuItem.html#labelFont_-eq"><code>MenuItem.labelFont_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_label_size"></span><code>Fl_Menu_Item_label_size</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::labelsize</code> — <code>self-&gt;labelsize()</code></td><td><a href="../core/MenuItem.html#labelSize"><code>MenuItem.labelSize</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set_label_size"></span><code>Fl_Menu_Item_set_label_size</code></td><td><code>(arg0: Ptr[Fl_Menu_Item], a: CInt): Unit</code></td><td><code>Fl_Menu_Item::labelsize</code> — <code>self-&gt;labelsize(a)</code></td><td><a href="../core/MenuItem.html#labelSize_-eq"><code>MenuItem.labelSize_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_value"></span><code>Fl_Menu_Item_value</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::value</code> — <code>self-&gt;value()</code></td><td><a href="../core/MenuItem.html#value"><code>MenuItem.value</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set"></span><code>Fl_Menu_Item_set</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): Unit</code></td><td><code>Fl_Menu_Item::set</code> — <code>self-&gt;set()</code></td><td><a href="../core/MenuItem.html#set"><code>MenuItem.set</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_clear"></span><code>Fl_Menu_Item_clear</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): Unit</code></td><td><code>Fl_Menu_Item::clear</code> — <code>self-&gt;clear()</code></td><td><a href="../core/MenuItem.html#clear"><code>MenuItem.clear</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_visible"></span><code>Fl_Menu_Item_visible</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::visible</code> — <code>self-&gt;visible()</code></td><td><a href="../core/MenuItem.html#visible"><code>MenuItem.visible</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_show"></span><code>Fl_Menu_Item_show</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): Unit</code></td><td><code>Fl_Menu_Item::show</code> — <code>self-&gt;show()</code></td><td><a href="../core/MenuItem.html#show"><code>MenuItem.show</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_hide"></span><code>Fl_Menu_Item_hide</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): Unit</code></td><td><code>Fl_Menu_Item::hide</code> — <code>self-&gt;hide()</code></td><td><a href="../core/MenuItem.html#hide"><code>MenuItem.hide</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_active"></span><code>Fl_Menu_Item_active</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::active</code> — <code>self-&gt;active()</code></td><td><a href="../core/MenuItem.html#active"><code>MenuItem.active</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_activate"></span><code>Fl_Menu_Item_activate</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): Unit</code></td><td><code>Fl_Menu_Item::activate</code> — <code>self-&gt;activate()</code></td><td><a href="../core/MenuItem.html#activate"><code>MenuItem.activate</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_deactivate"></span><code>Fl_Menu_Item_deactivate</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): Unit</code></td><td><code>Fl_Menu_Item::deactivate</code> — <code>self-&gt;deactivate()</code></td><td><a href="../core/MenuItem.html#deactivate"><code>MenuItem.deactivate</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_submenu"></span><code>Fl_Menu_Item_submenu</code></td><td><code>(self: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::submenu</code> — <code>self-&gt;submenu()</code></td><td><a href="../core/MenuItem.html#isSubmenu"><code>MenuItem.isSubmenu</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_checkbox"></span><code>Fl_Menu_Item_checkbox</code></td><td><code>(self: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::checkbox</code> — <code>self-&gt;checkbox()</code></td><td><a href="../core/MenuItem.html#isCheckbox"><code>MenuItem.isCheckbox</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_radio"></span><code>Fl_Menu_Item_radio</code></td><td><code>(self: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::radio</code> — <code>self-&gt;radio()</code></td><td><a href="../core/MenuItem.html#isRadio"><code>MenuItem.isRadio</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_next"></span><code>Fl_Menu_Item_next</code></td><td><code>(self: Ptr[Fl_Menu_Item], idx: CInt): Ptr[Fl_Menu_Item]</code></td><td><code>Fl_Menu_Item::next</code> — <code>self-&gt;next(idx)</code></td><td><a href="../core/MenuItem.html#next"><code>MenuItem.next</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set_callback"></span><code>Fl_Menu_Item_set_callback</code></td><td><code>(self: Ptr[Fl_Menu_Item], c: Fl_Callback, p: Ptr[Byte]): Unit</code></td><td><code>Fl_Menu_Item::callback</code> — <code>self-&gt;callback(c, p)</code></td><td><a href="../core/MenuItem.html#setCallback"><code>MenuItem.setCallback</code></a>, <a href="../core/MenuItem.html#clearCallback"><code>MenuItem.clearCallback</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_do_callback"></span><code>Fl_Menu_Item_do_callback</code></td><td><code>(self: Ptr[Fl_Menu_Item], w: Ptr[Fl_Widget]): Unit</code></td><td><code>Fl_Menu_Item::callback</code>, <code>Fl_Menu_Item::find_index</code>, <code>Fl_Menu_Item::do_callback</code> — <code>if (self-&gt;callback() &amp;&amp; ((Fl_Menu_ *)w)-&gt;find_index(self) &gt;= 0) self-&gt;do_callback(w)</code></td><td><a href="../core/MenuItem.html#doCallback"><code>MenuItem.doCallback</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_user_data"></span><code>Fl_Menu_Item_user_data</code></td><td><code>(arg0: Ptr[Fl_Menu_Item]): Ptr[Byte]</code></td><td><code>Fl_Menu_Item::user_data</code> — <code>self-&gt;user_data()</code></td><td><a href="../core/MenuItem.html#setCallback"><code>MenuItem.setCallback</code></a>, <a href="../core/MenuItem.html#clearCallback"><code>MenuItem.clearCallback</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set_user_data"></span><code>Fl_Menu_Item_set_user_data</code></td><td><code>(arg0: Ptr[Fl_Menu_Item], data: Ptr[Byte]): Unit</code></td><td><code>Fl_Menu_Item::user_data</code> — <code>self-&gt;user_data(data)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_draw"></span><code>Fl_Menu_Item_draw</code></td><td><code>(self: Ptr[Fl_Menu_Item], x: CInt, y: CInt, w: CInt, h: CInt, m: Ptr[Byte], selected: CInt): Unit</code></td><td><code>Fl_Menu_Item::draw</code>, <code>fl_open_display</code> — <code>fl_open_display(); (self-&gt;draw(x, y, w, h, (const Fl_Menu_ *)m, selected))</code></td><td><a href="../core/MenuItem.html#draw"><code>MenuItem.draw</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_measure"></span><code>Fl_Menu_Item_measure</code></td><td><code>(self: Ptr[Fl_Menu_Item], hp: Ptr[CInt], m: Ptr[Byte]): CInt</code></td><td><code>Fl_Menu_Item::measure</code> — <code>self-&gt;measure(hp, (const Fl_Menu_ *)m)</code></td><td><a href="../core/MenuItem.html#measure"><code>MenuItem.measure</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_image"></span><code>Fl_Menu_Item_image</code></td><td><code>(self: Ptr[Fl_Menu_Item], image: Ptr[Byte]): Unit</code></td><td><code>Fl_Menu_Item::image</code> — <code>self-&gt;image((Fl_Image *)image)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_add_image"></span><code>Fl_Menu_Item_add_image</code></td><td><code>(self: Ptr[Fl_Menu_Item], image: Ptr[Byte], on_left: CInt): Unit</code></td><td><code>Fl_Menu_Item::copy</code>, <code>Fl_Menu_Item::label</code></td><td><a href="../core/MenuItem.html#addImage"><code>MenuItem.addImage</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_children"></span><code>Fl_Menu_Item_children</code></td><td><code>(self: Ptr[Fl_Menu_Item]): CInt</code></td><td><code>Fl_Menu_Item::submenu</code>, <code>Fl_Menu_Item::size</code></td><td><a href="../core/MenuItem.html#size"><code>MenuItem.size</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_at"></span><code>Fl_Menu_Item_at</code></td><td><code>(self: Ptr[Fl_Menu_Item], idx: CInt): Ptr[Fl_Menu_Item]</code></td><td><code>&amp;self[idx]</code></td><td><a href="../core/MenuItem.html#at"><code>MenuItem.at</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_add"></span><code>Fl_Menu_Item_add</code></td><td><code>(self: Ptr[Fl_Menu_Item], name: CString, shortcut: CInt, cb: Fl_Callback, data: Ptr[Byte], flag: CInt): CInt</code></td><td><code>Fl_Menu_Item::add</code> — <code>self-&gt;add(name, shortcut, cb, data, flag)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_insert"></span><code>Fl_Menu_Item_insert</code></td><td><code>(self: Ptr[Fl_Menu_Item], index: CInt, name: CString, shortcut: CInt, cb: Fl_Callback, data: Ptr[Byte], flag: CInt): CInt</code></td><td><code>Fl_Menu_Item::insert</code> — <code>self-&gt;insert(index, name, shortcut, cb, data, flag)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set_shortcut"></span><code>Fl_Menu_Item_set_shortcut</code></td><td><code>(self: Ptr[Fl_Menu_Item], shortcut: CInt): Unit</code></td><td><code>Fl_Menu_Item::shortcut</code> — <code>self-&gt;shortcut(shortcut)</code></td><td><a href="../core/MenuItem.html#setShortcut"><code>MenuItem.setShortcut</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Menu_Item_set_flag"></span><code>Fl_Menu_Item_set_flag</code></td><td><code>(self: Ptr[Fl_Menu_Item], flag: CInt): Unit</code></td><td><code>self-&gt;flags = flag</code></td><td><a href="../core/MenuExt.html#setMode"><code>MenuExt.setMode</code></a>, <a href="../core/MenuItem.html#setFlag"><code>MenuItem.setFlag</code></a></td></tr>
+<tr><td><span class="target" id="Fl_mac_set_about"></span><code>Fl_mac_set_about</code></td><td><code>(cb: Fl_Callback, user_data: Ptr[Byte], shortcut: CInt): Unit</code></td><td><code>fl_mac_set_about</code> — <code>#ifdef __APPLE__ (fl_mac_set_about(cb, user_data, shortcut)); #endif</code></td><td><a href="../core/MacAppMenu.html#setAboutCallback"><code>MacAppMenu.setAboutCallback</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_custom_application_menu_items"></span><code>Fl_Mac_App_Menu_custom_application_menu_items</code></td><td><code>(m: Ptr[Fl_Menu_Item]): Unit</code></td><td><code>Fl_Mac_App_Menu::custom_application_menu_items</code> — <code>#ifdef __APPLE__ Fl_Mac_App_Menu::custom_application_menu_items(m); #endif</code></td><td><a href="../core/MacAppMenu.html#customApplicationMenuItems"><code>MacAppMenu.customApplicationMenuItems</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_set_about"></span><code>Fl_Mac_App_Menu_set_about</code></td><td><code>(about: CString): Unit</code></td><td><code>#ifdef __APPLE__ (Fl_Mac_App_Menu::about = about); #endif</code></td><td><a href="../core/MacAppMenu.html#setAbout"><code>MacAppMenu.setAbout</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_set_print"></span><code>Fl_Mac_App_Menu_set_print</code></td><td><code>(print: CString): Unit</code></td><td><code>#ifdef __APPLE__ (Fl_Mac_App_Menu::print = print); #endif</code></td><td><a href="../core/MacAppMenu.html#setPrint"><code>MacAppMenu.setPrint</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_set_print_no_titlebar"></span><code>Fl_Mac_App_Menu_set_print_no_titlebar</code></td><td><code>(print_no_titlebar: CString): Unit</code></td><td><code>#ifdef __APPLE__ (Fl_Mac_App_Menu::print_no_titlebar = print_no_titlebar); #endif</code></td><td><a href="../core/MacAppMenu.html#setPrintNoTitlebar"><code>MacAppMenu.setPrintNoTitlebar</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_set_toggle_print_titlebar"></span><code>Fl_Mac_App_Menu_set_toggle_print_titlebar</code></td><td><code>(toggle_print_titlebar: CString): Unit</code></td><td><code>#ifdef __APPLE__ (Fl_Mac_App_Menu::toggle_print_titlebar = toggle_print_titlebar); #endif</code></td><td><a href="../core/MacAppMenu.html#setTogglePrintTitlebar"><code>MacAppMenu.setTogglePrintTitlebar</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_set_services"></span><code>Fl_Mac_App_Menu_set_services</code></td><td><code>(services: CString): Unit</code></td><td><code>#ifdef __APPLE__ (Fl_Mac_App_Menu::services = services); #endif</code></td><td><a href="../core/MacAppMenu.html#setServices"><code>MacAppMenu.setServices</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_set_hide"></span><code>Fl_Mac_App_Menu_set_hide</code></td><td><code>(hide: CString): Unit</code></td><td><code>#ifdef __APPLE__ (Fl_Mac_App_Menu::hide = hide); #endif</code></td><td><a href="../core/MacAppMenu.html#setHide"><code>MacAppMenu.setHide</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_set_hide_others"></span><code>Fl_Mac_App_Menu_set_hide_others</code></td><td><code>(hide_others: CString): Unit</code></td><td><code>#ifdef __APPLE__ (Fl_Mac_App_Menu::hide_others = hide_others); #endif</code></td><td><a href="../core/MacAppMenu.html#setHideOthers"><code>MacAppMenu.setHideOthers</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_set_show"></span><code>Fl_Mac_App_Menu_set_show</code></td><td><code>(show: CString): Unit</code></td><td><code>#ifdef __APPLE__ (Fl_Mac_App_Menu::show = show); #endif</code></td><td><a href="../core/MacAppMenu.html#setShow"><code>MacAppMenu.setShow</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Mac_App_Menu_set_quit"></span><code>Fl_Mac_App_Menu_set_quit</code></td><td><code>(quit: CString): Unit</code></td><td><code>#ifdef __APPLE__ (Fl_Mac_App_Menu::quit = quit); #endif</code></td><td><a href="../core/MacAppMenu.html#setQuit"><code>MacAppMenu.setQuit</code></a></td></tr>
+</tbody></table></div>
+
+<nav class="pager"><a class="prev" href="lock.html" title="fltk.sys.lock">&larr; fltk.sys.lock</a><a class="next" href="misc.html" title="fltk.sys.misc">fltk.sys.misc &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

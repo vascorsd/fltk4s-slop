@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callbacks and events - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="callbacks-and-events"><a class="anchor" href="#callbacks-and-events">Callbacks and events</a></h1>
+<p>FLTK gives a widget two ways to react to the user:</p>
+<ul>
+<li>its <strong>callback</strong>: one function per widget, run on the widget&#x27;s main action. That is a click for a
+button, an edit for an input, a pick for a menu, or a close request for a window.</li>
+<li>its <strong><code>handle</code></strong>: every low-level event the widget gets, such as mouse presses, drags, keys,
+focus and enter/leave.</li>
+</ul>
+<p>Most programs need only callbacks. <code>handle</code> is for custom widgets and special input.</p>
+<h2 id="callbacks"><a class="anchor" href="#callbacks">Callbacks</a></h2>
+<p><a href="api/core/Widget.html#setCallback"><code>setCallback</code></a> takes a function of the widget itself, typed as its exact
+class, so <code>_</code> in <code>button.setCallback(_ =&gt; ...)</code> is a <code>Button</code> and <code>i</code> below is a <code>FloatInput</code>. From
+fltk-rs&#x27;s <code>temp_converter</code>
+(<a href="../../examples/upstream/src/main/scala/rs/TempConverter.scala">rs/TempConverter.scala</a>):</p>
+<pre><code class="language-scala">inp1.value = 0.0.toString
+inp2.value = 32.0.toString
+inp1.when = CallbackTrigger.Changed
+inp2.when = CallbackTrigger.Changed
+
+<span class="k">def</span> parse(s: String) = <span class="k">if</span> s.isEmpty <span class="k">then</span> 0.0 <span class="k">else</span> s.toDoubleOption.getOrElse(0.0)
+inp1.setCallback(i =&gt; inp2.value = f<span class="s">&quot;${cToF(parse(i.value))}%.4f&quot;</span>)
+inp2.setCallback(i =&gt; inp1.value = f<span class="s">&quot;${fToC(parse(i.value))}%.4f&quot;</span>)</code></pre>
+<p>Some things to know:</p>
+<ul>
+<li><strong>A widget has one callback.</strong> Setting a new one replaces the old one. fltk-rs and FLTK work the
+same way.</li>
+<li><strong>Callbacks run on the GUI thread, between events.</strong> The UI is frozen while one runs, so keep it
+short, and send long work to another thread (see <a href="tutorial-timers-threads.html">Timers and threads</a>).
+Since everything runs on one thread, a plain <code>var</code> shared by callbacks is safe. The
+<a href="../../examples/plain/src/main/scala/Plain.scala">plain</a> example relies on that.</li>
+<li><strong>When the callback runs</strong> depends on <a href="api/core/Widget.html#when"><code>when</code></a>, a <a href="api/enums.html#CallbackTrigger"><code>CallbackTrigger</code></a>.
+By default an input calls back only when it loses focus or Enter is pressed. With
+<code>CallbackTrigger.Changed</code> it calls back on every keystroke, as above. <code>EnterKey</code>, <code>Release</code>
+and <code>NotChanged</code> are the other common values. They are FLTK&#x27;s <code>FL_WHEN_*</code> constants.</li>
+<li><strong><a href="api/core/Widget.html#doCallback"><code>doCallback()</code></a></strong> runs the callback as if the user had acted. Every
+example&#x27;s <code>selfTest</code> uses it to click buttons.</li>
+<li><strong>Exceptions</strong> thrown in a callback never cross into C. Every trampoline catches them and reports
+them to <code>App.onError</code>. The smoke tests fail when that happens.</li>
+</ul>
+<h3 id="what-triggered-it"><a class="anchor" href="#what-triggered-it">What triggered it?</a></h3>
+<p>Inside a callback, <a href="api/core/App.html#event"><code>App.event</code></a> is the event FLTK is handling. A window&#x27;s callback runs
+on the close button and on Escape. To react only to the close button, check for <code>Event.Close</code>
+(<a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>):</p>
+<pre><code class="language-scala">w.setCallback(_ =&gt; <span class="k">if</span> App.event == Event.Close <span class="k">then</span> quitCb())</code></pre>
+<h2 id="messages-instead-of-closures"><a class="anchor" href="#messages-instead-of-closures">Messages instead of closures</a></h2>
+<p>fltk-rs also has a message-passing style. A widget <em>emits</em> a value on a channel, and a loop in
+<code>main</code> receives it. From <a href="../../examples/upstream/src/main/scala/rs/Counter2.scala">rs/Counter2.scala</a>:</p>
+<pre><code class="language-scala"><span class="k">enum</span> Message:
+  <span class="k">case</span> Increment, Decrement
+
+<span class="k">val</span> (s, r) = App.channel[Message]()
+butInc.emit(s, Message.Increment)
+butDec.emit(s, Message.Decrement)
+
+<span class="k">while</span> App.waitEvent() <span class="k">do</span>
+  <span class="k">val</span> label = frame.label.toInt
+  r.recv().foreach {
+    <span class="k">case</span> Message.Increment =&gt; frame.label = (label + 1).toString
+    <span class="k">case</span> Message.Decrement =&gt; frame.label = (label - 1).toString
+  }</code></pre>
+<ul>
+<li><code>emit</code> (an extension method on every widget) sets the callback to <code>s.send(msg)</code>.</li>
+<li><a href="api/core/App.html#channel"><code>App.channel</code></a> returns a thread-safe <code>(Sender, Receiver)</code> pair. Senders can be
+used from any thread.</li>
+<li><a href="api/core/App.html#waitEvent"><code>App.waitEvent()</code></a> is one turn of the event loop (Rust&#x27;s <code>app.wait()</code>). It
+returns false once no window is shown. <code>wait</code> would clash with <code>Object.wait</code>, hence the name.</li>
+<li><code>r.recv()</code> returns an <code>Option</code> and doesn&#x27;t block.</li>
+</ul>
+<p>This style keeps all the logic in one place, and it is how worker threads talk to the GUI.
+<a href="tutorial-timers-threads.html">Timers and threads</a> picks it up again.</p>
+<h2 id="low-level-events-handle"><a class="anchor" href="#low-level-events-handle">Low-level events: <code>handle</code></a></h2>
+<p><a href="api/core/Widget.html#handle"><code>handle</code></a> installs a function <code>(widget, event) =&gt; Boolean</code>. It sees every event the
+widget receives. Return <code>true</code> if you used the event. From fltk-rs&#x27;s <code>pong</code>
+(<a href="../../examples/upstream/src/main/scala/rs/Pong.scala">rs/Pong.scala</a>):</p>
+<pre><code class="language-scala">wind.handle { (_, ev) =&gt;
+  ev <span class="k">match</span>
+    <span class="k">case</span> Event.Focus =&gt; true <span class="c">// to get KeyDown events</span>
+    <span class="k">case</span> Event.KeyDown =&gt;
+      App.eventKey <span class="k">match</span>
+        <span class="k">case</span> Key.Left | `KeyA`  =&gt; paddlePos -= 30; true
+        <span class="k">case</span> Key.Right | `KeyD` =&gt; paddlePos += 30; true
+        <span class="k">case</span> _                  =&gt; false
+    <span class="k">case</span> Event.Move =&gt;
+      paddlePos = App.eventX - 80 <span class="c">// mouse x relative to the paddle&#x27;s centre</span>
+      true
+    <span class="k">case</span> _ =&gt; false
+}</code></pre>
+<p><code>KeyA</code> and <code>KeyD</code> are <code>Key.fromChar(&#x27;a&#x27;)</code> and <code>Key.fromChar(&#x27;d&#x27;)</code>. The return value matters.
+<strong>FLTK only sends some events to widgets that accepted an earlier one</strong>:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>To receive</th><th>First return <code>true</code> for</th></tr></thead>
+<tbody>
+<tr><td><code>Event.Drag</code>, <code>Event.Released</code></td><td><code>Event.Push</code></td></tr>
+<tr><td><code>Event.KeyDown</code> (keyboard focus)</td><td><code>Event.Focus</code></td></tr>
+<tr><td><code>Event.Move</code> inside the widget</td><td><code>Event.Enter</code></td></tr>
+</tbody></table></div>
+<p>The event details are on <code>App</code>, valid while the event is handled: <a href="api/core/App.html#eventX"><code>eventX</code></a>,
+<a href="api/core/App.html#eventY"><code>eventY</code></a>, <a href="api/core/App.html#eventButton"><code>eventButton</code></a> (1 = left, 2 = middle, 3 = right),
+<a href="api/core/App.html#eventKey"><code>eventKey</code></a>, <a href="api/core/App.html#eventText"><code>eventText</code></a>, <a href="api/core/App.html#eventClicks"><code>eventClicks</code></a>,
+<a href="api/core/App.html#eventShift"><code>eventShift</code></a>, <a href="api/core/App.html#eventCtrl"><code>eventCtrl</code></a>, <a href="api/core/App.html#eventCommand"><code>eventCommand</code></a>,
+<a href="api/core/App.html#belowMouse"><code>belowMouse</code></a>. <a href="api/enums.html#Event"><code>Event</code></a> has every event type, with FLTK&#x27;s
+numbers. An event without a name (cfltk sends event 28 after a resize, see
+<a href="findings.html#16-synthetic-event-28-on-window-resize-cfltk-quirk">Findings §1.6</a>) passes through
+as a plain <code>Event</code> value. Always end a <code>match</code> with <code>case _ =&gt; false</code>.</p>
+<h3 id="before-or-after-the-widgets-own-handling"><a class="anchor" href="#before-or-after-the-widgets-own-handling">Before or after the widget&#x27;s own handling?</a></h3>
+<p>By default the widget&#x27;s own C++ <code>handle()</code> runs first, then your hook. FLTK ORs the two results
+together. With <a href="api/core/Widget.html#superHandleFirst"><code>superHandleFirst(false)</code></a>, your hook runs first, and the
+widget&#x27;s own handling runs only if the hook returns <code>false</code>. This is how a C++ subclass that overrides
+<code>handle()</code> behaves. FLTK&#x27;s <code>draggable-group</code> example needs this, because its group must see right-button
+drags before <code>Fl_Group</code> passes them to the children
+(<a href="../../examples/upstream/src/main/scala/fltkexamples/DraggableGroup.scala">fltkexamples/DraggableGroup.scala</a>):</p>
+<pre><code class="language-scala">g.superHandleFirst(false) <span class="c">// the hook first; Fl_Group::handle only if it returns false</span>
+g.handle((_, e) =&gt; handle(e, App.eventX, App.eventY, App.eventButton, App.belowMouse))</code></pre>
+<p><a href="api/core/Widget.html#clearHandle"><code>clearHandle()</code></a> removes the hook. <a href="api/core/Widget.html#handleEvent"><code>handleEvent(e)</code></a>
+sends an event to the widget as if FLTK had dispatched it. Tests use it.</p>
+<div class="admonition note"><p class="admonition-title">Note</p>
+<p><code>handle</code>, <code>draw</code> and <code>resizeCallback</code> only work on widgets you created from Scala. Widgets FLTK
+created itself, like a scroll&#x27;s scrollbars or the parts of an <code>InputChoice</code>, refuse them with
+<code>UnsupportedOperationException</code>. cfltk would cast them to a class they aren&#x27;t. See
+<a href="findings.html#82-cfltk-hooks-on-fltk-created-widgets-corrupt-memory-cfltk-design">Findings §8.2</a>.</p>
+</div>
+<h2 id="other-hooks"><a class="anchor" href="#other-hooks">Other hooks</a></h2>
+<ul>
+<li><a href="api/core/Widget.html#resizeCallback"><code>resizeCallback((w, x, y, width, height) =&gt; ...)</code></a> runs after the widget
+moves or is resized.</li>
+<li><a href="api/core/Widget.html#onDelete"><code>onDelete(() =&gt; ...)</code></a> runs when the C++ widget is deleted, whether you deleted
+it, its parent did, or FLTK did.</li>
+<li><a href="api/core/Widget.html#draw"><code>draw</code></a> adds custom drawing. See <a href="tutorial-drawing.html">Drawing and custom widgets</a>.</li>
+</ul>
+<h2 id="in-the-fp-layer"><a class="anchor" href="#in-the-fp-layer">In the fp layer</a></h2>
+<p>In <code>fltk-effect</code> callbacks and events are fs2 streams:
+<a href="api/effect/Widget.html#callbacks"><code>callbacks</code></a> and <a href="api/effect/Widget.html#events"><code>events</code></a> on an effect
+<code>Widget</code>, plus helpers such as <code>clicks</code>, <code>changes</code> and <code>closeRequests</code>. The effect layer owns the
+widget&#x27;s callback and <code>handle</code> hook while you subscribe, so don&#x27;t set them yourself on the same
+widget. See <a href="tutorial-fp.html">The fp layer</a>.</p>
+
+<nav class="pager"><a class="prev" href="tutorial-first-window.html" title="A first window">&larr; A first window</a><a class="next" href="tutorial-layouts.html" title="Layouts: Flex, Grid, Pack and by hand">Layouts: Flex, Grid, Pack and by hand &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>
