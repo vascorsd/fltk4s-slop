@@ -76,7 +76,7 @@ object ThreadsWindows extends harness.FpExample:
                  }
       (msgWind, msgview) = msgs
       delay   <- Resource.eval(Ref[IO].of(1000.millis))
-      inbox   <- PortKit.Inbox[Message]
+      inbox   <- Emitter[Message]
       workers <- Supervisor[IO]
       // a click: deactivate now, report later
       work     = (result: Message, text: String) =>

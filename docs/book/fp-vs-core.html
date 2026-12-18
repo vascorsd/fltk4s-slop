@@ -300,7 +300,7 @@ check ported, screenshots compared with a fresh core run.</p>
 <li><strong>Static layouts</strong> (the 10 FLTK resize demos, coordinates, tile, flex_login, the table and tree
 demos) are built with core code inside <code>gui.exec</code>. They have no program logic to make fp.</li>
 <li><strong>State machines with effects</strong> (dialogs, file I/O) use an effectful step <code>(S, Msg) =&gt; IO[S]</code>
-(<code>harness/Loop.scala</code>, and <code>Support.Machine</code> in fltktest). Messages that arrive while a dialog step
+(<code>harness/Loop.scala</code>; <code>harness/Mvu.scala</code> is the same loop with a pure update and a view). Messages that arrive while a dialog step
 is open wait until it closes. In core, other callbacks still run inside the dialog&#x27;s nested loop.</li>
 <li><strong>Handle hooks that must answer FLTK at once</strong> (draggable_group, custom_switch, shapedwindow, the
 numpad remapper) stay thin core shells that emit into streams. draggable_group&#x27;s decision logic is

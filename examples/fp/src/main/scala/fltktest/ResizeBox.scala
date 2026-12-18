@@ -13,7 +13,7 @@ import cats.syntax.all.*
 
 import fltk.effect.*
 import harness.Check
-import Support.Machine
+import harness.Loop
 
 /** FLTK test/resizebox.cxx: a ring of boxes around a hole, and radio
   * buttons that make a zero-width or zero-height box along one side of the
@@ -31,7 +31,7 @@ object ResizeBox extends harness.FpExample:
   def w3: Int = 5 * w1 + 6 * B
 
   final case class Ui(window: Widget[fltk.DoubleWindow], box: Frame, buttons: Map[Int, Widget[fltk.RadioButton]],
-      resizable: Machine[Option[fltk.Widget]])
+      resizable: Loop[Option[fltk.Widget]])
 
   /** b_cb: makes the box along side `w` (8, 2, 4, 6: up, down, left, right;
     * 0: none) the window's resizable. Gives the window's resizable, or None
@@ -78,7 +78,7 @@ object ResizeBox extends harness.FpExample:
                   .traverse((x, y, l, v) => window.child(fltk.RadioButton(x, y, 20, 20, l)).map(v -> _))
       box    <- window.child { val b = fltk.Frame(0, 0, 0, 0, "resizable"); b.box = BoxType.FlatBox; b.color = Color.Dark2; b }
       picks  <- radios.traverse((v, r) => r.subscribeCallbacks(_ => v)).map(_.reduce(_ merge _))
-      state  <- Machine(Option.empty[fltk.Widget], picks)((cur, v) => bCb(gui, window.core, box.core, v, cur))
+      state  <- Loop(Option.empty[fltk.Widget], picks)((cur, v) => bCb(gui, window.core, box.core, v, cur))
       buttons = radios.toMap
       // the "@6>" button starts pressed
       _      <- Resource.eval(state.after(buttons(6).exec { b => b.value = true; b.doCallback() }))
@@ -112,7 +112,7 @@ object ResizeBox extends harness.FpExample:
       _ <- checkGui(rectOf(box.core) == Rect(120, 40, 0, 80) && box.core.label.startsWith("re\n"), s"@6> box at ${rectOf(box.core)}")
 
       // "@6>": the resizable is a vertical line on the hole's right side.
-      layout <- resizable.get.flatMap(snapshot)
+      layout <- resizable.state.flatMap(snapshot)
       _ <- resize(300, 250) >> check(layout)
       // the hole's box stretches to the line; the right column moves
       _ <- checkGui(rectOf(center) == Rect(40, 40, 180, 130), s"center ${rectOf(center)}")

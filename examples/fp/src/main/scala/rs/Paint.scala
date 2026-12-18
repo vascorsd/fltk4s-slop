@@ -59,7 +59,7 @@ object Paint extends harness.FpExample:
 
   private val Draw = fltk.Draw
 
-  final case class Ui(win: Window, canvas: Frame, surf: fltk.ImageSurface, inbox: PortKit.Inbox[Msg], mvu: Mvu[Model])
+  final case class Ui(win: Window, canvas: Frame, surf: fltk.ImageSurface, inbox: Emitter[Msg], mvu: Mvu[Model])
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
@@ -80,7 +80,7 @@ object Paint extends harness.FpExample:
       (win, (canvas, surf)) = built
       _      <- Resource.eval(win.show)
       events <- canvas.subscribeClaimedEvents(e => e.event == Event.Push || e.event == Event.Drag)
-      inbox  <- PortKit.Inbox[Msg]
+      inbox  <- Emitter[Msg]
       mouse   = events.evalMap { e =>
                   canvas.exec { f =>
                     val (x, y) = (e.x - f.x, e.y - f.y)

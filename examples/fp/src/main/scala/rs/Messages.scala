@@ -32,14 +32,14 @@ object Messages extends harness.FpExample:
     case Message.Increment(step) => v + step
     case _                       => v
 
-  final case class Ui(win: Window, frame: Frame, inbox: PortKit.Inbox[Message], mvu: Mvu[Int])
+  final case class Ui(win: Window, frame: Frame, inbox: Emitter[Message], mvu: Mvu[Int])
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
       win   <- gui.window(fltk.Window().withSize(400, 300))
       frame <- win.frame(0, 0, 400, 300, "0")
       _     <- Resource.eval(win.show)
-      inbox <- PortKit.Inbox[Message]
+      inbox <- Emitter[Message]
       ticks  = Stream.awakeEvery[IO](1.second).as(Message.Increment(2))
       mvu   <- Mvu(0, ticks.merge(inbox.stream))(update)((prev, v) => if prev.isEmpty then IO.unit else frame.setLabel(v.toString))
     yield Ui(win, frame, inbox, mvu)

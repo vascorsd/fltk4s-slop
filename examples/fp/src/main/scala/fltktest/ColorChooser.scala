@@ -15,7 +15,7 @@ import scala.util.Using
 import fltk.effect.*
 import fltk.{App, Dialog}
 import harness.Check
-import Support.Machine
+import harness.Loop
 
 /** FLTK test/color_chooser.cxx: pick the background color with
   * `fl_show_colormap()` (the 256-color palette) or `fl_color_chooser()` (an
@@ -58,7 +58,7 @@ object ColorChooser extends harness.FpExample:
   enum Pick:
     case Colormap, Chooser
 
-  final case class Ui(window: Window, box: Frame, hint: Frame, b1: Button, b2: Button, imageBox: Frame, p: Frame, color: Machine[Color])
+  final case class Ui(window: Window, box: Frame, hint: Frame, b1: Button, b2: Button, imageBox: Frame, p: Frame, color: Loop[Color])
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
@@ -80,7 +80,7 @@ object ColorChooser extends harness.FpExample:
       picks1 <- b1.subscribeCallbacks(_ => Pick.Colormap)
       picks2 <- b2.subscribeCallbacks(_ => Pick.Chooser)
       // the background color; the dialogs run in the loop, one at a time
-      color  <- Machine(fullcolorCell, picks1.merge(picks2)) { (c, pick) =>
+      color  <- Loop(fullcolorCell, picks1.merge(picks2)) { (c, pick) =>
                   def show(next: Color) = gui.exec {
                     box.core.color = next
                     hint.core.labelColor = Color.Black.contrast(next) // fl_contrast(FL_BLACK, c)

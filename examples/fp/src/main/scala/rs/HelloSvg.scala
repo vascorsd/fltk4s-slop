@@ -26,15 +26,6 @@ object HelloSvg extends harness.FpExample:
 <circle fill="red" cx="50" cy="50" r="20"></circle>
 </svg>"""
 
-  /** `examples/upstream/assets/<name>` (the core examples' assets), found
-    * like the core harness does, also from examples/fp (where smoke.sh runs).
-    */
-  private def asset(name: String): String =
-    val dir = sys.env.get("FLTK_EXAMPLES_ASSETS").map(java.io.File(_))
-      .orElse(List("assets", "examples/upstream/assets", "../upstream/assets").map(java.io.File(_)).find(_.isDirectory))
-      .getOrElse(java.io.File("assets"))
-    java.io.File(dir, name).getAbsolutePath
-
   /** An image, closed on release. */
   private def image(gui: Gui)(load: => SvgImage): Resource[IO, SvgImage] =
     Resource.make(gui.exec(load))(i => gui.exec(i.close()))
@@ -47,7 +38,7 @@ object HelloSvg extends harness.FpExample:
       win   <- gui.window(fltk.Window(100, 100, 400, 300, "Hello from rust"))
       // Frame().withSize(360, 260).centerOfParent()
       frame <- win.child { val f = fltk.Frame(20, 20, 360, 260); f.box = BoxType.EngravedBox; f }
-      _     <- image(gui)(SvgImage.load(asset("RustLogo.svg"))).use { image1 =>
+      _     <- image(gui)(SvgImage.load(harness.Assets("RustLogo.svg"))).use { image1 =>
                  frame.exec { f =>
                    image1.scale(200, 200, proportional = true, canExpand = true)
                    f.image = Some(image1) // the frame keeps a copy

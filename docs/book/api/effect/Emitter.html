@@ -74,7 +74,7 @@
 stream of its own for: menu items, tree / table / text-buffer callbacks,
 handle and draw hooks, FLTK timeouts. The core callback calls <code>emit</code>
 (take the snapshot you need right there, as with <a href="Widget.html#callbacks"><code>Widget.callbacks</code></a>),
-the program consumes <code>stream</code>.</p>
+code running in <code>IO</code> calls <code>send</code>, and the program consumes <code>stream</code>.</p>
 <p><code>emit</code> never blocks and can be called from any thread. Values are kept in
 order and none is lost: the stream gets everything emitted after the
 resource was acquired, even before it is pulled. It ends when the resource
@@ -82,6 +82,9 @@ is released; later emits are dropped. One consumer.</p>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="emit"><a class="anchor" href="#emit"><code>emit</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> emit(a: A): Unit</code></pre>
+<h3 id="send"><a class="anchor" href="#send"><code>send</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> send(a: A): IO[Unit]</code></pre>
+<p><a href="Emitter.html#emit"><code>emit</code></a> as an effect, for code that runs in <code>IO</code> (a fiber, a self-test).</p>
 <h3 id="stream"><a class="anchor" href="#stream"><code>stream</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> stream: Stream[IO, A]</code></pre>
 <h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>

@@ -55,7 +55,7 @@ object Spreadsheet extends harness.FpExample:
       m.copy(data = m.data.updated(c.row, m.data(c.row).updated(c.col, text)), editing = None, commits = m.commits + 1)
     case Msg.OtherKey => m
 
-  final case class Ui(win: Window, table: Widget[fltk.Table], inp: Input, st: DrawState, inbox: PortKit.Inbox[Msg], mvu: Mvu[Model])
+  final case class Ui(win: Window, table: Widget[fltk.Table], inp: Input, st: DrawState, inbox: Emitter[Msg], mvu: Mvu[Model])
 
   private def drawHeader(txt: String, x: Int, y: Int, w: Int, h: Int): Unit =
     Draw.pushClip(x, y, w, h)
@@ -136,7 +136,7 @@ object Spreadsheet extends harness.FpExample:
                     if e.key == Key.Enter then Msg.Commit(inp.core.value, st.cell) else Msg.OtherKey
                   }
                 }(_ != Msg.OtherKey) // Enter is taken, other keys go on to the widgets
-      inbox  <- PortKit.Inbox[Msg]
+      inbox  <- Emitter[Msg]
       // other keys redraw the table
       keyMsgs = keys.evalFilter(k => if k == Msg.OtherKey then table.redraw.as(false) else IO.pure(true))
       mvu    <- Mvu(Model(Vector.fill(Rows, Cols)(""), None, 0, 0), clicks.merge(keyMsgs).merge(inbox.stream))(update)(view(inp, st))

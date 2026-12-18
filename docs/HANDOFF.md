@@ -27,6 +27,7 @@ claim proved by a test or a source reference.
 | Functional layer | `modules/fltk-effect/src/main/scala/fltk/effect/` |
 | Core examples and tests | `examples/upstream/src/main/scala/<origin>/` with the harness in `harness/`; `regress/` (bugs, gotchas), `upstreambugs/` (proof that upstream bugs still exist) |
 | fp versions | `examples/fp/src/main/scala/<origin>/`, same names as the core ones |
+| Code both example binaries use | `examples/shared/src/main/scala/` (added to both by `build.sbt`'s `sharedExamples`) |
 | Long-running tests | `examples/stress`, `examples/soak` |
 | Every known bug and quirk | [FINDINGS.md](FINDINGS.md) |
 | Catalog of examples, screenshots, memory/CPU | [EXAMPLES.md](EXAMPLES.md), `screenshots/`, `example-resources.tsv` |
@@ -56,8 +57,10 @@ git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!
 The last full pass is in the message of commit `6edb57a`: 188/188 core, 149/149 fp, 135 identical
 screenshots and 0 different, stress and soak passed. Since then, at `4ab93da` (the autorelease-pool
 fix in `App.drain`): smoke 189/189 core and 150/150 fp, `fp --soak` 5 minutes PASS, the core soak
-45 s PASS. Not rerun since: fp-compare (last at `4e77329`: 135 identical, 0 different), stress, and
-the core soak's full 5 minutes.
+45 s PASS. After the helper cleanup (examples/shared, harness.Kit): smoke 189/189 and 150/150 again,
+fp-compare 133 identical, 0 different, 27 skipped. (The "135 identical" recorded at `4e77329` was a
+miscount: `rs/threads_windows`, skipped there, has two screenshots.) Not rerun since the
+autorelease-pool fix: stress and the core soak's full 5 minutes.
 
 ## How the tests work, and how to add one
 
@@ -113,14 +116,16 @@ Smaller and provable first.
 1. **Done:** the native-memory leak of windows shown and deleted from tasks
    ([FINDINGS 1.11](FINDINGS.md)): `App.drain` runs each task in an autorelease pool, tested by
    `regress/window_show_delete_in_task`; both soaks check native memory in use.
-2. **A consistency pass over fltk-effect.** Four agents extended it in parallel: event streams
-   (`subscribeEvents`, `subscribeEventsWith`, `Claim.scala`, `Emitter`) and app-state helpers
-   (`harness/Mvu`, `harness/Loop`, fltktest's `Support.Machine`, rs's `PortKit`) overlap. Merge the
-   overlaps, document hook ownership in one place, keep every fp test passing.
+2. **fltk-effect event streams.** The fp helpers are merged (`harness.Loop` is the one state loop,
+   `Mvu` is built on it; `harness.Kit` and `harness.Assets` replace the copies in fltktest's
+   `Support` and rs's `PortKit`; rs's `Inbox` became `Emitter`, which gained `send`). Open: observing
+   events (`events`, `subscribeEvents`, `subscribeEventsWith`) installs the widget's handle hook for
+   good, so the widget can never be claimed afterwards (`subscribeClaimedEvents` refuses). Removing
+   the hook when the last observer leaves would lift that; it needs `Hub` to report it.
 3. **Done:** focus-independent screenshots (both harnesses clear focus and hover before capturing),
    one owner per handle hook in fltk-effect, streams that end on release, and the fp soak test.
-4. **Remove duplication** between core and fp examples (screenshot code, `FlSchemeChoice`,
-   `ResizeArrows`, `ResizeRule`, terminal's widget tests): a small shared module.
+4. **Done:** duplication between core and fp examples: `examples/shared` (screenshots, PNG writing,
+   `FlSchemeChoice`, `ResizeArrows`, `ResizeRule`, the terminal port's checks) is compiled into both.
 5. **Typed wrappers for core gaps** (FINDINGS §12): `Fl::option`, overlay drawing, settable event
    data, animated GIF loading, `box_dx`/`box_dy`. Examples reach some of these through FLTK's
    mangled C++ names, which is not acceptable in the library.

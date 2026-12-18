@@ -16,6 +16,12 @@ val fs2Version        = "3.16.0"
 // Linking against the prebuilt cfltk static libraries (macOS / aarch64).
 // Mirrors fltk-sys' build/link.rs for target_os = "macos".
 // ---------------------------------------------------------------------------
+// Helpers used by both example binaries (screenshots, PNG writing, fltktest's
+// resize-rule oracle and arrows, the scheme chooser), kept once.
+lazy val sharedExamples = Seq(
+  Compile / unmanagedSourceDirectories += (ThisBuild / baseDirectory).value / "examples" / "shared" / "src" / "main" / "scala"
+)
+
 lazy val fltkLinking = Def.setting {
   val libDir = (ThisBuild / baseDirectory).value / "native/lib/static-aarch64-apple-darwin"
   Seq(
@@ -100,6 +106,7 @@ lazy val fp = project
   .dependsOn(effect)
   .settings(
     native,
+    sharedExamples,
     publish / skip := true,
     // registers every `object X extends FpExample` (like `upstream` does)
     Compile / sourceGenerators += Def.task {
@@ -130,6 +137,7 @@ lazy val upstream = project
   .dependsOn(effect)
   .settings(
     native,
+    sharedExamples,
     publish / skip := true,
     Compile / sourceGenerators += Def.task {
       val src = (Compile / scalaSource).value

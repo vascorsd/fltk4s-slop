@@ -14,7 +14,7 @@ import scala.util.Using
 import fltk.effect.*
 import fltk.Draw
 import harness.Check
-import Support.Machine
+import harness.Loop
 
 /** FLTK test/cursor.cxx: pick the mouse cursor from a menu of every
   * `Fl_Cursor` (or a custom one made from an XPM), or by number with a
@@ -56,7 +56,7 @@ object Cursor extends harness.FpExample:
 
   final case class State(cursor: fltk.Cursor, customSet: Boolean)
 
-  final case class Ui(window: Widget[fltk.DoubleWindow], choice: Widget[fltk.Choice], slider: Widget[fltk.HorValueSlider], state: Machine[State])
+  final case class Ui(window: Widget[fltk.DoubleWindow], choice: Widget[fltk.Choice], slider: Widget[fltk.HorValueSlider], state: Loop[State])
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
@@ -81,7 +81,7 @@ object Cursor extends harness.FpExample:
       _      <- Resource.eval(window.exec(w => w.resizable(w)) >> window.show)
       picks  <- choice.subscribeCallbacks(c => Msg.Picked(c.value))
       slides <- slider.subscribeCallbacks(s => Msg.Slid(s.value))
-      state  <- Machine(State(fltk.Cursor.Default, false), picks.merge(slides)) { (st, msg) =>
+      state  <- Loop(State(fltk.Cursor.Default, false), picks.merge(slides)) { (st, msg) =>
                   gui.exec {
                     msg match
                       case Msg.Picked(i) =>

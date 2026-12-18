@@ -13,7 +13,7 @@ import scala.util.Using
 
 import fltk.effect.*
 import harness.Check
-import Support.Machine
+import harness.Loop
 
 /** FLTK test/icon.cxx: a menu that sets the window's icon (title bar, Dock,
   * task switcher) to a plain red, green or blue 32x32 RGB image, or none.
@@ -30,7 +30,7 @@ object Icon extends harness.FpExample:
   /** Color of the last icon set (None: no icon), and how many were set. */
   final case class State(lastIcon: Option[(Int, Int, Int)], calls: Int)
 
-  final case class Ui(win: Widget[fltk.DoubleWindow], choice: Widget[fltk.Choice], state: Machine[State])
+  final case class Ui(win: Widget[fltk.DoubleWindow], choice: Widget[fltk.Choice], state: Loop[State])
 
   /** choice_cb: sets the icon. GUI thread. */
   def setIcon(win: fltk.DoubleWindow, c: Color): Option[(Int, Int, Int)] =
@@ -60,7 +60,7 @@ object Icon extends harness.FpExample:
                   c
                 }
       picks  <- choice.subscribeCallbacks(c => choices(math.max(0, c.value))._2)
-      state  <- Machine(State(None, 0), picks)((s, c) => win.exec(setIcon(_, c)).map(icon => State(icon, s.calls + 1)))
+      state  <- Loop(State(None, 0), picks)((s, c) => win.exec(setIcon(_, c)).map(icon => State(icon, s.calls + 1)))
       _      <- Resource.eval(win.show)
       _      <- Resource.eval(state.after(choice.trigger)) // make default take effect
     yield Ui(win, choice, state)
@@ -71,7 +71,7 @@ object Icon extends harness.FpExample:
     import ui.*
     def pick(i: Int) = state.after(choice.exec { c => c.value = i; c.doCallback() })
     for
-      s <- state.get
+      s <- state.state
       _ <- Check(s.calls == 1 && s.lastIcon.isEmpty, "the initial do_callback() didn't clear the icon")
       s <- pick(1)
       red <- gui.exec(Color.Red.toRgb)

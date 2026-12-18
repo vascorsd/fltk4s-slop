@@ -9,7 +9,7 @@ import fs2.Stream
   * stream of its own for: menu items, tree / table / text-buffer callbacks,
   * handle and draw hooks, FLTK timeouts. The core callback calls `emit`
   * (take the snapshot you need right there, as with [[Widget.callbacks]]),
-  * the program consumes `stream`.
+  * code running in `IO` calls `send`, and the program consumes `stream`.
   *
   * `emit` never blocks and can be called from any thread. Values are kept in
   * order and none is lost: the stream gets everything emitted after the
@@ -20,6 +20,9 @@ final class Emitter[A] private (q: UnboundedQueue[IO, Option[A]]):
   @volatile private var open = true
 
   def emit(a: A): Unit = if open then q.unsafeOffer(Some(a))
+
+  /** [[emit]] as an effect, for code that runs in `IO` (a fiber, a self-test). */
+  def send(a: A): IO[Unit] = IO(emit(a))
 
   def stream: Stream[IO, A] = Stream.fromQueueNoneTerminated(q)
 
