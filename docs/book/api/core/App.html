@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/App.html">App</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="app"><a class="anchor" href="#app"><code>App</code></a></h1>
+<p><strong>object</strong> <code>fltk.App</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/App.scala"><code>App.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">object</span> App <span class="k">extends</span> AppExtras</code></pre>
+<p>The application: FLTK initialisation, the event loop and the GUI thread.</p>
+<p>GUI rule #1: FLTK is single-threaded. Everything touching widgets must run
+on ONE thread, the GUI thread (on macOS it must be the process&#x27; main
+thread). It&#x27;s the thread that first uses FLTK; <code>fltk</code> checks every call.</p>
+<p>Other threads talk to the GUI by queueing work with <a href="App.html#execute"><code>App.execute</code></a>
+(thread-safe): the task is queued and FLTK&#x27;s event loop is woken up to run
+it. That&#x27;s also how the cats-effect layer works (<code>evalOn(App.executionContext)</code>).</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="init"><a class="anchor" href="#init"><code>init</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> init(): Unit</code></pre>
+<p>Initialises FLTK. The calling thread becomes the GUI thread. Called
+automatically by the first widget or <code>run</code>; idempotent.</p>
+<p>It takes FLTK&#x27;s lock (<code>Fl::lock()</code>, which enables thread support) once.
+Don&#x27;t call <code>fltk.sys.fl.Fl_lock()</code> on the GUI thread yourself after this:
+the lock is recursive and <code>Fl::wait</code> releases it only once, so a second
+hold is never released while the GUI sleeps and other threads that lock
+it wait forever.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_init_all"><code>Fl_init_all</code></a> → C++ <code>Fl::use_high_res_GL</code>, <code>fl_define_FL_ROUND_UP_BOX</code>, <code>fl_define_FL_SHADOW_BOX</code>, <code>fl_define_FL_ROUNDED_BOX</code>, <code>fl_define_FL_RFLAT_BOX</code>, <code>fl_define_FL_RSHADOW_BOX</code> — cfltk: 17-line body in <code>cfl.cpp</code></li>
+<li><a href="../sys/image.html#Fl_register_images"><code>Fl_register_images</code></a> → C++ <code>fl_register_images</code> — cfltk: <code>fl_register_images()</code></li>
+<li><a href="../sys/fl.html#Fl_lock"><code>Fl_lock</code></a> <em>(blocking)</em> → C++ <code>Fl::lock</code> — cfltk: <code>return Fl::lock()</code></li>
+<li><a href="../sys/fl.html#Fl_awake"><code>Fl_awake</code></a> → C++ <code>Fl::awake</code> — cfltk: <code>Fl::awake()</code></li>
+<li><a href="../sys/fl.html#Fl_open_display"><code>Fl_open_display</code></a> → C++ <code>fl_open_display</code> — cfltk: <code>fl_open_display()</code></li>
+<li><a href="../sys/fl.html#Fl_add_check"><code>Fl_add_check</code></a> → C++ <code>Fl::add_check</code> — cfltk: <code>Fl::add_check(cb, arg)</code></li>
+</ul>
+<h3 id="isGuiThread"><a class="anchor" href="#isGuiThread"><code>isGuiThread</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isGuiThread: Boolean</code></pre>
+<h3 id="run"><a class="anchor" href="#run"><code>run</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> run(): Unit</code></pre>
+<p>Runs the event loop until the last window is closed or <a href="App.html#quit"><code>quit</code></a> is
+called. Like FLTK&#x27;s <code>Fl::run()</code>.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_first_window"><code>Fl_first_window</code></a> → C++ <code>Fl::first_window</code> — cfltk: <code>return (void *)Fl::first_window()</code> <em>(via <code>loop</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_wait"><code>Fl_wait</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait()</code> <em>(via <code>loop</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_wait_for"><code>Fl_wait_for</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait(dur)</code> <em>(via <code>loop</code>)</em></li>
+</ul>
+<h3 id="runUntilQuit"><a class="anchor" href="#runUntilQuit"><code>runUntilQuit</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> runUntilQuit(): Unit</code></pre>
+<p>Runs the event loop until <a href="App.html#quit"><code>quit</code></a> is called, even with no windows.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_first_window"><code>Fl_first_window</code></a> → C++ <code>Fl::first_window</code> — cfltk: <code>return (void *)Fl::first_window()</code> <em>(via <code>loop</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_wait"><code>Fl_wait</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait()</code> <em>(via <code>loop</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_wait_for"><code>Fl_wait_for</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait(dur)</code> <em>(via <code>loop</code>)</em></li>
+</ul>
+<h3 id="quit"><a class="anchor" href="#quit"><code>quit</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> quit(): Unit</code></pre>
+<p>Thread-safe. Makes <code>run</code>/<code>runUntilQuit</code> return.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_awake"><code>Fl_awake</code></a> → C++ <code>Fl::awake</code> — cfltk: <code>Fl::awake()</code></li>
+</ul>
+<h3 id="waitEvent"><a class="anchor" href="#waitEvent"><code>waitEvent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> waitEvent(): Boolean</code></pre>
+<p>For hand-written event loops (Rust&#x27;s <code>app::wait()</code>): runs queued
+<a href="App.html#execute"><code>execute</code></a> tasks, waits for an event, a timer or a wake-up and handles
+it. False (without waiting) once no window is shown or <a href="App.html#quit"><code>quit</code></a> was
+called: <code>while App.waitEvent() do ...</code> (<code>wait</code> is taken by <code>Object.wait</code>).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_first_window"><code>Fl_first_window</code></a> → C++ <code>Fl::first_window</code> — cfltk: <code>return (void *)Fl::first_window()</code></li>
+<li><a href="../sys/fl.html#Fl_wait_for"><code>Fl_wait_for</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait(dur)</code></li>
+</ul>
+<h3 id="check"><a class="anchor" href="#check"><code>check</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> check(): Unit</code></pre>
+<p>Processes pending events without blocking. GUI thread only.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_check"><code>Fl_check</code></a> → C++ <code>Fl::check</code> — cfltk: <code>return Fl::check()</code></li>
+</ul>
+<h3 id="execute"><a class="anchor" href="#execute"><code>execute</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> execute(task: Runnable): Unit</code></pre>
+<p>Thread-safe: runs <code>task</code> on the GUI thread, soon.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_awake"><code>Fl_awake</code></a> → C++ <code>Fl::awake</code> — cfltk: <code>Fl::awake()</code></li>
+</ul>
+<h3 id="executionContext"><a class="anchor" href="#executionContext"><code>executionContext</code></a></h3>
+<pre><code class="language-scala"><span class="k">val</span> executionContext: ExecutionContext</code></pre>
+<p><a href="App.html#execute"><code>execute</code></a> as an <code>ExecutionContext</code> (what cats-effect&#x27;s <code>evalOn</code> takes).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_awake"><code>Fl_awake</code></a> → C++ <code>Fl::awake</code> — cfltk: <code>Fl::awake()</code> <em>(via <code>execute</code>)</em></li>
+</ul>
+<h3 id="onError"><a class="anchor" href="#onError"><code>onError</code></a></h3>
+<pre><code class="language-scala"><span class="k">var</span> onError: Throwable =&gt; Unit</code></pre>
+<p>What happens to exceptions thrown by Scala code FLTK calls (callbacks,
+handlers, timers, queued tasks). They can&#x27;t propagate into C, so they
+go here. Default: print the stack trace. Set from the GUI thread.</p>
+<h3 id="errorCount"><a class="anchor" href="#errorCount"><code>errorCount</code></a></h3>
+<pre><code class="language-scala"><span class="k">var</span> errorCount: Int</code></pre>
+<p>Number of errors reported so far (the example runner checks it).</p>
+<h3 id="addTimeout"><a class="anchor" href="#addTimeout"><code>addTimeout</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addTimeout(seconds: Double)(f: Timeout =&gt; Unit): Timeout</code></pre>
+<p>Runs <code>f</code> on the GUI thread after <code>seconds</code>. The <a href="Timeout.html"><code>Timeout</code></a> handle can
+cancel it or, from inside <code>f</code>, re-arm it with <code>repeat</code> (drift-free).</p>
+<h3 id="pendingTimeouts"><a class="anchor" href="#pendingTimeouts"><code>pendingTimeouts</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> pendingTimeouts: Int</code></pre>
+<p>Diagnostics: timeouts that are armed (not yet run, not cancelled).</p>
+<h3 id="repeat"><a class="anchor" href="#repeat"><code>repeat</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> repeat(seconds: Double)(f: Timeout =&gt; Unit): Timeout</code></pre>
+<p>Runs <code>f</code> every <code>seconds</code> until the returned handle is cancelled.</p>
+<h3 id="awake"><a class="anchor" href="#awake"><code>awake</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> awake(): Unit</code></pre>
+<p>Thread-safe: wakes the event loop (<code>Fl::awake()</code>).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_awake"><code>Fl_awake</code></a> → C++ <code>Fl::awake</code> — cfltk: <code>Fl::awake()</code></li>
+</ul>
+<h3 id="version"><a class="anchor" href="#version"><code>version</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> version: Double</code></pre>
+<p>FLTK&#x27;s version, e.g. 1.0405 for 1.4.5.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_version"><code>Fl_version</code></a> → C++ <code>Fl::version</code> — cfltk: <code>return Fl::version()</code></li>
+</ul>
+<h3 id="apiVersion"><a class="anchor" href="#apiVersion"><code>apiVersion</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> apiVersion: Int</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_api_version"><code>Fl_api_version</code></a> → C++ <code>Fl::api_version</code> — cfltk: <code>return Fl::api_version()</code></li>
+</ul>
+<h3 id="abiVersion"><a class="anchor" href="#abiVersion"><code>abiVersion</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> abiVersion: Int</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_abi_version"><code>Fl_abi_version</code></a> → C++ <code>Fl::abi_version</code> — cfltk: <code>return Fl::abi_version()</code></li>
+</ul>
+<h3 id="waitFor"><a class="anchor" href="#waitFor"><code>waitFor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> waitFor(seconds: Double): Boolean</code></pre>
+<p>Processes pending events (or waits up to <code>seconds</code> for one). True if
+windows are still shown. GUI thread only; prefer <a href="App.html#run"><code>run</code></a>.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_wait_for"><code>Fl_wait_for</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait(dur)</code></li>
+</ul>
+<h3 id="redraw"><a class="anchor" href="#redraw"><code>redraw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redraw(): Unit</code></pre>
+<p>Redraws all windows.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_redraw"><code>Fl_redraw</code></a> → C++ <code>Fl::redraw</code> — cfltk: <code>Fl::redraw()</code></li>
+</ul>
+<h3 id="flush"><a class="anchor" href="#flush"><code>flush</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> flush(): Unit</code></pre>
+<p>Draws pending updates now.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_flush"><code>Fl_flush</code></a> → C++ <code>Fl::flush</code> — cfltk: <code>Fl::flush()</code></li>
+</ul>
+<h3 id="scheme"><a class="anchor" href="#scheme"><code>scheme</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scheme: Scheme</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_scheme_string"><code>Fl_scheme_string</code></a> → C++ <code>Fl::scheme</code> — cfltk: <code>return Fl::scheme()</code></li>
+</ul>
+<h3 id="scheme_-eq"><a class="anchor" href="#scheme_-eq"><code>scheme_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scheme_=(scheme: Scheme): Unit</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_scheme"><code>Fl_set_scheme</code></a> → C++ <code>Fl::scheme</code> — cfltk: <code>return Fl::scheme(scheme)</code> <em>(via <code>setScheme</code>)</em></li>
+</ul>
+<h3 id="setScheme"><a class="anchor" href="#setScheme"><code>setScheme</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setScheme(scheme: Scheme): Unit</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_scheme"><code>Fl_set_scheme</code></a> → C++ <code>Fl::scheme</code> — cfltk: <code>return Fl::scheme(scheme)</code></li>
+</ul>
+<h3 id="setBackground"><a class="anchor" href="#setBackground"><code>setBackground</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBackground(r: Int, g: Int, b: Int): Unit</code></pre>
+<p>Default background (and so look) of widgets.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_background"><code>Fl_background</code></a> → C++ <code>Fl::background</code> — cfltk: <code>Fl::background(r, g, b)</code></li>
+</ul>
+<h3 id="setBackground2"><a class="anchor" href="#setBackground2"><code>setBackground2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBackground2(r: Int, g: Int, b: Int): Unit</code></pre>
+<p>Background of text fields and lists.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_background2"><code>Fl_background2</code></a> → C++ <code>Fl::background2</code> — cfltk: <code>Fl::background2(r, g, b)</code></li>
+</ul>
+<h3 id="setForeground"><a class="anchor" href="#setForeground"><code>setForeground</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setForeground(r: Int, g: Int, b: Int): Unit</code></pre>
+<p>Default text/label color.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_foreground"><code>Fl_foreground</code></a> → C++ <code>Fl::foreground</code> — cfltk: <code>Fl::foreground(r, g, b)</code></li>
+</ul>
+<h3 id="visibleFocus_-eq"><a class="anchor" href="#visibleFocus_-eq"><code>visibleFocus_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> visibleFocus_=(on: Boolean): Unit</code></pre>
+<p>Whether keyboard focus is shown (dotted box).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_visible_focus"><code>Fl_set_visible_focus</code></a> → C++ <code>Fl::visible_focus</code> — cfltk: <code>Fl::visible_focus(f)</code></li>
+</ul>
+<h3 id="visibleFocus"><a class="anchor" href="#visibleFocus"><code>visibleFocus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> visibleFocus: Boolean</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_visible_focus"><code>Fl_visible_focus</code></a> → C++ <code>Fl::visible_focus</code> — cfltk: <code>return Fl::visible_focus()</code></li>
+</ul>
+<h3 id="keyboardScreenScaling"><a class="anchor" href="#keyboardScreenScaling"><code>keyboardScreenScaling</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> keyboardScreenScaling(on: Boolean): Unit</code></pre>
+<p>Lets ctrl/cmd +/- zoom the whole UI.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_keyboard_screen_scaling"><code>Fl_keyboard_screen_scaling</code></a> → C++ <code>Fl::keyboard_screen_scaling</code> — cfltk: <code>Fl::keyboard_screen_scaling(value)</code></li>
+</ul>
+<h3 id="callbackReason"><a class="anchor" href="#callbackReason"><code>callbackReason</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callbackReason: CallbackReason</code></pre>
+<p>Why the current callback runs (FLTK 1.4&#x27;s <code>Fl::callback_reason()</code>).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_callback_reason"><code>Fl_callback_reason</code></a> → C++ <code>Fl::callback_reason</code> — cfltk: <code>return Fl::callback_reason()</code></li>
+</ul>
+<h3 id="event"><a class="anchor" href="#event"><code>event</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> event: Event</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event"><code>Fl_event</code></a> → C++ <code>Fl::event</code> — cfltk: <code>return Fl::event()</code></li>
+</ul>
+<h3 id="eventX"><a class="anchor" href="#eventX"><code>eventX</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventX: Int</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_x"><code>Fl_event_x</code></a> → C++ <code>Fl::event_x</code> — cfltk: <code>return Fl::event_x()</code></li>
+</ul>
+<h3 id="eventY"><a class="anchor" href="#eventY"><code>eventY</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventY: Int</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_y"><code>Fl_event_y</code></a> → C++ <code>Fl::event_y</code> — cfltk: <code>return Fl::event_y()</code></li>
+</ul>
+<h3 id="eventCoords"><a class="anchor" href="#eventCoords"><code>eventCoords</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventCoords: (Int, Int)</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_x"><code>Fl_event_x</code></a> → C++ <code>Fl::event_x</code> — cfltk: <code>return Fl::event_x()</code> <em>(via <code>eventX</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event_y"><code>Fl_event_y</code></a> → C++ <code>Fl::event_y</code> — cfltk: <code>return Fl::event_y()</code> <em>(via <code>eventY</code>)</em></li>
+</ul>
+<h3 id="eventXRoot"><a class="anchor" href="#eventXRoot"><code>eventXRoot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventXRoot: Int</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_x_root"><code>Fl_event_x_root</code></a> → C++ <code>Fl::event_x_root</code> — cfltk: <code>return Fl::event_x_root()</code></li>
+</ul>
+<h3 id="eventYRoot"><a class="anchor" href="#eventYRoot"><code>eventYRoot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventYRoot: Int</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_y_root"><code>Fl_event_y_root</code></a> → C++ <code>Fl::event_y_root</code> — cfltk: <code>return Fl::event_y_root()</code></li>
+</ul>
+<h3 id="eventDx"><a class="anchor" href="#eventDx"><code>eventDx</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventDx: Int</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_dx"><code>Fl_event_dx</code></a> → C++ <code>Fl::event_dx</code> — cfltk: <code>return Fl::event_dx()</code></li>
+</ul>
+<h3 id="eventDy"><a class="anchor" href="#eventDy"><code>eventDy</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventDy: Int</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_dy"><code>Fl_event_dy</code></a> → C++ <code>Fl::event_dy</code> — cfltk: <code>return Fl::event_dy()</code></li>
+</ul>
+<h3 id="eventButton"><a class="anchor" href="#eventButton"><code>eventButton</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventButton: Int</code></pre>
+<p>Mouse button of the last push/release: 1 left, 2 middle, 3 right.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_button"><code>Fl_event_button</code></a> → C++ <code>Fl::event_button</code> — cfltk: <code>return Fl::event_button()</code></li>
+</ul>
+<h3 id="eventClicks"><a class="anchor" href="#eventClicks"><code>eventClicks</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventClicks: Int</code></pre>
+<p>Clicks after the first, for double clicks (1 = double).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_clicks"><code>Fl_event_clicks</code></a> → C++ <code>Fl::event_clicks</code> — cfltk: <code>return Fl::event_clicks()</code></li>
+</ul>
+<h3 id="eventIsClick"><a class="anchor" href="#eventIsClick"><code>eventIsClick</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventIsClick: Boolean</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_is_click"><code>Fl_event_is_click</code></a> → C++ <code>Fl::event_is_click</code> — cfltk: <code>return Fl::event_is_click()</code></li>
+</ul>
+<h3 id="eventKey"><a class="anchor" href="#eventKey"><code>eventKey</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventKey: Key</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_key"><code>Fl_event_key</code></a> → C++ <code>Fl::event_key</code> — cfltk: <code>return Fl::event_key()</code></li>
+</ul>
+<h3 id="eventOriginalKey"><a class="anchor" href="#eventOriginalKey"><code>eventOriginalKey</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventOriginalKey: Key</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_original_key"><code>Fl_event_original_key</code></a> → C++ <code>Fl::event_original_key</code> — cfltk: <code>return Fl::event_original_key()</code></li>
+</ul>
+<h3 id="eventKeyDown"><a class="anchor" href="#eventKeyDown"><code>eventKeyDown</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventKeyDown(k: Key): Boolean</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_key_down"><code>Fl_event_key_down</code></a> → C++ <code>Fl::event_key</code> — cfltk: <code>return Fl::event_key(key)</code></li>
+</ul>
+<h3 id="eventText"><a class="anchor" href="#eventText"><code>eventText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventText: String</code></pre>
+<p>Text typed by a key event, or pasted/dropped text.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_text"><code>Fl_event_text</code></a> → C++ <code>Fl::event_text</code> — cfltk: <code>return Fl::event_text()</code></li>
+</ul>
+<h3 id="eventLength"><a class="anchor" href="#eventLength"><code>eventLength</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventLength: Int</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_length"><code>Fl_event_length</code></a> → C++ <code>Fl::event_length</code> — cfltk: <code>return Fl::event_length()</code></li>
+</ul>
+<h3 id="eventState"><a class="anchor" href="#eventState"><code>eventState</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventState: Shortcut</code></pre>
+<p>Modifier keys and mouse buttons held.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_state"><code>Fl_event_state</code></a> → C++ <code>Fl::event_state</code> — cfltk: <code>return Fl::event_state()</code></li>
+</ul>
+<h3 id="eventShift"><a class="anchor" href="#eventShift"><code>eventShift</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventShift: Boolean</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_shift"><code>Fl_event_shift</code></a> → C++ <code>Fl::event_shift</code> — cfltk: <code>return Fl::event_shift()</code></li>
+</ul>
+<h3 id="eventCtrl"><a class="anchor" href="#eventCtrl"><code>eventCtrl</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventCtrl: Boolean</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_ctrl"><code>Fl_event_ctrl</code></a> → C++ <code>Fl::event_ctrl</code> — cfltk: <code>return Fl::event_ctrl()</code></li>
+</ul>
+<h3 id="eventAlt"><a class="anchor" href="#eventAlt"><code>eventAlt</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventAlt: Boolean</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_alt"><code>Fl_event_alt</code></a> → C++ <code>Fl::event_alt</code> — cfltk: <code>return Fl::event_alt()</code></li>
+</ul>
+<h3 id="eventCommand"><a class="anchor" href="#eventCommand"><code>eventCommand</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventCommand: Boolean</code></pre>
+<p>Cmd on macOS, Ctrl elsewhere.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_command"><code>Fl_event_command</code></a> → C++ <code>Fl::event_command</code> — cfltk: <code>return Fl::event_command()</code></li>
+</ul>
+<h3 id="eventInside"><a class="anchor" href="#eventInside"><code>eventInside</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventInside(x: Int, y: Int, w: Int, h: Int): Boolean</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_inside"><code>Fl_event_inside</code></a> → C++ <code>Fl::event_inside</code> — cfltk: <code>return Fl::event_inside(x, y, w, h)</code></li>
+</ul>
+<h3 id="belowMouse"><a class="anchor" href="#belowMouse"><code>belowMouse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> belowMouse: Option[Widget]</code></pre>
+<p>The widget under the mouse, the one being pushed, the focused one.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_belowmouse"><code>Fl_belowmouse</code></a> → C++ <code>Fl::belowmouse</code> — cfltk: <code>return Fl::belowmouse()</code></li>
+</ul>
+<h3 id="pushed"><a class="anchor" href="#pushed"><code>pushed</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> pushed: Option[Widget]</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_pushed"><code>Fl_pushed</code></a> → C++ <code>Fl::pushed</code> — cfltk: <code>return Fl::pushed()</code></li>
+</ul>
+<h3 id="focus"><a class="anchor" href="#focus"><code>focus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> focus: Option[Widget]</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_focus"><code>Fl_focus</code></a> → C++ <code>Fl::focus</code> — cfltk: <code>return Fl::focus()</code></li>
+</ul>
+<h3 id="focus_-eq"><a class="anchor" href="#focus_-eq"><code>focus_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> focus_=(w: Widget): Unit</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_focus"><code>Fl_set_focus</code></a> → C++ <code>Fl::focus</code> — cfltk: <code>Fl::focus((Fl_Widget *)wid)</code> <em>(via <code>setFocus</code>)</em></li>
+</ul>
+<h3 id="setFocus"><a class="anchor" href="#setFocus"><code>setFocus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFocus(w: Widget): Unit</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_focus"><code>Fl_set_focus</code></a> → C++ <code>Fl::focus</code> — cfltk: <code>Fl::focus((Fl_Widget *)wid)</code></li>
+</ul>
+<h3 id="eventInfo"><a class="anchor" href="#eventInfo"><code>eventInfo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventInfo(): EventInfo</code></pre>
+<p>Copies FLTK&#x27;s current event state. Meaningful inside a handler/callback.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_event"><code>Fl_event</code></a> → C++ <code>Fl::event</code> — cfltk: <code>return Fl::event()</code> <em>(via <code>event</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event_x"><code>Fl_event_x</code></a> → C++ <code>Fl::event_x</code> — cfltk: <code>return Fl::event_x()</code> <em>(via <code>eventX</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event_y"><code>Fl_event_y</code></a> → C++ <code>Fl::event_y</code> — cfltk: <code>return Fl::event_y()</code> <em>(via <code>eventY</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event_button"><code>Fl_event_button</code></a> → C++ <code>Fl::event_button</code> — cfltk: <code>return Fl::event_button()</code> <em>(via <code>eventButton</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event_clicks"><code>Fl_event_clicks</code></a> → C++ <code>Fl::event_clicks</code> — cfltk: <code>return Fl::event_clicks()</code> <em>(via <code>eventClicks</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event_key"><code>Fl_event_key</code></a> → C++ <code>Fl::event_key</code> — cfltk: <code>return Fl::event_key()</code> <em>(via <code>eventKey</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event_text"><code>Fl_event_text</code></a> → C++ <code>Fl::event_text</code> — cfltk: <code>return Fl::event_text()</code> <em>(via <code>eventText</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event_dx"><code>Fl_event_dx</code></a> → C++ <code>Fl::event_dx</code> — cfltk: <code>return Fl::event_dx()</code> <em>(via <code>eventDx</code>)</em></li>
+<li>... and 2 more</li>
+</ul>
+<h3 id="channel"><a class="anchor" href="#channel"><code>channel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> channel[T](): (Sender[T], Receiver[T])</code></pre>
+<p>Thread-safe. A new channel, as (sender, receiver) (Rust&#x27;s <code>app::channel</code>).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="awakeCallback"><a class="anchor" href="#awakeCallback"><code>awakeCallback</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> awakeCallback(f: =&gt; Unit): Unit</code></pre>
+<p>Thread-safe. Runs <code>f</code> on the GUI thread soon (Rust&#x27;s <code>awake_callback</code>).
+Same as <a href="App.html#execute"><code>App.execute</code></a>: our own queue, so bursts of any size are fine
+(FLTK&#x27;s <code>Fl::awake(cb, data)</code> ring drops entries past 1024).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="sleep"><a class="anchor" href="#sleep"><code>sleep</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> sleep(seconds: Double): Unit</code></pre>
+<p>Thread-safe. Blocks the calling thread for <code>seconds</code> (Rust&#x27;s <code>app::sleep</code>).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="ready"><a class="anchor" href="#ready"><code>ready</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> ready(): Boolean</code></pre>
+<p>Processes pending events without waiting or calling callbacks that
+could change things (FLTK&#x27;s <code>Fl::ready</code>): true if events are pending.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_ready"><code>Fl_ready</code></a> → C++ <code>Fl::ready</code> — cfltk: <code>return Fl::ready()</code></li>
+</ul>
+<h3 id="shouldProgramQuit"><a class="anchor" href="#shouldProgramQuit"><code>shouldProgramQuit</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> shouldProgramQuit: Boolean</code></pre>
+<p>Whether the OS asked the program to quit (macOS Cmd-Q, ...).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_should_program_quit"><code>Fl_should_program_quit</code></a> → C++ <code>Fl::program_should_quit</code> — cfltk: <code>return Fl::program_should_quit()</code></li>
+</ul>
+<h3 id="programShouldQuit"><a class="anchor" href="#programShouldQuit"><code>programShouldQuit</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> programShouldQuit(on: Boolean): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_program_should_quit"><code>Fl_program_should_quit</code></a> → C++ <code>Fl::program_should_quit</code> — cfltk: <code>Fl::program_should_quit(flag)</code></li>
+</ul>
+<h3 id="addIdle"><a class="anchor" href="#addIdle"><code>addIdle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addIdle(f: IdleHandle =&gt; Unit): IdleHandle</code></pre>
+<p>Runs <code>f</code> over and over while the event loop is idle. The loop then never
+sleeps: remove it when done (<code>h.remove()</code>, also from inside <code>f</code>).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="addCheck"><a class="anchor" href="#addCheck"><code>addCheck</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addCheck(f: IdleHandle =&gt; Unit): IdleHandle</code></pre>
+<p>Runs <code>f</code> every time the event loop is about to wait (after handling events).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="removeIdle"><a class="anchor" href="#removeIdle"><code>removeIdle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> removeIdle(h: IdleHandle): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="removeCheck"><a class="anchor" href="#removeCheck"><code>removeCheck</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> removeCheck(h: IdleHandle): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="hasIdle"><a class="anchor" href="#hasIdle"><code>hasIdle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hasIdle(h: IdleHandle): Boolean</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="hasCheck"><a class="anchor" href="#hasCheck"><code>hasCheck</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hasCheck(h: IdleHandle): Boolean</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="addHandler"><a class="anchor" href="#addHandler"><code>addHandler</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addHandler(f: Event =&gt; Boolean): Unit</code></pre>
+<p>Sees events no widget used (and shortcuts, custom events sent to no
+window). Return true if you used it. FLTK can&#x27;t remove handlers: this
+one stays until <a href="App.html#removeHandler"><code>removeHandler</code></a>.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_add_handler"><code>Fl_add_handler</code></a> → C++ <code>Fl::add_handler</code> — cfltk: <code>Fl::add_handler(ev_handler)</code></li>
+</ul>
+<h3 id="removeHandler"><a class="anchor" href="#removeHandler"><code>removeHandler</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> removeHandler(f: Event =&gt; Boolean): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="handle"><a class="anchor" href="#handle"><code>handle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> handle(e: Event, w: WindowExt): Boolean</code></pre>
+<p>Sends event <code>e</code> to window <code>w</code> as if it came from the OS (custom events:
+numbers above 30). True if some widget used it.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_handle"><code>Fl_handle</code></a> → C++ <code>Fl::handle</code> — cfltk: <code>Fl::handle(ev, (Fl_Window *)win)</code></li>
+</ul>
+<h3 id="handleMain"><a class="anchor" href="#handleMain"><code>handleMain</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> handleMain(e: Event): Boolean</code></pre>
+<p><a href="App.html#handle"><code>handle</code></a> to the first window; false if there&#x27;s none (Rust&#x27;s <code>handle_main</code>).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_handle"><code>Fl_handle</code></a> → C++ <code>Fl::handle</code> — cfltk: <code>Fl::handle(ev, (Fl_Window *)win)</code> <em>(via <code>handle</code>)</em></li>
+</ul>
+<h3 id="eventInsideWidget"><a class="anchor" href="#eventInsideWidget"><code>eventInsideWidget</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> eventInsideWidget(w: Widget): Boolean</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="setBelowmouse"><a class="anchor" href="#setBelowmouse"><code>setBelowmouse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBelowmouse(w: Widget): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_belowmouse"><code>Fl_set_belowmouse</code></a> → C++ <code>Fl::belowmouse</code> — cfltk: <code>Fl::belowmouse(w)</code></li>
+</ul>
+<h3 id="getMouse"><a class="anchor" href="#getMouse"><code>getMouse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getMouse: (Int, Int)</code></pre>
+<p>The mouse position on the screen, right now.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_get_mouse"><code>Fl_get_mouse</code></a> → C++ <code>Fl::get_mouse</code> — cfltk: <code>Fl::get_mouse(*x, *y)</code></li>
+</ul>
+<h3 id="compose"><a class="anchor" href="#compose"><code>compose</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> compose(): Option[Int]</code></pre>
+<p>In a key handler: Some(number of chars to delete before inserting the
+event text) if the key is text input (Fl::compose), else None.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_compose"><code>Fl_compose</code></a> → C++ <code>Fl::compose</code> — cfltk: <code>int temp = 0; Fl::compose(temp); *del = temp</code></li>
+</ul>
+<h3 id="composeReset"><a class="anchor" href="#composeReset"><code>composeReset</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> composeReset(): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_compose_reset"><code>Fl_compose_reset</code></a> → C++ <code>Fl::compose_reset</code> — cfltk: <code>Fl::compose_reset()</code></li>
+</ul>
+<h3 id="dnd"><a class="anchor" href="#dnd"><code>dnd</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> dnd(): Unit</code></pre>
+<p>Starts a drag-and-drop of the selection (from a push/drag handler).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_dnd"><code>Fl_dnd</code></a> <em>(blocking)</em> → C++ <code>Fl::dnd</code> — cfltk: <code>return Fl::dnd()</code></li>
+</ul>
+<h3 id="copy"><a class="anchor" href="#copy"><code>copy</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> copy(text: String): Unit</code></pre>
+<p>Puts <code>text</code> on the system clipboard.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_copy"><code>Fl_copy</code></a> → C++ <code>Fl::copy</code> — cfltk: <code>Fl::copy(stuff, len, destination)</code> <em>(via <code>copyTo</code>)</em></li>
+</ul>
+<h3 id="copy2"><a class="anchor" href="#copy2"><code>copy2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> copy2(text: String): Unit</code></pre>
+<p>Puts <code>text</code> in the selection buffer (X11 primary selection; elsewhere an internal buffer).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_copy"><code>Fl_copy</code></a> → C++ <code>Fl::copy</code> — cfltk: <code>Fl::copy(stuff, len, destination)</code> <em>(via <code>copyTo</code>)</em></li>
+</ul>
+<h3 id="paste"><a class="anchor" href="#paste"><code>paste</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> paste(w: Widget): Unit</code></pre>
+<p>Pastes the clipboard&#x27;s text into <code>w</code>: <code>w</code> gets an <code>Event.Paste</code> with
+the text in <a href="App.html#eventText"><code>eventText</code></a> (inputs insert it themselves). May be async.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_paste_text"><code>Fl_paste_text</code></a> → C++ <code>Fl::paste</code> — cfltk: <code>Fl::paste(*widget, src, Fl::clipboard_plain_text)</code></li>
+</ul>
+<h3 id="paste2"><a class="anchor" href="#paste2"><code>paste2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> paste2(w: Widget): Unit</code></pre>
+<p><a href="App.html#paste"><code>paste</code></a> from the selection buffer.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_paste_text"><code>Fl_paste_text</code></a> → C++ <code>Fl::paste</code> — cfltk: <code>Fl::paste(*widget, src, Fl::clipboard_plain_text)</code></li>
+</ul>
+<h3 id="pasteImage"><a class="anchor" href="#pasteImage"><code>pasteImage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> pasteImage(w: Widget): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_paste_image"><code>Fl_paste_image</code></a> → C++ <code>Fl::paste</code> — cfltk: <code>Fl::paste(*widget, src, Fl::clipboard_image)</code></li>
+</ul>
+<h3 id="clipboardContains"><a class="anchor" href="#clipboardContains"><code>clipboardContains</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clipboardContains(image: Boolean = false): Boolean</code></pre>
+<p>Whether the clipboard has text (<code>image = false</code>) or an image.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_clipboard_contains"><code>Fl_clipboard_contains</code></a> → C++ <code>Fl::clipboard_contains</code> — cfltk: <code>return Fl::clipboard_contains(type)</code></li>
+</ul>
+<h3 id="windows"><a class="anchor" href="#windows"><code>windows</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> windows: List[WindowExt]</code></pre>
+<p>All shown top-level windows.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="firstWindow"><a class="anchor" href="#firstWindow"><code>firstWindow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> firstWindow: Option[WindowExt]</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="nextWindow"><a class="anchor" href="#nextWindow"><code>nextWindow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> nextWindow(w: WindowExt): Option[WindowExt]</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_next_window"><code>Fl_next_window</code></a> → C++ <code>Fl::next_window</code> — cfltk: <code>return (void *)Fl::next_window((Fl_Window *)prev)</code></li>
+</ul>
+<h3 id="modal"><a class="anchor" href="#modal"><code>modal</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> modal: Option[WindowExt]</code></pre>
+<p>The top modal window, if any.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_modal"><code>Fl_modal</code></a> → C++ <code>Fl::modal</code> — cfltk: <code>return (void *)Fl::modal()</code></li>
+</ul>
+<h3 id="screenCount"><a class="anchor" href="#screenCount"><code>screenCount</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenCount: Int</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="screenNum"><a class="anchor" href="#screenNum"><code>screenNum</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenNum(x: Int, y: Int): Int</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="screenXywh"><a class="anchor" href="#screenXywh"><code>screenXywh</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenXywh(n: Int): (Int, Int, Int, Int)</code></pre>
+<p>(x, y, w, h) of screen <code>n</code>.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="screenWorkArea"><a class="anchor" href="#screenWorkArea"><code>screenWorkArea</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenWorkArea(n: Int): (Int, Int, Int, Int)</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="screenDpi"><a class="anchor" href="#screenDpi"><code>screenDpi</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenDpi(n: Int): (Float, Float)</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="screenScale"><a class="anchor" href="#screenScale"><code>screenScale</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenScale(n: Int): Float</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="setScreenScale"><a class="anchor" href="#setScreenScale"><code>setScreenScale</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setScreenScale(n: Int, f: Float): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="screenSize"><a class="anchor" href="#screenSize"><code>screenSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenSize: (Int, Int)</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="screenCoords"><a class="anchor" href="#screenCoords"><code>screenCoords</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenCoords: (Int, Int)</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="background"><a class="anchor" href="#background"><code>background</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> background(r: Int, g: Int, b: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="background2"><a class="anchor" href="#background2"><code>background2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> background2(r: Int, g: Int, b: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="foreground"><a class="anchor" href="#foreground"><code>foreground</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> foreground(r: Int, g: Int, b: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="setBackgroundColor"><a class="anchor" href="#setBackgroundColor"><code>setBackgroundColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBackgroundColor(r: Int, g: Int, b: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="setBackground2Color"><a class="anchor" href="#setBackground2Color"><code>setBackground2Color</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBackground2Color(r: Int, g: Int, b: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="setForegroundColor"><a class="anchor" href="#setForegroundColor"><code>setForegroundColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setForegroundColor(r: Int, g: Int, b: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="setSelectionColor"><a class="anchor" href="#setSelectionColor"><code>setSelectionColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setSelectionColor(r: Int, g: Int, b: Int): Unit</code></pre>
+<p>Default selection color.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_selection_color"><code>Fl_selection_color</code></a> → C++ <code>Fl::set_color</code> — cfltk: <code>Fl::set_color(FL_SELECTION_COLOR, r, g, b)</code></li>
+</ul>
+<h3 id="setInactiveColor"><a class="anchor" href="#setInactiveColor"><code>setInactiveColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setInactiveColor(r: Int, g: Int, b: Int): Unit</code></pre>
+<p>Color of inactive widgets.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_inactive_color"><code>Fl_inactive_color</code></a> → C++ <code>Fl::set_color</code> — cfltk: <code>Fl::set_color(FL_INACTIVE_COLOR, r, g, b)</code></li>
+</ul>
+<h3 id="setColor"><a class="anchor" href="#setColor"><code>setColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setColor(c: Color, r: Int, g: Int, b: Int): Unit</code></pre>
+<p>Changes colormap entry <code>c</code>.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_color"><code>Fl_set_color</code></a> → C++ <code>Fl::set_color</code> — cfltk: <code>Fl::set_color(c, r, g, b)</code></li>
+</ul>
+<h3 id="setColorWithAlpha"><a class="anchor" href="#setColorWithAlpha"><code>setColorWithAlpha</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setColorWithAlpha(c: Color, r: Int, g: Int, b: Int, a: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_color_with_alpha"><code>Fl_set_color_with_alpha</code></a> → C++ <code>Fl::set_color</code> — cfltk: <code>Fl::set_color(c, r, g, b, a)</code></li>
+</ul>
+<h3 id="getSystemColors"><a class="anchor" href="#getSystemColors"><code>getSystemColors</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getSystemColors(): Unit</code></pre>
+<p>Takes the colors from the system (X resources, Windows/macOS settings).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_get_system_colors"><code>Fl_get_system_colors</code></a> → C++ <code>Fl::get_system_colors</code> — cfltk: <code>Fl::get_system_colors()</code></li>
+</ul>
+<h3 id="reloadScheme"><a class="anchor" href="#reloadScheme"><code>reloadScheme</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> reloadScheme(): Boolean</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_reload_scheme"><code>Fl_reload_scheme</code></a> → C++ <code>Fl::reload_scheme</code> — cfltk: <code>return Fl::reload_scheme()</code></li>
+</ul>
+<h3 id="setVisibleFocus"><a class="anchor" href="#setVisibleFocus"><code>setVisibleFocus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setVisibleFocus(on: Boolean): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="scrollbarSize"><a class="anchor" href="#scrollbarSize"><code>scrollbarSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize: Int</code></pre>
+<p>Default width of scrollbars.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_scrollbar_size"><code>Fl_scrollbar_size</code></a> → C++ <code>Fl::scrollbar_size</code> — cfltk: <code>return Fl::scrollbar_size()</code></li>
+</ul>
+<h3 id="scrollbarSize_-eq"><a class="anchor" href="#scrollbarSize_-eq"><code>scrollbarSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize_=(px: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_scrollbar_size"><code>Fl_set_scrollbar_size</code></a> → C++ <code>Fl::scrollbar_size</code> — cfltk: <code>Fl::scrollbar_size(v)</code> <em>(via <code>setScrollbarSize</code>)</em></li>
+</ul>
+<h3 id="setScrollbarSize"><a class="anchor" href="#setScrollbarSize"><code>setScrollbarSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setScrollbarSize(px: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_scrollbar_size"><code>Fl_set_scrollbar_size</code></a> → C++ <code>Fl::scrollbar_size</code> — cfltk: <code>Fl::scrollbar_size(v)</code></li>
+</ul>
+<h3 id="menuLinespacing"><a class="anchor" href="#menuLinespacing"><code>menuLinespacing</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> menuLinespacing: Int</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_menu_linespacing"><code>Fl_menu_linespacing</code></a> → C++ <code>Fl::menu_linespacing</code> — cfltk: <code>return Fl::menu_linespacing()</code></li>
+</ul>
+<h3 id="menuLinespacing_-eq"><a class="anchor" href="#menuLinespacing_-eq"><code>menuLinespacing_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> menuLinespacing_=(px: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_menu_linespacing"><code>Fl_set_menu_linespacing</code></a> → C++ <code>Fl::menu_linespacing</code> — cfltk: <code>Fl::menu_linespacing(H)</code> <em>(via <code>setMenuLinespacing</code>)</em></li>
+</ul>
+<h3 id="setMenuLinespacing"><a class="anchor" href="#setMenuLinespacing"><code>setMenuLinespacing</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setMenuLinespacing(px: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_menu_linespacing"><code>Fl_set_menu_linespacing</code></a> → C++ <code>Fl::menu_linespacing</code> — cfltk: <code>Fl::menu_linespacing(H)</code></li>
+</ul>
+<h3 id="setFrameType2"><a class="anchor" href="#setFrameType2"><code>setFrameType2</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFrameType2(old: BoxType, newType: BoxType): Unit</code></pre>
+<p>Makes box type <code>old</code> draw like <code>newType</code> everywhere (Rust&#x27;s <code>set_frame_type2</code>).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_box_type"><code>Fl_set_box_type</code></a> → C++ <code>Fl::set_boxtype</code> — cfltk: <code>Fl::set_boxtype((Fl_Boxtype)o, (Fl_Boxtype)n)</code></li>
+</ul>
+<h3 id="frameBorderRadiusMax"><a class="anchor" href="#frameBorderRadiusMax"><code>frameBorderRadiusMax</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> frameBorderRadiusMax: Int</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_box_border_radius_max"><code>Fl_box_border_radius_max</code></a> → C++ <code>Fl::box_border_radius_max</code> — cfltk: <code>return Fl::box_border_radius_max()</code></li>
+</ul>
+<h3 id="frameBorderRadiusMax_-eq"><a class="anchor" href="#frameBorderRadiusMax_-eq"><code>frameBorderRadiusMax_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> frameBorderRadiusMax_=(px: Int): Unit</code></pre>
+<p>Max corner radius of the rounded box types.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_box_border_radius_max"><code>Fl_set_box_border_radius_max</code></a> → C++ <code>Fl::box_border_radius_max</code> — cfltk: <code>Fl::box_border_radius_max(R)</code> <em>(via <code>setFrameBorderRadiusMax</code>)</em></li>
+</ul>
+<h3 id="setFrameBorderRadiusMax"><a class="anchor" href="#setFrameBorderRadiusMax"><code>setFrameBorderRadiusMax</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFrameBorderRadiusMax(px: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_box_border_radius_max"><code>Fl_set_box_border_radius_max</code></a> → C++ <code>Fl::box_border_radius_max</code> — cfltk: <code>Fl::box_border_radius_max(R)</code></li>
+</ul>
+<h3 id="frameShadowWidth"><a class="anchor" href="#frameShadowWidth"><code>frameShadowWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> frameShadowWidth: Int</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_box_shadow_width"><code>Fl_box_shadow_width</code></a> → C++ <code>Fl::box_shadow_width</code> — cfltk: <code>return Fl::box_shadow_width()</code></li>
+</ul>
+<h3 id="frameShadowWidth_-eq"><a class="anchor" href="#frameShadowWidth_-eq"><code>frameShadowWidth_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> frameShadowWidth_=(px: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_box_shadow_width"><code>Fl_set_box_shadow_width</code></a> → C++ <code>Fl::box_shadow_width</code> — cfltk: <code>Fl::box_shadow_width(W)</code> <em>(via <code>setFrameShadowWidth</code>)</em></li>
+</ul>
+<h3 id="setFrameShadowWidth"><a class="anchor" href="#setFrameShadowWidth"><code>setFrameShadowWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFrameShadowWidth(px: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_box_shadow_width"><code>Fl_set_box_shadow_width</code></a> → C++ <code>Fl::box_shadow_width</code> — cfltk: <code>Fl::box_shadow_width(W)</code></li>
+</ul>
+<h3 id="contrastLevel"><a class="anchor" href="#contrastLevel"><code>contrastLevel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> contrastLevel: Int</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_contrast_level"><code>Fl_contrast_level</code></a> → C++ <code>fl_contrast_level</code> — cfltk: <code>return fl_contrast_level()</code></li>
+</ul>
+<h3 id="contrastLevel_-eq"><a class="anchor" href="#contrastLevel_-eq"><code>contrastLevel_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> contrastLevel_=(level: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_contrast_level"><code>Fl_set_contrast_level</code></a> → C++ <code>fl_contrast_level</code> — cfltk: <code>fl_contrast_level(level)</code> <em>(via <code>setContrastLevel</code>)</em></li>
+</ul>
+<h3 id="setContrastLevel"><a class="anchor" href="#setContrastLevel"><code>setContrastLevel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setContrastLevel(level: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_contrast_level"><code>Fl_set_contrast_level</code></a> → C++ <code>fl_contrast_level</code> — cfltk: <code>fl_contrast_level(level)</code></li>
+</ul>
+<h3 id="setFont"><a class="anchor" href="#setFont"><code>setFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFont(f: Font): Unit</code></pre>
+<p>Makes <code>f</code> the default font (of labels and texts that use font 0), the
+way Rust&#x27;s <code>app::set_font</code> does: font 0 takes <code>f</code>&#x27;s face, <code>f</code>&#x27;s slot
+takes the old one.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_font"><code>Fl_set_font</code></a> → C++ <code>Fl::set_font</code> — cfltk: <code>Fl::set_font(o, n)</code></li>
+</ul>
+<h3 id="fontSize"><a class="anchor" href="#fontSize"><code>fontSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fontSize: Int</code></pre>
+<p>Default size of labels and texts (FLTK&#x27;s FL_NORMAL_SIZE).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_font_size"><code>Fl_font_size</code></a> → C++ cfltk: <code>int ret = FL_NORMAL_SIZE</code></li>
+</ul>
+<h3 id="fontSize_-eq"><a class="anchor" href="#fontSize_-eq"><code>fontSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fontSize_=(px: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_font_size"><code>Fl_set_font_size</code></a> → C++ cfltk: <code>FL_NORMAL_SIZE = sz</code> <em>(via <code>setFontSize</code>)</em></li>
+</ul>
+<h3 id="setFontSize"><a class="anchor" href="#setFontSize"><code>setFontSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFontSize(px: Int): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_font_size"><code>Fl_set_font_size</code></a> → C++ cfltk: <code>FL_NORMAL_SIZE = sz</code></li>
+</ul>
+<h3 id="setFonts"><a class="anchor" href="#setFonts"><code>setFonts</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFonts(pattern: String = <span class="s">&quot;&quot;</span>): Int</code></pre>
+<p>Loads the system&#x27;s fonts into FLTK&#x27;s table (all of them for &quot;&quot;, or the
+X11 pattern); returns the number of fonts in the table.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_fonts"><code>Fl_set_fonts</code></a> → C++ <code>Fl::set_fonts</code> — cfltk: <code>return Fl::set_fonts(c)</code></li>
+</ul>
+<h3 id="loadSystemFonts"><a class="anchor" href="#loadSystemFonts"><code>loadSystemFonts</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> loadSystemFonts(): Int</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_fonts"><code>Fl_set_fonts</code></a> → C++ <code>Fl::set_fonts</code> — cfltk: <code>return Fl::set_fonts(c)</code> <em>(via <code>setFonts</code>)</em></li>
+</ul>
+<h3 id="fonts"><a class="anchor" href="#fonts"><code>fonts</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fonts: IndexedSeq[String]</code></pre>
+<p>Names of the fonts in FLTK&#x27;s table, by index.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="fontCount"><a class="anchor" href="#fontCount"><code>fontCount</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fontCount: Int</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="fontName"><a class="anchor" href="#fontName"><code>fontName</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fontName(index: Int): Option[String]</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="fontIndex"><a class="anchor" href="#fontIndex"><code>fontIndex</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fontIndex(name: String): Option[Int]</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="getFont"><a class="anchor" href="#getFont"><code>getFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getFont(f: Font): String</code></pre>
+<p>FLTK&#x27;s internal name of font <code>f</code> (<code>Fl::get_font</code>).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_get_font"><code>Fl_get_font</code></a> → C++ <code>Fl::get_font</code> — cfltk: <code>return Fl::get_font(idx)</code></li>
+</ul>
+<h3 id="getFontName"><a class="anchor" href="#getFontName"><code>getFontName</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getFontName(f: Font): String</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<h3 id="getFontSizes"><a class="anchor" href="#getFontSizes"><code>getFontSizes</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getFontSizes(f: Font): IndexedSeq[Int]</code></pre>
+<p>Sizes font <code>f</code> exists in; a single 0 means any size (scalable).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_get_font_sizes"><code>Fl_get_font_sizes</code></a> → C++ <code>Fl::get_font_sizes</code> — cfltk: <code>return Fl::get_font_sizes(font, *sizep)</code></li>
+</ul>
+<h3 id="loadFont"><a class="anchor" href="#loadFont"><code>loadFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> loadFont(path: String): Boolean</code></pre>
+<p>Makes a font file usable by FLTK (by its family name). True if loaded.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_load_font"><code>Fl_load_font</code></a> → C++ cfltk: <code>#if defined(__ANDROID__) || defined(__EMSCRIPTEN__) return 0; #else return i_load_private_font(path); #endif</code></li>
+</ul>
+<h3 id="unloadFont"><a class="anchor" href="#unloadFont"><code>unloadFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> unloadFont(path: String): Unit</code></pre>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_unload_font"><code>Fl_unload_font</code></a> → C++ cfltk: <code>#if defined(__ANDROID__) || defined(__EMSCRIPTEN__) #else v_unload_private_font(path); #endif</code></li>
+</ul>
+<h3 id="widgetFromId"><a class="anchor" href="#widgetFromId"><code>widgetFromId</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> widgetFromId[T &lt;: Widget](id: String)(<span class="k">using</span> ct: ClassTag[T]): Option[T]</code></pre>
+<p>The live widget given <code>id</code> with <code>withId</code>, if it is a <code>T</code>.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+
+<nav class="pager"><a class="prev" href="AnimGifImage.html" title="AnimGifImage">&larr; AnimGifImage</a><a class="next" href="AppExtras.html" title="AppExtras">AppExtras &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

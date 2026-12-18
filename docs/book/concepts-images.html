@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images and pixel buffers - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a class="active" href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="images-and-pixel-buffers"><a class="anchor" href="#images-and-pixel-buffers">Images and pixel buffers</a></h1>
+<p>Images are not widgets. Nothing owns them but you: an image you create must be closed. This chapter
+covers the image types, ownership, the copy that happens when a widget gets an image, and the two
+ways to show pixels you compute yourself.</p>
+<h2 id="image-types"><a class="anchor" href="#image-types">Image types</a></h2>
+<p>Every image class extends <a href="api/core/Image.html"><code>Image</code></a> and wraps one FLTK class:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>fltk-core</th><th>FLTK</th><th>Made with</th></tr></thead>
+<tbody>
+<tr><td><a href="api/core/PngImage.html"><code>PngImage</code></a>, <a href="api/core/JpegImage.html"><code>JpegImage</code></a>, <a href="api/core/BmpImage.html"><code>BmpImage</code></a>, <a href="api/core/GifImage.html"><code>GifImage</code></a>, <a href="api/core/SvgImage.html"><code>SvgImage</code></a>, <a href="api/core/IcoImage.html"><code>IcoImage</code></a></td><td><code>Fl_PNG_Image</code>...</td><td><code>X.load(path)</code>, <code>X.fromData(bytes)</code> (SVG: <code>fromData(text)</code>)</td></tr>
+<tr><td><a href="api/core/XpmImage.html"><code>XpmImage</code></a>, <a href="api/core/PnmImage.html"><code>PnmImage</code></a>, <a href="api/core/XbmImage.html"><code>XbmImage</code></a></td><td><code>Fl_XPM_Image</code>, <code>Fl_PNM_Image</code>, <code>Fl_XBM_Image</code></td><td><code>X.load(path)</code></td></tr>
+<tr><td><a href="api/core/Pixmap.html"><code>Pixmap</code></a></td><td><code>Fl_Pixmap</code></td><td><code>Pixmap(xpmLines)</code></td></tr>
+<tr><td><a href="api/core/RgbImage.html"><code>RgbImage</code></a></td><td><code>Fl_RGB_Image</code></td><td><code>RgbImage(bytes, w, h, depth)</code> (copies), <code>RgbImage.fromBuffer(buf, ...)</code> (borrows)</td></tr>
+<tr><td><a href="api/core/SharedImage.html"><code>SharedImage</code></a></td><td><code>Fl_Shared_Image</code></td><td><code>SharedImage.load(path)</code> (any registered format, through FLTK&#x27;s cache)</td></tr>
+<tr><td><a href="api/core/TiledImage.html"><code>TiledImage</code></a></td><td><code>Fl_Tiled_Image</code></td><td><code>TiledImage(img, w, h)</code></td></tr>
+<tr><td><a href="api/core/AnimGifImage.html"><code>AnimGifImage</code></a></td><td><code>Fl_Anim_GIF_Image</code></td><td><code>AnimGifImage.load(path, canvas)</code></td></tr>
+</tbody></table></div>
+<p>Loading checks the result: a missing file or data FLTK can&#x27;t decode throws <code>ImageLoadException</code>, and
+the half-made C++ image is freed. FLTK&#x27;s <code>fail()</code> reports an error for every image of depth 0, so
+bitmaps and tiled images are checked by their size instead
+(<a href="findings.html#33-tiled-and-xbm-images-report-fail-fltk-behaviour-affects-fltk-rs">Findings 3.3</a>,
+<a href="examples.html#regress-image-loaders"><code>regress/image_loaders</code></a>).</p>
+<h2 id="owned-and-borrowed"><a class="anchor" href="#owned-and-borrowed">Owned and borrowed</a></h2>
+<p>An image you create is <strong>owned</strong>: <code>close()</code> frees the C++ image, and using it afterwards throws
+<code>ImageClosedException</code>. Images are <code>AutoCloseable</code>, so <code>scala.util.Using</code> works.</p>
+<p>An image you get back from FLTK, such as <a href="api/core/Widget.html#image"><code>widget.image</code></a> or a window&#x27;s shape, is
+<strong>borrowed</strong>: the widget owns it, it is valid until the widget changes it or goes away, and <code>close()</code>
+does nothing. <a href="api/core/Image.html#owned"><code>Image.owned</code></a> tells them apart.</p>
+<h2 id="giving-an-image-to-a-widget-copies-it"><a class="anchor" href="#giving-an-image-to-a-widget-copies-it">Giving an image to a widget copies it</a></h2>
+<p><code>widget.image = Some(img)</code>, <a href="api/core/Widget.html#deimage_-eq"><code>deimage_=</code></a> and a browser&#x27;s icon setter give
+FLTK a <strong>copy</strong> of the image (cfltk calls <code>image-&gt;copy()</code>). So:</p>
+<ul>
+<li>Close your image when you no longer need it. The widget keeps its copy.</li>
+<li>Changing your image afterwards doesn&#x27;t change what the widget shows.</li>
+<li>Replacing a widget&#x27;s image frees the old copy. An image replaced every frame keeps memory flat
+(<a href="examples.html#regress-image-replace-loop"><code>regress/image_replace_loop</code></a>).</li>
+</ul>
+<p>From <a href="../../examples/upstream/src/main/scala/rs/ImageExample.scala">ImageExample.scala</a>:</p>
+<pre><code class="language-scala"><span class="k">val</span> image = SharedImage.load(harness.Assets(<span class="s">&quot;calc.jpg&quot;</span>))
+frame.image = Some(image) <span class="c">// a copy: the frame owns it</span>
+image.close()
+frame.image.get.scale(200, 200, proportional = true, canExpand = true)</code></pre>
+<p>The last line scales the widget&#x27;s copy, not the original, and the order matters. FLTK&#x27;s <code>copy()</code> of a
+scaled image resamples the pixels down to the displayed size, so scaling first and then setting would
+lose the HiDPI detail. Set first, then scale the copy, or use
+<a href="api/core/Widget.html#setImageScaled"><code>Widget.setImageScaled</code></a>, which does both
+(<a href="findings.html#32-copy-of-a-scaled-image-resamples-to-the-drawing-size-fltk-behaviour">Findings 3.2</a>).</p>
+<p>Window icons are a special case: cfltk casts any image to an RGB image, so <code>setIcon</code> converts other
+types with <code>toRgb</code> first
+(<a href="findings.html#312-window-set_icon-casts-any-fl_image-to-fl_rgb_image-cfltk-bug">Findings 3.12</a>).</p>
+<h2 id="size-displayed-and-data"><a class="anchor" href="#size-displayed-and-data">Size: displayed and data</a></h2>
+<p>An image has two sizes. <a href="api/core/Image.html#dataW"><code>dataW</code></a> / <a href="api/core/Image.html#dataH"><code>dataH</code></a> are the size of its
+pixel data, and <a href="api/core/Image.html#w"><code>w</code></a> / <a href="api/core/Image.html#h"><code>h</code></a> the size it is drawn at.
+<a href="api/core/Image.html#scale"><code>scale(w, h, proportional, canExpand)</code></a> changes only the drawn size, so FLTK
+resamples when it draws, and on HiDPI screens it can use the full resolution. The test in
+<code>ImageExample</code> checks exactly that: the frame&#x27;s copy is drawn at about 152x200, while its data stays
+501x657.</p>
+<h2 id="your-own-pixels"><a class="anchor" href="#your-own-pixels">Your own pixels</a></h2>
+<p>Raw pixels are rows of <code>w</code> pixels, <code>depth</code> bytes each (<a href="api/enums.html#ColorDepth"><code>ColorDepth</code></a>: <code>L8</code> gray,
+<code>La8</code> gray and alpha, <code>Rgb8</code>, <code>Rgba8</code>), optionally <code>lineData</code> bytes apart. There are two ways to make
+an image from them.</p>
+<p><strong>Copied.</strong> <a href="api/core/RgbImage.html#apply"><code>RgbImage(data, w, h, depth)</code></a> copies a Scala array into the
+image. The array can change or go away afterwards. It checks that the array is big enough, and flips
+bottom-up data (a negative <code>lineData</code>) itself, because cfltk copies it in the wrong order
+(<a href="findings.html#38-fl_rgb_image_new-with-a-negative-ld-cfltk-bug">Findings 3.8</a>).</p>
+<p><strong>Borrowed.</strong> <a href="api/core/RgbImage.html#fromBuffer"><code>RgbImage.fromBuffer(buf, w, h, depth)</code></a> draws straight
+from a <a href="api/core/PixelBuffer.html"><code>PixelBuffer</code></a>, without copying. A <code>PixelBuffer</code> is <code>malloc</code>&#x27;d C memory: the
+garbage collector can move or free a Scala array, but not this. Write pixels with <code>write</code>, <code>update</code> or
+<code>fill</code>, then <code>uncache()</code> the image and redraw. Closing the buffer closes every image attached to it,
+so an image can never outlive its pixels
+(<a href="findings.html#314-pixel-buffers-fl_rgb_image_new-copies-fl_rgb_image_from_data-borrows-cfltk-design">Findings 3.14</a>,
+<a href="examples.html#regress-rgb-data-lifetime"><code>regress/rgb_data_lifetime</code></a>).</p>
+<p>For a framebuffer, <a href="api/core/Draw.html#drawRgba"><code>Draw.drawRgba(widget, buf)</code></a> installs a <code>draw</code> hook that
+shows the live buffer, scaled to the widget. From
+<a href="../../examples/upstream/src/main/scala/rs/Fb.scala">Fb.scala</a>:</p>
+<pre><code class="language-scala">framebuf = PixelBuffer(Width * Height * 4)
+world = World()
+Draw.drawRgba(frame, framebuf) <span class="c">// shows the live buffer</span>
+frame.onDelete(() =&gt; framebuf.close())
+
+App.repeat(0.016) { _ =&gt;
+  world.update()
+  world.draw(framebuf)
+  frames += 1
+  win.redraw()
+}</code></pre>
+<p><code>Draw.drawRgba(widget, array)</code> with a Scala array copies it once instead, so later changes don&#x27;t show.</p>
+<h2 id="reading-pixels-out"><a class="anchor" href="#reading-pixels-out">Reading pixels out</a></h2>
+<ul>
+<li><a href="api/core/Image.html#toRgbData"><code>Image.toRgbData</code></a> copies an image&#x27;s pixels into a Scala array, and
+<a href="api/core/Image.html#toRgb"><code>Image.toRgb</code></a> makes an owned <code>RgbImage</code> of any image (pixmaps and GIFs included).</li>
+<li><a href="api/core/Draw.html#readImage"><code>Draw.readImage</code></a> and <a href="api/core/Draw.html#captureImage"><code>Draw.captureImage</code></a> read back
+what was drawn, from a window, an offscreen or an image surface. See
+<a href="concepts-drawing.html">Drawing and surfaces</a>.</li>
+</ul>
+<h2 id="changing-images-in-place"><a class="anchor" href="#changing-images-in-place">Changing images in place</a></h2>
+<p><a href="api/core/Image.html#inactive"><code>inactive()</code></a>, <a href="api/core/Image.html#desaturate"><code>desaturate()</code></a> and
+<a href="api/core/Image.html#colorAverage"><code>colorAverage</code></a> change an image&#x27;s pixels in place.
+<a href="api/core/RgbImage.html"><code>RgbImageMethods</code></a> adds pure-Scala conversions that return new images:
+<code>convert(depth)</code>, <code>convertTransparent()</code>, <code>blur(radius)</code> and <code>toSrgbImage</code>. After changing the pixels
+of an image FLTK has already drawn, call <a href="api/core/Image.html#uncache"><code>uncache()</code></a> so FLTK drops its cached
+screen copy.</p>
+<h2 id="animated-gifs"><a class="anchor" href="#animated-gifs">Animated GIFs</a></h2>
+<p><a href="api/core/AnimGifImage.html#load"><code>AnimGifImage.load(path, canvas)</code></a> plays the animation in a canvas
+widget. The image and the widget point at each other: closing the image takes it off the canvas, and
+deleting the canvas stops the image
+(<a href="examples.html#regress-anim-gif-canvas"><code>regress/anim_gif_canvas</code></a>).
+<a href="api/core/AnimGifImage.html"><code>AnimGifImageMethods</code></a> has <code>start</code>, <code>stop</code>, <code>nextFrame</code>, <code>speed</code> and the
+frame delays.</p>
+<h2 id="in-the-fp-layer"><a class="anchor" href="#in-the-fp-layer">In the fp layer</a></h2>
+<p>Make images with <code>gui.owned(...)</code>, so they are closed on the GUI thread when the resource is
+released. Acquire them before the widgets that use them, so the widgets go first. See
+<a href="concepts-fp-rules.html">Rules of the fp layer</a>.</p>
+
+<nav class="pager"><a class="prev" href="concepts-strings-memory.html" title="Strings and C memory">&larr; Strings and C memory</a><a class="next" href="concepts-drawing.html" title="Drawing and surfaces">Drawing and surfaces &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

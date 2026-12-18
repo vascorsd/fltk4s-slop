@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WindowExt - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/WindowExt.html">WindowExt</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="windowext"><a class="anchor" href="#windowext"><code>WindowExt</code></a></h1>
+<p><strong>trait</strong> <code>fltk.WindowExt</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Window.scala"><code>Window.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">trait</span> WindowExt <span class="k">extends</span> GroupExt</code></pre>
+<p>Top-level (or sub-) windows (Rust&#x27;s <code>WindowExt</code>). A window is a group:
+creating one makes it the current group until <code>end()</code>.</p>
+<p>Closing a window (close button, Esc) runs its callback; without one, FLTK
+hides it. The event loop (<a href="App.html#run"><code>App.run</code></a>) ends when no window is shown.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="shown"><a class="anchor" href="#shown"><code>shown</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> shown: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.shown"><code>Fl_*_shown</code></a> (one per window type, e.g. <code>Fl_Window_shown</code>) → C++ <code>T::shown</code> — cfltk: <code>self-&gt;shown()</code></li>
+</ul>
+<h3 id="freePosition"><a class="anchor" href="#freePosition"><code>freePosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> freePosition(): Unit</code></pre>
+<p>Lets the OS choose the position (until moved).</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.free_position"><code>Fl_*_free_position</code></a> (one per window type, e.g. <code>Fl_Window_free_position</code>) → C++ <code>T::free_position</code> — cfltk: <code>self-&gt;free_position()</code></li>
+</ul>
+<h3 id="centerScreen"><a class="anchor" href="#centerScreen"><code>centerScreen</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> centerScreen(): Unit</code></pre>
+<p>Centers the window on the screen it&#x27;s on.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>x</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Widget_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code> <em>(via <code>y</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.resize"><code>Fl_*_resize</code></a> (one per widget type, e.g. <code>Fl_Widget_resize</code>) → C++ <code>T::resize</code> — cfltk: <code>((T_Derived *)self)-&gt;resize(x, y, width, height)</code> <em>(via <code>resize</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+</ul>
+<h3 id="makeModal"><a class="anchor" href="#makeModal"><code>makeModal</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> makeModal(on: Boolean): Unit</code></pre>
+<p>Modal: blocks the other windows while shown.</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.make_modal"><code>Fl_*_make_modal</code></a> (one per window type, e.g. <code>Fl_Window_make_modal</code>) → C++ <code>T::set_modal</code>, <code>T::set_non_modal</code> — cfltk: <code>if (boolean) { self-&gt;set_modal(); } else { self-&gt;set_non_modal(); }</code></li>
+</ul>
+<h3 id="clearModalStates"><a class="anchor" href="#clearModalStates"><code>clearModalStates</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearModalStates(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.clear_modal_states"><code>Fl_*_clear_modal_states</code></a> (one per window type, e.g. <code>Fl_Window_clear_modal_states</code>) → C++ <code>T::clear_modal_states</code> — cfltk: <code>self-&gt;clear_modal_states()</code></li>
+</ul>
+<h3 id="fullscreen"><a class="anchor" href="#fullscreen"><code>fullscreen</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fullscreen(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.fullscreen"><code>Fl_*_fullscreen</code></a> (one per window type, e.g. <code>Fl_Window_fullscreen</code>) → C++ <code>T::fullscreen</code>, <code>T::fullscreen_off</code> — cfltk: <code>if (boolean) { self-&gt;fullscreen(); } else { self-&gt;fullscreen_off(); }</code></li>
+</ul>
+<h3 id="fullscreenActive"><a class="anchor" href="#fullscreenActive"><code>fullscreenActive</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fullscreenActive: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.fullscreen_active"><code>Fl_*_fullscreen_active</code></a> (one per window type, e.g. <code>Fl_Window_fullscreen_active</code>) → C++ <code>T::fullscreen_active</code> — cfltk: <code>self-&gt;fullscreen_active()</code></li>
+</ul>
+<h3 id="iconize"><a class="anchor" href="#iconize"><code>iconize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> iconize(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.iconize"><code>Fl_*_iconize</code></a> (one per window type, e.g. <code>Fl_Window_iconize</code>) → C++ <code>T::iconize</code> — cfltk: <code>self-&gt;iconize()</code></li>
+</ul>
+<h3 id="maximize"><a class="anchor" href="#maximize"><code>maximize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> maximize(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.maximize"><code>Fl_*_maximize</code></a> (one per window type, e.g. <code>Fl_Window_maximize</code>) → C++ cfltk: <code>w-&gt;maximize()</code></li>
+</ul>
+<h3 id="unMaximize"><a class="anchor" href="#unMaximize"><code>unMaximize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> unMaximize(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.un_maximize"><code>Fl_*_un_maximize</code></a> (one per window type, e.g. <code>Fl_Window_un_maximize</code>) → C++ cfltk: <code>w-&gt;un_maximize()</code></li>
+</ul>
+<h3 id="maximizeActive"><a class="anchor" href="#maximizeActive"><code>maximizeActive</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> maximizeActive: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.maximize_active"><code>Fl_*_maximize_active</code></a> (one per window type, e.g. <code>Fl_Window_maximize_active</code>) → C++ cfltk: <code>w-&gt;maximize_active()</code></li>
+</ul>
+<h3 id="makeCurrent"><a class="anchor" href="#makeCurrent"><code>makeCurrent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> makeCurrent(): Unit</code></pre>
+<p>Draws into this window from outside <code>draw</code> (for immediate-mode drawing).</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.make_current"><code>Fl_*_make_current</code></a> (one per window type, e.g. <code>Fl_Window_make_current</code>) → C++ <code>T::make_current</code> — cfltk: <code>((Fl_Window *)self)-&gt;make_current()</code></li>
+</ul>
+<h3 id="border"><a class="anchor" href="#border"><code>border</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> border: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.border"><code>Fl_*_border</code></a> (one per window type, e.g. <code>Fl_Window_border</code>) → C++ <code>T::border</code> — cfltk: <code>self-&gt;border()</code></li>
+</ul>
+<h3 id="border_-eq"><a class="anchor" href="#border_-eq"><code>border_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> border_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_border"><code>Fl_*_set_border</code></a> (one per window type, e.g. <code>Fl_Window_set_border</code>) → C++ <code>T::border</code> — cfltk: <code>self-&gt;border(flag)</code></li>
+</ul>
+<h3 id="sizeRange"><a class="anchor" href="#sizeRange"><code>sizeRange</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> sizeRange(minW: Int, minH: Int, maxW: Int = 0, maxH: Int = 0): Unit</code></pre>
+<p>Min/max size the user can resize to (max 0 = unlimited).</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.size_range"><code>Fl_*_size_range</code></a> (one per window type, e.g. <code>Fl_Window_size_range</code>) → C++ <code>T::size_range</code> — cfltk: <code>self-&gt;size_range(minw, minh, maxw, maxh)</code></li>
+</ul>
+<h3 id="hotspot"><a class="anchor" href="#hotspot"><code>hotspot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hotspot(w: Widget): Unit</code></pre>
+<p>Positions the window so that <code>w</code> is under the mouse.</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.hotspot"><code>Fl_*_hotspot</code></a> (one per window type, e.g. <code>Fl_Window_hotspot</code>) → C++ <code>T::hotspot</code> — cfltk: <code>self-&gt;hotspot(wid)</code></li>
+</ul>
+<h3 id="forcePosition"><a class="anchor" href="#forcePosition"><code>forcePosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> forcePosition(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.force_position"><code>Fl_*_force_position</code></a> (one per window type, e.g. <code>Fl_Window_force_position</code>) → C++ <code>T::force_position</code> — cfltk: <code>((T_Derived *)self)-&gt;force_position(flag)</code></li>
+</ul>
+<h3 id="decoratedW"><a class="anchor" href="#decoratedW"><code>decoratedW</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> decoratedW: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.decorated_w"><code>Fl_*_decorated_w</code></a> (one per window type, e.g. <code>Fl_Window_decorated_w</code>) → C++ <code>T::decorated_w</code> — cfltk: <code>self-&gt;decorated_w()</code></li>
+</ul>
+<h3 id="decoratedH"><a class="anchor" href="#decoratedH"><code>decoratedH</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> decoratedH: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.decorated_h"><code>Fl_*_decorated_h</code></a> (one per window type, e.g. <code>Fl_Window_decorated_h</code>) → C++ <code>T::decorated_h</code> — cfltk: <code>self-&gt;decorated_h()</code></li>
+</ul>
+<h3 id="xRoot"><a class="anchor" href="#xRoot"><code>xRoot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> xRoot: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.x_root"><code>Fl_*_x_root</code></a> (one per window type, e.g. <code>Fl_Window_x_root</code>) → C++ <code>T::x_root</code> — cfltk: <code>self-&gt;x_root()</code></li>
+</ul>
+<h3 id="yRoot"><a class="anchor" href="#yRoot"><code>yRoot</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> yRoot: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.y_root"><code>Fl_*_y_root</code></a> (one per window type, e.g. <code>Fl_Window_y_root</code>) → C++ <code>T::y_root</code> — cfltk: <code>self-&gt;y_root()</code></li>
+</ul>
+<h3 id="screenNum"><a class="anchor" href="#screenNum"><code>screenNum</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenNum: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.screen_num"><code>Fl_*_screen_num</code></a> (one per window type, e.g. <code>Fl_Window_screen_num</code>) → C++ <code>T::screen_num</code> — cfltk: <code>self-&gt;screen_num()</code></li>
+</ul>
+<h3 id="screenNum_-eq"><a class="anchor" href="#screenNum_-eq"><code>screenNum_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> screenNum_=(n: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_screen_num"><code>Fl_*_set_screen_num</code></a> (one per window type, e.g. <code>Fl_Window_set_screen_num</code>) → C++ <code>T::screen_num</code> — cfltk: <code>self-&gt;screen_num(screen_num)</code></li>
+</ul>
+<h3 id="waitForExpose"><a class="anchor" href="#waitForExpose"><code>waitForExpose</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> waitForExpose(): Unit</code></pre>
+<p>Waits until the window is really on screen (after <code>show()</code>).</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.wait_for_expose"><code>Fl_*_wait_for_expose</code></a> (one per window type, e.g. <code>Fl_Window_wait_for_expose</code>) <em>(blocking)</em> → C++ <code>T::wait_for_expose</code> — cfltk: <code>self-&gt;wait_for_expose()</code></li>
+</ul>
+<h3 id="opacity"><a class="anchor" href="#opacity"><code>opacity</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> opacity: Int</code></pre>
+<p>Window opacity, 0 (transparent) to 255.</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.alpha"><code>Fl_*_alpha</code></a> (one per window type, e.g. <code>Fl_Window_alpha</code>) → C++ <code>T::alpha</code> — cfltk: <code>((T_Derived *)self)-&gt;alpha()</code></li>
+</ul>
+<h3 id="opacity_-eq"><a class="anchor" href="#opacity_-eq"><code>opacity_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> opacity_=(a: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_alpha"><code>Fl_*_set_alpha</code></a> (one per window type, e.g. <code>Fl_Window_set_alpha</code>) → C++ <code>T::set_alpha</code> — cfltk: <code>((T_Derived *)self)-&gt;set_alpha(val)</code></li>
+</ul>
+<h3 id="setCursor"><a class="anchor" href="#setCursor"><code>setCursor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCursor(c: Cursor): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_cursor"><code>Fl_*_set_cursor</code></a> (one per window type, e.g. <code>Fl_Window_set_cursor</code>) → C++ <code>T::cursor</code> — cfltk: <code>self-&gt;cursor((Fl_Cursor)cursor)</code></li>
+</ul>
+<h3 id="defaultCursor"><a class="anchor" href="#defaultCursor"><code>defaultCursor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> defaultCursor(c: Cursor): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.default_cursor"><code>Fl_*_default_cursor</code></a> (one per window type, e.g. <code>Fl_Window_default_cursor</code>) → C++ <code>T::default_cursor</code> — cfltk: <code>self-&gt;default_cursor((Fl_Cursor)cursor)</code></li>
+</ul>
+<h3 id="setCursorImage"><a class="anchor" href="#setCursorImage"><code>setCursorImage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCursorImage(img: Image, hotX: Int, hotY: Int): Unit</code></pre>
+<p>Uses <code>img</code> as mouse cursor, with its hot spot at (hotX, hotY).</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_cursor_image"><code>Fl_*_set_cursor_image</code></a> (one per window type, e.g. <code>Fl_Window_set_cursor_image</code>) → C++ <code>T::cursor</code> — cfltk: <code>self-&gt;cursor((const Fl_RGB_Image *)image, hot_x, hot_y)</code></li>
+</ul>
+<h3 id="xclass"><a class="anchor" href="#xclass"><code>xclass</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> xclass: String</code></pre>
+<p>Window class name (X11 WM_CLASS, Wayland app id).</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.xclass"><code>Fl_*_xclass</code></a> (one per window type, e.g. <code>Fl_Window_xclass</code>) → C++ <code>T::xclass</code> — cfltk: <code>self-&gt;xclass()</code></li>
+</ul>
+<h3 id="xclass_-eq"><a class="anchor" href="#xclass_-eq"><code>xclass_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> xclass_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_xclass"><code>Fl_*_set_xclass</code></a> (one per window type, e.g. <code>Fl_Window_set_xclass</code>) → C++ <code>T::xclass</code> — cfltk: <code>self-&gt;xclass(s)</code></li>
+</ul>
+<h3 id="iconLabel"><a class="anchor" href="#iconLabel"><code>iconLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> iconLabel: String</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.icon_label"><code>Fl_*_icon_label</code></a> (one per window type, e.g. <code>Fl_Window_icon_label</code>) → C++ <code>T::iconlabel</code> — cfltk: <code>self-&gt;iconlabel()</code></li>
+</ul>
+<h3 id="iconLabel_-eq"><a class="anchor" href="#iconLabel_-eq"><code>iconLabel_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> iconLabel_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_icon_label"><code>Fl_*_set_icon_label</code></a> (one per window type, e.g. <code>Fl_Window_set_icon_label</code>) → C++ <code>T::iconlabel</code> — cfltk: <code>self-&gt;iconlabel(label)</code></li>
+</ul>
+<h3 id="setIcon"><a class="anchor" href="#setIcon"><code>setIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setIcon(img: Option[Image]): Unit</code></pre>
+<p>Sets (or with None clears) the window icon. FLTK keeps its own copy.</p>
+<p>FLTK window icons are RGB images: cfltk casts whatever it gets to
+<code>Fl_RGB_Image*</code>, so other image types are converted first (<code>toRgb</code>).
+There&#x27;s no getter: cfltk&#x27;s <code>icon()</code> returns FLTK&#x27;s legacy platform icon
+data, not an image.</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_icon"><code>Fl_*_set_icon</code></a> (one per window type, e.g. <code>Fl_Window_set_icon</code>) → C++ <code>T::icon</code> — cfltk: <code>self-&gt;icon((const Fl_RGB_Image *)((Fl_Image *)image))</code></li>
+</ul>
+<h3 id="setIcon-2"><a class="anchor" href="#setIcon-2"><code>setIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setIcon(img: Image): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_icon"><code>Fl_*_set_icon</code></a> (one per window type, e.g. <code>Fl_Window_set_icon</code>) → C++ <code>T::icon</code> — cfltk: <code>self-&gt;icon((const Fl_RGB_Image *)((Fl_Image *)image))</code> <em>(via <code>setIcon</code>)</em></li>
+</ul>
+<h3 id="shape"><a class="anchor" href="#shape"><code>shape</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> shape: Option[Image]</code></pre>
+<p>Non-rectangular window: the image&#x27;s transparent parts are cut out.</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.shape"><code>Fl_*_shape</code></a> (one per window type, e.g. <code>Fl_Window_shape</code>) → C++ <code>T::shape</code>, <code>T::copy</code> — cfltk: <code>(self-&gt;shape()); if (!temp) return nullptr; (((Fl_Image *)temp)-&gt;copy())</code></li>
+</ul>
+<h3 id="shape_-eq"><a class="anchor" href="#shape_-eq"><code>shape_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> shape_=(img: Option[Image]): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_shape"><code>Fl_*_set_shape</code></a> (one per window type, e.g. <code>Fl_Window_set_shape</code>) → C++ <code>T::shape</code>, <code>T::copy</code> — cfltk: 4-line body in <code>cfl_window.cpp</code></li>
+</ul>
+<h3 id="setOverride"><a class="anchor" href="#setOverride"><code>setOverride</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setOverride(): Unit</code></pre>
+<p>Override-redirect (no decorations, not managed: popups, tooltips).</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.set_override"><code>Fl_*_set_override</code></a> (one per window type, e.g. <code>Fl_Window_set_override</code>) → C++ <code>T::set_override</code> — cfltk: <code>self-&gt;set_override()</code></li>
+</ul>
+<h3 id="isOverride"><a class="anchor" href="#isOverride"><code>isOverride</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isOverride: Boolean</code></pre>
+<h3 id="rawHandle"><a class="anchor" href="#rawHandle"><code>rawHandle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rawHandle: Ptr[Byte]</code></pre>
+<p>The platform window (NSWindow*, HWND, X11 Window...).</p>
+<ul>
+<li><a href="../sys/families.html#WINDOW_DEFINE.raw_handle"><code>Fl_*_raw_handle</code></a> (one per window type, e.g. <code>Fl_Window_raw_handle</code>) → C++ <code>fl_xid</code> — cfltk: <code>void *temp = (void *)fl_xid(w)</code></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="GroupExt.html"><code>GroupExt</code></a>: <a href="GroupExt.html#begin"><code>begin</code></a>, <a href="GroupExt.html#end"><code>end</code></a>, <a href="GroupExt.html#within"><code>within</code></a>, <a href="GroupExt.html#add"><code>add</code></a>, <a href="GroupExt.html#insert"><code>insert</code></a>, <a href="GroupExt.html#remove"><code>remove</code></a>, <a href="GroupExt.html#removeByIndex"><code>removeByIndex</code></a>, <a href="GroupExt.html#clear"><code>clear</code></a>, <a href="GroupExt.html#find"><code>find</code></a>, <a href="GroupExt.html#childCount"><code>childCount</code></a>, <a href="GroupExt.html#child"><code>child</code></a>, <a href="GroupExt.html#children"><code>children</code></a>, <a href="GroupExt.html#resizable"><code>resizable</code></a>, <a href="GroupExt.html#makeResizable"><code>makeResizable</code></a>, <a href="GroupExt.html#addResizable"><code>addResizable</code></a>, <a href="GroupExt.html#clipChildren"><code>clipChildren</code></a>, <a href="GroupExt.html#clipChildren_-eq"><code>clipChildren_=</code></a>, <a href="GroupExt.html#initSizes"><code>initSizes</code></a>, <a href="GroupExt.html#bounds"><code>bounds</code></a>, <a href="GroupExt.html#drawChild"><code>drawChild</code></a>, <a href="GroupExt.html#updateChild"><code>updateChild</code></a>, <a href="GroupExt.html#drawOutsideLabel"><code>drawOutsideLabel</code></a>, <a href="GroupExt.html#drawChildren"><code>drawChildren</code></a></li>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="WindowCompanion.html" title="WindowCompanion">&larr; WindowCompanion</a><a class="next" href="Windows.html" title="Windows">Windows &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

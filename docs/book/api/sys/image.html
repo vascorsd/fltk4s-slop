@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fltk.sys.image - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a class="active" href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/sys/image.html">fltk.sys.image</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="fltksysimage"><a class="anchor" href="#fltksysimage"><code>fltk.sys.image</code></a></h1>
+<p>Generated from cfltk&#x27;s <code>cfltk/cfl_image.h</code> · source: <a href="../../../../modules/fltk-sys/src/main/scala/fltk/sys/image.scala"><code>image.scala</code></a> · 300 functions</p>
+<h2 id="types-made-by-family-macros"><a class="anchor" href="#types-made-by-family-macros">Types made by family macros</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>cfltk type</th><th>Families</th></tr></thead>
+<tbody>
+<tr><td><code>Fl_Anim_GIF_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_BMP_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_GIF_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_ICO_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_JPEG_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_PNG_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_PNM_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Pixmap</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_RGB_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_SVG_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Shared_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_Tiled_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_XBM_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+<tr><td><code>Fl_XPM_Image</code></td><td><a href="families.html#IMAGE_DEFINE"><code>IMAGE_DEFINE</code></a></td></tr>
+</tbody></table></div>
+<h2 id="functions"><a class="anchor" href="#functions">Functions</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Scala signature</th><th>FLTK C++ (from cfltk&#x27;s body)</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Fl_Image_color_average"></span><code>Fl_Image_color_average</code></td><td><code>(self: Ptr[Fl_Image], c: CUnsignedInt, i: CFloat): Unit</code></td><td><code>Fl_Image::color_average</code> — <code>self-&gt;color_average((Fl_Color)c, i)</code></td><td><a href="../core/Image.html#colorAverage"><code>Image.colorAverage</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Image_desaturate"></span><code>Fl_Image_desaturate</code></td><td><code>(self: Ptr[Fl_Image]): Unit</code></td><td><code>Fl_Image::desaturate</code> — <code>self-&gt;desaturate()</code></td><td><a href="../core/Image.html#desaturate"><code>Image.desaturate</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Image_uncache"></span><code>Fl_Image_uncache</code></td><td><code>(self: Ptr[Fl_Image]): Unit</code></td><td><code>Fl_Image::uncache</code> — <code>self-&gt;uncache()</code></td><td><a href="../core/Image.html#uncache"><code>Image.uncache</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Image_label_widget"></span><code>Fl_Image_label_widget</code></td><td><code>(self: Ptr[Fl_Image], w: Ptr[Byte]): Unit</code></td><td><code>Fl_Image::label</code> — <code>self-&gt;label((Fl_Widget *)w)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Image_label_menu_item"></span><code>Fl_Image_label_menu_item</code></td><td><code>(self: Ptr[Fl_Image], m: Ptr[Byte]): Unit</code></td><td><code>Fl_Image::label</code> — <code>self-&gt;label((Fl_Menu_Item *)m)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_Image_set_scaling_algorithm"></span><code>Fl_Image_set_scaling_algorithm</code></td><td><code>(algorithm: CInt): Unit</code></td><td><code>Fl_Image::scaling_algorithm</code> — <code>Fl_Image::scaling_algorithm((Fl_RGB_Scaling)algorithm)</code></td><td><a href="../core/Image.html#setScalingAlgorithm"><code>Image.setScalingAlgorithm</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Image_scaling_algorithm"></span><code>Fl_Image_scaling_algorithm</code></td><td><code>(): CInt</code></td><td><code>Fl_Image::scaling_algorithm</code> — <code>Fl_Image::scaling_algorithm()); return (intret</code></td><td><a href="../core/Image.html#scalingAlgorithm"><code>Image.scalingAlgorithm</code></a></td></tr>
+<tr><td><span class="target" id="Fl_RGB_Image_set_scaling_algorithm"></span><code>Fl_RGB_Image_set_scaling_algorithm</code></td><td><code>(algorithm: CInt): Unit</code></td><td><code>Fl_Image::RGB_scaling</code> — <code>Fl_Image::RGB_scaling((Fl_RGB_Scaling)algorithm)</code></td><td><a href="../core/RgbImage.html#setScalingAlgorithm"><code>RgbImage.setScalingAlgorithm</code></a></td></tr>
+<tr><td><span class="target" id="Fl_RGB_Image_scaling_algorithm"></span><code>Fl_RGB_Image_scaling_algorithm</code></td><td><code>(): CInt</code></td><td><code>Fl_Image::RGB_scaling</code> — <code>Fl_Image::RGB_scaling()); return (intret</code></td><td><a href="../core/RgbImage.html#scalingAlgorithm"><code>RgbImage.scalingAlgorithm</code></a></td></tr>
+<tr><td><span class="target" id="Fl_JPEG_Image_new"></span><code>Fl_JPEG_Image_new</code></td><td><code>(filename: CString): Ptr[Fl_JPEG_Image]</code></td><td><code>new Fl_JPEG_Image</code> — <code>new Fl_JPEG_Image(filename)</code></td><td><a href="../core/JpegImage.html#load"><code>JpegImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_JPEG_Image_from"></span><code>Fl_JPEG_Image_from</code></td><td><code>(data: Ptr[CUnsignedChar]): Ptr[Fl_JPEG_Image]</code></td><td><code>new Fl_JPEG_Image</code> — <code>new Fl_JPEG_Image(nullptr, data)</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_PNG_Image_new"></span><code>Fl_PNG_Image_new</code></td><td><code>(filename: CString): Ptr[Fl_PNG_Image]</code></td><td><code>new Fl_PNG_Image</code> — <code>new Fl_PNG_Image(filename)</code></td><td><a href="../core/PngImage.html#load"><code>PngImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_PNG_Image_from"></span><code>Fl_PNG_Image_from</code></td><td><code>(data: Ptr[CUnsignedChar], size: CInt): Ptr[Fl_PNG_Image]</code></td><td><code>new Fl_PNG_Image</code> — <code>new Fl_PNG_Image(nullptr, data, size)</code></td><td><a href="../core/PngImage.html#fromData"><code>PngImage.fromData</code></a></td></tr>
+<tr><td><span class="target" id="Fl_SVG_Image_new"></span><code>Fl_SVG_Image_new</code></td><td><code>(filename: CString): Ptr[Fl_SVG_Image]</code></td><td><code>new Fl_SVG_Image</code> — <code>new Fl_SVG_Image(filename)</code></td><td><a href="../core/SvgImage.html#load"><code>SvgImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_SVG_Image_from"></span><code>Fl_SVG_Image_from</code></td><td><code>(data: CString): Ptr[Fl_SVG_Image]</code></td><td><code>new Fl_SVG_Image</code> — <code>new Fl_SVG_Image(nullptr, data)</code></td><td><a href="../core/SvgImage.html#fromData"><code>SvgImage.fromData</code></a></td></tr>
+<tr><td><span class="target" id="Fl_SVG_Image_normalize"></span><code>Fl_SVG_Image_normalize</code></td><td><code>(self: Ptr[Fl_SVG_Image]): Unit</code></td><td><code>Fl_SVG_Image::normalize</code> — <code>self-&gt;normalize()</code></td><td><a href="../core/Image.html#toRgbData"><code>Image.toRgbData</code></a>, <a href="../core/SvgImage.html#normalize"><code>SvgImage.normalize</code></a></td></tr>
+<tr><td><span class="target" id="Fl_BMP_Image_new"></span><code>Fl_BMP_Image_new</code></td><td><code>(filename: CString): Ptr[Fl_BMP_Image]</code></td><td><code>new Fl_BMP_Image</code> — <code>new Fl_BMP_Image(filename)</code></td><td><a href="../core/BmpImage.html#load"><code>BmpImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_BMP_Image_from"></span><code>Fl_BMP_Image_from</code></td><td><code>(data: Ptr[CUnsignedChar], len: CLong): Ptr[Fl_BMP_Image]</code></td><td><code>new Fl_BMP_Image</code> — <code>new Fl_BMP_Image(nullptr, data, len)</code></td><td><a href="../core/BmpImage.html#fromData"><code>BmpImage.fromData</code></a></td></tr>
+<tr><td><span class="target" id="Fl_GIF_Image_new"></span><code>Fl_GIF_Image_new</code></td><td><code>(filename: CString): Ptr[Fl_GIF_Image]</code></td><td><code>new Fl_GIF_Image</code> — <code>new Fl_GIF_Image(filename)</code></td><td><a href="../core/GifImage.html#load"><code>GifImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_GIF_Image_from"></span><code>Fl_GIF_Image_from</code></td><td><code>(data: Ptr[CUnsignedChar], len: CUnsignedLong): Ptr[Fl_GIF_Image]</code></td><td><code>new Fl_GIF_Image</code> — <code>new Fl_GIF_Image(nullptr, data, len)</code></td><td><a href="../core/GifImage.html#fromData"><code>GifImage.fromData</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_new"></span><code>Fl_Anim_GIF_Image_new</code></td><td><code>(filename: CString, canvas: Ptr[Byte], flags: CUnsignedShort): Ptr[Fl_Anim_GIF_Image]</code></td><td><code>new Fl_Anim_GIF_Image</code> — <code>new Fl_Anim_GIF_Image(filename, (Fl_Widget *)canvas, flags)</code></td><td><a href="../core/AnimGifImage.html#load"><code>AnimGifImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_from"></span><code>Fl_Anim_GIF_Image_from</code></td><td><code>(imagename: CString, data: Ptr[CUnsignedChar], length: CUnsignedLong, canvas: Ptr[Byte], flags: CUnsignedShort): Ptr[Fl_Anim_GIF_Image]</code></td><td><code>new Fl_Anim_GIF_Image</code> — <code>new Fl_Anim_GIF_Image( imagename, data, length, (Fl_Widget *)canvas, flags )</code></td><td><a href="../core/AnimGifImage.html#fromData"><code>AnimGifImage.fromData</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_delay"></span><code>Fl_Anim_GIF_Image_delay</code></td><td><code>(self: Ptr[Fl_Anim_GIF_Image], frame_: CInt): CDouble</code></td><td><code>Fl_Anim_GIF_Image::delay</code> — <code>self-&gt;delay(frame_)</code></td><td><a href="../core/AnimGifImage.html#delay"><code>AnimGifImage.delay</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_set_delay"></span><code>Fl_Anim_GIF_Image_set_delay</code></td><td><code>(self: Ptr[Fl_Anim_GIF_Image], frame: CInt, delay: CDouble): Unit</code></td><td><code>Fl_Anim_GIF_Image::delay</code> — <code>self-&gt;delay(frame, delay)</code></td><td><a href="../core/AnimGifImage.html#setDelay"><code>AnimGifImage.setDelay</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_is_animated"></span><code>Fl_Anim_GIF_Image_is_animated</code></td><td><code>(self: Ptr[Fl_Anim_GIF_Image]): CInt</code></td><td><code>Fl_Anim_GIF_Image::is_animated</code> — <code>self-&gt;is_animated()</code></td><td><a href="../core/AnimGifImage.html#isAnimated"><code>AnimGifImage.isAnimated</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_set_speed"></span><code>Fl_Anim_GIF_Image_set_speed</code></td><td><code>(self: Ptr[Fl_Anim_GIF_Image], speed: CDouble): Unit</code></td><td><code>Fl_Anim_GIF_Image::speed</code> — <code>self-&gt;speed(speed)</code></td><td><a href="../core/AnimGifImage.html#speed_-eq"><code>AnimGifImage.speed_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_speed"></span><code>Fl_Anim_GIF_Image_speed</code></td><td><code>(self: Ptr[Fl_Anim_GIF_Image]): CDouble</code></td><td><code>Fl_Anim_GIF_Image::speed</code> — <code>self-&gt;speed()</code></td><td><a href="../core/AnimGifImage.html#speed"><code>AnimGifImage.speed</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_start"></span><code>Fl_Anim_GIF_Image_start</code></td><td><code>(self: Ptr[Fl_Anim_GIF_Image]): CInt</code></td><td><code>Fl_Anim_GIF_Image::start</code> — <code>self-&gt;start()</code></td><td><a href="../core/AnimGifImage.html#start"><code>AnimGifImage.start</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_stop"></span><code>Fl_Anim_GIF_Image_stop</code></td><td><code>(self: Ptr[Fl_Anim_GIF_Image]): CInt</code></td><td><code>Fl_Anim_GIF_Image::stop</code> — <code>self-&gt;stop()</code></td><td><a href="../core/AnimGifImage.html#stop"><code>AnimGifImage.stop</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_next"></span><code>Fl_Anim_GIF_Image_next</code></td><td><code>(self: Ptr[Fl_Anim_GIF_Image]): CInt</code></td><td><code>Fl_Anim_GIF_Image::next</code> — <code>self-&gt;next()</code></td><td><a href="../core/AnimGifImage.html#nextFrame"><code>AnimGifImage.nextFrame</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Anim_GIF_Image_playing"></span><code>Fl_Anim_GIF_Image_playing</code></td><td><code>(self: Ptr[Fl_Anim_GIF_Image]): CInt</code></td><td><code>Fl_Anim_GIF_Image::playing</code> — <code>self-&gt;playing()</code></td><td><a href="../core/AnimGifImage.html#playing"><code>AnimGifImage.playing</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Pixmap_new"></span><code>Fl_Pixmap_new</code></td><td><code>(D: Ptr[CString]): Ptr[Fl_Pixmap]</code></td><td><code>Fl_Pixmap temp(D); temp.copy(temp.w(), temp.h())); return (Fl_Pixmap *ret</code></td><td><a href="../core/Pixmap.html#apply"><code>Pixmap.apply</code></a></td></tr>
+<tr><td><span class="target" id="Fl_XPM_Image_new"></span><code>Fl_XPM_Image_new</code></td><td><code>(filename: CString): Ptr[Fl_XPM_Image]</code></td><td><code>new Fl_XPM_Image</code> — <code>new Fl_XPM_Image(filename)</code></td><td><a href="../core/XpmImage.html#load"><code>XpmImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_XBM_Image_new"></span><code>Fl_XBM_Image_new</code></td><td><code>(filename: CString): Ptr[Fl_XBM_Image]</code></td><td><code>new Fl_XBM_Image</code> — <code>new Fl_XBM_Image(filename)</code></td><td><a href="../core/XbmImage.html#load"><code>XbmImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_PNM_Image_new"></span><code>Fl_PNM_Image_new</code></td><td><code>(filename: CString): Ptr[Fl_PNM_Image]</code></td><td><code>new Fl_PNM_Image</code> — <code>new Fl_PNM_Image(filename)</code></td><td><a href="../core/PnmImage.html#load"><code>PnmImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Tiled_Image_new"></span><code>Fl_Tiled_Image_new</code></td><td><code>(i: Ptr[Fl_Image], w: CInt, h: CInt): Ptr[Fl_Tiled_Image]</code></td><td><code>new Fl_Tiled_Image</code> — <code>new Fl_Tiled_Image(i-&gt;copy(), w, h)</code></td><td><a href="../core/TiledImage.html#apply"><code>TiledImage.apply</code></a></td></tr>
+<tr><td><span class="target" id="Fl_RGB_Image_new"></span><code>Fl_RGB_Image_new</code></td><td><code>(bits: Ptr[CUnsignedChar], W: CInt, H: CInt, depth: CInt, ld: CInt): Ptr[Fl_RGB_Image]</code></td><td><code>new Fl_RGB_Image</code></td><td><a href="../core/RgbImage.html#apply"><code>RgbImage.apply</code></a></td></tr>
+<tr><td><span class="target" id="Fl_RGB_Image_from_data"></span><code>Fl_RGB_Image_from_data</code></td><td><code>(bits: Ptr[CUnsignedChar], W: CInt, H: CInt, depth: CInt, ld: CInt): Ptr[Fl_RGB_Image]</code></td><td><code>new Fl_RGB_Image</code></td><td><a href="../core/RgbImage.html#fromBuffer"><code>RgbImage.fromBuffer</code></a></td></tr>
+<tr><td><span class="target" id="Fl_RGB_Image_from_pixmap"></span><code>Fl_RGB_Image_from_pixmap</code></td><td><code>(image: Ptr[Fl_Pixmap]): Ptr[Fl_RGB_Image]</code></td><td><code>new Fl_RGB_Image</code>, <code>fl_convert_pixmap</code></td><td><a href="../core/Image.html#toRgb"><code>Image.toRgb</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Shared_Image_get"></span><code>Fl_Shared_Image_get</code></td><td><code>(name: CString, W: CInt, H: CInt): Ptr[Fl_Shared_Image]</code></td><td><code>Fl_Shared_Image::get</code> — <code>Fl_Shared_Image::get(name, W, H)</code></td><td><a href="../core/SharedImage.html#load"><code>SharedImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Shared_Image_from_rgb"></span><code>Fl_Shared_Image_from_rgb</code></td><td><code>(rgb: Ptr[Fl_RGB_Image], own_it: CInt): Ptr[Fl_Shared_Image]</code></td><td><code>Fl_Shared_Image::get</code> — <code>Fl_Shared_Image::get((Fl_RGB_Image *)rgb-&gt;copy(), own_it)</code></td><td><a href="../core/SharedImage.html#fromImage"><code>SharedImage.fromImage</code></a></td></tr>
+<tr><td><span class="target" id="Fl_ICO_Image_new"></span><code>Fl_ICO_Image_new</code></td><td><code>(filename: CString, id: CInt): Ptr[Fl_ICO_Image]</code></td><td><code>new Fl_ICO_Image</code> — <code>new Fl_ICO_Image(filename, id)</code></td><td><a href="../core/IcoImage.html#load"><code>IcoImage.load</code></a></td></tr>
+<tr><td><span class="target" id="Fl_ICO_Image_from_data"></span><code>Fl_ICO_Image_from_data</code></td><td><code>(bits: Ptr[CUnsignedChar], len: CUnsignedLong, id: CInt): Ptr[Fl_ICO_Image]</code></td><td><code>new Fl_ICO_Image</code> — <code>new Fl_ICO_Image(nullptr, id, bits, len)</code></td><td><a href="../core/IcoImage.html#fromData"><code>IcoImage.fromData</code></a></td></tr>
+<tr><td><span class="target" id="Fl_ICO_Image_icondirentry"></span><code>Fl_ICO_Image_icondirentry</code></td><td><code>(self: Ptr[Fl_ICO_Image], size: Ptr[CUnsignedLong]): Ptr[Byte]</code></td><td><code>Fl_ICO_Image::icondirentry</code>, <code>Fl_ICO_Image::idcount</code></td><td></td></tr>
+<tr><td><span class="target" id="Fl_register_images"></span><code>Fl_register_images</code></td><td><code>(): Unit</code></td><td><code>fl_register_images</code> — <code>fl_register_images()</code></td><td><a href="../core/App.html#init"><code>App.init</code></a>, <a href="../core/Image.html#registerImages"><code>Image.registerImages</code></a></td></tr>
+</tbody></table></div>
+
+<nav class="pager"><a class="prev" href="group.html" title="fltk.sys.group">&larr; fltk.sys.group</a><a class="next" href="input.html" title="fltk.sys.input">fltk.sys.input &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

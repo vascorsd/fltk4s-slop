@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabs - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Tabs.html">Tabs</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="tabs"><a class="anchor" href="#tabs"><code>Tabs</code></a></h1>
+<p><strong>widget class</strong> <code>fltk.Tabs</code> · FLTK C++ class <code>Fl_Tabs</code> · cfltk <code>Fl_Tabs_*</code> in <code>fltk.sys.group</code> (from <code>cfltk/cfl_group.h</code>) · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/widgets.scala"><code>widgets.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Tabs <span class="k">private</span>[fltk] (r: Raw, created: Boolean) <span class="k">extends</span> Widget(r, fltk.ops.Fl_Tabs, created), GroupExt, TabsMethods</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> Tabs <span class="k">extends</span> WidgetCompanion[Tabs](fltk.ops.Fl_Tabs, <span class="k">new</span> Tabs(_, true))</code></pre>
+<p>FLTK&#x27;s <code>Fl_Tabs</code>.</p>
+<h2 id="constructors"><a class="anchor" href="#constructors">Constructors</a></h2>
+<p>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <code>Tabs(x, y, w, h, label = &quot;&quot;)</code> and <code>Tabs()</code> (all zero; size it later or put it in a layout). The new widget is added to the current group.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.new"><code>Fl_Tabs_new</code></a> → C++ <code>new Fl_Tabs</code> — cfltk: <code>new T_Derived(x, y, width, height, title)</code></li>
+</ul>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="value"><a class="anchor" href="#value"><code>value</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> value: Option[Widget]</code></pre>
+<p>The selected tab (child).</p>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_value"><code>Fl_Tabs_value</code></a> → C++ <code>Fl_Tabs::value</code> — cfltk: <code>self-&gt;value()</code></li>
+</ul>
+<h3 id="value_-eq"><a class="anchor" href="#value_-eq"><code>value_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> value_=(w: Widget): Unit</code></pre>
+<p>Selects tab <code>w</code>; throws if it isn&#x27;t a child.</p>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_set_value"><code>Fl_Tabs_set_value</code></a> → C++ <code>Fl_Tabs::value</code> — cfltk: <code>self-&gt;value(w)</code></li>
+</ul>
+<h3 id="setValue"><a class="anchor" href="#setValue"><code>setValue</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setValue(w: Widget): Unit</code></pre>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_set_value"><code>Fl_Tabs_set_value</code></a> → C++ <code>Fl_Tabs::value</code> — cfltk: <code>self-&gt;value(w)</code> <em>(via <code>value_=</code>)</em></li>
+</ul>
+<h3 id="push"><a class="anchor" href="#push"><code>push</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> push: Option[Widget]</code></pre>
+<p>The tab being pushed (mouse down on its label), if any.</p>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_push"><code>Fl_Tabs_push</code></a> → C++ <code>Fl_Tabs::push</code> — cfltk: <code>self-&gt;push()</code></li>
+</ul>
+<h3 id="push_-eq"><a class="anchor" href="#push_-eq"><code>push_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> push_=(w: Option[Widget]): Unit</code></pre>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_set_push"><code>Fl_Tabs_set_push</code></a> → C++ <code>Fl_Tabs::push</code> — cfltk: <code>self-&gt;push(w)</code> <em>(via <code>setPush</code>)</em></li>
+</ul>
+<h3 id="setPush"><a class="anchor" href="#setPush"><code>setPush</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setPush(w: Option[Widget]): Unit</code></pre>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_set_push"><code>Fl_Tabs_set_push</code></a> → C++ <code>Fl_Tabs::push</code> — cfltk: <code>self-&gt;push(w)</code></li>
+</ul>
+<h3 id="clientArea"><a class="anchor" href="#clientArea"><code>clientArea</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clientArea: (Int, Int, Int, Int)</code></pre>
+<p>The area left for the tabs&#x27; contents, as (x, y, w, h).</p>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_client_area"><code>Fl_Tabs_client_area</code></a> → C++ <code>Fl_Tabs::client_area</code> — cfltk: <code>self-&gt;client_area(*rx, *ry, *rw, *rh)</code></li>
+</ul>
+<h3 id="tabAlign"><a class="anchor" href="#tabAlign"><code>tabAlign</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tabAlign: Align</code></pre>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_tab_align"><code>Fl_Tabs_tab_align</code></a> → C++ <code>Fl_Tabs::tab_align</code> — cfltk: <code>self-&gt;tab_align()</code></li>
+</ul>
+<h3 id="tabAlign_-eq"><a class="anchor" href="#tabAlign_-eq"><code>tabAlign_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tabAlign_=(a: Align): Unit</code></pre>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_set_tab_align"><code>Fl_Tabs_set_tab_align</code></a> → C++ <code>Fl_Tabs::tab_align</code> — cfltk: <code>self-&gt;tab_align(a)</code></li>
+</ul>
+<h3 id="setTabAlign"><a class="anchor" href="#setTabAlign"><code>setTabAlign</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setTabAlign(a: Align): Unit</code></pre>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_set_tab_align"><code>Fl_Tabs_set_tab_align</code></a> → C++ <code>Fl_Tabs::tab_align</code> — cfltk: <code>self-&gt;tab_align(a)</code> <em>(via <code>tabAlign_=</code>)</em></li>
+</ul>
+<h3 id="handleOverflow"><a class="anchor" href="#handleOverflow"><code>handleOverflow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> handleOverflow(ov: TabsOverflow): Unit</code></pre>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/group.html#Fl_Tabs_handle_overflow"><code>Fl_Tabs_handle_overflow</code></a> → C++ <code>Fl_Tabs::handle_overflow</code> — cfltk: <code>self-&gt;handle_overflow(ov)</code></li>
+</ul>
+<h3 id="autoLayout"><a class="anchor" href="#autoLayout"><code>autoLayout</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> autoLayout(tabHeight: Int = 30): Unit</code></pre>
+<p>Sizes every child group to the area under the tab row (<code>tabHeight</code> px
+high), now and whenever the Tabs are resized. Rust&#x27;s <code>auto_layout</code>.
+A fixed tab height avoids FLTK recomputing it from the children (which
+makes the tab row grow when children were resized oddly).</p>
+<p><em>From <code>TabsMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.children"><code>Fl_*_children</code></a> (one per group type, e.g. <code>Fl_Tabs_children</code>) → C++ <code>T::children</code> — cfltk: <code>self-&gt;children()</code> <em>(via <code>children</code>)</em></li>
+<li><a href="../sys/families.html#GROUP_DEFINE.child"><code>Fl_*_child</code></a> (one per group type, e.g. <code>Fl_Tabs_child</code>) → C++ <code>T::child</code> — cfltk: <code>self-&gt;child(index)</code> <em>(via <code>children</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Tabs_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>x</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Tabs_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code> <em>(via <code>y</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Tabs_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Tabs_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+<li>From <a href="GroupExt.html"><code>GroupExt</code></a>: <a href="GroupExt.html#begin"><code>begin</code></a>, <a href="GroupExt.html#end"><code>end</code></a>, <a href="GroupExt.html#within"><code>within</code></a>, <a href="GroupExt.html#add"><code>add</code></a>, <a href="GroupExt.html#insert"><code>insert</code></a>, <a href="GroupExt.html#remove"><code>remove</code></a>, <a href="GroupExt.html#removeByIndex"><code>removeByIndex</code></a>, <a href="GroupExt.html#clear"><code>clear</code></a>, <a href="GroupExt.html#find"><code>find</code></a>, <a href="GroupExt.html#childCount"><code>childCount</code></a>, <a href="GroupExt.html#child"><code>child</code></a>, <a href="GroupExt.html#children"><code>children</code></a>, <a href="GroupExt.html#resizable"><code>resizable</code></a>, <a href="GroupExt.html#makeResizable"><code>makeResizable</code></a>, <a href="GroupExt.html#addResizable"><code>addResizable</code></a>, <a href="GroupExt.html#clipChildren"><code>clipChildren</code></a>, <a href="GroupExt.html#clipChildren_-eq"><code>clipChildren_=</code></a>, <a href="GroupExt.html#initSizes"><code>initSizes</code></a>, <a href="GroupExt.html#bounds"><code>bounds</code></a>, <a href="GroupExt.html#drawChild"><code>drawChild</code></a>, <a href="GroupExt.html#updateChild"><code>updateChild</code></a>, <a href="GroupExt.html#drawOutsideLabel"><code>drawOutsideLabel</code></a>, <a href="GroupExt.html#drawChildren"><code>drawChildren</code></a></li>
+<li>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <a href="WidgetCompanion.html#apply"><code>apply</code></a>, <a href="WidgetCompanion.html#unsafeFromRaw"><code>unsafeFromRaw</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="TableRow.html" title="TableRow">&larr; TableRow</a><a class="next" href="Terminal.html" title="Terminal">Terminal &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

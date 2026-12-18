@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrowserExt - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/BrowserExt.html">BrowserExt</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="browserext"><a class="anchor" href="#browserext"><code>BrowserExt</code></a></h1>
+<p><strong>trait</strong> <code>fltk.BrowserExt</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Browser.scala"><code>Browser.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">trait</span> BrowserExt <span class="k">extends</span> Widget</code></pre>
+<p>Line lists (Rust&#x27;s <code>BrowserExt</code>): Browser, HoldBrowser, SelectBrowser,
+MultiBrowser, FileBrowser. (CheckBrowser has its own API, below.)</p>
+<p>Lines are numbered from 1, like FLTK and Rust: line 1 is the first one,
+<code>size</code> the last, and 0 means &quot;none&quot; (e.g. <code>value</code> with nothing selected).
+Out-of-range lines are ignored (setters) or give <code>None</code>/<code>false</code> (getters):
+several FLTK calls would crash on them (<code>hide(0)</code>, <code>text(0)</code> is NULL).</p>
+<p>Lines can carry formatting: <code>@b</code> bold, <code>@i</code> italic, <code>@c</code> centered, <code>@C&lt;n&gt;</code>
+color... (see <code>formatChar</code>), and columns split at <code>columnChar</code> (tab by
+default) with <code>columnWidths</code>.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="size"><a class="anchor" href="#size"><code>size</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> size: Int</code></pre>
+<p>Number of lines.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.size"><code>Fl_*_size</code></a> (one per browser type, e.g. <code>Fl_Browser_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
+</ul>
+<h3 id="add"><a class="anchor" href="#add"><code>add</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> add(item: String): Unit</code></pre>
+<p>Adds a line at the end.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.add"><code>Fl_*_add</code></a> (one per browser type, e.g. <code>Fl_Browser_add</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add(newtext)</code></li>
+</ul>
+<h3 id="addWithData"><a class="anchor" href="#addWithData"><code>addWithData</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addWithData(item: String, data: Any): Unit</code></pre>
+<p>Adds a line carrying <code>data</code> (see <a href="BrowserExt.html#data"><code>data</code></a>).</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.add"><code>Fl_*_add</code></a> (one per browser type, e.g. <code>Fl_Browser_add</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add(newtext)</code> <em>(via <code>add</code>)</em></li>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_data"><code>Fl_*_set_data</code></a> (one per browser type, e.g. <code>Fl_Browser_set_data</code>) → C++ <code>T::data</code> — cfltk: <code>self-&gt;data(line, data)</code> <em>(via <code>setData</code>)</em></li>
+<li><a href="../sys/families.html#BROWSER_DEFINE.size"><code>Fl_*_size</code></a> (one per browser type, e.g. <code>Fl_Browser_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code> <em>(via <code>size</code>)</em></li>
+</ul>
+<h3 id="insert"><a class="anchor" href="#insert"><code>insert</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insert(line: Int, item: String): Unit</code></pre>
+<p>Inserts a line before <code>line</code> (beyond the end: appends).</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.insert"><code>Fl_*_insert</code></a> (one per browser type, e.g. <code>Fl_Browser_insert</code>) → C++ <code>T::insert</code> — cfltk: <code>self-&gt;insert(line, newtext)</code></li>
+</ul>
+<h3 id="insertWithData"><a class="anchor" href="#insertWithData"><code>insertWithData</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insertWithData(line: Int, item: String, data: Any): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.size"><code>Fl_*_size</code></a> (one per browser type, e.g. <code>Fl_Browser_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code> <em>(via <code>size</code>)</em></li>
+<li><a href="../sys/families.html#BROWSER_DEFINE.insert"><code>Fl_*_insert</code></a> (one per browser type, e.g. <code>Fl_Browser_insert</code>) → C++ <code>T::insert</code> — cfltk: <code>self-&gt;insert(line, newtext)</code> <em>(via <code>insert</code>)</em></li>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_data"><code>Fl_*_set_data</code></a> (one per browser type, e.g. <code>Fl_Browser_set_data</code>) → C++ <code>T::data</code> — cfltk: <code>self-&gt;data(line, data)</code> <em>(via <code>setData</code>)</em></li>
+</ul>
+<h3 id="moveItem"><a class="anchor" href="#moveItem"><code>moveItem</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> moveItem(to: Int, from: Int): Unit</code></pre>
+<p>Moves line <code>from</code> to before line <code>to</code>.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.move"><code>Fl_*_move</code></a> (one per browser type, e.g. <code>Fl_Browser_move</code>) → C++ <code>T::move</code> — cfltk: <code>self-&gt;move(to, from)</code></li>
+</ul>
+<h3 id="swap"><a class="anchor" href="#swap"><code>swap</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> swap(a: Int, b: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.swap"><code>Fl_*_swap</code></a> (one per browser type, e.g. <code>Fl_Browser_swap</code>) → C++ <code>T::swap</code> — cfltk: <code>self-&gt;swap(a, b)</code></li>
+</ul>
+<h3 id="remove"><a class="anchor" href="#remove"><code>remove</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> remove(line: Int): Unit</code></pre>
+<p>Removes a line (and its icon and data).</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.remove"><code>Fl_*_remove</code></a> (one per browser type, e.g. <code>Fl_Browser_remove</code>) → C++ <code>T::icon</code>, <code>T::remove</code> — cfltk: <code>auto icon = self-&gt;icon(line); self-&gt;remove(line); if (icon) icon-&gt;release()</code></li>
+</ul>
+<h3 id="clear"><a class="anchor" href="#clear"><code>clear</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clear(): Unit</code></pre>
+<p>Removes all lines (and their icons and data).</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.clear"><code>Fl_*_clear</code></a> (one per browser type, e.g. <code>Fl_Browser_clear</code>) → C++ <code>T::size</code>, <code>T::icon</code>, <code>T::clear</code> — cfltk: 5-line body in <code>cfl_browser.cpp</code></li>
+</ul>
+<h3 id="text"><a class="anchor" href="#text"><code>text</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> text(line: Int): Option[String]</code></pre>
+<p>The line&#x27;s text (with its format codes), None for a line that doesn&#x27;t exist.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.text"><code>Fl_*_text</code></a> (one per browser type, e.g. <code>Fl_Browser_text</code>) → C++ <code>T::text</code> — cfltk: <code>self-&gt;text(line)</code></li>
+</ul>
+<h3 id="setText"><a class="anchor" href="#setText"><code>setText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setText(line: Int, txt: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_text"><code>Fl_*_set_text</code></a> (one per browser type, e.g. <code>Fl_Browser_set_text</code>) → C++ <code>T::text</code> — cfltk: <code>self-&gt;text(line, newtext)</code></li>
+</ul>
+<h3 id="load"><a class="anchor" href="#load"><code>load</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> load(path: String): Unit</code></pre>
+<p>Replaces the lines with a text file&#x27;s (for a FileBrowser: with the
+entries of a directory, see <code>filter</code>). Throws FileNotFoundException if
+the path doesn&#x27;t exist.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.load_file"><code>Fl_*_load_file</code></a> (one per browser type, e.g. <code>Fl_Browser_load_file</code>) → C++ <code>T::load</code> — cfltk: <code>self-&gt;load(file)</code></li>
+</ul>
+<h3 id="value"><a class="anchor" href="#value"><code>value</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> value: Int</code></pre>
+<p>The selected line (the first one for a MultiBrowser), or 0.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.value"><code>Fl_*_value</code></a> (one per browser type, e.g. <code>Fl_Browser_value</code>) → C++ <code>T::value</code> — cfltk: <code>int ret = self-&gt;value()</code></li>
+</ul>
+<h3 id="select"><a class="anchor" href="#select"><code>select</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> select(line: Int): Boolean</code></pre>
+<p>Selects a line (Select/Hold/Multi browsers). False if it didn&#x27;t change.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.select"><code>Fl_*_select</code></a> (one per browser type, e.g. <code>Fl_Browser_select</code>) → C++ <code>T::select</code> — cfltk: <code>self-&gt;select(line)</code></li>
+</ul>
+<h3 id="deselect"><a class="anchor" href="#deselect"><code>deselect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deselect(line: Int): Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.select_ext"><code>Fl_*_select_ext</code></a> (one per browser type, e.g. <code>Fl_Browser_select_ext</code>) → C++ <code>T::select</code> — cfltk: <code>self-&gt;select(line, val)</code></li>
+</ul>
+<h3 id="selected"><a class="anchor" href="#selected"><code>selected</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selected(line: Int): Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.selected"><code>Fl_*_selected</code></a> (one per browser type, e.g. <code>Fl_Browser_selected</code>) → C++ <code>T::selected</code> — cfltk: <code>self-&gt;selected(line)</code></li>
+</ul>
+<h3 id="selectedItems"><a class="anchor" href="#selectedItems"><code>selectedItems</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectedItems: IndexedSeq[Int]</code></pre>
+<p>All selected lines.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.value"><code>Fl_*_value</code></a> (one per browser type, e.g. <code>Fl_Browser_value</code>) → C++ <code>T::value</code> — cfltk: <code>int ret = self-&gt;value()</code> <em>(via <code>value</code>)</em></li>
+<li><a href="../sys/families.html#BROWSER_DEFINE.size"><code>Fl_*_size</code></a> (one per browser type, e.g. <code>Fl_Browser_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code> <em>(via <code>size</code>)</em></li>
+<li><a href="../sys/families.html#BROWSER_DEFINE.selected"><code>Fl_*_selected</code></a> (one per browser type, e.g. <code>Fl_Browser_selected</code>) → C++ <code>T::selected</code> — cfltk: <code>self-&gt;selected(line)</code> <em>(via <code>selected</code>)</em></li>
+</ul>
+<h3 id="selectedText"><a class="anchor" href="#selectedText"><code>selectedText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectedText: Option[String]</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.text"><code>Fl_*_text</code></a> (one per browser type, e.g. <code>Fl_Browser_text</code>) → C++ <code>T::text</code> — cfltk: <code>self-&gt;text(line)</code> <em>(via <code>text</code>)</em></li>
+<li><a href="../sys/families.html#BROWSER_DEFINE.value"><code>Fl_*_value</code></a> (one per browser type, e.g. <code>Fl_Browser_value</code>) → C++ <code>T::value</code> — cfltk: <code>int ret = self-&gt;value()</code> <em>(via <code>value</code>)</em></li>
+</ul>
+<h3 id="setData"><a class="anchor" href="#setData"><code>setData</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setData(line: Int, value: Any): Unit</code></pre>
+<p>Attaches any value to a line; it follows the line when lines move and
+is dropped when the line is removed or the browser cleared.
+Not for FileBrowser: FLTK keeps each entry&#x27;s file icon there.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_data"><code>Fl_*_set_data</code></a> (one per browser type, e.g. <code>Fl_Browser_set_data</code>) → C++ <code>T::data</code> — cfltk: <code>self-&gt;data(line, data)</code></li>
+</ul>
+<h3 id="data"><a class="anchor" href="#data"><code>data</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> data(line: Int): Option[Any]</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.data"><code>Fl_*_data</code></a> (one per browser type, e.g. <code>Fl_Browser_data</code>) → C++ <code>T::data</code> — cfltk: <code>self-&gt;data(line)</code></li>
+</ul>
+<h3 id="dataAs"><a class="anchor" href="#dataAs"><code>dataAs</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> dataAs[A](line: Int)(<span class="k">using</span> ct: scala.reflect.ClassTag[A]): Option[A]</code></pre>
+<p>The data of <code>line</code>, if it has data of type <code>A</code>.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.data"><code>Fl_*_data</code></a> (one per browser type, e.g. <code>Fl_Browser_data</code>) → C++ <code>T::data</code> — cfltk: <code>self-&gt;data(line)</code> <em>(via <code>data</code>)</em></li>
+</ul>
+<h3 id="dataCount"><a class="anchor" href="#dataCount"><code>dataCount</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> dataCount: Int</code></pre>
+<p>Lines with data attached (for leak checks).</p>
+<h3 id="setIcon"><a class="anchor" href="#setIcon"><code>setIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setIcon(line: Int, img: Option[Image]): Unit</code></pre>
+<p>Sets the icon drawn at the start of a line; FLTK keeps a copy, so <code>img</code>
+can be closed afterwards. None removes it.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_icon"><code>Fl_*_set_icon</code></a> (one per browser type, e.g. <code>Fl_Browser_set_icon</code>) → C++ <code>T::icon</code>, <code>T::copy</code> — cfltk: 4-line body in <code>cfl_browser.cpp</code></li>
+</ul>
+<h3 id="icon"><a class="anchor" href="#icon"><code>icon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> icon(line: Int): Option[Image]</code></pre>
+<p>A copy of the line&#x27;s icon (yours to close).</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.icon"><code>Fl_*_icon</code></a> (one per browser type, e.g. <code>Fl_Browser_icon</code>) → C++ <code>T::icon</code>, <code>T::copy</code> — cfltk: <code>(self-&gt;icon(line)); if (!temp) return nullptr; (((Fl_Image *)temp)-&gt;copy())</code></li>
+</ul>
+<h3 id="removeIcon"><a class="anchor" href="#removeIcon"><code>removeIcon</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> removeIcon(line: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.remove_icon"><code>Fl_*_remove_icon</code></a> (one per browser type, e.g. <code>Fl_Browser_remove_icon</code>) → C++ <code>T::icon</code>, <code>T::remove_icon</code> — cfltk: <code>auto icon = self-&gt;icon(l); self-&gt;remove_icon(l); if (icon) icon-&gt;release()</code></li>
+</ul>
+<h3 id="textSize"><a class="anchor" href="#textSize"><code>textSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.text_size"><code>Fl_*_text_size</code></a> (one per browser type, e.g. <code>Fl_Browser_text_size</code>) → C++ <code>T::textsize</code> — cfltk: <code>self-&gt;textsize()</code></li>
+</ul>
+<h3 id="textSize_-eq"><a class="anchor" href="#textSize_-eq"><code>textSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize_=(s: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_text_size"><code>Fl_*_set_text_size</code></a> (one per browser type, e.g. <code>Fl_Browser_set_text_size</code>) → C++ <code>T::textsize</code> — cfltk: <code>self-&gt;textsize(s)</code></li>
+</ul>
+<h3 id="hideLine"><a class="anchor" href="#hideLine"><code>hideLine</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hideLine(line: Int): Unit</code></pre>
+<p>Hides a line (it keeps its number). cfltk has no <code>show(line)</code>.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.hide_line"><code>Fl_*_hide_line</code></a> (one per browser type, e.g. <code>Fl_Browser_hide_line</code>) → C++ <code>T::hide</code> — cfltk: <code>self-&gt;hide(line)</code></li>
+</ul>
+<h3 id="displayed"><a class="anchor" href="#displayed"><code>displayed</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> displayed(line: Int): Boolean</code></pre>
+<p>True if the line is (at least partly) scrolled into view.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.displayed"><code>Fl_*_displayed</code></a> (one per browser type, e.g. <code>Fl_Browser_displayed</code>) → C++ <code>T::displayed</code> — cfltk: <code>self-&gt;displayed(line)</code></li>
+</ul>
+<h3 id="makeVisible"><a class="anchor" href="#makeVisible"><code>makeVisible</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> makeVisible(line: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.make_visible"><code>Fl_*_make_visible</code></a> (one per browser type, e.g. <code>Fl_Browser_make_visible</code>) → C++ <code>T::make_visible</code> — cfltk: <code>self-&gt;make_visible(line)</code></li>
+</ul>
+<h3 id="topLine"><a class="anchor" href="#topLine"><code>topLine</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> topLine: Int</code></pre>
+<p>The line shown at the top. Setting it scrolls.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.is_topline"><code>Fl_*_is_topline</code></a> (one per browser type, e.g. <code>Fl_Browser_is_topline</code>) → C++ <code>T::topline</code> — cfltk: <code>self-&gt;topline()</code></li>
+</ul>
+<h3 id="topLine_-eq"><a class="anchor" href="#topLine_-eq"><code>topLine_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> topLine_=(line: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.topline"><code>Fl_*_topline</code></a> (one per browser type, e.g. <code>Fl_Browser_topline</code>) → C++ <code>T::topline</code> — cfltk: <code>self-&gt;topline(line)</code></li>
+</ul>
+<h3 id="bottomLine"><a class="anchor" href="#bottomLine"><code>bottomLine</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> bottomLine(line: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.bottomline"><code>Fl_*_bottomline</code></a> (one per browser type, e.g. <code>Fl_Browser_bottomline</code>) → C++ <code>T::bottomline</code> — cfltk: <code>self-&gt;bottomline(line)</code></li>
+</ul>
+<h3 id="middleLine"><a class="anchor" href="#middleLine"><code>middleLine</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> middleLine(line: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.middleline"><code>Fl_*_middleline</code></a> (one per browser type, e.g. <code>Fl_Browser_middleline</code>) → C++ <code>T::middleline</code> — cfltk: <code>self-&gt;middleline(line)</code></li>
+</ul>
+<h3 id="position"><a class="anchor" href="#position"><code>position</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> position: Int</code></pre>
+<p>Vertical scroll position in pixels.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.position"><code>Fl_*_position</code></a> (one per browser type, e.g. <code>Fl_Browser_position</code>) → C++ <code>T::vposition</code> — cfltk: <code>self-&gt;vposition()</code></li>
+</ul>
+<h3 id="position_-eq"><a class="anchor" href="#position_-eq"><code>position_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> position_=(pos: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_position"><code>Fl_*_set_position</code></a> (one per browser type, e.g. <code>Fl_Browser_set_position</code>) → C++ <code>T::vposition</code> — cfltk: <code>self-&gt;vposition(pos)</code></li>
+</ul>
+<h3 id="hposition"><a class="anchor" href="#hposition"><code>hposition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hposition: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.hposition"><code>Fl_*_hposition</code></a> (one per browser type, e.g. <code>Fl_Browser_hposition</code>) → C++ <code>T::hposition</code> — cfltk: <code>self-&gt;hposition()</code></li>
+</ul>
+<h3 id="hposition_-eq"><a class="anchor" href="#hposition_-eq"><code>hposition_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hposition_=(pos: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_hposition"><code>Fl_*_set_hposition</code></a> (one per browser type, e.g. <code>Fl_Browser_set_hposition</code>) → C++ <code>T::hposition</code> — cfltk: <code>self-&gt;hposition(pos)</code></li>
+</ul>
+<h3 id="hasScrollbar"><a class="anchor" href="#hasScrollbar"><code>hasScrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hasScrollbar: BrowserScrollbar</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.has_scrollbar"><code>Fl_*_has_scrollbar</code></a> (one per browser type, e.g. <code>Fl_Browser_has_scrollbar</code>) → C++ <code>T::has_scrollbar</code> — cfltk: <code>self-&gt;has_scrollbar()</code></li>
+</ul>
+<h3 id="hasScrollbar_-eq"><a class="anchor" href="#hasScrollbar_-eq"><code>hasScrollbar_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hasScrollbar_=(mode: BrowserScrollbar): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_has_scrollbar"><code>Fl_*_set_has_scrollbar</code></a> (one per browser type, e.g. <code>Fl_Browser_set_has_scrollbar</code>) → C++ <code>T::has_scrollbar</code> — cfltk: <code>self-&gt;has_scrollbar(mode)</code></li>
+</ul>
+<h3 id="scrollbarSize"><a class="anchor" href="#scrollbarSize"><code>scrollbarSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize: Int</code></pre>
+<p>Scrollbar width; 0 = FLTK&#x27;s global default.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.scrollbar_size"><code>Fl_*_scrollbar_size</code></a> (one per browser type, e.g. <code>Fl_Browser_scrollbar_size</code>) → C++ <code>T::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size()</code></li>
+</ul>
+<h3 id="scrollbarSize_-eq"><a class="anchor" href="#scrollbarSize_-eq"><code>scrollbarSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize_=(s: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_scrollbar_size"><code>Fl_*_set_scrollbar_size</code></a> (one per browser type, e.g. <code>Fl_Browser_set_scrollbar_size</code>) → C++ <code>T::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size(newSize)</code></li>
+</ul>
+<h3 id="sort"><a class="anchor" href="#sort"><code>sort</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> sort(): Unit</code></pre>
+<p>Sorts the lines alphabetically.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.sort"><code>Fl_*_sort</code></a> (one per browser type, e.g. <code>Fl_Browser_sort</code>) → C++ <code>T::sort</code> — cfltk: <code>self-&gt;sort()</code></li>
+</ul>
+<h3 id="scrollbar"><a class="anchor" href="#scrollbar"><code>scrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbar: Scrollbar</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.scrollbar"><code>Fl_*_scrollbar</code></a> (one per browser type, e.g. <code>Fl_Browser_scrollbar</code>) → C++ cfltk: <code>&amp;self-&gt;scrollbar</code></li>
+</ul>
+<h3 id="hscrollbar"><a class="anchor" href="#hscrollbar"><code>hscrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hscrollbar: Scrollbar</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.hscrollbar"><code>Fl_*_hscrollbar</code></a> (one per browser type, e.g. <code>Fl_Browser_hscrollbar</code>) → C++ cfltk: <code>&amp;self-&gt;hscrollbar</code></li>
+</ul>
+<h3 id="formatChar"><a class="anchor" href="#formatChar"><code>formatChar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> formatChar: Char</code></pre>
+<p>The character starting format codes (default &#x27;@&#x27;).</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.format_char"><code>Fl_*_format_char</code></a> (one per browser type, e.g. <code>Fl_Browser_format_char</code>) → C++ <code>T::format_char</code> — cfltk: <code>self-&gt;format_char()</code></li>
+</ul>
+<h3 id="formatChar_-eq"><a class="anchor" href="#formatChar_-eq"><code>formatChar_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> formatChar_=(c: Char): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_format_char"><code>Fl_*_set_format_char</code></a> (one per browser type, e.g. <code>Fl_Browser_set_format_char</code>) → C++ <code>T::format_char</code> — cfltk: <code>self-&gt;format_char(c)</code></li>
+</ul>
+<h3 id="columnChar"><a class="anchor" href="#columnChar"><code>columnChar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> columnChar: Char</code></pre>
+<p>The column separator (default tab).</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.column_char"><code>Fl_*_column_char</code></a> (one per browser type, e.g. <code>Fl_Browser_column_char</code>) → C++ <code>T::column_char</code> — cfltk: <code>self-&gt;column_char()</code></li>
+</ul>
+<h3 id="columnChar_-eq"><a class="anchor" href="#columnChar_-eq"><code>columnChar_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> columnChar_=(c: Char): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_column_char"><code>Fl_*_set_column_char</code></a> (one per browser type, e.g. <code>Fl_Browser_set_column_char</code>) → C++ <code>T::column_char</code> — cfltk: <code>self-&gt;column_char(c)</code></li>
+</ul>
+<h3 id="columnWidths"><a class="anchor" href="#columnWidths"><code>columnWidths</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> columnWidths: IndexedSeq[Int]</code></pre>
+<p>Column widths in pixels (the last column takes the rest).</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.column_widths"><code>Fl_*_column_widths</code></a> (one per browser type, e.g. <code>Fl_Browser_column_widths</code>) → C++ <code>T::column_widths</code> — cfltk: <code>self-&gt;column_widths()</code></li>
+</ul>
+<h3 id="columnWidths_-eq"><a class="anchor" href="#columnWidths_-eq"><code>columnWidths_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> columnWidths_=(widths: Seq[Int]): Unit</code></pre>
+<p>FLTK keeps the array: we copy it and own the copy. 0 isn&#x27;t allowed (it
+ends the array); a negative width hides a column.</p>
+<ul>
+<li><a href="../sys/families.html#BROWSER_DEFINE.set_column_widths"><code>Fl_*_set_column_widths</code></a> (one per browser type, e.g. <code>Fl_Browser_set_column_widths</code>) → C++ <code>T::column_widths</code> — cfltk: <code>self-&gt;column_widths(arr)</code></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="Browser.html" title="Browser">&larr; Browser</a><a class="next" href="BuffRow.html" title="BuffRow">BuffRow &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

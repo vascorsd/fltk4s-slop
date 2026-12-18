@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Findings: bugs and quirks - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a class="active" href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="findings-fltk--cfltk-bugs-quirks-and-binding-pitfalls"><a class="anchor" href="#findings-fltk--cfltk-bugs-quirks-and-binding-pitfalls">Findings: FLTK / cfltk bugs, quirks and binding pitfalls</a></h1>
+<p><em>Rendered from <a href="findings.html"><code>docs/FINDINGS.md</code></a> in the repository.</em></p>
+<p>This is written for <strong>anyone binding FLTK</strong>, through cfltk or through their own C shim, in any
+language, not only for this repo. Each entry gives:</p>
+<ul>
+<li><strong>Where</strong>: a link to the exact line, at a pinned commit.</li>
+<li><strong>Effect</strong>: what goes wrong.</li>
+<li><strong>Others</strong>: which other bindings hit it or are exposed to it.</li>
+<li><strong>Here</strong>: how this repo deals with it.</li>
+<li><strong>Test</strong>: the example or regression test that checks it.</li>
+<li><strong>Upstream</strong>: whether an upstream report exists, as far as we know.</li>
+</ul>
+<p>Pinned sources:</p>
+<ul>
+<li>cfltk 1.5.24 = <a href="https://github.com/MoAlyousef/cfltk/tree/f14494e87eb772bdb9eb6cc1881e949218f41f6e"><code>f14494e8</code></a>. This is identical to the copy vendored in the <code>fltk-sys</code> 1.5.24 crate.</li>
+<li>FLTK 1.4.5 = <a href="https://github.com/fltk/fltk/tree/a4b9c2975a2d67435300e3f96a02c751dc458a04"><code>a4b9c297</code></a>. cfltk builds it with <code>fltk.patch</code> applied, but that patch only touches <code>src/Fl_win32.cxx</code>, so the line links are exact.</li>
+<li>fltk-rs 1.5.24 = <a href="https://github.com/fltk-rs/fltk-rs/tree/fbc13b491ac5a4d2030cefde61d6659f714cedc4"><code>fbc13b49</code></a>.</li>
+</ul>
+<p>Every entry was verified by reading those sources. Behaviour notes were also verified by running code
+on macOS 15/arm64. Nothing was checked on Linux or Windows.</p>
+<p>For the survey of other bindings behind the <strong>Others</strong> lines (zfltk, go-fltk, fltkhs, pyFltk, MoonFLTK,
+FLTK.jl, Lightfast, …), with links to their issues, see
+<a href="other-bindings.html">research/other-bindings.md</a>.</p>
+<blockquote>
+<p><strong>Confidence.</strong> All of this was found and written by AI agents, and no human has reviewed it.
+Each claim links to its source so it can be checked. Treat every entry as a lead to verify, not
+as an established fact. Drafts of upstream reports, which have <strong>not</strong> been filed, are in
+<a href="upstream-reports.html">upstream-reports.md</a>.</p>
+</blockquote>
+<p><strong>&quot;Still present&quot; tests.</strong> <code>examples/upstream/src/main/scala/upstreambugs/</code> holds small tests that
+call the raw C API and assert the buggy behaviour, so a cfltk/FLTK upgrade that fixes one fails its
+test. Only bugs that can be shown safely in-process have one; crashes and memory corruption don&#x27;t.</p>
+<p>Status legend: <strong>cfltk bug</strong> (worth reporting), <strong>FLTK behaviour</strong> (by design, but surprising),
+<strong>binding pitfall</strong> (easy to get wrong in any binding), <strong>fixed here</strong> (a bug in our own code).</p>
+<p>[CF]: https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e
+[FL]: https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04</p>
+<hr>
+<h2 id="1-threads-locking-and-the-event-loop"><a class="anchor" href="#1-threads-locking-and-the-event-loop">1. Threads, locking and the event loop</a></h2>
+<h3 id="11-fl_lock-must-be-blocking-for-any-gc-that-stops-the-world-binding-pitfall-high"><a class="anchor" href="#11-fl_lock-must-be-blocking-for-any-gc-that-stops-the-world-binding-pitfall-high">1.1 <code>Fl_lock</code> must be &quot;blocking&quot; for any GC that stops the world (binding pitfall, HIGH)</a></h3>
+<ul>
+<li><strong>Where:</strong> cfltk takes <code>Fl::lock()</code> inside almost every function: 1376 <code>LOCK(...)</code> sites (macro in <code>include/cfltk/cfl_lock.h</code>).</li>
+<li><strong>Effect:</strong>
+<ol>
+<li>A worker thread blocks in <code>Fl_lock</code> while it waits for the GUI thread.</li>
+<li>The GUI thread allocates, and the GC needs every thread to reach a safepoint.</li>
+<li>The worker is stuck in C and never gets there, so the process deadlocks.</li>
+</ol>
+<ul>
+<li>This happens with Scala Native&#x27;s GC, and with any runtime whose GC waits for threads in native code to check in.</li>
+</ul></li>
+<li><strong>Here:</strong> <code>Fl_lock</code>, <code>Fl_mutex_lock</code>, <code>Fl_wait</code> and every modal dialog call are declared <code>@blocking</code> in <code>fltk-sys</code>. That marks the thread as &quot;in native code&quot;, and the GC does not wait for it.</li>
+<li><strong>Test:</strong> <code>examples/stress</code> (GC under worker load), <code>cfltk/cthreads</code>, <code>regress/channel_many_threads</code>.</li>
+<li><strong>Upstream:</strong> not a cfltk bug. Worth documenting for Go/Java/.NET/Julia-style bindings.</li>
+</ul>
+<h3 id="12-never-call-fllock-twice-on-the-gui-thread-fltk-behaviour-high"><a class="anchor" href="#12-never-call-fllock-twice-on-the-gui-thread-fltk-behaviour-high">1.2 Never call <code>Fl::lock()</code> twice on the GUI thread (FLTK behaviour, HIGH)</a></h3>
+<ul>
+<li><strong>Where:</strong> the FLTK lock is recursive. <code>Fl::wait</code> releases it <strong>once</strong> before sleeping ([FL]/src/Fl_cocoa.mm#L839 <code>fl_unlock_function()</code>).</li>
+<li><strong>Effect:</strong> the GUI thread already holds the lock from <code>App.init</code> and calls <code>Fl_lock()</code> again, for example in a &quot;safe&quot; wrapper. While the GUI sleeps in <code>Fl::wait</code>, the lock count is still 1, so workers starve. The symptom is a hang that looks like a deadlock in worker code.</li>
+<li><strong>Here:</strong> <code>App.init</code> takes the lock exactly once. Raw-layer code must not take it on the GUI thread. The smoke driver uses raw <code>Fl_add_timeout</code> for this reason. Documented in the README (&quot;GUI rules&quot;).</li>
+<li><strong>Test:</strong> <code>cfltk/cthreads</code> hung under the first smoke driver until this was fixed.</li>
+<li><strong>Upstream:</strong> FLTK documents <code>Fl::lock()</code> as &quot;call once&quot;, but the effect of calling it twice is not obvious.</li>
+</ul>
+<h3 id="13-the-awake-ring-holds-1024-entries-extra-awakes-are-dropped-fltk-behaviour"><a class="anchor" href="#13-the-awake-ring-holds-1024-entries-extra-awakes-are-dropped-fltk-behaviour">1.3 The awake ring holds 1024 entries; extra awakes are dropped (FLTK behaviour)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/awake_ring_limit</code>.</p></li>
+<li><p><strong>Where:</strong> [FL]/src/Fl_lock.cxx#L67 <code>AWAKE_RING_SIZE = 1024</code>.</p></li>
+<li><p><strong>Effect:</strong> when the ring is full, <code>Fl::awake(cb, data)</code> returns -1 and the item is lost, so the payload leaks unless the caller frees it.</p></li>
+<li><p><strong>Here:</strong> <code>App.execute</code> keeps its own queue and coalesces wakeups with a CAS flag: at most one <code>Fl_awake</code> is pending at a time. This is the Lightfast pattern.</p></li>
+<li><p><strong>Test:</strong> <code>regress/awake_burst</code> (10k posts from 8 threads), <code>regress/channel_many_threads</code>.</p></li>
+</ul>
+<h3 id="14-flremove_timeoutcb-null-removes-every-timeout-using-cb-fltk-behaviour"><a class="anchor" href="#14-flremove_timeoutcb-null-removes-every-timeout-using-cb-fltk-behaviour">1.4 <code>Fl::remove_timeout(cb, NULL)</code> removes every timeout using <code>cb</code> (FLTK behaviour)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/remove_timeout_wildcard</code>.</p></li>
+<li><p><strong>Where:</strong> [FL]/src/Fl_timeout.cxx#L294 <code>t-&gt;callback == cb &amp;&amp; (t-&gt;data == data || !data)</code>.</p></li>
+<li><p><strong>Effect:</strong> a binding that uses one trampoline for every timer, with NULL data, cancels all timers when it means to cancel one.</p></li>
+<li><p><strong>Others:</strong> pyFltk (fixed, <code>CHANGES:417</code>). MoonFLTK uses a single FLTK timer for this reason.</p></li>
+<li><p><strong>Here:</strong> every timer has a unique non-NULL integer id as its <code>data</code>.</p></li>
+<li><p><strong>Test:</strong> <code>regress/many_timeouts</code> (2000+ timers, cancel half).</p></li>
+</ul>
+<h3 id="15-flwait-with-no-window-shown-returns-immediately-fltk-behaviour"><a class="anchor" href="#15-flwait-with-no-window-shown-returns-immediately-fltk-behaviour">1.5 <code>Fl::wait()</code> with no window shown returns immediately (FLTK behaviour)</a></h3>
+<ul>
+<li><strong>Effect:</strong> <code>while (Fl::wait()) ...</code> spins at 100% CPU before the first window appears.</li>
+<li><strong>Here:</strong> <code>App</code> uses <code>Fl::wait(1e20)</code>.</li>
+</ul>
+<h3 id="16-synthetic-event-28-on-window-resize-cfltk-quirk"><a class="anchor" href="#16-synthetic-event-28-on-window-resize-cfltk-quirk">1.6 Synthetic event 28 on window resize (cfltk quirk)</a></h3>
+<ul>
+<li><strong>Where:</strong> <code>include/cfltk/cfl_widget.hpp</code> line 61: <code>Fl::handle(28, this-&gt;top_window())</code>. FLTK&#x27;s event enum ends at 27 (<code>FL_ZOOM_EVENT</code>).</li>
+<li><strong>Effect:</strong> a binding that converts event numbers to a closed enum crashes, as zfltk did and added a <code>FILLER</code> member for. Unknown key codes crashed fltkhs the same way.</li>
+<li><strong>Here:</strong> all generated enums are opaque <code>Int</code>s with named constants, so any value is accepted.</li>
+<li><strong>Test:</strong> <code>regress/resize_event28</code>.</li>
+</ul>
+<h3 id="17-fl_show_colormap-keeps-looping-after-its-window-is-hidden-fltk-behaviour"><a class="anchor" href="#17-fl_show_colormap-keeps-looping-after-its-window-is-hidden-fltk-behaviour">1.7 <code>fl_show_colormap</code> keeps looping after its window is hidden (FLTK behaviour)</a></h3>
+<ul>
+<li><strong>Effect:</strong> the call can&#x27;t be cancelled by hiding windows from a timer. It returns only when the user picks a color.</li>
+<li><strong>Here:</strong> documented. No example calls it.</li>
+</ul>
+<h3 id="18-quitting-from-another-thread-binding-pitfall"><a class="anchor" href="#18-quitting-from-another-thread-binding-pitfall">1.8 Quitting from another thread (binding pitfall)</a></h3>
+<ul>
+<li><strong>Effect:</strong> hiding windows from a worker is a race, and on macOS it is illegal.</li>
+<li><strong>Here:</strong> <code>App.quit</code> posts to the GUI thread.</li>
+<li><strong>Test:</strong> <code>regress/quit_from_thread</code>.</li>
+</ul>
+<h3 id="19-channel--awake-throughput-measurement"><a class="anchor" href="#19-channel--awake-throughput-measurement">1.9 Channel / awake throughput (measurement)</a></h3>
+<ul>
+<li>About 10k messages/s through <code>Channel</code> (awake plus queue) on an M-series Mac. Enough for UI updates; don&#x27;t stream data through it.</li>
+</ul>
+<h3 id="110-on-macos-hiding-the-last-window-from-a-timer-leaves-flwait-asleep-fltk-behaviour-macos"><a class="anchor" href="#110-on-macos-hiding-the-last-window-from-a-timer-leaves-flwait-asleep-fltk-behaviour-macos">1.10 On macOS, hiding the last window from a timer leaves <code>Fl::wait</code> asleep (FLTK behaviour, macOS)</a></h3>
+<ul>
+<li><strong>Where:</strong> [FL]/src/Fl_cocoa.mm#L835-L842. <code>wait</code> runs due timers first, then sleeps in <code>nextEventMatchingMask</code> until the next event or timer. A window going away is not an event.</li>
+<li><strong>Effect:</strong> <code>App.run()</code> / <code>Fl::run()</code> sleeps forever after a one-shot timer hides or deletes the last window. If the window was in front, macOS activation events often wake it, which is why it&#x27;s easy to miss.</li>
+<li><strong>Others:</strong> Lightfast adds a zero-delay timeout plus <code>Fl::awake()</code> after destroying a window (research note I6).</li>
+<li><strong>Fixed here:</strong> <code>hide()</code> and <code>delete()</code> call <code>Fl::awake()</code> when no window is left (<code>App.wakeIfNoWindows</code>).</li>
+<li><strong>Test:</strong> <code>examples/soak</code>. Its final check hides the last window from a one-shot timer. Without the fix, 2 of 2 runs hung; with it, 2 of 2 exited. A small in-process test didn&#x27;t reproduce it, because the window being hidden was in front.</li>
+</ul>
+<hr>
+<h2 id="2-strings-and-pointers"><a class="anchor" href="#2-strings-and-pointers">2. Strings and pointers</a></h2>
+<h3 id="21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high"><a class="anchor" href="#21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high">2.1 Constructors and label setters keep the caller&#x27;s pointer (cfltk/FLTK behaviour, HIGH)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/pointers_kept</code>.</p></li>
+<li><p><strong>Where:</strong> cfltk&#x27;s <code>X_new(x, y, w, h, title)</code> passes <code>title</code> to the FLTK constructor, which stores the pointer and does not copy it. <code>Fl_Menu_Item_set_label</code> also stores it. FLTK <strong>frees</strong> menu labels on remove when they were added through <code>Fl_Menu_::add</code>.</p></li>
+<li><p><strong>Effect:</strong> passing a temporary or arena-allocated string (Scala Native <code>Zone</code>, Go <code>C.CString</code> freed with defer, Rust <code>CString</code> dropped) gives a dangling label.</p></li>
+<li><p><strong>Here:</strong> the core layer passes <code>NULL</code> to constructors and then calls <code>copy_label</code>. Menu labels go through <code>add</code>, which copies.</p></li>
+<li><p><strong>Fixed here:</strong> <code>Font.set</code> passed a <code>Zone</code> string that FLTK keeps.</p></li>
+</ul>
+<h3 id="22-setters-that-keep-pointers-browsercolumn_widths-file_browserfilter-file_chooser-strings-fl_add_symbol-names-fltk-behaviour"><a class="anchor" href="#22-setters-that-keep-pointers-browsercolumn_widths-file_browserfilter-file_chooser-strings-fl_add_symbol-names-fltk-behaviour">2.2 Setters that keep pointers: <code>Browser::column_widths</code>, <code>File_Browser::filter</code>, <code>File_Chooser</code> strings, <code>fl_add_symbol</code> names (FLTK behaviour)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/pointers_kept</code>.</p></li>
+<li><p><strong>Where:</strong> [CF]/src/cfl_browser.cpp#L124 <code>self-&gt;column_widths(arr)</code>; [CF]/src/cfl_browser.cpp#L221; [CF]/src/cfl_dialog.cpp#L277; [CF]/src/cfl_draw.cpp#L785.</p></li>
+<li><p><strong>Effect:</strong> the caller&#x27;s array or string must outlive the widget. fltk-rs leaks deliberately (<code>Box::leak</code>) to get that.</p></li>
+<li><p><strong>Here:</strong> the memory is owned by a per-widget registry entry and freed in the widget&#x27;s deletion callback.</p></li>
+</ul>
+<h3 id="23-text-getters-return-mallocd-strings-that-the-caller-must-free-cfltk-api-contract"><a class="anchor" href="#23-text-getters-return-mallocd-strings-that-the-caller-must-free-cfltk-api-contract">2.3 Text getters return <code>malloc</code>&#x27;d strings that the caller must free (cfltk API contract)</a></h3>
+<ul>
+<li><strong>Where:</strong> <code>Fl_Text_Buffer_text</code>, <code>selection_text</code>, <code>line_text</code>, <code>text_range</code>, and the terminal <code>text</code> functions.</li>
+<li><strong>Effect:</strong> a leak per call if not freed with <code>Fl_free_str</code>. fltk-rs leaks the <code>SimpleTerminal</code> one.</li>
+<li><strong>Here:</strong> copied into a Scala <code>String</code>, then freed.</li>
+<li><strong>Test:</strong> <code>regress/text_buffer_text_freed</code>.</li>
+</ul>
+<h3 id="24-fl_choice-calls-strlen-on-button-2-unconditionally-cfltk-bug"><a class="anchor" href="#24-fl_choice-calls-strlen-on-button-2-unconditionally-cfltk-bug">2.4 <code>Fl_choice*</code> calls <code>strlen</code> on button 2 unconditionally (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_dialog.cpp#L135 (also lines 148 and 156).</li>
+<li><strong>Effect:</strong> passing <code>NULL</code> for &quot;no third button&quot; crashes. Passing <code>&quot;&quot;</code> hides the button.</li>
+<li><strong>Here:</strong> <code>Dialog.choice</code> passes <code>&quot;&quot;</code>.</li>
+<li><strong>Test:</strong> <code>regress/dialog_choice_empty</code>.</li>
+</ul>
+<h3 id="25--in-dialog-messages-fltk-behaviour"><a class="anchor" href="#25--in-dialog-messages-fltk-behaviour">2.5 <code>%</code> in dialog messages (FLTK behaviour)</a></h3>
+<ul>
+<li><code>fl_message</code> and friends are printf-style. cfltk already passes the text as <code>&quot;%s&quot;</code>, so bindings over cfltk <strong>must not</strong> escape <code>%</code> themselves; fltkhs #140 is the bug that results.</li>
+<li><strong>Test:</strong> <code>regress/message_percent</code>.</li>
+</ul>
+<h3 id="26-fl_tree_item_pathname-ignores-the-callers-buffer-length-and-doesnt-terminate-cfltk-bug"><a class="anchor" href="#26-fl_tree_item_pathname-ignores-the-callers-buffer-length-and-doesnt-terminate-cfltk-bug">2.6 <code>Fl_Tree_item_pathname</code> ignores the caller&#x27;s buffer length and doesn&#x27;t terminate (cfltk bug)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/tree_pathname_unterminated</code>. The path includes the root label (<code>ROOT/a/b</code>) while the root is shown.</p></li>
+<li><p><strong>Where:</strong> [CF]/src/cfl_tree.cpp#L609-L619. It copies <code>strlen(temp)</code> bytes with <code>strncpy</code>: no terminator, and <code>pathnamelen</code> is ignored.</p></li>
+<li><p><strong>Effect:</strong> an unterminated string, or an overflow when the caller&#x27;s buffer is shorter than the path.</p></li>
+<li><p><strong>Here:</strong> <code>TreeItem.pathname</code> passes a zeroed 257-byte buffer (<code>Tree.scala</code>).</p></li>
+</ul>
+<h3 id="27-fl_tree_item_label-returns-new-memory-and-crashes-on-an-item-with-no-label-cfltk-bug"><a class="anchor" href="#27-fl_tree_item_label-returns-new-memory-and-crashes-on-an-item-with-no-label-cfltk-bug">2.7 <code>Fl_Tree_Item_label</code> returns <code>new[]</code> memory and crashes on an item with no label (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_tree.cpp#L710-L715. It calls <code>strlen(label)</code> with no null check, and the result must be freed with <code>delete[]</code>, not <code>free</code>.</li>
+<li><strong>Here:</strong> not reachable through our API. Every way it creates or relabels an item (<code>add</code>, <code>insert</code>, <code>TreeItem(...)</code>, <code>label_=</code>) passes a non-null label, and FLTK&#x27;s own intermediate and root items have labels. <code>TreeItem.label</code> frees the copy with <code>Fl_free_str</code> (<code>free</code>). That is a <code>new[]</code>/<code>free</code> mismatch, which works with the macOS allocator but is technically undefined (fltk-rs leaks it instead).</li>
+</ul>
+<hr>
+<h2 id="3-images"><a class="anchor" href="#3-images">3. Images</a></h2>
+<h3 id="31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design"><a class="anchor" href="#31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design">3.1 <code>set_image</code> / <code>set_deimage</code> / browser <code>set_icon</code> copy the image (cfltk design)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_browser.cpp#L75-L81 (<code>icon-&gt;copy()</code>). Widget <code>set_image</code> works the same way.</li>
+<li><strong>Effect:</strong> the caller still owns the original and must free it. Changing the original afterwards doesn&#x27;t affect the widget.</li>
+<li><strong>Test:</strong> <code>regress/set_image_copies</code>, <code>regress/image_replace_loop</code> (an image replaced every frame keeps memory flat).</li>
+</ul>
+<h3 id="32-copy-of-a-scaled-image-resamples-to-the-drawing-size-fltk-behaviour"><a class="anchor" href="#32-copy-of-a-scaled-image-resamples-to-the-drawing-size-fltk-behaviour">3.2 <code>copy()</code> of a scaled image resamples to the drawing size (FLTK behaviour)</a></h3>
+<ul>
+<li><strong>Effect:</strong> <code>img.scale(w, h)</code> followed by <code>widget.set_image(img)</code> hands the widget a resampled bitmap. HiDPI detail is lost, and so is the scaling.</li>
+<li><strong>Fixed here:</strong> <code>setImageScaled</code> used to scale and then set. It now sets first and then scales the widget&#x27;s own copy.</li>
+</ul>
+<h3 id="33-tiled-and-xbm-images-report-fail-fltk-behaviour-affects-fltk-rs"><a class="anchor" href="#33-tiled-and-xbm-images-report-fail-fltk-behaviour-affects-fltk-rs">3.3 Tiled and XBM images report <code>fail()</code> (FLTK behaviour, affects fltk-rs)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/depth_zero_images_fail</code>.</p></li>
+<li><p><strong>Where:</strong> [FL]/src/Fl_Image.cxx#L203-L210. <code>fail()</code> returns <code>ERR_NO_IMAGE</code> when the depth is 0. <code>Fl_Tiled_Image</code> and <code>Fl_Bitmap</code>/<code>Fl_XBM_Image</code> are built with depth 0 ([FL]/src/Fl_Tiled_Image.cxx#L58).</p></li>
+<li><p><strong>Effect:</strong> fltk-rs <code>XbmImage::load</code> checks <code>fail() &lt; 0</code> (<a href="https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/image.rs#L720">fltk-rs image.rs#L720</a>), so it <strong>always</strong> returns an error for valid XBM files.</p></li>
+<li><p><strong>Here:</strong> bitmap and tiled loaders check <code>w &gt; 0 &amp;&amp; h &gt; 0</code> instead of <code>fail()</code> (<code>ImageTypes.scala</code>).</p></li>
+<li><p><strong>Test:</strong> <code>regress/image_loaders</code>.</p></li>
+</ul>
+<h3 id="34-fl_tiled_image_new-copies-the-image-and-the-copy-leaks-cfltk-bug"><a class="anchor" href="#34-fl_tiled_image_new-copies-the-image-and-the-copy-leaks-cfltk-bug">3.4 <code>Fl_Tiled_Image_new</code> copies the image and the copy leaks (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_image.cpp#L135-L137: <code>new Fl_Tiled_Image(i-&gt;copy(), w, h)</code>. <code>alloc_image_</code> stays 0, so the copy is never freed.</li>
+<li><strong>Here:</strong> documented; the leak is small and happens once per tiled image.</li>
+</ul>
+<h3 id="35-fl_jpeg_image_from-takes-no-length-cfltk-api-bug"><a class="anchor" href="#35-fl_jpeg_image_from-takes-no-length-cfltk-api-bug">3.5 <code>Fl_JPEG_Image_from</code> takes no length (cfltk API bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_image.cpp#L225. FLTK&#x27;s <code>Fl_JPEG_Image(name, data)</code> reads until the JPEG decoder stops, so a truncated buffer is read past its end.</li>
+<li><strong>Here:</strong> in-memory JPEGs are written to a temp file and loaded from there.</li>
+</ul>
+<h3 id="36-fl_capture_window_part-returns-the-wrong-thing-and-leaks-cfltk-bug"><a class="anchor" href="#36-fl_capture_window_part-returns-the-wrong-thing-and-leaks-cfltk-bug">3.6 <code>Fl_capture_window_part</code> returns the wrong thing and leaks (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_draw.cpp#L623-L629. It returns <code>tmp-&gt;data()</code> of an <code>Fl_RGB_Image</code> that is never freed. The data is an array of row pointers (<code>const char* const*</code>), not the pixels the caller expects.</li>
+<li><strong>Here:</strong> not exposed. Use <code>ImageSurface</code> readback.</li>
+</ul>
+<h3 id="37-fl_read_image-leaves-alpha-at-0-on-macos-rgba-reads-fltk-behaviour-macos"><a class="anchor" href="#37-fl_read_image-leaves-alpha-at-0-on-macos-rgba-reads-fltk-behaviour-macos">3.7 <code>fl_read_image</code> leaves alpha at 0 on macOS RGBA reads (FLTK behaviour, macOS)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/read_image_alpha</code>.</p></li>
+<li><p><strong>Here:</strong> <code>Draw.readImage(..., alpha)</code> overwrites every alpha byte with the requested value.</p></li>
+<li><p><strong>Test:</strong> <code>regress/offscreen_readback</code>.</p></li>
+</ul>
+<h3 id="38-fl_rgb_image_new-with-a-negative-ld-cfltk-bug"><a class="anchor" href="#38-fl_rgb_image_new-with-a-negative-ld-cfltk-bug">3.8 <code>Fl_RGB_Image_new</code> with a negative <code>ld</code> (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_image.cpp#L143-L151. It uses <code>abs(ld)</code> to size the buffer and copies as if the data were top-down, so bottom-up data (negative stride) comes out with its rows in the wrong order.</li>
+<li><strong>Here:</strong> we pass only positive strides.</li>
+</ul>
+<h3 id="39-fl_rgb_image_from_pixmap-dereferences-before-its-null-check-cfltk-bug"><a class="anchor" href="#39-fl_rgb_image_from_pixmap-dereferences-before-its-null-check-cfltk-bug">3.9 <code>Fl_RGB_Image_from_pixmap</code> dereferences before its null check (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_image.cpp#L175-L177. It calls <code>pxm-&gt;data_w()</code> before the <code>if (pxm &amp;&amp; ...)</code>.</li>
+</ul>
+<h3 id="310-fl_shared_image_from_rgbrgb-own_it0-leaks-cfltk-bug"><a class="anchor" href="#310-fl_shared_image_from_rgbrgb-own_it0-leaks-cfltk-bug">3.10 <code>Fl_Shared_Image_from_rgb(rgb, own_it=0)</code> leaks (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_image.cpp#L368-L370. It always passes <code>rgb-&gt;copy()</code>, so with <code>own_it=0</code> nobody owns the copy.</li>
+</ul>
+<h3 id="311-fl_ico_image_icondirentry-reports-the-entry-count-as-a-byte-size"><a class="anchor" href="#311-fl_ico_image_icondirentry-reports-the-entry-count-as-a-byte-size">3.11 <code>Fl_ICO_Image_icondirentry</code> reports the entry count as a byte size</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_image.cpp#L387-L388. <code>*size = idcount()</code>, which is a count of entries, not bytes.</li>
+</ul>
+<h3 id="312-window-set_icon-casts-any-fl_image-to-fl_rgb_image-cfltk-bug"><a class="anchor" href="#312-window-set_icon-casts-any-fl_image-to-fl_rgb_image-cfltk-bug">3.12 Window <code>set_icon</code> casts any <code>Fl_Image*</code> to <code>Fl_RGB_Image*</code> (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_window.cpp#L131-L133. Lines 134-136: the <code>icon()</code> getter returns FLTK&#x27;s legacy platform icon data, not an image.</li>
+<li><strong>Effect:</strong> passing a PNG/SVG/XPM image is undefined behaviour.</li>
+<li><strong>Others:</strong> fltkhs had icon freezes on Windows (deech/fltkhs#152).</li>
+<li><strong>Here:</strong> non-RGB images are converted with <code>toRgb</code> first. No getter is exposed.</li>
+</ul>
+<h3 id="313-animated-gif-canvas-lifetime-binding-pitfall"><a class="anchor" href="#313-animated-gif-canvas-lifetime-binding-pitfall">3.13 Animated GIF canvas lifetime (binding pitfall)</a></h3>
+<ul>
+<li><strong>Effect:</strong> <code>Fl_Anim_GIF_Image</code> and its canvas widget point at each other with raw pointers. The image&#x27;s timer redraws the canvas. Closing the image must take it off the canvas, and deleting the canvas must stop the image.</li>
+<li><strong>Test:</strong> <code>regress/anim_gif_canvas</code>.</li>
+</ul>
+<h3 id="314-pixel-buffers-fl_rgb_image_new-copies-fl_rgb_image_from_data-borrows-cfltk-design"><a class="anchor" href="#314-pixel-buffers-fl_rgb_image_new-copies-fl_rgb_image_from_data-borrows-cfltk-design">3.14 Pixel buffers: <code>Fl_RGB_Image_new</code> copies, <code>Fl_RGB_Image_from_data</code> borrows (cfltk design)</a></h3>
+<ul>
+<li><strong>Effect:</strong> a borrowed buffer must outlive the image. In a GC&#x27;d language that means pinned or native memory, never a managed array.</li>
+<li><strong>Here:</strong> <code>RgbImage.apply</code> copies. <code>fromBuffer</code> borrows a native <code>PixelBuffer</code>, and closing the buffer closes every image attached to it.</li>
+<li><strong>Test:</strong> <code>regress/rgb_data_lifetime</code>.</li>
+</ul>
+<hr>
+<h2 id="4-drawing-and-surfaces"><a class="anchor" href="#4-drawing-and-surfaces">4. Drawing and surfaces</a></h2>
+<h3 id="41-fl_draw5-text-in-a-box-with-an-image-always-dereferences-its-image-argument-cfltk-bug"><a class="anchor" href="#41-fl_draw5-text-in-a-box-with-an-image-always-dereferences-its-image-argument-cfltk-bug">4.1 <code>Fl_draw5</code> (text in a box with an image) always dereferences its image argument (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_draw.cpp#L556-L566: <code>(Fl_Image *)*img</code>. The parameter is <code>void **img</code>.</li>
+<li><strong>Effect:</strong> passing <code>NULL</code> crashes. You must pass a pointer <strong>to</strong> a null pointer.</li>
+<li><strong>Fixed here:</strong> <code>Draw.drawTextBox</code> used to crash until this was understood.</li>
+</ul>
+<h3 id="42-fl_surface_device_pop_current-always-returns-null-cfltk-bug"><a class="anchor" href="#42-fl_surface_device_pop_current-always-returns-null-cfltk-bug">4.2 <code>Fl_Surface_Device_pop_current</code> always returns NULL (cfltk bug)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/pop_current_returns_null</code>.</p></li>
+<li><p><strong>Where:</strong> [CF]/src/cfl_surface.cpp#L28-L31. The result of <code>pop_current()</code> is discarded.</p></li>
+</ul>
+<h3 id="43-fl_svg_file_surface_new-doesnt-check-fopen-cfltk-bug"><a class="anchor" href="#43-fl_svg_file_surface_new-doesnt-check-fopen-cfltk-bug">4.3 <code>Fl_SVG_File_Surface_new</code> doesn&#x27;t check <code>fopen</code> (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_surface.cpp#L91. An unwritable path gives an <code>Fl_SVG_File_Surface</code> with a NULL <code>FILE*</code>.</li>
+<li><strong>Here:</strong> <code>SvgFileSurface</code> opens the path for writing itself first and throws <code>IOException</code> if that fails.</li>
+</ul>
+<h3 id="44-box-types-stop-at-fltk-13-in-cfltk-and-fltk-rs"><a class="anchor" href="#44-box-types-stop-at-fltk-13-in-cfltk-and-fltk-rs">4.4 Box types stop at FLTK 1.3 in cfltk and fltk-rs</a></h3>
+<ul>
+<li>FLTK 1.4 box types (<code>FL_OXY_*</code>, <code>FL_ROUNDED_FRAME</code> variants, …) are reachable only by number.</li>
+<li><strong>Here:</strong> enum values are generated from FLTK&#x27;s <code>Enumerations.H</code> through clang and checked against it.</li>
+</ul>
+<hr>
+<h2 id="5-menus"><a class="anchor" href="#5-menus">5. Menus</a></h2>
+<h3 id="51-fl_menu_x_set_mode-calls-the-getter-cfltk-bug"><a class="anchor" href="#51-fl_menu_x_set_mode-calls-the-getter-cfltk-bug">5.1 <code>Fl_Menu_X_set_mode</code> calls the getter (cfltk bug)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/menu_set_mode_noop</code>.</p></li>
+<li><p><strong>Where:</strong> [CF]/src/cfl_menu.cpp#L104-L106: <code>self-&gt;mode(fl)</code>, i.e. <code>mode(int i)</code> with the flags used as an index. The setter is <code>mode(i, fl)</code>.</p></li>
+<li><p><strong>Effect:</strong> setting a menu item&#x27;s mode (toggle/radio/inactive) by index does nothing, and can read out of bounds.</p></li>
+<li><p><strong>Here:</strong> item flags are set through <code>Fl_Menu_Item_set_*</code> on the item pointer.</p></li>
+<li><p><strong>Others:</strong> fltk-rs <code>MenuExt::set_mode</code> inherits this.</p></li>
+</ul>
+<h3 id="52-menu-item-callbacks-leak-on-remove--clear--re-add-binding-pitfall"><a class="anchor" href="#52-menu-item-callbacks-leak-on-remove--clear--re-add-binding-pitfall">5.2 Menu item callbacks leak on <code>remove</code> / <code>clear</code> / re-<code>add</code> (binding pitfall)</a></h3>
+<ul>
+<li><strong>Effect:</strong> FLTK frees the item without telling anyone, so the closure stays in the registry. Re-adding an existing path replaces the callback data <strong>in place</strong>, and the old one leaks.</li>
+<li><strong>Others:</strong> go-fltk and fltk-rs leak here.</li>
+<li><strong>Here:</strong> menu callbacks use integer ids. Every mutation sweeps ids that are no longer present.</li>
+<li><strong>Test:</strong> <code>regress/menu_callbacks_freed</code>, <code>regress/rebuild_submenu</code>.</li>
+</ul>
+<h3 id="53-adding-to-a-menu-array-made-by-fl_menu_item_new-overflows-it-cfltk-bug"><a class="anchor" href="#53-adding-to-a-menu-array-made-by-fl_menu_item_new-overflows-it-cfltk-bug">5.3 Adding to a menu array made by <code>Fl_Menu_Item_new</code> overflows it (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_menu.cpp#L201-L209 allocates exactly <code>sz + 1</code> items. <code>Fl_Menu_Item_add</code> / <code>insert</code> ([CF]/src/cfl_menu.cpp#L451) assume FLTK&#x27;s growable array.</li>
+<li><strong>Here:</strong> not exposed.</li>
+</ul>
+<h3 id="54-popup-of-an-empty-menu-fltk-behaviour"><a class="anchor" href="#54-popup-of-an-empty-menu-fltk-behaviour">5.4 Popup of an empty menu (FLTK behaviour)</a></h3>
+<ul>
+<li><strong>Test:</strong> <code>regress/empty_menu_popup</code> checks that it returns null and doesn&#x27;t crash.</li>
+</ul>
+<hr>
+<h2 id="6-text-widgets"><a class="anchor" href="#6-text-widgets">6. Text widgets</a></h2>
+<h3 id="61-set_highlight_data-leaks-a-style-table-per-call-cfltk-bug"><a class="anchor" href="#61-set_highlight_data-leaks-a-style-table-per-call-cfltk-bug">6.1 <code>set_highlight_data</code> leaks a style table per call (cfltk bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_text.cpp#L98-L107 (<code>new Style_Table_Entry[sz]</code>). The table is never freed, because <code>Fl_Text_Display</code> does not own it.</li>
+<li><strong>Here:</strong> documented; call it once per display.</li>
+</ul>
+<h3 id="62-rusts-remove_modify_callback-can-never-remove-anything-fltk-rs-bug"><a class="anchor" href="#62-rusts-remove_modify_callback-can-never-remove-anything-fltk-rs-bug">6.2 Rust&#x27;s <code>remove_modify_callback</code> can never remove anything (fltk-rs bug)</a></h3>
+<ul>
+<li><strong>Where:</strong> <a href="https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/text.rs#L658-L667">fltk-rs text.rs#L658-L667</a>. It boxes a <em>new</em> closure and passes the new pointer as <code>data</code>. FLTK matches on <code>(cb, data)</code>, so nothing ever matches.</li>
+<li><strong>Here:</strong> modify callbacks are registered under integer ids, and removal uses the same id.</li>
+</ul>
+<h3 id="63-a-text-display-uses-its-buffer-in-its-destructor-fltk-behaviour"><a class="anchor" href="#63-a-text-display-uses-its-buffer-in-its-destructor-fltk-behaviour">6.3 A text display uses its buffer in its destructor (FLTK behaviour)</a></h3>
+<ul>
+<li><strong>Effect:</strong> closing the buffer first gives a use-after-free.</li>
+<li><strong>Here:</strong> a <code>TextBuffer</code> can&#x27;t be closed while attached.</li>
+<li><strong>Test:</strong> <code>regress/close_attached_buffer</code>.</li>
+</ul>
+<h3 id="64-undo-on-a-fresh-editor"><a class="anchor" href="#64-undo-on-a-fresh-editor">6.4 <code>undo</code> on a fresh editor</a></h3>
+<ul>
+<li><strong>Test:</strong> <code>regress/undo_fresh_editor</code>.</li>
+</ul>
+<hr>
+<h2 id="7-browsers-trees-tables"><a class="anchor" href="#7-browsers-trees-tables">7. Browsers, trees, tables</a></h2>
+<h3 id="71-browser-line-numbers-are-1-based-line-0-and-size1-crash-in-hideshowicon-calls-fltkcfltk"><a class="anchor" href="#71-browser-line-numbers-are-1-based-line-0-and-size1-crash-in-hideshowicon-calls-fltkcfltk">7.1 Browser line numbers are 1-based. Line 0 and <code>size+1</code> crash in <code>hide</code>/<code>show</code>/icon calls (FLTK/cfltk)</a></h3>
+<ul>
+<li><strong>Where:</strong> [CF]/src/cfl_browser.cpp#L180 and others. No range checks.</li>
+<li><strong>Here:</strong> range checks in <code>Browser</code>.</li>
+<li><strong>Test:</strong> <code>regress/browser_line_range</code>.</li>
+</ul>
+<h3 id="72-browser-per-line-data-must-be-freed-on-removeclearload"><a class="anchor" href="#72-browser-per-line-data-must-be-freed-on-removeclearload">7.2 Browser per-line data must be freed on remove/clear/load</a></h3>
+<ul>
+<li><strong>Test:</strong> <code>regress/browser_data</code>.</li>
+</ul>
+<h3 id="73-fl_tree_close-always-runs-the-callback-cfltk-bug"><a class="anchor" href="#73-fl_tree_close-always-runs-the-callback-cfltk-bug">7.3 <code>Fl_Tree_close</code> always runs the callback (cfltk bug)</a></h3>
+<ul>
+<li><p><strong>Still present:</strong> <code>upstreambugs/tree_close_ignores_docallback</code>.</p></li>
+<li><p><strong>Where:</strong> [CF]/src/cfl_tree.cpp#L199-L201: <code>self-&gt;close(path, 1)</code>, which ignores <code>docallback</code>.</p></li>
+</ul>
+<h3 id="74-tree-item-handles-after-removal-binding-pitfall"><a class="anchor" href="#74-tree-item-handles-after-removal-binding-pitfall">7.4 Tree item handles after removal (binding pitfall)</a></h3>
+<ul>
+<li><strong>Effect:</strong> <code>Fl_Tree_Item*</code> is owned by the tree, and removing an item frees it.</li>
+<li><strong>Test:</strong> <code>regress/tree_item_after_remove</code>.</li>
+</ul>
+<h3 id="75-table-draw_cell-hooks-that-throw"><a class="anchor" href="#75-table-draw_cell-hooks-that-throw">7.5 Table <code>draw_cell</code> hooks that throw</a></h3>
+<ul>
+<li><strong>Test:</strong> <code>regress/table_draw_cell_throws</code>.</li>
+</ul>
+<hr>
+<h2 id="8-widget-lifecycle"><a class="anchor" href="#8-widget-lifecycle">8. Widget lifecycle</a></h2>
+<h3 id="81-widgets-deleted-by-their-parent-binding-pitfall-high"><a class="anchor" href="#81-widgets-deleted-by-their-parent-binding-pitfall-high">8.1 Widgets deleted by their parent (binding pitfall, HIGH)</a></h3>
+<ul>
+<li><strong>Effect:</strong> closures registered for children leak, and handles dangle.</li>
+<li><strong>Here:</strong> a deletion callback is installed on every widget we create, and it frees all of the widget&#x27;s registrations. Widgets that FLTK created get an <code>Fl_Widget_Tracker</code>.</li>
+<li><strong>Test:</strong> <code>regress/widget_lifecycle</code>, modelled on go-fltk&#x27;s <code>widget_deletion_test.go</code>.</li>
+</ul>
+<h3 id="82-cfltk-hooks-on-fltk-created-widgets-corrupt-memory-cfltk-design"><a class="anchor" href="#82-cfltk-hooks-on-fltk-created-widgets-corrupt-memory-cfltk-design">8.2 cfltk hooks on FLTK-created widgets corrupt memory (cfltk design)</a></h3>
+<ul>
+<li><strong>Effect:</strong> cfltk&#x27;s <code>handle</code>/<code>draw</code>/deletion setters <code>static_cast</code> to its own <code>*_Derived</code> class without checking.</li>
+<li><strong>Here:</strong> foreign widgets are wrapped as their real class (<code>dynamic_cast</code> through <code>Foreign.scala</code>), and hook installation on them throws.</li>
+</ul>
+<h3 id="83-fl_scroll-keeps-its-two-scrollbars-as-its-last-children-fltk-behaviour"><a class="anchor" href="#83-fl_scroll-keeps-its-two-scrollbars-as-its-last-children-fltk-behaviour">8.3 <code>Fl_Scroll</code> keeps its two scrollbars as its last children (FLTK behaviour)</a></h3>
+<ul>
+<li><strong>Effect:</strong> removing &quot;all children&quot; by index removes the scrollbars too, after which the scroll crashes or never scrolls again (go-fltk #105).</li>
+<li><strong>Here:</strong> <code>clear()</code> uses <code>Fl_Scroll::clear</code>, which keeps them, and <code>contents</code> skips them.</li>
+<li><strong>Test:</strong> <code>regress/scroll_clear</code>.</li>
+</ul>
+<h3 id="84-removing-children-by-index-while-iterating-forward-skips-every-other-child"><a class="anchor" href="#84-removing-children-by-index-while-iterating-forward-skips-every-other-child">8.4 Removing children by index while iterating forward skips every other child</a></h3>
+<ul>
+<li><strong>Test:</strong> <code>regress/remove_backwards</code>.</li>
+</ul>
+<h3 id="85-exceptions-in-drawhandle-hooks"><a class="anchor" href="#85-exceptions-in-drawhandle-hooks">8.5 Exceptions in draw/handle hooks</a></h3>
+<ul>
+<li><strong>Here:</strong> never unwound through C++. They are reported to <code>App.onError</code>.</li>
+<li><strong>Test:</strong> <code>regress/draw_hook_throws</code>.</li>
+</ul>
+<hr>
+<h3 id="86-fl_flex-defaults-differ-between-fltk-and-fltk-rs-binding-pitfall"><a class="anchor" href="#86-fl_flex-defaults-differ-between-fltk-and-fltk-rs-binding-pitfall">8.6 <code>Fl_Flex</code> defaults differ between FLTK and fltk-rs (binding pitfall)</a></h3>
+<ul>
+<li><strong>Where:</strong> FLTK&#x27;s <code>Fl_Flex</code> defaults to a column with no gap ([FL]/FL/Fl_Flex.H#L43-L45). fltk-rs <code>Flex::new</code> sets <code>FlexType::Row</code> (<a href="https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/group.rs#L667">fltk-rs group.rs#L667</a>). go-fltk keeps FLTK&#x27;s defaults.</li>
+<li><strong>Effect:</strong> code ported from one binding to another silently lays out sideways. Nothing crashes and no check fails.</li>
+<li><strong>Here:</strong> <code>Flex(...)</code> follows Rust (a row with a 5 px gap). The go-fltk ports spell out FLTK&#x27;s defaults.</li>
+<li><strong>Test:</strong> caught by the screenshot of <code>go/crud</code> in <a href="examples.html">EXAMPLES.md</a>, not by any self-test. That alone justifies the screenshots.</li>
+</ul>
+<h3 id="87-delete-inside-a-callback-is-deferred-so-shared-resources-cant-be-released-right-away-binding-pitfall"><a class="anchor" href="#87-delete-inside-a-callback-is-deferred-so-shared-resources-cant-be-released-right-away-binding-pitfall">8.7 <code>delete()</code> inside a callback is deferred, so shared resources can&#x27;t be released right away (binding pitfall)</a></h3>
+<ul>
+<li><strong>Where:</strong> inside any callback (including timers), deleting a widget goes through <code>Fl::delete_widget</code>, which deletes it when the event loop next runs (fltk-rs does the same; deleting immediately would free the widget whose callback is running).</li>
+<li><strong>Effect:</strong> code that deletes a window with a text editor in it and then closes the editor&#x27;s buffer fails: the editor still exists and still uses the buffer. Without the check in <code>TextBuffer.close</code>, that would be a use-after-free.</li>
+<li><strong>Here:</strong> <code>TextBuffer.close</code> throws while any display uses it. Detach first (<code>editor.setBuffer(None)</code>), then delete, then close.</li>
+<li><strong>Test:</strong> found by <code>examples/soak</code> on its first run.</li>
+</ul>
+<h2 id="9-missing-from-cfltk-1524-no-c-function"><a class="anchor" href="#9-missing-from-cfltk-1524-no-c-function">9. Missing from cfltk 1.5.24 (no C function)</a></h2>
+<ul>
+<li><code>Fl_Browser::show_line</code> (no <code>make_visible</code> equivalent besides <code>topline</code>).</li>
+<li>Unchecking a single <code>Fl_Check_Browser</code> item.</li>
+<li>A menu item shortcut getter.</li>
+<li><code>Fl_Menu_::replace</code>.</li>
+<li><code>Fl::add_fd</code>.</li>
+<li><code>Fl_Counter::lstep</code>.</li>
+<li><code>Fl_Flex</code> layout (<code>fixed</code>, margins) is only partly exposed.</li>
+<li><code>FL_WHEN_CLOSED</code>.</li>
+</ul>
+<h2 id="10-preferences"><a class="anchor" href="#10-preferences">10. Preferences</a></h2>
+<ul>
+<li><code>fromPath</code> writes <code>dir/app.prefs</code> with no vendor folder.</li>
+<li>Group headers read back as <code>[./Name]</code>.</li>
+<li>There is no flush: the file is written only when the root is deleted.</li>
+</ul>
+<hr>
+<h2 id="11-bugs-found-in-this-repos-own-code-fixed"><a class="anchor" href="#11-bugs-found-in-this-repos-own-code-fixed">11. Bugs found in this repo&#x27;s own code (fixed)</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Bug</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td>Timer registry entries were never freed for one-shot timers.</td><td>Freed on fire, unless the timer repeats.</td></tr>
+<tr><td>Re-adding a menu path leaked the old callback id.</td><td>Sweep after <code>add</code>.</td></tr>
+<tr><td><code>Font.set</code> passed a <code>Zone</code> string that FLTK keeps.</td><td>A <code>malloc</code>&#x27;d copy that is never freed: FLTK keeps it for the life of the process.</td></tr>
+<tr><td>The <code>rs/shapedwindow_taskbar</code> example&#x27;s show/hide ping-pong overflowed the stack while closing (commit <code>bcc5966</code>).</td><td>Fixed in the example.</td></tr>
+<tr><td><code>Draw.drawTextBox</code> passed NULL to <code>Fl_draw5</code> (4.1).</td><td>Pass a pointer to null.</td></tr>
+<tr><td><code>setImageScaled</code> resampled the copy (3.2).</td><td>Set, then scale.</td></tr>
+<tr><td>A duplicate <code>RgbScaling</code> enum compiled only incrementally.</td><td>Removed. Verify with <code>sbt clean</code> or a fresh clone; sbt 2&#x27;s cache hid it.</td></tr>
+<tr><td><code>import fltk.*</code> shadows <code>scala.sys</code>.</td><td>Use <code>scala.sys.exit</code>.</td></tr>
+<tr><td><code>App.run()</code> slept forever on macOS after a timer hid the last window (1.10).</td><td><code>hide()</code>/<code>delete()</code> wake the loop when no window is left. Found by <code>examples/soak</code>.</td></tr>
+<tr><td>The <code>go/crud</code> port inherited Rust&#x27;s <code>Flex</code> defaults (8.6) and rendered sideways; <code>sevenguis/timer</code> had a stray 5 px gap.</td><td>Both found by screenshots. The ports now spell out FLTK&#x27;s defaults, and timer asserts the geometry.</td></tr>
+<tr><td><code>rs/editor</code>, <code>rs/editor2</code>: Java&#x27;s <code>Files.exists(Paths.get(&quot;&quot;))</code> is true (the current directory), Rust&#x27;s <code>PathBuf::new().exists()</code> is false, so Save with no file open tried to write over the current directory.</td><td>Check for the empty path. Found by the fp port.</td></tr>
+<tr><td><code>fltk-effect</code> <code>child</code> created widgets parentless and then added them. FLTK hides a window created without a parent, so subwindows weren&#x27;t shown and took the focus.</td><td>Create inside the group (<code>regress/effect_child_window</code>). Found by an fp-vs-core screenshot.</td></tr>
+<tr><td><code>fltk-effect</code> <code>child</code> put a macOS <code>SysMenuBar</code> back into its group after FLTK took it out, so it used 30 px of the window.</td><td>Leave it out (<code>regress/effect_sys_menu_bar</code>). Found by an fp-vs-core screenshot.</td></tr>
+</tbody></table></div>
+<h2 id="12-seen-while-porting-fltks-own-test-and-examples-programs"><a class="anchor" href="#12-seen-while-porting-fltks-own-test-and-examples-programs">12. Seen while porting FLTK&#x27;s own <code>test/</code> and <code>examples/</code> programs</a></h2>
+<ul>
+<li><strong>FLTK&#x27;s <code>examples/texteditor-with-dynamic-colors.cxx</code> doesn&#x27;t color replaced text (FLTK example bug).</strong>
+On a replacement (insert and delete at once), its modify callback inserts the new styles and then
+removes the deleted length from the same position. The style buffer ends up the right size, but
+the new characters keep the old ones&#x27; styles. The port keeps this behaviour and its <code>selfTest</code>
+shows it.</li>
+<li><strong>Gaps in <code>fltk-core</code> that the ports work around with raw calls.</strong> Each is a candidate for a
+typed wrapper:
+<ul>
+<li>No <code>Fl::option</code> wrapper (<code>fltktest/navigation</code> calls <code>Fl_option</code>).</li>
+<li>No overlay hook on <code>OverlayWindow</code> (<code>fltktest/overlay</code> installs cfltk&#x27;s <code>draw_overlay</code> callback).</li>
+<li>Event data (<code>Fl::e_text</code>, <code>e_keysym</code>, <code>e_state</code>, …) can be read but not set.
+<code>fltkexamples/howto_remap_numpad_keyboard_keys</code> writes FLTK&#x27;s static members through their
+mangled C++ symbol names.</li>
+<li><code>Fl_GIF_Image::animate</code> (load GIFs as animated) has no cfltk setter. <code>fltktest/help_dialog</code>
+sets it through its mangled symbol.</li>
+<li>No <code>Fl_Scheme_Choice</code> in cfltk. <code>fltktest/FlSchemeChoice.scala</code> rebuilds it from a <code>Choice</code>.</li>
+<li>The mangled-symbol trick depends on FLTK&#x27;s C++ ABI and on those statics being exported from
+<code>libfltk.a</code>, so it is fine for examples but not for the core.</li>
+</ul></li>
+<li><strong>Harness gap (fixed).</strong> The harness ran <code>finalCheck</code> only from its deadline timer, inside the
+event loop. When <code>run()</code> returned earlier (5 examples: the example closed its own windows, or, like
+<code>fltktest/message</code>, only showed modal dialogs), <code>finalCheck</code> was silently skipped. It now runs right
+after <code>run()</code> in that case. None of the 5 had a failing check hidden by this.</li>
+</ul>
+<h2 id="13-from-fltks-and-fltk-rss-own-documentation"><a class="anchor" href="#13-from-fltks-and-fltk-rss-own-documentation">13. From FLTK&#x27;s and fltk-rs&#x27;s own documentation</a></h2>
+<p>Tips and gotchas collected from the <a href="https://fltk-rs.github.io/fltk-book/Home.html">fltk-rs book</a> and
+its <a href="https://github.com/fltk-rs/fltk-rs/blob/master/FAQ.md">FAQ</a>, the FLTK 1.4 manual
+(<a href="https://www.fltk.org/doc-1.4/advanced.html">advanced</a>, <a href="https://www.fltk.org/doc-1.4/events.html">events</a>,
+<a href="https://www.fltk.org/doc-1.4/drawing.html">drawing</a>, <a href="https://www.fltk.org/doc-1.4/common.html">common widgets</a>,
+<a href="https://www.fltk.org/doc-1.4/osissues.html">OS issues</a>) and
+<a href="https://www.seriss.com/people/erco/fltk/">Greg Ercolano&#x27;s FLTK cheat page</a>. Only items that still apply
+to FLTK 1.4.5 / fltk-rs 1.5 and weren&#x27;t already listed above. &quot;Checked&quot; means the claim was confirmed
+in the pinned FLTK or cfltk sources. Items with no mark come from the documentation alone.</p>
+<p>Tests and protections (all in <code>examples/upstream/src/main/scala/regress/ManualGotchas.scala</code>):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>In code</th><th>Test</th></tr></thead>
+<tbody>
+<tr><td>Window created inside a current group</td><td><code>Window(w, h, title)</code> is always top-level, like <code>Fl_Window(w, h)</code>. <code>Window(x, y, w, h, title)</code> still embeds, which is how subwindows are made</td><td><code>regress/window_in_current_group</code></td></tr>
+<tr><td><code>delete()</code> then a nested loop</td><td>Using a deleted handle throws <code>WidgetDeletedException</code></td><td><code>regress/delete_then_nested_loop</code></td></tr>
+<tr><td>Esc / Cmd-Q go through the window callback</td><td>Documented on <code>WindowExt</code></td><td><code>regress/window_callback_close</code></td></tr>
+<tr><td><code>@</code> and <code>&amp;</code> in labels</td><td><code>Labels.escape(text)</code></td><td><code>regress/label_special_chars</code></td></tr>
+<tr><td>Embedded NUL</td><td>Documented; the string is cut at the NUL</td><td><code>regress/nul_in_strings</code></td></tr>
+<tr><td>Odd dash count</td><td><code>Draw.setLineStyle</code> rejects it</td><td><code>regress/line_style_dashes</code></td></tr>
+<tr><td>Environment changes rendering</td><td><code>smoke.sh</code> (core and fp) clears <code>FLTK_SCHEME</code> and <code>FLTK_SCALING_FACTOR</code></td><td>every smoke run</td></tr>
+</tbody></table></div>
+<ul>
+<li><p><strong>A window created while a group is current becomes a subwindow (checked).</strong> Only
+<code>Fl_Window(w, h)</code> resets <code>Fl_Group::current(0)</code>. The <code>(x, y, w, h)</code> constructor, which cfltk&#x27;s
+<code>Fl_Window_new</code> and so <code>fltk-core</code> use, adds the new window to the current group
+(<code>src/Fl_Window.cxx</code>). A dialog created in a callback after a forgotten <code>end()</code> ends up embedded
+in the other window. fltk-rs documents this as &quot;embedded windows&quot;.</p></li>
+<li><p><strong><code>delete()</code> and then a nested event loop in the same callback (checked).</strong> The deferred deletion
+of 8.7 happens at the next <code>Fl::wait</code>, <code>Fl::check</code>, <code>Fl::flush</code> or <code>fl_ask</code> call, including one
+made later in the <em>same</em> callback. So delete only after any dialog or <code>App.check()</code> in that callback.</p></li>
+<li><p><strong>Esc and Cmd-Q go through the window callback.</strong> Setting a window callback replaces the default
+hide. Esc runs the callback of the modal or focused window (reason <code>Cancelled</code>). On macOS, Cmd-Q
+sends <code>FL_CLOSE</code> to each window and stops at the first one that stays open.</p></li>
+<li><p><strong>Rendering depends on the environment.</strong> <code>FLTK_SCHEME</code> and <code>FLTK_SCALING_FACTOR</code>, the <code>Fl::option</code>
+defaults read from <code>fltk.org/fltk.prefs</code>, and Cmd +/−/0 (which rescales every window at runtime)
+all change what is drawn. The screenshot baselines in <code>docs/screenshots/</code> assume none of them are set.</p></li>
+<li><p><strong>Idle callbacks keep the loop busy.</strong> With an idle callback, <code>Fl::wait</code> returns at once, so the
+process uses a full core unless the callback sleeps or is removed.</p></li>
+<li><p><strong>Drag and drop.</strong></p>
+<ul>
+<li>The dropped data is reliable only at the final <code>FL_PASTE</code>.</li>
+<li>A widget must return 1 on <code>FL_DND_ENTER</code> to get the later DnD events.</li>
+<li>Don&#x27;t open dialogs while handling <code>FL_DND_RELEASE</code>.</li>
+<li>Dropped file names come one per line (URL-encoded <code>file://</code> lines on some X11 setups).</li>
+<li>fltk-rs&#x27;s book defers loading the dropped file with a 0 s timeout.</li>
+</ul></li>
+<li><p><strong>Special characters in labels.</strong></p>
+<ul>
+<li>A leading or trailing <code>@</code> draws a symbol (<code>@@</code> is a literal <code>@</code>).</li>
+<li><code>&amp;</code> marks a shortcut (<code>&amp;&amp;</code> is a literal <code>&amp;</code>).</li>
+<li>In menu paths, <code>/</code> makes a submenu and a leading <code>_</code> adds a divider.</li>
+<li>Browser format characters work only at the start of a line or column.</li>
+</ul>
+<p>Labels built from user text need escaping.</p></li>
+<li><p><strong>What <code>handle</code> returns matters.</strong></p>
+<ul>
+<li>Return true on Push to get Drag and Release, on Enter to get Move and Leave, and on Focus to get
+key events.</li>
+<li>With cfltk&#x27;s default <code>super_handle_first</code>, the result is FLTK&#x27;s result OR the hook&#x27;s, so a hook
+can&#x27;t suppress FLTK&#x27;s own handling (checked: <code>cfl_widget.hpp</code>).</li>
+<li>With <code>superHandleFirst(false)</code>, the hook runs first and FLTK&#x27;s handler only if the hook returns false.</li>
+</ul></li>
+<li><p><strong>Widgets with no parent are never freed by FLTK</strong> (8.1 covers only deletion by a parent). That
+covers widgets created with no current group, and children removed from a group and then dropped.
+They need an explicit <code>delete()</code>.</p></li>
+<li><p><strong>Strings with an embedded NUL.</strong> fltk-rs rejects them. <code>fltk-core</code> passes C strings, so FLTK
+sees the text cut at the first <code>\u0000</code>.</p></li>
+<li><p><strong>Line styles.</strong> The dash list must have an even number of entries. On Windows, set the line style
+after the color or it is lost. Reset it with <code>setLineStyle(LineStyle.Solid)</code> after drawing.</p></li>
+<li><p><strong>Style buffers</strong> need one style byte per text byte, including newlines and every byte of a
+multi-byte UTF-8 character.</p></li>
+<li><p><strong>macOS: Ctrl-click is not a right click.</strong> Programs must check <code>Ctrl</code> + button 1 themselves.</p></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="fp-vs-core.html" title="fp and core side by side">&larr; fp and core side by side</a><a class="next" href="pending-examples.html" title="Examples not ported yet">Examples not ported yet &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

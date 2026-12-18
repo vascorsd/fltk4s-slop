@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fltk.sys.printer - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a class="active" href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/sys/printer.html">fltk.sys.printer</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="fltksysprinter"><a class="anchor" href="#fltksysprinter"><code>fltk.sys.printer</code></a></h1>
+<p>Generated from cfltk&#x27;s <code>cfltk/cfl_printer.h</code> · source: <a href="../../../../modules/fltk-sys/src/main/scala/fltk/sys/printer.scala"><code>printer.scala</code></a> · 37 functions</p>
+<h2 id="functions"><a class="anchor" href="#functions">Functions</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Function</th><th>Scala signature</th><th>FLTK C++ (from cfltk&#x27;s body)</th><th>Used by</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="Fl_Printer_new"></span><code>Fl_Printer_new</code></td><td><code>(): Ptr[Fl_Printer]</code></td><td><code>new Fl_Printer</code></td><td><a href="../core/Printer.html#apply"><code>Printer.apply</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_delete"></span><code>Fl_Printer_delete</code></td><td><code>(self: Ptr[Fl_Printer]): Unit</code></td><td><code>delete self</code></td><td><a href="../core/Printer.html#close"><code>Printer.close</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_begin_job"></span><code>Fl_Printer_begin_job</code> <em>(blocking)</em></td><td><code>(self: Ptr[Fl_Printer], pagecount: CInt, frompage: Ptr[CInt], topage: Ptr[CInt], perr_message: Ptr[CString]): CInt</code></td><td><code>Fl_Printer::begin_job</code> — <code>self-&gt;begin_job(pagecount, frompage, topage, perr_message)</code></td><td><a href="../core/Printer.html#beginJob"><code>Printer.beginJob</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_begin_page"></span><code>Fl_Printer_begin_page</code></td><td><code>(self: Ptr[Fl_Printer]): CInt</code></td><td><code>Fl_Printer::begin_page</code> — <code>self-&gt;begin_page()</code></td><td><a href="../core/Printer.html#beginPage"><code>Printer.beginPage</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_printable_rect"></span><code>Fl_Printer_printable_rect</code></td><td><code>(self: Ptr[Fl_Printer], w: Ptr[CInt], h: Ptr[CInt]): CInt</code></td><td><code>Fl_Printer::printable_rect</code> — <code>self-&gt;printable_rect(w, h)</code></td><td><a href="../core/Printer.html#printableRect"><code>Printer.printableRect</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_margins"></span><code>Fl_Printer_margins</code></td><td><code>(self: Ptr[Fl_Printer], left: Ptr[CInt], top: Ptr[CInt], right: Ptr[CInt], bottom: Ptr[CInt]): Unit</code></td><td><code>Fl_Printer::margins</code> — <code>self-&gt;margins(left, top, right, bottom)</code></td><td><a href="../core/Printer.html#margins"><code>Printer.margins</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_origin"></span><code>Fl_Printer_origin</code></td><td><code>(self: Ptr[Fl_Printer], x: Ptr[CInt], y: Ptr[CInt]): Unit</code></td><td><code>Fl_Printer::origin</code> — <code>self-&gt;origin(x, y)</code></td><td><a href="../core/Printer.html#origin"><code>Printer.origin</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_origin"></span><code>Fl_Printer_set_origin</code></td><td><code>(self: Ptr[Fl_Printer], x: CInt, y: CInt): Unit</code></td><td><code>Fl_Printer::origin</code> — <code>self-&gt;origin(x, y)</code></td><td><a href="../core/Printer.html#setOrigin"><code>Printer.setOrigin</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_scale"></span><code>Fl_Printer_scale</code></td><td><code>(self: Ptr[Fl_Printer], scale_x: CFloat, scale_y: CFloat): Unit</code></td><td><code>Fl_Printer::scale</code> — <code>self-&gt;scale(scale_x, scale_y)</code></td><td><a href="../core/Printer.html#scale"><code>Printer.scale</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_rotate"></span><code>Fl_Printer_rotate</code></td><td><code>(self: Ptr[Fl_Printer], angle: CFloat): Unit</code></td><td><code>Fl_Printer::rotate</code> — <code>self-&gt;rotate(angle)</code></td><td><a href="../core/Printer.html#rotate"><code>Printer.rotate</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_translate"></span><code>Fl_Printer_translate</code></td><td><code>(self: Ptr[Fl_Printer], x: CInt, y: CInt): Unit</code></td><td><code>Fl_Printer::translate</code> — <code>self-&gt;translate(x, y)</code></td><td><a href="../core/Printer.html#translate"><code>Printer.translate</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_untranslate"></span><code>Fl_Printer_untranslate</code></td><td><code>(self: Ptr[Fl_Printer]): Unit</code></td><td><code>Fl_Printer::untranslate</code> — <code>self-&gt;untranslate()</code></td><td><a href="../core/Printer.html#untranslate"><code>Printer.untranslate</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_end_page"></span><code>Fl_Printer_end_page</code></td><td><code>(self: Ptr[Fl_Printer]): CInt</code></td><td><code>Fl_Printer::end_page</code> — <code>self-&gt;end_page()</code></td><td><a href="../core/Printer.html#endPage"><code>Printer.endPage</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_end_job"></span><code>Fl_Printer_end_job</code></td><td><code>(self: Ptr[Fl_Printer]): Unit</code></td><td><code>Fl_Printer::end_job</code> — <code>self-&gt;end_job()</code></td><td><a href="../core/Printer.html#endJob"><code>Printer.endJob</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_current"></span><code>Fl_Printer_set_current</code></td><td><code>(self: Ptr[Fl_Printer]): Unit</code></td><td><code>Fl_Printer::set_current</code> — <code>self-&gt;set_current()</code></td><td><a href="../core/Printer.html#setCurrent"><code>Printer.setCurrent</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_is_current"></span><code>Fl_Printer_is_current</code></td><td><code>(self: Ptr[Fl_Printer]): CInt</code></td><td><code>Fl_Printer::is_current</code> — <code>self-&gt;is_current()</code></td><td><a href="../core/Printer.html#isCurrent"><code>Printer.isCurrent</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_print_widget"></span><code>Fl_Printer_print_widget</code></td><td><code>(self: Ptr[Fl_Printer], widget: Ptr[Byte], delta_x: CInt, delta_y: CInt): Unit</code></td><td><code>Fl_Printer::print_widget</code> — <code>self-&gt;print_widget((Fl_Widget *)widget, delta_x, delta_y)</code></td><td><a href="../core/Printer.html#printWidget"><code>Printer.printWidget</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_print_window"></span><code>Fl_Printer_print_window</code></td><td><code>(self: Ptr[Fl_Printer], win: Ptr[Byte], x_offset: CInt, y_offset: CInt): Unit</code></td><td><code>Fl_Printer::print_window</code> — <code>self-&gt;print_window((Fl_Window *)win, x_offset, y_offset)</code></td><td><a href="../core/Printer.html#printWindow"><code>Printer.printWindow</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_title"></span><code>Fl_Printer_set_dialog_title</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_title = msg</code></td><td><a href="../core/Printer.html#setDialogTitle"><code>Printer.setDialogTitle</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_printer"></span><code>Fl_Printer_set_dialog_printer</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_printer = msg</code></td><td><a href="../core/Printer.html#setDialogPrinter"><code>Printer.setDialogPrinter</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_range"></span><code>Fl_Printer_set_dialog_range</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_range = msg</code></td><td><a href="../core/Printer.html#setDialogRange"><code>Printer.setDialogRange</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_copies"></span><code>Fl_Printer_set_dialog_copies</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_copies = msg</code></td><td><a href="../core/Printer.html#setDialogCopies"><code>Printer.setDialogCopies</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_all"></span><code>Fl_Printer_set_dialog_all</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_all = msg</code></td><td><a href="../core/Printer.html#setDialogAll"><code>Printer.setDialogAll</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_pages"></span><code>Fl_Printer_set_dialog_pages</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_pages = msg</code></td><td><a href="../core/Printer.html#setDialogPages"><code>Printer.setDialogPages</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_from"></span><code>Fl_Printer_set_dialog_from</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_from = msg</code></td><td><a href="../core/Printer.html#setDialogFrom"><code>Printer.setDialogFrom</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_to"></span><code>Fl_Printer_set_dialog_to</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_to = msg</code></td><td><a href="../core/Printer.html#setDialogTo"><code>Printer.setDialogTo</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_properties"></span><code>Fl_Printer_set_dialog_properties</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_properties = msg</code></td><td><a href="../core/Printer.html#setDialogProperties"><code>Printer.setDialogProperties</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_copyNo"></span><code>Fl_Printer_set_dialog_copyNo</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_copyNo = msg</code></td><td><a href="../core/Printer.html#setDialogCopyNo"><code>Printer.setDialogCopyNo</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_print_button"></span><code>Fl_Printer_set_dialog_print_button</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_print_button = msg</code></td><td><a href="../core/Printer.html#setDialogPrintButton"><code>Printer.setDialogPrintButton</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_cancel_button"></span><code>Fl_Printer_set_dialog_cancel_button</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_cancel_button = msg</code></td><td><a href="../core/Printer.html#setDialogCancelButton"><code>Printer.setDialogCancelButton</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_dialog_print_to_file"></span><code>Fl_Printer_set_dialog_print_to_file</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::dialog_print_to_file = msg</code></td><td><a href="../core/Printer.html#setDialogPrintToFile"><code>Printer.setDialogPrintToFile</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_property_title"></span><code>Fl_Printer_set_property_title</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::property_title = msg</code></td><td><a href="../core/Printer.html#setPropertyTitle"><code>Printer.setPropertyTitle</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_property_pagesize"></span><code>Fl_Printer_set_property_pagesize</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::property_pagesize = msg</code></td><td><a href="../core/Printer.html#setPropertyPagesize"><code>Printer.setPropertyPagesize</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_property_mode"></span><code>Fl_Printer_set_property_mode</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::property_mode = msg</code></td><td><a href="../core/Printer.html#setPropertyMode"><code>Printer.setPropertyMode</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_property_use"></span><code>Fl_Printer_set_property_use</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::property_use = msg</code></td><td><a href="../core/Printer.html#setPropertyUse"><code>Printer.setPropertyUse</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_property_save"></span><code>Fl_Printer_set_property_save</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::property_save = msg</code></td><td><a href="../core/Printer.html#setPropertySave"><code>Printer.setPropertySave</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Printer_set_property_cancel"></span><code>Fl_Printer_set_property_cancel</code></td><td><code>(msg: CString): Unit</code></td><td><code>Fl_Printer::property_cancel = msg</code></td><td><a href="../core/Printer.html#setPropertyCancel"><code>Printer.setPropertyCancel</code></a></td></tr>
+</tbody></table></div>
+
+<nav class="pager"><a class="prev" href="prefs.html" title="fltk.sys.prefs">&larr; fltk.sys.prefs</a><a class="next" href="surface.html" title="fltk.sys.surface">fltk.sys.surface &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

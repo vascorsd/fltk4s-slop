@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fltk-sys and cfltk - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a class="active" href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="fltk-sys-and-cfltk"><a class="anchor" href="#fltk-sys-and-cfltk">fltk-sys and cfltk</a></h1>
+<p>Package <code>fltk.sys</code> (<a href="../../../../modules/fltk-sys"><code>modules/fltk-sys</code></a>) has one <code>@extern</code> object per cfltk header, generated by <code>tools/bindgen</code>: 10424 functions, 1:1 with cfltk 1.5.24&#x27;s C API. <code>@blocking</code> ones may block (event loops, dialogs, <code>Fl_lock</code>) and let the GC run meanwhile.</p>
+<p>Most functions come from cfltk&#x27;s per-family macros (<code>WIDGET_DEFINE(Fl_Button)</code> makes <code>Fl_Button_x</code>, <code>Fl_Button_set_label</code>, ...): those are described once, on <a href="families.html">the families page</a>. The rest are listed per module below.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Module</th><th>cfltk header</th><th style="text-align:right">Functions</th><th style="text-align:right">Made by family macros</th></tr></thead>
+<tbody>
+<tr><td><a href="browser.html"><code>fltk.sys.browser</code></a></td><td><code>cfltk/cfl_browser.h</code></td><td style="text-align:right">775</td><td style="text-align:right">741</td></tr>
+<tr><td><a href="button.html"><code>fltk.sys.button</code></a></td><td><code>cfltk/cfl_button.h</code></td><td style="text-align:right">1062</td><td style="text-align:right">1045</td></tr>
+<tr><td><a href="dialog.html"><code>fltk.sys.dialog</code></a></td><td><code>cfltk/cfl_dialog.h</code></td><td style="text-align:right">127</td><td style="text-align:right">0</td></tr>
+<tr><td><a href="draw.html"><code>fltk.sys.draw</code></a></td><td><code>cfltk/cfl_draw.h</code></td><td style="text-align:right">120</td><td style="text-align:right">0</td></tr>
+<tr><td><a href="fl.html"><code>fltk.sys.fl</code></a></td><td><code>cfltk/cfl.h</code></td><td style="text-align:right">190</td><td style="text-align:right">0</td></tr>
+<tr><td><a href="frame.html"><code>fltk.sys.frame</code></a></td><td><code>cfltk/cfl_box.h</code></td><td style="text-align:right">86</td><td style="text-align:right">86</td></tr>
+<tr><td><a href="group.html"><code>fltk.sys.group</code></a></td><td><code>cfltk/cfl_group.h</code></td><td style="text-align:right">1095</td><td style="text-align:right">1040</td></tr>
+<tr><td><a href="image.html"><code>fltk.sys.image</code></a></td><td><code>cfltk/cfl_image.h</code></td><td style="text-align:right">300</td><td style="text-align:right">255</td></tr>
+<tr><td><a href="input.html"><code>fltk.sys.input</code></a></td><td><code>cfltk/cfl_input.h</code></td><td style="text-align:right">914</td><td style="text-align:right">912</td></tr>
+<tr><td><a href="lock.html"><code>fltk.sys.lock</code></a></td><td><code>cfltk/cfl_lock.h</code></td><td style="text-align:right">2</td><td style="text-align:right">0</td></tr>
+<tr><td><a href="menu.html"><code>fltk.sys.menu</code></a></td><td><code>cfltk/cfl_menu.h</code></td><td style="text-align:right">532</td><td style="text-align:right">476</td></tr>
+<tr><td><a href="misc.html"><code>fltk.sys.misc</code></a></td><td><code>cfltk/cfl_misc.h</code></td><td style="text-align:right">622</td><td style="text-align:right">516</td></tr>
+<tr><td><a href="prefs.html"><code>fltk.sys.prefs</code></a></td><td><code>cfltk/cfl_prefs.h</code></td><td style="text-align:right">40</td><td style="text-align:right">0</td></tr>
+<tr><td><a href="printer.html"><code>fltk.sys.printer</code></a></td><td><code>cfltk/cfl_printer.h</code></td><td style="text-align:right">37</td><td style="text-align:right">0</td></tr>
+<tr><td><a href="surface.html"><code>fltk.sys.surface</code></a></td><td><code>cfltk/cfl_surface.h</code></td><td style="text-align:right">22</td><td style="text-align:right">0</td></tr>
+<tr><td><a href="table.html"><code>fltk.sys.table</code></a></td><td><code>cfltk/cfl_table.h</code></td><td style="text-align:right">332</td><td style="text-align:right">328</td></tr>
+<tr><td><a href="term.html"><code>fltk.sys.term</code></a></td><td><code>cfltk/cfl_term.h</code></td><td style="text-align:right">235</td><td style="text-align:right">104</td></tr>
+<tr><td><a href="text.html"><code>fltk.sys.text</code></a></td><td><code>cfltk/cfl_text.h</code></td><td style="text-align:right">600</td><td style="text-align:right">477</td></tr>
+<tr><td><a href="tree.html"><code>fltk.sys.tree</code></a></td><td><code>cfltk/cfl_tree.h</code></td><td style="text-align:right">290</td><td style="text-align:right">86</td></tr>
+<tr><td><a href="utils.html"><code>fltk.sys.utils</code></a></td><td><code>cfltk/cfl_utils.h</code></td><td style="text-align:right">4</td><td style="text-align:right">0</td></tr>
+<tr><td><a href="valuator.html"><code>fltk.sys.valuator</code></a></td><td><code>cfltk/cfl_valuator.h</code></td><td style="text-align:right">1856</td><td style="text-align:right">1818</td></tr>
+<tr><td><a href="widget.html"><code>fltk.sys.widget</code></a></td><td><code>cfltk/cfl_widget.h</code></td><td style="text-align:right">86</td><td style="text-align:right">86</td></tr>
+<tr><td><a href="window.html"><code>fltk.sys.window</code></a></td><td><code>cfltk/cfl_window.h</code></td><td style="text-align:right">1097</td><td style="text-align:right">1036</td></tr>
+</tbody></table></div>
+<p>The C++ shown is extracted from cfltk&#x27;s implementation (<code>native/fltk-sys-1.5.24/cfltk/src</code>, downloaded by <code>native/fetch.sh</code>): the FLTK methods the body calls (<code>T::name</code> is a method of the cfltk type) and, when short, the body itself without its <code>LOCK(...)</code> wrapper.</p>
+
+<nav class="pager"><a class="prev" href="../effect/Window.html" title="Window">&larr; Window</a><a class="next" href="families.html" title="cfltk families">cfltk families &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

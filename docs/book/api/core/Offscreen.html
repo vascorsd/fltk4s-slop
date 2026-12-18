@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offscreen - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Offscreen.html">Offscreen</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="offscreen"><a class="anchor" href="#offscreen"><code>Offscreen</code></a></h1>
+<p><strong>class</strong> <code>fltk.Offscreen</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Draw.scala"><code>Draw.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Offscreen(width: Int, height: Int) <span class="k">extends</span> AutoCloseable</code></pre>
+<p>An offscreen drawing buffer (FLTK&#x27;s <code>Fl_Offscreen</code>, Rust&#x27;s
+<code>draw::Offscreen</code>): draw into it between <code>begin()</code>/<code>end()</code> (or inside
+<code>drawing { }</code>), and copy it to a window in a <code>draw</code> hook with <code>copy</code>.
+Must be closed. GUI thread only.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="isValid"><a class="anchor" href="#isValid"><code>isValid</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isValid: Boolean</code></pre>
+<h3 id="begin"><a class="anchor" href="#begin"><code>begin</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> begin(): Unit</code></pre>
+<p>Sends drawing to the offscreen until <code>end()</code>.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_begin_offscreen"><code>Fl_begin_offscreen</code></a> → C++ <code>fl_begin_offscreen</code> — cfltk: <code>fl_begin_offscreen((Fl_Offscreen)b)</code></li>
+</ul>
+<h3 id="end"><a class="anchor" href="#end"><code>end</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> end(): Unit</code></pre>
+<p>Sends drawing back where it went before <code>begin()</code>.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_end_offscreen"><code>Fl_end_offscreen</code></a> → C++ <code>fl_end_offscreen</code> — cfltk: <code>fl_end_offscreen()</code></li>
+</ul>
+<h3 id="drawing"><a class="anchor" href="#drawing"><code>drawing</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawing[A](body: =&gt; A): A</code></pre>
+<p>Runs <code>body</code> drawing into the offscreen.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_begin_offscreen"><code>Fl_begin_offscreen</code></a> → C++ <code>fl_begin_offscreen</code> — cfltk: <code>fl_begin_offscreen((Fl_Offscreen)b)</code> <em>(via <code>begin</code>)</em></li>
+<li><a href="../sys/draw.html#Fl_end_offscreen"><code>Fl_end_offscreen</code></a> → C++ <code>fl_end_offscreen</code> — cfltk: <code>fl_end_offscreen()</code> <em>(via <code>end</code>)</em></li>
+</ul>
+<h3 id="copy"><a class="anchor" href="#copy"><code>copy</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> copy(x: Int, y: Int, w: Int, h: Int, srcX: Int = 0, srcY: Int = 0): Unit</code></pre>
+<p>Copies its (srcX, srcY, w, h) part to (x, y) of the current drawing target.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_copy_offscreen"><code>Fl_copy_offscreen</code></a> → C++ <code>fl_copy_offscreen</code> — cfltk: <code>fl_copy_offscreen(x, y, w, h, (Fl_Offscreen)pixmap, srcx, srcy)</code></li>
+</ul>
+<h3 id="rescale"><a class="anchor" href="#rescale"><code>rescale</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rescale(): Unit</code></pre>
+<p>Adapts it to a changed GUI scale, keeping its content (not while drawing into it).</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_rescale_offscreen"><code>Fl_rescale_offscreen</code></a> → C++ <code>fl_rescale_offscreen</code> — cfltk: <code>fl_rescale_offscreen(*(Fl_Offscreen *)ctx)</code></li>
+</ul>
+<h3 id="raw"><a class="anchor" href="#raw"><code>raw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> raw: Ptr[Byte]</code></pre>
+<p>The <code>Fl_Offscreen</code> handle, for <code>fltk.sys</code>.</p>
+<h3 id="close"><a class="anchor" href="#close"><code>close</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> close(): Unit</code></pre>
+<p>Frees it (ending an unfinished <code>begin()</code> first). Idempotent.</p>
+<ul>
+<li><a href="../sys/draw.html#Fl_end_offscreen"><code>Fl_end_offscreen</code></a> → C++ <code>fl_end_offscreen</code> — cfltk: <code>fl_end_offscreen()</code></li>
+<li><a href="../sys/draw.html#Fl_delete_offscreen"><code>Fl_delete_offscreen</code></a> → C++ <code>fl_delete_offscreen</code> — cfltk: <code>fl_delete_offscreen((Fl_Offscreen)bitmap)</code></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="NotOnGuiThreadException.html" title="NotOnGuiThreadException">&larr; NotOnGuiThreadException</a><a class="next" href="Output.html" title="Output">Output &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

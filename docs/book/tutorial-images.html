@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Images - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="images"><a class="anchor" href="#images">Images</a></h1>
+<p>FLTK images are not widgets. They are drawn as a widget&#x27;s label image, drawn directly with
+<code>image.draw(x, y, w, h)</code>, or used as window icons and shapes. In <code>fltk-core</code>, every image class
+extends <a href="api/core/Image.html"><code>Image</code></a>, which corresponds to fltk-rs&#x27;s <code>ImageExt</code> and FLTK&#x27;s <code>Fl_Image</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Class</th><th>FLTK</th><th>Made with</th></tr></thead>
+<tbody>
+<tr><td><a href="api/core/PngImage.html"><code>PngImage</code></a>, <a href="api/core/JpegImage.html"><code>JpegImage</code></a>, <a href="api/core/BmpImage.html"><code>BmpImage</code></a>, <a href="api/core/GifImage.html"><code>GifImage</code></a>, <a href="api/core/IcoImage.html"><code>IcoImage</code></a>, <a href="api/core/PnmImage.html"><code>PnmImage</code></a>, <a href="api/core/XbmImage.html"><code>XbmImage</code></a>, <a href="api/core/XpmImage.html"><code>XpmImage</code></a></td><td><code>Fl_PNG_Image</code>, ...</td><td><code>X.load(path)</code>, and for most <code>X.fromData(bytes)</code></td></tr>
+<tr><td><a href="api/core/SvgImage.html"><code>SvgImage</code></a></td><td><code>Fl_SVG_Image</code></td><td><code>SvgImage.load(path)</code>, <code>SvgImage.fromData(svgText)</code></td></tr>
+<tr><td><a href="api/core/SharedImage.html"><code>SharedImage</code></a></td><td><code>Fl_Shared_Image</code></td><td><code>SharedImage.load(path)</code>: any registered format, through FLTK&#x27;s cache</td></tr>
+<tr><td><a href="api/core/RgbImage.html"><code>RgbImage</code></a></td><td><code>Fl_RGB_Image</code></td><td><code>RgbImage(bytes, w, h, depth)</code>, <code>RgbImage.fromBuffer(...)</code></td></tr>
+<tr><td><a href="api/core/AnimGifImage.html"><code>AnimGifImage</code></a></td><td><code>Fl_Anim_GIF_Image</code></td><td>animated GIFs, played on a widget</td></tr>
+<tr><td><a href="api/core/Pixmap.html"><code>Pixmap</code></a>, <a href="api/core/TiledImage.html"><code>TiledImage</code></a></td><td><code>Fl_Pixmap</code>, <code>Fl_Tiled_Image</code></td><td>XPM data in code; a tiled background</td></tr>
+</tbody></table></div>
+<p>All image formats are registered at start-up (<code>App.init</code> calls <code>Fl_register_images</code>).</p>
+<h2 id="the-one-rule-close-what-you-create"><a class="anchor" href="#the-one-rule-close-what-you-create">The one rule: close what you create</a></h2>
+<p><strong>Nothing owns an image you create.</strong> Images are <code>AutoCloseable</code>: call <code>close()</code>, or use
+<code>scala.util.Using</code>. Giving an image to a widget hands FLTK a <strong>copy</strong>
+(<a href="findings.html#31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design">Findings §3.1</a>),
+so you can close yours right after. fltk-rs&#x27;s <code>image</code> example
+(<a href="../../examples/upstream/src/main/scala/rs/ImageExample.scala">rs/ImageExample.scala</a>):</p>
+<pre><code class="language-scala">App.setScheme(Scheme.Gleam)
+<span class="k">val</span> wind = Window().withSize(400, 300)
+frame = Frame().sizeOfParent()
+
+<span class="k">val</span> image = SharedImage.load(harness.Assets(<span class="s">&quot;calc.jpg&quot;</span>))
+frame.image = Some(image) <span class="c">// a copy: the frame owns it</span>
+image.close()
+frame.image.get.scale(200, 200, proportional = true, canExpand = true)
+
+<span class="c">// To remove an image:</span>
+<span class="c">// frame.image = None</span></code></pre>
+<p><img src="../screenshots/rs_image_example.png" alt="rs/image_example"></p>
+<ul>
+<li><a href="api/core/Widget.html#image_-eq"><code>image = Some(img)</code></a> sets the label image, and <code>None</code> removes it.
+<a href="api/core/Widget.html#deimage_-eq"><code>deimage</code></a> is the image shown while the widget is inactive.</li>
+<li><a href="api/core/Widget.html#image"><code>image</code></a> returns the widget&#x27;s own copy. It is <em>borrowed</em>: the widget owns it, it
+stays valid until the widget changes or goes away, and <code>close()</code> on it does nothing.</li>
+<li><a href="api/core/Image.html#scale"><code>scale(w, h, proportional, canExpand)</code></a> sets the size the image is <em>drawn</em> at.
+The pixel data is unchanged: <a href="api/core/Image.html#dataW"><code>dataW</code></a> and <a href="api/core/Image.html#dataH"><code>dataH</code></a> are the
+original size, and <a href="api/core/Image.html#w"><code>w</code></a> and <a href="api/core/Image.html#h"><code>h</code></a> the drawn size.</li>
+<li>Using a closed image throws <code>ImageClosedException</code>. A load that fails throws <code>ImageLoadException</code>
+instead of returning an empty image.</li>
+</ul>
+<h3 id="scale-after-setting-not-before"><a class="anchor" href="#scale-after-setting-not-before">Scale after setting, not before</a></h3>
+<p>The example above scales the widget&#x27;s copy, <em>after</em> setting the image. If you scale first, cfltk&#x27;s copy
+resamples the pixels down to the drawing size, and you lose detail on HiDPI screens
+(<a href="findings.html#32-copy-of-a-scaled-image-resamples-to-the-drawing-size-fltk-behaviour">Findings §3.2</a>).
+<a href="api/core/Widget.html#setImageScaled"><code>setImageScaled(img)</code></a> does it in the right order and fits the image to the
+widget.</p>
+<h2 id="svg-and-images-from-memory"><a class="anchor" href="#svg-and-images-from-memory">SVG, and images from memory</a></h2>
+<p>fltk-rs&#x27;s <code>hello_svg</code> loads an SVG file as a label image and parses another one from a string as the
+window icon (<a href="../../examples/upstream/src/main/scala/rs/HelloSvg.scala">rs/HelloSvg.scala</a>):</p>
+<pre><code class="language-scala">Using.resource(SvgImage.load(harness.Assets(<span class="s">&quot;RustLogo.svg&quot;</span>))) { image1 =&gt;
+  image1.scale(200, 200, proportional = true, canExpand = true)
+  frame.image = Some(image1) <span class="c">// the frame keeps a copy</span>
+}
+wind.makeResizable(true)
+wind.end()
+wind.show()
+<span class="c">// FLTK copies window icons</span>
+Using.resource(SvgImage.fromData(Image2))(icon =&gt; wind.setIcon(icon)) <span class="c">// converted to RGB, FLTK keeps a copy</span></code></pre>
+<p>Here the SVG is scaled before it is set, which is fine: an SVG is rasterized at whatever size it&#x27;s
+drawn. The <code>fromData</code> loaders decode during the call and don&#x27;t keep the bytes. <code>JpegImage.fromData</code>
+goes through a temporary file, because cfltk&#x27;s <code>Fl_JPEG_Image_from</code> takes no length and would read
+past the end of a truncated buffer
+(<a href="findings.html#35-fl_jpeg_image_from-takes-no-length-cfltk-api-bug">Findings §3.5</a>).</p>
+<h2 id="pixels-rgbimage"><a class="anchor" href="#pixels-rgbimage">Pixels: RgbImage</a></h2>
+<p><a href="api/core/RgbImage.html"><code>RgbImage(bytes, w, h, depth)</code></a> makes an image from raw pixels, and <strong>copies</strong> them.
+<a href="api/enums.html#ColorDepth"><code>ColorDepth</code></a> says the layout: <code>L8</code> (gray), <code>La8</code>, <code>Rgb8</code> or <code>Rgba8</code>. fltk-rs&#x27;s <code>rgb</code>
+computes a pattern on each draw and passes it through some conversions
+(<a href="../../examples/upstream/src/main/scala/rs/Rgb.scala">rs/Rgb.scala</a>):</p>
+<pre><code class="language-scala">frame.draw { f =&gt;
+  draws += 1
+  <span class="c">// every intermediate image is closed (Rust drops them)</span>
+  Using.Manager { use =&gt;
+    <span class="k">val</span> img = use(RgbImage(pattern(f.w, f.h), f.w, f.h, ColorDepth.Rgba8))
+    <span class="k">val</span> s   = use(img.toSrgbImage)
+    <span class="k">val</span> bl  = use(s.blur(50))
+    <span class="k">val</span> out = use(bl.convert(ColorDepth.Rgb8))
+    out.draw(f.x, f.y, f.w, f.h)
+  }.get
+}</code></pre>
+<p><img src="../screenshots/rs_rgb.png" alt="rs/rgb"></p>
+<p>The other direction: <a href="api/core/Image.html#toRgbData"><code>toRgbData</code></a> returns any image&#x27;s pixels as RGB bytes, and
+<a href="api/core/Image.html#toRgb"><code>toRgb</code></a> converts any image to an <code>RgbImage</code>.</p>
+<p>To avoid a copy per frame, for example when animating, put the pixels in C memory. A
+<a href="api/core/PixelBuffer.html"><code>PixelBuffer</code></a> is a malloc&#x27;d block, and
+<a href="api/core/RgbImage.html#fromBuffer"><code>RgbImage.fromBuffer(buf, w, h, depth)</code></a> draws straight from it. Write the
+pixels, call <a href="api/core/Image.html#uncache"><code>uncache()</code></a> on the image, and redraw. The image can&#x27;t outlive the
+buffer, so closing the buffer closes its images
+(<a href="findings.html#314-pixel-buffers-fl_rgb_image_new-copies-fl_rgb_image_from_data-borrows-cfltk-design">Findings §3.14</a>).</p>
+<h2 id="images-on-screen-and-in-files"><a class="anchor" href="#images-on-screen-and-in-files">Images on screen and in files</a></h2>
+<ul>
+<li>Window icon: <a href="api/core/WindowExt.html#setIcon"><code>setIcon(img)</code></a>. FLTK keeps a copy, converted to RGB.</li>
+<li>Window shape (non-rectangular windows): <a href="api/core/WindowExt.html#shape_-eq"><code>shape</code></a>. See
+<a href="../../examples/upstream/src/main/scala/fltkexamples/Shapedwindow.scala">fltkexamples/Shapedwindow.scala</a>.</li>
+<li>Reading the screen: <code>Draw.captureWindowPart(win, x, y, w, h)</code> returns <code>Option[RgbImage]</code>.</li>
+<li>Rendering a widget to an image: <a href="api/core/ImageSurface.html"><code>ImageSurface</code></a>, described in
+<a href="tutorial-drawing.html#drawing-into-an-image-surfaces">Drawing and custom widgets</a>.</li>
+<li>Animated GIFs: <a href="api/core/AnimGifImage.html"><code>AnimGifImage</code></a>. See FLTK&#x27;s <code>animgifimage-simple</code>
+(<a href="../../examples/upstream/src/main/scala/fltkexamples/AnimgifimageSimple.scala">fltkexamples/AnimgifimageSimple.scala</a>).
+The animation draws on a canvas widget that must outlive it
+(<a href="findings.html#313-animated-gif-canvas-lifetime-binding-pitfall">Findings §3.13</a>).</li>
+</ul>
+<p><a href="concepts-images.html">Images and pixel buffers</a> covers the memory rules, and the cfltk image bugs the
+library works around.</p>
+<h2 id="in-the-fp-layer"><a class="anchor" href="#in-the-fp-layer">In the fp layer</a></h2>
+<p><code>fltk-effect</code> has a helper for core objects that must be freed on the GUI thread:
+<a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Owned.scala"><code>gui.owned(create)</code></a>. It is a <code>Resource</code>
+that creates the object with <code>gui.exec</code> and closes it the same way on release:</p>
+<pre><code class="language-scala"><span class="k">def</span> owned[A &lt;: AutoCloseable](create: =&gt; A): Resource[IO, A] =
+  Resource.make(gui.exec(create))(a =&gt; gui.exec(a.close()))</code></pre>
+<p>Acquire the image before the widgets that use it, so they are released first. The fp version of
+<code>hello_svg</code> (<a href="../../examples/fp/src/main/scala/rs/HelloSvg.scala">examples/fp/src/main/scala/rs/HelloSvg.scala</a>)
+loads its images this way.</p>
+
+<nav class="pager"><a class="prev" href="tutorial-drawing.html" title="Drawing and custom widgets">&larr; Drawing and custom widgets</a><a class="next" href="tutorial-timers-threads.html" title="Timers and threads">Timers and threads &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

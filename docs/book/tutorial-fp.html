@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The fp layer: IO, Resource, Stream - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="the-fp-layer-io-resource-stream"><a class="anchor" href="#the-fp-layer-io-resource-stream">The fp layer: IO, Resource, Stream</a></h1>
+<p><code>fltk-effect</code> (package <code>fltk.effect</code>) puts cats-effect 3 and fs2 3 on top of <code>fltk-core</code>:</p>
+<ul>
+<li>every GUI operation is an <code>IO</code>, safe to call from any fiber;</li>
+<li>widgets are <code>Resource</code>s, deleted when released, children before their parent;</li>
+<li>callbacks and events are fs2 <code>Stream</code>s;</li>
+<li>modal dialogs are cancelable <code>IO</code>s;</li>
+<li>the program is an <code>IOApp</code>.</li>
+</ul>
+<p>It doesn&#x27;t wrap all of core. It gives you the lifecycle, the threading and the event streams. For
+everything else you run core code on the GUI thread with <code>exec</code>. This chapter builds up to the
+<a href="../../examples/demo/src/main/scala/Demo.scala">demo</a>, a small app in the Elm architecture.</p>
+<h2 id="the-app-fltkapp-and-gui"><a class="anchor" href="#the-app-fltkapp-and-gui">The app: FltkApp and Gui</a></h2>
+<pre><code class="language-scala"><span class="k">import</span> cats.effect.{IO, Resource}
+<span class="k">import</span> fltk.effect.*
+
+<span class="k">object</span> Demo <span class="k">extends</span> FltkApp.Simple:
+  <span class="c">// ...</span>
+  <span class="k">def</span> run(gui: Gui): IO[Unit] =
+    gui.setScheme(Scheme.Gtk) &gt;&gt; layout(gui).use { ui =&gt;
+      <span class="c">// ...</span>
+    }</code></pre>
+<ul>
+<li><a href="api/effect/FltkApp.html"><code>FltkApp</code></a> is an <code>IOApp</code>. The <strong>main thread becomes the GUI thread</strong> and runs
+FLTK&#x27;s event loop, as macOS requires. Your program runs on the normal cats-effect threads. When <code>run</code>
+finishes or is cancelled (Ctrl+C), the widgets are released, the loop stops and the process exits.
+<code>FltkApp.Simple</code> is the variant without arguments and exit code.</li>
+<li><a href="api/effect/Gui.html"><code>Gui</code></a> is the capability to use the GUI. <a href="api/effect/Gui.html#exec"><code>gui.exec(thunk)</code></a>
+runs <code>thunk</code> on the GUI thread and returns its result. Everything else is built on it. It is also the
+escape hatch to the whole synchronous core API:
+<code>gui.exec { App.setScheme(Scheme.Oxy); App.getSystemColors() }</code>. The UI is frozen while a thunk
+runs, so keep thunks short.</li>
+<li><code>import fltk.effect.*</code> brings in the effect widgets plus the core value types they use (<code>Color</code>,
+<code>Align</code>, <code>Event</code>, <code>Scheme</code>, ...). Core classes are reached as <code>fltk.Flex</code>, <code>fltk.Output</code>, and so on.</li>
+</ul>
+<h2 id="widgets-are-resources"><a class="anchor" href="#widgets-are-resources">Widgets are Resources</a></h2>
+<p>From the demo (<a href="../../examples/demo/src/main/scala/Demo.scala">Demo.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">def</span> layout(gui: Gui): Resource[IO, Ui] =
+  <span class="k">for</span>
+    win      &lt;- gui.window(380, 240, <span class="s">&quot;Scala Native + FLTK + cats-effect + fs2&quot;</span>)
+    status   &lt;- win.frame(10, 10, 360, 25)
+    name     &lt;- win.input(110, 50, 240, 30, <span class="s">&quot;Your name:&quot;</span>)
+    greeting &lt;- win.frame(10, 90, 360, 60)
+    greet    &lt;- win.button(80, 175, 100, 40, <span class="s">&quot;Greet&quot;</span>)
+    reset    &lt;- win.button(200, 175, 100, 40, <span class="s">&quot;Reset&quot;</span>)
+    _        &lt;- Resource.eval(greeting.setLabelSize(18) &gt;&gt; status.setLabelSize(12))
+  <span class="k">yield</span> Ui(win, status, name, greeting, greet, reset)</code></pre>
+<ul>
+<li><a href="api/effect/Gui.html#window"><code>gui.window(w, h, title)</code></a> creates a top-level window. <code>gui.window(create)</code>
+takes any core window you build, e.g. <code>gui.window(fltk.Window(100, 100, 400, 300, &quot;Hello&quot;))</code>.</li>
+<li>A group creates its children: <code>win.frame(...)</code>, <code>win.button(...)</code>, <code>win.input(...)</code>, or
+<code>group.child(create)</code> for <strong>any</strong> core widget, as in <code>win.child(fltk.Flex(0, 0, 400, 300).column())</code>.
+These are extension methods, in
+<a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Widget.scala">Widget.scala</a>.</li>
+<li>The result is a <a href="api/effect/Widget.html"><code>Widget[W]</code></a>, an effect handle for a core widget <code>W</code>. <code>Window</code>,
+<code>Frame</code>, <code>Button</code> and <code>Input</code> are aliases for <code>Widget[fltk.Window]</code> and so on.</li>
+<li>Release order is the reverse of acquisition, so children are deleted before their parent.</li>
+<li>Its operations are <code>IO</code>s: <code>setLabel</code>, <code>setColor</code>, <code>setActive</code>, <code>show</code>, <code>hide</code>, <code>redraw</code>, ...
+For anything else, <a href="api/effect/Widget.html#exec"><code>w.exec(f)</code></a> runs <code>f(coreWidget)</code> on the GUI thread.
+<a href="api/effect/Widget.html#core"><code>w.core</code></a> is the core widget itself, to pass to other core calls inside an
+<code>exec</code>. From the fp <code>hello_flex</code>
+(<a href="../../examples/fp/src/main/scala/rs/HelloFlex.scala">examples/fp/src/main/scala/rs/HelloFlex.scala</a>):</li>
+</ul>
+<pre><code class="language-scala"><span class="k">for</span>
+  win    &lt;- gui.window(fltk.Window().withSize(400, 300))
+  col    &lt;- win.child(fltk.Flex(0, 0, 400, 300).column())
+  _      &lt;- Resource.eval(col.exec(_.setMargins(120, 80, 120, 80)))
+  frame  &lt;- col.child(fltk.Frame())
+  but    &lt;- col.child(fltk.Button().withLabel(<span class="s">&quot;Click me!&quot;</span>))
+  _      &lt;- Resource.eval(col.exec(_.fixed(but.core, 40)))
+  _      &lt;- Resource.eval(win.show)</code></pre>
+<h2 id="callbacks-and-events-are-streams"><a class="anchor" href="#callbacks-and-events-are-streams">Callbacks and events are Streams</a></h2>
+<ul>
+<li><a href="api/effect/Widget.html#callbacks"><code>w.callbacks(snapshot)</code></a> is the widget&#x27;s callback as a stream.
+<code>snapshot</code> runs <strong>on the GUI thread when the callback starts</strong>, and its result is emitted. Read the
+state you need there (<code>slider.callbacks(_.value)</code>), because by the time your stream sees the
+element, the widget may have changed.</li>
+<li><a href="api/effect/Widget.html#subscribeCallbacks"><code>w.subscribeCallbacks(snapshot)</code></a> is the same, but already
+subscribed when the <code>Resource</code> is acquired, so no callback is missed between subscribing and pulling.
+Prefer it when a test, or a quick user, could click before your stream starts.</li>
+<li><a href="api/effect/Widget.html#events"><code>w.events</code></a> gives every low-level event as an <code>EventInfo</code> (event type,
+coordinates, keys, ...), snapshotted when it arrives. <code>subscribeEvents</code> is the pre-subscribed form.</li>
+<li>Helpers by widget family: <code>button.clicks</code>, <code>input.changes</code> (the text after every edit),
+<code>window.closeRequests</code> and <code>window.closeRequested</code>, and <code>button.click</code> to click from code.</li>
+</ul>
+<p>The fp <code>hello_button</code>
+(<a href="../../examples/fp/src/main/scala/rs/HelloButton.scala">examples/fp/src/main/scala/rs/HelloButton.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">def</span> ui(gui: Gui): Resource[IO, Ui] =
+  <span class="k">for</span>
+    win    &lt;- gui.window(fltk.Window(100, 100, 400, 300, <span class="s">&quot;Hello from rust&quot;</span>))
+    frame  &lt;- win.frame(0, 0, 400, 200)
+    button &lt;- win.button(160, 210, 80, 40, <span class="s">&quot;Click me!&quot;</span>)
+    _      &lt;- Resource.eval(win.show)
+    clicks &lt;- button.subscribeCallbacks(_ =&gt; <span class="s">&quot;Hello World!&quot;</span>)
+    failed &lt;- harness.Logic(clicks.through(frame.labels).compile.drain)
+  <span class="k">yield</span> Ui(win, frame, button, failed)</code></pre>
+<p><code>frame.labels</code> is a sink that sets the label to each string flowing through.
+<code>harness.Logic</code> is a small helper of the fp examples that runs the stream in the background.</p>
+<div class="admonition warning"><p class="admonition-title">Warning</p>
+<p>While anything is subscribed, <strong>the effect layer owns the widget&#x27;s callback</strong> (for <code>callbacks</code>) <strong>and
+its <code>handle</code> hook</strong> (for <code>events</code>). Don&#x27;t set them on the core widget yourself. A window with a
+<code>closeRequests</code> listener is <em>not</em> closed for you: you decide what to do.
+<a href="concepts-fp-rules.html">Rules of the fp layer</a> lists all the rules.</p>
+</div>
+<p>For event sources with no stream of their own (menu items, tree or table callbacks, draw hooks, FLTK
+timeouts), <a href="api/effect/Emitter.html"><code>Emitter</code></a> turns a plain callback into a stream. To <em>take</em> certain
+events (make <code>handle</code> return true), use <code>subscribeClaimedEvents</code>, in
+<a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Claim.scala">Claim.scala</a>.</p>
+<h2 id="putting-it-together-model-update-view"><a class="anchor" href="#putting-it-together-model-update-view">Putting it together: model, update, view</a></h2>
+<p>The demo puts everything that can happen into one message type, folds the messages into an immutable
+model with a pure <code>update</code>, and draws each model with <code>view</code>:</p>
+<pre><code class="language-scala"><span class="k">val</span> messages: Stream[IO, Msg] = Stream(
+  ui.name.changes.map(Msg.NameEdited(_)),
+  ui.greet.clicks.as(Msg.GreetClicked),
+  ui.reset.clicks.as(Msg.ResetClicked),
+  Stream.awakeEvery[IO](1.second).map(Msg.Tick(_)),
+  ui.win.events.collect { <span class="k">case</span> e <span class="k">if</span> e.event == Event.Move =&gt; Msg.MouseMoved(e.x, e.y) }
+).parJoinUnbounded
+
+<span class="k">for</span>
+  model &lt;- SignallingRef[IO].of(Model.initial)
+  _     &lt;- ui.win.show
+  _     &lt;- messages
+             .evalMap(msg =&gt; model.update(update(_, msg)))
+             .concurrently(model.discrete.evalMap(view(ui)))
+             .interruptWhen(quitConfirmed.attempt)
+             .compile
+             .drain
+<span class="k">yield</span> ()</code></pre>
+<p>with</p>
+<pre><code class="language-scala"><span class="k">def</span> update(m: Model, msg: Msg): Model = msg <span class="k">match</span>
+  <span class="k">case</span> Msg.NameEdited(text) =&gt; m.copy(name = text)
+  <span class="k">case</span> Msg.GreetClicked     =&gt; m.copy(greetings = m.greetings + 1, lastGreeted = Some(m.name.trim))
+  <span class="k">case</span> Msg.ResetClicked     =&gt; m.copy(greetings = 0, lastGreeted = None)
+  <span class="k">case</span> Msg.Tick(t)          =&gt; m.copy(uptime = t)
+  <span class="k">case</span> Msg.MouseMoved(x, y) =&gt; m.copy(mouse = Some(x -&gt; y))</code></pre>
+<p><code>model.discrete</code> only yields the latest model. If updates arrive faster than they can be drawn, the
+intermediate states are skipped.</p>
+<p>The fp examples use a slightly stricter version of this loop,
+<a href="../../examples/fp/src/main/scala/harness/Mvu.scala">harness/Mvu.scala</a>. It is part of the examples,
+not of the library: copy it if you like it. <code>view</code> also gets the <em>previous</em> model, so it can update only
+what changed, and never writes back text the user is typing. Each message is drawn before the next one
+is handled. The 7GUIs counter
+(<a href="../../examples/fp/src/main/scala/sevenguis/Counter.scala">examples/fp/src/main/scala/sevenguis/Counter.scala</a>):</p>
+<pre><code class="language-scala">clicks &lt;- btn.subscribeCallbacks(_ =&gt; ())
+mvu    &lt;- Mvu(0, clicks)((n, _) =&gt; n + 1)((_, n) =&gt; text.setValue(n.toString))</code></pre>
+<h2 id="dialogs"><a class="anchor" href="#dialogs">Dialogs</a></h2>
+<p><a href="api/effect/Gui.html#message"><code>gui.message</code></a>, <a href="api/effect/Gui.html#alert"><code>gui.alert</code></a>,
+<a href="api/effect/Gui.html#choice"><code>gui.choice</code></a> and <a href="api/effect/Gui.html#prompt"><code>gui.prompt</code></a> are the
+<a href="tutorial-dialogs.html">core dialogs</a> as <code>IO</code>s. <a href="api/effect/Gui.html#modal"><code>gui.modal(show)</code></a> wraps any
+blocking modal call (a colour chooser, a popup menu). All of them are <strong>cancelable</strong>: cancelling the
+fiber hides the dialog. While a dialog is open, the rest of the app keeps running. The demo confirms
+before quitting:</p>
+<pre><code class="language-scala"><span class="k">val</span> quitConfirmed: IO[Unit] =
+  ui.win.closeRequests
+    .evalFilter(_ =&gt; gui.choice(<span class="s">&quot;Quit the demo?&quot;</span>, <span class="s">&quot;No&quot;</span>, <span class="s">&quot;Yes&quot;</span>).map(_ == 1))
+    .head
+    .compile
+    .drain</code></pre>
+<h2 id="core-objects-that-need-closing"><a class="anchor" href="#core-objects-that-need-closing">Core objects that need closing</a></h2>
+<p>Text buffers, images, file choosers and surfaces must be freed on the GUI thread.
+<code>gui.owned(create)</code> makes one a <code>Resource</code>
+(<a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Owned.scala">Owned.scala</a>). Acquire it <strong>before</strong>
+the widgets that use it, so they are deleted first. A <code>TextBuffer</code> can&#x27;t be closed while a display
+still shows it.</p>
+<h2 id="where-to-go-from-here"><a class="anchor" href="#where-to-go-from-here">Where to go from here</a></h2>
+<ul>
+<li>Every core example has an fp twin in <a href="../../examples/fp/src/main/scala">examples/fp</a>.
+<a href="fp-vs-core.html">fp and core side by side</a> compares them pair by pair and lists what had to be
+added to <code>fltk-effect</code> along the way.</li>
+<li><code>examples/fp/fp-compare.sh</code> checks that each fp port draws exactly the same screenshot as its core
+twin.</li>
+<li><a href="concepts-fp-rules.html">Rules of the fp layer</a> covers hook ownership, <code>child()</code>, claimed events,
+<code>Emitter</code> and <code>owned</code> in detail.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="tutorial-timers-threads.html" title="Timers and threads">&larr; Timers and threads</a><a class="next" href="concepts-ownership.html" title="Ownership and deletion">Ownership and deletion &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

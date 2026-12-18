@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Widget - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a class="active" href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/effect/Widget.html">Widget</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="widget"><a class="anchor" href="#widget"><code>Widget</code></a></h1>
+<p><strong>class</strong> <code>fltk.effect.Widget</code> · source: <a href="../../../../modules/fltk-effect/src/main/scala/fltk/effect/Widget.scala"><code>Widget.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Widget[+W &lt;: fltk.Widget] <span class="k">private</span>[effect] (<span class="k">val</span> gui: Gui, w: W)</code></pre>
+<p>Any <code>fltk</code> core widget <code>W</code>, for cats-effect code: every operation is an
+<code>IO</code>, every event source is an fs2 <code>Stream</code>.</p>
+<p>Made by <a href="Gui.html#window"><code>Gui.window</code></a>, by a group&#x27;s <code>child</code> (or <code>button</code>, <code>frame</code>,
+<code>input</code>), or with <a href="Gui.html#wrap"><code>Gui.wrap</code></a> for a widget built by core code. There is
+one per core widget.</p>
+<p>Widgets are <code>Resource</code>s created from their parent group, so they&#x27;re always
+released (deleted) before their parent. When a widget is deleted (by its
+resource, its parent or FLTK) its streams end.</p>
+<p>The effect layer owns the widget&#x27;s callback once something subscribes to
+<a href="Widget.html#callbacks"><code>callbacks</code></a>, and its <code>handle</code> hook once something subscribes to
+<a href="Widget.html#events"><code>events</code></a>: don&#x27;t set those two on the core widget yourself.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="gui"><a class="anchor" href="#gui"><code>gui</code></a></h3>
+<pre><code class="language-scala"><span class="k">val</span> gui: Gui</code></pre>
+<h3 id="core"><a class="anchor" href="#core"><code>core</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> core: W</code></pre>
+<p>The core widget. Every core call checks that it runs on the GUI thread,
+so only use it inside <code>exec</code> (yours or another widget&#x27;s), e.g.
+<code>flex.exec(_.fixed(label.core, 110))</code>.</p>
+<h3 id="exec"><a class="anchor" href="#exec"><code>exec</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> exec[A](f: W =&gt; A): IO[A]</code></pre>
+<p>Runs <code>f</code> with the core widget, on the GUI thread. Gives access to the
+whole synchronous API, e.g. <code>button.exec(_.labelFont = Font.Courier)</code>.</p>
+<h3 id="label"><a class="anchor" href="#label"><code>label</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> label: IO[String]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#label"><code>label</code></a></li>
+</ul>
+<h3 id="setLabel"><a class="anchor" href="#setLabel"><code>setLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setLabel(s: String): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#label_-eq"><code>label_=</code></a></li>
+</ul>
+<h3 id="setLabelSize"><a class="anchor" href="#setLabelSize"><code>setLabelSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setLabelSize(px: Int): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#labelSize_-eq"><code>labelSize_=</code></a></li>
+</ul>
+<h3 id="setLabelColor"><a class="anchor" href="#setLabelColor"><code>setLabelColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setLabelColor(c: fltk.Color): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#labelColor_-eq"><code>labelColor_=</code></a></li>
+</ul>
+<h3 id="setLabelFont"><a class="anchor" href="#setLabelFont"><code>setLabelFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setLabelFont(f: fltk.Font): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#labelFont_-eq"><code>labelFont_=</code></a></li>
+</ul>
+<h3 id="setColor"><a class="anchor" href="#setColor"><code>setColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setColor(c: fltk.Color): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#color_-eq"><code>color_=</code></a>, <a href="../core/Widget.html#redraw"><code>redraw</code></a></li>
+</ul>
+<h3 id="setBox"><a class="anchor" href="#setBox"><code>setBox</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBox(b: fltk.BoxType): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#box_-eq"><code>box_=</code></a></li>
+</ul>
+<h3 id="setAlign"><a class="anchor" href="#setAlign"><code>setAlign</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setAlign(a: fltk.Align): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#align_-eq"><code>align_=</code></a></li>
+</ul>
+<h3 id="setTooltip"><a class="anchor" href="#setTooltip"><code>setTooltip</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setTooltip(s: String): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#tooltip_-eq"><code>tooltip_=</code></a></li>
+</ul>
+<h3 id="setActive"><a class="anchor" href="#setActive"><code>setActive</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setActive(on: Boolean): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#active_-eq"><code>active_=</code></a></li>
+</ul>
+<h3 id="show"><a class="anchor" href="#show"><code>show</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> show: IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#show"><code>show</code></a></li>
+</ul>
+<h3 id="hide"><a class="anchor" href="#hide"><code>hide</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hide: IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#hide"><code>hide</code></a></li>
+</ul>
+<h3 id="redraw"><a class="anchor" href="#redraw"><code>redraw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redraw: IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#redraw"><code>redraw</code></a></li>
+</ul>
+<h3 id="resize"><a class="anchor" href="#resize"><code>resize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> resize(x: Int, y: Int, w: Int, h: Int): IO[Unit]</code></pre>
+<ul>
+<li>core: <a href="../core/Widget.html#resize"><code>resize</code></a></li>
+</ul>
+<h3 id="labels"><a class="anchor" href="#labels"><code>labels</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> labels: Pipe[IO, String, Nothing]</code></pre>
+<p>Sink: sets the label to every string flowing through.</p>
+<h3 id="callbacks"><a class="anchor" href="#callbacks"><code>callbacks</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callbacks[A](snapshot: W =&gt; A): Stream[IO, A]</code></pre>
+<p>The widget&#x27;s callback (button pressed, input edited, browser line
+picked, window close requested...): <code>snapshot</code> runs on the GUI thread
+when the callback starts and its result is emitted. Read the state you
+need there, e.g. <code>slider.callbacks(_.value)</code>: later it may have changed.</p>
+<h3 id="subscribeCallbacks"><a class="anchor" href="#subscribeCallbacks"><code>subscribeCallbacks</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> subscribeCallbacks[A](snapshot: W =&gt; A): Resource[IO, Stream[IO, A]]</code></pre>
+<p><a href="Widget.html#callbacks"><code>callbacks</code></a>, already subscribed once the resource is acquired, so no
+callback is missed between subscribing and pulling from the stream.</p>
+<h3 id="trigger"><a class="anchor" href="#trigger"><code>trigger</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> trigger: IO[Unit]</code></pre>
+<p>Runs the callback as if the user did it (FLTK&#x27;s <code>do_callback</code>).</p>
+<ul>
+<li>core: <a href="../core/Widget.html#doCallback"><code>doCallback</code></a></li>
+</ul>
+<h3 id="events"><a class="anchor" href="#events"><code>events</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> events: Stream[IO, EventInfo]</code></pre>
+<p>Every low-level event this widget receives (mouse, keys, focus, ...),
+observed before the widget&#x27;s own handling: that may run a nested event
+loop (a menu popup) which changes FLTK&#x27;s event state. The widget still
+handles each event as usual. Widgets created from Scala only.</p>
+<h3 id="subscribeEvents"><a class="anchor" href="#subscribeEvents"><code>subscribeEvents</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> subscribeEvents: Resource[IO, Stream[IO, EventInfo]]</code></pre>
+<p><a href="Widget.html#events"><code>events</code></a>, already subscribed once the resource is acquired.</p>
+<h3 id="subscribeEventsWith"><a class="anchor" href="#subscribeEventsWith"><code>subscribeEventsWith</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> subscribeEventsWith[A](snapshot: EventInfo =&gt; A): Resource[IO, Stream[IO, A]]</code></pre>
+<p><a href="Widget.html#subscribeEvents"><code>subscribeEvents</code></a> with your own snapshot, run on the GUI thread when
+the event arrives (like <code>callbacks</code>&#x27;s): read event state <code>EventInfo</code>
+hasn&#x27;t got there, e.g. <code>App.eventXRoot</code>. Later it has changed.</p>
+<h3 id="toString"><a class="anchor" href="#toString"><code>toString</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> toString: String</code></pre>
+<h2 id="extension-methods"><a class="anchor" href="#extension-methods">Extension methods</a></h2>
+<h3 id="subscribeClaimedEvents"><a class="anchor" href="#subscribeClaimedEvents"><code>subscribeClaimedEvents</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> subscribeClaimedEvents(claim: EventInfo =&gt; Boolean): Resource[IO, Stream[IO, EventInfo]]</code></pre>
+<p>Every low-level event for which <code>claim</code> is true, taken by the widget
+(its <code>handle</code> returns true, as a core <code>handle</code> hook returning true
+would) and emitted with FLTK&#x27;s event state at that moment. Other events
+are left to the widget&#x27;s own handling.</p>
+<p><code>claim</code> runs on the GUI thread in the hook, so it must be a quick, pure
+test of the event (its type, key, button...): the reaction belongs in
+the stream. FLTK&#x27;s own handling runs first (the core default), as in a
+core <code>handle</code> hook.</p>
+<p>Owns the widget&#x27;s <code>handle</code> hook while the resource is in use, so it
+can&#x27;t be combined with <a href="Widget.html#events"><code>Widget.events</code></a> on the same widget (or a
+second <code>subscribeClaimedEvents</code>); the hook is removed on release.
+The stream ends when the widget is deleted.</p>
+<p><em>Extension: <code>extension [W &lt;: fltk.Widget](w: Widget[W])</code>, in Claim.scala.</em></p>
+<h3 id="subscribeHandledEvents"><a class="anchor" href="#subscribeHandledEvents"><code>subscribeHandledEvents</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> subscribeHandledEvents[A](snapshot: (W, EventInfo) =&gt; Option[A])(claim: A =&gt; Boolean): Resource[IO, Stream[IO, A]]</code></pre>
+<p>The general form of <a href="Widget.html#subscribeClaimedEvents"><code>subscribeClaimedEvents</code></a>: <code>snapshot</code> runs on the
+GUI thread in the hook for every event, with the widget and FLTK&#x27;s event
+state, and may read other GUI state at that moment (as a callback
+snapshot does). The events it gives <code>Some</code> for are emitted; <code>claim</code> then
+says whether the widget takes the event (its <code>handle</code> returns true) or
+leaves it to its own handling. Both must be quick and side-effect free.
+Same ownership rules as <a href="Widget.html#subscribeClaimedEvents"><code>subscribeClaimedEvents</code></a>.</p>
+<p><em>Extension: <code>extension [W &lt;: fltk.Widget](w: Widget[W])</code>, in Claim.scala.</em></p>
+<ul>
+<li>core: <a href="../core/Widget.html#onDelete"><code>onDelete</code></a>, <a href="../core/Widget.html#handle"><code>handle</code></a>, <a href="../core/App.html#eventInfo"><code>App.eventInfo</code></a></li>
+</ul>
+<h3 id="subscribeItems"><a class="anchor" href="#subscribeItems"><code>subscribeItems</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> subscribeItems[A](items: Seq[MenuEntry[A]]): Resource[IO, Stream[IO, A]]</code></pre>
+<p>Adds <code>items</code> to the menu (menu bar, menu button, choice...); every pick
+of one, by the user, its shortcut or <code>item.doCallback(menu)</code>, emits its
+value. Already subscribed once acquired, so no pick is lost.</p>
+<p>Each item has its own callback (core&#x27;s <code>menu.add(...)(cb)</code>), so the
+menu widget&#x27;s own callback stays free. The items stay in the menu,
+which owns them; after release, picking them does nothing. The stream
+ends when the menu is deleted.</p>
+<p><em>Extension: <code>extension [M &lt;: fltk.MenuExt](menu: Widget[M])</code>, in Menus.scala.</em></p>
+<ul>
+<li>core: <a href="../core/Widget.html#onDelete"><code>onDelete</code></a>, <a href="../core/MenuExt.html#add"><code>add</code></a>, <a href="../core/MenuExt.html#value"><code>value</code></a></li>
+</ul>
+<h3 id="child"><a class="anchor" href="#child"><code>child</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> child[C &lt;: fltk.Widget](create: =&gt; C): Resource[IO, Widget[C]]</code></pre>
+<p>A child made by <code>create</code> (any core widget), added to this group and
+deleted on release. A <code>Flex</code> is laid out again. (On macOS a
+<code>SysMenuBar</code> isn&#x27;t added: FLTK keeps it out of every group.)</p>
+<p><em>Extension: <code>extension [G &lt;: fltk.GroupExt](g: Widget[G])</code>, in Widget.scala.</em></p>
+<ul>
+<li>core: <a href="../core/Widget.html#delete"><code>delete</code></a></li>
+</ul>
+<h3 id="frame"><a class="anchor" href="#frame"><code>frame</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> frame(x: Int, y: Int, w: Int, h: Int, label: String = <span class="s">&quot;&quot;</span>): Resource[IO, Frame]</code></pre>
+<p><em>Extension: <code>extension [G &lt;: fltk.GroupExt](g: Widget[G])</code>, in Widget.scala.</em></p>
+<h3 id="button"><a class="anchor" href="#button"><code>button</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> button(x: Int, y: Int, w: Int, h: Int, label: String = <span class="s">&quot;&quot;</span>): Resource[IO, Button]</code></pre>
+<p><em>Extension: <code>extension [G &lt;: fltk.GroupExt](g: Widget[G])</code>, in Widget.scala.</em></p>
+<h3 id="input"><a class="anchor" href="#input"><code>input</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> input(x: Int, y: Int, w: Int, h: Int, label: String = <span class="s">&quot;&quot;</span>): Resource[IO, Input]</code></pre>
+<p>An input whose callback runs on every edit (see <code>changes</code>).</p>
+<p><em>Extension: <code>extension [G &lt;: fltk.GroupExt](g: Widget[G])</code>, in Widget.scala.</em></p>
+<ul>
+<li>core: <a href="../core/Widget.html#when_-eq"><code>when_=</code></a></li>
+</ul>
+<h3 id="closeRequests"><a class="anchor" href="#closeRequests"><code>closeRequests</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> closeRequests: Stream[IO, Unit]</code></pre>
+<p>The user asked to close the window (close button, Esc). While something
+listens, the window is NOT closed for you: decide what to do (e.g.
+confirm, then end the program). With no listener it hides, as in FLTK.</p>
+<p><em>Extension: <code>extension [W &lt;: fltk.WindowExt](w: Widget[W])</code>, in Widget.scala.</em></p>
+<h3 id="closeRequested"><a class="anchor" href="#closeRequested"><code>closeRequested</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> closeRequested: IO[Unit]</code></pre>
+<p>Completes on the next close request.</p>
+<p><em>Extension: <code>extension [W &lt;: fltk.WindowExt](w: Widget[W])</code>, in Widget.scala.</em></p>
+<h3 id="clicks"><a class="anchor" href="#clicks"><code>clicks</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clicks: Stream[IO, Unit]</code></pre>
+<p><em>Extension: <code>extension [B &lt;: fltk.ButtonExt](b: Widget[B])</code>, in Widget.scala.</em></p>
+<h3 id="click"><a class="anchor" href="#click"><code>click</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> click: IO[Unit]</code></pre>
+<p>Clicks it programmatically (emits on <code>clicks</code>).</p>
+<p><em>Extension: <code>extension [B &lt;: fltk.ButtonExt](b: Widget[B])</code>, in Widget.scala.</em></p>
+<h3 id="changes"><a class="anchor" href="#changes"><code>changes</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> changes: Stream[IO, String]</code></pre>
+<p>The text at every callback: after every edit if its <code>when</code> is
+<code>Changed</code> (as for <code>input(...)</code>), else on Enter / leaving the field.</p>
+<p><em>Extension: <code>extension [I &lt;: fltk.InputExt](i: Widget[I])</code>, in Widget.scala.</em></p>
+<ul>
+<li>core: <a href="../core/InputExt.html#value"><code>value</code></a></li>
+</ul>
+<h3 id="value"><a class="anchor" href="#value"><code>value</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> value: IO[String]</code></pre>
+<p><em>Extension: <code>extension [I &lt;: fltk.InputExt](i: Widget[I])</code>, in Widget.scala.</em></p>
+<ul>
+<li>core: <a href="../core/InputExt.html#value"><code>value</code></a></li>
+</ul>
+<h3 id="setValue"><a class="anchor" href="#setValue"><code>setValue</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setValue(s: String): IO[Unit]</code></pre>
+<p><em>Extension: <code>extension [I &lt;: fltk.InputExt](i: Widget[I])</code>, in Widget.scala.</em></p>
+<ul>
+<li>core: <a href="../core/InputExt.html#value_-eq"><code>value_=</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="MenuEntry.html" title="MenuEntry">&larr; MenuEntry</a><a class="next" href="Window.html" title="Window">Window &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

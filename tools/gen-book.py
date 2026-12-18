@@ -952,6 +952,7 @@ def parse_scala(rel, pkg, types, toplevel_ext):
             if isinstance(owner, SType):
                 owner.members.append(mem)
             else:
+                mem.ext_header = re.sub(r"\)\s*(inline\s+)?def .*$", ")", owner[2]).strip()
                 toplevel_ext.append((owner[1], mem))
             doc = None
             i = k
@@ -1526,7 +1527,9 @@ class Book:
         d = self.doc_md(m.doc, e.layer, e.name)
         if d:
             out += [d, ""]
-        if frm:
+        if frm and frm.startswith("`"):
+            out += ["*Extension: %s.*" % frm, ""]
+        elif frm:
             out += ["*From `%s`.*" % frm, ""]
         calls = self.member_calls(e, m)
         if e.layer == "core":
@@ -1543,10 +1546,16 @@ class Book:
 
     def core_refs(self, m):
         refs = []
-        for mm in re.finditer(r"(?:\b_|\bcore|\bw)\.(\w+)(\s*=(?![=>]))?", m.body or ""):
+        bounds = re.findall(r"<:\s*fltk\.(\w+)", getattr(m, "ext_header", "") or "") + ["Widget"]
+        for mm in re.finditer(r"(?:\b_|\bcore|(?<![\w.])[a-z])\.(\w+)(\s*=(?![=>]))?", m.body or ""):
             name = mm.group(1) + ("_=" if mm.group(2) else "")
-            r = self.find_member("core", "Widget", name)
-            txt = "[`%s`](api:Widget.%s)" % (name, name) if r else "`%s`" % name
+            txt = None
+            for bnd in bounds:
+                if self.find_member("core", bnd, name):
+                    txt = "[`%s`](api:%s.%s)" % (name, bnd, name)
+                    break
+            if txt is None:
+                continue  # an fltk-effect member (exec, callbacks...) or a local value
             if txt not in refs:
                 refs.append(txt)
         for mm in re.finditer(r"\b(App|Dialog|Draw|Screen)\.(\w+)", m.body or ""):
@@ -1607,7 +1616,8 @@ class Book:
         if e.ext:
             lines += ["## Extension methods", ""]
             for m in e.ext:
-                lines += self.member_md(e, m, "extension in %s" % m.file.split("/")[-1], e.member_anchor[id(m)], prefer)
+                lines += self.member_md(e, m, "`%s`, in %s" % (getattr(m, "ext_header", "extension"), m.file.split("/")[-1]),
+                                        e.member_anchor[id(m)], prefer)
         inh = self.inherited_md(e)
         if inh:
             lines += ["## Inherited", ""] + inh + [""]

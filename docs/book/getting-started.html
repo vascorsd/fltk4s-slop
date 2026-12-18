@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building and running - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a class="active" href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="building-and-running"><a class="anchor" href="#building-and-running">Building and running</a></h1>
+<h2 id="what-you-need"><a class="anchor" href="#what-you-need">What you need</a></h2>
+<ul>
+<li>A Mac with Apple Silicon (arm64). The only prebuilt libraries the build links against are
+cfltk/FLTK for <code>aarch64-apple-darwin</code>. The flags are in <a href="../../build.sbt">build.sbt</a>.</li>
+<li>A JDK (25 is used) and sbt 2 (2.1.3 is used). The JVM only runs the build. The programs are native binaries.</li>
+<li>The clang toolchain from the Xcode command-line tools, which Scala Native needs to link.</li>
+<li><code>curl</code> and <code>shasum</code>, used once to download the native pieces.</li>
+</ul>
+<h2 id="step-1-fetch-the-native-pieces"><a class="anchor" href="#step-1-fetch-the-native-pieces">Step 1: fetch the native pieces</a></h2>
+<pre><code class="language-sh">native/fetch.sh</code></pre>
+<p><a href="../../native/fetch.sh">native/fetch.sh</a> downloads two things, each pinned by version and sha256:</p>
+<ul>
+<li>cfltk 1.5.24&#x27;s prebuilt static libraries (<code>libcfltk</code>, <code>libfltk</code>, <code>libfltk_images</code>, ...), extracted to
+<code>native/lib/static-aarch64-apple-darwin/</code>. fltk-sys&#x27;s <code>fltk-bundled</code> feature downloads the same files.</li>
+<li>The fltk-sys 1.5.24 crate, extracted to <code>native/fltk-sys-1.5.24/</code>. It holds the cfltk headers and
+sources, and FLTK&#x27;s sources and documentation. The binding generator reads the headers. This book&#x27;s
+API reference reads them too, along with cfltk&#x27;s <code>.cpp</code> files.</li>
+</ul>
+<p>Both directories are gitignored. The script leaves anything already extracted alone, so running it
+again is harmless.</p>
+<h2 id="step-2-build"><a class="anchor" href="#step-2-build">Step 2: build</a></h2>
+<pre><code class="language-sh">sbt --batch <span class="s">&quot;clean; compile&quot;</span></code></pre>
+<p>sbt 2 separates commands with <code>;</code>. The build has these projects (<a href="../../build.sbt">build.sbt</a>):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Project</th><th>Directory</th><th>What it is</th></tr></thead>
+<tbody>
+<tr><td><code>sys</code></td><td><code>modules/fltk-sys</code></td><td>raw C bindings (package <code>fltk.sys</code>)</td></tr>
+<tr><td><code>core</code></td><td><code>modules/fltk-core</code></td><td>the typed, synchronous API (package <code>fltk</code>)</td></tr>
+<tr><td><code>effect</code></td><td><code>modules/fltk-effect</code></td><td>cats-effect + fs2 layer (package <code>fltk.effect</code>)</td></tr>
+<tr><td><code>plain</code></td><td><code>examples/plain</code></td><td>a small callbacks-and-mutable-state app</td></tr>
+<tr><td><code>demo</code></td><td><code>examples/demo</code></td><td>the same kind of app, Elm-style with streams</td></tr>
+<tr><td><code>upstream</code></td><td><code>examples/upstream</code></td><td>146 ported examples and 42 regression tests, one binary</td></tr>
+<tr><td><code>fp</code></td><td><code>examples/fp</code></td><td>fp-style versions of the ports, plus fltk-effect regression tests</td></tr>
+<tr><td><code>stress</code></td><td><code>examples/stress</code></td><td>threading/GC torture test</td></tr>
+<tr><td><code>soak</code></td><td><code>examples/soak</code></td><td>5-minute leak and stability test</td></tr>
+</tbody></table></div>
+<h2 id="step-3-run-something"><a class="anchor" href="#step-3-run-something">Step 3: run something</a></h2>
+<pre><code class="language-sh">sbt plain/run       <span class="c"># callbacks + mutable state: examples/plain</span>
+sbt demo/run        <span class="c"># streams -&gt; Msg -&gt; pure update -&gt; view: examples/demo</span></code></pre>
+<p>The two programs build the same kind of greeter window, in the two styles:
+<a href="../../examples/plain/src/main/scala/Plain.scala">Plain.scala</a> and
+<a href="../../examples/demo/src/main/scala/Demo.scala">Demo.scala</a>.</p>
+<p>The ported examples are all in one binary. List them, then run one by name:</p>
+<pre><code class="language-sh">sbt <span class="s">&quot;upstream/run --list&quot;</span>
+sbt <span class="s">&quot;upstream/run rs/editor&quot;</span>
+sbt <span class="s">&quot;upstream/run fltktest/hello&quot;</span>
+
+sbt <span class="s">&quot;fp/run --list&quot;</span>            <span class="c"># the fp versions</span></code></pre>
+<p>Example names are <code>&lt;package&gt;/&lt;snake_case object name&gt;</code>. For example, <code>rs/hello_button</code> is the object
+<code>HelloButton</code> in <a href="../../examples/upstream/src/main/scala/rs">examples/upstream/src/main/scala/rs/</a>.
+The <a href="examples.html">Examples catalog</a> lists each one with its origin, license and screenshot.</p>
+<h2 id="your-own-program"><a class="anchor" href="#your-own-program">Your own program</a></h2>
+<p>Start a project the way <code>plain</code> is set up in <a href="../../build.sbt">build.sbt</a>: enable <code>ScalaNativePlugin</code>,
+depend on <code>core</code> (or on <code>effect</code> for the fp layer), and reuse the <code>native</code> settings. Those settings link
+the FLTK libraries and turn on multithreading. A program needs only a <code>main</code> that builds widgets and
+calls <code>App.run()</code>:</p>
+<pre><code class="language-scala"><span class="k">import</span> fltk.*
+
+<span class="k">object</span> Plain:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    App.setScheme(Scheme.Gtk)
+    <span class="k">val</span> win   = Window(340, 200, <span class="s">&quot;Plain FLTK: callbacks + mutable state&quot;</span>)
+    <span class="c">// ... widgets ...</span>
+    win.end()
+    win.show()
+    App.run() <span class="c">// returns when the last window is closed/hidden</span></code></pre>
+<p>(Shortened from <a href="../../examples/plain/src/main/scala/Plain.scala">Plain.scala</a>.)</p>
+<div class="admonition note"><p class="admonition-title">Note</p>
+<p><code>import fltk.*</code> shadows Scala&#x27;s <code>sys</code> package with <code>fltk.sys</code>. Write <code>scala.sys.exit(...)</code>,
+not <code>sys.exit(...)</code>.</p>
+</div>
+<h2 id="checking-that-everything-works"><a class="anchor" href="#checking-that-everything-works">Checking that everything works</a></h2>
+<p>Every example has a <code>selfTest()</code> that drives its UI (clicks, typing, menu picks) and checks the result.
+The smoke scripts run each example in its own process for about a second, and fail if anything throws,
+including inside an FLTK callback:</p>
+<pre><code class="language-sh">examples/upstream/smoke.sh            <span class="c"># all core examples and regression tests</span>
+examples/upstream/smoke.sh &#x27;rs/&#x27;      # a subset, by regex
+SKIP_LINK=1 examples/upstream/smoke.sh &#x27;regress/&#x27;   # reuse the binary already linked
+
+examples/fp/smoke.sh                  <span class="c"># fp examples + fltk-effect regression tests</span>
+examples/fp/fp-compare.sh             <span class="c"># fp and core versions must draw identical screenshots</span>
+
+SCALANATIVE_MAX_HEAP_SIZE=32m sbt stress/run   <span class="c"># threading/GC torture test (~15 s)</span>
+sbt soak/run                          <span class="c"># 5 minutes; SOAK_SECONDS changes that</span></code></pre>
+<div class="admonition warning"><p class="admonition-title">Warning</p>
+<p>These tests open real windows on your desktop. Run them when nobody is using the mouse or keyboard
+and the screen is awake. Focus and hover change what gets drawn, so screenshots can differ otherwise.</p>
+</div>
+<p>The soak test builds and deletes about 190 windows a second while worker threads post GUI work. It
+fails if any registry in <code>fltk.Diagnostics.counts</code> doesn&#x27;t return to its baseline, or if memory keeps
+growing after warm-up.</p>
+<h2 id="regenerating-the-bindings"><a class="anchor" href="#regenerating-the-bindings">Regenerating the bindings</a></h2>
+<p>You only need this if you change <a href="../../tools/bindgen">tools/bindgen</a>:</p>
+<pre><code class="language-sh">scala-cli run tools/bindgen -- native/fltk-sys-1.5.24/cfltk/include \
+  modules/fltk-sys/src/main/scala/fltk/sys modules/fltk-core/src/main/scala/fltk</code></pre>
+<p>The generator writes <code>fltk-sys</code> (every cfltk function as an <code>@extern</code> method), <code>fltk-core</code>&#x27;s
+<a href="../../modules/fltk-core/src/main/scala/fltk/ops/ops.scala">ops.scala</a>, <code>widgets.scala</code>, <code>images.scala</code> and
+<code>enums.scala</code>. <a href="layers.html">The three layers</a> describes each of them.</p>
+<h2 id="regenerating-this-book"><a class="anchor" href="#regenerating-this-book">Regenerating this book</a></h2>
+<pre><code class="language-sh">python3 -I tools/gen-book.py</code></pre>
+<p>The generator uses the Python standard library only. It reads <code>docs/manual/*.md</code>, the Scala sources and
+the cfltk sources, writes <code>docs/book/</code>, and fails if any link it writes doesn&#x27;t resolve.</p>
+
+<nav class="pager"><a class="prev" href="index.html" title="Introduction">&larr; Introduction</a><a class="next" href="layers.html" title="The three layers">The three layers &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

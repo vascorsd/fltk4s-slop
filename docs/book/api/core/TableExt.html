@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TableExt - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/TableExt.html">TableExt</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="tableext"><a class="anchor" href="#tableext"><code>TableExt</code></a></h1>
+<p><strong>trait</strong> <code>fltk.TableExt</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Table.scala"><code>Table.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">trait</span> TableExt <span class="k">extends</span> GroupExt</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> TableExt</code></pre>
+<p>Cell grids (Rust&#x27;s <code>TableExt</code>): Table, TableRow.</p>
+<p>A table draws nothing itself: you draw each cell, header and the page
+start/end in a <a href="TableExt.html#drawCell"><code>TableExt.drawCell</code></a> hook, which FLTK calls with a
+<a href="../enums.html#TableContext"><code>TableContext</code></a> telling what to draw. Rows and columns are numbered from 0.</p>
+<p>A table is also a group: widgets created between its creation and <code>end()</code>
+go inside it (see <code>findCell</code> to place them on cells).</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="tableBox"><a class="anchor" href="#tableBox"><code>tableBox</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tableBox: BoxType</code></pre>
+<p>The box drawn around the cells (FLTK&#x27;s <code>table_box</code>, Rust&#x27;s <code>table_frame</code>).</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.table_box"><code>Fl_*_table_box</code></a> (one per table type, e.g. <code>Fl_Table_table_box</code>) → C++ <code>T::table_box</code> — cfltk: <code>self-&gt;table_box()</code></li>
+</ul>
+<h3 id="tableBox_-eq"><a class="anchor" href="#tableBox_-eq"><code>tableBox_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tableBox_=(b: BoxType): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_table_box"><code>Fl_*_set_table_box</code></a> (one per table type, e.g. <code>Fl_Table_set_table_box</code>) → C++ <code>T::table_box</code> — cfltk: <code>self-&gt;table_box((Fl_Boxtype)val)</code></li>
+</ul>
+<h3 id="rows"><a class="anchor" href="#rows"><code>rows</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rows: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.rows"><code>Fl_*_rows</code></a> (one per table type, e.g. <code>Fl_Table_rows</code>) → C++ <code>T::rows</code> — cfltk: <code>self-&gt;rows()</code></li>
+</ul>
+<h3 id="rows_-eq"><a class="anchor" href="#rows_-eq"><code>rows_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rows_=(n: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_rows"><code>Fl_*_set_rows</code></a> (one per table type, e.g. <code>Fl_Table_set_rows</code>) → C++ <code>T::rows</code> — cfltk: <code>self-&gt;rows(val)</code></li>
+</ul>
+<h3 id="cols"><a class="anchor" href="#cols"><code>cols</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cols: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.cols"><code>Fl_*_cols</code></a> (one per table type, e.g. <code>Fl_Table_cols</code>) → C++ <code>T::cols</code> — cfltk: <code>self-&gt;cols()</code></li>
+</ul>
+<h3 id="cols_-eq"><a class="anchor" href="#cols_-eq"><code>cols_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cols_=(n: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_cols"><code>Fl_*_set_cols</code></a> (one per table type, e.g. <code>Fl_Table_set_cols</code>) → C++ <code>T::cols</code> — cfltk: <code>self-&gt;cols(val)</code></li>
+</ul>
+<h3 id="visibleCells"><a class="anchor" href="#visibleCells"><code>visibleCells</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> visibleCells: (Int, Int, Int, Int)</code></pre>
+<p>(rowTop, colLeft, rowBottom, colRight) of the cells in view.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.visible_cells"><code>Fl_*_visible_cells</code></a> (one per table type, e.g. <code>Fl_Table_visible_cells</code>) → C++ <code>T::visible_cells</code> — cfltk: <code>self-&gt;visible_cells(*r1, *r2, *c1, *c2)</code></li>
+</ul>
+<h3 id="tryVisibleCells"><a class="anchor" href="#tryVisibleCells"><code>tryVisibleCells</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tryVisibleCells: Option[(Int, Int, Int, Int)]</code></pre>
+<p><a href="TableExt.html#visibleCells"><code>visibleCells</code></a>, None if FLTK reports none (-1s).</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.visible_cells"><code>Fl_*_visible_cells</code></a> (one per table type, e.g. <code>Fl_Table_visible_cells</code>) → C++ <code>T::visible_cells</code> — cfltk: <code>self-&gt;visible_cells(*r1, *r2, *c1, *c2)</code> <em>(via <code>visibleCells</code>)</em></li>
+</ul>
+<h3 id="isInteractiveResize"><a class="anchor" href="#isInteractiveResize"><code>isInteractiveResize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isInteractiveResize: Boolean</code></pre>
+<p>True while the user drags a row/column border.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.is_interactive_resize"><code>Fl_*_is_interactive_resize</code></a> (one per table type, e.g. <code>Fl_Table_is_interactive_resize</code>) → C++ <code>T::is_interactive_resize</code> — cfltk: <code>self-&gt;is_interactive_resize()</code></li>
+</ul>
+<h3 id="rowResize"><a class="anchor" href="#rowResize"><code>rowResize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowResize: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.row_resize"><code>Fl_*_row_resize</code></a> (one per table type, e.g. <code>Fl_Table_row_resize</code>) → C++ <code>T::row_resize</code> — cfltk: <code>self-&gt;row_resize()</code></li>
+</ul>
+<h3 id="rowResize_-eq"><a class="anchor" href="#rowResize_-eq"><code>rowResize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowResize_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_row_resize"><code>Fl_*_set_row_resize</code></a> (one per table type, e.g. <code>Fl_Table_set_row_resize</code>) → C++ <code>T::row_resize</code> — cfltk: <code>self-&gt;row_resize(flag)</code></li>
+</ul>
+<h3 id="colResize"><a class="anchor" href="#colResize"><code>colResize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colResize: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.col_resize"><code>Fl_*_col_resize</code></a> (one per table type, e.g. <code>Fl_Table_col_resize</code>) → C++ <code>T::col_resize</code> — cfltk: <code>self-&gt;col_resize()</code></li>
+</ul>
+<h3 id="colResize_-eq"><a class="anchor" href="#colResize_-eq"><code>colResize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colResize_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_col_resize"><code>Fl_*_set_col_resize</code></a> (one per table type, e.g. <code>Fl_Table_set_col_resize</code>) → C++ <code>T::col_resize</code> — cfltk: <code>self-&gt;col_resize(flag)</code></li>
+</ul>
+<h3 id="colResizeMin"><a class="anchor" href="#colResizeMin"><code>colResizeMin</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colResizeMin: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.col_resize_min"><code>Fl_*_col_resize_min</code></a> (one per table type, e.g. <code>Fl_Table_col_resize_min</code>) → C++ <code>T::col_resize_min</code> — cfltk: <code>self-&gt;col_resize_min()</code></li>
+</ul>
+<h3 id="colResizeMin_-eq"><a class="anchor" href="#colResizeMin_-eq"><code>colResizeMin_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colResizeMin_=(v: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_col_resize_min"><code>Fl_*_set_col_resize_min</code></a> (one per table type, e.g. <code>Fl_Table_set_col_resize_min</code>) → C++ <code>T::col_resize_min</code> — cfltk: <code>self-&gt;col_resize_min(val)</code></li>
+</ul>
+<h3 id="rowResizeMin"><a class="anchor" href="#rowResizeMin"><code>rowResizeMin</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowResizeMin: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.row_resize_min"><code>Fl_*_row_resize_min</code></a> (one per table type, e.g. <code>Fl_Table_row_resize_min</code>) → C++ <code>T::row_resize_min</code> — cfltk: <code>self-&gt;row_resize_min()</code></li>
+</ul>
+<h3 id="rowResizeMin_-eq"><a class="anchor" href="#rowResizeMin_-eq"><code>rowResizeMin_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowResizeMin_=(v: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_row_resize_min"><code>Fl_*_set_row_resize_min</code></a> (one per table type, e.g. <code>Fl_Table_set_row_resize_min</code>) → C++ <code>T::row_resize_min</code> — cfltk: <code>self-&gt;row_resize_min(val)</code></li>
+</ul>
+<h3 id="rowHeader"><a class="anchor" href="#rowHeader"><code>rowHeader</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowHeader: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.row_header"><code>Fl_*_row_header</code></a> (one per table type, e.g. <code>Fl_Table_row_header</code>) → C++ <code>T::row_header</code> — cfltk: <code>self-&gt;row_header()</code></li>
+</ul>
+<h3 id="rowHeader_-eq"><a class="anchor" href="#rowHeader_-eq"><code>rowHeader_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowHeader_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_row_header"><code>Fl_*_set_row_header</code></a> (one per table type, e.g. <code>Fl_Table_set_row_header</code>) → C++ <code>T::row_header</code> — cfltk: <code>self-&gt;row_header(flag)</code></li>
+</ul>
+<h3 id="colHeader"><a class="anchor" href="#colHeader"><code>colHeader</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colHeader: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.col_header"><code>Fl_*_col_header</code></a> (one per table type, e.g. <code>Fl_Table_col_header</code>) → C++ <code>T::col_header</code> — cfltk: <code>self-&gt;col_header()</code></li>
+</ul>
+<h3 id="colHeader_-eq"><a class="anchor" href="#colHeader_-eq"><code>colHeader_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colHeader_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_col_header"><code>Fl_*_set_col_header</code></a> (one per table type, e.g. <code>Fl_Table_set_col_header</code>) → C++ <code>T::col_header</code> — cfltk: <code>self-&gt;col_header(flag)</code></li>
+</ul>
+<h3 id="colHeaderHeight"><a class="anchor" href="#colHeaderHeight"><code>colHeaderHeight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colHeaderHeight: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.col_header_height"><code>Fl_*_col_header_height</code></a> (one per table type, e.g. <code>Fl_Table_col_header_height</code>) → C++ <code>T::col_header_height</code> — cfltk: <code>self-&gt;col_header_height()</code></li>
+</ul>
+<h3 id="colHeaderHeight_-eq"><a class="anchor" href="#colHeaderHeight_-eq"><code>colHeaderHeight_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colHeaderHeight_=(h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_col_header_height"><code>Fl_*_set_col_header_height</code></a> (one per table type, e.g. <code>Fl_Table_set_col_header_height</code>) → C++ <code>T::col_header_height</code> — cfltk: <code>self-&gt;col_header_height(height)</code></li>
+</ul>
+<h3 id="rowHeaderWidth"><a class="anchor" href="#rowHeaderWidth"><code>rowHeaderWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowHeaderWidth: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.row_header_width"><code>Fl_*_row_header_width</code></a> (one per table type, e.g. <code>Fl_Table_row_header_width</code>) → C++ <code>T::row_header_width</code> — cfltk: <code>self-&gt;row_header_width()</code></li>
+</ul>
+<h3 id="rowHeaderWidth_-eq"><a class="anchor" href="#rowHeaderWidth_-eq"><code>rowHeaderWidth_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowHeaderWidth_=(w: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_row_header_width"><code>Fl_*_set_row_header_width</code></a> (one per table type, e.g. <code>Fl_Table_set_row_header_width</code>) → C++ <code>T::row_header_width</code> — cfltk: <code>self-&gt;row_header_width(width)</code></li>
+</ul>
+<h3 id="rowHeaderColor"><a class="anchor" href="#rowHeaderColor"><code>rowHeaderColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowHeaderColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.row_header_color"><code>Fl_*_row_header_color</code></a> (one per table type, e.g. <code>Fl_Table_row_header_color</code>) → C++ <code>T::row_header_color</code> — cfltk: <code>self-&gt;row_header_color()</code></li>
+</ul>
+<h3 id="rowHeaderColor_-eq"><a class="anchor" href="#rowHeaderColor_-eq"><code>rowHeaderColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowHeaderColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_row_header_color"><code>Fl_*_set_row_header_color</code></a> (one per table type, e.g. <code>Fl_Table_set_row_header_color</code>) → C++ <code>T::row_header_color</code> — cfltk: <code>self-&gt;row_header_color(val)</code></li>
+</ul>
+<h3 id="colHeaderColor"><a class="anchor" href="#colHeaderColor"><code>colHeaderColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colHeaderColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.col_header_color"><code>Fl_*_col_header_color</code></a> (one per table type, e.g. <code>Fl_Table_col_header_color</code>) → C++ <code>T::col_header_color</code> — cfltk: <code>self-&gt;col_header_color()</code></li>
+</ul>
+<h3 id="colHeaderColor_-eq"><a class="anchor" href="#colHeaderColor_-eq"><code>colHeaderColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colHeaderColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_col_header_color"><code>Fl_*_set_col_header_color</code></a> (one per table type, e.g. <code>Fl_Table_set_col_header_color</code>) → C++ <code>T::col_header_color</code> — cfltk: <code>self-&gt;col_header_color(val)</code></li>
+</ul>
+<h3 id="rowHeight"><a class="anchor" href="#rowHeight"><code>rowHeight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowHeight(row: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.row_height"><code>Fl_*_row_height</code></a> (one per table type, e.g. <code>Fl_Table_row_height</code>) → C++ <code>T::row_height</code> — cfltk: <code>self-&gt;row_height(row)</code></li>
+</ul>
+<h3 id="setRowHeight"><a class="anchor" href="#setRowHeight"><code>setRowHeight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setRowHeight(row: Int, h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_row_height"><code>Fl_*_set_row_height</code></a> (one per table type, e.g. <code>Fl_Table_set_row_height</code>) → C++ <code>T::row_height</code> — cfltk: <code>self-&gt;row_height(row, height)</code></li>
+</ul>
+<h3 id="colWidth"><a class="anchor" href="#colWidth"><code>colWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colWidth(col: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.col_width"><code>Fl_*_col_width</code></a> (one per table type, e.g. <code>Fl_Table_col_width</code>) → C++ <code>T::col_width</code> — cfltk: <code>self-&gt;col_width(col)</code></li>
+</ul>
+<h3 id="setColWidth"><a class="anchor" href="#setColWidth"><code>setColWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setColWidth(col: Int, w: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_col_width"><code>Fl_*_set_col_width</code></a> (one per table type, e.g. <code>Fl_Table_set_col_width</code>) → C++ <code>T::col_width</code> — cfltk: <code>self-&gt;col_width(col, width)</code></li>
+</ul>
+<h3 id="setRowHeightAll"><a class="anchor" href="#setRowHeightAll"><code>setRowHeightAll</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setRowHeightAll(h: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_row_height_all"><code>Fl_*_set_row_height_all</code></a> (one per table type, e.g. <code>Fl_Table_set_row_height_all</code>) → C++ <code>T::row_height_all</code> — cfltk: <code>self-&gt;row_height_all(height)</code></li>
+</ul>
+<h3 id="setColWidthAll"><a class="anchor" href="#setColWidthAll"><code>setColWidthAll</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setColWidthAll(w: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_col_width_all"><code>Fl_*_set_col_width_all</code></a> (one per table type, e.g. <code>Fl_Table_set_col_width_all</code>) → C++ <code>T::col_width_all</code> — cfltk: <code>self-&gt;col_width_all(width)</code></li>
+</ul>
+<h3 id="rowPosition"><a class="anchor" href="#rowPosition"><code>rowPosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowPosition: Int</code></pre>
+<p>Scrolls so that <code>row</code> is at the top.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.row_position"><code>Fl_*_row_position</code></a> (one per table type, e.g. <code>Fl_Table_row_position</code>) → C++ <code>T::row_position</code> — cfltk: <code>self-&gt;row_position()</code></li>
+</ul>
+<h3 id="rowPosition_-eq"><a class="anchor" href="#rowPosition_-eq"><code>rowPosition_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rowPosition_=(row: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_row_position"><code>Fl_*_set_row_position</code></a> (one per table type, e.g. <code>Fl_Table_set_row_position</code>) → C++ <code>T::row_position</code> — cfltk: <code>self-&gt;row_position(row)</code></li>
+</ul>
+<h3 id="colPosition"><a class="anchor" href="#colPosition"><code>colPosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colPosition: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.col_position"><code>Fl_*_col_position</code></a> (one per table type, e.g. <code>Fl_Table_col_position</code>) → C++ <code>T::col_position</code> — cfltk: <code>self-&gt;col_position()</code></li>
+</ul>
+<h3 id="colPosition_-eq"><a class="anchor" href="#colPosition_-eq"><code>colPosition_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> colPosition_=(col: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_col_position"><code>Fl_*_set_col_position</code></a> (one per table type, e.g. <code>Fl_Table_set_col_position</code>) → C++ <code>T::col_position</code> — cfltk: <code>self-&gt;col_position(col)</code></li>
+</ul>
+<h3 id="topRow"><a class="anchor" href="#topRow"><code>topRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> topRow: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.top_row"><code>Fl_*_top_row</code></a> (one per table type, e.g. <code>Fl_Table_top_row</code>) → C++ <code>T::top_row</code> — cfltk: <code>self-&gt;top_row()</code></li>
+</ul>
+<h3 id="topRow_-eq"><a class="anchor" href="#topRow_-eq"><code>topRow_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> topRow_=(row: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_top_row"><code>Fl_*_set_top_row</code></a> (one per table type, e.g. <code>Fl_Table_set_top_row</code>) → C++ <code>T::top_row</code> — cfltk: <code>self-&gt;top_row(row)</code></li>
+</ul>
+<h3 id="scrollbarSize"><a class="anchor" href="#scrollbarSize"><code>scrollbarSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize: Int</code></pre>
+<p>Scrollbar width; 0 = FLTK&#x27;s global default, negative = hidden.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.scrollbar_size"><code>Fl_*_scrollbar_size</code></a> (one per table type, e.g. <code>Fl_Table_scrollbar_size</code>) → C++ <code>T::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size()</code></li>
+</ul>
+<h3 id="scrollbarSize_-eq"><a class="anchor" href="#scrollbarSize_-eq"><code>scrollbarSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize_=(s: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_scrollbar_size"><code>Fl_*_set_scrollbar_size</code></a> (one per table type, e.g. <code>Fl_Table_set_scrollbar_size</code>) → C++ <code>T::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size(newSize)</code></li>
+</ul>
+<h3 id="tabCellNav"><a class="anchor" href="#tabCellNav"><code>tabCellNav</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tabCellNav: Boolean</code></pre>
+<p>Whether Tab moves between cells.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.tab_cell_nav"><code>Fl_*_tab_cell_nav</code></a> (one per table type, e.g. <code>Fl_Table_tab_cell_nav</code>) → C++ <code>T::tab_cell_nav</code> — cfltk: <code>self-&gt;tab_cell_nav()</code></li>
+</ul>
+<h3 id="tabCellNav_-eq"><a class="anchor" href="#tabCellNav_-eq"><code>tabCellNav_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tabCellNav_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_tab_cell_nav"><code>Fl_*_set_tab_cell_nav</code></a> (one per table type, e.g. <code>Fl_Table_set_tab_cell_nav</code>) → C++ <code>T::tab_cell_nav</code> — cfltk: <code>self-&gt;tab_cell_nav(val)</code></li>
+</ul>
+<h3 id="scrollbar"><a class="anchor" href="#scrollbar"><code>scrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbar: Scrollbar</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.scrollbar"><code>Fl_*_scrollbar</code></a> (one per table type, e.g. <code>Fl_Table_scrollbar</code>) → C++ <code>T::scrollbar</code> — cfltk: <code>((table_Derived *)self)-&gt;scrollbar()</code></li>
+</ul>
+<h3 id="hscrollbar"><a class="anchor" href="#hscrollbar"><code>hscrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hscrollbar: Scrollbar</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.hscrollbar"><code>Fl_*_hscrollbar</code></a> (one per table type, e.g. <code>Fl_Table_hscrollbar</code>) → C++ <code>T::hscrollbar</code> — cfltk: <code>((table_Derived *)self)-&gt;hscrollbar()</code></li>
+</ul>
+<h3 id="scroll"><a class="anchor" href="#scroll"><code>scroll</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scroll: Option[Scroll]</code></pre>
+<p>The internal Scroll holding the cells (and the table&#x27;s child widgets).</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.scroll"><code>Fl_*_scroll</code></a> (one per table type, e.g. <code>Fl_Table_scroll</code>) → C++ <code>T::scroll</code> — cfltk: <code>((table_Derived *)self)-&gt;scroll()</code></li>
+</ul>
+<h3 id="isSelected"><a class="anchor" href="#isSelected"><code>isSelected</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isSelected(row: Int, col: Int): Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.is_selected"><code>Fl_*_is_selected</code></a> (one per table type, e.g. <code>Fl_Table_is_selected</code>) → C++ <code>T::is_selected</code> — cfltk: <code>self-&gt;is_selected(r, c)</code></li>
+</ul>
+<h3 id="getSelection"><a class="anchor" href="#getSelection"><code>getSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> getSelection: (Int, Int, Int, Int)</code></pre>
+<p>(rowTop, colLeft, rowBottom, colRight); -1s when nothing is selected.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.get_selection"><code>Fl_*_get_selection</code></a> (one per table type, e.g. <code>Fl_Table_get_selection</code>) → C++ <code>T::get_selection</code> — cfltk: <code>self-&gt;get_selection(*row_top, *col_left, *row_bot, *col_right)</code></li>
+</ul>
+<h3 id="trySelection"><a class="anchor" href="#trySelection"><code>trySelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> trySelection: Option[(Int, Int, Int, Int)]</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.get_selection"><code>Fl_*_get_selection</code></a> (one per table type, e.g. <code>Fl_Table_get_selection</code>) → C++ <code>T::get_selection</code> — cfltk: <code>self-&gt;get_selection(*row_top, *col_left, *row_bot, *col_right)</code> <em>(via <code>getSelection</code>)</em></li>
+</ul>
+<h3 id="setSelection"><a class="anchor" href="#setSelection"><code>setSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setSelection(rowTop: Int, colLeft: Int, rowBottom: Int, colRight: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_selection"><code>Fl_*_set_selection</code></a> (one per table type, e.g. <code>Fl_Table_set_selection</code>) → C++ <code>T::set_selection</code> — cfltk: <code>self-&gt;set_selection(row_top, col_left, row_bot, col_right)</code></li>
+</ul>
+<h3 id="unsetSelection"><a class="anchor" href="#unsetSelection"><code>unsetSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> unsetSelection(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.set_selection"><code>Fl_*_set_selection</code></a> (one per table type, e.g. <code>Fl_Table_set_selection</code>) → C++ <code>T::set_selection</code> — cfltk: <code>self-&gt;set_selection(row_top, col_left, row_bot, col_right)</code> <em>(via <code>setSelection</code>)</em></li>
+</ul>
+<h3 id="moveCursor"><a class="anchor" href="#moveCursor"><code>moveCursor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> moveCursor(row: Int, col: Int, shiftSelect: Boolean = false): Boolean</code></pre>
+<p>Moves the cell cursor (and the selection, extended if <code>shiftSelect</code>). False if out of range.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.move_cursor_with_shiftselect"><code>Fl_*_move_cursor_with_shiftselect</code></a> (one per table type, e.g. <code>Fl_Table_move_cursor_with_shiftselect</code>) → C++ <code>T::move_cursor</code> — cfltk: <code>self-&gt;move_cursor(R, C, shiftselect)</code></li>
+</ul>
+<h3 id="callbackRow"><a class="anchor" href="#callbackRow"><code>callbackRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callbackRow: Int</code></pre>
+<p>In the table&#x27;s callback: the row, column and context that triggered it.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.callback_row"><code>Fl_*_callback_row</code></a> (one per table type, e.g. <code>Fl_Table_callback_row</code>) → C++ <code>T::callback_row</code> — cfltk: <code>self-&gt;callback_row()</code></li>
+</ul>
+<h3 id="callbackCol"><a class="anchor" href="#callbackCol"><code>callbackCol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callbackCol: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.callback_col"><code>Fl_*_callback_col</code></a> (one per table type, e.g. <code>Fl_Table_callback_col</code>) → C++ <code>T::callback_col</code> — cfltk: <code>self-&gt;callback_col()</code></li>
+</ul>
+<h3 id="callbackContext"><a class="anchor" href="#callbackContext"><code>callbackContext</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callbackContext: TableContext</code></pre>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.callback_context"><code>Fl_*_callback_context</code></a> (one per table type, e.g. <code>Fl_Table_callback_context</code>) → C++ <code>T::callback_context</code> — cfltk: <code>self-&gt;callback_context()</code></li>
+</ul>
+<h3 id="findCell"><a class="anchor" href="#findCell"><code>findCell</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> findCell(ctx: TableContext, row: Int, col: Int): Option[(Int, Int, Int, Int)]</code></pre>
+<p>Where a cell (or header, with that context) is: (x, y, w, h), None if
+the row/column doesn&#x27;t exist.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.find_cell"><code>Fl_*_find_cell</code></a> (one per table type, e.g. <code>Fl_Table_find_cell</code>) → C++ <code>T::find_cell</code> — cfltk: <code>((table_Derived *)self)-&gt;find_cell(ctx, r, c, x, y, w, h)</code></li>
+</ul>
+<h3 id="cursor2rowcol"><a class="anchor" href="#cursor2rowcol"><code>cursor2rowcol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursor2rowcol: Option[(TableContext, Int, Int, TableResizeFlag)]</code></pre>
+<p>What&#x27;s under the mouse: (context, row, col, resize flag), None if nothing.</p>
+<ul>
+<li><a href="../sys/families.html#TABLE_DEFINE.cursor2rowcol"><code>Fl_*_cursor2rowcol</code></a> (one per table type, e.g. <code>Fl_Table_cursor2rowcol</code>) → C++ <code>T::cursor2rowcol</code> — cfltk: <code>((table_Derived *)self)-&gt;cursor2rowcol(r, c, flag)); return (intret</code></li>
+</ul>
+<h2 id="extension-methods"><a class="anchor" href="#extension-methods">Extension methods</a></h2>
+<h3 id="drawCell"><a class="anchor" href="#drawCell"><code>drawCell</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawCell(f: (T, TableContext, Int, Int, Int, Int, Int, Int) =&gt; Unit): Unit</code></pre>
+<p>Draws the table: FLTK calls <code>f(table, context, row, col, x, y, w, h)</code>
+for the page start (<code>StartPage</code>: set the font...), each visible header
+(<code>RowHeader</code>/<code>ColHeader</code>) and cell (<code>Cell</code>), and the end (<code>EndPage</code>).
+Draw with <code>fltk.Draw</code>, clipped to (x, y, w, h). Replaces the previous one.
+Exceptions go to <code>App.onError</code>.</p>
+<p><em>Extension: <code>extension [T &lt;: TableExt](t: T)</code>, in Table.scala.</em></p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.x"><code>Fl_*_x</code></a> (one per widget type, e.g. <code>Fl_Widget_x</code>) → C++ <code>T::x</code> — cfltk: <code>self-&gt;x()</code> <em>(via <code>x</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.y"><code>Fl_*_y</code></a> (one per widget type, e.g. <code>Fl_Widget_y</code>) → C++ <code>T::y</code> — cfltk: <code>self-&gt;y()</code> <em>(via <code>y</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.width"><code>Fl_*_width</code></a> (one per widget type, e.g. <code>Fl_Widget_width</code>) → C++ <code>T::w</code> — cfltk: <code>self-&gt;w()</code> <em>(via <code>w</code>)</em></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.height"><code>Fl_*_height</code></a> (one per widget type, e.g. <code>Fl_Widget_height</code>) → C++ <code>T::h</code> — cfltk: <code>self-&gt;h()</code> <em>(via <code>h</code>)</em></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="GroupExt.html"><code>GroupExt</code></a>: <a href="GroupExt.html#begin"><code>begin</code></a>, <a href="GroupExt.html#end"><code>end</code></a>, <a href="GroupExt.html#within"><code>within</code></a>, <a href="GroupExt.html#add"><code>add</code></a>, <a href="GroupExt.html#insert"><code>insert</code></a>, <a href="GroupExt.html#remove"><code>remove</code></a>, <a href="GroupExt.html#removeByIndex"><code>removeByIndex</code></a>, <a href="GroupExt.html#clear"><code>clear</code></a>, <a href="GroupExt.html#find"><code>find</code></a>, <a href="GroupExt.html#childCount"><code>childCount</code></a>, <a href="GroupExt.html#child"><code>child</code></a>, <a href="GroupExt.html#children"><code>children</code></a>, <a href="GroupExt.html#resizable"><code>resizable</code></a>, <a href="GroupExt.html#makeResizable"><code>makeResizable</code></a>, <a href="GroupExt.html#addResizable"><code>addResizable</code></a>, <a href="GroupExt.html#clipChildren"><code>clipChildren</code></a>, <a href="GroupExt.html#clipChildren_-eq"><code>clipChildren_=</code></a>, <a href="GroupExt.html#initSizes"><code>initSizes</code></a>, <a href="GroupExt.html#bounds"><code>bounds</code></a>, <a href="GroupExt.html#drawChild"><code>drawChild</code></a>, <a href="GroupExt.html#updateChild"><code>updateChild</code></a>, <a href="GroupExt.html#drawOutsideLabel"><code>drawOutsideLabel</code></a>, <a href="GroupExt.html#drawChildren"><code>drawChildren</code></a></li>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="Table.html" title="Table">&larr; Table</a><a class="next" href="TableRow.html" title="TableRow">TableRow &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

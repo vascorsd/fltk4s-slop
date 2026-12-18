@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InputExt - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/InputExt.html">InputExt</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="inputext"><a class="anchor" href="#inputext"><code>InputExt</code></a></h1>
+<p><strong>trait</strong> <code>fltk.InputExt</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Button.scala"><code>Button.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">trait</span> InputExt <span class="k">extends</span> Widget</code></pre>
+<p>Text inputs and outputs (Rust&#x27;s <code>InputExt</code>): Input, IntInput, FloatInput,
+MultilineInput, SecretInput, FileInput, Output, MultilineOutput.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="value"><a class="anchor" href="#value"><code>value</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> value: String</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.value"><code>Fl_*_value</code></a> (one per input type, e.g. <code>Fl_Input_value</code>) → C++ <code>T::value</code> — cfltk: <code>self-&gt;value()</code></li>
+</ul>
+<h3 id="value_-eq"><a class="anchor" href="#value_-eq"><code>value_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> value_=(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_value"><code>Fl_*_set_value</code></a> (one per input type, e.g. <code>Fl_Input_set_value</code>) → C++ <code>T::value</code> — cfltk: <code>self-&gt;value(t)</code></li>
+</ul>
+<h3 id="maximumSize"><a class="anchor" href="#maximumSize"><code>maximumSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> maximumSize: Int</code></pre>
+<p>Max number of characters (bytes) accepted.</p>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.maximum_size"><code>Fl_*_maximum_size</code></a> (one per input type, e.g. <code>Fl_Input_maximum_size</code>) → C++ <code>T::maximum_size</code> — cfltk: <code>self-&gt;maximum_size()</code></li>
+</ul>
+<h3 id="maximumSize_-eq"><a class="anchor" href="#maximumSize_-eq"><code>maximumSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> maximumSize_=(n: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_maximum_size"><code>Fl_*_set_maximum_size</code></a> (one per input type, e.g. <code>Fl_Input_set_maximum_size</code>) → C++ <code>T::maximum_size</code> — cfltk: <code>self-&gt;maximum_size(m)</code></li>
+</ul>
+<h3 id="position"><a class="anchor" href="#position"><code>position</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> position: Int</code></pre>
+<p>Cursor position (byte index).</p>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.position"><code>Fl_*_position</code></a> (one per input type, e.g. <code>Fl_Input_position</code>) → C++ <code>T::insert_position</code> — cfltk: <code>self-&gt;insert_position()</code></li>
+</ul>
+<h3 id="position_-eq"><a class="anchor" href="#position_-eq"><code>position_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> position_=(i: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_position"><code>Fl_*_set_position</code></a> (one per input type, e.g. <code>Fl_Input_set_position</code>) → C++ <code>T::insert_position</code> — cfltk: <code>self-&gt;insert_position(p)</code></li>
+</ul>
+<h3 id="mark"><a class="anchor" href="#mark"><code>mark</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> mark: Int</code></pre>
+<p>Other end of the selection (byte index).</p>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.mark"><code>Fl_*_mark</code></a> (one per input type, e.g. <code>Fl_Input_mark</code>) → C++ <code>T::mark</code> — cfltk: <code>self-&gt;mark()</code></li>
+</ul>
+<h3 id="mark_-eq"><a class="anchor" href="#mark_-eq"><code>mark_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> mark_=(i: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_mark"><code>Fl_*_set_mark</code></a> (one per input type, e.g. <code>Fl_Input_set_mark</code>) → C++ <code>T::mark</code> — cfltk: <code>self-&gt;mark(m)</code></li>
+</ul>
+<h3 id="replace"><a class="anchor" href="#replace"><code>replace</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> replace(from: Int, to: Int, text: String): Unit</code></pre>
+<p>Replaces bytes [from, to) with <code>text</code>.</p>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.replace"><code>Fl_*_replace</code></a> (one per input type, e.g. <code>Fl_Input_replace</code>) → C++ <code>T::replace</code> — cfltk: <code>self-&gt;replace(b, e, text, ilen)</code></li>
+</ul>
+<h3 id="insert"><a class="anchor" href="#insert"><code>insert</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insert(text: String): Unit</code></pre>
+<p>Inserts at the cursor, replacing the selection.</p>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.insert"><code>Fl_*_insert</code></a> (one per input type, e.g. <code>Fl_Input_insert</code>) → C++ <code>T::insert</code> — cfltk: <code>self-&gt;insert(t, l)</code></li>
+</ul>
+<h3 id="append"><a class="anchor" href="#append"><code>append</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> append(text: String, keepSelection: Boolean = false): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.append"><code>Fl_*_append</code></a> (one per input type, e.g. <code>Fl_Input_append</code>) → C++ <code>T::append</code> — cfltk: <code>self-&gt;append(t, l, keep_selection)</code></li>
+</ul>
+<h3 id="copy"><a class="anchor" href="#copy"><code>copy</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> copy(toClipboard: Boolean = true): Boolean</code></pre>
+<p>Copies the selection: to the clipboard (true) or the selection buffer.</p>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.copy"><code>Fl_*_copy</code></a> (one per input type, e.g. <code>Fl_Input_copy</code>) → C++ <code>T::copy</code> — cfltk: <code>self-&gt;copy(clipboard)</code></li>
+</ul>
+<h3 id="undo"><a class="anchor" href="#undo"><code>undo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> undo(): Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.undo"><code>Fl_*_undo</code></a> (one per input type, e.g. <code>Fl_Input_undo</code>) → C++ <code>T::undo</code> — cfltk: <code>self-&gt;undo()</code></li>
+</ul>
+<h3 id="copyCuts"><a class="anchor" href="#copyCuts"><code>copyCuts</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> copyCuts(): Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.copy_cuts"><code>Fl_*_copy_cuts</code></a> (one per input type, e.g. <code>Fl_Input_copy_cuts</code>) → C++ <code>T::cut</code> — cfltk: <code>self-&gt;cut()</code></li>
+</ul>
+<h3 id="textFont"><a class="anchor" href="#textFont"><code>textFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont: Font</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.text_font"><code>Fl_*_text_font</code></a> (one per input type, e.g. <code>Fl_Input_text_font</code>) → C++ <code>T::textfont</code> — cfltk: <code>self-&gt;textfont()</code></li>
+</ul>
+<h3 id="textFont_-eq"><a class="anchor" href="#textFont_-eq"><code>textFont_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont_=(f: Font): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_text_font"><code>Fl_*_set_text_font</code></a> (one per input type, e.g. <code>Fl_Input_set_text_font</code>) → C++ <code>T::textfont</code> — cfltk: <code>self-&gt;textfont(s)</code></li>
+</ul>
+<h3 id="textSize"><a class="anchor" href="#textSize"><code>textSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.text_size"><code>Fl_*_text_size</code></a> (one per input type, e.g. <code>Fl_Input_text_size</code>) → C++ <code>T::textsize</code> — cfltk: <code>self-&gt;textsize()</code></li>
+</ul>
+<h3 id="textSize_-eq"><a class="anchor" href="#textSize_-eq"><code>textSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize_=(n: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_text_size"><code>Fl_*_set_text_size</code></a> (one per input type, e.g. <code>Fl_Input_set_text_size</code>) → C++ <code>T::textsize</code> — cfltk: <code>self-&gt;textsize(s)</code></li>
+</ul>
+<h3 id="textColor"><a class="anchor" href="#textColor"><code>textColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.text_color"><code>Fl_*_text_color</code></a> (one per input type, e.g. <code>Fl_Input_text_color</code>) → C++ <code>T::textcolor</code> — cfltk: <code>self-&gt;textcolor()</code></li>
+</ul>
+<h3 id="textColor_-eq"><a class="anchor" href="#textColor_-eq"><code>textColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_text_color"><code>Fl_*_set_text_color</code></a> (one per input type, e.g. <code>Fl_Input_set_text_color</code>) → C++ <code>T::textcolor</code> — cfltk: <code>self-&gt;textcolor(s)</code></li>
+</ul>
+<h3 id="cursorColor"><a class="anchor" href="#cursorColor"><code>cursorColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorColor: Color</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.cursor_color"><code>Fl_*_cursor_color</code></a> (one per input type, e.g. <code>Fl_Input_cursor_color</code>) → C++ <code>T::cursor_color</code> — cfltk: <code>self-&gt;cursor_color()</code></li>
+</ul>
+<h3 id="cursorColor_-eq"><a class="anchor" href="#cursorColor_-eq"><code>cursorColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_cursor_color"><code>Fl_*_set_cursor_color</code></a> (one per input type, e.g. <code>Fl_Input_set_cursor_color</code>) → C++ <code>T::cursor_color</code> — cfltk: <code>self-&gt;cursor_color(s)</code></li>
+</ul>
+<h3 id="readonly"><a class="anchor" href="#readonly"><code>readonly</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> readonly: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.readonly"><code>Fl_*_readonly</code></a> (one per input type, e.g. <code>Fl_Input_readonly</code>) → C++ <code>T::readonly</code> — cfltk: <code>self-&gt;readonly()</code></li>
+</ul>
+<h3 id="readonly_-eq"><a class="anchor" href="#readonly_-eq"><code>readonly_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> readonly_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_readonly"><code>Fl_*_set_readonly</code></a> (one per input type, e.g. <code>Fl_Input_set_readonly</code>) → C++ <code>T::readonly</code> — cfltk: <code>self-&gt;readonly(boolean)</code></li>
+</ul>
+<h3 id="wrap"><a class="anchor" href="#wrap"><code>wrap</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wrap: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.wrap"><code>Fl_*_wrap</code></a> (one per input type, e.g. <code>Fl_Input_wrap</code>) → C++ <code>T::wrap</code> — cfltk: <code>self-&gt;wrap()</code></li>
+</ul>
+<h3 id="wrap_-eq"><a class="anchor" href="#wrap_-eq"><code>wrap_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wrap_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_wrap"><code>Fl_*_set_wrap</code></a> (one per input type, e.g. <code>Fl_Input_set_wrap</code>) → C++ <code>T::wrap</code> — cfltk: <code>self-&gt;wrap(boolean)</code></li>
+</ul>
+<h3 id="tabNav"><a class="anchor" href="#tabNav"><code>tabNav</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tabNav: Boolean</code></pre>
+<p>Whether Tab moves the focus (true) or is typed (multiline inputs).</p>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.tab_nav"><code>Fl_*_tab_nav</code></a> (one per input type, e.g. <code>Fl_Input_tab_nav</code>) → C++ <code>T::tab_nav</code> — cfltk: <code>self-&gt;tab_nav()</code></li>
+</ul>
+<h3 id="tabNav_-eq"><a class="anchor" href="#tabNav_-eq"><code>tabNav_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tabNav_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#INPUT_DEFINE.set_tab_nav"><code>Fl_*_set_tab_nav</code></a> (one per input type, e.g. <code>Fl_Input_set_tab_nav</code>) → C++ <code>T::tab_nav</code> — cfltk: <code>self-&gt;tab_nav(flag)</code></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="InputChoice.html" title="InputChoice">&larr; InputChoice</a><a class="next" href="IntInput.html" title="IntInput">IntInput &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The three layers - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a class="active" href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="the-three-layers"><a class="anchor" href="#the-three-layers">The three layers</a></h1>
+<p>The library has three sbt modules, and each depends only on the one below it. This mirrors fltk-rs:
+<code>fltk-sys</code> here corresponds to the Rust crate <code>fltk-sys</code>, and <code>fltk-core</code> to the Rust crate <code>fltk</code>.
+<code>fltk-effect</code> has no Rust counterpart.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Layer</th><th>Package</th><th>Like</th><th>Thread rules</th><th>Memory rules</th></tr></thead>
+<tbody>
+<tr><td><a href="../../modules/fltk-sys/src/main/scala/fltk/sys">fltk-sys</a></td><td><code>fltk.sys</code></td><td>Rust <code>fltk-sys</code></td><td>none: you take FLTK&#x27;s lock yourself</td><td>none: raw pointers, <code>Zone</code>s, C strings</td></tr>
+<tr><td><a href="../../modules/fltk-core/src/main/scala/fltk">fltk-core</a></td><td><code>fltk</code></td><td>Rust <code>fltk</code></td><td>every call checks it runs on the GUI thread</td><td>checked handles: using a deleted widget throws</td></tr>
+<tr><td><a href="../../modules/fltk-effect/src/main/scala/fltk/effect">fltk-effect</a></td><td><code>fltk.effect</code></td><td>none</td><td>any fiber: work is shifted to the GUI thread</td><td>widgets are <code>Resource</code>s, events are <code>Stream</code>s</td></tr>
+</tbody></table></div>
+<h2 id="fltk-sys-the-c-api-one-to-one"><a class="anchor" href="#fltk-sys-the-c-api-one-to-one">fltk-sys: the C API, one to one</a></h2>
+<p><code>fltk-sys</code> has about 10.4k <code>@extern</code> functions, one per cfltk C function, with the same names and
+signatures. <a href="../../tools/bindgen">tools/bindgen</a> generates it from cfltk&#x27;s headers. The generator
+expands cfltk&#x27;s macros with <code>clang -E</code>, then turns each prototype into a Scala method. There is one
+object per header. For example, <a href="../../modules/fltk-sys/src/main/scala/fltk/sys/button.scala">button.scala</a>
+is <code>object button</code>, generated from <code>cfl_button.h</code>:</p>
+<pre><code class="language-scala">@extern
+<span class="k">object</span> button:
+  <span class="k">def</span> Fl_Button_set_label(arg0: Ptr[Fl_Button], title: CString): Unit = extern</code></pre>
+<p>Each cfltk type (<code>Fl_Button</code>, <code>Fl_Window</code>, ...) is an opaque struct, declared in
+<a href="../../modules/fltk-sys/src/main/scala/fltk/sys/types.scala">types.scala</a>. Functions that can block are
+marked <code>@blocking</code>: event loops, modal dialogs, menu popups, drag and drop, and <code>Fl_lock</code>. The
+garbage collector can then run while a thread waits inside C. <a href="concepts-threading.html">Threads and the event loop</a>
+explains why that matters.</p>
+<p>Using this layer looks like C. Here is cfltk&#x27;s <code>hello.c</code>, ported statement by statement
+(<a href="../../examples/upstream/src/main/scala/cfltk/Hello.scala">source</a>):</p>
+<pre><code class="language-scala"><span class="k">import</span> fltk.sys.*
+
+<span class="k">def</span> run(): Unit =
+  fl.Fl_init_all()        <span class="c">// init all styles</span>
+  image.Fl_register_images() <span class="c">// necessary for image support</span>
+  fl.Fl_lock()            <span class="c">// necessary for multithreaded support</span>
+  <span class="k">val</span> w = window.Fl_Window_new(100, 100, 400, 300, null)
+  b = button.Fl_Button_new(160, 210, 80, 40, c<span class="s">&quot;Click me&quot;</span>) <span class="c">// string literal: static, fine to keep</span>
+  window.Fl_Window_end(w)
+  window.Fl_Window_show(w)
+  button.Fl_Button_set_callback(b, cb, null)
+  fl.Fl_run()</code></pre>
+<p>Nothing is checked at this level: threads, lifetimes and string ownership are your responsibility.
+The seven examples in <a href="../../examples/upstream/src/main/scala/cfltk">examples/upstream/src/main/scala/cfltk</a>
+and the <a href="../../examples/upstream/src/main/scala/upstreambugs">upstreambugs</a> tests use it directly.</p>
+<h2 id="fltk-core-typed-synchronous-checked"><a class="anchor" href="#fltk-core-typed-synchronous-checked">fltk-core: typed, synchronous, checked</a></h2>
+<p><code>fltk-core</code> (package <code>fltk</code>) is what most programs use. It reads like fltk-rs:</p>
+<ul>
+<li>One class per FLTK widget (77) and image type (15). Most are generated in
+<a href="../../modules/fltk-core/src/main/scala/fltk/widgets.scala">widgets.scala</a> and
+<a href="../../modules/fltk-core/src/main/scala/fltk/images.scala">images.scala</a>.</li>
+<li>Family traits like Rust&#x27;s <code>XxxExt</code>: <a href="api/core/GroupExt.html"><code>GroupExt</code></a>, <a href="api/core/WindowExt.html"><code>WindowExt</code></a>,
+<a href="api/core/ButtonExt.html"><code>ButtonExt</code></a>, <a href="api/core/InputExt.html"><code>InputExt</code></a>, <a href="api/core/MenuExt.html"><code>MenuExt</code></a>,
+<a href="api/core/BrowserExt.html"><code>BrowserExt</code></a>, <a href="api/core/ValuatorExt.html"><code>ValuatorExt</code></a>, <a href="api/core/TableExt.html"><code>TableExt</code></a>,
+<a href="api/core/DisplayExt.html"><code>DisplayExt</code></a>.</li>
+<li>The rest of FLTK as objects and classes: <a href="api/core/App.html"><code>App</code></a> (the event loop, timers, threads),
+<a href="api/core/Draw.html"><code>Draw</code></a>, <a href="api/core/Dialog.html"><code>Dialog</code></a>, <a href="api/core/MenuItem.html"><code>MenuItem</code></a>, <a href="api/core/TextBuffer.html"><code>TextBuffer</code></a>,
+<a href="api/core/Tree.html"><code>Tree</code></a>, <a href="api/core/Preferences.html"><code>Preferences</code></a>, surfaces, channels.</li>
+<li>Every enum as an opaque <code>Int</code> with named constants (<a href="../../modules/fltk-core/src/main/scala/fltk/enums.scala">enums.scala</a>):
+<code>Color.Red</code>, <code>Event.Push</code>, <code>Align.Left | Align.Inside</code>. A value without a name, such as cfltk&#x27;s
+event 28 or a custom event, passes through unchanged.</li>
+</ul>
+<p>Every call on a widget checks two things: that it runs on the GUI thread (otherwise it throws
+<code>NotOnGuiThreadException</code>) and that the C++ widget still exists (otherwise it throws
+<code>WidgetDeletedException</code>). A mistake becomes an exception instead of a crash.
+<a href="concepts-ownership.html">Ownership and deletion</a> has the details.</p>
+<h3 id="how-a-core-class-reaches-c-the-ops-objects"><a class="anchor" href="#how-a-core-class-reaches-c-the-ops-objects">How a core class reaches C: the <code>ops</code> objects</a></h3>
+<p>Generated code connects core to C. <a href="../../modules/fltk-core/src/main/scala/fltk/ops/ops.scala">ops.scala</a>
+has one trait per cfltk macro family (<code>WidgetOps</code> for <code>WIDGET_DECLARE</code>, <code>ButtonOps</code> for <code>BUTTON_DECLARE</code>,
+<code>GroupOps</code>, <code>WindowOps</code>, ...) and one object per cfltk type that implements its families. Each
+method forwards to that type&#x27;s own C symbol:</p>
+<pre><code class="language-scala"><span class="k">object</span> Fl_Button <span class="k">extends</span> WidgetOps, ButtonOps:
+  <span class="k">def</span> set_label(arg0: Raw, title: CString): Unit = _root_.fltk.sys.button.Fl_Button_set_label(arg0, title)</code></pre>
+<p>A widget class gets its <code>ops</code> object from its companion (<a href="../../modules/fltk-core/src/main/scala/fltk/widgets.scala">widgets.scala</a>):</p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Button <span class="k">private</span>[fltk] (r: Raw, created: Boolean) <span class="k">extends</span> Widget(r, fltk.ops.Fl_Button, created), ButtonExt:
+  <span class="k">private</span>[fltk] <span class="k">def</span> buttonOps = fltk.ops.Fl_Button
+<span class="k">object</span> Button <span class="k">extends</span> WidgetCompanion[Button](fltk.ops.Fl_Button, <span class="k">new</span> Button(_, true))</code></pre>
+<p>So <code>Widget</code>&#x27;s methods are written once against <code>WidgetOps</code>, and a <code>Button</code> calls <code>Fl_Button_*</code>
+functions while a <code>Window</code> calls <code>Fl_Window_*</code>. cfltk declares each function separately for each
+type, so every call goes to the type&#x27;s own symbol. Methods specific to one type live in hand-written
+<code>&lt;Class&gt;Methods</code> traits, which the generator mixes in automatically. One example is
+<a href="api/core/CheckButton.html"><code>CheckButtonMethods</code></a>, which calls <code>Fl_Check_Button_is_checked</code> directly.</p>
+<h2 id="one-call-through-every-layer"><a class="anchor" href="#one-call-through-every-layer">One call through every layer</a></h2>
+<p>Here is what <code>button.label = &quot;Hi&quot;</code> does, from top to bottom.</p>
+<p><strong>fltk-effect</strong> (<a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Widget.scala">Widget.scala</a>).
+If you use the fp layer, <a href="api/effect/Widget.html#setLabel"><code>setLabel</code></a> moves the work to the GUI thread:</p>
+<pre><code class="language-scala"><span class="k">def</span> setLabel(s: String): IO[Unit]           = exec(_.label = s)</code></pre>
+<p><strong>fltk-core</strong> (<a href="../../modules/fltk-core/src/main/scala/fltk/Widget.scala">Widget.scala</a>).
+<a href="api/core/Widget.html#label_-eq"><code>Widget.label_=</code></a> checks the handle (<code>p</code> throws if the widget was deleted or the
+thread is wrong), copies the string into a temporary C string, and calls the family op:</p>
+<pre><code class="language-scala"><span class="c">/** The label. Setting it copies the string (FLTK&#x27;s `copy_label`). */</span>
+<span class="k">final</span> <span class="k">def</span> label_=(s: String): Unit = { <span class="k">val</span> q = p; Zone(ops.set_label(q, toCString(s))) }</code></pre>
+<p><strong>fltk-core/ops</strong> (<a href="../../modules/fltk-core/src/main/scala/fltk/ops/ops.scala">ops.scala</a>).
+For a <code>Button</code>, <code>ops</code> is <code>fltk.ops.Fl_Button</code>, which forwards to the binding:</p>
+<pre><code class="language-scala"><span class="k">def</span> set_label(arg0: Raw, title: CString): Unit = _root_.fltk.sys.button.Fl_Button_set_label(arg0, title)</code></pre>
+<p><strong>fltk-sys</strong> (<a href="../../modules/fltk-sys/src/main/scala/fltk/sys/button.scala">button.scala</a>).
+<a href="api/sys/families.html#WIDGET_DEFINE.set_label"><code>Fl_Button_set_label</code></a> is an <code>@extern</code> declaration, so the linker binds it to
+cfltk&#x27;s C symbol.</p>
+<p><strong>cfltk</strong> (<code>native/fltk-sys-1.5.24/cfltk/include/cfltk/cfl_macros.h</code>, after <code>native/fetch.sh</code>).
+<code>cfl_button.h</code> declares it with <code>WIDGET_DECLARE(Fl_Button)</code>. The definition comes from the
+<code>WIDGET_DEFINE</code> macro, which takes FLTK&#x27;s lock and calls the C++ method:</p>
+<pre><code class="language-cpp"><span class="k">void</span> widget##_set_label(widget *self, <span class="k">const</span> <span class="k">char</span> *title) {
+    LOCK(self-&gt;copy_label(title));
+}</code></pre>
+<p><strong>FLTK</strong> runs <code>Fl_Widget::copy_label(const char*)</code>. It copies the string, so the temporary C string
+can be freed right after the call. Not every setter copies, though. Constructors and some setters
+keep the caller&#x27;s pointer: see <a href="concepts-strings-memory.html">Strings and C memory</a> and
+<a href="findings.html#21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high">Findings §2.1</a>.</p>
+<p>The <a href="api-guide.html">API reference</a> shows this chain for every core method. It is generated by
+following the same steps mechanically.</p>
+<h2 id="fltk-effect-io-resource-stream"><a class="anchor" href="#fltk-effect-io-resource-stream">fltk-effect: IO, Resource, Stream</a></h2>
+<p><a href="../../modules/fltk-effect/src/main/scala/fltk/effect"><code>fltk.effect</code></a> is built on cats-effect 3 and fs2 3:</p>
+<ul>
+<li><a href="api/effect/FltkApp.html"><code>FltkApp</code></a> runs your program as an <code>IOApp</code>. FLTK&#x27;s event loop takes the main
+thread, and your <code>IO</code> code runs on the cats-effect pool.</li>
+<li><a href="api/effect/Gui.html"><code>Gui</code></a> is the capability to touch the GUI. <a href="api/effect/Gui.html#exec"><code>gui.exec</code></a> runs a
+thunk on the GUI thread. Everything else is built on it, and it also gives you the whole core API.</li>
+<li><a href="api/effect/Widget.html"><code>Widget[W]</code></a> wraps any core widget <code>W</code>. It is created as a <code>Resource</code>, so it is
+deleted when the resource is released. Its callbacks and events are fs2 <code>Stream</code>s
+(<a href="api/effect/Widget.html#callbacks"><code>callbacks</code></a>, <a href="api/effect/Widget.html#events"><code>events</code></a>).</li>
+<li>Modal dialogs are cancelable <code>IO</code>s.</li>
+</ul>
+<p><a href="tutorial-fp.html">The fp layer tutorial</a> introduces it, and <a href="concepts-fp-rules.html">Rules of the fp layer</a>
+lists what it expects from you.</p>
+<h2 id="which-layer-should-i-use"><a class="anchor" href="#which-layer-should-i-use">Which layer should I use?</a></h2>
+<ul>
+<li><strong>fltk-core</strong> for most programs. It is the closest to fltk-rs and FLTK, and almost every example
+in this repo uses it.</li>
+<li><strong>fltk-effect</strong> if your program is already cats-effect/fs2, or if you want the Elm-style
+model/update/view shape of <a href="../../examples/demo/src/main/scala/Demo.scala">examples/demo</a>. From there
+you can always reach the core API with <code>exec</code>.</li>
+<li><strong>fltk-sys</strong> only for something core doesn&#x27;t wrap, or for testing cfltk itself. Get a widget&#x27;s
+pointer from core with <a href="api/core/Widget.html#raw"><code>Widget.raw</code></a> or <a href="api/core/Widget.html#widgetPtr"><code>Widget.widgetPtr</code></a>,
+and keep to the GUI thread.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="getting-started.html" title="Building and running">&larr; Building and running</a><a class="next" href="tutorial-first-window.html" title="A first window">A first window &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strings and C memory - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a class="active" href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="strings-and-c-memory"><a class="anchor" href="#strings-and-c-memory">Strings and C memory</a></h1>
+<p><code>fltk-core</code> takes and returns Scala <code>String</code>s. Underneath, every string crosses into C as a
+NUL-terminated UTF-8 byte array, and FLTK and cfltk have three different rules for what happens to it.
+This chapter explains those rules, what the library does with each, and what to watch for if you call
+<code>fltk.sys</code> directly.</p>
+<h2 id="strings-going-into-c"><a class="anchor" href="#strings-going-into-c">Strings going into C</a></h2>
+<p>Scala Native&#x27;s <code>toCString(s)</code> (from <code>scala.scalanative.unsafe</code>) copies a <code>String</code> into memory
+allocated in a <code>Zone</code>, and the zone frees it when its block ends. Most setters look like this one,
+from <a href="api/core/Widget.html#label_-eq"><code>Widget.label_=</code></a> in <a href="../../modules/fltk-core/src/main/scala/fltk/Widget.scala">Widget.scala</a>:</p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">def</span> label_=(s: String): Unit = { <span class="k">val</span> q = p; Zone(ops.set_label(q, toCString(s))) }</code></pre>
+<p>This is safe only because cfltk&#x27;s <code>Fl_X_set_label</code> calls FLTK&#x27;s <code>copy_label</code>, which copies the text.
+The zone&#x27;s memory is freed right after the call, and FLTK keeps its own copy.</p>
+<p>FLTK and cfltk handle string arguments in three ways:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>What C does with the pointer</th><th>Examples</th><th>What the library does</th></tr></thead>
+<tbody>
+<tr><td>Copies it during the call</td><td><code>set_label</code> (<code>copy_label</code>), <code>set_tooltip</code> (<code>copy_tooltip</code>), <code>Fl_Text_Buffer_set_text</code>, dialogs</td><td>A <code>Zone</code> string, freed after the call.</td></tr>
+<tr><td>Keeps the pointer, never frees it</td><td>Widget constructors <code>X_new(x, y, w, h, title)</code>, <code>Browser::column_widths</code>, <code>File_Browser::filter</code>, <code>File_Chooser</code> strings, <code>Fl::set_font</code>, <code>fl_add_symbol</code> names</td><td>Constructors get <code>NULL</code> and the label is set afterwards with <code>copy_label</code>. For the rest, a <code>malloc</code>&#x27;d copy that the library owns: freed when the widget is deleted, or kept for the life of the process (fonts, symbols).</td></tr>
+<tr><td>Keeps the pointer and may <code>free()</code> it itself</td><td>Menu item labels added through <code>Fl_Menu_::add</code></td><td>Labels go through <code>add</code>, which copies. <code>MenuItem.label_=</code> passes a <code>malloc</code>&#x27;d copy, so FLTK&#x27;s <code>free()</code> is valid.</td></tr>
+</tbody></table></div>
+<p>The constructor case is the one that bites every binding. cfltk&#x27;s <code>Fl_Button_new(x, y, w, h, title)</code>
+passes <code>title</code> to FLTK&#x27;s constructor, which stores the pointer without copying it. With a zone string,
+the label points at freed memory as soon as the zone ends. <code>Widget.create</code> therefore passes <code>null</code>
+and then sets the label:</p>
+<pre><code class="language-scala"><span class="k">val</span> wd = wrap(ops.`<span class="k">new</span>`(x, y, w, h, null))
+<span class="k">if</span> label.nonEmpty <span class="k">then</span> wd.label = label</code></pre>
+<p>(<a href="../../modules/fltk-core/src/main/scala/fltk/Widget.scala">Widget.scala</a>;
+<a href="findings.html#21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high">Findings 2.1</a>
+and <a href="findings.html#22-setters-that-keep-pointers-browsercolumn_widths-file_browserfilter-file_chooser-strings-fl_add_symbol-names-fltk-behaviour">2.2</a>;
+<a href="examples.html#upstreambugs-pointers-kept"><code>upstreambugs/pointers_kept</code></a> shows that FLTK still keeps
+them.)</p>
+<p>Arrays follow the same rules. <a href="api/core/BrowserExt.html#columnWidths_-eq"><code>columnWidths_=</code></a> copies the widths
+into <code>malloc</code>&#x27;d memory, gives FLTK the pointer, and frees the copy when it is replaced or when the
+browser is deleted (<a href="../../modules/fltk-core/src/main/scala/fltk/Browser.scala">Browser.scala</a>).</p>
+<h2 id="strings-coming-out-of-c"><a class="anchor" href="#strings-coming-out-of-c">Strings coming out of C</a></h2>
+<p>Getters return one of two kinds of pointer:</p>
+<ul>
+<li><strong>Borrowed</strong>: the string belongs to FLTK and stays valid only until the widget changes. Most
+getters (<code>label</code>, <code>tooltip</code>, <code>Input.value</code>) return one. The library copies it into a Scala <code>String</code>
+at once. <code>null</code> becomes <code>&quot;&quot;</code> or <code>None</code>.</li>
+<li><strong>Owned by the caller</strong>: <code>Fl_Text_Buffer_text</code>, <code>selection_text</code>, <code>line_text</code>, <code>text_range</code>, and the
+terminal&#x27;s text functions return <code>malloc</code>&#x27;d memory. The library copies the string and frees the C
+memory with cfltk&#x27;s <code>Fl_free_str</code> (<a href="findings.html#23-text-getters-return-mallocd-strings-that-the-caller-must-free-cfltk-api-contract">Findings 2.3</a>,
+<a href="examples.html#regress-text-buffer-text-freed"><code>regress/text_buffer_text_freed</code></a>).</li>
+</ul>
+<p><a href="api/core/TextBuffer.html#text"><code>TextBuffer.text</code></a> is the second kind:</p>
+<pre><code class="language-scala"><span class="k">def</span> text: String = NativeStrings.takeMalloced(t.Fl_Text_Buffer_text(p)).getOrElse(<span class="s">&quot;&quot;</span>)</code></pre>
+<p>(<a href="../../modules/fltk-core/src/main/scala/fltk/TextBuffer.scala">TextBuffer.scala</a>,
+<a href="../../modules/fltk-core/src/main/scala/fltk/NativeStrings.scala">NativeStrings.scala</a>).</p>
+<p>A few cfltk functions return memory that is wrong to free with <code>free()</code>, or don&#x27;t terminate their
+result. The library works around them:</p>
+<ul>
+<li><code>Fl_Tree_item_pathname</code> ignores the buffer length and doesn&#x27;t write a terminator, so
+<code>TreeItem.pathname</code> passes a zeroed 257-byte buffer
+(<a href="findings.html#26-fl_tree_item_pathname-ignores-the-callers-buffer-length-and-doesnt-terminate-cfltk-bug">Findings 2.6</a>).</li>
+<li><code>Fl_Tree_Item_label</code> returns <code>new[]</code> memory and crashes on an item without a label. The library
+never creates such an item
+(<a href="findings.html#27-fl_tree_item_label-returns-new-memory-and-crashes-on-an-item-with-no-label-cfltk-bug">Findings 2.7</a>).</li>
+<li><code>fl_read_image</code> with a <code>NULL</code> buffer returns <code>new[]</code> memory, so <a href="api/core/Draw.html#readImage"><code>Draw.readImage</code></a>
+passes its own array instead.</li>
+</ul>
+<h2 id="utf-8-and-byte-positions"><a class="anchor" href="#utf-8-and-byte-positions">UTF-8 and byte positions</a></h2>
+<p>FLTK works in UTF-8 and counts in <strong>bytes</strong>. Positions in inputs and text buffers are byte offsets
+into the UTF-8 text, not <code>String</code> indices: <a href="api/core/InputExt.html#position"><code>InputExt.position</code></a>,
+<a href="api/core/InputExt.html#mark"><code>InputExt.mark</code></a>, <a href="api/core/InputExt.html#replace"><code>InputExt.replace</code></a> and every
+<code>TextBuffer</code> position. For ASCII text they are the same. For other text, convert, for example with
+<code>s.substring(0, i).getBytes(&quot;UTF-8&quot;).length</code>.</p>
+<p>A text display&#x27;s style buffer needs one style byte per text byte, including newlines and every byte
+of a multi-byte character (<a href="findings.html#13-from-fltks-and-fltk-rss-own-documentation">Findings 13</a>).</p>
+<h2 id="characters-with-a-meaning"><a class="anchor" href="#characters-with-a-meaning">Characters with a meaning</a></h2>
+<ul>
+<li><strong>NUL.</strong> C strings end at the first <code>\u0000</code>, so FLTK sees only the text before it. fltk-rs rejects
+such strings; here they are cut
+(<a href="examples.html#regress-nul-in-strings"><code>regress/nul_in_strings</code></a>).
+<a href="api/core/TextBuffer.html#appendBytes"><code>TextBuffer.appendBytes</code></a> takes raw bytes, NULs included.</li>
+<li><strong><code>@</code> and <code>&amp;</code> in labels.</strong> A leading or trailing <code>@</code> draws a symbol, and <code>&amp;</code> marks a keyboard
+shortcut. <a href="api/core/Labels.html#escape"><code>Labels.escape</code></a> doubles both
+(<a href="examples.html#regress-label-special-chars"><code>regress/label_special_chars</code></a>).</li>
+<li><strong><code>/</code> and <code>_</code> in menu paths.</strong> <code>/</code> separates submenus, and a leading <code>_</code> adds a divider after the
+item. Escape <code>/</code> as <code>\/</code> in an item&#x27;s name.</li>
+<li><strong><code>%</code> in dialog text.</strong> FLTK&#x27;s dialogs are printf-style, but cfltk passes your text as an argument
+to <code>&quot;%s&quot;</code>, so write <code>%</code> as is (<a href="examples.html#regress-message-percent"><code>regress/message_percent</code></a>).</li>
+</ul>
+<h2 id="when-you-call-fltksys-yourself"><a class="anchor" href="#when-you-call-fltksys-yourself">When you call <code>fltk.sys</code> yourself</a></h2>
+<p>The raw layer is a 1:1 copy of cfltk&#x27;s C API, with no checks. Before calling a function, read its
+implementation in cfltk (the API reference shows the body of each one) and decide:</p>
+<ol>
+<li>Does it copy the string or keep the pointer? If it keeps it, pass <code>malloc</code>&#x27;d memory that outlives
+the widget, not a zone string.</li>
+<li>Does it return memory you must free? If it&#x27;s a cfltk-allocated string, free it with
+<code>fltk.sys.term.Fl_free_str</code>.</li>
+<li>Can it block? If so, it is declared <code>@blocking</code>, and you must not hold FLTK&#x27;s lock on the GUI thread
+(<a href="concepts-threading.html#fltks-lock-and-the-garbage-collector">Threads and the event loop</a>).</li>
+</ol>
+<p><code>Zone</code> memory is the right choice for strings and arrays that C copies or reads only during the call,
+which is most of them.</p>
+
+<nav class="pager"><a class="prev" href="concepts-threading.html" title="Threads and the event loop">&larr; Threads and the event loop</a><a class="next" href="concepts-images.html" title="Images and pixel buffers">Images and pixel buffers &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

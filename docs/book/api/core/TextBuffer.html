@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextBuffer - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/TextBuffer.html">TextBuffer</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="textbuffer"><a class="anchor" href="#textbuffer"><code>TextBuffer</code></a></h1>
+<p><strong>class</strong> <code>fltk.TextBuffer</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/TextBuffer.scala"><code>TextBuffer.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> TextBuffer <span class="k">private</span> (ptr0: Ptr[Fl_Text_Buffer], <span class="k">val</span> owned: Boolean) <span class="k">extends</span> AutoCloseable</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> TextBuffer</code></pre>
+<p>FLTK&#x27;s <code>Fl_Text_Buffer</code> (Rust&#x27;s <code>TextBuffer</code>): the text shown and edited
+by TextDisplay/TextEditor. Positions are byte offsets into the UTF-8 text.</p>
+<p>Ownership (as in FLTK and Rust): a display does NOT own its buffer, but
+uses it until it is deleted or given another one. So:</p>
+<ul>
+<li><code>TextBuffer()</code> creates a buffer you own: <code>close()</code> it when no display
+uses it any more. Closing one still attached to a live display throws
+instead of leaving the display with freed memory. A buffer you never
+close lives as long as the program, which is what Rust&#x27;s examples do.</li>
+<li>buffers a widget made itself (SimpleTerminal&#x27;s, <code>display.buffer</code> when
+we didn&#x27;t set it) are borrowed: <code>close()</code> does nothing, and they die
+with their widget.</li>
+</ul>
+<p>Modify/predelete callbacks live in a registry (the C side holds an id)
+and are freed by their <code>Registration.remove()</code> or by <code>close()</code>.
+GUI thread only.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="owned"><a class="anchor" href="#owned"><code>owned</code></a></h3>
+<pre><code class="language-scala"><span class="k">val</span> owned: Boolean</code></pre>
+<h3 id="isClosed"><a class="anchor" href="#isClosed"><code>isClosed</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isClosed: Boolean</code></pre>
+<h3 id="raw"><a class="anchor" href="#raw"><code>raw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> raw: Ptr[Fl_Text_Buffer]</code></pre>
+<p>The C pointer (for <code>fltk.sys</code>).</p>
+<h3 id="equals"><a class="anchor" href="#equals"><code>equals</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> equals(o: Any): Boolean</code></pre>
+<h3 id="hashCode"><a class="anchor" href="#hashCode"><code>hashCode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hashCode: Int</code></pre>
+<h3 id="toString"><a class="anchor" href="#toString"><code>toString</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> toString: String</code></pre>
+<h3 id="attachedTo"><a class="anchor" href="#attachedTo"><code>attachedTo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> attachedTo: List[DisplayExt]</code></pre>
+<p>Displays currently showing this buffer (as text or style buffer).</p>
+<h3 id="close"><a class="anchor" href="#close"><code>close</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> close(): Unit</code></pre>
+<p>Frees the buffer (if you own it) and its callbacks. Idempotent. Throws
+if a live display still uses it: give that display another buffer (or
+<code>setBuffer(None)</code>) first.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_delete"><code>Fl_Text_Buffer_delete</code></a> → C++ cfltk: <code>delete self</code></li>
+</ul>
+<h3 id="text"><a class="anchor" href="#text"><code>text</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> text: String</code></pre>
+<p>The whole text (a copy).</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_text"><code>Fl_Text_Buffer_text</code></a> → C++ <code>Fl_Text_Buffer::text</code> — cfltk: <code>self-&gt;text()</code></li>
+</ul>
+<h3 id="text_-eq"><a class="anchor" href="#text_-eq"><code>text_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> text_=(s: String): Unit</code></pre>
+<p>Replaces the whole text.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_set_text"><code>Fl_Text_Buffer_set_text</code></a> → C++ <code>Fl_Text_Buffer::text</code> — cfltk: <code>self-&gt;text(txt)</code></li>
+</ul>
+<h3 id="setText"><a class="anchor" href="#setText"><code>setText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setText(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_set_text"><code>Fl_Text_Buffer_set_text</code></a> → C++ <code>Fl_Text_Buffer::text</code> — cfltk: <code>self-&gt;text(txt)</code> <em>(via <code>text_=</code>)</em></li>
+</ul>
+<h3 id="append"><a class="anchor" href="#append"><code>append</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> append(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_append"><code>Fl_Text_Buffer_append</code></a> → C++ <code>Fl_Text_Buffer::append</code> — cfltk: <code>self-&gt;append(txt)</code></li>
+</ul>
+<h3 id="appendBytes"><a class="anchor" href="#appendBytes"><code>appendBytes</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> appendBytes(b: Array[Byte]): Unit</code></pre>
+<p>Appends raw bytes (may contain NULs).</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_append2"><code>Fl_Text_Buffer_append2</code></a> → C++ <code>Fl_Text_Buffer::append</code> — cfltk: <code>self-&gt;append(txt, len)</code></li>
+</ul>
+<h3 id="length"><a class="anchor" href="#length"><code>length</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> length: Int</code></pre>
+<p>Length in bytes.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_length"><code>Fl_Text_Buffer_length</code></a> → C++ <code>Fl_Text_Buffer::length</code> — cfltk: <code>self-&gt;length()</code></li>
+</ul>
+<h3 id="isEmpty"><a class="anchor" href="#isEmpty"><code>isEmpty</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isEmpty: Boolean</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_length"><code>Fl_Text_Buffer_length</code></a> → C++ <code>Fl_Text_Buffer::length</code> — cfltk: <code>self-&gt;length()</code> <em>(via <code>length</code>)</em></li>
+</ul>
+<h3 id="remove"><a class="anchor" href="#remove"><code>remove</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> remove(start: Int, end: Int): Unit</code></pre>
+<p>Removes bytes [start, end).</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_remove"><code>Fl_Text_Buffer_remove</code></a> → C++ <code>Fl_Text_Buffer::remove</code> — cfltk: <code>self-&gt;remove(start, end)</code></li>
+</ul>
+<h3 id="textRange"><a class="anchor" href="#textRange"><code>textRange</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textRange(start: Int, end: Int): Option[String]</code></pre>
+<p>Text of bytes [start, end).</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_text_range"><code>Fl_Text_Buffer_text_range</code></a> → C++ <code>Fl_Text_Buffer::text_range</code> — cfltk: <code>self-&gt;text_range(start, end)</code></li>
+</ul>
+<h3 id="insert"><a class="anchor" href="#insert"><code>insert</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insert(pos: Int, s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_insert"><code>Fl_Text_Buffer_insert</code></a> → C++ <code>Fl_Text_Buffer::insert</code> — cfltk: <code>self-&gt;insert(pos, text)</code></li>
+</ul>
+<h3 id="replace"><a class="anchor" href="#replace"><code>replace</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> replace(start: Int, end: Int, s: String): Unit</code></pre>
+<p>Replaces bytes [start, end) with <code>s</code>.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_replace"><code>Fl_Text_Buffer_replace</code></a> → C++ <code>Fl_Text_Buffer::replace</code> — cfltk: <code>self-&gt;replace(start, end, text)</code></li>
+</ul>
+<h3 id="copyFrom"><a class="anchor" href="#copyFrom"><code>copyFrom</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> copyFrom(source: TextBuffer, start: Int, end: Int, to: Int): Unit</code></pre>
+<p>Copies bytes [start, end) of <code>source</code> to position <code>to</code>.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_copy"><code>Fl_Text_Buffer_copy</code></a> → C++ <code>Fl_Text_Buffer::copy</code> — cfltk: <code>self-&gt;copy(fromBuf, fromStart, fromEnd, toPos)</code></li>
+</ul>
+<h3 id="copy"><a class="anchor" href="#copy"><code>copy</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> copy(): TextBuffer</code></pre>
+<p>A new buffer (owned by you) with the same text.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_length"><code>Fl_Text_Buffer_length</code></a> → C++ <code>Fl_Text_Buffer::length</code> — cfltk: <code>self-&gt;length()</code> <em>(via <code>length</code>)</em></li>
+</ul>
+<h3 id="undo"><a class="anchor" href="#undo"><code>undo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> undo(): Boolean</code></pre>
+<p>Undoes the last change; false if there was nothing to undo.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_undo"><code>Fl_Text_Buffer_undo</code></a> → C++ <code>Fl_Text_Buffer::undo</code> — cfltk: <code>(void)cp; (self-&gt;undo(nullptr))</code></li>
+</ul>
+<h3 id="redo"><a class="anchor" href="#redo"><code>redo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redo(): Option[Int]</code></pre>
+<p>Redoes the last undo; the cursor position after it, None if nothing to redo.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_redo"><code>Fl_Text_Buffer_redo</code></a> → C++ <code>Fl_Text_Buffer::redo</code> — cfltk: <code>int ret = self-&gt;redo(cp)</code></li>
+</ul>
+<h3 id="canUndo_-eq"><a class="anchor" href="#canUndo_-eq"><code>canUndo_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> canUndo_=(on: Boolean): Unit</code></pre>
+<p>Enables/disables undo (Rust&#x27;s <code>can_undo(flag)</code>).</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_canUndo"><code>Fl_Text_Buffer_canUndo</code></a> → C++ <code>Fl_Text_Buffer::canUndo</code> — cfltk: <code>self-&gt;canUndo(flag)</code> <em>(via <code>setCanUndo</code>)</em></li>
+</ul>
+<h3 id="setCanUndo"><a class="anchor" href="#setCanUndo"><code>setCanUndo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCanUndo(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_canUndo"><code>Fl_Text_Buffer_canUndo</code></a> → C++ <code>Fl_Text_Buffer::canUndo</code> — cfltk: <code>self-&gt;canUndo(flag)</code></li>
+</ul>
+<h3 id="canUndo"><a class="anchor" href="#canUndo"><code>canUndo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> canUndo: Boolean</code></pre>
+<p>True if undo is enabled and there is something to undo.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_can_undo"><code>Fl_Text_Buffer_can_undo</code></a> → C++ <code>Fl_Text_Buffer::can_undo</code> — cfltk: <code>int ret = self-&gt;can_undo()</code></li>
+</ul>
+<h3 id="canRedo"><a class="anchor" href="#canRedo"><code>canRedo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> canRedo: Boolean</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_can_redo"><code>Fl_Text_Buffer_can_redo</code></a> → C++ <code>Fl_Text_Buffer::can_redo</code> — cfltk: <code>int ret = self-&gt;can_redo()</code></li>
+</ul>
+<h3 id="loadFile"><a class="anchor" href="#loadFile"><code>loadFile</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> loadFile(path: String): Unit</code></pre>
+<p>Replaces the text with the file&#x27;s. Throws IOException on failure.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_load_file"><code>Fl_Text_Buffer_load_file</code></a> → C++ <code>Fl_Text_Buffer::loadfile</code> — cfltk: <code>self-&gt;loadfile(file)</code></li>
+</ul>
+<h3 id="saveFile"><a class="anchor" href="#saveFile"><code>saveFile</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> saveFile(path: String): Unit</code></pre>
+<p>Writes the text to the file. Throws IOException on failure.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_save_file"><code>Fl_Text_Buffer_save_file</code></a> → C++ <code>Fl_Text_Buffer::savefile</code> — cfltk: <code>self-&gt;savefile(file)</code></li>
+</ul>
+<h3 id="insertFile"><a class="anchor" href="#insertFile"><code>insertFile</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insertFile(path: String, pos: Int, bufLen: Int = 128 * 1024): Unit</code></pre>
+<p>Inserts the file&#x27;s text at <code>pos</code>.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_insertfile"><code>Fl_Text_Buffer_insertfile</code></a> → C++ <code>Fl_Text_Buffer::insertfile</code> — cfltk: <code>int ret = self-&gt;insertfile(file, pos, buflen)</code></li>
+</ul>
+<h3 id="appendFile"><a class="anchor" href="#appendFile"><code>appendFile</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> appendFile(path: String, bufLen: Int = 128 * 1024): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_appendfile"><code>Fl_Text_Buffer_appendfile</code></a> → C++ <code>Fl_Text_Buffer::appendfile</code> — cfltk: <code>int ret = self-&gt;appendfile(file, buflen)</code></li>
+</ul>
+<h3 id="outputFile"><a class="anchor" href="#outputFile"><code>outputFile</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> outputFile(path: String, start: Int, end: Int, bufLen: Int = 128 * 1024): Unit</code></pre>
+<p>Writes bytes [start, end) to the file.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_outputfile"><code>Fl_Text_Buffer_outputfile</code></a> → C++ <code>Fl_Text_Buffer::outputfile</code> — cfltk: <code>int ret = self-&gt;outputfile(file, start, end, buflen)</code></li>
+</ul>
+<h3 id="tabDistance"><a class="anchor" href="#tabDistance"><code>tabDistance</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tabDistance: Int</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_tab_distance"><code>Fl_Text_Buffer_tab_distance</code></a> → C++ <code>Fl_Text_Buffer::tab_distance</code> — cfltk: <code>self-&gt;tab_distance()</code></li>
+</ul>
+<h3 id="tabDistance_-eq"><a class="anchor" href="#tabDistance_-eq"><code>tabDistance_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> tabDistance_=(n: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_set_tab_distance"><code>Fl_Text_Buffer_set_tab_distance</code></a> → C++ <code>Fl_Text_Buffer::tab_distance</code> — cfltk: <code>self-&gt;tab_distance(tabDist)</code></li>
+</ul>
+<h3 id="select"><a class="anchor" href="#select"><code>select</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> select(start: Int, end: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_select"><code>Fl_Text_Buffer_select</code></a> → C++ <code>Fl_Text_Buffer::select</code> — cfltk: <code>self-&gt;select(start, end)</code></li>
+</ul>
+<h3 id="selected"><a class="anchor" href="#selected"><code>selected</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selected: Boolean</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_selected"><code>Fl_Text_Buffer_selected</code></a> → C++ <code>Fl_Text_Buffer::selected</code> — cfltk: <code>self-&gt;selected()</code></li>
+</ul>
+<h3 id="unselect"><a class="anchor" href="#unselect"><code>unselect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> unselect(): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_unselect"><code>Fl_Text_Buffer_unselect</code></a> → C++ <code>Fl_Text_Buffer::unselect</code> — cfltk: <code>self-&gt;unselect()</code></li>
+</ul>
+<h3 id="selectionPosition"><a class="anchor" href="#selectionPosition"><code>selectionPosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionPosition: Option[(Int, Int)]</code></pre>
+<p>(start, end) of the selection, None if nothing is selected.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_selection_position"><code>Fl_Text_Buffer_selection_position</code></a> → C++ <code>Fl_Text_Buffer::selection_position</code> — cfltk: <code>self-&gt;selection_position(start, end)</code></li>
+</ul>
+<h3 id="selectionText"><a class="anchor" href="#selectionText"><code>selectionText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionText: String</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_selection_text"><code>Fl_Text_Buffer_selection_text</code></a> → C++ <code>Fl_Text_Buffer::selection_text</code> — cfltk: <code>self-&gt;selection_text()</code></li>
+</ul>
+<h3 id="removeSelection"><a class="anchor" href="#removeSelection"><code>removeSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> removeSelection(): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_remove_selection"><code>Fl_Text_Buffer_remove_selection</code></a> → C++ <code>Fl_Text_Buffer::remove_selection</code> — cfltk: <code>self-&gt;remove_selection()</code></li>
+</ul>
+<h3 id="replaceSelection"><a class="anchor" href="#replaceSelection"><code>replaceSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> replaceSelection(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_replace_selection"><code>Fl_Text_Buffer_replace_selection</code></a> → C++ <code>Fl_Text_Buffer::replace_selection</code> — cfltk: <code>self-&gt;replace_selection(text)</code></li>
+</ul>
+<h3 id="secondarySelect"><a class="anchor" href="#secondarySelect"><code>secondarySelect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> secondarySelect(start: Int, end: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_secondary_select"><code>Fl_Text_Buffer_secondary_select</code></a> → C++ <code>Fl_Text_Buffer::secondary_select</code> — cfltk: <code>self-&gt;secondary_select(start, end)</code></li>
+</ul>
+<h3 id="secondarySelected"><a class="anchor" href="#secondarySelected"><code>secondarySelected</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> secondarySelected: Boolean</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_secondary_selected"><code>Fl_Text_Buffer_secondary_selected</code></a> → C++ <code>Fl_Text_Buffer::secondary_selected</code> — cfltk: <code>self-&gt;secondary_selected()</code></li>
+</ul>
+<h3 id="secondaryUnselect"><a class="anchor" href="#secondaryUnselect"><code>secondaryUnselect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> secondaryUnselect(): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_secondary_unselect"><code>Fl_Text_Buffer_secondary_unselect</code></a> → C++ <code>Fl_Text_Buffer::secondary_unselect</code> — cfltk: <code>self-&gt;secondary_unselect()</code></li>
+</ul>
+<h3 id="secondarySelectionPosition"><a class="anchor" href="#secondarySelectionPosition"><code>secondarySelectionPosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> secondarySelectionPosition: Option[(Int, Int)]</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_secondary_selection_position"><code>Fl_Text_Buffer_secondary_selection_position</code></a> → C++ <code>Fl_Text_Buffer::secondary_selection_position</code> — cfltk: <code>self-&gt;secondary_selection_position(start, end)</code></li>
+</ul>
+<h3 id="secondarySelectionText"><a class="anchor" href="#secondarySelectionText"><code>secondarySelectionText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> secondarySelectionText: String</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_secondary_selection_text"><code>Fl_Text_Buffer_secondary_selection_text</code></a> → C++ <code>Fl_Text_Buffer::secondary_selection_text</code> — cfltk: <code>self-&gt;secondary_selection_text()</code></li>
+</ul>
+<h3 id="removeSecondarySelection"><a class="anchor" href="#removeSecondarySelection"><code>removeSecondarySelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> removeSecondarySelection(): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_remove_secondary_selection"><code>Fl_Text_Buffer_remove_secondary_selection</code></a> → C++ <code>Fl_Text_Buffer::remove_secondary_selection</code> — cfltk: <code>self-&gt;remove_secondary_selection()</code></li>
+</ul>
+<h3 id="replaceSecondarySelection"><a class="anchor" href="#replaceSecondarySelection"><code>replaceSecondarySelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> replaceSecondarySelection(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_replace_secondary_selection"><code>Fl_Text_Buffer_replace_secondary_selection</code></a> → C++ <code>Fl_Text_Buffer::replace_secondary_selection</code> — cfltk: <code>self-&gt;replace_secondary_selection(text)</code></li>
+</ul>
+<h3 id="highlight"><a class="anchor" href="#highlight"><code>highlight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> highlight(start: Int, end: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_highlight"><code>Fl_Text_Buffer_highlight</code></a> → C++ <code>Fl_Text_Buffer::highlight</code> — cfltk: <code>self-&gt;highlight(start, end)</code></li>
+</ul>
+<h3 id="isHighlighted"><a class="anchor" href="#isHighlighted"><code>isHighlighted</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isHighlighted: Boolean</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_is_highlighted"><code>Fl_Text_Buffer_is_highlighted</code></a> → C++ <code>Fl_Text_Buffer::highlight</code> — cfltk: <code>self-&gt;highlight()</code></li>
+</ul>
+<h3 id="unhighlight"><a class="anchor" href="#unhighlight"><code>unhighlight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> unhighlight(): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_unhighlight"><code>Fl_Text_Buffer_unhighlight</code></a> → C++ <code>Fl_Text_Buffer::unhighlight</code> — cfltk: <code>self-&gt;unhighlight()</code></li>
+</ul>
+<h3 id="highlightPosition"><a class="anchor" href="#highlightPosition"><code>highlightPosition</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> highlightPosition: Option[(Int, Int)]</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_highlight_position"><code>Fl_Text_Buffer_highlight_position</code></a> → C++ <code>Fl_Text_Buffer::highlight_position</code> — cfltk: <code>self-&gt;highlight_position(start, end)</code></li>
+</ul>
+<h3 id="highlightText"><a class="anchor" href="#highlightText"><code>highlightText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> highlightText: String</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_highlight_text"><code>Fl_Text_Buffer_highlight_text</code></a> → C++ <code>Fl_Text_Buffer::highlight_text</code> — cfltk: <code>self-&gt;highlight_text()</code></li>
+</ul>
+<h3 id="lineText"><a class="anchor" href="#lineText"><code>lineText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lineText(pos: Int): String</code></pre>
+<p>The line containing <code>pos</code>, without its newline.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_line_text"><code>Fl_Text_Buffer_line_text</code></a> → C++ <code>Fl_Text_Buffer::line_text</code> — cfltk: <code>self-&gt;line_text(pos)</code></li>
+</ul>
+<h3 id="lineStart"><a class="anchor" href="#lineStart"><code>lineStart</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lineStart(pos: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_line_start"><code>Fl_Text_Buffer_line_start</code></a> → C++ <code>Fl_Text_Buffer::line_start</code> — cfltk: <code>self-&gt;line_start(pos)</code></li>
+</ul>
+<h3 id="lineEnd"><a class="anchor" href="#lineEnd"><code>lineEnd</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> lineEnd(pos: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_line_end"><code>Fl_Text_Buffer_line_end</code></a> → C++ <code>Fl_Text_Buffer::line_end</code> — cfltk: <code>self-&gt;line_end(pos)</code></li>
+</ul>
+<h3 id="wordStart"><a class="anchor" href="#wordStart"><code>wordStart</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wordStart(pos: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_word_start"><code>Fl_Text_Buffer_word_start</code></a> → C++ <code>Fl_Text_Buffer::word_start</code> — cfltk: <code>self-&gt;word_start(pos)</code></li>
+</ul>
+<h3 id="wordEnd"><a class="anchor" href="#wordEnd"><code>wordEnd</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wordEnd(pos: Int): Int</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_word_end"><code>Fl_Text_Buffer_word_end</code></a> → C++ <code>Fl_Text_Buffer::word_end</code> — cfltk: <code>self-&gt;word_end(pos)</code></li>
+</ul>
+<h3 id="countLines"><a class="anchor" href="#countLines"><code>countLines</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> countLines(start: Int, end: Int): Int</code></pre>
+<p>Newlines between start and end.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_count_lines"><code>Fl_Text_Buffer_count_lines</code></a> → C++ <code>Fl_Text_Buffer::count_lines</code> — cfltk: <code>self-&gt;count_lines(startPos, endPos)</code></li>
+</ul>
+<h3 id="charAt"><a class="anchor" href="#charAt"><code>charAt</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> charAt(pos: Int): Option[Int]</code></pre>
+<p>The Unicode code point at byte <code>pos</code>, None past the end.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_length"><code>Fl_Text_Buffer_length</code></a> → C++ <code>Fl_Text_Buffer::length</code> — cfltk: <code>self-&gt;length()</code></li>
+<li><a href="../sys/text.html#Fl_Text_Buffer_char_at"><code>Fl_Text_Buffer_char_at</code></a> → C++ <code>Fl_Text_Buffer::char_at</code> — cfltk: <code>self-&gt;char_at(pos)</code></li>
+</ul>
+<h3 id="byteAt"><a class="anchor" href="#byteAt"><code>byteAt</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> byteAt(pos: Int): Byte</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_byte_at"><code>Fl_Text_Buffer_byte_at</code></a> → C++ <code>Fl_Text_Buffer::byte_at</code> — cfltk: <code>(unsigned char)self-&gt;byte_at(pos)</code></li>
+</ul>
+<h3 id="utf8Align"><a class="anchor" href="#utf8Align"><code>utf8Align</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> utf8Align(pos: Int): Int</code></pre>
+<p><code>pos</code> moved back to the start of its UTF-8 character.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_utf8_align"><code>Fl_Text_Buffer_utf8_align</code></a> → C++ <code>Fl_Text_Buffer::utf8_align</code> — cfltk: <code>self-&gt;utf8_align(pos)</code></li>
+</ul>
+<h3 id="isWordSeparator"><a class="anchor" href="#isWordSeparator"><code>isWordSeparator</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isWordSeparator(pos: Int): Boolean</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_is_word_separator"><code>Fl_Text_Buffer_is_word_separator</code></a> → C++ <code>Fl_Text_Buffer::is_word_separator</code> — cfltk: <code>self-&gt;is_word_separator(pos)</code></li>
+</ul>
+<h3 id="searchForward"><a class="anchor" href="#searchForward"><code>searchForward</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> searchForward(start: Int, s: String, matchCase: Boolean = true): Option[Int]</code></pre>
+<p>Position of <code>s</code> at or after <code>start</code>.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_search_forward"><code>Fl_Text_Buffer_search_forward</code></a> → C++ <code>Fl_Text_Buffer::search_forward</code> — cfltk: <code>int ret = self-&gt;search_forward( start_pos, search_string, found_pos, match_case )</code></li>
+</ul>
+<h3 id="searchBackward"><a class="anchor" href="#searchBackward"><code>searchBackward</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> searchBackward(start: Int, s: String, matchCase: Boolean = true): Option[Int]</code></pre>
+<p>Position of <code>s</code> ending at or before <code>start</code>.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_search_backward"><code>Fl_Text_Buffer_search_backward</code></a> → C++ <code>Fl_Text_Buffer::search_backward</code> — cfltk: <code>int ret = self-&gt;search_backward( start_pos, search_string, found_pos, match_case )</code></li>
+</ul>
+<h3 id="findCharForward"><a class="anchor" href="#findCharForward"><code>findCharForward</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> findCharForward(start: Int, codePoint: Int): Option[Int]</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_findchar_forward"><code>Fl_Text_Buffer_findchar_forward</code></a> → C++ <code>Fl_Text_Buffer::findchar_forward</code> — cfltk: <code>int ret = self-&gt;findchar_forward(start_pos, search_char, found_pos)</code></li>
+</ul>
+<h3 id="findCharBackward"><a class="anchor" href="#findCharBackward"><code>findCharBackward</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> findCharBackward(start: Int, codePoint: Int): Option[Int]</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_findchar_backward"><code>Fl_Text_Buffer_findchar_backward</code></a> → C++ <code>Fl_Text_Buffer::findchar_backward</code> — cfltk: <code>int ret = self-&gt;findchar_backward(start_pos, search_char, found_pos)</code></li>
+</ul>
+<h3 id="addModifyCallback"><a class="anchor" href="#addModifyCallback"><code>addModifyCallback</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addModifyCallback(f: (Int, Int, Int, Int, String) =&gt; Unit): TextBuffer.Registration</code></pre>
+<p>Runs <code>f(pos, inserted, deleted, restyled, deletedText)</code> after every
+change. <code>deletedText</code> is &quot;&quot; when FLTK doesn&#x27;t provide it. Returns a
+handle to remove it.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_add_modify_callback"><code>Fl_Text_Buffer_add_modify_callback</code></a> → C++ <code>Fl_Text_Buffer::add_modify_callback</code> — cfltk: <code>self-&gt;add_modify_callback(bufModifiedCB, cbArg)</code></li>
+</ul>
+<h3 id="addPredeleteCallback"><a class="anchor" href="#addPredeleteCallback"><code>addPredeleteCallback</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addPredeleteCallback(f: (Int, Int) =&gt; Unit): TextBuffer.Registration</code></pre>
+<p>Runs <code>f(pos, deleted)</code> before text is deleted.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_add_predelete_callback"><code>Fl_Text_Buffer_add_predelete_callback</code></a> → C++ <code>Fl_Text_Buffer::add_predelete_callback</code> — cfltk: <code>self-&gt;add_predelete_callback(bufPredeleteCB, cbArg)</code></li>
+</ul>
+<h3 id="callModifyCallbacks"><a class="anchor" href="#callModifyCallbacks"><code>callModifyCallbacks</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callModifyCallbacks(): Unit</code></pre>
+<p>Calls all modify callbacks (with the whole text as &quot;inserted&quot;).</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_call_modify_callbacks"><code>Fl_Text_Buffer_call_modify_callbacks</code></a> → C++ <code>Fl_Text_Buffer::call_modify_callbacks</code> — cfltk: <code>self-&gt;call_modify_callbacks()</code></li>
+</ul>
+<h3 id="callPredeleteCallbacks"><a class="anchor" href="#callPredeleteCallbacks"><code>callPredeleteCallbacks</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> callPredeleteCallbacks(): Unit</code></pre>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_call_predelete_callbacks"><code>Fl_Text_Buffer_call_predelete_callbacks</code></a> → C++ <code>Fl_Text_Buffer::call_predelete_callbacks</code> — cfltk: <code>self-&gt;call_predelete_callbacks()</code></li>
+</ul>
+<h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
+<h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> apply(): TextBuffer</code></pre>
+<p>A new, empty buffer that you own (see the class comment).</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_new"><code>Fl_Text_Buffer_new</code></a> → C++ cfltk: <code>new Fl_Text_Buffer</code></li>
+</ul>
+<h3 id="obj-apply"><a class="anchor" href="#obj-apply"><code>apply</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> apply(text: String): TextBuffer</code></pre>
+<p>A new buffer with <code>text</code>.</p>
+<ul>
+<li><a href="../sys/text.html#Fl_Text_Buffer_new"><code>Fl_Text_Buffer_new</code></a> → C++ cfltk: <code>new Fl_Text_Buffer</code> <em>(via <code>apply</code>)</em></li>
+</ul>
+<h3 id="unsafeFromRaw"><a class="anchor" href="#unsafeFromRaw"><code>unsafeFromRaw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> unsafeFromRaw(q: Ptr[Fl_Text_Buffer]): TextBuffer</code></pre>
+<p>Takes ownership of a pointer from <code>fltk.sys</code> (freed by <code>close()</code>).</p>
+<h3 id="liveCallbacks"><a class="anchor" href="#liveCallbacks"><code>liveCallbacks</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> liveCallbacks: Int</code></pre>
+<p>Registered buffer callbacks (for leak checks).</p>
+
+<nav class="pager"><a class="prev" href="Terminal.html" title="Terminal">&larr; Terminal</a><a class="next" href="TextBuffer.Registration.html" title="TextBuffer.Registration">TextBuffer.Registration &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

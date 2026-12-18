@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threads and the event loop - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a class="active" href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="threads-and-the-event-loop"><a class="anchor" href="#threads-and-the-event-loop">Threads and the event loop</a></h1>
+<p>FLTK is single-threaded, macOS lets only the main thread touch the UI, and Scala Native&#x27;s garbage
+collector has to stop every thread to collect. This chapter explains how the library fits these
+together and what that means for your code.</p>
+<h2 id="the-gui-thread"><a class="anchor" href="#the-gui-thread">The GUI thread</a></h2>
+<p>The first thread that uses FLTK becomes the <strong>GUI thread</strong>. That happens when you create the first
+widget or call <a href="api/core/App.html#init"><code>App.init</code></a> or <a href="api/core/App.html#run"><code>App.run</code></a>. On macOS it must be the
+process&#x27;s main thread, which it is when you start from a plain <code>@main</code>.</p>
+<p>Every <code>fltk-core</code> call checks that it runs on the GUI thread and throws <code>NotOnGuiThreadException</code>
+otherwise. <a href="api/core/App.html#isGuiThread"><code>App.isGuiThread</code></a> tells you where you are. The check is cheap, and
+it turns a crash, or a race that shows up once a week, into an exception at the line that caused it.</p>
+<p><code>App.init</code> does four things once: it initialises FLTK, registers the image formats, takes FLTK&#x27;s lock
+(which turns on FLTK&#x27;s thread support), and opens the display
+(<a href="../../modules/fltk-core/src/main/scala/fltk/App.scala">App.scala</a>).</p>
+<h2 id="the-event-loop"><a class="anchor" href="#the-event-loop">The event loop</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Call</th><th>What it does</th></tr></thead>
+<tbody>
+<tr><td><a href="api/core/App.html#run"><code>App.run()</code></a></td><td>Runs the loop until the last window is closed or <code>App.quit()</code> is called.</td></tr>
+<tr><td><a href="api/core/App.html#runUntilQuit"><code>App.runUntilQuit()</code></a></td><td>Runs until <code>App.quit()</code>, even with no window shown.</td></tr>
+<tr><td><a href="api/core/App.html#waitEvent"><code>App.waitEvent()</code></a></td><td>One step, for hand-written loops (fltk-rs&#x27;s <code>app::wait()</code>). False once no window is shown or after <code>quit()</code>.</td></tr>
+<tr><td><a href="api/core/App.html#check"><code>App.check()</code></a></td><td>Handles pending events without waiting.</td></tr>
+<tr><td><a href="api/core/App.html#waitFor"><code>App.waitFor(seconds)</code></a></td><td>Waits up to <code>seconds</code> for an event.</td></tr>
+<tr><td><a href="api/core/App.html#quit"><code>App.quit()</code></a></td><td>Thread-safe. Makes <code>run</code> / <code>runUntilQuit</code> return.</td></tr>
+</tbody></table></div>
+<p>Callbacks, <code>handle</code> and <code>draw</code> hooks, timers and queued tasks all run on the GUI thread, inside the
+loop. While one runs, the UI is frozen, so keep them short and move slow work to another thread.</p>
+<p>A hand-written loop is how fltk-rs programs read messages. From
+<a href="../../examples/upstream/src/main/scala/rs/Messages.scala">Messages.scala</a>:</p>
+<pre><code class="language-scala"><span class="k">val</span> (s, r) = App.channel[Message]()
+sender = s
+<span class="k">val</span> worker = Thread(() =&gt; <span class="k">while</span> true <span class="k">do</span> { App.sleep(1.0); s.send(Message.Increment(2)) })
+worker.setDaemon(true)
+worker.start()
+
+<span class="k">while</span> App.waitEvent() <span class="k">do</span>
+  r.recv() <span class="k">match</span>
+    <span class="k">case</span> Some(Message.Increment(step)) =&gt; v += step; frame.label = v.toString
+    <span class="k">case</span> _                             =&gt; ()</code></pre>
+<h2 id="talking-to-the-gui-from-other-threads"><a class="anchor" href="#talking-to-the-gui-from-other-threads">Talking to the GUI from other threads</a></h2>
+<p>Three thread-safe tools, all built on one queue per purpose and a single pending <code>Fl::awake()</code> wake-up:</p>
+<ul>
+<li><a href="api/core/App.html#execute"><code>App.execute(task)</code></a> runs a <code>Runnable</code> on the GUI thread soon.
+<a href="api/core/AppExtras.html#awakeCallback"><code>App.awakeCallback</code></a> is the same thing under fltk-rs&#x27;s name.
+<a href="api/core/App.html#executionContext"><code>App.executionContext</code></a> wraps it as an <code>ExecutionContext</code>, which is what
+the effect layer uses.</li>
+<li><a href="api/core/Channel.html"><code>Channel</code></a> (<code>App.channel[T]()</code>) is fltk-rs&#x27;s <code>app::channel</code>: <code>send</code> from any thread,
+<code>recv</code> / <code>recvAll</code> on the GUI thread. Each channel has its own unbounded queue, so messages are never
+lost or mixed between channels. <code>w.emit(sender, msg)</code> makes a widget&#x27;s callback send <code>msg</code>.</li>
+<li><a href="api/core/App.html#awake"><code>App.awake()</code></a> only wakes the loop.</li>
+</ul>
+<p>A worker handing each update to the GUI thread, from
+<a href="../../examples/upstream/src/main/scala/zfltk/ThreadAwake.scala">ThreadAwake.scala</a>:</p>
+<pre><code class="language-scala"><span class="k">while</span> true <span class="k">do</span>
+  Thread.sleep(10)
+  <span class="k">val</span> n = count
+  App.awakeCallback {
+    box.label = s<span class="s">&quot;Hello!\n$n&quot;</span>
+    <span class="c">// ...</span>
+  }
+  count += 1</code></pre>
+<p>FLTK&#x27;s own <code>Fl::awake(cb, data)</code> ring holds 1024 entries and drops the rest, and FLTK&#x27;s
+<code>Fl::thread_msg</code> holds one value. The library uses neither for data: it keeps its own queues and only
+asks FLTK to wake up, at most once while a wake-up is pending
+(<a href="findings.html#13-the-awake-ring-holds-1024-entries-extra-awakes-are-dropped-fltk-behaviour">Findings 1.3</a>,
+<a href="examples.html#regress-awake-burst"><code>regress/awake_burst</code></a>: 10k posts from 8 threads, none lost).</p>
+<p>Throughput is about 10k messages a second, which is plenty for UI updates. Don&#x27;t stream bulk data
+through a channel (<a href="findings.html#19-channel--awake-throughput-measurement">Findings 1.9</a>).</p>
+<h2 id="timers-and-idle-callbacks"><a class="anchor" href="#timers-and-idle-callbacks">Timers and idle callbacks</a></h2>
+<p>All of these run on the GUI thread:</p>
+<ul>
+<li><a href="api/core/App.html#addTimeout"><code>App.addTimeout(seconds)(f)</code></a> runs <code>f</code> once. It returns a
+<a href="api/core/Timeout.html"><code>Timeout</code></a> you can <code>cancel()</code>, <code>restart(seconds)</code>, or <code>repeat(seconds)</code> from inside <code>f</code>
+(drift-free).</li>
+<li><a href="api/core/App.html#repeat"><code>App.repeat(seconds)(f)</code></a> runs <code>f</code> until you cancel it.</li>
+<li><a href="api/core/AppExtras.html#addIdle"><code>App.addIdle</code></a> runs whenever the loop has nothing else to do. While one is
+installed the loop never sleeps, so remove it when it has nothing to do.</li>
+<li><a href="api/core/AppExtras.html#addCheck"><code>App.addCheck</code></a> runs before the loop waits.</li>
+</ul>
+<p>Each timer carries its own id as its FLTK data, so cancelling one never cancels another
+(<a href="findings.html#14-flremove_timeoutcb-null-removes-every-timeout-using-cb-fltk-behaviour">Findings 1.4</a>).</p>
+<h2 id="nested-event-loops"><a class="anchor" href="#nested-event-loops">Nested event loops</a></h2>
+<p>Modal dialogs (<a href="api/core/Dialog.html"><code>Dialog</code></a>), file and color choosers, popup menus and drag and drop run an
+event loop <em>inside</em> the call that started them. Work queued with <code>App.execute</code> keeps running inside
+those nested loops: the library drains its queue from an FLTK &quot;check&quot; callback too, not only from its
+own loop. <code>examples/stress</code> phase 3 tests this.</p>
+<p>Two consequences:</p>
+<ul>
+<li>A callback that opens a dialog can see other callbacks, timers and queued tasks run before the dialog
+returns. Event data such as <code>App.eventX</code> reflects the latest event, not the one your callback
+started with. Copy it first, with <a href="api/core/App.html#eventInfo"><code>App.eventInfo()</code></a>; the effect layer does
+this for you.</li>
+<li>A widget deleted earlier in the same callback is really deleted by the nested loop
+(<a href="concepts-ownership.html#deleting-widgets">Ownership and deletion</a>).</li>
+</ul>
+<h2 id="fltks-lock-and-the-garbage-collector"><a class="anchor" href="#fltks-lock-and-the-garbage-collector">FLTK&#x27;s lock and the garbage collector</a></h2>
+<p>This part matters only if you call <code>fltk.sys</code> from threads other than the GUI thread.</p>
+<p>FLTK has a global recursive lock. <code>App.init</code> takes it once on the GUI thread, and <code>Fl::wait</code> releases
+it while the loop sleeps. cfltk takes it again inside almost every function (1376 <code>LOCK(...)</code> sites).</p>
+<p><strong>Rule 1: lock once.</strong> Never call <code>fl.Fl_lock()</code> on the GUI thread after <code>App.init</code>. The lock is
+recursive, but <code>Fl::wait</code> releases it only once, so a second hold is never released while the GUI
+sleeps, and workers waiting for it hang forever
+(<a href="findings.html#12-never-call-fllock-twice-on-the-gui-thread-fltk-behaviour-high">Findings 1.2</a>).</p>
+<p><strong>Rule 2: <code>Fl_lock</code> must not stall the GC.</strong> Scala Native stops every thread before collecting. A
+worker blocked in C waiting for the lock can&#x27;t reach a safepoint. If the GUI thread, which holds the
+lock, then needs a collection, the process deadlocks. So <code>fltk-sys</code> declares the functions that can
+block <code>@blocking</code>: <code>Fl_lock</code>, <code>Fl_mutex_lock</code>, <code>Fl_run</code>, <code>Fl_wait</code>, <code>Fl_wait_for</code>, <code>Fl_dnd</code>, the modal
+dialogs and choosers (<code>Fl_message</code>, <code>Fl_choice</code>, <code>Fl_input</code>, <code>Fl_file_chooser</code>, <code>Fl_color_chooser</code>,
+<code>Fl_Native_File_Chooser_show</code>...), menu popups, <code>Fl_show_colormap</code>, the windows&#x27; <code>wait_for_expose</code>
+and <code>Fl_Printer_begin_job</code>. Scala Native then treats a
+thread inside them as being in native code, and the GC doesn&#x27;t wait for it
+(<a href="findings.html#11-fl_lock-must-be-blocking-for-any-gc-that-stops-the-world-binding-pitfall-high">Findings 1.1</a>).</p>
+<p>On a worker, take the lock explicitly around raw FLTK calls, as cfltk&#x27;s own C example does. From
+<a href="../../examples/upstream/src/main/scala/cfltk/CThreads.scala">CThreads.scala</a>:</p>
+<pre><code class="language-scala"><span class="k">for</span> i &lt;- 0 until 1000 <span class="k">do</span>
+  Thread.sleep(10)
+  fl.Fl_lock()
+  Zone(frame.Fl_Box_set_label(bx, toCString(s<span class="s">&quot;Hello $i&quot;</span>)))
+  CThreads.written = i + 1
+  fl.Fl_awake()
+  fl.Fl_unlock()</code></pre>
+<p>cfltk&#x27;s internal <code>LOCK</code> calls are not <code>@blocking</code>. With the lock already held by the worker, they
+don&#x27;t wait, because the lock is recursive. That&#x27;s why taking it explicitly first matters.</p>
+<p>With <code>fltk-core</code> you never need any of this: other threads use <code>App.execute</code> or a <code>Channel</code>, and those
+don&#x27;t need FLTK&#x27;s lock.</p>
+<h2 id="quitting"><a class="anchor" href="#quitting">Quitting</a></h2>
+<p><a href="api/core/App.html#quit"><code>App.quit()</code></a> can be called from any thread. It sets a flag and wakes the loop, and
+<code>run()</code> returns on the GUI thread. Hiding windows from a worker would be a race, and on macOS it is
+illegal (<a href="examples.html#regress-quit-from-thread"><code>regress/quit_from_thread</code></a>).</p>
+<p>On macOS, a timer that hides the last window used to leave <code>run()</code> asleep forever, because a window
+going away is not an event. <code>hide()</code> and <code>delete()</code> now wake the loop when no window is left
+(<a href="findings.html#110-on-macos-hiding-the-last-window-from-a-timer-leaves-flwait-asleep-fltk-behaviour-macos">Findings 1.10</a>).</p>
+<h2 id="errors"><a class="anchor" href="#errors">Errors</a></h2>
+<p>An exception thrown from a callback, hook, timer or queued task can&#x27;t propagate into C. It goes to
+<a href="api/core/App.html#onError"><code>App.onError</code></a>, which prints the stack trace by default, and
+<a href="api/core/App.html#errorCount"><code>App.errorCount</code></a> counts it. A fatal error (not <code>NonFatal</code>) aborts the process.</p>
+<h2 id="in-the-fp-layer"><a class="anchor" href="#in-the-fp-layer">In the fp layer</a></h2>
+<p><code>fltk-effect</code> runs FLTK&#x27;s loop on the main thread and your program on cats-effect&#x27;s threads.
+<code>gui.exec(thunk)</code> is <code>IO(thunk).evalOn(App.executionContext)</code>: it runs the thunk on the GUI thread
+and returns the result to your fiber. See <a href="concepts-fp-rules.html">Rules of the fp layer</a>.</p>
+
+<nav class="pager"><a class="prev" href="concepts-ownership.html" title="Ownership and deletion">&larr; Ownership and deletion</a><a class="next" href="concepts-strings-memory.html" title="Strings and C memory">Strings and C memory &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

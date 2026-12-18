@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Draft upstream reports - scala-native-fltk</title>
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a class="active" href="upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="draft-upstream-reports-not-filed"><a class="anchor" href="#draft-upstream-reports-not-filed">Draft upstream reports (NOT filed)</a></h1>
+<p><em>Rendered from <a href="upstream-reports.html"><code>docs/upstream-reports.md</code></a> in the repository.</em></p>
+<p>These are drafts for a human to review, re-check against the current upstream <code>main</code>, and file if
+they still apply. AI agents found and wrote them, and they were verified only against the pinned
+commits in <a href="findings.html">FINDINGS.md</a>. Before filing anything, search the tracker for duplicates.</p>
+<p>Suggested order: cfltk first (it is the shared base), then fltk-rs, whose issues are mostly
+inherited.</p>
+<hr>
+<h2 id="cfltk-httpsgithubcommoalyousefcfltk-against-1524-f14494e8"><a class="anchor" href="#cfltk-httpsgithubcommoalyousefcfltk-against-1524-f14494e8">cfltk (https://github.com/MoAlyousef/cfltk), against 1.5.24 <code>f14494e8</code></a></h2>
+<h3 id="1-fl_menu__set_mode-calls-the-getter"><a class="anchor" href="#1-fl_menu__set_mode-calls-the-getter">1. <code>Fl_Menu_*_set_mode</code> calls the getter</a></h3>
+<p><code>src/cfl_menu.cpp:104-106</code></p>
+<pre><code class="language-cpp"><span class="k">void</span> widget##_set_mode(widget *self, <span class="k">int</span> i, <span class="k">int</span> fl) {
+    LOCK(self-&gt;mode(fl));          <span class="c">// calls int mode(int i) const</span>
+}</code></pre>
+<p>Expected: <code>self-&gt;mode(i, fl)</code>. Today the call does nothing, and it can read out of bounds when <code>fl</code>
+is larger than the menu size.</p>
+<h3 id="2-fl_choice-crashes-when-button-2-is-null"><a class="anchor" href="#2-fl_choice-crashes-when-button-2-is-null">2. <code>Fl_choice*</code> crashes when button 2 is NULL</a></h3>
+<p><code>src/cfl_dialog.cpp:135,148,156</code>: <code>strlen(b2)</code> is called without a null check. NULL is the natural way
+to say &quot;no third button&quot; in C, so either guard it (<code>if (!b2 || !*b2) b2 = nullptr;</code>) or document that
+callers must pass <code>&quot;&quot;</code>.</p>
+<h3 id="3-fl_draw5-dereferences-img-unconditionally"><a class="anchor" href="#3-fl_draw5-dereferences-img-unconditionally">3. <code>Fl_draw5</code> dereferences <code>img</code> unconditionally</a></h3>
+<p><code>src/cfl_draw.cpp:556-566</code>: <code>(Fl_Image *)*img</code>, where the parameter is <code>void **img</code>. Passing NULL, the
+natural &quot;no image&quot;, crashes. Suggest <code>img ? (Fl_Image *)*img : nullptr</code>, or a <code>void *img</code> parameter.</p>
+<h3 id="4-fl_surface_device_pop_current-always-returns-null"><a class="anchor" href="#4-fl_surface_device_pop_current-always-returns-null">4. <code>Fl_Surface_Device_pop_current</code> always returns NULL</a></h3>
+<p><code>src/cfl_surface.cpp:28-31</code>: the result of <code>pop_current()</code> is discarded:
+<code>LOCK(ret = Fl_Surface_Device::pop_current())</code>.</p>
+<h3 id="5-fl_svg_file_surface_new-doesnt-check-fopen"><a class="anchor" href="#5-fl_svg_file_surface_new-doesnt-check-fopen">5. <code>Fl_SVG_File_Surface_new</code> doesn&#x27;t check <code>fopen</code></a></h3>
+<p><code>src/cfl_surface.cpp:91</code>: an unwritable path gives a surface holding a NULL <code>FILE*</code>. Suggest
+returning NULL.</p>
+<h3 id="6-fl_tree_close-ignores-docallback"><a class="anchor" href="#6-fl_tree_close-ignores-docallback">6. <code>Fl_Tree_close</code> ignores <code>docallback</code></a></h3>
+<p><code>src/cfl_tree.cpp:199-201</code>: <code>self-&gt;close(path, 1)</code> should be <code>self-&gt;close(path, docallback)</code>.</p>
+<h3 id="7-fl_tree_item_pathname-no-terminator-buffer-length-ignored"><a class="anchor" href="#7-fl_tree_item_pathname-no-terminator-buffer-length-ignored">7. <code>Fl_Tree_item_pathname</code>: no terminator, buffer length ignored</a></h3>
+<p><code>src/cfl_tree.cpp:609-619</code>: <code>strncpy(pathname, temp, strlen(temp))</code> copies no terminator and ignores
+<code>pathnamelen</code>. Suggest <code>snprintf(pathname, pathnamelen, &quot;%s&quot;, temp)</code>, or passing <code>pathname</code>/<code>pathnamelen</code>
+straight to <code>item_pathname</code>.</p>
+<h3 id="8-fl_tree_item_label-crashes-on-unlabeled-items-allocator-mismatch"><a class="anchor" href="#8-fl_tree_item_label-crashes-on-unlabeled-items-allocator-mismatch">8. <code>Fl_Tree_Item_label</code> crashes on unlabeled items; allocator mismatch</a></h3>
+<p><code>src/cfl_tree.cpp:710-715</code>: <code>strlen(label)</code> with no null check, and the returned buffer comes from
+<code>new[]</code> while the other string getters in the API use <code>malloc</code> (freed with <code>Fl_free_str</code>). Suggest
+<code>strdup</code> and a null return.</p>
+<h3 id="9-fl_capture_window_part-returns-row-pointers-and-leaks-the-image"><a class="anchor" href="#9-fl_capture_window_part-returns-row-pointers-and-leaks-the-image">9. <code>Fl_capture_window_part</code> returns row pointers and leaks the image</a></h3>
+<p><code>src/cfl_draw.cpp:623-629</code>: the <code>Fl_RGB_Image*</code> from <code>fl_capture_window</code> is never freed, and
+<code>tmp-&gt;data()</code> is a <code>const char* const*</code> array of row pointers, not the pixel buffer. Suggest returning a
+copied pixel buffer (with its size), or the image.</p>
+<h3 id="10-fl_jpeg_image_from-has-no-length-parameter"><a class="anchor" href="#10-fl_jpeg_image_from-has-no-length-parameter">10. <code>Fl_JPEG_Image_from</code> has no length parameter</a></h3>
+<p><code>src/cfl_image.cpp:225</code>: <code>new Fl_JPEG_Image(nullptr, data)</code>. A truncated or malicious buffer is read
+past its end. FLTK 1.4 has <code>Fl_JPEG_Image(const char *name, const unsigned char *data, int maxsize)</code>.
+Suggest adding a length parameter.</p>
+<h3 id="11-fl_tiled_image_new-leaks-its-copy"><a class="anchor" href="#11-fl_tiled_image_new-leaks-its-copy">11. <code>Fl_Tiled_Image_new</code> leaks its copy</a></h3>
+<p><code>src/cfl_image.cpp:135-137</code>: <code>new Fl_Tiled_Image(i-&gt;copy(), w, h)</code>. The tiled image is built with
+<code>alloc_image_ = 0</code>, so the copy is never freed.</p>
+<h3 id="12-fl_rgb_image_from_pixmap-dereferences-before-its-null-check"><a class="anchor" href="#12-fl_rgb_image_from_pixmap-dereferences-before-its-null-check">12. <code>Fl_RGB_Image_from_pixmap</code> dereferences before its null check</a></h3>
+<p><code>src/cfl_image.cpp:175-177</code>: it calls <code>pxm-&gt;data_w()</code> before <code>if (pxm &amp;&amp; ...)</code>.</p>
+<h3 id="13-fl_shared_image_from_rgbrgb-0-leaks"><a class="anchor" href="#13-fl_shared_image_from_rgbrgb-0-leaks">13. <code>Fl_Shared_Image_from_rgb(rgb, 0)</code> leaks</a></h3>
+<p><code>src/cfl_image.cpp:368-370</code>: it always passes <code>rgb-&gt;copy()</code>. With <code>own_it = 0</code>, nothing owns the copy.</p>
+<h3 id="14-fl_ico_image_icondirentry-size"><a class="anchor" href="#14-fl_ico_image_icondirentry-size">14. <code>Fl_ICO_Image_icondirentry</code> size</a></h3>
+<p><code>src/cfl_image.cpp:387-388</code>: <code>*size = idcount()</code> is an entry count, not a byte size.</p>
+<h3 id="15-fl_rgb_image_new-with-a-negative-ld"><a class="anchor" href="#15-fl_rgb_image_new-with-a-negative-ld">15. <code>Fl_RGB_Image_new</code> with a negative <code>ld</code></a></h3>
+<p><code>src/cfl_image.cpp:143-151</code>: <code>abs(ld)</code> sizes the buffer, but the copy treats the data as top-down.
+FLTK&#x27;s own negative-<code>ld</code> convention (bottom-up rows) is lost.</p>
+<h3 id="16-_set_highlight_data-leaks-a-style-table-per-call"><a class="anchor" href="#16-_set_highlight_data-leaks-a-style-table-per-call">16. <code>*_set_highlight_data</code> leaks a style table per call</a></h3>
+<p><code>src/cfl_text.cpp:98-107</code>: a new <code>Style_Table_Entry[sz]</code> on every call, and the previous table is never
+freed (<code>Fl_Text_Display</code> doesn&#x27;t own it). Suggest keeping the table per widget and freeing it on the
+next call and on deletion.</p>
+<h3 id="17-window-set_icon-casts-any-image-to-fl_rgb_image"><a class="anchor" href="#17-window-set_icon-casts-any-image-to-fl_rgb_image">17. Window <code>set_icon</code> casts any image to <code>Fl_RGB_Image*</code></a></h3>
+<p><code>src/cfl_window.cpp:131-133</code>. Suggest converting with <code>Fl_RGB_Image(const Fl_Pixmap*)</code> or a
+<code>copy()</code>-to-RGB path, or documenting that only RGB images are accepted. The <code>icon()</code> getter
+(lines 134-136) returns FLTK&#x27;s legacy platform icon data, not an <code>Fl_Image*</code>.</p>
+<h3 id="18-synthetic-event-28"><a class="anchor" href="#18-synthetic-event-28">18. Synthetic event 28</a></h3>
+<p><code>include/cfltk/cfl_widget.hpp:61</code>: <code>Fl::handle(28, top_window())</code>. Not a bug, but undocumented, and it
+crashed at least zfltk (enum conversion). A named constant in <code>cfl_enums.h</code> would help bindings.</p>
+<h3 id="19-fl_menu_item_new-arrays-cant-grow"><a class="anchor" href="#19-fl_menu_item_new-arrays-cant-grow">19. <code>Fl_Menu_Item_new</code> arrays can&#x27;t grow</a></h3>
+<p><code>src/cfl_menu.cpp:201-209</code> allocates exactly <code>sz + 1</code> items, while <code>Fl_Menu_Item_add</code>/<code>insert</code>
+(<code>:451</code>, <code>:462</code>) assume FLTK&#x27;s growable array. Document it, or allocate through <code>Fl_Menu_Item::add</code>&#x27;s
+expectations.</p>
+<hr>
+<h2 id="fltk-rs-httpsgithubcomfltk-rsfltk-rs-against-1524-fbc13b49"><a class="anchor" href="#fltk-rs-httpsgithubcomfltk-rsfltk-rs-against-1524-fbc13b49">fltk-rs (https://github.com/fltk-rs/fltk-rs), against 1.5.24 <code>fbc13b49</code></a></h2>
+<h3 id="a-xbmimageload-always-fails"><a class="anchor" href="#a-xbmimageload-always-fails">A. <code>XbmImage::load</code> always fails</a></h3>
+<p><code>fltk/src/image.rs:720</code>: <code>if Fl_XBM_Image_fail(image_ptr) &lt; 0</code>. FLTK&#x27;s <code>Fl_Image::fail()</code> returns
+<code>ERR_NO_IMAGE</code> whenever depth is 0 (<code>src/Fl_Image.cxx:203-210</code>), and bitmaps always have depth 0. Check
+<code>w() &gt; 0 &amp;&amp; h() &gt; 0</code> instead. <code>TiledImage</code> has the same problem if <code>fail()</code> is used on it.</p>
+<h3 id="b-textbufferremove_modify_callback-cant-remove-anything"><a class="anchor" href="#b-textbufferremove_modify_callback-cant-remove-anything">B. <code>TextBuffer::remove_modify_callback</code> can&#x27;t remove anything</a></h3>
+<p><code>fltk/src/text.rs:658-667</code>: it boxes a new closure and passes its pointer as <code>data</code>. FLTK matches
+on <code>(cb, data)</code>, so it never matches the registered one, and the new box leaks. The same applies to
+<code>remove_modify_callback2</code>. Suggest returning a handle from <code>add_modify_callback</code>.</p>
+<h3 id="c-menuextset_mode-does-nothing"><a class="anchor" href="#c-menuextset_mode-does-nothing">C. <code>MenuExt::set_mode</code> does nothing</a></h3>
+<p>Inherited from cfltk #1 above.</p>
+<h3 id="d-pointer-keeping-setters-leak-by-design"><a class="anchor" href="#d-pointer-keeping-setters-leak-by-design">D. Pointer-keeping setters leak by design</a></h3>
+<p><code>Browser::set_column_widths</code>, <code>FileBrowser::set_filter</code>, and <code>SimpleTerminal</code> <code>text()</code> (whose
+result is not freed). These are probably known trade-offs, but worth documenting.</p>
+<hr>
+<h2 id="fltk-httpsgithubcomfltkfltk"><a class="anchor" href="#fltk-httpsgithubcomfltkfltk">FLTK (https://github.com/fltk/fltk)</a></h2>
+<p>Nothing here is clearly a bug. Possible documentation improvements:</p>
+<ul>
+<li><code>Fl::remove_timeout(cb, NULL)</code> removes <em>every</em> timeout with <code>cb</code>. This is documented, but language
+bindings regularly trip on it (pyFltk, MoonFLTK).</li>
+<li>Calling <code>Fl::lock()</code> more than once on the main thread starves workers, because <code>Fl::wait</code> releases
+the lock only once. Worth a sentence in the &quot;Advanced: Multithreading&quot; chapter.</li>
+<li><code>fl_read_image</code> with <code>alpha != 0</code> on macOS image surfaces returns the surface&#x27;s own alpha (0)
+instead of the requested value. <em>This needs a minimal C++ reproduction before reporting</em>: it was only
+observed through cfltk.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="journal.html" title="Journal">&larr; Journal</a><a class="next" href="other-bindings.html" title="Other FLTK bindings">Other FLTK bindings &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

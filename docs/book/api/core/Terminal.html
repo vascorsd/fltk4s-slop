@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terminal - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Terminal.html">Terminal</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="terminal"><a class="anchor" href="#terminal"><code>Terminal</code></a></h1>
+<p><strong>widget class</strong> <code>fltk.Terminal</code> · FLTK C++ class <code>Fl_Terminal</code> · cfltk <code>Fl_Terminal_*</code> in <code>fltk.sys.term</code> (from <code>cfltk/cfl_term.h</code>) · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/widgets.scala"><code>widgets.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Terminal <span class="k">private</span>[fltk] (r: Raw, created: Boolean) <span class="k">extends</span> Widget(r, fltk.ops.Fl_Terminal, created), GroupExt, TerminalMethods</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> Terminal <span class="k">extends</span> WidgetCompanion[Terminal](fltk.ops.Fl_Terminal, <span class="k">new</span> Terminal(_, true))</code></pre>
+<p>FLTK&#x27;s <code>Fl_Terminal</code>.</p>
+<h2 id="constructors"><a class="anchor" href="#constructors">Constructors</a></h2>
+<p>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <code>Terminal(x, y, w, h, label = &quot;&quot;)</code> and <code>Terminal()</code> (all zero; size it later or put it in a layout). The new widget is added to the current group.</p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.new"><code>Fl_Terminal_new</code></a> → C++ <code>new Fl_Terminal</code> — cfltk: <code>new T_Derived(x, y, width, height, title)</code></li>
+</ul>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="ansi"><a class="anchor" href="#ansi"><code>ansi</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> ansi: Boolean</code></pre>
+<p>Interprets ANSI escape sequences (default on).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_ansi"><code>Fl_Terminal_ansi</code></a> → C++ <code>Fl_Terminal::ansi</code> — cfltk: <code>self-&gt;ansi()</code></li>
+</ul>
+<h3 id="ansi_-eq"><a class="anchor" href="#ansi_-eq"><code>ansi_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> ansi_=(on: Boolean): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_ansi"><code>Fl_Terminal_set_ansi</code></a> → C++ <code>Fl_Terminal::ansi</code> — cfltk: <code>self-&gt;ansi(boolean)</code></li>
+</ul>
+<h3 id="append"><a class="anchor" href="#append"><code>append</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> append(s: String): Unit</code></pre>
+<p>Appends UTF-8 text at the cursor (escape sequences handled if <code>ansi</code>).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_append"><code>Fl_Terminal_append</code></a> → C++ <code>Fl_Terminal::append</code> — cfltk: <code>self-&gt;append(txt)</code></li>
+</ul>
+<h3 id="appendU8"><a class="anchor" href="#appendU8"><code>appendU8</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> appendU8(s: Array[Byte]): Unit</code></pre>
+<p>Appends raw bytes (UTF-8, possibly split mid-character).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_append_u8"><code>Fl_Terminal_append_u8</code></a> → C++ <code>Fl_Terminal::append</code> — cfltk: <code>self-&gt;append(txt, len)</code></li>
+</ul>
+<h3 id="appendAscii"><a class="anchor" href="#appendAscii"><code>appendAscii</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> appendAscii(s: String): Unit</code></pre>
+<p>Appends ASCII only (other bytes are dropped or shown as unknown).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_append_ascii"><code>Fl_Terminal_append_ascii</code></a> → C++ <code>Fl_Terminal::append_ascii</code> — cfltk: <code>self-&gt;append_ascii(txt)</code></li>
+</ul>
+<h3 id="appendUtf8"><a class="anchor" href="#appendUtf8"><code>appendUtf8</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> appendUtf8(s: String): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_append_utf8"><code>Fl_Terminal_append_utf8</code></a> → C++ <code>Fl_Terminal::append_utf8</code> — cfltk: <code>self-&gt;append_utf8(txt)</code></li>
+</ul>
+<h3 id="appendUtf8U8"><a class="anchor" href="#appendUtf8U8"><code>appendUtf8U8</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> appendUtf8U8(s: Array[Byte]): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_append_utf8_u8"><code>Fl_Terminal_append_utf8_u8</code></a> → C++ <code>Fl_Terminal::append_utf8</code> — cfltk: <code>self-&gt;append_utf8(txt, len)</code></li>
+</ul>
+<h3 id="printChar"><a class="anchor" href="#printChar"><code>printChar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> printChar(c: Char): Unit</code></pre>
+<p>Prints an ASCII char at the cursor and advances it (no redraw).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_print_char"><code>Fl_Terminal_print_char</code></a> → C++ <code>Fl_Terminal::print_char</code> — cfltk: <code>self-&gt;print_char(c)</code></li>
+</ul>
+<h3 id="printCharUtf8"><a class="anchor" href="#printCharUtf8"><code>printCharUtf8</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> printCharUtf8(c: Int): Unit</code></pre>
+<p>Prints one character (any Unicode) at the cursor (no redraw).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_print_char_utf8"><code>Fl_Terminal_print_char_utf8</code></a> → C++ <code>Fl_Terminal::print_char</code> — cfltk: <code>self-&gt;print_char(txt, len)</code></li>
+</ul>
+<h3 id="plotChar"><a class="anchor" href="#plotChar"><code>plotChar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> plotChar(c: Char, row: Int, col: Int): Unit</code></pre>
+<p>Puts a printable ASCII char at display (row, col); no range checks in FLTK, so checked here.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_plot_char"><code>Fl_Terminal_plot_char</code></a> → C++ <code>Fl_Terminal::plot_char</code> — cfltk: <code>self-&gt;plot_char(c, row, col)</code></li>
+</ul>
+<h3 id="plotCharUtf8"><a class="anchor" href="#plotCharUtf8"><code>plotCharUtf8</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> plotCharUtf8(c: Int, row: Int, col: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_plot_char_utf8"><code>Fl_Terminal_plot_char_utf8</code></a> → C++ <code>Fl_Terminal::plot_char</code> — cfltk: <code>self-&gt;plot_char(txt, len, drow, dcol)</code></li>
+</ul>
+<h3 id="outputTranslate"><a class="anchor" href="#outputTranslate"><code>outputTranslate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> outputTranslate: OutFlags</code></pre>
+<p>Translation of CR/LF on output (default LF_TO_CRLF).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_output_translate"><code>Fl_Terminal_output_translate</code></a> → C++ <code>Fl_Terminal::output_translate</code> — cfltk: <code>self-&gt;output_translate()</code></li>
+</ul>
+<h3 id="outputTranslate_-eq"><a class="anchor" href="#outputTranslate_-eq"><code>outputTranslate_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> outputTranslate_=(f: OutFlags): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_output_translate"><code>Fl_Terminal_set_output_translate</code></a> → C++ <code>Fl_Terminal::output_translate</code> — cfltk: <code>self-&gt;output_translate((Fl_Terminal::OutFlags) set)</code></li>
+</ul>
+<h3 id="showUnknown"><a class="anchor" href="#showUnknown"><code>showUnknown</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showUnknown: Boolean</code></pre>
+<p>Show unknown/invalid characters as &#x27;¿&#x27;.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_show_unknown"><code>Fl_Terminal_show_unknown</code></a> → C++ <code>Fl_Terminal::show_unknown</code> — cfltk: <code>self-&gt;show_unknown()</code></li>
+</ul>
+<h3 id="showUnknown_-eq"><a class="anchor" href="#showUnknown_-eq"><code>showUnknown_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> showUnknown_=(on: Boolean): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_show_unknown"><code>Fl_Terminal_set_show_unknown</code></a> → C++ <code>Fl_Terminal::show_unknown</code> — cfltk: <code>self-&gt;show_unknown(boolean)</code></li>
+</ul>
+<h3 id="text"><a class="anchor" href="#text"><code>text</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> text(linesBelowCursor: Boolean = false): String</code></pre>
+<p>The text: up to the cursor&#x27;s line, or the whole screen if <code>linesBelowCursor</code>.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_text"><code>Fl_Terminal_text</code></a> → C++ <code>Fl_Terminal::text</code> — cfltk: <code>self-&gt;text(lines_below_cursor)</code></li>
+</ul>
+<h3 id="selectionText"><a class="anchor" href="#selectionText"><code>selectionText</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionText: String</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_selection_text"><code>Fl_Terminal_selection_text</code></a> → C++ <code>Fl_Terminal::selection_text</code> — cfltk: <code>self-&gt;selection_text()</code></li>
+</ul>
+<h3 id="selectionTextLen"><a class="anchor" href="#selectionTextLen"><code>selectionTextLen</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionTextLen: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_selection_text_len"><code>Fl_Terminal_selection_text_len</code></a> → C++ <code>Fl_Terminal::selection_text_len</code> — cfltk: <code>self-&gt;selection_text_len()</code></li>
+</ul>
+<h3 id="selection"><a class="anchor" href="#selection"><code>selection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selection: Option[(Int, Int, Int, Int)]</code></pre>
+<p>(srow, scol, erow, ecol) of the mouse selection, if any.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_get_selection"><code>Fl_Terminal_get_selection</code></a> → C++ <code>Fl_Terminal::get_selection</code> — cfltk: <code>((Fl_Terminal_Derived *)self)-&gt;get_selection(results[0], results[1], results[2], results[3])</code></li>
+</ul>
+<h3 id="isSelection"><a class="anchor" href="#isSelection"><code>isSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isSelection: Boolean</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_is_selection"><code>Fl_Terminal_is_selection</code></a> → C++ <code>Fl_Terminal::is_selection</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;is_selection()</code></li>
+</ul>
+<h3 id="isInsideSelection"><a class="anchor" href="#isInsideSelection"><code>isInsideSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isInsideSelection(row: Int, col: Int): Boolean</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_is_inside_selection"><code>Fl_Terminal_is_inside_selection</code></a> → C++ <code>Fl_Terminal::is_inside_selection</code> — cfltk: <code>((Fl_Terminal_Derived *)self)-&gt;is_inside_selection(row, col)</code></li>
+</ul>
+<h3 id="clearMouseSelection"><a class="anchor" href="#clearMouseSelection"><code>clearMouseSelection</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearMouseSelection(): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_mouse_selection"><code>Fl_Terminal_clear_mouse_selection</code></a> → C++ <code>Fl_Terminal::clear_mouse_selection</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;clear_mouse_selection()</code></li>
+</ul>
+<h3 id="clearToColor"><a class="anchor" href="#clearToColor"><code>clearToColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearToColor(c: Color): Unit</code></pre>
+<p>Clears the screen to <code>c</code> and homes the cursor.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_to_color"><code>Fl_Terminal_clear_to_color</code></a> → C++ <code>Fl_Terminal::clear</code> — cfltk: <code>self-&gt;clear((Fl_Color)set)</code></li>
+</ul>
+<h3 id="clearScreen"><a class="anchor" href="#clearScreen"><code>clearScreen</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearScreen(scrollToHist: Boolean): Unit</code></pre>
+<p>Clears the screen (into the history if <code>scrollToHist</code>); the cursor stays.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_screen"><code>Fl_Terminal_clear_screen</code></a> → C++ <code>Fl_Terminal::clear_screen</code> — cfltk: <code>self-&gt;clear_screen(boolean)</code></li>
+</ul>
+<h3 id="clearScreenHome"><a class="anchor" href="#clearScreenHome"><code>clearScreenHome</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearScreenHome(scrollToHist: Boolean): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_screen_home"><code>Fl_Terminal_clear_screen_home</code></a> → C++ <code>Fl_Terminal::clear_screen_home</code> — cfltk: <code>self-&gt;clear_screen_home(boolean)</code></li>
+</ul>
+<h3 id="clearHistory"><a class="anchor" href="#clearHistory"><code>clearHistory</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearHistory(): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_history"><code>Fl_Terminal_clear_history</code></a> → C++ <code>Fl_Terminal::clear_history</code> — cfltk: <code>self-&gt;clear_history()</code></li>
+</ul>
+<h3 id="clearEod"><a class="anchor" href="#clearEod"><code>clearEod</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearEod(): Unit</code></pre>
+<p>Clears to the end of the display / line, the current line, display row <code>row</code>, to the start of display / line.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_eod"><code>Fl_Terminal_clear_eod</code></a> → C++ <code>Fl_Terminal::clear_eod</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;clear_eod()</code></li>
+</ul>
+<h3 id="clearEol"><a class="anchor" href="#clearEol"><code>clearEol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearEol(): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_eol"><code>Fl_Terminal_clear_eol</code></a> → C++ <code>Fl_Terminal::clear_eol</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;clear_eol()</code></li>
+</ul>
+<h3 id="clearCurLine"><a class="anchor" href="#clearCurLine"><code>clearCurLine</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearCurLine(): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_cur_line"><code>Fl_Terminal_clear_cur_line</code></a> → C++ <code>Fl_Terminal::clear_line</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;clear_line()</code></li>
+</ul>
+<h3 id="clearLine"><a class="anchor" href="#clearLine"><code>clearLine</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearLine(row: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_line"><code>Fl_Terminal_clear_line</code></a> → C++ <code>Fl_Terminal::clear_line</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;clear_line(drow)</code></li>
+</ul>
+<h3 id="clearSod"><a class="anchor" href="#clearSod"><code>clearSod</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearSod(): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_sod"><code>Fl_Terminal_clear_sod</code></a> → C++ <code>Fl_Terminal::clear_sod</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;clear_sod()</code></li>
+</ul>
+<h3 id="clearSol"><a class="anchor" href="#clearSol"><code>clearSol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearSol(): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_clear_sol"><code>Fl_Terminal_clear_sol</code></a> → C++ <code>Fl_Terminal::clear_sol</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;clear_sol()</code></li>
+</ul>
+<h3 id="resetTerminal"><a class="anchor" href="#resetTerminal"><code>resetTerminal</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> resetTerminal(): Unit</code></pre>
+<p>Default colors, clears screen/history/selection, homes the cursor.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_reset_terminal"><code>Fl_Terminal_reset_terminal</code></a> → C++ <code>Fl_Terminal::reset_terminal</code> — cfltk: <code>self-&gt;reset_terminal()</code></li>
+</ul>
+<h3 id="insertChar"><a class="anchor" href="#insertChar"><code>insertChar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insertChar(c: Char, rep: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_insert_char"><code>Fl_Terminal_insert_char</code></a> → C++ <code>Fl_Terminal::insert_char</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;insert_char(c, rep)</code></li>
+</ul>
+<h3 id="insertCharEol"><a class="anchor" href="#insertCharEol"><code>insertCharEol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insertCharEol(c: Char, row: Int, col: Int, rep: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_insert_char_eol"><code>Fl_Terminal_insert_char_eol</code></a> → C++ <code>Fl_Terminal::insert_char_eol</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;insert_char_eol(c, drow, dcol, rep)</code></li>
+</ul>
+<h3 id="insertRows"><a class="anchor" href="#insertRows"><code>insertRows</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insertRows(count: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_insert_rows"><code>Fl_Terminal_insert_rows</code></a> → C++ <code>Fl_Terminal::insert_rows</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;insert_rows(count)</code></li>
+</ul>
+<h3 id="deleteChars"><a class="anchor" href="#deleteChars"><code>deleteChars</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deleteChars(row: Int, col: Int, count: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_delete_chars"><code>Fl_Terminal_delete_chars</code></a> → C++ <code>Fl_Terminal::delete_chars</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;delete_chars(drow, dcol, rep)</code></li>
+</ul>
+<h3 id="deleteCurChars"><a class="anchor" href="#deleteCurChars"><code>deleteCurChars</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deleteCurChars(count: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_delete_cur_chars"><code>Fl_Terminal_delete_cur_chars</code></a> → C++ <code>Fl_Terminal::delete_cur_chars</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;delete_cur_chars(rep)</code></li>
+</ul>
+<h3 id="deleteRows"><a class="anchor" href="#deleteRows"><code>deleteRows</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deleteRows(count: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_delete_rows"><code>Fl_Terminal_delete_rows</code></a> → C++ <code>Fl_Terminal::delete_rows</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;delete_rows(count)</code></li>
+</ul>
+<h3 id="cursorRow"><a class="anchor" href="#cursorRow"><code>cursorRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorRow: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_cursor_row"><code>Fl_Terminal_cursor_row</code></a> → C++ <code>Fl_Terminal::cursor_row</code> — cfltk: <code>self-&gt;cursor_row()</code></li>
+</ul>
+<h3 id="cursorRow_-eq"><a class="anchor" href="#cursorRow_-eq"><code>cursorRow_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorRow_=(r: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_cursor_row"><code>Fl_Terminal_set_cursor_row</code></a> → C++ <code>Fl_Terminal::set_cursor_row</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;set_cursor_row(val)</code></li>
+</ul>
+<h3 id="cursorCol"><a class="anchor" href="#cursorCol"><code>cursorCol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorCol: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_cursor_col"><code>Fl_Terminal_cursor_col</code></a> → C++ <code>Fl_Terminal::cursor_col</code> — cfltk: <code>self-&gt;cursor_col()</code></li>
+</ul>
+<h3 id="cursorCol_-eq"><a class="anchor" href="#cursorCol_-eq"><code>cursorCol_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorCol_=(c: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_cursor_col"><code>Fl_Terminal_set_cursor_col</code></a> → C++ <code>Fl_Terminal::set_cursor_col</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;set_cursor_col(val)</code></li>
+</ul>
+<h3 id="cursorHome"><a class="anchor" href="#cursorHome"><code>cursorHome</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorHome(): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_cursor_home"><code>Fl_Terminal_cursor_home</code></a> → C++ <code>Fl_Terminal::cursor_home</code> — cfltk: <code>self-&gt;cursor_home()</code></li>
+</ul>
+<h3 id="cursorUp"><a class="anchor" href="#cursorUp"><code>cursorUp</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorUp(count: Int, doScroll: Boolean = false): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_cursor_up"><code>Fl_Terminal_cursor_up</code></a> → C++ <code>Fl_Terminal::cursor_up</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;cursor_up(count, (bool) do_scroll)</code></li>
+</ul>
+<h3 id="cursorDown"><a class="anchor" href="#cursorDown"><code>cursorDown</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorDown(count: Int, doScroll: Boolean = false): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_cursor_down"><code>Fl_Terminal_cursor_down</code></a> → C++ <code>Fl_Terminal::cursor_down</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;cursor_down(count, (bool) do_scroll)</code></li>
+</ul>
+<h3 id="cursorLeft"><a class="anchor" href="#cursorLeft"><code>cursorLeft</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorLeft(count: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_cursor_left"><code>Fl_Terminal_cursor_left</code></a> → C++ <code>Fl_Terminal::cursor_left</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;cursor_left(count)</code></li>
+</ul>
+<h3 id="cursorRight"><a class="anchor" href="#cursorRight"><code>cursorRight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorRight(count: Int, doScroll: Boolean = false): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_cursor_right"><code>Fl_Terminal_cursor_right</code></a> → C++ <code>Fl_Terminal::cursor_right</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;cursor_right(count, (bool) do_scroll)</code></li>
+</ul>
+<h3 id="scroll"><a class="anchor" href="#scroll"><code>scroll</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scroll(count: Int): Unit</code></pre>
+<p>Scrolls the display up <code>count</code> rows (into the history).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_scroll"><code>Fl_Terminal_scroll</code></a> → C++ <code>Fl_Terminal::scroll</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;scroll(count)</code></li>
+</ul>
+<h3 id="cursorBgColor"><a class="anchor" href="#cursorBgColor"><code>cursorBgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorBgColor: Color</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_cursor_bg_color"><code>Fl_Terminal_cursor_bg_color</code></a> → C++ <code>Fl_Terminal::cursorbgcolor</code> — cfltk: <code>self-&gt;cursorbgcolor()</code></li>
+</ul>
+<h3 id="cursorBgColor_-eq"><a class="anchor" href="#cursorBgColor_-eq"><code>cursorBgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorBgColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_cursor_bg_color"><code>Fl_Terminal_set_cursor_bg_color</code></a> → C++ <code>Fl_Terminal::cursorbgcolor</code> — cfltk: <code>self-&gt;cursorbgcolor((Fl_Color)set)</code></li>
+</ul>
+<h3 id="cursorFgColor"><a class="anchor" href="#cursorFgColor"><code>cursorFgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorFgColor: Color</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_cursor_fg_color"><code>Fl_Terminal_cursor_fg_color</code></a> → C++ <code>Fl_Terminal::cursorfgcolor</code> — cfltk: <code>self-&gt;cursorfgcolor()</code></li>
+</ul>
+<h3 id="cursorFgColor_-eq"><a class="anchor" href="#cursorFgColor_-eq"><code>cursorFgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> cursorFgColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_cursor_fg_color"><code>Fl_Terminal_set_cursor_fg_color</code></a> → C++ <code>Fl_Terminal::cursorfgcolor</code> — cfltk: <code>self-&gt;cursorfgcolor((Fl_Color)set)</code></li>
+</ul>
+<h3 id="displayRows"><a class="anchor" href="#displayRows"><code>displayRows</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> displayRows: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_display_rows"><code>Fl_Terminal_display_rows</code></a> → C++ <code>Fl_Terminal::display_rows</code> — cfltk: <code>self-&gt;display_rows()</code></li>
+</ul>
+<h3 id="displayColumns"><a class="anchor" href="#displayColumns"><code>displayColumns</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> displayColumns: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_display_columns"><code>Fl_Terminal_display_columns</code></a> → C++ <code>Fl_Terminal::display_columns</code> — cfltk: <code>self-&gt;display_columns()</code></li>
+</ul>
+<h3 id="displayColumns_-eq"><a class="anchor" href="#displayColumns_-eq"><code>displayColumns_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> displayColumns_=(n: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_display_columns"><code>Fl_Terminal_set_display_columns</code></a> → C++ <code>Fl_Terminal::display_columns</code> — cfltk: <code>self-&gt;display_columns(set)</code></li>
+</ul>
+<h3 id="historyRows"><a class="anchor" href="#historyRows"><code>historyRows</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> historyRows: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_history_rows"><code>Fl_Terminal_history_rows</code></a> → C++ <code>Fl_Terminal::history_rows</code> — cfltk: <code>self-&gt;history_rows()</code></li>
+</ul>
+<h3 id="historyRows_-eq"><a class="anchor" href="#historyRows_-eq"><code>historyRows_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> historyRows_=(n: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_history_rows"><code>Fl_Terminal_set_history_rows</code></a> → C++ <code>Fl_Terminal::history_rows</code> — cfltk: <code>self-&gt;history_rows(set)</code></li>
+</ul>
+<h3 id="historyUse"><a class="anchor" href="#historyUse"><code>historyUse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> historyUse: Int</code></pre>
+<p>History rows in use.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_history_use"><code>Fl_Terminal_history_use</code></a> → C++ <code>Fl_Terminal::history_use</code> — cfltk: <code>self-&gt;history_use()</code></li>
+</ul>
+<h3 id="marginBottom"><a class="anchor" href="#marginBottom"><code>marginBottom</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginBottom: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_margin_bottom"><code>Fl_Terminal_margin_bottom</code></a> → C++ <code>Fl_Terminal::margin_bottom</code> — cfltk: <code>self-&gt;margin_bottom()</code></li>
+</ul>
+<h3 id="marginBottom_-eq"><a class="anchor" href="#marginBottom_-eq"><code>marginBottom_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginBottom_=(n: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_margin_bottom"><code>Fl_Terminal_set_margin_bottom</code></a> → C++ <code>Fl_Terminal::margin_bottom</code> — cfltk: <code>self-&gt;margin_bottom(set)</code></li>
+</ul>
+<h3 id="marginLeft"><a class="anchor" href="#marginLeft"><code>marginLeft</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginLeft: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_margin_left"><code>Fl_Terminal_margin_left</code></a> → C++ <code>Fl_Terminal::margin_left</code> — cfltk: <code>self-&gt;margin_left()</code></li>
+</ul>
+<h3 id="marginLeft_-eq"><a class="anchor" href="#marginLeft_-eq"><code>marginLeft_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginLeft_=(n: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_margin_left"><code>Fl_Terminal_set_margin_left</code></a> → C++ <code>Fl_Terminal::margin_left</code> — cfltk: <code>self-&gt;margin_left(set)</code></li>
+</ul>
+<h3 id="marginRight"><a class="anchor" href="#marginRight"><code>marginRight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginRight: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_margin_right"><code>Fl_Terminal_margin_right</code></a> → C++ <code>Fl_Terminal::margin_right</code> — cfltk: <code>self-&gt;margin_right()</code></li>
+</ul>
+<h3 id="marginRight_-eq"><a class="anchor" href="#marginRight_-eq"><code>marginRight_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginRight_=(n: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_margin_right"><code>Fl_Terminal_set_margin_right</code></a> → C++ <code>Fl_Terminal::margin_right</code> — cfltk: <code>self-&gt;margin_right(set)</code></li>
+</ul>
+<h3 id="marginTop"><a class="anchor" href="#marginTop"><code>marginTop</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginTop: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_margin_top"><code>Fl_Terminal_margin_top</code></a> → C++ <code>Fl_Terminal::margin_top</code> — cfltk: <code>self-&gt;margin_top()</code></li>
+</ul>
+<h3 id="marginTop_-eq"><a class="anchor" href="#marginTop_-eq"><code>marginTop_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginTop_=(n: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_margin_top"><code>Fl_Terminal_set_margin_top</code></a> → C++ <code>Fl_Terminal::margin_top</code> — cfltk: <code>self-&gt;margin_top(set)</code></li>
+</ul>
+<h3 id="hToRow"><a class="anchor" href="#hToRow"><code>hToRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hToRow(px: Int): Int</code></pre>
+<p>Rows / columns that fit in <code>px</code> pixels with the current font.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_h_to_row"><code>Fl_Terminal_h_to_row</code></a> → C++ <code>Fl_Terminal::h_to_row</code> — cfltk: <code>((Fl_Terminal_Derived *)self)-&gt;h_to_row(H)</code></li>
+</ul>
+<h3 id="wToCol"><a class="anchor" href="#wToCol"><code>wToCol</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wToCol(px: Int): Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_w_to_col"><code>Fl_Terminal_w_to_col</code></a> → C++ <code>Fl_Terminal::w_to_col</code> — cfltk: <code>((Fl_Terminal_Derived *)self)-&gt;w_to_col(W)</code></li>
+</ul>
+<h3 id="redrawRate"><a class="anchor" href="#redrawRate"><code>redrawRate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redrawRate: Float</code></pre>
+<p>Max redraw rate in seconds (for RedrawStyle.RateLimited).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_redraw_rate"><code>Fl_Terminal_redraw_rate</code></a> → C++ <code>Fl_Terminal::redraw_rate</code> — cfltk: <code>self-&gt;redraw_rate()</code></li>
+</ul>
+<h3 id="redrawRate_-eq"><a class="anchor" href="#redrawRate_-eq"><code>redrawRate_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redrawRate_=(s: Float): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_redraw_rate"><code>Fl_Terminal_set_redraw_rate</code></a> → C++ <code>Fl_Terminal::redraw_rate</code> — cfltk: <code>self-&gt;redraw_rate(set)</code></li>
+</ul>
+<h3 id="redrawStyle"><a class="anchor" href="#redrawStyle"><code>redrawStyle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redrawStyle: RedrawStyle</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_redraw_style"><code>Fl_Terminal_redraw_style</code></a> → C++ <code>Fl_Terminal::redraw_style</code> — cfltk: <code>self-&gt;redraw_style()</code></li>
+</ul>
+<h3 id="redrawStyle_-eq"><a class="anchor" href="#redrawStyle_-eq"><code>redrawStyle_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redrawStyle_=(s: RedrawStyle): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_redraw_style"><code>Fl_Terminal_set_redraw_style</code></a> → C++ <code>Fl_Terminal::redraw_style</code> — cfltk: <code>self-&gt;redraw_style((Fl_Terminal::RedrawStyle)set)</code></li>
+</ul>
+<h3 id="scrollbarActualSize"><a class="anchor" href="#scrollbarActualSize"><code>scrollbarActualSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarActualSize: Int</code></pre>
+<p>Scrollbar trough size: this widget&#x27;s, or FLTK&#x27;s global one when 0.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_scrollbar_actual_size"><code>Fl_Terminal_scrollbar_actual_size</code></a> → C++ <code>Fl_Terminal::scrollbar_actual_size</code> — cfltk: <code>self-&gt;scrollbar_actual_size()</code></li>
+</ul>
+<h3 id="scrollbarSize"><a class="anchor" href="#scrollbarSize"><code>scrollbarSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_scrollbar_size"><code>Fl_Terminal_scrollbar_size</code></a> → C++ <code>Fl_Terminal::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size()</code></li>
+</ul>
+<h3 id="scrollbarSize_-eq"><a class="anchor" href="#scrollbarSize_-eq"><code>scrollbarSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbarSize_=(n: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_scrollbar_size"><code>Fl_Terminal_set_scrollbar_size</code></a> → C++ <code>Fl_Terminal::scrollbar_size</code> — cfltk: <code>self-&gt;scrollbar_size(set)</code></li>
+</ul>
+<h3 id="hscrollbarStyle"><a class="anchor" href="#hscrollbarStyle"><code>hscrollbarStyle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hscrollbarStyle: ScrollbarStyle</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_hscrollbar_style"><code>Fl_Terminal_hscrollbar_style</code></a> → C++ <code>Fl_Terminal::hscrollbar_style</code> — cfltk: <code>self-&gt;hscrollbar_style()</code></li>
+</ul>
+<h3 id="hscrollbarStyle_-eq"><a class="anchor" href="#hscrollbarStyle_-eq"><code>hscrollbarStyle_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hscrollbarStyle_=(s: ScrollbarStyle): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_hscrollbar_style"><code>Fl_Terminal_set_hscrollbar_style</code></a> → C++ <code>Fl_Terminal::hscrollbar_style</code> — cfltk: <code>self-&gt;hscrollbar_style((Fl_Terminal::ScrollbarStyle) set)</code></li>
+</ul>
+<h3 id="scrollbar"><a class="anchor" href="#scrollbar"><code>scrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scrollbar: Scrollbar</code></pre>
+<p>The vertical / horizontal scrollbars (children FLTK made).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_scrollbar"><code>Fl_Terminal_scrollbar</code></a> → C++ cfltk: <code>return self-&gt;scrollbar</code></li>
+</ul>
+<h3 id="hscrollbar"><a class="anchor" href="#hscrollbar"><code>hscrollbar</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hscrollbar: Scrollbar</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_hscrollbar"><code>Fl_Terminal_hscrollbar</code></a> → C++ cfltk: <code>return self-&gt;hscrollbar</code></li>
+</ul>
+<h3 id="selectionFgColor"><a class="anchor" href="#selectionFgColor"><code>selectionFgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionFgColor: Color</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_selection_fg_color"><code>Fl_Terminal_selection_fg_color</code></a> → C++ <code>Fl_Terminal::selectionfgcolor</code> — cfltk: <code>self-&gt;selectionfgcolor()</code></li>
+</ul>
+<h3 id="selectionFgColor_-eq"><a class="anchor" href="#selectionFgColor_-eq"><code>selectionFgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionFgColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_selection_fg_color"><code>Fl_Terminal_set_selection_fg_color</code></a> → C++ <code>Fl_Terminal::selectionfgcolor</code> — cfltk: <code>self-&gt;selectionfgcolor(set)</code></li>
+</ul>
+<h3 id="selectionBgColor"><a class="anchor" href="#selectionBgColor"><code>selectionBgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionBgColor: Color</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_selection_bg_color"><code>Fl_Terminal_selection_bg_color</code></a> → C++ <code>Fl_Terminal::selectionbgcolor</code> — cfltk: <code>self-&gt;selectionbgcolor()</code></li>
+</ul>
+<h3 id="selectionBgColor_-eq"><a class="anchor" href="#selectionBgColor_-eq"><code>selectionBgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> selectionBgColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_selection_bg_color"><code>Fl_Terminal_set_selection_bg_color</code></a> → C++ <code>Fl_Terminal::selectionbgcolor</code> — cfltk: <code>self-&gt;selectionbgcolor(set)</code></li>
+</ul>
+<h3 id="textAttrib"><a class="anchor" href="#textAttrib"><code>textAttrib</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textAttrib: Attrib</code></pre>
+<p>Attributes of text appended from now on.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_text_attrib"><code>Fl_Terminal_text_attrib</code></a> → C++ <code>Fl_Terminal::textattrib</code> — cfltk: <code>self-&gt;textattrib()</code></li>
+</ul>
+<h3 id="textAttrib_-eq"><a class="anchor" href="#textAttrib_-eq"><code>textAttrib_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textAttrib_=(a: Attrib): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_attrib"><code>Fl_Terminal_set_text_attrib</code></a> → C++ <code>Fl_Terminal::textattrib</code> — cfltk: <code>self-&gt;textattrib(set)</code></li>
+</ul>
+<h3 id="textFgColor"><a class="anchor" href="#textFgColor"><code>textFgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFgColor: Color</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_text_fg_color"><code>Fl_Terminal_text_fg_color</code></a> → C++ <code>Fl_Terminal::textfgcolor</code> — cfltk: <code>self-&gt;textfgcolor()</code></li>
+</ul>
+<h3 id="textFgColor_-eq"><a class="anchor" href="#textFgColor_-eq"><code>textFgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFgColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_fg_color"><code>Fl_Terminal_set_text_fg_color</code></a> → C++ <code>Fl_Terminal::textfgcolor</code> — cfltk: <code>self-&gt;textfgcolor(set)</code></li>
+</ul>
+<h3 id="textBgColor"><a class="anchor" href="#textBgColor"><code>textBgColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textBgColor: Color</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_text_bg_color"><code>Fl_Terminal_text_bg_color</code></a> → C++ <code>Fl_Terminal::textbgcolor</code> — cfltk: <code>self-&gt;textbgcolor()</code></li>
+</ul>
+<h3 id="textBgColor_-eq"><a class="anchor" href="#textBgColor_-eq"><code>textBgColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textBgColor_=(c: Color): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_bg_color"><code>Fl_Terminal_set_text_bg_color</code></a> → C++ <code>Fl_Terminal::textbgcolor</code> — cfltk: <code>self-&gt;textbgcolor(set)</code></li>
+</ul>
+<h3 id="setTextColor"><a class="anchor" href="#setTextColor"><code>setTextColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setTextColor(c: Color): Unit</code></pre>
+<p>Sets fg and the default fg.</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_color"><code>Fl_Terminal_set_text_color</code></a> → C++ <code>Fl_Terminal::textcolor</code> — cfltk: <code>self-&gt;textcolor(set)</code></li>
+</ul>
+<h3 id="textFgColorDefault"><a class="anchor" href="#textFgColorDefault"><code>textFgColorDefault</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFgColorDefault: Color</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_text_fg_color_default"><code>Fl_Terminal_text_fg_color_default</code></a> → C++ <code>Fl_Terminal::textfgcolor_default</code> — cfltk: <code>self-&gt;textfgcolor_default()</code></li>
+</ul>
+<h3 id="textFgColorDefault_-eq"><a class="anchor" href="#textFgColorDefault_-eq"><code>textFgColorDefault_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFgColorDefault_=(c: Color): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_fg_color_default"><code>Fl_Terminal_set_text_fg_color_default</code></a> → C++ <code>Fl_Terminal::textfgcolor_default</code> — cfltk: <code>self-&gt;textfgcolor_default(set)</code></li>
+</ul>
+<h3 id="textBgColorDefault"><a class="anchor" href="#textBgColorDefault"><code>textBgColorDefault</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textBgColorDefault: Color</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_text_bg_color_default"><code>Fl_Terminal_text_bg_color_default</code></a> → C++ <code>Fl_Terminal::textbgcolor_default</code> — cfltk: <code>self-&gt;textbgcolor_default()</code></li>
+</ul>
+<h3 id="textBgColorDefault_-eq"><a class="anchor" href="#textBgColorDefault_-eq"><code>textBgColorDefault_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textBgColorDefault_=(c: Color): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_bg_color_default"><code>Fl_Terminal_set_text_bg_color_default</code></a> → C++ <code>Fl_Terminal::textbgcolor_default</code> — cfltk: <code>self-&gt;textbgcolor_default(set)</code></li>
+</ul>
+<h3 id="setTextFgColorXterm"><a class="anchor" href="#setTextFgColorXterm"><code>setTextFgColorXterm</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setTextFgColorXterm(c: XtermColor): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_fg_color_xterm"><code>Fl_Terminal_set_text_fg_color_xterm</code></a> → C++ <code>Fl_Terminal::textfgcolor_xterm</code> — cfltk: <code>self-&gt;textfgcolor_xterm(set)</code></li>
+</ul>
+<h3 id="setTextBgColorXterm"><a class="anchor" href="#setTextBgColorXterm"><code>setTextBgColorXterm</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setTextBgColorXterm(c: XtermColor): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_bg_color_xterm"><code>Fl_Terminal_set_text_bg_color_xterm</code></a> → C++ <code>Fl_Terminal::textbgcolor_xterm</code> — cfltk: <code>self-&gt;textbgcolor_xterm(set)</code></li>
+</ul>
+<h3 id="textFont"><a class="anchor" href="#textFont"><code>textFont</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont: Font</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_text_font"><code>Fl_Terminal_text_font</code></a> → C++ <code>Fl_Terminal::textfont</code> — cfltk: <code>self-&gt;textfont()</code></li>
+</ul>
+<h3 id="textFont_-eq"><a class="anchor" href="#textFont_-eq"><code>textFont_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textFont_=(f: Font): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_font"><code>Fl_Terminal_set_text_font</code></a> → C++ <code>Fl_Terminal::textfont</code> — cfltk: <code>self-&gt;textfont(set)</code></li>
+</ul>
+<h3 id="textSize"><a class="anchor" href="#textSize"><code>textSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_text_size"><code>Fl_Terminal_text_size</code></a> → C++ <code>Fl_Terminal::textsize</code> — cfltk: <code>self-&gt;textsize()</code></li>
+</ul>
+<h3 id="textSize_-eq"><a class="anchor" href="#textSize_-eq"><code>textSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textSize_=(n: Int): Unit</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_set_text_size"><code>Fl_Terminal_set_text_size</code></a> → C++ <code>Fl_Terminal::textsize</code> — cfltk: <code>self-&gt;textsize(set)</code></li>
+</ul>
+<h3 id="dispSrow"><a class="anchor" href="#dispSrow"><code>dispSrow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> dispSrow: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_disp_srow"><code>Fl_Terminal_disp_srow</code></a> → C++ <code>Fl_Terminal::disp_srow</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;disp_srow()</code></li>
+</ul>
+<h3 id="dispErow"><a class="anchor" href="#dispErow"><code>dispErow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> dispErow: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_disp_erow"><code>Fl_Terminal_disp_erow</code></a> → C++ <code>Fl_Terminal::disp_erow</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;disp_erow()</code></li>
+</ul>
+<h3 id="histSrow"><a class="anchor" href="#histSrow"><code>histSrow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> histSrow: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_hist_srow"><code>Fl_Terminal_hist_srow</code></a> → C++ <code>Fl_Terminal::hist_srow</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;hist_srow()</code></li>
+</ul>
+<h3 id="histErow"><a class="anchor" href="#histErow"><code>histErow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> histErow: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_hist_erow"><code>Fl_Terminal_hist_erow</code></a> → C++ <code>Fl_Terminal::hist_erow</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;hist_erow()</code></li>
+</ul>
+<h3 id="histUse"><a class="anchor" href="#histUse"><code>histUse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> histUse: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_hist_use"><code>Fl_Terminal_hist_use</code></a> → C++ <code>Fl_Terminal::hist_use</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;hist_use()</code></li>
+</ul>
+<h3 id="histUseSrow"><a class="anchor" href="#histUseSrow"><code>histUseSrow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> histUseSrow: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_hist_use_srow"><code>Fl_Terminal_hist_use_srow</code></a> → C++ <code>Fl_Terminal::hist_use_srow</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;hist_use_srow()</code></li>
+</ul>
+<h3 id="offset"><a class="anchor" href="#offset"><code>offset</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> offset: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_offset"><code>Fl_Terminal_offset</code></a> → C++ <code>Fl_Terminal::offset</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;offset()</code></li>
+</ul>
+<h3 id="ringSrow"><a class="anchor" href="#ringSrow"><code>ringSrow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> ringSrow: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_ring_srow"><code>Fl_Terminal_ring_srow</code></a> → C++ <code>Fl_Terminal::ring_srow</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;ring_srow()</code></li>
+</ul>
+<h3 id="ringErow"><a class="anchor" href="#ringErow"><code>ringErow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> ringErow: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_ring_erow"><code>Fl_Terminal_ring_erow</code></a> → C++ <code>Fl_Terminal::ring_erow</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;ring_erow()</code></li>
+</ul>
+<h3 id="ringRows"><a class="anchor" href="#ringRows"><code>ringRows</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> ringRows: Int</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_ring_rows"><code>Fl_Terminal_ring_rows</code></a> → C++ <code>Fl_Terminal::ring_rows</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;ring_rows()</code></li>
+</ul>
+<h3 id="u8cCursor"><a class="anchor" href="#u8cCursor"><code>u8cCursor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> u8cCursor: Utf8Char</code></pre>
+<p>The character cell under the cursor (a view: valid until the terminal changes).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_u8c_cursor"><code>Fl_Terminal_u8c_cursor</code></a> → C++ <code>Fl_Terminal::u8c_cursor</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;u8c_cursor()</code></li>
+</ul>
+<h3 id="u8cDispRow"><a class="anchor" href="#u8cDispRow"><code>u8cDispRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> u8cDispRow(row: Int): BuffRow</code></pre>
+<p>Display row <code>row</code> (views, valid until the terminal changes).</p>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_u8c_disp_row"><code>Fl_Terminal_u8c_disp_row</code></a> → C++ <code>Fl_Terminal::u8c_disp_row</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;u8c_disp_row(drow)</code></li>
+</ul>
+<h3 id="u8cHistRow"><a class="anchor" href="#u8cHistRow"><code>u8cHistRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> u8cHistRow(row: Int): BuffRow</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_u8c_hist_row"><code>Fl_Terminal_u8c_hist_row</code></a> → C++ <code>Fl_Terminal::u8c_hist_row</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;u8c_hist_row(hrow)</code></li>
+</ul>
+<h3 id="u8cHistUseRow"><a class="anchor" href="#u8cHistUseRow"><code>u8cHistUseRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> u8cHistUseRow(row: Int): BuffRow</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_u8c_hist_use_row"><code>Fl_Terminal_u8c_hist_use_row</code></a> → C++ <code>Fl_Terminal::u8c_hist_use_row</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;u8c_hist_use_row(hurow)</code></li>
+</ul>
+<h3 id="u8cRingRow"><a class="anchor" href="#u8cRingRow"><code>u8cRingRow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> u8cRingRow(row: Int): BuffRow</code></pre>
+<p><em>From <code>TerminalMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/term.html#Fl_Terminal_u8c_ring_row"><code>Fl_Terminal_u8c_ring_row</code></a> → C++ <code>Fl_Terminal::u8c_ring_row</code> — cfltk: <code>((Fl_Terminal_Derived *) self)-&gt;u8c_ring_row(grow)</code></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+<li>From <a href="GroupExt.html"><code>GroupExt</code></a>: <a href="GroupExt.html#begin"><code>begin</code></a>, <a href="GroupExt.html#end"><code>end</code></a>, <a href="GroupExt.html#within"><code>within</code></a>, <a href="GroupExt.html#add"><code>add</code></a>, <a href="GroupExt.html#insert"><code>insert</code></a>, <a href="GroupExt.html#remove"><code>remove</code></a>, <a href="GroupExt.html#removeByIndex"><code>removeByIndex</code></a>, <a href="GroupExt.html#clear"><code>clear</code></a>, <a href="GroupExt.html#find"><code>find</code></a>, <a href="GroupExt.html#childCount"><code>childCount</code></a>, <a href="GroupExt.html#child"><code>child</code></a>, <a href="GroupExt.html#children"><code>children</code></a>, <a href="GroupExt.html#resizable"><code>resizable</code></a>, <a href="GroupExt.html#makeResizable"><code>makeResizable</code></a>, <a href="GroupExt.html#addResizable"><code>addResizable</code></a>, <a href="GroupExt.html#clipChildren"><code>clipChildren</code></a>, <a href="GroupExt.html#clipChildren_-eq"><code>clipChildren_=</code></a>, <a href="GroupExt.html#initSizes"><code>initSizes</code></a>, <a href="GroupExt.html#bounds"><code>bounds</code></a>, <a href="GroupExt.html#drawChild"><code>drawChild</code></a>, <a href="GroupExt.html#updateChild"><code>updateChild</code></a>, <a href="GroupExt.html#drawOutsideLabel"><code>drawOutsideLabel</code></a>, <a href="GroupExt.html#drawChildren"><code>drawChildren</code></a></li>
+<li>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <a href="WidgetCompanion.html#apply"><code>apply</code></a>, <a href="WidgetCompanion.html#unsafeFromRaw"><code>unsafeFromRaw</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="Tabs.html" title="Tabs">&larr; Tabs</a><a class="next" href="TextBuffer.html" title="TextBuffer">TextBuffer &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

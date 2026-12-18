@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroupExt - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/GroupExt.html">GroupExt</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="groupext"><a class="anchor" href="#groupext"><code>GroupExt</code></a></h1>
+<p><strong>trait</strong> <code>fltk.GroupExt</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Group.scala"><code>Group.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">trait</span> GroupExt <span class="k">extends</span> Widget</code></pre>
+<p>Widgets containing other widgets (Rust&#x27;s <code>GroupExt</code>): Group, windows,
+Flex, Grid, Pack, Scroll, Tabs, Tile, Wizard, Table, Terminal...</p>
+<p>FLTK&#x27;s implicit parenting: creating a group makes it the <em>current group</em>,
+and every widget created afterwards is added to the current group, until
+<code>end()</code>. Like in C++ and Rust:
+{{{
+val win = Window(100, 100, 400, 300, &quot;Hi&quot;)
+val btn = Button(160, 210, 80, 40, &quot;Click&quot;) // added to win
+win.end()
+win.show()
+}}}</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="begin"><a class="anchor" href="#begin"><code>begin</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> begin(): Unit</code></pre>
+<p>Makes this the current group: new widgets are added to it.</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.begin"><code>Fl_*_begin</code></a> (one per group type, e.g. <code>Fl_Group_begin</code>) → C++ <code>T::begin</code> — cfltk: <code>self-&gt;begin()</code></li>
+</ul>
+<h3 id="end"><a class="anchor" href="#end"><code>end</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> end(): Unit</code></pre>
+<p>Stops adding new widgets to this group (its parent becomes current).</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.end"><code>Fl_*_end</code></a> (one per group type, e.g. <code>Fl_Group_end</code>) → C++ <code>T::end</code> — cfltk: <code>self-&gt;end()</code></li>
+</ul>
+<h3 id="within"><a class="anchor" href="#within"><code>within</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> within[A](body: =&gt; A): A</code></pre>
+<p>Runs <code>body</code> with this as the current group, then <code>end()</code>s it.</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.begin"><code>Fl_*_begin</code></a> (one per group type, e.g. <code>Fl_Group_begin</code>) → C++ <code>T::begin</code> — cfltk: <code>self-&gt;begin()</code> <em>(via <code>begin</code>)</em></li>
+<li><a href="../sys/families.html#GROUP_DEFINE.end"><code>Fl_*_end</code></a> (one per group type, e.g. <code>Fl_Group_end</code>) → C++ <code>T::end</code> — cfltk: <code>self-&gt;end()</code> <em>(via <code>end</code>)</em></li>
+</ul>
+<h3 id="add"><a class="anchor" href="#add"><code>add</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> add(w: Widget): Unit</code></pre>
+<p>Adds <code>w</code> (moving it out of its previous group).</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.add"><code>Fl_*_add</code></a> (one per group type, e.g. <code>Fl_Group_add</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add((Fl_Widget *)wid)</code></li>
+</ul>
+<h3 id="insert"><a class="anchor" href="#insert"><code>insert</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> insert(w: Widget, index: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.insert"><code>Fl_*_insert</code></a> (one per group type, e.g. <code>Fl_Group_insert</code>) → C++ <code>T::insert</code> — cfltk: <code>self-&gt;insert(*(Fl_Widget *)wid, pos)</code></li>
+</ul>
+<h3 id="remove"><a class="anchor" href="#remove"><code>remove</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> remove(w: Widget): Unit</code></pre>
+<p>Removes <code>w</code> without deleting it.</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.remove"><code>Fl_*_remove</code></a> (one per group type, e.g. <code>Fl_Group_remove</code>) → C++ <code>T::remove</code> — cfltk: <code>self-&gt;remove(*(Fl_Widget *)wid)</code></li>
+</ul>
+<h3 id="removeByIndex"><a class="anchor" href="#removeByIndex"><code>removeByIndex</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> removeByIndex(index: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.remove_by_index"><code>Fl_*_remove_by_index</code></a> (one per group type, e.g. <code>Fl_Group_remove_by_index</code>) → C++ <code>T::remove</code>, <code>T::child</code> — cfltk: <code>self-&gt;remove(*self-&gt;child(idx))</code></li>
+</ul>
+<h3 id="clear"><a class="anchor" href="#clear"><code>clear</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clear(): Unit</code></pre>
+<p>Deletes all children (FLTK&#x27;s <code>clear()</code>).</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.clear"><code>Fl_*_clear</code></a> (one per group type, e.g. <code>Fl_Group_clear</code>) → C++ <code>T::clear</code> — cfltk: <code>self-&gt;clear()</code></li>
+</ul>
+<h3 id="find"><a class="anchor" href="#find"><code>find</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> find(w: Widget): Int</code></pre>
+<p>Index of <code>w</code> among the children, or <code>children</code> if it isn&#x27;t one.</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.find"><code>Fl_*_find</code></a> (one per group type, e.g. <code>Fl_Group_find</code>) → C++ <code>T::find</code> — cfltk: <code>self-&gt;find((const Fl_Widget *)wid)</code></li>
+</ul>
+<h3 id="childCount"><a class="anchor" href="#childCount"><code>childCount</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> childCount: Int</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.children"><code>Fl_*_children</code></a> (one per group type, e.g. <code>Fl_Group_children</code>) → C++ <code>T::children</code> — cfltk: <code>self-&gt;children()</code></li>
+</ul>
+<h3 id="child"><a class="anchor" href="#child"><code>child</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> child(index: Int): Option[Widget]</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.child"><code>Fl_*_child</code></a> (one per group type, e.g. <code>Fl_Group_child</code>) → C++ <code>T::child</code> — cfltk: <code>self-&gt;child(index)</code></li>
+</ul>
+<h3 id="children"><a class="anchor" href="#children"><code>children</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> children: IndexedSeq[Widget]</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.children"><code>Fl_*_children</code></a> (one per group type, e.g. <code>Fl_Group_children</code>) → C++ <code>T::children</code> — cfltk: <code>self-&gt;children()</code> <em>(via <code>childCount</code>)</em></li>
+<li><a href="../sys/families.html#GROUP_DEFINE.child"><code>Fl_*_child</code></a> (one per group type, e.g. <code>Fl_Group_child</code>) → C++ <code>T::child</code> — cfltk: <code>self-&gt;child(index)</code> <em>(via <code>child</code>)</em></li>
+</ul>
+<h3 id="resizable"><a class="anchor" href="#resizable"><code>resizable</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> resizable(w: Widget): Unit</code></pre>
+<p>The child that grows/shrinks when this group is resized.</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.resizable"><code>Fl_*_resizable</code></a> (one per group type, e.g. <code>Fl_Group_resizable</code>) → C++ <code>T::resizable</code> — cfltk: <code>self-&gt;resizable((Fl_Widget *)wid)</code></li>
+</ul>
+<h3 id="makeResizable"><a class="anchor" href="#makeResizable"><code>makeResizable</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> makeResizable(on: Boolean): Unit</code></pre>
+<p>Makes the whole group resizable (or not).</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.resizable"><code>Fl_*_resizable</code></a> (one per group type, e.g. <code>Fl_Group_resizable</code>) → C++ <code>T::resizable</code> — cfltk: <code>self-&gt;resizable((Fl_Widget *)wid)</code></li>
+</ul>
+<h3 id="addResizable"><a class="anchor" href="#addResizable"><code>addResizable</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> addResizable(w: Widget): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.resizable"><code>Fl_*_resizable</code></a> (one per group type, e.g. <code>Fl_Group_resizable</code>) → C++ <code>T::resizable</code> — cfltk: <code>self-&gt;resizable((Fl_Widget *)wid)</code> <em>(via <code>resizable</code>)</em></li>
+<li><a href="../sys/families.html#GROUP_DEFINE.add"><code>Fl_*_add</code></a> (one per group type, e.g. <code>Fl_Group_add</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add((Fl_Widget *)wid)</code> <em>(via <code>add</code>)</em></li>
+</ul>
+<h3 id="clipChildren"><a class="anchor" href="#clipChildren"><code>clipChildren</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clipChildren: Boolean</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.clip_children"><code>Fl_*_clip_children</code></a> (one per group type, e.g. <code>Fl_Group_clip_children</code>) → C++ <code>T::clip_children</code> — cfltk: <code>self-&gt;clip_children()</code></li>
+</ul>
+<h3 id="clipChildren_-eq"><a class="anchor" href="#clipChildren_-eq"><code>clipChildren_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clipChildren_=(on: Boolean): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.set_clip_children"><code>Fl_*_set_clip_children</code></a> (one per group type, e.g. <code>Fl_Group_set_clip_children</code>) → C++ <code>T::clip_children</code> — cfltk: <code>self-&gt;clip_children(c)</code></li>
+</ul>
+<h3 id="initSizes"><a class="anchor" href="#initSizes"><code>initSizes</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> initSizes(): Unit</code></pre>
+<p>Remembers the children&#x27;s current geometry as the base for resizing.</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.init_sizes"><code>Fl_*_init_sizes</code></a> (one per group type, e.g. <code>Fl_Group_init_sizes</code>) → C++ <code>T::init_sizes</code> — cfltk: <code>self-&gt;init_sizes()</code></li>
+</ul>
+<h3 id="bounds"><a class="anchor" href="#bounds"><code>bounds</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> bounds: IndexedSeq[(Int, Int, Int, Int)]</code></pre>
+<p>Children&#x27;s bounds as (x, y, right, bottom).</p>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.children"><code>Fl_*_children</code></a> (one per group type, e.g. <code>Fl_Group_children</code>) → C++ <code>T::children</code> — cfltk: <code>self-&gt;children()</code> <em>(via <code>children</code>)</em></li>
+<li><a href="../sys/families.html#GROUP_DEFINE.child"><code>Fl_*_child</code></a> (one per group type, e.g. <code>Fl_Group_child</code>) → C++ <code>T::child</code> — cfltk: <code>self-&gt;child(index)</code> <em>(via <code>children</code>)</em></li>
+</ul>
+<h3 id="drawChild"><a class="anchor" href="#drawChild"><code>drawChild</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawChild(w: Widget): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.draw_child"><code>Fl_*_draw_child</code></a> (one per group type, e.g. <code>Fl_Group_draw_child</code>) → C++ <code>fl_not_clipped</code> — cfltk: 5-line body in <code>cfl_macros.h</code></li>
+</ul>
+<h3 id="updateChild"><a class="anchor" href="#updateChild"><code>updateChild</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> updateChild(w: Widget): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.update_child"><code>Fl_*_update_child</code></a> (one per group type, e.g. <code>Fl_Group_update_child</code>) → C++ <code>fl_not_clipped</code> — cfltk: 4-line body in <code>cfl_macros.h</code></li>
+</ul>
+<h3 id="drawOutsideLabel"><a class="anchor" href="#drawOutsideLabel"><code>drawOutsideLabel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawOutsideLabel(w: Widget): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.draw_outside_label"><code>Fl_*_draw_outside_label</code></a> (one per group type, e.g. <code>Fl_Group_draw_outside_label</code>) → C++ <code>T::as_window</code>, <code>T::x</code>, <code>T::y</code>, <code>T::w</code>, <code>T::h</code> — cfltk: 40-line body in <code>cfl_macros.h</code></li>
+</ul>
+<h3 id="drawChildren"><a class="anchor" href="#drawChildren"><code>drawChildren</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawChildren(): Unit</code></pre>
+<ul>
+<li><a href="../sys/families.html#GROUP_DEFINE.draw_children"><code>Fl_*_draw_children</code></a> (one per group type, e.g. <code>Fl_Group_draw_children</code>) → C++ <code>T::array</code>, <code>T::clip_children</code>, <code>T::x</code>, <code>T::box</code>, <code>T::y</code>, <code>T::w</code> — cfltk: 11-line body in <code>cfl_macros.h</code></li>
+</ul>
+<h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
+<ul>
+<li>From <a href="Widget.html"><code>Widget</code></a>: <a href="Widget.html#isDerived"><code>isDerived</code></a>, <a href="Widget.html#isDeleted"><code>isDeleted</code></a>, <a href="Widget.html#raw"><code>raw</code></a>, <a href="Widget.html#widgetPtr"><code>widgetPtr</code></a>, <a href="Widget.html#equals"><code>equals</code></a>, <a href="Widget.html#hashCode"><code>hashCode</code></a>, <a href="Widget.html#toString"><code>toString</code></a>, <a href="Widget.html#x"><code>x</code></a>, <a href="Widget.html#y"><code>y</code></a>, <a href="Widget.html#width"><code>width</code></a>, <a href="Widget.html#height"><code>height</code></a>, <a href="Widget.html#w"><code>w</code></a>, <a href="Widget.html#h"><code>h</code></a>, <a href="Widget.html#resize"><code>resize</code></a>, <a href="Widget.html#widgetResize"><code>widgetResize</code></a>, <a href="Widget.html#setPos"><code>setPos</code></a>, <a href="Widget.html#setSize"><code>setSize</code></a>, <a href="Widget.html#withPos"><code>withPos</code></a>, <a href="Widget.html#withSize"><code>withSize</code></a>, <a href="Widget.html#withLabel"><code>withLabel</code></a>, <a href="Widget.html#withAlign"><code>withAlign</code></a>, <a href="Widget.html#withType"><code>withType</code></a>, <a href="Widget.html#belowOf"><code>belowOf</code></a>, <a href="Widget.html#aboveOf"><code>aboveOf</code></a>, <a href="Widget.html#rightOf"><code>rightOf</code></a>, <a href="Widget.html#leftOf"><code>leftOf</code></a>, <a href="Widget.html#centerOf"><code>centerOf</code></a>, <a href="Widget.html#centerX"><code>centerX</code></a>, <a href="Widget.html#centerY"><code>centerY</code></a>, <a href="Widget.html#centerOfParent"><code>centerOfParent</code></a>, <a href="Widget.html#sizeOf"><code>sizeOf</code></a>, <a href="Widget.html#sizeOfParent"><code>sizeOfParent</code></a>, <a href="Widget.html#label"><code>label</code></a>, <a href="Widget.html#label_-eq"><code>label_=</code></a>, <a href="Widget.html#measureLabel"><code>measureLabel</code></a>, <a href="Widget.html#labelSize"><code>labelSize</code></a>, <a href="Widget.html#labelSize_-eq"><code>labelSize_=</code></a>, <a href="Widget.html#labelColor"><code>labelColor</code></a>, <a href="Widget.html#labelColor_-eq"><code>labelColor_=</code></a>, <a href="Widget.html#labelFont"><code>labelFont</code></a>, <a href="Widget.html#labelFont_-eq"><code>labelFont_=</code></a>, <a href="Widget.html#labelType"><code>labelType</code></a>, <a href="Widget.html#labelType_-eq"><code>labelType_=</code></a>, <a href="Widget.html#redrawLabel"><code>redrawLabel</code></a>, <a href="Widget.html#align"><code>align</code></a>, <a href="Widget.html#align_-eq"><code>align_=</code></a>, <a href="Widget.html#box"><code>box</code></a>, <a href="Widget.html#box_-eq"><code>box_=</code></a>, <a href="Widget.html#color"><code>color</code></a>, <a href="Widget.html#color_-eq"><code>color_=</code></a>, <a href="Widget.html#selectionColor"><code>selectionColor</code></a>, <a href="Widget.html#selectionColor_-eq"><code>selectionColor_=</code></a>, <a href="Widget.html#tooltip"><code>tooltip</code></a>, <a href="Widget.html#tooltip_-eq"><code>tooltip_=</code></a>, <a href="Widget.html#typeCode"><code>typeCode</code></a>, <a href="Widget.html#typeCode_-eq"><code>typeCode_=</code></a>, <a href="Widget.html#image"><code>image</code></a>, <a href="Widget.html#image_-eq"><code>image_=</code></a>, <a href="Widget.html#setImageScaled"><code>setImageScaled</code></a>, <a href="Widget.html#deimage"><code>deimage</code></a>, <a href="Widget.html#deimage_-eq"><code>deimage_=</code></a>, <a href="Widget.html#show"><code>show</code></a>, <a href="Widget.html#hide"><code>hide</code></a>, <a href="Widget.html#visible"><code>visible</code></a>, <a href="Widget.html#visibleR"><code>visibleR</code></a>, <a href="Widget.html#active"><code>active</code></a>, <a href="Widget.html#activeR"><code>activeR</code></a>, <a href="Widget.html#active_-eq"><code>active_=</code></a>, <a href="Widget.html#activate"><code>activate</code></a>, <a href="Widget.html#deactivate"><code>deactivate</code></a>, <a href="Widget.html#changed"><code>changed</code></a>, <a href="Widget.html#setChanged"><code>setChanged</code></a>, <a href="Widget.html#clearChanged"><code>clearChanged</code></a>, <a href="Widget.html#redraw"><code>redraw</code></a>, <a href="Widget.html#when"><code>when</code></a>, <a href="Widget.html#when_-eq"><code>when_=</code></a>, <a href="Widget.html#takesEvents"><code>takesEvents</code></a>, <a href="Widget.html#takeFocus"><code>takeFocus</code></a>, <a href="Widget.html#hasFocus"><code>hasFocus</code></a>, <a href="Widget.html#visibleFocus"><code>visibleFocus</code></a>, <a href="Widget.html#visibleFocus_-eq"><code>visibleFocus_=</code></a>, <a href="Widget.html#damage"><code>damage</code></a>, <a href="Widget.html#damage_-eq"><code>damage_=</code></a>, <a href="Widget.html#setDamageArea"><code>setDamageArea</code></a>, <a href="Widget.html#clearDamage"><code>clearDamage</code></a>, <a href="Widget.html#inside"><code>inside</code></a>, <a href="Widget.html#parent"><code>parent</code></a>, <a href="Widget.html#parentWidget"><code>parentWidget</code></a>, <a href="Widget.html#window"><code>window</code></a>, <a href="Widget.html#topWindow"><code>topWindow</code></a>, <a href="Widget.html#isWindow"><code>isWindow</code></a>, <a href="Widget.html#isGroup"><code>isGroup</code></a>, <a href="Widget.html#asWindow"><code>asWindow</code></a>, <a href="Widget.html#asGroup"><code>asGroup</code></a>, <a href="Widget.html#doCallback"><code>doCallback</code></a>, <a href="Widget.html#clearHandle"><code>clearHandle</code></a>, <a href="Widget.html#handleEvent"><code>handleEvent</code></a>, <a href="Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="Widget.html#onDelete"><code>onDelete</code></a>, <a href="Widget.html#delete"><code>delete</code></a></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="Group.html" title="Group">&larr; Group</a><a class="next" href="HelpDialog.html" title="HelpDialog">HelpDialog &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tooltip - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Tooltip.html">Tooltip</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="tooltip"><a class="anchor" href="#tooltip"><code>Tooltip</code></a></h1>
+<p><strong>object</strong> <code>fltk.Tooltip</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/MiscWidgets.scala"><code>MiscWidgets.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">object</span> Tooltip</code></pre>
+<p>FLTK&#x27;s global tooltip settings (<code>Fl_Tooltip</code>). GUI thread only. A
+widget&#x27;s own tooltip text is <code>Widget.tooltip</code>.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="delay"><a class="anchor" href="#delay"><code>delay</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> delay: Float</code></pre>
+<p>Seconds before a tooltip shows.</p>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_delay"><code>Fl_Tooltip_delay</code></a> → C++ <code>Fl_Tooltip::delay</code> — cfltk: <code>Fl_Tooltip::delay()</code></li>
+</ul>
+<h3 id="delay_-eq"><a class="anchor" href="#delay_-eq"><code>delay_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> delay_=(s: Float): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_delay"><code>Fl_Tooltip_set_delay</code></a> → C++ <code>Fl_Tooltip::delay</code> — cfltk: <code>Fl_Tooltip::delay(f)</code></li>
+</ul>
+<h3 id="hideDelay"><a class="anchor" href="#hideDelay"><code>hideDelay</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hideDelay: Float</code></pre>
+<p>Seconds a tooltip stays.</p>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_hidedelay"><code>Fl_Tooltip_hidedelay</code></a> → C++ <code>Fl_Tooltip::hidedelay</code> — cfltk: <code>Fl_Tooltip::hidedelay()</code></li>
+</ul>
+<h3 id="hideDelay_-eq"><a class="anchor" href="#hideDelay_-eq"><code>hideDelay_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hideDelay_=(s: Float): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_hidedelay"><code>Fl_Tooltip_set_hidedelay</code></a> → C++ <code>Fl_Tooltip::hidedelay</code> — cfltk: <code>Fl_Tooltip::hidedelay(f)</code></li>
+</ul>
+<h3 id="hoverDelay"><a class="anchor" href="#hoverDelay"><code>hoverDelay</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hoverDelay: Float</code></pre>
+<p>Seconds before the next tooltip shows while one is showing.</p>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_hoverdelay"><code>Fl_Tooltip_hoverdelay</code></a> → C++ <code>Fl_Tooltip::hoverdelay</code> — cfltk: <code>Fl_Tooltip::hoverdelay()</code></li>
+</ul>
+<h3 id="hoverDelay_-eq"><a class="anchor" href="#hoverDelay_-eq"><code>hoverDelay_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> hoverDelay_=(s: Float): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_hoverdelay"><code>Fl_Tooltip_set_hoverdelay</code></a> → C++ <code>Fl_Tooltip::hoverdelay</code> — cfltk: <code>Fl_Tooltip::hoverdelay(f)</code></li>
+</ul>
+<h3 id="enabled"><a class="anchor" href="#enabled"><code>enabled</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> enabled: Boolean</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_enabled"><code>Fl_Tooltip_enabled</code></a> → C++ <code>Fl_Tooltip::enabled</code> — cfltk: <code>Fl_Tooltip::enabled()</code></li>
+</ul>
+<h3 id="enable"><a class="anchor" href="#enable"><code>enable</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> enable(on: Boolean = true): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_enable"><code>Fl_Tooltip_enable</code></a> → C++ <code>Fl_Tooltip::enable</code> — cfltk: <code>Fl_Tooltip::enable(b)</code></li>
+</ul>
+<h3 id="disable"><a class="anchor" href="#disable"><code>disable</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> disable(): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_disable"><code>Fl_Tooltip_disable</code></a> → C++ <code>Fl_Tooltip::disable</code> — cfltk: <code>Fl_Tooltip::disable()</code></li>
+</ul>
+<h3 id="font"><a class="anchor" href="#font"><code>font</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> font: Font</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_font"><code>Fl_Tooltip_font</code></a> → C++ <code>Fl_Tooltip::font</code> — cfltk: <code>Fl_Tooltip::font()</code></li>
+</ul>
+<h3 id="font_-eq"><a class="anchor" href="#font_-eq"><code>font_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> font_=(f: Font): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_font"><code>Fl_Tooltip_set_font</code></a> → C++ <code>Fl_Tooltip::font</code> — cfltk: <code>Fl_Tooltip::font(i)</code></li>
+</ul>
+<h3 id="fontSize"><a class="anchor" href="#fontSize"><code>fontSize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fontSize: Int</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_font_size"><code>Fl_Tooltip_font_size</code></a> → C++ <code>Fl_Tooltip::size</code> — cfltk: <code>Fl_Tooltip::size()</code></li>
+</ul>
+<h3 id="fontSize_-eq"><a class="anchor" href="#fontSize_-eq"><code>fontSize_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> fontSize_=(s: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_font_size"><code>Fl_Tooltip_set_font_size</code></a> → C++ <code>Fl_Tooltip::size</code> — cfltk: <code>Fl_Tooltip::size(s)</code></li>
+</ul>
+<h3 id="color"><a class="anchor" href="#color"><code>color</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> color: Color</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_color"><code>Fl_Tooltip_color</code></a> → C++ <code>Fl_Tooltip::color</code> — cfltk: <code>Fl_Tooltip::color()</code></li>
+</ul>
+<h3 id="color_-eq"><a class="anchor" href="#color_-eq"><code>color_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> color_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_color"><code>Fl_Tooltip_set_color</code></a> → C++ <code>Fl_Tooltip::color</code> — cfltk: <code>Fl_Tooltip::color(c)</code></li>
+</ul>
+<h3 id="textColor"><a class="anchor" href="#textColor"><code>textColor</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor: Color</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_text_color"><code>Fl_Tooltip_text_color</code></a> → C++ <code>Fl_Tooltip::textcolor</code> — cfltk: <code>Fl_Tooltip::textcolor()</code></li>
+</ul>
+<h3 id="textColor_-eq"><a class="anchor" href="#textColor_-eq"><code>textColor_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> textColor_=(c: Color): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_text_color"><code>Fl_Tooltip_set_text_color</code></a> → C++ <code>Fl_Tooltip::textcolor</code> — cfltk: <code>Fl_Tooltip::textcolor(c)</code></li>
+</ul>
+<h3 id="marginWidth"><a class="anchor" href="#marginWidth"><code>marginWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginWidth: Int</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_margin_width"><code>Fl_Tooltip_margin_width</code></a> → C++ <code>Fl_Tooltip::margin_width</code> — cfltk: <code>Fl_Tooltip::margin_width()</code></li>
+</ul>
+<h3 id="marginWidth_-eq"><a class="anchor" href="#marginWidth_-eq"><code>marginWidth_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginWidth_=(v: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_margin_width"><code>Fl_Tooltip_set_margin_width</code></a> → C++ <code>Fl_Tooltip::margin_width</code> — cfltk: <code>Fl_Tooltip::margin_width(v)</code></li>
+</ul>
+<h3 id="marginHeight"><a class="anchor" href="#marginHeight"><code>marginHeight</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginHeight: Int</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_margin_height"><code>Fl_Tooltip_margin_height</code></a> → C++ <code>Fl_Tooltip::margin_height</code> — cfltk: <code>Fl_Tooltip::margin_height()</code></li>
+</ul>
+<h3 id="marginHeight_-eq"><a class="anchor" href="#marginHeight_-eq"><code>marginHeight_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> marginHeight_=(v: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_margin_height"><code>Fl_Tooltip_set_margin_height</code></a> → C++ <code>Fl_Tooltip::margin_height</code> — cfltk: <code>Fl_Tooltip::margin_height(v)</code></li>
+</ul>
+<h3 id="wrapWidth"><a class="anchor" href="#wrapWidth"><code>wrapWidth</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wrapWidth: Int</code></pre>
+<p>Max width of a tooltip before its text wraps.</p>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_wrap_width"><code>Fl_Tooltip_wrap_width</code></a> → C++ <code>Fl_Tooltip::wrap_width</code> — cfltk: <code>Fl_Tooltip::wrap_width()</code></li>
+</ul>
+<h3 id="wrapWidth_-eq"><a class="anchor" href="#wrapWidth_-eq"><code>wrapWidth_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> wrapWidth_=(v: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_set_wrap_width"><code>Fl_Tooltip_set_wrap_width</code></a> → C++ <code>Fl_Tooltip::wrap_width</code> — cfltk: <code>Fl_Tooltip::wrap_width(v)</code></li>
+</ul>
+<h3 id="currentWidget"><a class="anchor" href="#currentWidget"><code>currentWidget</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> currentWidget: Option[Widget]</code></pre>
+<p>The widget whose tooltip is showing (or about to).</p>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_current_widget"><code>Fl_Tooltip_current_widget</code></a> → C++ <code>Fl_Tooltip::current</code> — cfltk: <code>Fl_Tooltip::current()</code></li>
+</ul>
+<h3 id="setCurrent"><a class="anchor" href="#setCurrent"><code>setCurrent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCurrent(w: Option[Widget]): Unit</code></pre>
+<p>Shows <code>w</code>&#x27;s tooltip now, as if the mouse entered it (None hides it).</p>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_current"><code>Fl_Tooltip_current</code></a> → C++ <code>Fl_Tooltip::current</code> — cfltk: <code>Fl_Tooltip::current(w)</code></li>
+</ul>
+<h3 id="currentWindow"><a class="anchor" href="#currentWindow"><code>currentWindow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> currentWindow: Option[WindowExt]</code></pre>
+<p>The tooltip window, while one is shown.</p>
+<ul>
+<li><a href="../sys/misc.html#Fl_Tooltip_current_window"><code>Fl_Tooltip_current_window</code></a> → C++ <code>Fl_Tooltip::current_window</code> — cfltk: <code>(void *)Fl_Tooltip::current_window()</code></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="Toggles.html" title="Toggles">&larr; Toggles</a><a class="next" href="Tree.html" title="Tree">Tree &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>

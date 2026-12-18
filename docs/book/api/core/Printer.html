@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printer - scala-native-fltk</title>
+<link rel="stylesheet" href="../../book.css">
+</head>
+<body data-root="../../">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="../../index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="../../index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="../../getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="../../layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="../../tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="../../tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="../../tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="../../tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="../../tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="../../tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="../../tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="../../tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="../../tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="../../tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="../../concepts-ownership.html"><strong>13.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="../../concepts-threading.html"><strong>14.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="../../concepts-strings-memory.html"><strong>15.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="../../concepts-images.html"><strong>16.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="../../concepts-drawing.html"><strong>17.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="../../concepts-fp-rules.html"><strong>18.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="../../concepts-names.html"><strong>19.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="../../gotchas.html"><strong>20.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="../../recipes.html"><strong>21.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="../../api-guide.html"><strong>22.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="../../api/index.html"><strong>23.</strong> Type index</a></li>
+<li class="chapter-item"><a class="active" href="../../api/core/index.html"><strong>24.</strong> fltk-core</a></li>
+<li class="chapter-item sub"><a class="active" href="../../api/core/Printer.html">Printer</a></li>
+<li class="chapter-item"><a href="../../api/enums.html"><strong>25.</strong> Enums</a></li>
+<li class="chapter-item"><a href="../../api/effect/index.html"><strong>26.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="../../api/sys/index.html"><strong>27.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="../../api/cfltk-index.html"><strong>28.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="../../api/rs-names.html"><strong>29.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="../../versions.html"><strong>30.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="../../glossary.html"><strong>31.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="../../examples.html"><strong>32.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="../../fp-vs-core.html"><strong>33.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="../../findings.html"><strong>34.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="../../pending-examples.html"><strong>35.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="../../journal.html"><strong>36.</strong> Journal</a></li>
+<li class="chapter-item"><a href="../../upstream-reports.html"><strong>37.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="../../other-bindings.html"><strong>38.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="../../notice.html"><strong>39.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<main class="content">
+<h1 id="printer"><a class="anchor" href="#printer"><code>Printer</code></a></h1>
+<p><strong>class</strong> <code>fltk.Printer</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Printer.scala"><code>Printer.scala</code></a></p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Printer <span class="k">private</span> (ptr0: Ptr[Fl_Printer]) <span class="k">extends</span> AutoCloseable</code></pre>
+<pre><code class="language-scala"><span class="k">object</span> Printer</code></pre>
+<p>Prints widgets (FLTK&#x27;s <code>Fl_Printer</code>, Rust&#x27;s <code>printer::Printer</code>): while a
+page is open, drawing (and <code>printWidget</code>) goes to the printer.
+{{{
+Using(Printer()) { p =&gt;
+if p.beginJob(1).isDefined then
+p.beginPage(); p.printWidget(w, 20, 20); p.endPage(); p.endJob()
+}
+}}}
+Not a widget: <code>close()</code> it. GUI thread only.</p>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="raw"><a class="anchor" href="#raw"><code>raw</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> raw: Ptr[Fl_Printer]</code></pre>
+<h3 id="beginJob"><a class="anchor" href="#beginJob"><code>beginJob</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> beginJob(pageCount: Int = 0): Option[(Int, Int)]</code></pre>
+<p>Shows the print dialog (a nested event loop). Some((fromPage, toPage))
+(0 when not chosen) if the job started, None if the user cancelled.
+Throws PrinterException if printing isn&#x27;t possible.</p>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_begin_job"><code>Fl_Printer_begin_job</code></a> <em>(blocking)</em> → C++ <code>Fl_Printer::begin_job</code> — cfltk: <code>self-&gt;begin_job(pagecount, frompage, topage, perr_message)</code></li>
+</ul>
+<h3 id="beginPage"><a class="anchor" href="#beginPage"><code>beginPage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> beginPage(): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_begin_page"><code>Fl_Printer_begin_page</code></a> → C++ <code>Fl_Printer::begin_page</code> — cfltk: <code>self-&gt;begin_page()</code></li>
+</ul>
+<h3 id="endPage"><a class="anchor" href="#endPage"><code>endPage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> endPage(): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_end_page"><code>Fl_Printer_end_page</code></a> → C++ <code>Fl_Printer::end_page</code> — cfltk: <code>self-&gt;end_page()</code></li>
+</ul>
+<h3 id="endJob"><a class="anchor" href="#endJob"><code>endJob</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> endJob(): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_end_job"><code>Fl_Printer_end_job</code></a> → C++ <code>Fl_Printer::end_job</code> — cfltk: <code>self-&gt;end_job()</code></li>
+</ul>
+<h3 id="printableRect"><a class="anchor" href="#printableRect"><code>printableRect</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> printableRect: (Int, Int)</code></pre>
+<p>(width, height) of the printable area, in points.</p>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_printable_rect"><code>Fl_Printer_printable_rect</code></a> → C++ <code>Fl_Printer::printable_rect</code> — cfltk: <code>self-&gt;printable_rect(w, h)</code></li>
+</ul>
+<h3 id="margins"><a class="anchor" href="#margins"><code>margins</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> margins: (Int, Int, Int, Int)</code></pre>
+<p>(left, top, right, bottom) margins.</p>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_margins"><code>Fl_Printer_margins</code></a> → C++ <code>Fl_Printer::margins</code> — cfltk: <code>self-&gt;margins(left, top, right, bottom)</code></li>
+</ul>
+<h3 id="origin"><a class="anchor" href="#origin"><code>origin</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> origin: (Int, Int)</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_origin"><code>Fl_Printer_origin</code></a> → C++ <code>Fl_Printer::origin</code> — cfltk: <code>self-&gt;origin(x, y)</code></li>
+</ul>
+<h3 id="setOrigin"><a class="anchor" href="#setOrigin"><code>setOrigin</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setOrigin(x: Int, y: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_origin"><code>Fl_Printer_set_origin</code></a> → C++ <code>Fl_Printer::origin</code> — cfltk: <code>self-&gt;origin(x, y)</code></li>
+</ul>
+<h3 id="scale"><a class="anchor" href="#scale"><code>scale</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scale(sx: Float, sy: Float): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_scale"><code>Fl_Printer_scale</code></a> → C++ <code>Fl_Printer::scale</code> — cfltk: <code>self-&gt;scale(scale_x, scale_y)</code></li>
+</ul>
+<h3 id="rotate"><a class="anchor" href="#rotate"><code>rotate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> rotate(degrees: Float): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_rotate"><code>Fl_Printer_rotate</code></a> → C++ <code>Fl_Printer::rotate</code> — cfltk: <code>self-&gt;rotate(angle)</code></li>
+</ul>
+<h3 id="translate"><a class="anchor" href="#translate"><code>translate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> translate(x: Int, y: Int): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_translate"><code>Fl_Printer_translate</code></a> → C++ <code>Fl_Printer::translate</code> — cfltk: <code>self-&gt;translate(x, y)</code></li>
+</ul>
+<h3 id="untranslate"><a class="anchor" href="#untranslate"><code>untranslate</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> untranslate(): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_untranslate"><code>Fl_Printer_untranslate</code></a> → C++ <code>Fl_Printer::untranslate</code> — cfltk: <code>self-&gt;untranslate()</code></li>
+</ul>
+<h3 id="setCurrent"><a class="anchor" href="#setCurrent"><code>setCurrent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setCurrent(): Unit</code></pre>
+<p>Makes it the current drawing surface.</p>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_current"><code>Fl_Printer_set_current</code></a> → C++ <code>Fl_Printer::set_current</code> — cfltk: <code>self-&gt;set_current()</code></li>
+</ul>
+<h3 id="isCurrent"><a class="anchor" href="#isCurrent"><code>isCurrent</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> isCurrent: Boolean</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_is_current"><code>Fl_Printer_is_current</code></a> → C++ <code>Fl_Printer::is_current</code> — cfltk: <code>self-&gt;is_current()</code></li>
+</ul>
+<h3 id="printWidget"><a class="anchor" href="#printWidget"><code>printWidget</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> printWidget(w: Widget, dx: Int = 0, dy: Int = 0): Unit</code></pre>
+<p>Draws <code>w</code> (and its children) at (dx, dy) of the page.</p>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_print_widget"><code>Fl_Printer_print_widget</code></a> → C++ <code>Fl_Printer::print_widget</code> — cfltk: <code>self-&gt;print_widget((Fl_Widget *)widget, delta_x, delta_y)</code></li>
+</ul>
+<h3 id="printWindow"><a class="anchor" href="#printWindow"><code>printWindow</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> printWindow(w: WindowExt, xOffset: Int = 0, yOffset: Int = 0): Unit</code></pre>
+<p>Prints a window with its decorations.</p>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_print_window"><code>Fl_Printer_print_window</code></a> → C++ <code>Fl_Printer::print_window</code> — cfltk: <code>self-&gt;print_window((Fl_Window *)win, x_offset, y_offset)</code></li>
+</ul>
+<h3 id="close"><a class="anchor" href="#close"><code>close</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> close(): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_delete"><code>Fl_Printer_delete</code></a> → C++ cfltk: <code>delete self</code></li>
+</ul>
+<h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
+<h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> apply(): Printer</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_new"><code>Fl_Printer_new</code></a> → C++ cfltk: <code>new Fl_Printer</code></li>
+</ul>
+<h3 id="setDialogTitle"><a class="anchor" href="#setDialogTitle"><code>setDialogTitle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogTitle(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_title"><code>Fl_Printer_set_dialog_title</code></a> → C++ cfltk: <code>Fl_Printer::dialog_title = msg</code></li>
+</ul>
+<h3 id="setDialogPrinter"><a class="anchor" href="#setDialogPrinter"><code>setDialogPrinter</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogPrinter(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_printer"><code>Fl_Printer_set_dialog_printer</code></a> → C++ cfltk: <code>Fl_Printer::dialog_printer = msg</code></li>
+</ul>
+<h3 id="setDialogRange"><a class="anchor" href="#setDialogRange"><code>setDialogRange</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogRange(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_range"><code>Fl_Printer_set_dialog_range</code></a> → C++ cfltk: <code>Fl_Printer::dialog_range = msg</code></li>
+</ul>
+<h3 id="setDialogCopies"><a class="anchor" href="#setDialogCopies"><code>setDialogCopies</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogCopies(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_copies"><code>Fl_Printer_set_dialog_copies</code></a> → C++ cfltk: <code>Fl_Printer::dialog_copies = msg</code></li>
+</ul>
+<h3 id="setDialogAll"><a class="anchor" href="#setDialogAll"><code>setDialogAll</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogAll(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_all"><code>Fl_Printer_set_dialog_all</code></a> → C++ cfltk: <code>Fl_Printer::dialog_all = msg</code></li>
+</ul>
+<h3 id="setDialogPages"><a class="anchor" href="#setDialogPages"><code>setDialogPages</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogPages(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_pages"><code>Fl_Printer_set_dialog_pages</code></a> → C++ cfltk: <code>Fl_Printer::dialog_pages = msg</code></li>
+</ul>
+<h3 id="setDialogFrom"><a class="anchor" href="#setDialogFrom"><code>setDialogFrom</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogFrom(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_from"><code>Fl_Printer_set_dialog_from</code></a> → C++ cfltk: <code>Fl_Printer::dialog_from = msg</code></li>
+</ul>
+<h3 id="setDialogTo"><a class="anchor" href="#setDialogTo"><code>setDialogTo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogTo(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_to"><code>Fl_Printer_set_dialog_to</code></a> → C++ cfltk: <code>Fl_Printer::dialog_to = msg</code></li>
+</ul>
+<h3 id="setDialogProperties"><a class="anchor" href="#setDialogProperties"><code>setDialogProperties</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogProperties(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_properties"><code>Fl_Printer_set_dialog_properties</code></a> → C++ cfltk: <code>Fl_Printer::dialog_properties = msg</code></li>
+</ul>
+<h3 id="setDialogCopyNo"><a class="anchor" href="#setDialogCopyNo"><code>setDialogCopyNo</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogCopyNo(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_copyNo"><code>Fl_Printer_set_dialog_copyNo</code></a> → C++ cfltk: <code>Fl_Printer::dialog_copyNo = msg</code></li>
+</ul>
+<h3 id="setDialogPrintButton"><a class="anchor" href="#setDialogPrintButton"><code>setDialogPrintButton</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogPrintButton(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_print_button"><code>Fl_Printer_set_dialog_print_button</code></a> → C++ cfltk: <code>Fl_Printer::dialog_print_button = msg</code></li>
+</ul>
+<h3 id="setDialogCancelButton"><a class="anchor" href="#setDialogCancelButton"><code>setDialogCancelButton</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogCancelButton(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_cancel_button"><code>Fl_Printer_set_dialog_cancel_button</code></a> → C++ cfltk: <code>Fl_Printer::dialog_cancel_button = msg</code></li>
+</ul>
+<h3 id="setDialogPrintToFile"><a class="anchor" href="#setDialogPrintToFile"><code>setDialogPrintToFile</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setDialogPrintToFile(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_dialog_print_to_file"><code>Fl_Printer_set_dialog_print_to_file</code></a> → C++ cfltk: <code>Fl_Printer::dialog_print_to_file = msg</code></li>
+</ul>
+<h3 id="setPropertyTitle"><a class="anchor" href="#setPropertyTitle"><code>setPropertyTitle</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setPropertyTitle(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_property_title"><code>Fl_Printer_set_property_title</code></a> → C++ cfltk: <code>Fl_Printer::property_title = msg</code></li>
+</ul>
+<h3 id="setPropertyPagesize"><a class="anchor" href="#setPropertyPagesize"><code>setPropertyPagesize</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setPropertyPagesize(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_property_pagesize"><code>Fl_Printer_set_property_pagesize</code></a> → C++ cfltk: <code>Fl_Printer::property_pagesize = msg</code></li>
+</ul>
+<h3 id="setPropertyMode"><a class="anchor" href="#setPropertyMode"><code>setPropertyMode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setPropertyMode(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_property_mode"><code>Fl_Printer_set_property_mode</code></a> → C++ cfltk: <code>Fl_Printer::property_mode = msg</code></li>
+</ul>
+<h3 id="setPropertyUse"><a class="anchor" href="#setPropertyUse"><code>setPropertyUse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setPropertyUse(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_property_use"><code>Fl_Printer_set_property_use</code></a> → C++ cfltk: <code>Fl_Printer::property_use = msg</code></li>
+</ul>
+<h3 id="setPropertySave"><a class="anchor" href="#setPropertySave"><code>setPropertySave</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setPropertySave(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_property_save"><code>Fl_Printer_set_property_save</code></a> → C++ cfltk: <code>Fl_Printer::property_save = msg</code></li>
+</ul>
+<h3 id="setPropertyCancel"><a class="anchor" href="#setPropertyCancel"><code>setPropertyCancel</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setPropertyCancel(s: String): Unit</code></pre>
+<ul>
+<li><a href="../sys/printer.html#Fl_Printer_set_property_cancel"><code>Fl_Printer_set_property_cancel</code></a> → C++ cfltk: <code>Fl_Printer::property_cancel = msg</code></li>
+</ul>
+
+<nav class="pager"><a class="prev" href="Preferences.html" title="Preferences">&larr; Preferences</a><a class="next" href="PrinterException.html" title="PrinterException">PrinterException &rarr;</a></nav>
+</main>
+</div>
+<script src="../../search-index.js"></script>
+<script src="../../book.js"></script>
+</body>
+</html>
