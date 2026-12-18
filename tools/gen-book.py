@@ -4,6 +4,7 @@ plus API reference pages parsed from the Scala sources and the cfltk sources.
 
     python3 -I tools/gen-book.py                # from the repository root
     python3 -I tools/gen-book.py --keep-going   # write even if links are broken (still exits 1)
+    python3 -I tools/gen-book.py --no-cfltk     # without native/ (C++ columns left empty)
 
 Python 3 standard library only. Output is deterministic (no timestamps) and uses
 relative links only, so docs/book/index.html opens from file:// with no server.
@@ -2270,6 +2271,9 @@ def main():
     os.chdir(ROOT)
     book = Book()
     book.load_api()
+    if not book.have_cfltk and "--no-cfltk" not in sys.argv:
+        raise SystemExit("cfltk's sources (%s) are missing, so the FLTK C++ columns would be empty.\n"
+                         "Run native/fetch.sh first, or pass --no-cfltk to generate without them." % CFLTK)
     book.compute_callers()
     book.plan()
     book.render_all()

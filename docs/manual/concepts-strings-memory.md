@@ -28,7 +28,7 @@ FLTK and cfltk handle string arguments in three ways:
 
 The constructor case is the one that bites every binding. cfltk's `Fl_Button_new(x, y, w, h, title)`
 passes `title` to FLTK's constructor, which stores the pointer without copying it. With a zone string,
-the label points at freed memory as soon as the zone ends. `Widget.create` therefore passes `null`
+the label points at freed memory as soon as the zone ends. The internal `Widget.create` therefore passes `null`
 and then sets the label:
 
 ```scala
@@ -71,7 +71,7 @@ A few cfltk functions return memory that is wrong to free with `free()`, or don'
 result. The library works around them:
 
 - `Fl_Tree_item_pathname` ignores the buffer length and doesn't write a terminator, so
-  `TreeItem.pathname` passes a zeroed 257-byte buffer
+  [`Tree.itemPathname`](api:Tree.itemPathname) passes a zeroed 257-byte buffer
   ([Findings 2.6](../FINDINGS.md#26-fl_tree_item_pathname-ignores-the-callers-buffer-length-and-doesnt-terminate-cfltk-bug)).
 - `Fl_Tree_Item_label` returns `new[]` memory and crashes on an item without a label. The library
   never creates such an item

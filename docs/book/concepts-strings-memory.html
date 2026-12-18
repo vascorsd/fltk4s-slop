@@ -85,7 +85,7 @@ The zone&#x27;s memory is freed right after the call, and FLTK keeps its own cop
 </tbody></table></div>
 <p>The constructor case is the one that bites every binding. cfltk&#x27;s <code>Fl_Button_new(x, y, w, h, title)</code>
 passes <code>title</code> to FLTK&#x27;s constructor, which stores the pointer without copying it. With a zone string,
-the label points at freed memory as soon as the zone ends. <code>Widget.create</code> therefore passes <code>null</code>
+the label points at freed memory as soon as the zone ends. The internal <code>Widget.create</code> therefore passes <code>null</code>
 and then sets the label:</p>
 <pre><code class="language-scala"><span class="k">val</span> wd = wrap(ops.`<span class="k">new</span>`(x, y, w, h, null))
 <span class="k">if</span> label.nonEmpty <span class="k">then</span> wd.label = label</code></pre>
@@ -116,7 +116,7 @@ memory with cfltk&#x27;s <code>Fl_free_str</code> (<a href="findings.html#23-tex
 result. The library works around them:</p>
 <ul>
 <li><code>Fl_Tree_item_pathname</code> ignores the buffer length and doesn&#x27;t write a terminator, so
-<code>TreeItem.pathname</code> passes a zeroed 257-byte buffer
+<a href="api/core/Tree.html#itemPathname"><code>Tree.itemPathname</code></a> passes a zeroed 257-byte buffer
 (<a href="findings.html#26-fl_tree_item_pathname-ignores-the-callers-buffer-length-and-doesnt-terminate-cfltk-bug">Findings 2.6</a>).</li>
 <li><code>Fl_Tree_Item_label</code> returns <code>new[]</code> memory and crashes on an item without a label. The library
 never creates such an item

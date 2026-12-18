@@ -34,7 +34,7 @@ FLTK isn't thread-safe, and on macOS only the main thread may touch the UI. Ever
 checks which thread it runs on and throws `NotOnGuiThreadException` on any other thread. From other
 threads, use [`App.execute`](api:App.execute), [`App.awake`](api:App.awake), a
 [`Channel`](api:Channel), or `gui.exec` in `fltk-effect`.
-**Guarded** (`App.checkThread`, in [App.scala](../../modules/fltk-core/src/main/scala/fltk/App.scala)).
+**Guarded** (the internal `App.checkThread`, in [App.scala](../../modules/fltk-core/src/main/scala/fltk/App.scala)).
 See [Threads and the event loop](concepts-threading.md).
 
 ### `Fl_lock` must not block the garbage collector
@@ -80,7 +80,7 @@ Tests: [`regress/many_timeouts`](../EXAMPLES.md#regress-many-timeouts),
 
 On macOS, `Fl::wait` sleeps until the next event, and a window going away isn't an event. So
 `App.run()` slept forever after a one-shot timer hid or deleted the last window. `hide()` and
-`delete()` now wake the loop when no window is left. **Fixed in code** (`App.wakeIfNoWindows`).
+`delete()` now wake the loop when no window is left. **Fixed in code** (the internal `App.wakeIfNoWindows`).
 [Findings 1.10](../FINDINGS.md#110-on-macos-hiding-the-last-window-from-a-timer-leaves-flwait-asleep-fltk-behaviour-macos).
 Test: `examples/soak`.
 
@@ -208,7 +208,7 @@ Tests: [`regress/draw_hook_throws`](../EXAMPLES.md#regress-draw-hook-throws),
 
 cfltk's `X_new(x, y, w, h, title)` gives `title` to the FLTK constructor, which keeps the pointer.
 `Fl_Menu_Item_set_label` keeps it too. A string from a `Zone` dangles once the zone ends. `fltk-core`
-creates widgets with a null label and then calls `copy_label` (`Widget.create`), and menu labels go
+creates widgets with a null label and then calls `copy_label` (the internal `Widget.create`), and menu labels go
 through `add`, which copies. **Fixed in code.**
 [Findings 2.1](../FINDINGS.md#21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high).
 Test: [`upstreambugs/pointers_kept`](../EXAMPLES.md#upstreambugs-pointers-kept).
@@ -259,7 +259,7 @@ Test: [`regress/nul_in_strings`](../EXAMPLES.md#regress-nul-in-strings).
 
 ### Tree paths and labels
 
-`Fl_Tree_item_pathname` ignores the buffer length and doesn't terminate the string. `TreeItem.pathname`
+`Fl_Tree_item_pathname` ignores the buffer length and doesn't terminate the string. [`Tree.itemPathname`](api:Tree.itemPathname)
 passes a zeroed 257-byte buffer. **Fixed in code.**
 [Findings 2.6](../FINDINGS.md#26-fl_tree_item_pathname-ignores-the-callers-buffer-length-and-doesnt-terminate-cfltk-bug).
 Test: [`upstreambugs/tree_pathname_unterminated`](../EXAMPLES.md#upstreambugs-tree-pathname-unterminated).

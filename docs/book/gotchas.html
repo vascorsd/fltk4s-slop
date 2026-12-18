@@ -94,7 +94,7 @@ reviewed them. Every claim links to its source, so check it before you rely on i
 checks which thread it runs on and throws <code>NotOnGuiThreadException</code> on any other thread. From other
 threads, use <a href="api/core/App.html#execute"><code>App.execute</code></a>, <a href="api/core/App.html#awake"><code>App.awake</code></a>, a
 <a href="api/core/Channel.html"><code>Channel</code></a>, or <code>gui.exec</code> in <code>fltk-effect</code>.
-<strong>Guarded</strong> (<code>App.checkThread</code>, in <a href="../../modules/fltk-core/src/main/scala/fltk/App.scala">App.scala</a>).
+<strong>Guarded</strong> (the internal <code>App.checkThread</code>, in <a href="../../modules/fltk-core/src/main/scala/fltk/App.scala">App.scala</a>).
 See <a href="concepts-threading.html">Threads and the event loop</a>.</p>
 <h3 id="fl_lock-must-not-block-the-garbage-collector"><a class="anchor" href="#fl_lock-must-not-block-the-garbage-collector"><code>Fl_lock</code> must not block the garbage collector</a></h3>
 <p>Scala Native&#x27;s GC stops every thread before it collects. A worker waiting inside C for FLTK&#x27;s lock
@@ -130,7 +130,7 @@ Tests: <a href="examples.html#regress-many-timeouts"><code>regress/many_timeouts
 <h3 id="hiding-the-last-window-from-a-timer-macos"><a class="anchor" href="#hiding-the-last-window-from-a-timer-macos">Hiding the last window from a timer (macOS)</a></h3>
 <p>On macOS, <code>Fl::wait</code> sleeps until the next event, and a window going away isn&#x27;t an event. So
 <code>App.run()</code> slept forever after a one-shot timer hid or deleted the last window. <code>hide()</code> and
-<code>delete()</code> now wake the loop when no window is left. <strong>Fixed in code</strong> (<code>App.wakeIfNoWindows</code>).
+<code>delete()</code> now wake the loop when no window is left. <strong>Fixed in code</strong> (the internal <code>App.wakeIfNoWindows</code>).
 <a href="findings.html#110-on-macos-hiding-the-last-window-from-a-timer-leaves-flwait-asleep-fltk-behaviour-macos">Findings 1.10</a>.
 Test: <code>examples/soak</code>.</p>
 <h3 id="quitting-from-another-thread"><a class="anchor" href="#quitting-from-another-thread">Quitting from another thread</a></h3>
@@ -226,7 +226,7 @@ Tests: <a href="examples.html#regress-draw-hook-throws"><code>regress/draw_hook_
 <h3 id="constructors-and-some-setters-keep-your-pointer"><a class="anchor" href="#constructors-and-some-setters-keep-your-pointer">Constructors and some setters keep your pointer</a></h3>
 <p>cfltk&#x27;s <code>X_new(x, y, w, h, title)</code> gives <code>title</code> to the FLTK constructor, which keeps the pointer.
 <code>Fl_Menu_Item_set_label</code> keeps it too. A string from a <code>Zone</code> dangles once the zone ends. <code>fltk-core</code>
-creates widgets with a null label and then calls <code>copy_label</code> (<code>Widget.create</code>), and menu labels go
+creates widgets with a null label and then calls <code>copy_label</code> (the internal <code>Widget.create</code>), and menu labels go
 through <code>add</code>, which copies. <strong>Fixed in code.</strong>
 <a href="findings.html#21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high">Findings 2.1</a>.
 Test: <a href="examples.html#upstreambugs-pointers-kept"><code>upstreambugs/pointers_kept</code></a>.</p>
@@ -264,7 +264,7 @@ fltk-rs rejects such strings. Here they are cut. <strong>Documented.</strong>
 <a href="findings.html#13-from-fltks-and-fltk-rss-own-documentation">Findings 13</a>.
 Test: <a href="examples.html#regress-nul-in-strings"><code>regress/nul_in_strings</code></a>.</p>
 <h3 id="tree-paths-and-labels"><a class="anchor" href="#tree-paths-and-labels">Tree paths and labels</a></h3>
-<p><code>Fl_Tree_item_pathname</code> ignores the buffer length and doesn&#x27;t terminate the string. <code>TreeItem.pathname</code>
+<p><code>Fl_Tree_item_pathname</code> ignores the buffer length and doesn&#x27;t terminate the string. <a href="api/core/Tree.html#itemPathname"><code>Tree.itemPathname</code></a>
 passes a zeroed 257-byte buffer. <strong>Fixed in code.</strong>
 <a href="findings.html#26-fl_tree_item_pathname-ignores-the-callers-buffer-length-and-doesnt-terminate-cfltk-bug">Findings 2.6</a>.
 Test: <a href="examples.html#upstreambugs-tree-pathname-unterminated"><code>upstreambugs/tree_pathname_unterminated</code></a>.</p>
