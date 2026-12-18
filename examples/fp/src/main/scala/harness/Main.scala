@@ -25,6 +25,7 @@ object Main extends FltkApp:
   def run(gui: Gui, args: List[String]): IO[ExitCode] =
     args match
       case Nil | List("--list") => IO(all.foreach(e => println(e.name))).as(ExitCode.Success)
+      case List("--soak")       => FpSoak.run(gui)
       case List(name) =>
         find(name) match
           case Left(err) => IO.println(err).as(ExitCode(2))
@@ -32,7 +33,7 @@ object Main extends FltkApp:
             scala.sys.env.get("FLTK_SMOKE").flatMap(_.toDoubleOption) match
               case None       => ex.ui(gui).use(ex.awaitDone).as(ExitCode.Success)
               case Some(secs) => smoke(gui, ex, secs)
-      case _ => IO.println("usage: fp [--list | <example>]").as(ExitCode(2))
+      case _ => IO.println("usage: fp [--list | --soak | <example>]").as(ExitCode(2))
 
   private def find(name: String): Either[String, FpExample] =
     val q = name.toLowerCase

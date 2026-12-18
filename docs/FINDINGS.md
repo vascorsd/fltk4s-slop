@@ -115,6 +115,37 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 ---
 
+### 1.11 A window shown and then deleted from a GUI task leaks about 0.5 MB of native memory (OPEN, macOS)
+
+Found by the fp soak test (`fp --soak`, [`examples/fp/src/main/scala/harness/FpSoak.scala`](../examples/fp/src/main/scala/harness/FpSoak.scala)),
+which measures native memory in use with macOS `malloc_zone_statistics` (RSS is useless here: it
+swings by hundreds of MB as the allocator caches freed memory).
+
+What is established, with `FP_SOAK_VARIANT` (each run 15–45 s, `SCALANATIVE_MAX_HEAP_SIZE=128m`
+or not, same result):
+
+| Variant (core code only, inside one `gui.exec` per cycle) | Native memory in use |
+|---|---|
+| `core-noshow`: a window with a group, 6 buttons, an input, a text editor and buffer, created and deleted, never shown | flat at 5 MB over 355,000 cycles |
+| `core`: the same, every 25th window shown, then deleted in the same task | grows about 0.5 MB per shown window (293 → 702 MB in 30 s) |
+| `core-nowidgets`, `core-notext`, `core-xy` (`Window(x, y, w, h)`), `core-hidefirst` (hide before delete) | grows the same way |
+| `core-later`: the shown window deleted in a second `gui.exec`, 5 ms later | grows too |
+| `all`, `bare`: the fp layer's resources and streams | grows the same way; the fp layer adds nothing measurable |
+
+Not established: the cause. [`examples/soak`](../examples/soak/src/main/scala/Soak.scala) shows
+about 2,000 windows in 5 minutes with flat memory. It shows a window from a timer callback and
+deletes it in the next timer callback, where `delete()` is deferred to FLTK's `Fl::delete_widget`,
+and the loop idles between cycles. The fp soak shows and deletes from tasks drained by the event
+loop's awake handler, back to back. Candidates: Cocoa objects released through the autorelease pool
+or the run loop, which a busy loop may never drain; FLTK's Cocoa driver freeing on a later event;
+something in how `App.drain` runs tasks. Next steps: measure `examples/soak` with
+`malloc_zone_statistics` too; run the `core` variant with the cycle in a timer callback (count live
+widgets after the deferred deletion has run, not right after the cycle); try `Fl::delete_widget`
+from a task; check whether an idle loop between cycles stops the growth.
+
+Until then: a program that shows and deletes many windows (dialogs built as windows) may grow by
+about 0.5 MB per window. `fp --soak` fails because of this. It is a known failure, not a flake.
+
 ## 2. Strings and pointers
 
 ### 2.1 Constructors and label setters keep the caller's pointer (cfltk/FLTK behaviour, HIGH)

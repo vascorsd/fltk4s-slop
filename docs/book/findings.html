@@ -178,6 +178,33 @@ test. Only bugs that can be shown safely in-process have one; crashes and memory
 <li><strong>Test:</strong> <code>examples/soak</code>. Its final check hides the last window from a one-shot timer. Without the fix, 2 of 2 runs hung; with it, 2 of 2 exited. A small in-process test didn&#x27;t reproduce it, because the window being hidden was in front.</li>
 </ul>
 <hr>
+<h3 id="111-a-window-shown-and-then-deleted-from-a-gui-task-leaks-about-05-mb-of-native-memory-open-macos"><a class="anchor" href="#111-a-window-shown-and-then-deleted-from-a-gui-task-leaks-about-05-mb-of-native-memory-open-macos">1.11 A window shown and then deleted from a GUI task leaks about 0.5 MB of native memory (OPEN, macOS)</a></h3>
+<p>Found by the fp soak test (<code>fp --soak</code>, <a href="../../examples/fp/src/main/scala/harness/FpSoak.scala"><code>examples/fp/src/main/scala/harness/FpSoak.scala</code></a>),
+which measures native memory in use with macOS <code>malloc_zone_statistics</code> (RSS is useless here: it
+swings by hundreds of MB as the allocator caches freed memory).</p>
+<p>What is established, with <code>FP_SOAK_VARIANT</code> (each run 15–45 s, <code>SCALANATIVE_MAX_HEAP_SIZE=128m</code>
+or not, same result):</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Variant (core code only, inside one <code>gui.exec</code> per cycle)</th><th>Native memory in use</th></tr></thead>
+<tbody>
+<tr><td><code>core-noshow</code>: a window with a group, 6 buttons, an input, a text editor and buffer, created and deleted, never shown</td><td>flat at 5 MB over 355,000 cycles</td></tr>
+<tr><td><code>core</code>: the same, every 25th window shown, then deleted in the same task</td><td>grows about 0.5 MB per shown window (293 → 702 MB in 30 s)</td></tr>
+<tr><td><code>core-nowidgets</code>, <code>core-notext</code>, <code>core-xy</code> (<code>Window(x, y, w, h)</code>), <code>core-hidefirst</code> (hide before delete)</td><td>grows the same way</td></tr>
+<tr><td><code>core-later</code>: the shown window deleted in a second <code>gui.exec</code>, 5 ms later</td><td>grows too</td></tr>
+<tr><td><code>all</code>, <code>bare</code>: the fp layer&#x27;s resources and streams</td><td>grows the same way; the fp layer adds nothing measurable</td></tr>
+</tbody></table></div>
+<p>Not established: the cause. <a href="../../examples/soak/src/main/scala/Soak.scala"><code>examples/soak</code></a> shows
+about 2,000 windows in 5 minutes with flat memory. It shows a window from a timer callback and
+deletes it in the next timer callback, where <code>delete()</code> is deferred to FLTK&#x27;s <code>Fl::delete_widget</code>,
+and the loop idles between cycles. The fp soak shows and deletes from tasks drained by the event
+loop&#x27;s awake handler, back to back. Candidates: Cocoa objects released through the autorelease pool
+or the run loop, which a busy loop may never drain; FLTK&#x27;s Cocoa driver freeing on a later event;
+something in how <code>App.drain</code> runs tasks. Next steps: measure <code>examples/soak</code> with
+<code>malloc_zone_statistics</code> too; run the <code>core</code> variant with the cycle in a timer callback (count live
+widgets after the deferred deletion has run, not right after the cycle); try <code>Fl::delete_widget</code>
+from a task; check whether an idle loop between cycles stops the growth.</p>
+<p>Until then: a program that shows and deletes many windows (dialogs built as windows) may grow by
+about 0.5 MB per window. <code>fp --soak</code> fails because of this. It is a known failure, not a flake.</p>
 <h2 id="2-strings-and-pointers"><a class="anchor" href="#2-strings-and-pointers">2. Strings and pointers</a></h2>
 <h3 id="21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high"><a class="anchor" href="#21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high">2.1 Constructors and label setters keep the caller&#x27;s pointer (cfltk/FLTK behaviour, HIGH)</a></h3>
 <ul>

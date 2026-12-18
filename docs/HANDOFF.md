@@ -106,14 +106,16 @@ worktree, merged with `--no-ff`. Lessons:
 
 Smaller and provable first.
 
-1. **Screenshots that don't depend on focus.** Clear keyboard focus and hover before capturing, so
-   comparisons stop depending on the desktop. Needs a one-time baseline regeneration.
+1. **The native-memory leak of shown-then-deleted windows** ([FINDINGS 1.11](FINDINGS.md)). The fp
+   soak (`fp --soak`) fails because of it; its `FP_SOAK_VARIANT`s narrow it down. Find the cause,
+   fix it in core, make `fp --soak` pass, and add native memory (`malloc_zone_statistics`) to the
+   core soak too.
 2. **A consistency pass over fltk-effect.** Four agents extended it in parallel: event streams
    (`subscribeEvents`, `subscribeEventsWith`, `Claim.scala`, `Emitter`) and app-state helpers
    (`harness/Mvu`, `harness/Loop`, fltktest's `Support.Machine`, rs's `PortKit`) overlap. Merge the
    overlaps, document hook ownership in one place, keep every fp test passing.
-3. **An fp soak test.** The soak covers core only. Build and release fp UIs and streams in a loop
-   for minutes and check `Diagnostics.counts`, live widgets and RSS.
+3. **Done:** focus-independent screenshots (both harnesses clear focus and hover before capturing),
+   one owner per handle hook in fltk-effect, streams that end on release, and the fp soak test.
 4. **Remove duplication** between core and fp examples (screenshot code, `FlSchemeChoice`,
    `ResizeArrows`, `ResizeRule`, terminal's widget tests): a small shared module.
 5. **Typed wrappers for core gaps** (FINDINGS §12): `Fl::option`, overlay drawing, settable event

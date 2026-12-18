@@ -34,6 +34,7 @@ examples/fp/smoke.sh [regex]             # fp examples + fltk-effect regression 
 examples/fp/fp-compare.sh [regex]        # fp vs core: screenshots must be byte-identical
 SCALANATIVE_MAX_HEAP_SIZE=32m sbt stress/run
 sbt soak/run                             # 5 minutes (SOAK_SECONDS to change)
+target/out/native0.5/scala-3.10.1/fp/fp --soak   # fp soak; KNOWN FAILURE, docs/FINDINGS.md 1.11
 docs/gen-examples.sh [regex]             # docs/EXAMPLES.md + new screenshots + memory/CPU
 python3 -I docs/gen-pending.py           # docs/PENDING-EXAMPLES.md
 ```
