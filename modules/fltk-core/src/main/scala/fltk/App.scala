@@ -3,6 +3,7 @@ package fltk
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicBoolean
 import scala.concurrent.ExecutionContext
+import scala.scalanative.meta.LinktimeInfo
 import scala.scalanative.runtime.{fromRawPtr, Intrinsics}
 import scala.scalanative.unsafe.*
 import scala.scalanative.unsigned.*
@@ -162,8 +163,14 @@ object App extends AppExtras:
       val task = tasks.poll()
       if task == null then more = false
       else
+        // macOS: tasks run outside Fl::wait, so outside the autorelease pool
+        // FLTK keeps around event handling. Cocoa objects autoreleased by a
+        // task (showing, hiding, deleting windows) would never be freed:
+        // about 0.5 MB per window shown and deleted (docs/FINDINGS.md 1.11).
+        val pool = if LinktimeInfo.isMac then ObjC.objc_autoreleasePoolPush() else null
         try task.run()
         catch case NonFatal(t) => reportError(t)
+        finally if LinktimeInfo.isMac then ObjC.objc_autoreleasePoolPop(pool)
 
   // ------------------------------------------------------------ errors ----
 
@@ -375,3 +382,11 @@ object Screen extends ScreenExtras:
   private def xywh(f: (Ptr[CInt], Ptr[CInt], Ptr[CInt], Ptr[CInt]) => Unit) =
     App.checkThread()
     Zone { val a = alloc[CInt](4); f(a, a + 1, a + 2, a + 3); (a(0), a(1), a(2), a(3)) }
+
+/** The Objective-C runtime's autorelease pools (macOS only: every call is
+  * guarded by `LinktimeInfo.isMac`, so other platforms don't link it).
+  */
+@extern
+private[fltk] object ObjC:
+  def objc_autoreleasePoolPush(): Ptr[Byte] = extern
+  def objc_autoreleasePoolPop(pool: Ptr[Byte]): Unit = extern

@@ -40,7 +40,7 @@ sbt 2 separates commands with `;`. The build has these projects ([build.sbt](../
 | `effect` | `modules/fltk-effect` | cats-effect + fs2 layer (package `fltk.effect`) |
 | `plain` | `examples/plain` | a small callbacks-and-mutable-state app |
 | `demo` | `examples/demo` | the same kind of app, Elm-style with streams |
-| `upstream` | `examples/upstream` | 146 ported examples and 42 regression tests, one binary |
+| `upstream` | `examples/upstream` | 146 ported examples and 43 regression tests, one binary |
 | `fp` | `examples/fp` | fp-style versions of the ports, plus fltk-effect regression tests |
 | `stress` | `examples/stress` | threading/GC torture test |
 | `soak` | `examples/soak` | 5-minute leak and stability test |

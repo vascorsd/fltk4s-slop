@@ -22,8 +22,9 @@ import fltk.effect.*
   *   allocator keeps cached, and swings by hundreds of MB) keeps growing
   *   after warm-up, the first third of the run (over 20% and 25 MB).
   *
-  * KNOWN FAILURE: windows shown and then deleted from a GUI task leak about
-  * 0.5 MB of native memory each (docs/FINDINGS.md 1.11), so this fails.
+  * It found that windows shown and then deleted from a GUI task leaked about
+  * 0.5 MB of native memory each on macOS (docs/FINDINGS.md 1.11, fixed in
+  * `App`; regression test regress/window_show_delete_in_task).
   */
 /** macOS malloc statistics: bytes of native memory in use right now, which,
   * unlike RSS, doesn't count memory the allocator keeps cached after free.
@@ -66,7 +67,7 @@ object FpSoak:
 
   private def check(cond: Boolean, msg: => String): IO[Unit] = IO.raiseUnless(cond)(AssertionError(msg))
 
-  // FP_SOAK_VARIANT, to find where memory goes (docs/FINDINGS.md 1.11):
+  // FP_SOAK_VARIANT, to find where memory goes (how FINDINGS 1.11 was found):
   //   all  (default) the full cycle below
   //   bare the same UI as Resources, no streams and no checks
   //   core the same widgets made and deleted by core code in one gui.exec,

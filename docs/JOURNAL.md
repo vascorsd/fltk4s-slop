@@ -104,6 +104,18 @@ The tags and commits are listed in the README's "History" section.
     - Lesson: screenshots of focus-dependent things (text cursor, focus box) only compare reliably
       when both sides are captured in the same session, with no other GUI programs running.
 
+13. **Handoff, manual, fp soak**
+    - [HANDOFF.md](HANDOFF.md) and `CLAUDE.md` hold the purpose, process and open work for whoever
+      picks this up next. The manual ([book/index.html](book/index.html)) is generated from the
+      sources by `tools/gen-book.py`.
+    - Screenshots no longer depend on focus or hover: both harnesses clear them before capturing.
+    - `fltk-effect`: one owner per handle hook, and streams end when their subscription is released.
+    - An fp soak test (`fp --soak`) found a real leak in core: on macOS, tasks queued with
+      `App.execute` ran outside FLTK's autorelease pool, so every window shown and deleted from a
+      task leaked about 0.5 MB (FINDINGS 1.11). The timer-driven core soak could not see it, and RSS
+      hid it in noise. Measuring malloc's bytes in use and bisecting with soak variants found it.
+      Both soaks now check native memory in use.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |
@@ -147,6 +159,9 @@ A fresh clone was tested the same way, and regenerating the bindings gave no dif
   - the `Font.set` dangling string
 - **Screenshots find what self-checks don't.** The first full screenshot run showed `go/crud` laid out
   sideways: Rust and FLTK disagree on `Flex` defaults (FINDINGS 8.6). Its self-test passed anyway.
+- **Soak the way users run code.** The core soak drove everything from timers, the one path that
+  was always inside an autorelease pool. The leak only showed when the fp layer did the same work
+  from tasks. Measure native memory with the allocator's own statistics, not RSS.
 - **Read the C code, not the header docs.** Most cfltk bugs in FINDINGS are visible in a few lines
   of `src/cfl_*.cpp`, but not from the headers.
 

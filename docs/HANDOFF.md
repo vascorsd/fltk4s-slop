@@ -49,6 +49,7 @@ SKIP_LINK=1 examples/fp/fp-compare.sh              # twice; 0 different both tim
 SKIP_LINK=1 examples/fp/fp-compare.sh
 SCALANATIVE_MAX_HEAP_SIZE=32m target/out/native0.5/scala-3.10.1/stress/stress
 target/out/native0.5/scala-3.10.1/soak/soak        # 5 minutes; memory must stay flat
+target/out/native0.5/scala-3.10.1/fp/fp --soak     # 5 minutes, the same through fltk-effect
 git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"   # must print nothing
 ```
 
@@ -106,10 +107,9 @@ worktree, merged with `--no-ff`. Lessons:
 
 Smaller and provable first.
 
-1. **The native-memory leak of shown-then-deleted windows** ([FINDINGS 1.11](FINDINGS.md)). The fp
-   soak (`fp --soak`) fails because of it; its `FP_SOAK_VARIANT`s narrow it down. Find the cause,
-   fix it in core, make `fp --soak` pass, and add native memory (`malloc_zone_statistics`) to the
-   core soak too.
+1. **Done:** the native-memory leak of windows shown and deleted from tasks
+   ([FINDINGS 1.11](FINDINGS.md)): `App.drain` runs each task in an autorelease pool, tested by
+   `regress/window_show_delete_in_task`; both soaks check native memory in use.
 2. **A consistency pass over fltk-effect.** Four agents extended it in parallel: event streams
    (`subscribeEvents`, `subscribeEventsWith`, `Claim.scala`, `Emitter`) and app-state helpers
    (`harness/Mvu`, `harness/Loop`, fltktest's `Support.Machine`, rs's `PortKit`) overlap. Merge the

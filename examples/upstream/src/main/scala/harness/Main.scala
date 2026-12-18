@@ -10,7 +10,7 @@ import fltk.*
   *
   * Smoke mode, used by examples/upstream/smoke.sh: with FLTK_SMOKE=<seconds>
   * the example runs normally, then `selfTest()` runs once the UI is up and,
-  * after <seconds>, `finalCheck()` runs and every window is hidden (again every 0.2s, so chains of
+  * after <seconds> (or the example's `minSmokeSeconds`, if longer), `finalCheck()` runs and every window is hidden (again every 0.2s, so chains of
   * dialogs close too) and the event loop is told to quit. If `run()` returns
   * before the deadline, `finalCheck()` runs right after it instead. Exits 0 only if
   * nothing threw (in callbacks too: App.errorCount) and the loop returned.
@@ -83,9 +83,9 @@ private object Smoke:
   def run(n: String, ex: Example, secs: Double): Unit =
     example = ex
     name = n
-    seconds = secs
-    fl.Fl_add_timeout(math.min(0.3, secs / 2), selfTestCb, null)
-    fl.Fl_add_timeout(secs, closeCb, null)
+    seconds = math.max(secs, ex.minSmokeSeconds)
+    fl.Fl_add_timeout(math.min(0.3, seconds / 2), selfTestCb, null)
+    fl.Fl_add_timeout(seconds, closeCb, null)
     val threw =
       try { ex.run(); None }
       catch case e: (Exception | AssertionError) => Some(e)

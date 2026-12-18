@@ -26,6 +26,11 @@ trait Example:
     */
   def finalCheck(): Unit = ()
 
+  /** The smoke test's deadline is at least this many seconds after start, for
+    * self-tests that need longer than the usual 1 second. The default is 0.
+    */
+  def minSmokeSeconds: Double = 0.0
+
 /** Example assets (images, text files), from `examples/upstream/assets`. */
 object Assets:
   private val dir: java.io.File =

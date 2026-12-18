@@ -119,6 +119,7 @@ regress/undo_fresh_editor	1.14	0.16	123420672	101729384
 regress/widget_lifecycle	1.15	0.20	124387328	102581376
 regress/window_callback_close	1.12	0.20	117243904	42583120
 regress/window_in_current_group	1.18	0.18	122716160	101565544
+regress/window_show_delete_in_task	2.71	1.74	112754688	38487072
 rs/animations	1.17	0.35	147292160	137872488
 rs/calculator	1.17	0.20	130875392	124470424
 rs/calculator2	1.16	0.21	130826240	125420672

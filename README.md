@@ -16,7 +16,7 @@
 FLTK GUIs from Scala Native, in three layers that mirror Rust's `fltk-sys` / `fltk`, plus a cats-effect + fs2 layer on top.
 
 ```
-examples/upstream (146 ports + 42 tests)             examples/demo  examples/stress  examples/plain  examples/soak
+examples/upstream (146 ports + 43 tests)             examples/demo  examples/stress  examples/plain  examples/soak
                      \                                      |               |              |
   modules/fltk-effect   cats-effect + fs2: IO, Resource, Streams          (package fltk.effect)
             |
@@ -100,7 +100,7 @@ Not ported: 7GUIs circle drawer and cells; examples from projects without a lice
 `sbt soak/run` runs for 5 minutes (`SOAK_SECONDS` changes that). It builds and deletes about 190 windows a
 second, each full of widgets that use every kind of registration the binding keeps, while worker threads post
 GUI work and channel messages nonstop. It fails if any registry in `fltk.Diagnostics.counts` doesn't return to
-its warm-up baseline, if resident memory keeps growing after warm-up, if posted work goes missing, or if
+its warm-up baseline, if resident memory or native memory in use (malloc) keeps growing after warm-up, if posted work goes missing, or if
 anything throws.
 
 ## Regenerating the generated code

@@ -1,5 +1,8 @@
 import java.util.concurrent.atomic.AtomicLong
 
+import scala.scalanative.unsafe.*
+import scala.scalanative.unsigned.*
+
 import fltk.*
 
 /** Long-running leak and stability test for fltk-core (default 5 minutes).
@@ -25,10 +28,20 @@ import fltk.*
   * It fails (exit 1) when:
   * - any registry in `Diagnostics.counts` doesn't return to its warm-up
   *   baseline,
-  * - resident memory keeps growing after warm-up (over 20% and 25 MB),
+  * - resident memory or native memory in use (malloc) keeps growing after
+  *   warm-up (over 20% and 25 MB),
   * - posted work goes missing,
   * - anything throws.
   */
+/** macOS malloc statistics: native memory in use. Unlike RSS it doesn't count
+  * what the allocator keeps cached after free, nor the GC heap (mapped
+  * directly), so it shows leaks on the C side (FLTK, Cocoa) clearly.
+  */
+@extern
+private object SoakMalloc:
+  // malloc_statistics_t: blocks_in_use, size_in_use, max_size_in_use, size_allocated
+  def malloc_zone_statistics(zone: Ptr[Byte], stats: Ptr[CStruct4[CUnsignedInt, CSize, CSize, CSize]]): Unit = extern
+
 object Soak:
   private val seconds  = scala.sys.env.get("SOAK_SECONDS").flatMap(_.toIntOption).getOrElse(300)
   private val warmup   = math.min(30, math.max(5, seconds / 10))
@@ -45,7 +58,8 @@ object Soak:
   private val sent     = AtomicLong(0)
   private var baseline: Map[String, Int] = Map.empty
   private var warmRss  = 0L
-  private val samples  = scala.collection.mutable.ArrayBuffer.empty[(Double, Long, Long, Int)]
+  private var warmMalloc = 0L
+  private val samples  = scala.collection.mutable.ArrayBuffer.empty[(Double, Long, Long, Int, Long)]
   private var failures = List.empty[String]
 
   private def fail(msg: String): Unit = { failures ::= msg; Console.err.println(s"FAIL: $msg") }
@@ -57,6 +71,12 @@ object Soak:
     val out = String(p.getInputStream.readAllBytes()).trim
     p.waitFor()
     out.toLongOption.getOrElse(-1L)
+
+  /** Native memory in use in every malloc zone, in KB. */
+  private def mallocKb(): Long =
+    val st = stackalloc[CStruct4[CUnsignedInt, CSize, CSize, CSize]]()
+    SoakMalloc.malloc_zone_statistics(null, st)
+    st._2.toLong / 1024
 
   /** Inside a callback `delete()` is deferred until the event loop runs,
     * so the editor would still hold the buffer: detach it first.
@@ -126,8 +146,9 @@ object Soak:
 
   private def checkpoint(): Unit =
     val rss = rssKb()
-    samples += ((elapsed, rss, cycles, Widget.liveCount))
-    Console.out.println(f"[${elapsed}%6.1fs] cycles=$cycles%7d rss=${rss / 1024}%4d MB live=${Widget.liveCount}%3d " +
+    val mal = mallocKb()
+    samples += ((elapsed, rss, cycles, Widget.liveCount, mal))
+    Console.out.println(f"[${elapsed}%6.1fs] cycles=$cycles%7d rss=${rss / 1024}%4d MB malloc=${mal / 1024}%4d MB live=${Widget.liveCount}%3d " +
       s"execute ${executed.get}/${posted.get} channel $received/${sent.get}")
     Console.out.flush()
 
@@ -162,7 +183,8 @@ object Soak:
         if baseline.isEmpty && e >= warmup then
           baseline = Diagnostics.counts
           warmRss = rssKb()
-          Console.out.println(s"warm-up done after ${warmup}s: baseline $baseline, rss ${warmRss / 1024} MB")
+          warmMalloc = mallocKb()
+          Console.out.println(s"warm-up done after ${warmup}s: baseline $baseline, rss ${warmRss / 1024} MB, malloc ${warmMalloc / 1024} MB")
         if e - lastCheck >= 15 then { lastCheck = e; checkpoint(); status.label = f"$e%.0fs / ${seconds}s, $cycles cycles" }
         if e >= seconds then
           t.cancel()
@@ -179,6 +201,10 @@ object Soak:
             val growth = endRss - warmRss
             if growth > 25 * 1024 && growth > warmRss / 5 then
               fail(s"resident memory grew ${growth / 1024} MB after warm-up (${warmRss / 1024} -> ${endRss / 1024} MB)")
+            val endMalloc = samples.last._5
+            val mallocGrowth = endMalloc - warmMalloc
+            if mallocGrowth > 25 * 1024 && mallocGrowth > warmMalloc / 5 then
+              fail(s"native memory in use grew ${mallocGrowth / 1024} MB after warm-up (${warmMalloc / 1024} -> ${endMalloc / 1024} MB)")
             if executed.get != posted.get then fail(s"App.execute: ${executed.get} of ${posted.get} ran")
             if received != sent.get then fail(s"channel: $received of ${sent.get} received")
             // The last window hidden from a one-shot timer: run() must still

@@ -178,33 +178,33 @@ test. Only bugs that can be shown safely in-process have one; crashes and memory
 <li><strong>Test:</strong> <code>examples/soak</code>. Its final check hides the last window from a one-shot timer. Without the fix, 2 of 2 runs hung; with it, 2 of 2 exited. A small in-process test didn&#x27;t reproduce it, because the window being hidden was in front.</li>
 </ul>
 <hr>
-<h3 id="111-a-window-shown-and-then-deleted-from-a-gui-task-leaks-about-05-mb-of-native-memory-open-macos"><a class="anchor" href="#111-a-window-shown-and-then-deleted-from-a-gui-task-leaks-about-05-mb-of-native-memory-open-macos">1.11 A window shown and then deleted from a GUI task leaks about 0.5 MB of native memory (OPEN, macOS)</a></h3>
-<p>Found by the fp soak test (<code>fp --soak</code>, <a href="../../examples/fp/src/main/scala/harness/FpSoak.scala"><code>examples/fp/src/main/scala/harness/FpSoak.scala</code></a>),
-which measures native memory in use with macOS <code>malloc_zone_statistics</code> (RSS is useless here: it
-swings by hundreds of MB as the allocator caches freed memory).</p>
-<p>What is established, with <code>FP_SOAK_VARIANT</code> (each run 15–45 s, <code>SCALANATIVE_MAX_HEAP_SIZE=128m</code>
-or not, same result):</p>
-<div class="table-wrap"><table>
-<thead><tr><th>Variant (core code only, inside one <code>gui.exec</code> per cycle)</th><th>Native memory in use</th></tr></thead>
-<tbody>
-<tr><td><code>core-noshow</code>: a window with a group, 6 buttons, an input, a text editor and buffer, created and deleted, never shown</td><td>flat at 5 MB over 355,000 cycles</td></tr>
-<tr><td><code>core</code>: the same, every 25th window shown, then deleted in the same task</td><td>grows about 0.5 MB per shown window (293 → 702 MB in 30 s)</td></tr>
-<tr><td><code>core-nowidgets</code>, <code>core-notext</code>, <code>core-xy</code> (<code>Window(x, y, w, h)</code>), <code>core-hidefirst</code> (hide before delete)</td><td>grows the same way</td></tr>
-<tr><td><code>core-later</code>: the shown window deleted in a second <code>gui.exec</code>, 5 ms later</td><td>grows too</td></tr>
-<tr><td><code>all</code>, <code>bare</code>: the fp layer&#x27;s resources and streams</td><td>grows the same way; the fp layer adds nothing measurable</td></tr>
-</tbody></table></div>
-<p>Not established: the cause. <a href="../../examples/soak/src/main/scala/Soak.scala"><code>examples/soak</code></a> shows
-about 2,000 windows in 5 minutes with flat memory. It shows a window from a timer callback and
-deletes it in the next timer callback, where <code>delete()</code> is deferred to FLTK&#x27;s <code>Fl::delete_widget</code>,
-and the loop idles between cycles. The fp soak shows and deletes from tasks drained by the event
-loop&#x27;s awake handler, back to back. Candidates: Cocoa objects released through the autorelease pool
-or the run loop, which a busy loop may never drain; FLTK&#x27;s Cocoa driver freeing on a later event;
-something in how <code>App.drain</code> runs tasks. Next steps: measure <code>examples/soak</code> with
-<code>malloc_zone_statistics</code> too; run the <code>core</code> variant with the cycle in a timer callback (count live
-widgets after the deferred deletion has run, not right after the cycle); try <code>Fl::delete_widget</code>
-from a task; check whether an idle loop between cycles stops the growth.</p>
-<p>Until then: a program that shows and deletes many windows (dialogs built as windows) may grow by
-about 0.5 MB per window. <code>fp --soak</code> fails because of this. It is a known failure, not a flake.</p>
+<h3 id="111-tasks-run-outside-fltks-autorelease-pool-about-05-mb-leaked-per-window-shown-and-deleted-fixed-here-macos"><a class="anchor" href="#111-tasks-run-outside-fltks-autorelease-pool-about-05-mb-leaked-per-window-shown-and-deleted-fixed-here-macos">1.11 Tasks run outside FLTK&#x27;s autorelease pool: about 0.5 MB leaked per window shown and deleted (fixed here, macOS)</a></h3>
+<ul>
+<li><strong>Where:</strong> FLTK pushes an autorelease pool around each wait and pops it at the end
+([FL]/src/Fl_cocoa.mm#L853-L877), so callbacks, timers and handlers run inside it. At startup it
+also creates an outer pool that is &quot;never released&quot; ([FL]/src/Fl_cocoa.mm#L1902-L1903). Our
+<code>App</code> loop runs queued tasks (<code>App.execute</code>, so all of <code>fltk-effect</code>&#x27;s <code>gui.exec</code>) <em>between</em>
+waits (<a href="../../modules/fltk-core/src/main/scala/fltk/App.scala"><code>App.scala</code></a>, <code>loop</code> and <code>drain</code>).
+Cocoa objects a task autoreleased went into the outer pool and were never freed.</li>
+<li><strong>Effect:</strong> about 0.5 MB of native memory per window shown and then deleted from a task. A program
+that builds dialogs as windows from tasks grew without bound. Callbacks and timers were never
+affected, which is why <code>examples/soak</code> (timer driven) stayed flat.</li>
+<li><strong>Fixed here:</strong> <code>drain</code> runs each task inside its own pool (<code>objc_autoreleasePoolPush</code>/<code>Pop</code>,
+macOS only).</li>
+<li><strong>Test:</strong> <code>regress/window_show_delete_in_task</code> shows and deletes 100 windows from tasks, with the
+event loop running in between. Native memory in use (<code>malloc_zone_statistics</code>; RSS is useless
+here, it swings by hundreds of MB as the allocator caches freed memory) grew 48 MB without the
+fix and 0 MB with it. The fp soak (<code>fp --soak</code>) found it. Its <code>FP_SOAK_VARIANT=core</code> cycle grew
+293 → 702 MB in 30 s before; after, it stayed at 8–9 MB over 72,808 cycles, and the full fp cycle
+(<code>all</code>) stayed at 134–135 MB.</li>
+<li><strong>How it was narrowed down</strong> (<code>FP_SOAK_VARIANT</code>): never showing the window (<code>core-noshow</code>) was flat;
+every variant that showed one grew, whatever else changed (no child widgets, no text widgets,
+<code>Window(x, y, w, h)</code>, hide before delete, delete in a later task); the fp layer added nothing.
+Wrapping the cycle in an autorelease pool (an experiment, since removed) made it flat.</li>
+<li><strong>For tests:</strong> chained <code>App.execute</code> tasks run back to back in one drain, with no wait in between,
+and Cocoa frees some things only when the loop runs. A memory test has to let the loop run
+between steps (the regression test queues each step from a timer), or it measures that backlog.</li>
+</ul>
 <h2 id="2-strings-and-pointers"><a class="anchor" href="#2-strings-and-pointers">2. Strings and pointers</a></h2>
 <h3 id="21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high"><a class="anchor" href="#21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high">2.1 Constructors and label setters keep the caller&#x27;s pointer (cfltk/FLTK behaviour, HIGH)</a></h3>
 <ul>
@@ -504,6 +504,7 @@ about 0.5 MB per window. <code>fp --soak</code> fails because of this. It is a k
 <tr><td><code>rs/editor</code>, <code>rs/editor2</code>: Java&#x27;s <code>Files.exists(Paths.get(&quot;&quot;))</code> is true (the current directory), Rust&#x27;s <code>PathBuf::new().exists()</code> is false, so Save with no file open tried to write over the current directory.</td><td>Check for the empty path. Found by the fp port.</td></tr>
 <tr><td><code>fltk-effect</code> <code>child</code> created widgets parentless and then added them. FLTK hides a window created without a parent, so subwindows weren&#x27;t shown and took the focus.</td><td>Create inside the group (<code>regress/effect_child_window</code>). Found by an fp-vs-core screenshot.</td></tr>
 <tr><td><code>fltk-effect</code> <code>child</code> put a macOS <code>SysMenuBar</code> back into its group after FLTK took it out, so it used 30 px of the window.</td><td>Leave it out (<code>regress/effect_sys_menu_bar</code>). Found by an fp-vs-core screenshot.</td></tr>
+<tr><td>Tasks queued with <code>App.execute</code> ran outside FLTK&#x27;s autorelease pool on macOS, leaking about 0.5 MB per window shown and deleted from a task (1.11).</td><td><code>App.drain</code> runs each task in its own pool (<code>regress/window_show_delete_in_task</code>). Found by the fp soak test.</td></tr>
 </tbody></table></div>
 <h2 id="12-seen-while-porting-fltks-own-test-and-examples-programs"><a class="anchor" href="#12-seen-while-porting-fltks-own-test-and-examples-programs">12. Seen while porting FLTK&#x27;s own <code>test/</code> and <code>examples/</code> programs</a></h2>
 <ul>
