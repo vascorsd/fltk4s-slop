@@ -4,6 +4,7 @@
 package regress
 
 import cats.effect.IO
+import cats.syntax.all.*
 import scala.concurrent.duration.*
 
 import fltk.effect.*
@@ -31,4 +32,33 @@ object EffectClaimedEvents extends EffectRegression:
       _     <- Check(taken == List(true, false, true, false), s"taken: $taken")
       after <- send
       _     <- Check(after == List(false, false, false, false), s"still taken after release: $after")
+    yield ()
+
+/** A widget's `handle` hook has one owner. `events` and claimed events used
+  * to replace each other's hook silently (and a claimed-events hook inherited
+  * the "our hook first" order `events` leaves behind). Now the second one
+  * fails with IllegalStateException; a claimed-events subscription can be
+  * taken again after release, and its stream ends on release.
+  */
+object EffectHandleHookOwner extends EffectRegression:
+  def name = "regress/effect_handle_hook_owner"
+
+  private def refused[A](r: cats.effect.Resource[IO, A]): IO[Boolean] =
+    r.use(_ => IO.pure(false)).recover { case _: IllegalStateException => true }
+
+  def selfTest(gui: Gui, ui: Basic): IO[Unit] =
+    val claimPush = (e: fltk.EventInfo) => e.event == Event.Push
+    for
+      // claimed, then a second claim or events while it is held: refused
+      both <- ui.group.subscribeClaimedEvents(claimPush).use { _ =>
+                (refused(ui.group.subscribeClaimedEvents(claimPush)), refused(ui.group.subscribeEvents)).tupled
+              }
+      _    <- Check(both == (true, true), s"second owner accepted while claimed: $both")
+      // released: it can be claimed again, and its stream ends on release
+      ended <- ui.group.subscribeClaimedEvents(claimPush).use(s => IO.pure(s)).flatMap(_.compile.drain.timeout(3.seconds).as(true))
+      _    <- Check(ended, "claimed stream didn't end on release")
+      // the button's events were subscribed (that hook stays): claiming it is refused
+      _    <- ui.button.subscribeEvents.use(_ => IO.unit)
+      late <- refused(ui.button.subscribeClaimedEvents(claimPush))
+      _    <- Check(late, "claimed events accepted on a widget whose events hook is installed")
     yield ()

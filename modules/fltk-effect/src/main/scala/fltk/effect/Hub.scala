@@ -19,7 +19,8 @@ import scala.util.control.NonFatal
   * Each subscriber gets its own queue, so one slow consumer doesn't slow the
   * others (or the UI). Events are delivered in order. A snapshot that throws
   * fails that subscriber's stream only. When the widget is deleted the hub is
-  * closed and every stream ends.
+  * closed and every stream ends; a subscription's stream also ends when its
+  * resource is released.
   *
   * Everything here is only touched on the GUI thread (callbacks run there,
   * subscribe/unsubscribe hop there with `gui.exec`), so no locking needed.
@@ -63,7 +64,11 @@ private[effect] final class Hub[E](gui: Gui):
             s
           }
         }
-      )(s => gui.exec(subs -= s).void.handleError(_ => ())) // a dead GUI has no subscribers left
+      )(s =>
+        // Unsubscribe, and end the stream: a consumer still pulling from it
+        // after release would otherwise wait forever. A dead GUI has no
+        // subscribers left; end the stream anyway.
+        gui.exec { subs -= s; s.end() }.void.handleError(_ => s.end()))
       .map(s => Stream.fromQueueNoneTerminated(s.q).rethrow)
 
   /** A hot stream: events from the moment it has subscribed. */

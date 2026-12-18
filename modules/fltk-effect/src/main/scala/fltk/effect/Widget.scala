@@ -18,14 +18,20 @@ import fltk.{App, CallbackTrigger, Event, EventInfo}
   *
   * The effect layer owns the widget's callback once something subscribes to
   * [[callbacks]], and its `handle` hook once something subscribes to
-  * [[events]]: don't set those two on the core widget yourself.
+  * [[events]] or to claimed events (`subscribeClaimedEvents`,
+  * `subscribeHandledEvents`): don't set those two on the core widget
+  * yourself. `events` and claimed events can't share a widget: subscribing
+  * to one while the other has the hook fails with IllegalStateException.
   */
 final class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, w: W):
   // Constructed on the GUI thread (by Gui.wrap), so wiring is safe here.
   private val callbackHub = Hub[Unit](gui)
   private val eventHub    = Hub[Event](gui)
   private var callbackSet = false // GUI thread
-  private var handleSet   = false // GUI thread
+  // GUI thread. The `handle` hook has one owner: `events` (for good, once
+  // installed) or a claimed-events subscription (while acquired).
+  private[effect] var handleSet = false
+  private[effect] var claimed   = false
   w.onDelete { () => callbackHub.close(); eventHub.close() }
 
   /** The core widget. Every core call checks that it runs on the GUI thread,
@@ -111,6 +117,8 @@ final class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, w: W):
   private def snapshotEvent(e: Event): EventInfo = App.eventInfo().copy(event = e)
 
   private def installHandle(): Unit =
+    if claimed then
+      throw IllegalStateException(s"$this: its handle hook is used by subscribeClaimedEvents/subscribeHandledEvents; events can't be subscribed at the same time")
     if !handleSet then
       handleSet = true
       // Our hook runs first and returns false, so FLTK's own handling then

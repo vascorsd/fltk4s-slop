@@ -22,10 +22,11 @@ extension [W <: fltk.Widget](w: Widget[W])
     * the stream. FLTK's own handling runs first (the core default), as in a
     * core `handle` hook.
     *
-    * Owns the widget's `handle` hook while the resource is in use, so it
-    * can't be combined with [[Widget.events]] on the same widget (or a
-    * second `subscribeClaimedEvents`); the hook is removed on release.
-    * The stream ends when the widget is deleted.
+    * Owns the widget's `handle` hook while the resource is in use: acquiring
+    * it fails with IllegalStateException if [[Widget.events]] was ever
+    * subscribed on the widget or another claimed-events subscription is in
+    * use. The hook is removed on release. The stream ends on release or when
+    * the widget is deleted.
     */
   def subscribeClaimedEvents(claim: EventInfo => Boolean): Resource[IO, Stream[IO, EventInfo]] =
     subscribeHandledEvents((_, e) => Option.when(claim(e))(e))(_ => true)
@@ -42,12 +43,21 @@ extension [W <: fltk.Widget](w: Widget[W])
     val hub = Hub[A](w.gui)
     val hook = Resource.make(w.gui.exec {
       val c = w.core
+      if w.claimed || w.handleSet then
+        throw IllegalStateException(s"$w: its handle hook is already used (by events or another claimed-events subscription)")
+      w.claimed = true
       c.onDelete(() => hub.close())
+      c.superHandleFirst(true) // FLTK's own handling first, then ours: the result is their OR
       c.handle { (x, e) =>
         // The event number comes from the hook (see `Widget.events`).
         snapshot(x, App.eventInfo().copy(event = e)) match
           case Some(a) => hub.publish(a); claim(a)
           case None    => false
       }
-    })(_ => w.gui.exec(if !w.core.isDeleted then w.core.clearHandle()).handleError(_ => ()))
+    })(_ =>
+      w.gui.exec {
+        hub.close()
+        w.claimed = false
+        if !w.core.isDeleted then w.core.clearHandle()
+      }.handleError(_ => ()))
     hook.flatMap(_ => hub.subscribe(identity)(()))
