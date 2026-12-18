@@ -123,6 +123,8 @@ Smaller and provable first.
    mangled C++ names, which is not acceptable in the library.
 6. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one
    checked conversion used by all ~128 call sites.
-7. **The manual** (`docs/book`): keep it generated from code where possible; extend recipes.
+7. **The manual** (`docs/book`): keep it generated from code where possible; extend recipes. It is
+   also served by GitHub Pages from `docs/` (README); after changing `tools/gen-book.py`'s links
+   or `book.js`, run `node tools/check-pages.js <owner> <repo>`.
 8. **More FLTK programs** (49 pending, all large or FLUID-based), each after a safety read.
 9. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.

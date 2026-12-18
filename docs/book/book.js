@@ -40,4 +40,22 @@
   }
   var active = document.querySelector(".chapters a.active");
   if (active && active.scrollIntoView) active.scrollIntoView({ block: "center" });
+  // On GitHub Pages (publishing the docs/ folder) only docs/ is online: links
+  // to the rest of the repository (sources, LICENSE) and to Markdown files go
+  // to the same file on github.com instead. Opened from file:// or any other
+  // host, nothing changes.
+  if (/\.github\.io$/.test(location.hostname)) {
+    var docsRoot = new URL(root + "../", location.href).pathname; // "/<repo>/"
+    var repo = docsRoot.split("/")[1] || location.hostname;
+    var blob = "https://github.com/" + location.hostname.split(".")[0] + "/" + repo + "/blob/HEAD/";
+    var here = "docs/" + location.pathname.slice(docsRoot.length);
+    var links = document.querySelectorAll("a[href]");
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute("href");
+      if (/^([a-z][a-z0-9+.-]*:|#|\/)/i.test(h)) continue;
+      var u = new URL(h, "https://repo.invalid/" + here);
+      var path = u.pathname.slice(1);
+      if (path.indexOf("docs/") !== 0 || /\.md$/.test(path)) links[i].href = blob + path + u.hash;
+    }
+  }
 })();

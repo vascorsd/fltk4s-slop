@@ -146,6 +146,11 @@ It has a tutorial, concepts, gotchas, recipes, and an API reference generated fr
 fltk-core method to its fltk-sys binding, cfltk C function and FLTK C++ call. Sources: `docs/manual/*.md`;
 regenerate with `python3 -I tools/gen-book.py` (it checks every link).
 
+Online, the same files through GitHub Pages: <https://vascorsd.github.io/fltk4s-slop/>. Pages publishes the
+`docs/` folder of `main` (Settings → Pages → Deploy from a branch → `main`, `/docs`), so it updates on every
+push. There, links to sources outside `docs/` open the file on github.com. `node tools/check-pages.js
+vascorsd fltk4s-slop` checks every link as Pages serves it.
+
 | File | What it holds |
 |---|---|
 | [docs/EXAMPLES.md](docs/EXAMPLES.md) | Every example and regression test: origin, pinned upstream link, copyright, license, references, screenshot |
