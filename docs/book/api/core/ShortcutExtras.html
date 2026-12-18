@@ -73,6 +73,14 @@
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="key"><a class="anchor" href="#key"><code>key</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> key(k: Key): Shortcut</code></pre>
+<h3 id="Command"><a class="anchor" href="#Command"><code>Command</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> Command: Shortcut</code></pre>
+<p>The platform&#x27;s command modifier, FLTK&#x27;s <code>FL_COMMAND</code>: Cmd (<code>Meta</code>) on macOS, <code>Ctrl</code>
+elsewhere (<code>Fl_Darwin_System_Driver.cxx</code>, <code>Fl_System_Driver.cxx</code>). Use it for the usual
+shortcuts: <code>Shortcut.Command | &#x27;s&#x27;</code> is Cmd-S on a Mac and Ctrl-S elsewhere.</p>
+<h3 id="Control"><a class="anchor" href="#Control"><code>Control</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> Control: Shortcut</code></pre>
+<p>The other one, FLTK&#x27;s <code>FL_CONTROL</code>: <code>Ctrl</code> on macOS, <code>Meta</code> elsewhere.</p>
 
 <nav class="pager"><a class="prev" href="ShortcutButton.html" title="ShortcutButton">&larr; ShortcutButton</a><a class="next" href="SimpleCounter.html" title="SimpleCounter">SimpleCounter &rarr;</a></nav>
 </main>

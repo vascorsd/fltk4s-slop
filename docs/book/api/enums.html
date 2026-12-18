@@ -1368,6 +1368,8 @@ Values come straight from FLTK. An opaque Int, so unknown values pass through.</
 <li><span class="target" id="Shortcut.apply"></span><code>def apply(code: Int): Shortcut</code></li>
 <li><span class="target" id="x-Shortcut-apply-515"></span><code>def apply(c: Char): Shortcut</code>: A plain character key as shortcut: <code>Shortcut(&#x27;s&#x27;)</code>.</li>
 <li><span class="target" id="Shortcut.key"></span><code>def key(k: Key): Shortcut</code></li>
+<li><span class="target" id="Shortcut.Command"></span><code>def Command: Shortcut</code>: The platform&#x27;s command modifier, FLTK&#x27;s <code>FL_COMMAND</code>: Cmd (<code>Meta</code>) on macOS, <code>Ctrl</code> elsewhere (<code>Fl_Darwin_System_Driver.cxx</code>, <code>Fl_System_Driver.cxx</code>).</li>
+<li><span class="target" id="Shortcut.Control"></span><code>def Control: Shortcut</code>: The other one, FLTK&#x27;s <code>FL_CONTROL</code>: <code>Ctrl</code> on macOS, <code>Meta</code> elsewhere.</li>
 <li><span class="target" id="Shortcut.plus"></span><code>def +(k: Key): Shortcut</code>: <code>Shortcut.Ctrl + Key.F1</code>.</li>
 <li><span class="target" id="Shortcut.code"></span><code>def code: Int</code></li>
 <li><span class="target" id="Shortcut.bar"></span><code>def |(o: Shortcut): Shortcut</code></li>

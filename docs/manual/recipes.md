@@ -7,6 +7,118 @@ version in `examples/fp` ([fp and core side by side](../FP-VS-CORE.md)).
 
 Snippets use `import fltk.*` unless they say otherwise.
 
+## Complete small programs
+
+Each of these is a whole program in `examples/upstream/src/main/scala/recipes/`. The code below is
+copied from it by `tools/gen-book.py`, which refuses to build the manual if the two differ, so what
+you read compiles and passes the program's self-test (`examples/upstream/smoke.sh recipes`).
+
+### A button that does something
+
+<!-- snippet: ../../examples/upstream/src/main/scala/recipes/ClickCounter.scala#ui -->
+```scala
+val window = Window(300, 140, "A button")
+val status = Frame(20, 20, 260, 40, "Not clicked yet")
+val button = Button(100, 80, 100, 34, "Click me")
+window.end()
+
+var clicks = 0
+button.setCallback { _ =>
+  clicks += 1
+  status.label = s"Clicked $clicks time${if clicks == 1 then "" else "s"}"
+}
+
+window.show()
+App.run()
+```
+
+FLTK's `maximize()` quietly does nothing unless the window is already shown, is top-level, is
+resizable and isn't fullscreen (`Fl_Window::maximize` in `src/Fl_Window.cxx`). So make it resizable
+(here: the button is the part that grows) and call `maximize()` after `show()`.
+`maximizeActive` tells you the current state; `unMaximize()` restores the earlier size. For the whole
+screen without decorations, use `fullscreen(true)` instead.
+
+From [recipes/MaximizedWindow.scala](../../examples/upstream/src/main/scala/recipes/MaximizedWindow.scala).
+
+### A calculator
+
+The arithmetic is plain data and a function, so it can be tested without any window:
+
+<!-- snippet: ../../examples/upstream/src/main/scala/recipes/Calculator.scala#model -->
+```scala
+/** What a pocket calculator remembers: the number shown, the number before the
+  * operator, the operator, and whether the next digit starts a new number.
+  * Plain data: the widgets only show it.
+  */
+final case class Calc(display: String = "0", left: Option[BigDecimal] = None, op: Option[Char] = None,
+                      fresh: Boolean = true):
+  def press(key: Char): Calc = key match
+    case d if d.isDigit => copy(display = if fresh || display == "0" then d.toString else display + d, fresh = false)
+    case '.'            => if fresh then copy(display = "0.", fresh = false)
+                           else if display.contains('.') then this else copy(display = display + ".")
+    case 'c'            => Calc()
+    case '±'            => copy(display = Calc.show(-value))
+    case '%'            => copy(display = Calc.show(value / 100))
+    case '='            => left.zip(op).fold(this) { (l, o) => Calc(Calc.compute(l, o, value)) }
+    case o              => // + - × ÷: finish the pending operation first, as pocket calculators do
+      val shown = left.zip(op).filterNot(_ => fresh).fold(display)((l, p) => Calc.compute(l, p, value))
+      Calc(shown, Calc.parse(shown), Some(o))
+
+  private def value: BigDecimal = Calc.parse(display).getOrElse(BigDecimal(0))
+
+object Calc:
+  def parse(s: String): Option[BigDecimal] = s.toDoubleOption.map(_ => BigDecimal(s))
+  def show(v: BigDecimal): String =
+    val s = v.round(MathContext.DECIMAL64).bigDecimal.stripTrailingZeros.toPlainString
+    if s == "-0" then "0" else s
+  def compute(l: BigDecimal, op: Char, r: BigDecimal): String = op match
+    case '+' => show(l + r)
+    case '-' => show(l - r)
+    case '×' => show(l * r)
+    case '÷' => if r == 0 then "Error" else show(l / r)
+    case _   => show(r)
+```
+
+- `grid.setLayout(rows, cols, margin, gap)` fixes the grid's shape; `setWidget(w, row, col)` places a
+  child in a cell, and `setWidget(w, rows, cols)` over several.
+- `button.shortcut = Shortcut('7')` makes the key press the button wherever the focus is.
+- `window.resizable(grid)` lets the window grow; the grid shares the new space between its cells.
+
+From [recipes/Calculator.scala](../../examples/upstream/src/main/scala/recipes/Calculator.scala).
+
+### A form with Save, Reset, Defaults and Back
+
+The data the form edits, with its checks:
+
+<!-- snippet: ../../examples/upstream/src/main/scala/recipes/SettingsForm.scala#model -->
+```scala
+/** What the form edits. Plain data: easy to compare, copy and check. */
+final case class Profile(name: String, email: String, age: Int, country: String, newsletter: Boolean):
+  def problems: List[String] =
+    List(
+      Option.when(name.trim.isEmpty)("A name is needed."),
+      Option.when(!email.matches("""[^@\s]+@[^@\s]+\.[^@\s]+"""))("The email doesn't look right."),
+    ).flatten
+
+object Profile:
+  val countries = List("Portugal", "Spain", "France", "Germany", "Other")
+  val defaults  = Profile("", "", 30, "Portugal", newsletter = false)
+```
+
+- **Layout.** A column of fixed-height rows (`column.fixed(row, 30)`); the status `Frame` is the
+  only child without a fixed size, so it takes the free space. In the button row, an empty `Frame`
+  does the same and pushes the last three buttons to the right.
+- **Widgets and data.** `current` reads the widgets into a `Profile`, `show` writes one into them.
+  Comparing `current` with `saved` is all the "unsaved changes" logic there is.
+- **When callbacks run.** An `Input`'s callback runs when it loses focus or Enter is pressed;
+  `when = CallbackTrigger.Changed` makes it run on every keystroke, so Save turns active at once.
+- **The four buttons.** Save checks first and saves only valid data. Reset shows the saved values,
+  Defaults shows the defaults without saving them. Back, the window's close button and Esc all go
+  through `leave()`, which asks before discarding changes. `ReturnButton` is a button that Enter
+  presses.
+
+From [recipes/SettingsForm.scala](../../examples/upstream/src/main/scala/recipes/SettingsForm.scala).
+
 ## Windows and layout
 
 ### A window with a button that changes a label
@@ -174,6 +286,11 @@ m.at(idx).get.labelColor = Color.Red
 From [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala), where `m` is a
 `SysMenuBar` (on macOS, the system menu bar). `/` separates submenus and `&` marks the shortcut
 letter. See [Menus](tutorial-menus.md).
+
+The example keeps fltk-rs's `Ctrl`. For the platform's convention (Cmd on macOS, Ctrl elsewhere),
+use [`Shortcut.Command`](api:ShortcutExtras.Command), FLTK's `FL_COMMAND`:
+`Shortcut.Command + Key.fromChar('s')` is Cmd-S on a Mac
+([`regress/shortcut_command`](../EXAMPLES.md) checks it against FLTK's own value).
 
 ### A right-click popup menu
 

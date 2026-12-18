@@ -5,6 +5,12 @@ plus API reference pages parsed from the Scala sources and the cfltk sources.
     python3 -I tools/gen-book.py                # from the repository root
     python3 -I tools/gen-book.py --keep-going   # write even if links are broken (still exits 1)
     python3 -I tools/gen-book.py --no-cfltk     # without native/ (C++ columns left empty)
+    python3 -I tools/gen-book.py --sync-snippets  # rewrite snippet blocks from their sources
+
+Snippets: a code block right after `<!-- snippet: ../../examples/x/Y.scala#name -->` in a manual
+page must equal the lines between `// ANCHOR: name` and `// ANCHOR_END: name` in that file, so the
+manual shows code that compiles and passes its example's self-test. Local .svg images (the diagrams
+from tools/gen-diagrams.py) are inlined so they take the theme's colours.
 
 Python 3 standard library only. Output is deterministic (no timestamps) and uses
 relative links only, so docs/book/index.html opens from file:// with no server.
@@ -21,8 +27,8 @@ What it reads:
   native/fltk-sys-1.5.24/cfltk/{include,src}   cfltk implementations -> the FLTK C++ they call
                                          (downloaded by native/fetch.sh; gitignored)
 
-It fails (exit 1) if any link or anchor it emits doesn't resolve, or if an
-absolute machine path would be written.
+It fails (exit 1) if any link or anchor it emits doesn't resolve, if a snippet is stale,
+or if an absolute machine path would be written.
 """
 
 import html
@@ -2444,9 +2450,58 @@ THEME_PICKER = ('<div class="theme"><button id="theme-button" type="button" aria
                     for k, v in THEME_NAMES))
 
 
+SNIPPET_RE = re.compile(r"^<!-- snippet: (\S+?)#([\w-]+) -->\n(`{3,})(\w*)\n(.*?)\n\3$", re.S | re.M)
+
+
+def source_region(rel, name):
+    """Lines between `// ANCHOR: name` and `// ANCHOR_END: name` (mdBook's convention), dedented,
+    without other anchor lines and without lines ending in `// test-only` (what the example's
+    self-test needs but a reader doesn't). None if the file or the region is missing."""
+    if not exists(rel):
+        return None
+    lines = read(rel).split("\n")
+    try:
+        start = next(i for i, l in enumerate(lines) if l.strip() == "// ANCHOR: " + name)
+        end = next(i for i in range(start + 1, len(lines)) if lines[i].strip() == "// ANCHOR_END: " + name)
+    except StopIteration:
+        return None
+    body = [l for l in lines[start + 1:end]
+            if not re.match(r"\s*// ANCHOR(_END)?: ", l) and not l.rstrip().endswith("// test-only")]
+    indent = min((len(l) - len(l.lstrip()) for l in body if l.strip()), default=0)
+    return "\n".join(l[indent:].rstrip() for l in body).strip("\n")
+
+
+def check_snippets(fix):
+    """A code block right after `<!-- snippet: path#name -->` must equal that region of the (compiled,
+    self-tested) source file. With --sync-snippets, rewrite the blocks instead of complaining."""
+    for f in sorted(os.listdir(os.path.join(ROOT, MANUAL))):
+        if not f.endswith(".md"):
+            continue
+        rel = MANUAL + "/" + f
+        text = read(rel)
+
+        def repl(m):
+            path, name, fence, lang, body = m.groups()
+            src = posixpath.normpath(posixpath.join(MANUAL, path))
+            want = source_region(src, name)
+            if want is None:
+                err("%s: snippet %s#%s: no such file or ANCHOR region" % (rel, path, name))
+                return m.group(0)
+            if body != want and not fix:
+                err("%s: snippet %s#%s differs from the source (run tools/gen-book.py --sync-snippets)" % (rel, path, name))
+            return "<!-- snippet: %s#%s -->\n%s%s\n%s\n%s" % (path, name, fence, lang, want, fence)
+
+        new = SNIPPET_RE.sub(repl, text)
+        if fix and new != text:
+            with open(os.path.join(ROOT, rel), "w", encoding="utf-8") as fh:
+                fh.write(new)
+            print("synced snippets in " + rel)
+
+
 def main():
     os.chdir(ROOT)
     check_themes()
+    check_snippets("--sync-snippets" in sys.argv)
     book = Book()
     book.load_api()
     if not book.have_cfltk and "--no-cfltk" not in sys.argv:
