@@ -88,6 +88,13 @@ trait ShortcutExtras:
   // `Shortcut('s')` and `Shortcut.Ctrl | 's'` are generated in enums.scala
   // (overload resolution needs them next to the Int versions).
   def key(k: Key): Shortcut = Shortcut(k.code)
+  /** The platform's command modifier, FLTK's `FL_COMMAND`: Cmd (`Meta`) on macOS, `Ctrl`
+    * elsewhere (`Fl_Darwin_System_Driver.cxx`, `Fl_System_Driver.cxx`). Use it for the usual
+    * shortcuts: `Shortcut.Command | 's'` is Cmd-S on a Mac and Ctrl-S elsewhere.
+    */
+  def Command: Shortcut = if scala.scalanative.meta.LinktimeInfo.isMac then Shortcut.Meta else Shortcut.Ctrl
+  /** The other one, FLTK's `FL_CONTROL`: `Ctrl` on macOS, `Meta` elsewhere. */
+  def Control: Shortcut = if scala.scalanative.meta.LinktimeInfo.isMac then Shortcut.Ctrl else Shortcut.Meta
   extension (s: Shortcut)
     /** `Shortcut.Ctrl + Key.F1`. (Not `|`: inside enums.scala Key and Shortcut
       * are both Int, so that overload would clash with Shortcut's own `|`.) */
