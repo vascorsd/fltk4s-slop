@@ -180,7 +180,7 @@ Test: [`regress/window_in_current_group`](../EXAMPLES.md#regress-window-in-curre
 ### A scroll's scrollbars are children too
 
 `Fl_Scroll` keeps its two scrollbars as its last children. Removing "every child" by index removes
-them too, and the scroll then crashes or stops scrolling. [`Group.clear`](api:GroupExt.clear) calls
+them too, and the scroll then crashes or stops scrolling. [`GroupExt.clear`](api:GroupExt.clear) calls
 `Fl_Scroll::clear`, which keeps them, and `Scroll.contents` leaves them out. **Fixed in code.**
 [Findings 8.3](../FINDINGS.md#83-fl_scroll-keeps-its-two-scrollbars-as-its-last-children-fltk-behaviour).
 Test: [`regress/scroll_clear`](../EXAMPLES.md#regress-scroll-clear).
