@@ -1,0 +1,70 @@
+# Summary
+
+<!--
+Chapter order of the book. `tools/gen-book.py` reads this file.
+
+- `# Title` starts a part (shown as a heading in the sidebar).
+- `- [Title](file.md)` is a chapter; indent by two spaces for a sub-chapter.
+- `docs/manual/*.md` are hand-written. Paths starting with `../` render another
+  file of the repo into the book (e.g. `../FINDINGS.md` becomes `findings.html`).
+- `@api-core`, `@api-effect`, `@api-sys`, `@api-enums`, `@api-index`,
+  `@api-cfltk-index` are generated from the Scala and cfltk sources.
+-->
+
+[Introduction](introduction.md)
+
+# Getting started
+
+- [Building and running](getting-started.md)
+- [The three layers](layers.md)
+
+# Tutorial
+
+- [A first window](tutorial-first-window.md)
+- [Callbacks and events](tutorial-callbacks.md)
+- [Layouts: Flex, Grid, Pack and by hand](tutorial-layouts.md)
+- [Menus](tutorial-menus.md)
+- [Dialogs](tutorial-dialogs.md)
+- [A text editor](tutorial-text-editor.md)
+- [Drawing and custom widgets](tutorial-drawing.md)
+- [Images](tutorial-images.md)
+- [Timers and threads](tutorial-timers-threads.md)
+- [The fp layer: IO, Resource, Stream](tutorial-fp.md)
+
+# Concepts
+
+- [Ownership and deletion](concepts-ownership.md)
+- [Threads and the event loop](concepts-threading.md)
+- [Strings and C memory](concepts-strings-memory.md)
+- [Images and pixel buffers](concepts-images.md)
+- [Drawing and surfaces](concepts-drawing.md)
+- [Rules of the fp layer](concepts-fp-rules.md)
+- [Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs](concepts-names.md)
+
+# Gotchas and recipes
+
+- [Gotchas](gotchas.md)
+- [Recipes](recipes.md)
+
+# API reference (generated)
+
+- [How to read the reference](api-guide.md)
+- [Type index](@api-index)
+- [fltk-core](@api-core)
+- [Enums](@api-enums)
+- [fltk-effect](@api-effect)
+- [fltk-sys and cfltk](@api-sys)
+- [cfltk function index](@api-cfltk-index)
+
+# Reference
+
+- [Versions and older documentation](versions.md)
+- [Glossary](glossary.md)
+- [Examples catalog](../EXAMPLES.md)
+- [fp and core side by side](../FP-VS-CORE.md)
+- [Findings: bugs and quirks](../FINDINGS.md)
+- [Examples not ported yet](../PENDING-EXAMPLES.md)
+- [Journal](../JOURNAL.md)
+- [Draft upstream reports](../upstream-reports.md)
+- [Other FLTK bindings](../research/other-bindings.md)
+- [Licenses and notices](../../NOTICE.md)
