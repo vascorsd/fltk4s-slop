@@ -549,7 +549,7 @@ These come from [fp and core side by side](../FP-VS-CORE.md#changes-to-fltk-effe
 
 - **The effect layer owns the callback and the `handle` hook** of every widget whose `callbacks` or
   `events` you use. Don't set those yourself with `exec(_.setCallback(...))`.
-  [`subscribeClaimedEvents`](api:effect.subscribeClaimedEvents) owns the `handle` hook while in use,
+  [`subscribeClaimedEvents`](api:effect.Widget.subscribeClaimedEvents) owns the `handle` hook while in use,
   so it can't be combined with `events` on the same widget. See
   [Rules of the fp layer](concepts-fp-rules.md).
 - **Subscribe before you act.** A stream started later misses earlier callbacks. Use the

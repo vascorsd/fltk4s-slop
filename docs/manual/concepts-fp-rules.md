@@ -69,7 +69,7 @@ FLTK gives each widget one callback and one `handle` hook. The layer takes them 
   built on it).
 - The **`handle` hook** belongs to the layer once anything subscribes to
   [`events`](api:effect.Widget.events), or while a
-  [`subscribeClaimedEvents`](api:effect.subscribeClaimedEvents) resource is in use.
+  [`subscribeClaimedEvents`](api:effect.Widget.subscribeClaimedEvents) resource is in use.
 
 Don't set those yourself with `exec(_.setCallback(...))` or `exec(_.handle(...))` on a widget whose
 streams you use: the two would replace each other silently. Hooks are installed lazily, on the first
@@ -77,7 +77,7 @@ subscription, so widgets nobody listens to cost nothing. `draw` and `resizeCallb
 used by the layer: set them with `exec` as in core code.
 
 With no subscriber, a window's callback does what FLTK's default does and hides it. While something
-listens to [`closeRequests`](api:effect.closeRequests), the window is *not* closed for you:
+listens to [`closeRequests`](api:effect.Widget.closeRequests), the window is *not* closed for you:
 decide what to do, for example confirm and then end the program.
 
 ## Streams and snapshots
@@ -139,13 +139,13 @@ view = (prev: Option[Model], m: Model) =>
                case Edit.InsertFirst(l, msg) => c.insert(0, l)(_ => picks.emit(msg))
 ```
 
-For menus, [`subscribeItems`](api:effect.subscribeItems) does this for you: it adds
+For menus, [`subscribeItems`](api:effect.Widget.subscribeItems) does this for you: it adds
 [`MenuEntry`](api:effect.MenuEntry) items, each with its own callback, and emits their values.
 
 ## Objects that must be closed: `owned`
 
 Images, `TextBuffer`s, file choosers and offscreen buffers aren't widgets: they must be closed, on
-the GUI thread. [`gui.owned(create)`](api:effect.owned) makes one a `Resource` that is created and
+the GUI thread. [`gui.owned(create)`](api:effect.Gui.owned) makes one a `Resource` that is created and
 closed there. Acquire it *before* the widgets that use it, so they are released first: a `TextBuffer`
 can't be closed while a display shows it. From the fp
 [TextEditor.scala](../../examples/fp/src/main/scala/go/TextEditor.scala):
