@@ -1,15 +1,23 @@
 # The same examples in core style and in fp style
 
 `examples/upstream` has core-style ports: synchronous `fltk` code with callbacks and mutable state,
-driven by `App.run()`. `examples/fp` has fp-style versions of seven of them, written with cats-effect
-`IO`, `Resource` and fs2 `Stream`s over `fltk-effect`. Each pair has the same UI, the same behaviour
-and the same self-checks, so the two styles can be compared directly.
+driven by `App.run()`. `examples/fp` has fp-style versions of 139 of them, every port except the 7
+`cfltk/` ones, which are written against the raw C API on purpose. They use cats-effect `IO`,
+`Resource` and fs2 `Stream`s over `fltk-effect`. Each pair has the same UI, the same behaviour and
+the same self-checks, so the two styles can be compared directly.
+
+`examples/fp/fp-compare.sh` checks that they look the same. It runs the fp versions and then the core
+versions in the same session, saves FLTK's rendering of every window, and compares each pair byte
+for byte. Examples whose picture depends on time (clocks, animations, random seeds) are listed with
+the reason in `examples/fp/compare-skip.txt`. Comparing against `docs/screenshots/` instead would
+give false differences, because whether a text cursor or focus box is drawn depends on which window
+is active, and that changes between sessions and when other programs take focus.
 
 ```sh
 sbt "fp/run --list"              # the fp versions (same names as in upstream --list)
 sbt "fp/run sevenguis/timer"     # run one
 examples/fp/smoke.sh             # all of them, each checking itself, plus the effect-layer regressions
-examples/upstream/smoke.sh 'sevenguis|crud|rs/counter|hello_button'   # the core versions
+examples/fp/fp-compare.sh         # fp and core versions side by side: screenshots must be identical
 ```
 
 Like the rest of the repo, this was written by AI agents and no human has reviewed it.
@@ -229,3 +237,52 @@ New in fltk-effect for these:
 - **Fix:** on macOS FLTK takes a `SysMenuBar` out of its parent group (its items go to the system
   menu bar). `child(...)` added it back, so in a Flex it took 30 px of the window that core code
   leaves to the editor. `child` no longer adds it there (`regress/effect_sys_menu_bar`).
+
+## The other pairs: rs/ (image_example … wizard), fltktest/, fltkexamples/, go/, fltkhs/, zfltk/, moonfltk/, c3cfltk/
+
+These were written by three more agents, one per group, in the same way: same names, every core
+check ported, screenshots compared with a fresh core run.
+
+Patterns, beyond the ones above:
+- **Static layouts** (the 10 FLTK resize demos, coordinates, tile, flex_login, the table and tree
+  demos) are built with core code inside `gui.exec`. They have no program logic to make fp.
+- **State machines with effects** (dialogs, file I/O) use an effectful step `(S, Msg) => IO[S]`
+  (`harness/Loop.scala`, and `Support.Machine` in fltktest). Messages that arrive while a dialog step
+  is open wait until it closes. In core, other callbacks still run inside the dialog's nested loop.
+- **Handle hooks that must answer FLTK at once** (draggable_group, custom_switch, shapedwindow, the
+  numpad remapper) stay thin core shells that emit into streams. draggable_group's decision logic is
+  a pure function.
+- **Workers** (threads_windows, thread_awake, the wizard windows) are fibers in a `Supervisor`.
+- **terminal** reuses the core version's widget-test functions as GUI-thread code (about 600 lines).
+  Only the program around them is fp.
+
+New in fltk-effect for these (new files; no existing file had to change for them):
+- [`Claim.scala`](../modules/fltk-effect/src/main/scala/fltk/effect/Claim.scala):
+  `subscribeHandledEvents(snapshot)(claim)` and `subscribeClaimedEvents(claim)`. `events` only
+  observes (its hook returns false), but FLTK sends Drag, Release and key events only to a widget that
+  claimed the Push or Focus before. paint, pong, spreadsheet, tree and terminal need it. It owns the
+  widget's handle hook while in use, so it can't be combined with `events` on the same widget
+  (`regress/effect_claimed_events`).
+- [`Emitter.scala`](../modules/fltk-effect/src/main/scala/fltk/effect/Emitter.scala): turns plain
+  core callbacks (menu items, tree, table and text-buffer callbacks, draw and handle hooks) into a
+  stream. `emit` doesn't block, works from any thread, keeps order and loses nothing; the stream ends
+  on release (`regress/effect_emitter`).
+- [`Owned.scala`](../modules/fltk-effect/src/main/scala/fltk/effect/Owned.scala): `gui.owned(create)`
+  makes a GUI-thread `AutoCloseable` (text buffer, image, file chooser) a resource, created and closed
+  on the GUI thread. Acquire it before the widgets that use it, so they are deleted first (FINDINGS 8.7).
+- The `child` fix in the table above (`regress/effect_child_window`).
+
+Small differences from core, each written in the file's doc comment:
+- **coordinates:** the core handle hook returns true for the events it handles. The fp event hook
+  only observes, so FLTK's own result stands. The status line behaves the same.
+- **input_choice:** a check button's `changed()` flag is cleared a moment later, in the stream handler.
+- **shapedwindow_taskbar:** the dock window still takes focus while quitting, and the stream ignores it.
+- **table_spreadsheet:** a typed key replaces the input's selection instead of being passed on as
+  FLTK's event, which is what core's own test does.
+- **Reactions run one async step after the callback**, as in every fp port.
+
+Found by comparing the pairs:
+- Core `rs/editor` and `rs/editor2`: Java's `Files.exists(Paths.get(""))` is true (the current
+  directory), Rust's `PathBuf::new().exists()` is false. Save with no file open tried to write over
+  the current directory. Fixed in core.
+- The `child` and SysMenuBar bugs in fltk-effect, above.

@@ -426,6 +426,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 | `import fltk.*` shadows `scala.sys`. | Use `scala.sys.exit`. |
 | `App.run()` slept forever on macOS after a timer hid the last window (1.10). | `hide()`/`delete()` wake the loop when no window is left. Found by `examples/soak`. |
 | The `go/crud` port inherited Rust's `Flex` defaults (8.6) and rendered sideways; `sevenguis/timer` had a stray 5 px gap. | Both found by screenshots. The ports now spell out FLTK's defaults, and timer asserts the geometry. |
+| `rs/editor`, `rs/editor2`: Java's `Files.exists(Paths.get(""))` is true (the current directory), Rust's `PathBuf::new().exists()` is false, so Save with no file open tried to write over the current directory. | Check for the empty path. Found by the fp port. |
+| `fltk-effect` `child` created widgets parentless and then added them. FLTK hides a window created without a parent, so subwindows weren't shown and took the focus. | Create inside the group (`regress/effect_child_window`). Found by an fp-vs-core screenshot. |
+| `fltk-effect` `child` put a macOS `SysMenuBar` back into its group after FLTK took it out, so it used 30 px of the window. | Leave it out (`regress/effect_sys_menu_bar`). Found by an fp-vs-core screenshot. |
 
 ## 12. Seen while porting FLTK's own `test/` and `examples/` programs
 

@@ -44,8 +44,9 @@ sbt demo/run      # Elm-style app: streams -> Msg -> pure update -> view
 sbt plain/run     # the same kind of app with callbacks + mutable state
 SCALANATIVE_MAX_HEAP_SIZE=32m sbt stress/run   # threading/GC torture test (~15s)
 
-sbt "fp/run --list"                 # fp-style (IO/Resource/fs2) versions of some of them
+sbt "fp/run --list"                 # fp-style (IO/Resource/fs2) versions of all of them but cfltk/
 examples/fp/smoke.sh                # ...each checking itself, plus fltk-effect regression tests
+examples/fp/fp-compare.sh           # fp and core versions must draw identical screenshots
 
 sbt "upstream/run --list"           # the ported examples
 sbt "upstream/run rs/editor"        # run one
@@ -143,7 +144,7 @@ scala-cli run tools/bindgen -- native/fltk-sys-1.5.24/cfltk/include \
 | File | What it holds |
 |---|---|
 | [docs/EXAMPLES.md](docs/EXAMPLES.md) | Every example and regression test: origin, pinned upstream link, copyright, license, references, screenshot |
-| [docs/FP-VS-CORE.md](docs/FP-VS-CORE.md) | Seven examples in core style and in fp style side by side, and the fixes to `fltk-effect` |
+| [docs/FP-VS-CORE.md](docs/FP-VS-CORE.md) | 139 examples in core style and in fp style side by side, how they are compared, and the fixes and additions to `fltk-effect` |
 | [docs/FINDINGS.md](docs/FINDINGS.md) | FLTK/cfltk/fltk-rs bugs and quirks with source links, effects and workarounds. Useful for any FLTK binding |
 | [docs/JOURNAL.md](docs/JOURNAL.md) | Why and how this was built, the decisions and their reasons, how to verify it, open ends |
 | [docs/upstream-reports.md](docs/upstream-reports.md) | Draft bug reports for cfltk, fltk-rs and FLTK (not filed) |

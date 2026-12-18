@@ -91,6 +91,19 @@ The tags and commits are listed in the README's "History" section.
     - [FINDINGS §13](FINDINGS.md#13-from-fltks-and-fltk-rss-own-documentation) collects gotchas from the
       FLTK manual and the fltk-rs book.
 
+12. **Everything in fp style too**
+    - FINDINGS §13 gotchas got tests (`regress/ManualGotchas.scala`) and, where it made sense, code:
+      `Window(w, h, title)` is always top-level, `setLineStyle` rejects odd dash lists,
+      `Labels.escape`.
+    - Four agents wrote fp versions of every core port except `cfltk/` (139), with every core check.
+      `examples/fp/fp-compare.sh` runs both versions in the same session and compares their
+      screenshots byte for byte.
+    - Comparing them found real bugs: two in `fltk-effect` (`child` and subwindows, `child` and the
+      macOS system menu bar) and one in the core `rs/editor` port (Save with no file open). The layer
+      gained claimed events, `Emitter`, `owned` and menu streams. Details in [FP-VS-CORE.md](FP-VS-CORE.md).
+    - Lesson: screenshots of focus-dependent things (text cursor, focus box) only compare reliably
+      when both sides are captured in the same session, with no other GUI programs running.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |
@@ -153,6 +166,6 @@ Open ends:
   clipboard or argv: the examples run unconstrained on a real desktop.
 - Typed wrappers for the gaps in FINDINGS §12 (`Fl::option`, overlay drawing, settable event data).
 - The missing cfltk functions (FINDINGS §9) need cfltk changes or a small C shim.
-- The fp layer covers the widgets the ports use. See [FP-VS-CORE.md](FP-VS-CORE.md) for its known
+- The fp layer covers what the 139 fp ports use. See [FP-VS-CORE.md](FP-VS-CORE.md) for its known
   limits: cancelling a dialog hides the topmost modal window, and `events` needs widgets created
   from Scala.
