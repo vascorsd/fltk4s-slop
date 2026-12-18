@@ -1,0 +1,126 @@
+# Handoff: how to pick this up and keep it correct
+
+For anyone continuing this work, human or AI, starting from a fresh checkout and no context. Short
+rules are in [../CLAUDE.md](../CLAUDE.md); the history is in [JOURNAL.md](JOURNAL.md).
+
+## The purpose
+
+A proper Scala Native binding for FLTK that people can rely on:
+- **fltk-sys**: complete, generated, raw. Mechanical; regenerate rather than edit.
+- **fltk-core**: the API people use. Typed, safe against the C++ ownership rules (no use-after-free
+  reachable from Scala), every FLTK/cfltk quirk either fixed in code or documented with a test.
+- **fltk-effect**: a thin functional layer (IO, Resource, fs2 streams) over core, never a second
+  implementation.
+- **Evidence for all of it**: about 190 self-checking example programs ported from upstream
+  projects, regression tests for every bug found here or reported elsewhere, fp versions of the
+  examples that must behave and draw exactly like the core ones, a stress test and a 5-minute soak.
+
+Nothing is published and no human has reviewed the code (see the README notice). The bar is: every
+claim proved by a test or a source reference.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Raw bindings and their generator | `modules/fltk-sys`, `tools/bindgen` |
+| Typed API | `modules/fltk-core/src/main/scala/fltk/` (`ops/ops.scala` is generated: the Scala name → cfltk function table) |
+| Functional layer | `modules/fltk-effect/src/main/scala/fltk/effect/` |
+| Core examples and tests | `examples/upstream/src/main/scala/<origin>/` with the harness in `harness/`; `regress/` (bugs, gotchas), `upstreambugs/` (proof that upstream bugs still exist) |
+| fp versions | `examples/fp/src/main/scala/<origin>/`, same names as the core ones |
+| Long-running tests | `examples/stress`, `examples/soak` |
+| Every known bug and quirk | [FINDINGS.md](FINDINGS.md) |
+| Catalog of examples, screenshots, memory/CPU | [EXAMPLES.md](EXAMPLES.md), `screenshots/`, `example-resources.tsv` |
+| FLTK programs not yet ported | [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) |
+| Core vs fp comparison | [FP-VS-CORE.md](FP-VS-CORE.md) |
+| Licenses and provenance | [../NOTICE.md](../NOTICE.md), `examples/upstream/licenses/` |
+| The manual (static HTML) | `book/index.html`, built from `manual/` by `tools/gen-book.py` |
+
+## How to verify everything
+
+Run this from a clean build after any change you can't fully reason about (merges, core changes,
+work done in parallel). It takes about 25 minutes. The desktop must be quiet: nobody touching mouse
+or keyboard, screen awake, no other GUI programs running.
+
+```sh
+sbt --batch "clean; compile"                       # no warnings expected
+sbt --batch "stress/nativeLink; soak/nativeLink; fp/nativeLink"
+docs/gen-examples.sh                               # all core examples; only new examples get screenshots
+SKIP_LINK=1 examples/fp/fp-compare.sh              # twice; 0 different both times
+SKIP_LINK=1 examples/fp/fp-compare.sh
+SCALANATIVE_MAX_HEAP_SIZE=32m target/out/native0.5/scala-3.10.1/stress/stress
+target/out/native0.5/scala-3.10.1/soak/soak        # 5 minutes; memory must stay flat
+git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- .   # must print nothing
+```
+
+The last full pass is in the message of commit `6edb57a`: 188/188 core, 149/149 fp, 135 identical
+screenshots and 0 different, stress and soak passed.
+
+## How the tests work, and how to add one
+
+- **A core example** is `object X extends harness.Example` with `def source` (provenance), `run()`
+  (the program), `selfTest()` (runs about 0.3 s after start, on the GUI thread: drive the UI with
+  `doCallback`, `handleEvent`, setters, and assert the result) and optionally `finalCheck()` (at the
+  deadline, or right after `run()` returns). The build registers every such object; its scaladoc
+  becomes its catalog description. `smoke.sh` runs each one in its own process for 1 s and fails on
+  any exception, including ones thrown inside FLTK callbacks.
+- **A regression test** is the same, with `Source.regression(summary, Ref(...)*)` linking its
+  evidence. Prove it: it must fail on the old behaviour (restore it temporarily) and pass on the fix.
+- **An fp version** is `object X extends harness.FpExample` in `examples/fp`, same `name`,
+  `mirrors = Some(<core file>)`, and the same assertions as the core version. `fp-compare.sh` runs
+  both versions in the same session and compares their screenshots byte for byte. If the picture
+  depends on time, add it to `examples/fp/compare-skip.txt` with the reason. Focus, cursor or hover
+  differences are never a reason: rerun on a quiet desktop.
+- **Screenshots** in `docs/screenshots/` are baselines. `gen-examples.sh` only adds missing ones.
+  Use `REGEN_SHOTS=1 docs/gen-examples.sh <regex>` only when an example's look really changed.
+
+## How to work
+
+1. **Look before you change.** Read the FLTK source (`native/fltk-sys-1.5.24/cfltk/fltk/src`) and
+   the cfltk wrapper (`native/fltk-sys-1.5.24/cfltk/src`, `include/cfltk`) for anything touching
+   memory, ownership or the event loop. Most bugs in FINDINGS come from cfltk wrappers that differ
+   from FLTK.
+2. **Fix in the lowest layer that owns the problem**: core protects against FLTK/cfltk traps; the
+   effect layer only adapts core to IO and streams.
+3. **Prove it**: a regression test that fails without the fix, then the full verification above if
+   the change is shared code.
+4. **Record it**: a FINDINGS entry (what, evidence, fix or workaround, test), the JOURNAL if it was
+   a phase of work.
+5. **Commit small**, each commit explaining why.
+
+### Parallel agents
+
+Large mechanical work (porting dozens of examples) was done by several agents, each in its own git
+worktree, merged with `--no-ff`. Lessons:
+- Give each a disjoint slice and tell it to add new files rather than edit shared ones. Shared
+  lists (`compare-skip.txt`, docs) still conflict, but trivially.
+- `native/` is gitignored, so a fresh worktree has no libraries. Agents symlinked
+  `native/lib` and `native/fltk-sys-1.5.24` to the main checkout. They must remove the links before
+  finishing; check with `ls -la <worktree>/native` before removing a worktree.
+- Tell them to commit every few items: usage limits stop agents without warning, and a worktree
+  with no commits is cleaned up and its work lost.
+- Parallel GUI programs steal each other's focus, so screenshot comparisons are only conclusive
+  after merging, on a quiet desktop.
+- Merge on agent reports plus tests is not review: plan a consistency pass afterwards.
+
+## Open work, in priority order
+
+Smaller and provable first.
+
+1. **Screenshots that don't depend on focus.** Clear keyboard focus and hover before capturing, so
+   comparisons stop depending on the desktop. Needs a one-time baseline regeneration.
+2. **A consistency pass over fltk-effect.** Four agents extended it in parallel: event streams
+   (`subscribeEvents`, `subscribeEventsWith`, `Claim.scala`, `Emitter`) and app-state helpers
+   (`harness/Mvu`, `harness/Loop`, fltktest's `Support.Machine`, rs's `PortKit`) overlap. Merge the
+   overlaps, document hook ownership in one place, keep every fp test passing.
+3. **An fp soak test.** The soak covers core only. Build and release fp UIs and streams in a loop
+   for minutes and check `Diagnostics.counts`, live widgets and RSS.
+4. **Remove duplication** between core and fp examples (screenshot code, `FlSchemeChoice`,
+   `ResizeArrows`, `ResizeRule`, terminal's widget tests): a small shared module.
+5. **Typed wrappers for core gaps** (FINDINGS §12): `Fl::option`, overlay drawing, settable event
+   data, animated GIF loading, `box_dx`/`box_dy`. Examples reach some of these through FLTK's
+   mangled C++ names, which is not acceptable in the library.
+6. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one
+   checked conversion used by all ~128 call sites.
+7. **The manual** (`docs/book`): keep it generated from code where possible; extend recipes.
+8. **More FLTK programs** (49 pending, all large or FLUID-based), each after a safety read.
+9. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.

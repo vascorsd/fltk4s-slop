@@ -1,0 +1,42 @@
+# Working on scala-native-fltk
+
+FLTK 1.4.5 GUIs from Scala Native through cfltk 1.5.24's C API, modelled on Rust's fltk-rs 1.5.24.
+Layers: `modules/fltk-sys` (generated raw bindings) → `modules/fltk-core` (typed, synchronous,
+GUI-thread-confined) → `modules/fltk-effect` (cats-effect + fs2). macOS arm64 only.
+
+Read [docs/HANDOFF.md](docs/HANDOFF.md) before changing anything: the purpose, the process, how to
+verify and the open work, in priority order. [docs/FINDINGS.md](docs/FINDINGS.md) lists every bug
+and quirk known, [docs/JOURNAL.md](docs/JOURNAL.md) how it got here.
+
+## Rules
+
+- **Correctness first.** Every behaviour claim needs a test or a source reference. Don't invent API
+  names: grep. Fix bugs found along the way, add a regression test, record them in FINDINGS.
+- **Never write absolute machine paths** (`/Users/…`, `/home/…`, `/private/…`, `/var/folders`) into
+  files. Check before committing: `git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- .`
+- **Provenance.** Every ported file starts with the upstream file, its URL at the pinned commit, its
+  copyright line and license (copy the header of a neighbouring port). What's written here is CC0.
+- **Safety.** Examples run unconstrained on a real desktop. Before porting a program, read it whole;
+  skip anything that runs processes, uses the network or clipboard, reads argv, or writes files
+  outside a temp dir. When in doubt, don't port it.
+- **Commits**: when asked, with a message explaining why; end with the `Co-Authored-By` line
+  requested in the session. Never push. Don't commit secrets.
+- Out of scope unless the user says otherwise: Linux/Windows, CI, publishing, filing upstream reports.
+
+## Commands
+
+```sh
+native/fetch.sh                          # once: prebuilt cfltk/FLTK libs + sources (gitignored)
+sbt --batch "clean; compile"             # sbt 2: commands separated by ';'
+sbt --batch "reload; compile"            # after editing build.sbt (a running sbt server keeps the old one)
+examples/upstream/smoke.sh [regex]       # core examples, each self-checking (SKIP_LINK=1 reuses the binary)
+examples/fp/smoke.sh [regex]             # fp examples + fltk-effect regression tests
+examples/fp/fp-compare.sh [regex]        # fp vs core: screenshots must be byte-identical
+SCALANATIVE_MAX_HEAP_SIZE=32m sbt stress/run
+sbt soak/run                             # 5 minutes (SOAK_SECONDS to change)
+docs/gen-examples.sh [regex]             # docs/EXAMPLES.md + new screenshots + memory/CPU
+python3 -I docs/gen-pending.py           # docs/PENDING-EXAMPLES.md
+```
+
+GUI tests need a quiet desktop: no one using the mouse or keyboard, screen awake, no other GUI
+programs from parallel agents. Focus and hover change what gets drawn.
