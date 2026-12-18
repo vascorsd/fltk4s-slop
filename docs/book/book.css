@@ -68,6 +68,7 @@ blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--b
 .admonition.warning, .admonition.caution { border-color: var(--warn); background: var(--warn-bg); }
 .admonition-title { font-weight: 700; margin: 0 0 .3rem; }
 img { max-width: 100%; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: .5rem 0; }
 hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 .pager a { padding: .5rem .8rem; border: 1px solid var(--border); border-radius: 6px; max-width: 48%; }

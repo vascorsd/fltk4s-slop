@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-labelledby="t-threads">
+<title id="t-threads">How the cats-effect pool and the GUI thread talk</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-threads" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">Two kinds of threads, two queues</text>
+<rect x="20" y="44" width="420" height="470" rx="10" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="36" y="68" class="b">cats-effect pool (any number of threads)</text>
+<rect x="460" y="44" width="420" height="470" rx="10" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="476" y="68" class="b">GUI thread (the main thread: FLTK's loop)</text>
+<text x="36" y="100" class="b">Your IO asks for GUI work</text>
+<rect x="40" y="112" width="380" height="54" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="230" y="134.5" class="c" text-anchor="middle">gui.exec { btn.label = &quot;x&quot; }</text>
+<text x="230" y="151.5" class="m" text-anchor="middle">= IO(thunk).evalOn(App.executionContext)</text>
+<rect x="40" y="182" width="380" height="54" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="230" y="204.5" class="c" text-anchor="middle">App.execute(task)</text>
+<text x="230" y="221.5" class="m" text-anchor="middle">queue.add(task); Fl_awake() once</text>
+<path d="M230 166 L230 182" class="ln" marker-end="url(#ah-threads)"/>
+<rect x="480" y="112" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="670" y="134.5" class="c" text-anchor="middle">Fl_wait_for(forever)</text>
+<text x="670" y="151.5" class="m" text-anchor="middle">sleeps: @blocking, the GC doesn't wait for it</text>
+<rect x="480" y="182" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="670" y="204.5" class="c" text-anchor="middle">drain(): for each task</text>
+<text x="670" y="221.5" class="m" text-anchor="middle">autorelease pool push, run, pop</text>
+<path d="M420 209 L480 139" class="ln" marker-end="url(#ah-threads)"/>
+<path d="M670 166 L670 182" class="ln" marker-end="url(#ah-threads)"/>
+<rect x="40" y="252" width="380" height="40" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="230" y="276" text-anchor="middle">the fiber resumes with the result</text>
+<path d="M480 222 L420 272" class="ln" marker-end="url(#ah-threads)"/>
+<text x="36" y="330" class="b">The GUI reports an event</text>
+<rect x="480" y="342" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="670" y="364.5" text-anchor="middle">FLTK runs a widget callback</text>
+<text x="670" y="381.5" class="c" text-anchor="middle">Hub.publish(e): snapshot(e) now</text>
+<rect x="480" y="412" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="670" y="434.5" class="c" text-anchor="middle">UnboundedQueue.unsafeOffer</text>
+<text x="670" y="451.5" class="m" text-anchor="middle">no blocking, no Dispatcher</text>
+<path d="M670 396 L670 412" class="ln" marker-end="url(#ah-threads)"/>
+<rect x="40" y="412" width="380" height="54" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="230" y="434.5" class="c" text-anchor="middle">Stream.fromQueueNoneTerminated</text>
+<text x="230" y="451.5" class="m" text-anchor="middle">your stream pulls it</text>
+<path d="M480 439 L420 439" class="ln" marker-end="url(#ah-threads)"/>
+<text x="36" y="492" class="m">The UI never waits for the pool, and the pool reaches</text>
+<text x="36" y="508" class="m">FLTK only through the task queue.</text>
+<text x="476" y="492" class="m">Snapshots run at once: event data is only</text>
+<text x="476" y="508" class="m">valid while the callback runs.</text>
+</svg>

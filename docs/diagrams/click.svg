@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 980 718" width="980" height="718" role="img" aria-labelledby="t-click">
+<title id="t-click">What happens when a button is clicked</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-click" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">A click, bottom to top</text>
+<rect x="20" y="44" width="182" height="634" rx="8" fill="rgba(138,99,210,.15)" stroke="#8a63d2" stroke-width="1.5"/>
+<text x="111" y="66" class="b" text-anchor="middle">macOS</text>
+<rect x="210" y="44" width="182" height="634" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="301" y="66" class="b" text-anchor="middle">FLTK (C++)</text>
+<rect x="400" y="44" width="182" height="634" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="491" y="66" class="b" text-anchor="middle">C function pointer</text>
+<rect x="590" y="44" width="182" height="634" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="681" y="66" class="b" text-anchor="middle">fltk-core</text>
+<rect x="780" y="44" width="182" height="634" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="871" y="66" class="b" text-anchor="middle">your closure</text>
+<rect x="23" y="84" width="176" height="46" rx="8" fill="rgba(138,99,210,.15)" stroke="#8a63d2" stroke-width="1.5"/>
+<text x="111" y="102.5" text-anchor="middle">mouse button up</text>
+<text x="111" y="119.5" class="m" text-anchor="middle">NSEvent queued</text>
+<circle cx="23" cy="84" r="9" fill="#8a63d2"/>
+<text x="23" y="88" class="n" text-anchor="middle">1</text>
+<rect x="213" y="144" width="176" height="64" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="301" y="163" text-anchor="middle">Fl::wait gets it,</text>
+<text x="301" y="180" class="m" text-anchor="middle">Fl_Button::handle</text>
+<text x="301" y="197" class="m" text-anchor="middle">(FL_RELEASE)</text>
+<circle cx="213" cy="144" r="9" fill="#3b7dd8"/>
+<text x="213" y="148" class="n" text-anchor="middle">2</text>
+<path d="M111 130 L111 176 L213 176" class="ln" marker-end="url(#ah-click)"/>
+<rect x="213" y="222" width="176" height="46" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="301" y="240.5" text-anchor="middle">do_callback(): calls</text>
+<text x="301" y="257.5" class="m" text-anchor="middle">the stored pointer</text>
+<circle cx="213" cy="222" r="9" fill="#3b7dd8"/>
+<text x="213" y="226" class="n" text-anchor="middle">3</text>
+<path d="M301 208 L301 222" class="ln" marker-end="url(#ah-click)"/>
+<rect x="403" y="282" width="176" height="64" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="491" y="301" text-anchor="middle">Callbacks.onCallback</text>
+<text x="491" y="318" class="m" text-anchor="middle">(one for all widgets,</text>
+<text x="491" y="335" class="m" text-anchor="middle">data = null)</text>
+<circle cx="403" cy="282" r="9" fill="#c98a1b"/>
+<text x="403" y="286" class="n" text-anchor="middle">4</text>
+<path d="M301 268 L301 314 L403 314" class="ln" marker-end="url(#ah-click)"/>
+<rect x="593" y="360" width="176" height="46" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="681" y="378.5" text-anchor="middle">guard: depth += 1,</text>
+<text x="681" y="395.5" class="m" text-anchor="middle">catch everything</text>
+<circle cx="593" cy="360" r="9" fill="#2f9e5f"/>
+<text x="593" y="364" class="n" text-anchor="middle">5</text>
+<path d="M491 346 L491 383 L593 383" class="ln" marker-end="url(#ah-click)"/>
+<rect x="593" y="420" width="176" height="46" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="681" y="438.5" text-anchor="middle">Registry.get(address)</text>
+<text x="681" y="455.5" class="m" text-anchor="middle">-&gt; the Button handle</text>
+<circle cx="593" cy="420" r="9" fill="#2f9e5f"/>
+<text x="593" y="424" class="n" text-anchor="middle">6</text>
+<path d="M681 406 L681 420" class="ln" marker-end="url(#ah-click)"/>
+<rect x="783" y="480" width="176" height="46" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="871" y="498.5" text-anchor="middle">btn.label = &quot;Clicked&quot;</text>
+<text x="871" y="515.5" class="m" text-anchor="middle">(a call down again)</text>
+<circle cx="783" cy="480" r="9" fill="#2f9e5f"/>
+<text x="783" y="484" class="n" text-anchor="middle">7</text>
+<path d="M681 466 L681 503 L783 503" class="ln" marker-end="url(#ah-click)"/>
+<rect x="593" y="540" width="176" height="64" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="681" y="559" text-anchor="middle">return to FLTK;</text>
+<text x="681" y="576" class="m" text-anchor="middle">an exception goes to</text>
+<text x="681" y="593" class="m" text-anchor="middle">App.onError, never to C</text>
+<circle cx="593" cy="540" r="9" fill="#2f9e5f"/>
+<text x="593" y="544" class="n" text-anchor="middle">8</text>
+<path d="M871 526 L871 572 L769 572" class="ln" marker-end="url(#ah-click)"/>
+<rect x="213" y="618" width="176" height="46" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="301" y="636.5" text-anchor="middle">redraws the button</text>
+<text x="301" y="653.5" class="m" text-anchor="middle">later in the loop</text>
+<circle cx="213" cy="618" r="9" fill="#3b7dd8"/>
+<text x="213" y="622" class="n" text-anchor="middle">9</text>
+<path d="M681 604 L681 641 L389 641" class="ln" marker-end="url(#ah-click)"/>
+<text x="20" y="702" class="m">C only ever holds the widget's address and one static function pointer, never a pointer into the GC heap.</text>
+</svg>

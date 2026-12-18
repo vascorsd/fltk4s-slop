@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>How it works, from first principles - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a class="active" href="how-it-works.html"><strong>13.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>14.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>15.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>16.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>17.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>18.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>19.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>20.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>21.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>22.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>23.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>24.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>25.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>26.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>27.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>28.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>29.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>30.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>31.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>32.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>33.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>34.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>35.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>36.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>37.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>38.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>39.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>40.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="how-it-works-from-first-principles"><a class="anchor" href="#how-it-works-from-first-principles">How it works, from first principles</a></h1>
+<p>This chapter builds the whole picture from the bottom: why there is a C layer between Scala and
+FLTK, which memory belongs to whom, what a call and a click do on their way through the layers, how
+a widget lives and dies, and how threads meet. Each diagram describes code in this repository, and
+the text links to that code. The chapters after this one go into each topic in detail.</p>
+<p>Every binding of a C++ toolkit to a garbage-collected language meets the same problems. Other
+projects&#x27; answers, compared with ours, are in <a href="other-bindings.html">Other FLTK bindings</a>.</p>
+<h2 id="why-there-is-a-c-layer"><a class="anchor" href="#why-there-is-a-c-layer">Why there is a C layer</a></h2>
+<p>FLTK is written in C++. A C++ library can&#x27;t be called directly from another language in a portable
+way: its function names are mangled by each compiler in its own way, its classes are laid out by the
+compiler, virtual methods go through tables only the compiler knows, and its exceptions unwind
+through frames other languages can&#x27;t describe. C has none of these problems. Every operating system
+defines how a C function is called (its ABI), and every language with a foreign-function interface,
+Scala Native included, can call C.</p>
+<p>So a binding needs C functions in front of the C++ classes. <a href="concepts-names.html">cfltk</a> provides
+them: one <code>extern &quot;C&quot;</code> function per method, such as <code>Fl_Button_set_label(Fl_Button *self, const char *label)</code>,
+where <code>Fl_Button</code> is only an opaque pointer type to C. fltk-rs is built on the same functions.
+In Scala Native, an <code>@extern</code> object declares them and the linker connects the calls
+(<a href="layers.html#fltk-sys-the-c-api-one-to-one">fltk-sys</a>).</p>
+<p>cfltk adds one more thing that matters for us. Widgets created through it are instances of a
+subclass, <code>Widget_Derived&lt;T&gt;</code>, which can call back into the binding: on events (<code>handle</code>), on
+drawing (<code>draw</code>), on resizing, and from its destructor (<code>cfl_widget.hpp</code>, after <code>native/fetch.sh</code>).
+That destructor callback is what lets Scala know a widget is gone.</p>
+<h2 id="four-worlds"><a class="anchor" href="#four-worlds">Four worlds</a></h2>
+<p><span class="diagram"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 474" width="900" height="474" role="img" aria-labelledby="t-worlds">
+<title id="t-worlds">The four worlds a click or a call passes through</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-worlds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">Four worlds, four kinds of memory</text>
+<text x="220" y="50" class="b">What lives here</text>
+<text x="560" y="50" class="b">Who frees its memory</text>
+<rect x="20" y="64" width="860" height="84" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="36" y="100" class="b">Scala (Scala Native)</text>
+<text x="36" y="120" class="m">fltk-core, fltk-effect</text>
+<text x="220" y="100">Handles (Button, Window), closures,</text>
+<text x="220" y="118">Strings, the registries</text>
+<text x="560" y="100">The garbage collector, once unreachable.</text>
+<text x="560" y="118">It never frees C or C++ memory.</text>
+<rect x="20" y="160" width="860" height="84" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="36" y="196" class="b">C ABI (cfltk)</text>
+<text x="36" y="216" class="m">extern &quot;C&quot; functions</text>
+<text x="220" y="196">Fl_Button_new, Fl_Button_set_label, ...</text>
+<text x="220" y="214">opaque pointers, C function pointers</text>
+<text x="560" y="196">Nothing of its own. Some functions return</text>
+<text x="560" y="214">malloc'd strings: the caller frees them.</text>
+<rect x="20" y="256" width="860" height="84" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="36" y="292" class="b">C++ (FLTK 1.4.5)</text>
+<text x="36" y="312" class="m">the toolkit</text>
+<text x="220" y="292">Fl_Window, Fl_Button, ... in a tree:</text>
+<text x="220" y="310">each widget belongs to its parent group</text>
+<text x="560" y="292">new and delete. Deleting a group</text>
+<text x="560" y="310">deletes its children.</text>
+<rect x="20" y="352" width="860" height="84" rx="8" fill="rgba(138,99,210,.15)" stroke="#8a63d2" stroke-width="1.5"/>
+<text x="36" y="388" class="b">Operating system</text>
+<text x="36" y="408" class="m">macOS: Cocoa</text>
+<text x="220" y="388">NSWindow, NSView, events,</text>
+<text x="220" y="406">fonts, the screen</text>
+<text x="560" y="388">Reference counting and autorelease pools,</text>
+<text x="560" y="406">drained around each event FLTK handles.</text>
+<text x="20" y="464" class="m">Calls go down through these layers; callbacks come back up as C function pointers.</text>
+</svg></span></p>
+<p>Each world has its own memory, and its own rules for freeing it:</p>
+<ul>
+<li><strong>Scala&#x27;s heap</strong> belongs to the garbage collector. It frees an object once nothing reaches it, and
+it knows nothing about memory outside its heap. A Scala object can disappear while C still holds
+its address, so C must never hold one.</li>
+<li><strong>C memory</strong> from <code>malloc</code> or a <code>Zone</code> is freed by whoever the API says. The library frees what it
+allocates, and frees what cfltk returns to it when cfltk&#x27;s contract says so.</li>
+<li><strong>C++ objects</strong> are freed with <code>delete</code>. FLTK&#x27;s rule is that a widget belongs to its parent group,
+and deleting a group deletes everything in it.</li>
+<li><strong>Cocoa objects</strong> are reference-counted. Objects released &quot;later&quot; sit in an autorelease pool
+until the pool is drained. FLTK pushes and drains a pool each time it waits for events; code
+that runs outside that window needs its own pool
+(<a href="findings.html#111-tasks-run-outside-fltks-autorelease-pool-about-05-mb-leaked-per-window-shown-and-deleted-fixed-here-macos">Findings 1.11</a>).</li>
+</ul>
+<p>Two rules follow, and the rest of the library is built on them: <strong>the garbage collector never frees
+a C++ object</strong>, and <strong>C never holds a pointer into the Scala heap</strong>.</p>
+<h2 id="a-call-going-down"><a class="anchor" href="#a-call-going-down">A call going down</a></h2>
+<p>Here is <code>button.label = &quot;Hi&quot;</code>, layer by layer. <a href="layers.html#one-call-through-every-layer">The three layers</a>
+shows the code of each step.</p>
+<p><span class="diagram"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t-call-down">
+<title id="t-call-down">What button.label = &quot;Hi&quot; does in each layer</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-call-down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">One call, top to bottom: button.label = &quot;Hi&quot;</text>
+<rect x="40" y="46" width="470" height="70" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="56" y="68" class="b">fltk-core: Widget.label_=</text>
+<text x="56" y="85" class="c">check(): GUI thread? widget still alive?</text>
+<text x="56" y="102" class="c">Zone { toCString(&quot;Hi&quot;) }: 3 bytes outside the GC heap</text>
+<circle cx="40" cy="58" r="9" fill="#2f9e5f"/>
+<text x="40" y="62" class="n" text-anchor="middle">1</text>
+<text x="540" y="76" class="m">A dead handle throws WidgetDeletedException here,</text>
+<text x="540" y="94" class="m">before any C code runs.</text>
+<path d="M275 116 L275 132" class="ln" marker-end="url(#ah-call-down)"/>
+<rect x="40" y="132" width="470" height="70" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="56" y="154" class="b">fltk-core: ops.set_label</text>
+<text x="56" y="171" class="c">fltk.ops.Fl_Button.set_label(raw, cstr)</text>
+<text x="56" y="188" class="c">picks the C symbol for this widget's class</text>
+<circle cx="40" cy="144" r="9" fill="#2f9e5f"/>
+<text x="40" y="148" class="n" text-anchor="middle">2</text>
+<text x="540" y="162" class="m">Generated: one ops object per cfltk type.</text>
+<path d="M275 202 L275 218" class="ln" marker-end="url(#ah-call-down)"/>
+<rect x="40" y="218" width="470" height="70" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="56" y="240" class="b">fltk-sys: @extern Fl_Button_set_label</text>
+<text x="56" y="257" class="c">a declaration: the linker binds it</text>
+<text x="56" y="274" class="c">to cfltk's C function</text>
+<circle cx="40" cy="230" r="9" fill="#c98a1b"/>
+<text x="40" y="234" class="n" text-anchor="middle">3</text>
+<text x="540" y="248" class="m">Raw pointers in, nothing checked.</text>
+<path d="M275 288 L275 304" class="ln" marker-end="url(#ah-call-down)"/>
+<rect x="40" y="304" width="470" height="70" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="56" y="326" class="b">cfltk: Fl_Button_set_label</text>
+<text x="56" y="343" class="c">LOCK(self-&gt;copy_label(title))</text>
+<text x="56" y="360" class="c">takes FLTK's lock, calls C++</text>
+<circle cx="40" cy="316" r="9" fill="#c98a1b"/>
+<text x="40" y="320" class="n" text-anchor="middle">4</text>
+<text x="540" y="334" class="m">Defined by the WIDGET_DEFINE macro.</text>
+<path d="M275 374 L275 390" class="ln" marker-end="url(#ah-call-down)"/>
+<rect x="40" y="390" width="470" height="70" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="56" y="412" class="b">FLTK: Fl_Widget::copy_label</text>
+<text x="56" y="429" class="c">copies &quot;Hi&quot; into memory FLTK owns,</text>
+<text x="56" y="446" class="c">marks the widget for redraw</text>
+<circle cx="40" cy="402" r="9" fill="#3b7dd8"/>
+<text x="40" y="406" class="n" text-anchor="middle">5</text>
+<text x="540" y="420" class="m">Not every setter copies: constructors keep</text>
+<text x="540" y="438" class="m">the pointer (FINDINGS 2.1).</text>
+<rect x="40" y="480" width="470" height="40" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="56" y="504">Zone ends: the 3 bytes are freed. FLTK has its own copy.</text>
+<circle cx="40" cy="492" r="9" fill="#2f9e5f"/>
+<text x="40" y="496" class="n" text-anchor="middle">6</text>
+</svg></span></p>
+<p>Step 1 is where the library earns its keep. The C functions below it trust their arguments
+completely: a pointer to a deleted widget, or a call from the wrong thread, would corrupt memory with
+no error. Every core method checks both first, so the mistake becomes an exception in Scala with a
+stack trace.</p>
+<p>The string needs care too. <code>&quot;Hi&quot;</code> is a Scala <code>String</code> in the GC heap, so it is copied into a C
+string in a <code>Zone</code>, which frees it when the block ends. That is only safe because this function copies
+the text. Other functions keep the pointer, and those get memory the library keeps alive for as
+long as needed. See <a href="#strings">Strings</a> below.</p>
+<h2 id="who-owns-a-widget"><a class="anchor" href="#who-owns-a-widget">Who owns a widget</a></h2>
+<p><span class="diagram"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 470" width="900" height="470" role="img" aria-labelledby="t-ownership">
+<title id="t-ownership">Who owns what: the C++ widget tree, the registry and the Scala handles</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-ownership" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">C++ owns the widgets; Scala holds handles to them</text>
+<rect x="20" y="44" width="400" height="330" rx="10" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="36" y="68" class="b">C++ heap (FLTK)</text>
+<rect x="150" y="86" width="140" height="40" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="220" y="110" class="c" text-anchor="middle">Fl_Window</text>
+<rect x="150" y="170" width="140" height="40" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="220" y="194" class="c" text-anchor="middle">Fl_Flex</text>
+<rect x="50" y="262" width="140" height="40" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="120" y="286" class="c" text-anchor="middle">Fl_Button</text>
+<rect x="250" y="262" width="140" height="40" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="320" y="286" class="c" text-anchor="middle">Fl_Input</text>
+<path d="M220 126 L220 170" class="ln" marker-end="url(#ah-ownership)"/>
+<path d="M200 210 L130 262" class="ln" marker-end="url(#ah-ownership)"/>
+<path d="M240 210 L310 262" class="ln" marker-end="url(#ah-ownership)"/>
+<text x="228" y="152" class="m">owns</text>
+<text x="36" y="330" class="m">Deleting a group deletes its children.</text>
+<text x="36" y="350" class="m">Each one's destructor calls our deletion callback.</text>
+<rect x="470" y="44" width="410" height="330" rx="10" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="486" y="68" class="b">GC heap (Scala)</text>
+<rect x="490" y="80" width="370" height="66" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="675" y="100" class="b" text-anchor="middle">Registry (GUI thread only)</text>
+<text x="675" y="117" class="c" text-anchor="middle">LongMap: C++ address -&gt; handle</text>
+<text x="675" y="134" class="m" text-anchor="middle">entry removed by the deletion callback</text>
+<rect x="500" y="186" width="150" height="32" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="575" y="206" class="c" text-anchor="middle">win: Window</text>
+<rect x="500" y="230" width="150" height="32" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="575" y="250" class="c" text-anchor="middle">flex: Flex</text>
+<rect x="500" y="274" width="150" height="32" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="575" y="294" class="c" text-anchor="middle">btn: Button</text>
+<rect x="500" y="318" width="150" height="32" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="575" y="338" class="c" text-anchor="middle">input: Input</text>
+<path d="M530 146 L530 186" class="ln" marker-end="url(#ah-ownership)"/>
+<text x="540" y="170" class="m">strong refs while the C++ object lives</text>
+<text x="668" y="210" class="m">Each handle holds:</text>
+<text x="668" y="228" class="m">the C++ address,</text>
+<text x="668" y="246" class="m">its closures,</text>
+<text x="668" y="264" class="m">a 'deleted' flag.</text>
+<path d="M500 290 L390 284" class="lnm dash" marker-end="url(#ah-ownership)"/>
+<text x="412" y="312" class="m">address only</text>
+<text x="20" y="404">Dropping btn in Scala does not delete the Fl_Button; keeping btn does not keep it alive.</text>
+<text x="20" y="426">Deleting win deletes all four C++ objects, removes all four registry entries,</text>
+<text x="20" y="446">and marks all four handles dead: using one throws WidgetDeletedException.</text>
+</svg></span></p>
+<p>A Scala widget object, such as a <code>Button</code>, is a <em>handle</em>. It holds the C++ object&#x27;s address, the
+closures you registered on it, and a flag saying whether the C++ object still exists. It doesn&#x27;t own
+the C++ object:</p>
+<ul>
+<li>Dropping a handle doesn&#x27;t delete the widget. FLTK still draws it, and its parent deletes it.</li>
+<li>Keeping a handle doesn&#x27;t keep the widget alive. If its parent is deleted, the handle is dead.</li>
+</ul>
+<p>The <a href="../../modules/fltk-core/src/main/scala/fltk/Callbacks.scala">registry</a> maps each C++ address to
+its handle. It is how a callback that only receives an address finds your closures, and it keeps
+handles (and their closures) reachable exactly as long as their widgets exist. There is one handle
+per widget, so <code>parent</code>, <code>child(0)</code> and the argument of a callback return the object you created.</p>
+<p>Not every widget was created from Scala. A scroll&#x27;s scrollbars and a dialog&#x27;s buttons were made by
+FLTK, and no destructor callback tells us about them. Their handles hold FLTK&#x27;s own weak pointer,
+<code>Fl_Widget_Tracker</code>, and check it on each use. <a href="concepts-ownership.html">Ownership and deletion</a>
+covers both kinds.</p>
+<h2 id="a-click-going-up"><a class="anchor" href="#a-click-going-up">A click going up</a></h2>
+<p><span class="diagram"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 980 718" width="980" height="718" role="img" aria-labelledby="t-click">
+<title id="t-click">What happens when a button is clicked</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-click" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">A click, bottom to top</text>
+<rect x="20" y="44" width="182" height="634" rx="8" fill="rgba(138,99,210,.15)" stroke="#8a63d2" stroke-width="1.5"/>
+<text x="111" y="66" class="b" text-anchor="middle">macOS</text>
+<rect x="210" y="44" width="182" height="634" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="301" y="66" class="b" text-anchor="middle">FLTK (C++)</text>
+<rect x="400" y="44" width="182" height="634" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="491" y="66" class="b" text-anchor="middle">C function pointer</text>
+<rect x="590" y="44" width="182" height="634" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="681" y="66" class="b" text-anchor="middle">fltk-core</text>
+<rect x="780" y="44" width="182" height="634" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="871" y="66" class="b" text-anchor="middle">your closure</text>
+<rect x="23" y="84" width="176" height="46" rx="8" fill="rgba(138,99,210,.15)" stroke="#8a63d2" stroke-width="1.5"/>
+<text x="111" y="102.5" text-anchor="middle">mouse button up</text>
+<text x="111" y="119.5" class="m" text-anchor="middle">NSEvent queued</text>
+<circle cx="23" cy="84" r="9" fill="#8a63d2"/>
+<text x="23" y="88" class="n" text-anchor="middle">1</text>
+<rect x="213" y="144" width="176" height="64" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="301" y="163" text-anchor="middle">Fl::wait gets it,</text>
+<text x="301" y="180" class="m" text-anchor="middle">Fl_Button::handle</text>
+<text x="301" y="197" class="m" text-anchor="middle">(FL_RELEASE)</text>
+<circle cx="213" cy="144" r="9" fill="#3b7dd8"/>
+<text x="213" y="148" class="n" text-anchor="middle">2</text>
+<path d="M111 130 L111 176 L213 176" class="ln" marker-end="url(#ah-click)"/>
+<rect x="213" y="222" width="176" height="46" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="301" y="240.5" text-anchor="middle">do_callback(): calls</text>
+<text x="301" y="257.5" class="m" text-anchor="middle">the stored pointer</text>
+<circle cx="213" cy="222" r="9" fill="#3b7dd8"/>
+<text x="213" y="226" class="n" text-anchor="middle">3</text>
+<path d="M301 208 L301 222" class="ln" marker-end="url(#ah-click)"/>
+<rect x="403" y="282" width="176" height="64" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="491" y="301" text-anchor="middle">Callbacks.onCallback</text>
+<text x="491" y="318" class="m" text-anchor="middle">(one for all widgets,</text>
+<text x="491" y="335" class="m" text-anchor="middle">data = null)</text>
+<circle cx="403" cy="282" r="9" fill="#c98a1b"/>
+<text x="403" y="286" class="n" text-anchor="middle">4</text>
+<path d="M301 268 L301 314 L403 314" class="ln" marker-end="url(#ah-click)"/>
+<rect x="593" y="360" width="176" height="46" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="681" y="378.5" text-anchor="middle">guard: depth += 1,</text>
+<text x="681" y="395.5" class="m" text-anchor="middle">catch everything</text>
+<circle cx="593" cy="360" r="9" fill="#2f9e5f"/>
+<text x="593" y="364" class="n" text-anchor="middle">5</text>
+<path d="M491 346 L491 383 L593 383" class="ln" marker-end="url(#ah-click)"/>
+<rect x="593" y="420" width="176" height="46" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="681" y="438.5" text-anchor="middle">Registry.get(address)</text>
+<text x="681" y="455.5" class="m" text-anchor="middle">-&gt; the Button handle</text>
+<circle cx="593" cy="420" r="9" fill="#2f9e5f"/>
+<text x="593" y="424" class="n" text-anchor="middle">6</text>
+<path d="M681 406 L681 420" class="ln" marker-end="url(#ah-click)"/>
+<rect x="783" y="480" width="176" height="46" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="871" y="498.5" text-anchor="middle">btn.label = &quot;Clicked&quot;</text>
+<text x="871" y="515.5" class="m" text-anchor="middle">(a call down again)</text>
+<circle cx="783" cy="480" r="9" fill="#2f9e5f"/>
+<text x="783" y="484" class="n" text-anchor="middle">7</text>
+<path d="M681 466 L681 503 L783 503" class="ln" marker-end="url(#ah-click)"/>
+<rect x="593" y="540" width="176" height="64" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="681" y="559" text-anchor="middle">return to FLTK;</text>
+<text x="681" y="576" class="m" text-anchor="middle">an exception goes to</text>
+<text x="681" y="593" class="m" text-anchor="middle">App.onError, never to C</text>
+<circle cx="593" cy="540" r="9" fill="#2f9e5f"/>
+<text x="593" y="544" class="n" text-anchor="middle">8</text>
+<path d="M871 526 L871 572 L769 572" class="ln" marker-end="url(#ah-click)"/>
+<rect x="213" y="618" width="176" height="46" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="301" y="636.5" text-anchor="middle">redraws the button</text>
+<text x="301" y="653.5" class="m" text-anchor="middle">later in the loop</text>
+<circle cx="213" cy="618" r="9" fill="#3b7dd8"/>
+<text x="213" y="622" class="n" text-anchor="middle">9</text>
+<path d="M681 604 L681 641 L389 641" class="ln" marker-end="url(#ah-click)"/>
+<text x="20" y="702" class="m">C only ever holds the widget's address and one static function pointer, never a pointer into the GC heap.</text>
+</svg></span></p>
+<p>When you call <code>btn.setCallback(f)</code>, the library stores <code>f</code> in the handle and gives FLTK the address
+of one C function, <code>Callbacks.onCallback</code>, with a null user-data pointer
+(<a href="../../modules/fltk-core/src/main/scala/fltk/Widget.scala">Widget.scala</a>, <code>setCallbackFn</code>). That
+function is the same for every widget. When FLTK calls it, it receives the widget&#x27;s address, looks
+the handle up in the registry and runs <code>f</code>.</p>
+<p>This shape avoids the most common bug in bindings: handing C a pointer to a closure, which the
+garbage collector then frees or moves while C still has it. The registry is ordinary Scala data, and
+C only ever sees addresses of C++ objects and of a few static functions.</p>
+<p>Two more things happen around your closure (<code>Callbacks.guard</code>):</p>
+<ul>
+<li><strong>Exceptions stop at the boundary.</strong> An exception unwinding through FLTK&#x27;s C++ frames is undefined
+behaviour. The guard catches it and passes it to <a href="api/core/App.html#onError"><code>App.onError</code></a>; a fatal error
+aborts the process instead.</li>
+<li><strong>The guard counts the depth.</strong> While FLTK is inside one of our callbacks, deleting a widget must
+wait until the callback returns: the widget may be the one whose callback is running.</li>
+</ul>
+<h2 id="a-widgets-life"><a class="anchor" href="#a-widgets-life">A widget&#x27;s life</a></h2>
+<p><span class="diagram"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-labelledby="t-lifecycle">
+<title id="t-lifecycle">The life of a widget created from Scala</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-lifecycle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">The life of a widget created from Scala</text>
+<rect x="20" y="50" width="260" height="64" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="150" y="77.5" class="c" text-anchor="middle">Button(10, 10, 80, 30, &quot;OK&quot;)</text>
+<text x="150" y="94.5" class="m" text-anchor="middle">C++ object + handle + registry entry</text>
+<rect x="320" y="50" width="260" height="64" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="450" y="77.5" class="b" text-anchor="middle">alive, in its parent group</text>
+<text x="450" y="94.5" class="m" text-anchor="middle">callbacks, hooks, drawing</text>
+<path d="M280 82 L320 82" class="ln" marker-end="url(#ah-lifecycle)"/>
+<rect x="20" y="160" width="260" height="64" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="150" y="187.5" class="c" text-anchor="middle">btn.delete()</text>
+<text x="150" y="204.5" class="m" text-anchor="middle">outside any callback</text>
+<rect x="320" y="160" width="260" height="64" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="450" y="187.5" class="c" text-anchor="middle">parent deleted or clear()</text>
+<text x="450" y="204.5" class="m" text-anchor="middle">FLTK deletes the children</text>
+<rect x="620" y="160" width="260" height="64" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="750" y="187.5" class="c" text-anchor="middle">btn.delete()</text>
+<text x="750" y="204.5" class="m" text-anchor="middle">inside a callback</text>
+<path d="M450 114 L150 160" class="lnm" marker-end="url(#ah-lifecycle)"/>
+<path d="M450 114 L450 160" class="lnm" marker-end="url(#ah-lifecycle)"/>
+<path d="M450 114 L750 160" class="lnm" marker-end="url(#ah-lifecycle)"/>
+<rect x="620" y="254" width="260" height="72" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="750" y="277" text-anchor="middle">handle dead at once;</text>
+<text x="750" y="294" class="c" text-anchor="middle">Fl::delete_widget queues it</text>
+<text x="750" y="311" class="m" text-anchor="middle">until the loop runs again</text>
+<path d="M750 224 L750 254" class="ln" marker-end="url(#ah-lifecycle)"/>
+<rect x="170" y="254" width="410" height="72" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="375" y="277" class="b" text-anchor="middle">C++ destructor runs</text>
+<text x="375" y="294" class="m" text-anchor="middle">Widget_Derived calls the deletion callback</text>
+<text x="375" y="311" class="c" text-anchor="middle">(Callbacks.onDeleted)</text>
+<path d="M150 224 L250 254" class="ln" marker-end="url(#ah-lifecycle)"/>
+<path d="M450 224 L450 254" class="ln" marker-end="url(#ah-lifecycle)"/>
+<path d="M620 300 L580 300" class="ln" marker-end="url(#ah-lifecycle)"/>
+<text x="598" y="344" class="m">next Fl::wait</text>
+<rect x="170" y="356" width="410" height="72" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="375" y="379" class="c" text-anchor="middle">Registry.ownDeleted(address)</text>
+<text x="375" y="396" class="m" text-anchor="middle">entry removed; handle marked dead;</text>
+<text x="375" y="413" class="m" text-anchor="middle">closures dropped; onDelete listeners run</text>
+<path d="M375 326 L375 356" class="ln" marker-end="url(#ah-lifecycle)"/>
+<rect x="170" y="446" width="410" height="56" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="375" y="469.5" text-anchor="middle">Handle: isDeleted = true, any use throws</text>
+<text x="375" y="486.5" class="m" text-anchor="middle">the GC frees it once your code drops it</text>
+<path d="M375 428 L375 446" class="ln" marker-end="url(#ah-lifecycle)"/>
+<text x="620" y="470" class="m">Widgets FLTK created itself carry an</text>
+<text x="620" y="486" class="m">Fl_Widget_Tracker instead; their death</text>
+<text x="620" y="502" class="m">is noticed the next time they are used.</text>
+</svg></span></p>
+<p>The C++ destructor is the one place that always runs, whoever deletes the widget: your <code>delete()</code>,
+a parent being deleted, <code>clear()</code>, or FLTK itself. That is where the handle learns the news. The
+deletion callback removes the registry entry, marks the handle dead, drops its closures (so they can
+be garbage-collected) and runs your <a href="api/core/Widget.html#onDelete"><code>onDelete</code></a> listeners. It runs inside the
+destructor, so it doesn&#x27;t touch the widget.</p>
+<p>Inside a callback, <code>delete()</code> marks the handle dead at once but hands the C++ object to FLTK&#x27;s
+<code>Fl::delete_widget</code>, which deletes it the next time the event loop runs
+(<a href="findings.html#87-delete-inside-a-callback-is-deferred-so-shared-resources-cant-be-released-right-away-binding-pitfall">Findings 8.7</a>).</p>
+<p>Objects that aren&#x27;t widgets (images, text buffers, surfaces) have no parent, so nothing deletes them
+for you. They are <code>AutoCloseable</code>, and their handles throw once closed.</p>
+<h2 id="strings"><a class="anchor" href="#strings">Strings</a></h2>
+<p><span class="diagram"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-labelledby="t-strings">
+<title id="t-strings">How strings cross between Scala and C</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-strings" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">Strings crossing the boundary</text>
+<text x="20" y="54" class="b">What C does with the pointer</text>
+<text x="340" y="54" class="b">What fltk-core does</text>
+<rect x="20" y="66" width="290" height="58" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="34" y="90.5" class="b">copies it during the call</text>
+<text x="34" y="107.5" class="m">label, tooltip, dialogs</text>
+<rect x="340" y="66" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="90.5">Zone { toCString(s) }: freed</text>
+<text x="354" y="107.5" class="m">right after the call</text>
+<path d="M310 95 L340 95" class="lnm" marker-end="url(#ah-strings)"/>
+<rect x="20" y="134" width="290" height="58" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="34" y="158.5" class="b">keeps the pointer</text>
+<text x="34" y="175.5" class="m">constructors, column widths, fonts</text>
+<rect x="340" y="134" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="158.5">constructors get null, then copy_label;</text>
+<text x="354" y="175.5" class="m">otherwise a malloc'd copy we free later (fonts: never)</text>
+<path d="M310 163 L340 163" class="lnm" marker-end="url(#ah-strings)"/>
+<rect x="20" y="202" width="290" height="58" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="34" y="226.5" class="b">keeps it and may free() it</text>
+<text x="34" y="243.5" class="m">menu item labels</text>
+<rect x="340" y="202" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="226.5">a malloc'd copy, so FLTK's free()</text>
+<text x="354" y="243.5" class="m">is valid</text>
+<path d="M310 231 L340 231" class="lnm" marker-end="url(#ah-strings)"/>
+<rect x="20" y="270" width="290" height="58" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="34" y="294.5" class="b">returns malloc'd text</text>
+<text x="34" y="311.5" class="m">TextBuffer.text, selection</text>
+<rect x="340" y="270" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="294.5">copy into a String, then</text>
+<text x="354" y="311.5" class="m">Fl_free_str (takeMalloced)</text>
+<path d="M310 299 L340 299" class="lnm" marker-end="url(#ah-strings)"/>
+<rect x="20" y="338" width="290" height="58" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="34" y="362.5" class="b">returns a borrowed pointer</text>
+<text x="34" y="379.5" class="m">label, Input.value</text>
+<rect x="340" y="338" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="362.5">copy into a String at once</text>
+<text x="354" y="379.5" class="m">(it changes with the widget)</text>
+<path d="M310 367 L340 367" class="lnm" marker-end="url(#ah-strings)"/>
+<text x="20" y="418" class="m">A Scala String lives in the GC heap and is freed once unreachable: C never gets a pointer into it.</text>
+</svg></span></p>
+<p>Whether a string is safe to free after a call depends on what the C function does with it, and the
+signature doesn&#x27;t say. The library checked each function in FLTK&#x27;s and cfltk&#x27;s sources and picked
+one of these strategies. <a href="concepts-strings-memory.html">Strings and C memory</a> lists the functions in
+each group.</p>
+<h2 id="threads"><a class="anchor" href="#threads">Threads</a></h2>
+<p><span class="diagram"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-labelledby="t-threads">
+<title id="t-threads">How the cats-effect pool and the GUI thread talk</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-threads" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">Two kinds of threads, two queues</text>
+<rect x="20" y="44" width="420" height="470" rx="10" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="36" y="68" class="b">cats-effect pool (any number of threads)</text>
+<rect x="460" y="44" width="420" height="470" rx="10" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="476" y="68" class="b">GUI thread (the main thread: FLTK's loop)</text>
+<text x="36" y="100" class="b">Your IO asks for GUI work</text>
+<rect x="40" y="112" width="380" height="54" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="230" y="134.5" class="c" text-anchor="middle">gui.exec { btn.label = &quot;x&quot; }</text>
+<text x="230" y="151.5" class="m" text-anchor="middle">= IO(thunk).evalOn(App.executionContext)</text>
+<rect x="40" y="182" width="380" height="54" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="230" y="204.5" class="c" text-anchor="middle">App.execute(task)</text>
+<text x="230" y="221.5" class="m" text-anchor="middle">queue.add(task); Fl_awake() once</text>
+<path d="M230 166 L230 182" class="ln" marker-end="url(#ah-threads)"/>
+<rect x="480" y="112" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="670" y="134.5" class="c" text-anchor="middle">Fl_wait_for(forever)</text>
+<text x="670" y="151.5" class="m" text-anchor="middle">sleeps: @blocking, the GC doesn't wait for it</text>
+<rect x="480" y="182" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="670" y="204.5" class="c" text-anchor="middle">drain(): for each task</text>
+<text x="670" y="221.5" class="m" text-anchor="middle">autorelease pool push, run, pop</text>
+<path d="M420 209 L480 139" class="ln" marker-end="url(#ah-threads)"/>
+<path d="M670 166 L670 182" class="ln" marker-end="url(#ah-threads)"/>
+<rect x="40" y="252" width="380" height="40" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="230" y="276" text-anchor="middle">the fiber resumes with the result</text>
+<path d="M480 222 L420 272" class="ln" marker-end="url(#ah-threads)"/>
+<text x="36" y="330" class="b">The GUI reports an event</text>
+<rect x="480" y="342" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="670" y="364.5" text-anchor="middle">FLTK runs a widget callback</text>
+<text x="670" y="381.5" class="c" text-anchor="middle">Hub.publish(e): snapshot(e) now</text>
+<rect x="480" y="412" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="670" y="434.5" class="c" text-anchor="middle">UnboundedQueue.unsafeOffer</text>
+<text x="670" y="451.5" class="m" text-anchor="middle">no blocking, no Dispatcher</text>
+<path d="M670 396 L670 412" class="ln" marker-end="url(#ah-threads)"/>
+<rect x="40" y="412" width="380" height="54" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
+<text x="230" y="434.5" class="c" text-anchor="middle">Stream.fromQueueNoneTerminated</text>
+<text x="230" y="451.5" class="m" text-anchor="middle">your stream pulls it</text>
+<path d="M480 439 L420 439" class="ln" marker-end="url(#ah-threads)"/>
+<text x="36" y="492" class="m">The UI never waits for the pool, and the pool reaches</text>
+<text x="36" y="508" class="m">FLTK only through the task queue.</text>
+<text x="476" y="492" class="m">Snapshots run at once: event data is only</text>
+<text x="476" y="508" class="m">valid while the callback runs.</text>
+</svg></span></p>
+<p>FLTK runs on one thread, here the main thread, which spends most of its time asleep in <code>Fl::wait</code>.
+Everything that touches widgets runs there. Other threads hand it work through a queue:</p>
+<ul>
+<li><a href="api/core/App.html#execute"><code>App.execute</code></a> adds a task and wakes the loop with <code>Fl::awake</code>. The loop runs
+the queued tasks between events, each inside its own autorelease pool on macOS.</li>
+<li>In the fp layer, <a href="api/effect/Gui.html#exec"><code>gui.exec</code></a> is <code>IO(thunk).evalOn(App.executionContext)</code>:
+the same queue, seen as a cats-effect execution context.</li>
+<li>Events go the other way through fltk-effect&#x27;s hubs. The callback takes a snapshot of the event at
+once (event data is only valid while the callback runs) and pushes it into each subscriber&#x27;s queue
+without blocking. Your stream pulls from that queue on the cats-effect pool.</li>
+</ul>
+<p>Two details matter for any garbage-collected runtime:</p>
+<ul>
+<li><strong>The GC must not wait for a thread blocked in C.</strong> Scala Native stops every thread before
+collecting. A thread asleep in <code>Fl::wait</code>, or waiting for FLTK&#x27;s lock, can&#x27;t stop, so the process
+would hang. The C functions that can block are declared <code>@blocking</code>, which tells the GC not to
+wait for them (<a href="findings.html#11-fl_lock-must-be-blocking-for-any-gc-that-stops-the-world-binding-pitfall-high">Findings 1.1</a>).</li>
+<li><strong>FLTK&#x27;s lock is taken once.</strong> <a href="api/core/App.html#init"><code>App.init</code></a> calls <code>Fl::lock()</code> to turn on FLTK&#x27;s thread
+support. Taking it again on the GUI thread starves every other thread
+(<a href="findings.html#12-never-call-fllock-twice-on-the-gui-thread-fltk-behaviour-high">Findings 1.2</a>).</li>
+</ul>
+<p><a href="concepts-threading.html">Threads and the event loop</a> has the full rules.</p>
+<h2 id="where-to-go-next"><a class="anchor" href="#where-to-go-next">Where to go next</a></h2>
+<ul>
+<li><a href="concepts-ownership.html">Ownership and deletion</a>, <a href="concepts-strings-memory.html">Strings and C memory</a>
+and <a href="concepts-threading.html">Threads and the event loop</a> go into the topics above.</li>
+<li><a href="findings.html">Findings</a> lists every bug and quirk found in FLTK, cfltk and this library, each
+with a test.</li>
+<li>To draw or change these diagrams, edit <code>tools/gen-diagrams.py</code> and run
+<code>python3 -I tools/gen-diagrams.py</code>.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="tutorial-fp.html" title="The fp layer: IO, Resource, Stream">&larr; The fp layer: IO, Resource, Stream</a><a class="next" href="concepts-ownership.html" title="Ownership and deletion">Ownership and deletion &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

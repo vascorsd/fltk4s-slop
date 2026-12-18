@@ -106,6 +106,19 @@ class Md:
         self.generated = generated
         self.used = {}
 
+    def local_svg(self, url):
+        """The markup of a repository .svg image (for inlining), or None for anything else."""
+        path = url.partition("#")[0]
+        if not path.endswith(".svg") or re.match(r"^[a-z]+:", path):
+            return None
+        base = posixpath.dirname(self.page.src) if self.page.src else MANUAL
+        f = os.path.join(ROOT, posixpath.normpath(posixpath.join(base, path)))
+        if not os.path.isfile(f):
+            return None  # resolve() reports the broken link
+        with open(f, encoding="utf-8") as fh:
+            svg = fh.read()
+        return re.sub(r"^<\?xml[^>]*>\s*", "", svg).strip()
+
     # ---------------------------------------------------------------- inline --
     def inline(self, text):
         out = []
@@ -154,7 +167,11 @@ class Md:
                     flush()
                     is_img, label, url, end = m
                     href = self.resolve(url)
-                    if is_img:
+                    svg = self.local_svg(url) if is_img else None
+                    if svg is not None:
+                        # Inlined, so the diagram takes the theme's colours (tools/gen-diagrams.py).
+                        out.append(hold('<span class="diagram">%s</span>' % svg))
+                    elif is_img:
                         out.append(hold('<img src="%s" alt="%s">' % (esc(href), esc(label))))
                     else:
                         out.append(hold('<a href="%s">%s</a>' % (esc(href), self.inline(label))))
@@ -2295,6 +2312,7 @@ blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 4px solid var(--b
 .admonition.warning, .admonition.caution { border-color: var(--warn); background: var(--warn-bg); }
 .admonition-title { font-weight: 700; margin: 0 0 .3rem; }
 img { max-width: 100%; }
+.diagram svg { display: block; max-width: 100%; height: auto; margin: .5rem 0; }
 hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
 .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 .pager a { padding: .5rem .8rem; border: 1px solid var(--border); border-radius: 6px; max-width: 48%; }

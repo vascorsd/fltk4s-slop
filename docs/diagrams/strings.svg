@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 430" width="900" height="430" role="img" aria-labelledby="t-strings">
+<title id="t-strings">How strings cross between Scala and C</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-strings" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">Strings crossing the boundary</text>
+<text x="20" y="54" class="b">What C does with the pointer</text>
+<text x="340" y="54" class="b">What fltk-core does</text>
+<rect x="20" y="66" width="290" height="58" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="34" y="90.5" class="b">copies it during the call</text>
+<text x="34" y="107.5" class="m">label, tooltip, dialogs</text>
+<rect x="340" y="66" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="90.5">Zone { toCString(s) }: freed</text>
+<text x="354" y="107.5" class="m">right after the call</text>
+<path d="M310 95 L340 95" class="lnm" marker-end="url(#ah-strings)"/>
+<rect x="20" y="134" width="290" height="58" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="34" y="158.5" class="b">keeps the pointer</text>
+<text x="34" y="175.5" class="m">constructors, column widths, fonts</text>
+<rect x="340" y="134" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="158.5">constructors get null, then copy_label;</text>
+<text x="354" y="175.5" class="m">otherwise a malloc'd copy we free later (fonts: never)</text>
+<path d="M310 163 L340 163" class="lnm" marker-end="url(#ah-strings)"/>
+<rect x="20" y="202" width="290" height="58" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="34" y="226.5" class="b">keeps it and may free() it</text>
+<text x="34" y="243.5" class="m">menu item labels</text>
+<rect x="340" y="202" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="226.5">a malloc'd copy, so FLTK's free()</text>
+<text x="354" y="243.5" class="m">is valid</text>
+<path d="M310 231 L340 231" class="lnm" marker-end="url(#ah-strings)"/>
+<rect x="20" y="270" width="290" height="58" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="34" y="294.5" class="b">returns malloc'd text</text>
+<text x="34" y="311.5" class="m">TextBuffer.text, selection</text>
+<rect x="340" y="270" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="294.5">copy into a String, then</text>
+<text x="354" y="311.5" class="m">Fl_free_str (takeMalloced)</text>
+<path d="M310 299 L340 299" class="lnm" marker-end="url(#ah-strings)"/>
+<rect x="20" y="338" width="290" height="58" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="34" y="362.5" class="b">returns a borrowed pointer</text>
+<text x="34" y="379.5" class="m">label, Input.value</text>
+<rect x="340" y="338" width="540" height="58" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="354" y="362.5">copy into a String at once</text>
+<text x="354" y="379.5" class="m">(it changes with the widget)</text>
+<path d="M310 367 L340 367" class="lnm" marker-end="url(#ah-strings)"/>
+<text x="20" y="418" class="m">A Scala String lives in the GC heap and is freed once unreachable: C never gets a pointer into it.</text>
+</svg>

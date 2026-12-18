@@ -33,6 +33,7 @@ Chapter order of the book. `tools/gen-book.py` reads this file.
 
 # Concepts
 
+- [How it works, from first principles](how-it-works.md)
 - [Ownership and deletion](concepts-ownership.md)
 - [Threads and the event loop](concepts-threading.md)
 - [Strings and C memory](concepts-strings-memory.md)

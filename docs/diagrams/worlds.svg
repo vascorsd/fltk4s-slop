@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 474" width="900" height="474" role="img" aria-labelledby="t-worlds">
+<title id="t-worlds">The four worlds a click or a call passes through</title>
+<style>
+svg.dg { --dg-fg: var(--fg, #1f2328); --dg-muted: var(--muted, #57606a); --dg-line: var(--border, #c9d1d9);
+  --dg-code: var(--code-bg, rgba(127,127,127,.10)); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+@media (prefers-color-scheme: dark) {
+  svg.dg { --dg-fg: var(--fg, #e6edf3); --dg-muted: var(--muted, #9ba2aa); --dg-line: var(--border, #3d444d); }
+}
+svg.dg text { fill: var(--dg-fg); font-size: 13px; }
+svg.dg .b { font-weight: 600; }
+svg.dg .h { font-weight: 700; font-size: 14px; }
+svg.dg .m { fill: var(--dg-muted); font-size: 12px; }
+svg.dg .c { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+svg.dg .n { font-weight: 700; font-size: 12px; fill: #fff; }
+svg.dg .ln { stroke: var(--dg-fg); stroke-width: 1.4; fill: none; }
+svg.dg .lnm { stroke: var(--dg-muted); stroke-width: 1.2; fill: none; }
+svg.dg .dash { stroke-dasharray: 5 4; }
+svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
+</style>
+<defs><marker id="ah-worlds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--dg-fg)"/></marker></defs>
+<text x="20" y="26" class="h">Four worlds, four kinds of memory</text>
+<text x="220" y="50" class="b">What lives here</text>
+<text x="560" y="50" class="b">Who frees its memory</text>
+<rect x="20" y="64" width="860" height="84" rx="8" fill="rgba(47,158,95,.14)" stroke="#2f9e5f" stroke-width="1.5"/>
+<text x="36" y="100" class="b">Scala (Scala Native)</text>
+<text x="36" y="120" class="m">fltk-core, fltk-effect</text>
+<text x="220" y="100">Handles (Button, Window), closures,</text>
+<text x="220" y="118">Strings, the registries</text>
+<text x="560" y="100">The garbage collector, once unreachable.</text>
+<text x="560" y="118">It never frees C or C++ memory.</text>
+<rect x="20" y="160" width="860" height="84" rx="8" fill="rgba(201,138,27,.16)" stroke="#c98a1b" stroke-width="1.5"/>
+<text x="36" y="196" class="b">C ABI (cfltk)</text>
+<text x="36" y="216" class="m">extern &quot;C&quot; functions</text>
+<text x="220" y="196">Fl_Button_new, Fl_Button_set_label, ...</text>
+<text x="220" y="214">opaque pointers, C function pointers</text>
+<text x="560" y="196">Nothing of its own. Some functions return</text>
+<text x="560" y="214">malloc'd strings: the caller frees them.</text>
+<rect x="20" y="256" width="860" height="84" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
+<text x="36" y="292" class="b">C++ (FLTK 1.4.5)</text>
+<text x="36" y="312" class="m">the toolkit</text>
+<text x="220" y="292">Fl_Window, Fl_Button, ... in a tree:</text>
+<text x="220" y="310">each widget belongs to its parent group</text>
+<text x="560" y="292">new and delete. Deleting a group</text>
+<text x="560" y="310">deletes its children.</text>
+<rect x="20" y="352" width="860" height="84" rx="8" fill="rgba(138,99,210,.15)" stroke="#8a63d2" stroke-width="1.5"/>
+<text x="36" y="388" class="b">Operating system</text>
+<text x="36" y="408" class="m">macOS: Cocoa</text>
+<text x="220" y="388">NSWindow, NSView, events,</text>
+<text x="220" y="406">fonts, the screen</text>
+<text x="560" y="388">Reference counting and autorelease pools,</text>
+<text x="560" y="406">drained around each event FLTK handles.</text>
+<text x="20" y="464" class="m">Calls go down through these layers; callbacks come back up as C function pointers.</text>
+</svg>
