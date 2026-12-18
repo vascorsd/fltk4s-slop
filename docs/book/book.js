@@ -38,6 +38,28 @@
       if (ev.key === "ArrowRight") { var n = document.querySelector(".pager .next"); if (n) window.location.href = n.href; }
     });
   }
+  // Theme picker: "auto" follows the system (prefers-color-scheme); a choice is
+  // remembered in localStorage (also from file://, where browsers allow it).
+  var tb = document.getElementById("theme-button"), tl = document.getElementById("theme-list");
+  function currentTheme() { return document.documentElement.getAttribute("data-theme") || "auto"; }
+  function markTheme() {
+    var bs = tl.querySelectorAll("button");
+    for (var b = 0; b < bs.length; b++) bs[b].setAttribute("aria-checked", bs[b].getAttribute("data-theme") === currentTheme() ? "true" : "false");
+  }
+  function showThemes(on) { tl.hidden = !on; tb.setAttribute("aria-expanded", on ? "true" : "false"); if (on) markTheme(); }
+  if (tb && tl) {
+    tb.addEventListener("click", function (ev) { ev.stopPropagation(); showThemes(tl.hidden); });
+    tl.addEventListener("click", function (ev) {
+      var t = ev.target.getAttribute && ev.target.getAttribute("data-theme");
+      if (!t) return;
+      if (t === "auto") document.documentElement.removeAttribute("data-theme");
+      else document.documentElement.setAttribute("data-theme", t);
+      try { if (t === "auto") localStorage.removeItem("fltk-book-theme"); else localStorage.setItem("fltk-book-theme", t); } catch (e) {}
+      showThemes(false);
+    });
+    document.addEventListener("click", function () { showThemes(false); });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") showThemes(false); });
+  }
   var active = document.querySelector(".chapters a.active");
   if (active && active.scrollIntoView) active.scrollIntoView({ block: "center" });
   // On GitHub Pages (publishing the docs/ folder) only docs/ is online: links

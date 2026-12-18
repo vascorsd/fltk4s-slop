@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <title>fltk.sys.table - scala-native-fltk</title>
 <link rel="stylesheet" href="../../book.css">
 </head>
@@ -62,7 +63,7 @@
 </ol>
 </nav>
 <div class="page">
-<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
 <main class="content">
 <h1 id="fltksystable"><a class="anchor" href="#fltksystable"><code>fltk.sys.table</code></a></h1>
 <p>Generated from cfltk&#x27;s <code>cfltk/cfl_table.h</code> · source: <a href="../../../../modules/fltk-sys/src/main/scala/fltk/sys/table.scala"><code>table.scala</code></a> · 332 functions</p>
@@ -77,10 +78,10 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Function</th><th>Scala signature</th><th>FLTK C++ (from cfltk&#x27;s body)</th><th>Used by</th></tr></thead>
 <tbody>
-<tr><td><span class="target" id="Fl_Table_Row_row_selected"></span><code>Fl_Table_Row_row_selected</code></td><td><code>(self: Ptr[Fl_Table_Row], row: CInt): CInt</code></td><td><code>Fl_Table_Row::row_selected</code> — <code>self-&gt;row_selected(row)</code></td><td><a href="../core/TableRow.html#rowSelected"><code>TableRow.rowSelected</code></a></td></tr>
-<tr><td><span class="target" id="Fl_Table_Row_select_row"></span><code>Fl_Table_Row_select_row</code></td><td><code>(self: Ptr[Fl_Table_Row], row: CInt, flag: CInt): CInt</code></td><td><code>Fl_Table_Row::select_row</code> — <code>self-&gt;select_row(row, flag)</code></td><td><a href="../core/TableRow.html#selectRow"><code>TableRow.selectRow</code></a></td></tr>
-<tr><td><span class="target" id="Fl_Table_Row_select_all_rows"></span><code>Fl_Table_Row_select_all_rows</code></td><td><code>(self: Ptr[Fl_Table_Row], flag: CInt): Unit</code></td><td><code>Fl_Table_Row::select_all_rows</code> — <code>self-&gt;select_all_rows(flag)</code></td><td><a href="../core/TableRow.html#selectAllRows"><code>TableRow.selectAllRows</code></a></td></tr>
-<tr><td><span class="target" id="Fl_Table_Row_clear_rows"></span><code>Fl_Table_Row_clear_rows</code></td><td><code>(self: Ptr[Fl_Table_Row]): Unit</code></td><td><code>Fl_Table_Row::clear</code> — <code>self-&gt;clear()</code></td><td><a href="../core/TableRow.html#clearRows"><code>TableRow.clearRows</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Table_Row_row_selected"></span><code>Fl_<wbr>Table_<wbr>Row_<wbr>row_<wbr>selected</code></td><td><code>(self: Ptr[Fl_Table_Row], row: CInt): CInt</code></td><td><code>Fl_<wbr>Table_<wbr>Row::<wbr>row_<wbr>selected</code> — <code>self<span class="nb">-&gt;</span>row_selected(row)</code></td><td><a href="../core/TableRow.html#rowSelected"><code>TableRow.rowSelected</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Table_Row_select_row"></span><code>Fl_Table_Row_select_row</code></td><td><code>(self: Ptr[Fl_Table_Row], row: CInt, flag: CInt): CInt</code></td><td><code>Fl_Table_Row::select_row</code> — <code>self<span class="nb">-&gt;</span>select_row(row, flag)</code></td><td><a href="../core/TableRow.html#selectRow"><code>TableRow.selectRow</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Table_Row_select_all_rows"></span><code>Fl_<wbr>Table_<wbr>Row_<wbr>select_<wbr>all_<wbr>rows</code></td><td><code>(self: Ptr[Fl_Table_Row], flag: CInt): Unit</code></td><td><code>Fl_<wbr>Table_<wbr>Row::<wbr>select_<wbr>all_<wbr>rows</code> — <code>self<span class="nb">-&gt;</span>select_<wbr>all_<wbr>rows(<wbr>flag)</code></td><td><a href="../core/TableRow.html#selectAllRows"><code>TableRow.selectAllRows</code></a></td></tr>
+<tr><td><span class="target" id="Fl_Table_Row_clear_rows"></span><code>Fl_Table_Row_clear_rows</code></td><td><code>(self: Ptr[Fl_Table_Row]): Unit</code></td><td><code>Fl_Table_Row::clear</code> — <code>self<span class="nb">-&gt;</span>clear()</code></td><td><a href="../core/TableRow.html#clearRows"><code>TableRow.clearRows</code></a></td></tr>
 </tbody></table></div>
 
 <nav class="pager"><a class="prev" href="surface.html" title="fltk.sys.surface">&larr; fltk.sys.surface</a><a class="next" href="term.html" title="fltk.sys.term">fltk.sys.term &rarr;</a></nav>

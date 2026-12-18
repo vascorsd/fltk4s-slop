@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <title>fltk-core - scala-native-fltk</title>
 <link rel="stylesheet" href="../../book.css">
 </head>
@@ -61,7 +62,7 @@
 </ol>
 </nav>
 <div class="page">
-<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
 <main class="content">
 <h1 id="fltk-core-api"><a class="anchor" href="#fltk-core-api">fltk-core API</a></h1>
 <p>Package <code>fltk</code> (<a href="../../../../modules/fltk-core"><code>modules/fltk-core</code></a>): typed, synchronous, GUI-thread-confined. Generated from the Scala sources; each member lists the cfltk C function(s) it calls and the FLTK C++ those call, taken from cfltk&#x27;s sources. See <a href="../../api-guide.html">how to read the reference</a>. Enums are on <a href="../enums.html#Color">their own page</a>.</p>
@@ -213,17 +214,17 @@
 <tr><td><a href="ImageCompanion.html"><code>ImageCompanion</code></a></td><td>Companion helper for image types; their loaders live in ImageTypes.scala.</td></tr>
 <tr><td><a href="ImageSurface.html"><code>ImageSurface</code></a></td><td>Draws into an image instead of the screen (FLTK&#x27;s <code>Fl_Image_Surface</code>).</td></tr>
 <tr><td><a href="MenuItem.html"><code>MenuItem</code></a></td><td>An entry of a menu (FLTK&#x27;s <code>Fl_Menu_Item</code>, Rust&#x27;s <code>MenuItem</code>).</td></tr>
-<tr><td><a href="NativeFileChooser.html"><code>NativeFileChooser</code></a></td><td>The platform&#x27;s file dialog (FLTK&#x27;s <code>Fl_Native_File_Chooser</code>, Rust&#x27;s <code>dialog::NativeFileChooser</code>): GTK/zenity/kdialog, Cocoa or Win32.</td></tr>
+<tr><td><a href="NativeFileChooser.html"><code>NativeFileChooser</code></a></td><td>The platform&#x27;s file dialog (FLTK&#x27;s <code>Fl_Native_File_Chooser</code>, Rust&#x27;s <code>dialog::<wbr>NativeFileChooser</code>): GTK/zenity/kdialog, Cocoa or Win32.</td></tr>
 <tr><td><a href="Offscreen.html"><code>Offscreen</code></a></td><td>An offscreen drawing buffer (FLTK&#x27;s <code>Fl_Offscreen</code>, Rust&#x27;s <code>draw::Offscreen</code>): draw into it between <code>begin()</code>/<code>end()</code> (or inside <code>drawing { }</code>), and copy it to a window in a <code>draw</code> hook with <code>copy</code>.</td></tr>
 <tr><td><a href="PixelBuffer.html"><code>PixelBuffer</code></a></td><td>Pixel memory owned by C (malloc&#x27;d), for images that draw from it without copying (<a href="RgbImage.html#fromBuffer"><code>RgbImage.fromBuffer</code></a>, <a href="Draw.html#drawRgba"><code>Draw.drawRgba</code></a>): write pixels, then <code>uncache()</code> the image (if...</td></tr>
 <tr><td><a href="Preferences.html"><code>Preferences</code></a></td><td>A preferences database or one of its groups (FLTK&#x27;s <code>Fl_Preferences</code>, Rust&#x27;s <code>app::Preferences</code>): typed values under string keys, in nested groups, written to a text file.</td></tr>
 <tr><td><a href="Printer.html"><code>Printer</code></a></td><td>Prints widgets (FLTK&#x27;s <code>Fl_Printer</code>, Rust&#x27;s <code>printer::Printer</code>): while a page is open, drawing (and <code>printWidget</code>) goes to the printer.</td></tr>
 <tr><td><a href="Region.html"><code>Region</code></a></td><td>A platform clip region (FLTK&#x27;s <code>Fl_Region</code>), from <a href="Draw.html#clipRegion"><code>Draw.clipRegion</code></a>.</td></tr>
 <tr><td><a href="ScreenInfo.html"><code>ScreenInfo</code></a></td><td>Information about one screen (Rust&#x27;s <code>app::Screen</code>).</td></tr>
-<tr><td><a href="StyleTableEntry.html"><code>StyleTableEntry</code></a></td><td>One style of <a href="DisplayExt.html#setHighlightData"><code>DisplayExt.setHighlightData</code></a> (Rust&#x27;s <code>StyleTableEntry</code> and <code>StyleTableEntryExt</code> in one).</td></tr>
+<tr><td><a href="StyleTableEntry.html"><code>StyleTableEntry</code></a></td><td>One style of <a href="DisplayExt.html#setHighlightData"><code>DisplayExt.<wbr>setHighlightData</code></a> (Rust&#x27;s <code>StyleTableEntry</code> and <code>StyleTableEntryExt</code> in one).</td></tr>
 <tr><td><a href="SvgFileSurface.html"><code>SvgFileSurface</code></a></td><td>Draws into an SVG file (FLTK&#x27;s <code>Fl_SVG_File_Surface</code>).</td></tr>
 <tr><td><a href="TextBuffer.html"><code>TextBuffer</code></a></td><td>FLTK&#x27;s <code>Fl_Text_Buffer</code> (Rust&#x27;s <code>TextBuffer</code>): the text shown and edited by TextDisplay/TextEditor.</td></tr>
-<tr><td><a href="TextBuffer.Registration.html"><code>TextBuffer.Registration</code></a></td><td>Callback handles from <a href="TextBuffer.html#addModifyCallback"><code>TextBuffer.addModifyCallback</code></a> and co.</td></tr>
+<tr><td><a href="TextBuffer.Registration.html"><code>TextBuffer.Registration</code></a></td><td>Callback handles from <a href="TextBuffer.html#addModifyCallback"><code>TextBuffer.<wbr>addModifyCallback</code></a> and co.</td></tr>
 <tr><td><a href="Timeout.html"><code>Timeout</code></a></td><td>A timer from <a href="App.html#addTimeout"><code>App.addTimeout</code></a>.</td></tr>
 <tr><td><a href="TreeItem.html"><code>TreeItem</code></a></td><td>An item of a <a href="Tree.html"><code>Tree</code></a> (FLTK&#x27;s <code>Fl_Tree_Item</code>).</td></tr>
 <tr><td><a href="Utf8Char.html"><code>Utf8Char</code></a></td><td>A character cell of a Terminal (FLTK&#x27;s <code>Fl_Terminal::Utf8Char</code>): a view into the terminal&#x27;s ring buffer, valid until the terminal changes.</td></tr>

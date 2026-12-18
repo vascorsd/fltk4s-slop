@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <title>Findings: bugs and quirks - scala-native-fltk</title>
 <link rel="stylesheet" href="book.css">
 </head>
@@ -61,7 +62,7 @@
 </ol>
 </nav>
 <div class="page">
-<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
 <main class="content">
 <h1 id="findings-fltk--cfltk-bugs-quirks-and-binding-pitfalls"><a class="anchor" href="#findings-fltk--cfltk-bugs-quirks-and-binding-pitfalls">Findings: FLTK / cfltk bugs, quirks and binding pitfalls</a></h1>
 <p><em>Rendered from <a href="findings.html"><code>docs/FINDINGS.md</code></a> in the repository.</em></p>
@@ -501,10 +502,10 @@ between steps (the regression test queues each step from a timer), or it measure
 <tr><td><code>import fltk.*</code> shadows <code>scala.sys</code>.</td><td>Use <code>scala.sys.exit</code>.</td></tr>
 <tr><td><code>App.run()</code> slept forever on macOS after a timer hid the last window (1.10).</td><td><code>hide()</code>/<code>delete()</code> wake the loop when no window is left. Found by <code>examples/soak</code>.</td></tr>
 <tr><td>The <code>go/crud</code> port inherited Rust&#x27;s <code>Flex</code> defaults (8.6) and rendered sideways; <code>sevenguis/timer</code> had a stray 5 px gap.</td><td>Both found by screenshots. The ports now spell out FLTK&#x27;s defaults, and timer asserts the geometry.</td></tr>
-<tr><td><code>rs/editor</code>, <code>rs/editor2</code>: Java&#x27;s <code>Files.exists(Paths.get(&quot;&quot;))</code> is true (the current directory), Rust&#x27;s <code>PathBuf::new().exists()</code> is false, so Save with no file open tried to write over the current directory.</td><td>Check for the empty path. Found by the fp port.</td></tr>
-<tr><td><code>fltk-effect</code> <code>child</code> created widgets parentless and then added them. FLTK hides a window created without a parent, so subwindows weren&#x27;t shown and took the focus.</td><td>Create inside the group (<code>regress/effect_child_window</code>). Found by an fp-vs-core screenshot.</td></tr>
-<tr><td><code>fltk-effect</code> <code>child</code> put a macOS <code>SysMenuBar</code> back into its group after FLTK took it out, so it used 30 px of the window.</td><td>Leave it out (<code>regress/effect_sys_menu_bar</code>). Found by an fp-vs-core screenshot.</td></tr>
-<tr><td>Tasks queued with <code>App.execute</code> ran outside FLTK&#x27;s autorelease pool on macOS, leaking about 0.5 MB per window shown and deleted from a task (1.11).</td><td><code>App.drain</code> runs each task in its own pool (<code>regress/window_show_delete_in_task</code>). Found by the fp soak test.</td></tr>
+<tr><td><code>rs/editor</code>, <code>rs/editor2</code>: Java&#x27;s <code>Files.<wbr>exists(<wbr>Paths.<wbr>get(<wbr>&quot;&quot;))</code> is true (the current directory), Rust&#x27;s <code>PathBuf::new().exists()</code> is false, so Save with no file open tried to write over the current directory.</td><td>Check for the empty path. Found by the fp port.</td></tr>
+<tr><td><code>fltk-effect</code> <code>child</code> created widgets parentless and then added them. FLTK hides a window created without a parent, so subwindows weren&#x27;t shown and took the focus.</td><td>Create inside the group (<code>regress/<wbr>effect_<wbr>child_<wbr>window</code>). Found by an fp-vs-core screenshot.</td></tr>
+<tr><td><code>fltk-effect</code> <code>child</code> put a macOS <code>SysMenuBar</code> back into its group after FLTK took it out, so it used 30 px of the window.</td><td>Leave it out (<code>regress/<wbr>effect_<wbr>sys_<wbr>menu_<wbr>bar</code>). Found by an fp-vs-core screenshot.</td></tr>
+<tr><td>Tasks queued with <code>App.execute</code> ran outside FLTK&#x27;s autorelease pool on macOS, leaking about 0.5 MB per window shown and deleted from a task (1.11).</td><td><code>App.drain</code> runs each task in its own pool (<code>regress/<wbr>window_<wbr>show_<wbr>delete_<wbr>in_<wbr>task</code>). Found by the fp soak test.</td></tr>
 </tbody></table></div>
 <h2 id="12-seen-while-porting-fltks-own-test-and-examples-programs"><a class="anchor" href="#12-seen-while-porting-fltks-own-test-and-examples-programs">12. Seen while porting FLTK&#x27;s own <code>test/</code> and <code>examples/</code> programs</a></h2>
 <ul>
@@ -545,12 +546,12 @@ in the pinned FLTK or cfltk sources. Items with no mark come from the documentat
 <div class="table-wrap"><table>
 <thead><tr><th>Item</th><th>In code</th><th>Test</th></tr></thead>
 <tbody>
-<tr><td>Window created inside a current group</td><td><code>Window(w, h, title)</code> is always top-level, like <code>Fl_Window(w, h)</code>. <code>Window(x, y, w, h, title)</code> still embeds, which is how subwindows are made</td><td><code>regress/window_in_current_group</code></td></tr>
-<tr><td><code>delete()</code> then a nested loop</td><td>Using a deleted handle throws <code>WidgetDeletedException</code></td><td><code>regress/delete_then_nested_loop</code></td></tr>
-<tr><td>Esc / Cmd-Q go through the window callback</td><td>Documented on <code>WindowExt</code></td><td><code>regress/window_callback_close</code></td></tr>
-<tr><td><code>@</code> and <code>&amp;</code> in labels</td><td><code>Labels.escape(text)</code></td><td><code>regress/label_special_chars</code></td></tr>
+<tr><td>Window created inside a current group</td><td><code>Window(w, h, title)</code> is always top-level, like <code>Fl_Window(w, h)</code>. <code>Window(x, y, w, h, title)</code> still embeds, which is how subwindows are made</td><td><code>regress/<wbr>window_<wbr>in_<wbr>current_<wbr>group</code></td></tr>
+<tr><td><code>delete()</code> then a nested loop</td><td>Using a deleted handle throws <code>WidgetDeletedException</code></td><td><code>regress/<wbr>delete_<wbr>then_<wbr>nested_<wbr>loop</code></td></tr>
+<tr><td>Esc / Cmd-Q go through the window callback</td><td>Documented on <code>WindowExt</code></td><td><code>regress/<wbr>window_<wbr>callback_<wbr>close</code></td></tr>
+<tr><td><code>@</code> and <code>&amp;</code> in labels</td><td><code>Labels.escape(text)</code></td><td><code>regress/<wbr>label_<wbr>special_<wbr>chars</code></td></tr>
 <tr><td>Embedded NUL</td><td>Documented; the string is cut at the NUL</td><td><code>regress/nul_in_strings</code></td></tr>
-<tr><td>Odd dash count</td><td><code>Draw.setLineStyle</code> rejects it</td><td><code>regress/line_style_dashes</code></td></tr>
+<tr><td>Odd dash count</td><td><code>Draw.setLineStyle</code> rejects it</td><td><code>regress/<wbr>line_<wbr>style_<wbr>dashes</code></td></tr>
 <tr><td>Environment changes rendering</td><td><code>smoke.sh</code> (core and fp) clears <code>FLTK_SCHEME</code> and <code>FLTK_SCALING_FACTOR</code></td><td>every smoke run</td></tr>
 </tbody></table></div>
 <ul>

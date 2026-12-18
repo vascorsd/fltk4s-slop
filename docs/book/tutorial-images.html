@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <title>Images - scala-native-fltk</title>
 <link rel="stylesheet" href="book.css">
 </head>
@@ -61,7 +62,7 @@
 </ol>
 </nav>
 <div class="page">
-<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
 <main class="content">
 <h1 id="images"><a class="anchor" href="#images">Images</a></h1>
 <p>FLTK images are not widgets. They are drawn as a widget&#x27;s label image, drawn directly with
@@ -71,7 +72,7 @@ extends <a href="api/core/Image.html"><code>Image</code></a>, which corresponds 
 <thead><tr><th>Class</th><th>FLTK</th><th>Made with</th></tr></thead>
 <tbody>
 <tr><td><a href="api/core/PngImage.html"><code>PngImage</code></a>, <a href="api/core/JpegImage.html"><code>JpegImage</code></a>, <a href="api/core/BmpImage.html"><code>BmpImage</code></a>, <a href="api/core/GifImage.html"><code>GifImage</code></a>, <a href="api/core/IcoImage.html"><code>IcoImage</code></a>, <a href="api/core/PnmImage.html"><code>PnmImage</code></a>, <a href="api/core/XbmImage.html"><code>XbmImage</code></a>, <a href="api/core/XpmImage.html"><code>XpmImage</code></a></td><td><code>Fl_PNG_Image</code>, ...</td><td><code>X.load(path)</code>, and for most <code>X.fromData(bytes)</code></td></tr>
-<tr><td><a href="api/core/SvgImage.html"><code>SvgImage</code></a></td><td><code>Fl_SVG_Image</code></td><td><code>SvgImage.load(path)</code>, <code>SvgImage.fromData(svgText)</code></td></tr>
+<tr><td><a href="api/core/SvgImage.html"><code>SvgImage</code></a></td><td><code>Fl_SVG_Image</code></td><td><code>SvgImage.load(path)</code>, <code>SvgImage.<wbr>fromData(<wbr>svgText)</code></td></tr>
 <tr><td><a href="api/core/SharedImage.html"><code>SharedImage</code></a></td><td><code>Fl_Shared_Image</code></td><td><code>SharedImage.load(path)</code>: any registered format, through FLTK&#x27;s cache</td></tr>
 <tr><td><a href="api/core/RgbImage.html"><code>RgbImage</code></a></td><td><code>Fl_RGB_Image</code></td><td><code>RgbImage(bytes, w, h, depth)</code>, <code>RgbImage.fromBuffer(...)</code></td></tr>
 <tr><td><a href="api/core/AnimGifImage.html"><code>AnimGifImage</code></a></td><td><code>Fl_Anim_GIF_Image</code></td><td>animated GIFs, played on a widget</td></tr>

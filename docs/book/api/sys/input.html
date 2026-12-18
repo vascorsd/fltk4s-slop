@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <title>fltk.sys.input - scala-native-fltk</title>
 <link rel="stylesheet" href="../../book.css">
 </head>
@@ -62,7 +63,7 @@
 </ol>
 </nav>
 <div class="page">
-<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
 <main class="content">
 <h1 id="fltksysinput"><a class="anchor" href="#fltksysinput"><code>fltk.sys.input</code></a></h1>
 <p>Generated from cfltk&#x27;s <code>cfltk/cfl_input.h</code> · source: <a href="../../../../modules/fltk-sys/src/main/scala/fltk/sys/input.scala"><code>input.scala</code></a> · 914 functions</p>
@@ -83,8 +84,8 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Function</th><th>Scala signature</th><th>FLTK C++ (from cfltk&#x27;s body)</th><th>Used by</th></tr></thead>
 <tbody>
-<tr><td><span class="target" id="Fl_File_Input_set_down_box"></span><code>Fl_File_Input_set_down_box</code></td><td><code>(self: Ptr[Fl_File_Input], box: CInt): Unit</code></td><td><code>Fl_File_Input::down_box</code> — <code>self-&gt;down_box(static_cast&lt;Fl_Boxtype&gt;(box))</code></td><td><a href="../core/FileInput.html#downBox_-eq"><code>FileInput.downBox_=</code></a></td></tr>
-<tr><td><span class="target" id="Fl_File_Input_down_box"></span><code>Fl_File_Input_down_box</code></td><td><code>(self: Ptr[Fl_File_Input]): CInt</code></td><td><code>Fl_File_Input::down_box</code> — <code>self-&gt;down_box()</code></td><td><a href="../core/FileInput.html#downBox"><code>FileInput.downBox</code></a></td></tr>
+<tr><td><span class="target" id="Fl_File_Input_set_down_box"></span><code>Fl_<wbr>File_<wbr>Input_<wbr>set_<wbr>down_<wbr>box</code></td><td><code>(self: Ptr[Fl_File_Input], box: CInt): Unit</code></td><td><code>Fl_File_Input::down_box</code> — <code>self<span class="nb">-&gt;</span>down_<wbr>box(<wbr>static_<wbr>cast&lt;Fl_<wbr>Boxtype&gt;(<wbr>box))</code></td><td><a href="../core/FileInput.html#downBox_-eq"><code>FileInput.downBox_=</code></a></td></tr>
+<tr><td><span class="target" id="Fl_File_Input_down_box"></span><code>Fl_File_Input_down_box</code></td><td><code>(self: Ptr[Fl_File_Input]): CInt</code></td><td><code>Fl_File_Input::down_box</code> — <code>self<span class="nb">-&gt;</span>down_box()</code></td><td><a href="../core/FileInput.html#downBox"><code>FileInput.downBox</code></a></td></tr>
 </tbody></table></div>
 
 <nav class="pager"><a class="prev" href="image.html" title="fltk.sys.image">&larr; fltk.sys.image</a><a class="next" href="lock.html" title="fltk.sys.lock">fltk.sys.lock &rarr;</a></nav>

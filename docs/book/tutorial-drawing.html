@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <title>Drawing and custom widgets - scala-native-fltk</title>
 <link rel="stylesheet" href="book.css">
 </head>
@@ -61,7 +62,7 @@
 </ol>
 </nav>
 <div class="page">
-<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
 <main class="content">
 <h1 id="drawing-and-custom-widgets"><a class="anchor" href="#drawing-and-custom-widgets">Drawing and custom widgets</a></h1>
 <p>In C++ you make a custom FLTK widget by subclassing <code>Fl_Widget</code> and overriding <code>draw()</code> and <code>handle()</code>.
@@ -119,9 +120,9 @@ surface is current (see below). Anywhere else there is no graphics context, and 
 <div class="table-wrap"><table>
 <thead><tr><th>Group</th><th>Calls</th></tr></thead>
 <tbody>
-<tr><td>colour</td><td><code>setDrawColor(c)</code>, <code>setDrawRgbColor(r, g, b)</code>, <code>setDrawHexColor(0xRRGGBB)</code></td></tr>
+<tr><td>colour</td><td><code>setDrawColor(c)</code>, <code>setDrawRgbColor(r, g, b)</code>, <code>setDrawHexColor(<wbr>0xRRGGBB)</code></td></tr>
 <tr><td>lines and shapes</td><td><code>line</code>, <code>rect</code>, <code>rectf</code>, <code>roundedRect</code>, <code>loop</code>, <code>polygon</code>, <code>arc</code>, <code>pie</code>, <code>point</code></td></tr>
-<tr><td>line style</td><td><code>setLineStyle(LineStyle.Solid, width)</code></td></tr>
+<tr><td>line style</td><td><code>setLineStyle(<wbr>LineStyle.<wbr>Solid, width)</code></td></tr>
 <tr><td>paths</td><td><code>beginLine</code> / <code>beginPolygon</code> ... <code>vertex(x, y)</code> ... <code>endLine</code> / <code>endPolygon</code>, <code>curve</code>, <code>circle</code></td></tr>
 <tr><td>transforms</td><td><code>pushMatrix</code>, <code>translate</code>, <code>scale</code>, <code>rotate</code>, <code>popMatrix</code></td></tr>
 <tr><td>text</td><td><code>setFont(font, size)</code>, <code>drawText(s, x, y)</code>, <code>drawTextBox(s, x, y, w, h, align)</code>, <code>width(s)</code>, <code>measure(s)</code></td></tr>

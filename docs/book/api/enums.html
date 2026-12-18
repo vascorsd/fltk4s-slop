@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
 <title>Enums - scala-native-fltk</title>
 <link rel="stylesheet" href="../book.css">
 </head>
@@ -61,7 +62,7 @@
 </ol>
 </nav>
 <div class="page">
-<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span></header>
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
 <main class="content">
 <h1 id="enums"><a class="anchor" href="#enums">Enums</a></h1>
 <p>Generated from <code>enums.scala</code> (made by <code>tools/bindgen</code> from cfltk&#x27;s <code>cfl_enums.h</code>; values computed by the C compiler) and the hand-written opaque types and Scala enums of fltk-core.</p>
@@ -114,7 +115,7 @@
 <tr><td><a href="enums.html#RedrawStyle"><code>RedrawStyle</code></a></td><td style="text-align:right">3</td><td><code>Fl_Terminal::RedrawStyle</code>.</td></tr>
 <tr><td><a href="enums.html#RgbScaling"><code>RgbScaling</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_RgbScaling</code>.</td></tr>
 <tr><td><a href="enums.html#Scheme"><code>Scheme</code></a></td><td style="text-align:right">5</td><td></td></tr>
-<tr><td><a href="enums.html#ScrollbarStyle"><code>ScrollbarStyle</code></a></td><td style="text-align:right">3</td><td><code>Fl_Terminal::ScrollbarStyle</code>.</td></tr>
+<tr><td><a href="enums.html#ScrollbarStyle"><code>ScrollbarStyle</code></a></td><td style="text-align:right">3</td><td><code>Fl_<wbr>Terminal::<wbr>ScrollbarStyle</code>.</td></tr>
 <tr><td><a href="enums.html#ScrollbarType"><code>ScrollbarType</code></a></td><td style="text-align:right">6</td><td>FLTK&#x27;s <code>Fl_ScrollbarType</code>.</td></tr>
 <tr><td><a href="enums.html#ScrollType"><code>ScrollType</code></a></td><td style="text-align:right">8</td><td>FLTK&#x27;s <code>Fl_ScrollType</code>.</td></tr>
 <tr><td><a href="enums.html#Shortcut"><code>Shortcut</code></a></td><td style="text-align:right">10</td><td>FLTK&#x27;s <code>Fl_Shortcut</code>.</td></tr>
@@ -133,7 +134,7 @@
 <tr><td><a href="enums.html#TreeReason"><code>TreeReason</code></a></td><td style="text-align:right">7</td><td>FLTK&#x27;s <code>Fl_TreeReason</code>.</td></tr>
 <tr><td><a href="enums.html#TreeSelect"><code>TreeSelect</code></a></td><td style="text-align:right">4</td><td>FLTK&#x27;s <code>Fl_TreeSelect</code>.</td></tr>
 <tr><td><a href="enums.html#TreeSort"><code>TreeSort</code></a></td><td style="text-align:right">3</td><td>FLTK&#x27;s <code>Fl_TreeSort</code>.</td></tr>
-<tr><td><a href="enums.html#WindowMenuStyle"><code>WindowMenuStyle</code></a></td><td style="text-align:right">4</td><td><code>Fl_Sys_Menu_Bar::window_menu_style_enum</code> (macOS).</td></tr>
+<tr><td><a href="enums.html#WindowMenuStyle"><code>WindowMenuStyle</code></a></td><td style="text-align:right">4</td><td><code>Fl_<wbr>Sys_<wbr>Menu_<wbr>Bar::<wbr>window_<wbr>menu_<wbr>style_<wbr>enum</code> (macOS).</td></tr>
 <tr><td><a href="enums.html#WindowType"><code>WindowType</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_WindowType</code>.</td></tr>
 <tr><td><a href="enums.html#WrapMode"><code>WrapMode</code></a></td><td style="text-align:right">4</td><td>FLTK&#x27;s <code>Fl_WrapMode</code>.</td></tr>
 <tr><td><a href="enums.html#XtermColor"><code>XtermColor</code></a></td><td style="text-align:right">8</td><td>The 8 xterm colors (indexes for <code>setTextFgColorXterm</code>), and the colors Fl_Terminal uses for them (Rust&#x27;s <code>Color::Xterm*</code>).</td></tr>
