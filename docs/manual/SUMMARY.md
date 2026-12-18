@@ -8,7 +8,7 @@ Chapter order of the book. `tools/gen-book.py` reads this file.
 - `docs/manual/*.md` are hand-written. Paths starting with `../` render another
   file of the repo into the book (e.g. `../FINDINGS.md` becomes `findings.html`).
 - `@api-core`, `@api-effect`, `@api-sys`, `@api-enums`, `@api-index`,
-  `@api-cfltk-index` are generated from the Scala and cfltk sources.
+  `@api-cfltk-index`, `@api-rs-names` are generated from the Scala and cfltk sources.
 -->
 
 [Introduction](introduction.md)
@@ -55,6 +55,7 @@ Chapter order of the book. `tools/gen-book.py` reads this file.
 - [fltk-effect](@api-effect)
 - [fltk-sys and cfltk](@api-sys)
 - [cfltk function index](@api-cfltk-index)
+- [fltk-rs names](@api-rs-names)
 
 # Reference
 

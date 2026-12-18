@@ -108,11 +108,16 @@ class Md:
         i = 0
         n = len(text)
         buf = []
+        held = []  # finished HTML (code, links...) kept out of the emphasis pass
 
         def flush():
             if buf:
-                out.append(self.emphasis(esc("".join(buf))))
+                out.append(esc("".join(buf)))
                 buf.clear()
+
+        def hold(h):
+            held.append(h)
+            return "\x00%d\x00" % (len(held) - 1)
 
         while i < n:
             c = text[i]
@@ -136,7 +141,7 @@ class Md:
                 code = text[j:k]
                 if code.startswith(" ") and code.endswith(" ") and code.strip():
                     code = code[1:-1]
-                out.append("<code>%s</code>" % esc(code))
+                out.append(hold("<code>%s</code>" % esc(code)))
                 i = k + len(ticks)
                 continue
             if c == "[" or (c == "!" and i + 1 < n and text[i + 1] == "["):
@@ -146,9 +151,9 @@ class Md:
                     is_img, label, url, end = m
                     href = self.resolve(url)
                     if is_img:
-                        out.append('<img src="%s" alt="%s">' % (esc(href), esc(label)))
+                        out.append(hold('<img src="%s" alt="%s">' % (esc(href), esc(label))))
                     else:
-                        out.append('<a href="%s">%s</a>' % (esc(href), self.inline(label)))
+                        out.append(hold('<a href="%s">%s</a>' % (esc(href), self.inline(label))))
                     i = end
                     continue
             if c == "{" and self.generated:
@@ -159,7 +164,7 @@ class Md:
                     if a in self.page.anchors:
                         err("%s: duplicate anchor #%s" % (self.page.out, a))
                     self.page.anchors.add(a)
-                    out.append('<span class="target" id="%s"></span>' % esc(a))
+                    out.append(hold('<span class="target" id="%s"></span>' % esc(a)))
                     i += m.end()
                     continue
             if c == "<":
@@ -167,13 +172,14 @@ class Md:
                 if m:
                     flush()
                     u = m.group(1)
-                    out.append('<a href="%s">%s</a>' % (esc(u), esc(u)))
+                    out.append(hold('<a href="%s">%s</a>' % (esc(u), esc(u))))
                     i += m.end()
                     continue
             buf.append(c)
             i += 1
         flush()
-        return "".join(out)
+        joined = self.emphasis("".join(out))
+        return re.sub(r"\x00(\d+)\x00", lambda m: held[int(m.group(1))], joined)
 
     @staticmethod
     def match_link(text, i):
@@ -223,10 +229,10 @@ class Md:
 
     @staticmethod
     def emphasis(s):
-        s = re.sub(r"\*\*(?=\S)(.+?)(?<=\S)\*\*", r"<strong>\1</strong>", s)
-        s = re.sub(r"(?<![\w*])__(?=\S)(.+?)(?<=\S)__(?![\w*])", r"<strong>\1</strong>", s)
-        s = re.sub(r"(?<![\w*\\])\*(?=[^\s*])(.+?)(?<=[^\s*])\*(?![\w*])", r"<em>\1</em>", s)
-        s = re.sub(r"(?<![\w_])_(?=[^\s_])(.+?)(?<=[^\s_])_(?![\w_])", r"<em>\1</em>", s)
+        s = re.sub(r"\*\*(?=\S)([\s\S]+?)(?<=\S)\*\*", r"<strong>\1</strong>", s)
+        s = re.sub(r"(?<![\w*])__(?=\S)([\s\S]+?)(?<=\S)__(?![\w*])", r"<strong>\1</strong>", s)
+        s = re.sub(r"(?<![\w*\\])\*(?=[^\s*])([\s\S]+?)(?<=[^\s*])\*(?![\w*])", r"<em>\1</em>", s)
+        s = re.sub(r"(?<![\w_])_(?=[^\s_])([^_\n]+?)(?<=[^\s_])_(?![\w_])", r"<em>\1</em>", s)
         return s
 
     # ---------------------------------------------------------------- blocks --
@@ -329,9 +335,9 @@ class Md:
     def inline_lines(self, para):
         parts = []
         for k, p in enumerate(para):
-            hard = p.endswith("\\") or (k < len(para) - 1 and para[k].endswith("  "))
-            parts.append(self.inline(p.rstrip("\\").rstrip()) + ("<br>" if hard and k < len(para) - 1 else ""))
-        return "\n".join(parts)
+            hard = k < len(para) - 1 and p.endswith("\\")
+            parts.append(p.rstrip("\\").rstrip() + ("\x01" if hard else ""))
+        return self.inline("\n".join(parts)).replace("\x01", "<br>")
 
     @staticmethod
     def starts_block(lines, j):
@@ -829,6 +835,11 @@ def parse_scala(rel, pkg, types, toplevel_ext):
             doc = clean_doc(buf)
             i += 1
             continue
+        am = re.match(r"^(@\w+(?:\([^)]*\))?\s+)+(?=\S)", s)
+        if am:  # `@volatile var x`, `@deprecated(...) def f`: drop the annotations
+            s = s[am.end():]
+            line = " " * ind + s
+            lines[i] = line
         if s.startswith("//") or s.startswith("@") or s.startswith("import ") or s.startswith("package ") \
                 or s.startswith("export "):
             if not s.startswith("@"):
@@ -858,6 +869,12 @@ def parse_scala(rel, pkg, types, toplevel_ext):
                     pm = re.match(r"\s*([\w.]+)", p)
                     if pm:
                         t.parents.append(pm.group(1).split(".")[-1] if pm.group(1).startswith("fltk.") else pm.group(1))
+            # constructor `val`s are members too
+            pm = re.search(r"\b%s\b(?:\[[^\]]*\])?\s*(?:private(?:\[\w+\])?\s*)?\((.*?)\)\s*(?:extends|:|$)" % name, header)
+            if pm and kind == "class":
+                for vm in re.finditer(r"(?:^|,)\s*((?:private(?:\[\w+\])?\s+|protected\s+)?)(val|var)\s+(\w+)\s*:\s*([^,=]+)", pm.group(1)):
+                    t.members.append(SMember(vm.group(3), vm.group(2), "%s %s: %s" % (vm.group(2), vm.group(3), vm.group(4).strip()),
+                                             None, "", vm.group(1), rel, i + 1, t))
             types.setdefault(key, t)
             doc = None
             stack.append((ind, t))
@@ -1187,6 +1204,8 @@ class Book:
                 if anchor:
                     self.pending_anchors.append((page.out, out, anchor, url))
                 return rel_href(BOOK + "/" + out, page.out) + ("#" + anchor if anchor else "")
+            if url.startswith("@"):
+                url = "book:" + self.out_for_source(url, False)
             path, _, frag = url.partition("#")
             if path.startswith("book:"):
                 out = path[5:]
