@@ -13,6 +13,13 @@ object Screenshots:
 
   def capture(dir: String, example: String): List[String] =
     java.io.File(dir).mkdirs()
+    // Keyboard focus and the widget under the mouse change what is drawn (a
+    // text cursor, a focus box, selection and hover colours), and they depend
+    // on the desktop: which window is active, where the pointer is. Clear
+    // both so screenshots depend only on the program. Captures run at the
+    // end of a run, after the checks.
+    fltk.sys.fl.Fl_set_focus(null)
+    fltk.sys.fl.Fl_set_belowmouse(null)
     Windows.all.filter(w => w.shown && w.w > 0 && w.h > 0).zipWithIndex.map { (w, i) =>
       val path = java.io.File(dir, fileName(example, i)).getPath
       val s    = ImageSurface(w.w, w.h)

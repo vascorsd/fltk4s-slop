@@ -26,3 +26,5 @@ fltkexamples/progress_simple
 fltkexamples/simple_terminal
 # 200 random numbers, seeded with the time
 fltkexamples/tree_custom_sort
+# worker threads report back after a delay: the window shows however many results have arrived
+rs/threads_windows
