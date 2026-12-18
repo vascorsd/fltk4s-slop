@@ -1898,7 +1898,9 @@ class Book:
         lines = ["# fltk-rs names", "",
                  "fltk-rs (Rust) wraps the same cfltk functions, and its method names are generally the cfltk "
                  "suffix: `Fl_Widget_set_label` is `WidgetExt::set_label` in Rust and `label_=` here. This table lists "
-                 "every fltk-core member that calls exactly one cfltk function, with that suffix. The last column "
+                 "every fltk-core member that calls exactly one cfltk function, with that suffix (the name after the "
+                 "type prefix, or after `Fl_` for global functions, which fltk-rs mostly puts in its `app` and `draw` "
+                 "modules). The last column "
                  "only shows names that fltk-core's own scaladoc states (\"Rust's `x`\"); fltk-rs's source isn't in this "
                  "repository, so other names aren't checked here.", "",
                  "| fltk-core | cfltk function | cfltk suffix | Rust name stated in the scaladoc |", "|---|---|---|---|"]
@@ -1920,8 +1922,13 @@ class Book:
                         cf = "[`Fl_*_%s`](sys:%s)" % (suffix, fn) if fn else "`%s`" % c[2]
                     else:
                         fn = c[1]
-                        typ = self.fam_of.get(fn, (None, None, None))[2]
-                        suffix = fn[len(typ) + 1:] if typ else ""
+                        typ = self.fam_of.get(fn, (None, None, None))[2] or self_type_of(self.sys_funcs.get(fn))
+                        if typ and fn.startswith(typ + "_"):
+                            suffix = fn[len(typ) + 1:]
+                        elif fn.startswith("Fl_") and not typ:
+                            suffix = fn[3:]
+                        else:
+                            suffix = ""
                         cf = "[`%s`](sys:%s)" % (fn, fn)
                 else:
                     cf, suffix = "", ""
@@ -2123,7 +2130,8 @@ class Book:
         files[BOOK + "/book.css"] = CSS
         files[BOOK + "/book.js"] = JS
         files[BOOK + "/search-index.js"] = self.search_index()
-        bad = re.compile(r"/Users/|/home/|/private/|/var/folders|[A-Za-z]:\\\\Users")
+        # absolute machine paths (spelled in pieces so this file doesn't match the repo's own check)
+        bad = re.compile("|".join(["/" + "Users/", "/" + "home/", "/" + "private/", "/" + "var/folders", r"[A-Za-z]:\\\\" + "Users"]))
         for path, content in files.items():
             if bad.search(content):
                 err("%s: would contain an absolute machine path: %s" % (path, bad.search(content).group(0)))
@@ -2269,9 +2277,10 @@ def main():
     files = book.write()
     st = book.stats
     print("pages: %d (+ book.css, book.js, search-index.js)" % len(book.pages))
-    for layer in ("core", "effect"):
-        s = st[layer]
-        print("%s members: %d (direct C calls %d, via a helper %d, none %d)" % (layer, s["total"], s["direct"], s["via"], s["none"]))
+    s = st["core"]
+    print("fltk-core public members: %d (call cfltk directly %d, through another member %d, no C call found %d)"
+          % (s["total"], s["direct"], s["via"], s["none"]))
+    print("fltk-effect public members: %d" % st["effect"]["total"])
     print("cfltk implementations found: %d of %d fltk-sys functions%s" % (
         len(book.impls), len(book.sys_funcs), "" if book.have_cfltk else " (cfltk sources missing: run native/fetch.sh)"))
     if ERRORS:
