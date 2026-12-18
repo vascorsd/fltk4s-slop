@@ -54,7 +54,10 @@ git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!
 ```
 
 The last full pass is in the message of commit `6edb57a`: 188/188 core, 149/149 fp, 135 identical
-screenshots and 0 different, stress and soak passed.
+screenshots and 0 different, stress and soak passed. Since then, at `4ab93da` (the autorelease-pool
+fix in `App.drain`): smoke 189/189 core and 150/150 fp, `fp --soak` 5 minutes PASS, the core soak
+45 s PASS. Not rerun since: fp-compare (last at `4e77329`: 135 identical, 0 different), stress, and
+the core soak's full 5 minutes.
 
 ## How the tests work, and how to add one
 
