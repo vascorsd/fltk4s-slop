@@ -49,7 +49,7 @@ SKIP_LINK=1 examples/fp/fp-compare.sh              # twice; 0 different both tim
 SKIP_LINK=1 examples/fp/fp-compare.sh
 SCALANATIVE_MAX_HEAP_SIZE=32m target/out/native0.5/scala-3.10.1/stress/stress
 target/out/native0.5/scala-3.10.1/soak/soak        # 5 minutes; memory must stay flat
-git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- .   # must print nothing
+git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"   # must print nothing
 ```
 
 The last full pass is in the message of commit `6edb57a`: 188/188 core, 149/149 fp, 135 identical

@@ -13,7 +13,7 @@ and quirk known, [docs/JOURNAL.md](docs/JOURNAL.md) how it got here.
 - **Correctness first.** Every behaviour claim needs a test or a source reference. Don't invent API
   names: grep. Fix bugs found along the way, add a regression test, record them in FINDINGS.
 - **Never write absolute machine paths** (`/Users/…`, `/home/…`, `/private/…`, `/var/folders`) into
-  files. Check before committing: `git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- .`
+  files. Check before committing: `git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"`
 - **Provenance.** Every ported file starts with the upstream file, its URL at the pinned commit, its
   copyright line and license (copy the header of a neighbouring port). What's written here is CC0.
 - **Safety.** Examples run unconstrained on a real desktop. Before porting a program, read it whole;

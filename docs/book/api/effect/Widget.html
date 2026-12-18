@@ -77,7 +77,10 @@ released (deleted) before their parent. When a widget is deleted (by its
 resource, its parent or FLTK) its streams end.</p>
 <p>The effect layer owns the widget&#x27;s callback once something subscribes to
 <a href="Widget.html#callbacks"><code>callbacks</code></a>, and its <code>handle</code> hook once something subscribes to
-<a href="Widget.html#events"><code>events</code></a>: don&#x27;t set those two on the core widget yourself.</p>
+<a href="Widget.html#events"><code>events</code></a> or to claimed events (<code>subscribeClaimedEvents</code>,
+<code>subscribeHandledEvents</code>): don&#x27;t set those two on the core widget
+yourself. <code>events</code> and claimed events can&#x27;t share a widget: subscribing
+to one while the other has the hook fails with IllegalStateException.</p>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="gui"><a class="anchor" href="#gui"><code>gui</code></a></h3>
 <pre><code class="language-scala"><span class="k">val</span> gui: Gui</code></pre>
@@ -206,10 +209,11 @@ are left to the widget&#x27;s own handling.</p>
 test of the event (its type, key, button...): the reaction belongs in
 the stream. FLTK&#x27;s own handling runs first (the core default), as in a
 core <code>handle</code> hook.</p>
-<p>Owns the widget&#x27;s <code>handle</code> hook while the resource is in use, so it
-can&#x27;t be combined with <a href="Widget.html#events"><code>Widget.events</code></a> on the same widget (or a
-second <code>subscribeClaimedEvents</code>); the hook is removed on release.
-The stream ends when the widget is deleted.</p>
+<p>Owns the widget&#x27;s <code>handle</code> hook while the resource is in use: acquiring
+it fails with IllegalStateException if <a href="Widget.html#events"><code>Widget.events</code></a> was ever
+subscribed on the widget or another claimed-events subscription is in
+use. The hook is removed on release. The stream ends on release or when
+the widget is deleted.</p>
 <p><em>Extension: <code>extension [W &lt;: fltk.Widget](w: Widget[W])</code>, in Claim.scala.</em></p>
 <h3 id="subscribeHandledEvents"><a class="anchor" href="#subscribeHandledEvents"><code>subscribeHandledEvents</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> subscribeHandledEvents[A](snapshot: (W, EventInfo) =&gt; Option[A])(claim: A =&gt; Boolean): Resource[IO, Stream[IO, A]]</code></pre>
@@ -222,7 +226,7 @@ leaves it to its own handling. Both must be quick and side-effect free.
 Same ownership rules as <a href="Widget.html#subscribeClaimedEvents"><code>subscribeClaimedEvents</code></a>.</p>
 <p><em>Extension: <code>extension [W &lt;: fltk.Widget](w: Widget[W])</code>, in Claim.scala.</em></p>
 <ul>
-<li>core: <a href="../core/Widget.html#onDelete"><code>onDelete</code></a>, <a href="../core/Widget.html#handle"><code>handle</code></a>, <a href="../core/App.html#eventInfo"><code>App.eventInfo</code></a></li>
+<li>core: <a href="../core/Widget.html#onDelete"><code>onDelete</code></a>, <a href="../core/Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="../core/Widget.html#handle"><code>handle</code></a>, <a href="../core/App.html#eventInfo"><code>App.eventInfo</code></a></li>
 </ul>
 <h3 id="subscribeItems"><a class="anchor" href="#subscribeItems"><code>subscribeItems</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> subscribeItems[A](items: Seq[MenuEntry[A]]): Resource[IO, Stream[IO, A]]</code></pre>
