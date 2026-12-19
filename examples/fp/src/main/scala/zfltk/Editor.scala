@@ -94,11 +94,10 @@ object Editor extends harness.FpExample:
     def pick(path: String) = loop.after(mymenu.exec(m => m.findItem(path).get.doCallback(m)))
     for
       _ <- mymenu.exec(m => assert(m.findItem("&File/Quit...\t").get.labelColor == Color.Red))
-      _ <- gui.exec { buffer.text = "some text"; buffer.select(0, 5) }
-      _ <- pick("&Edit/Copy...\t")
-      _ <- pick("&Edit/Cut...\t")
-      t <- gui.exec(buffer.text)
-      _ <- Check(t == "text", s"after cut: '$t'")
+      // Copy, Cut and Paste use the system clipboard: not run by the test,
+      // which must not change the user's clipboard.
+      _ <- mymenu.exec(m => for p <- List("Cut", "Copy", "Paste") do assert(m.findItem(s"&Edit/$p...\t").isDefined, p))
+      _ <- gui.exec(buffer.text = "some text")
       _ <- pick("&File/New...\t")
       t <- gui.exec(buffer.text)
       _ <- Check(t == "")

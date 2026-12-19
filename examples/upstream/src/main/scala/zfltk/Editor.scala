@@ -88,11 +88,10 @@ object Editor extends harness.Example:
   override def selfTest(): Unit =
     val buf = editor.buffer.get
     assert(mymenu.findItem("&File/Quit...\t").get.labelColor == Color.Red)
+    // Copy, Cut and Paste use the system clipboard: not run by the test,
+    // which must not change the user's clipboard.
+    for p <- List("Cut", "Copy", "Paste") do assert(mymenu.findItem(s"&Edit/$p...\t").isDefined, p)
     buf.text = "some text"
-    buf.select(0, 5)
-    mymenu.findItem("&Edit/Copy...\t").get.doCallback(mymenu)
-    mymenu.findItem("&Edit/Cut...\t").get.doCallback(mymenu)
-    assert(buf.text == "text", s"after cut: '${buf.text}'")
     mymenu.findItem("&File/New...\t").get.doCallback(mymenu)
     assert(buf.text == "")
     mymenu.findItem("&File/Quit...\t").get.doCallback(mymenu)

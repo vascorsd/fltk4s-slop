@@ -168,13 +168,11 @@ object Editor extends harness.Example:
     ed.insertPosition = 5
     ed.doCallback()
     assert(!State.saved)
-    // "Cut" through the menu: select all, pick the item, buffer is empty
-    State.buf.select(0, State.buf.length)
+    // The menu's picked item and its path. (Cut itself isn't run: it uses the
+    // system clipboard, which a test must not change.)
     val cut = menu.findItem("&Edit/Cu&t\t").get
     assert(menu.setItem(cut))
     assert(menu.itemPathname().contains("&Edit/Cu&t\t"), s"path ${menu.itemPathname()}")
-    cut.doCallback(menu)
-    assert(State.buf.text == "", s"buffer '${State.buf.text}'")
     // "Save" with no current file does nothing (no dialog)
     menu.setItem(menu.findItem("&File/&Save\t").get)
     menu.findItem("&File/&Save\t").get.doCallback(menu)

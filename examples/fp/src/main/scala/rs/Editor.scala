@@ -209,11 +209,7 @@ object Editor extends harness.FpExample:
       _ <- after(ed.exec { e => buf.text = "hello"; e.insertPosition = 5; e.doCallback() })
       s <- state.get
       _ <- Check(!s.saved, "still saved after an edit")
-      // "Cut" through the menu: select all, pick the item, buffer is empty
-      _ <- gui.exec(buf.select(0, buf.length))
-      _ <- pick("&Edit/Cu&t\t")
-      t <- gui.exec(buf.text)
-      _ <- Check(t == "", s"buffer '$t'")
+      // (Cut isn't run: it uses the system clipboard, which a test must not change.)
       // "Save" with no current file does nothing (no dialog)
       _ <- pick("&File/&Save\t")
     yield ()
