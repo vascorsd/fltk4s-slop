@@ -18,8 +18,8 @@ import fltk.sys.*
   *    whoever deletes them (us, a parent group, `Fl_Group::clear`, FLTK).
   *  - widgets FLTK created internally (a Scroll's scrollbars, a dialog's
   *    buttons, ...) carry an `Fl_Widget_Tracker`, FLTK's own weak pointer,
-  *    because no callback tells us when those go away. Stale ones are dropped
-  *    when found, and swept every so often.
+  *    because no callback tells us when those go away. Stale ones are ignored
+  *    when found and removed by a sweep every so often.
   */
 private[fltk] object Registry:
   private[fltk] val own     = mutable.LongMap.empty[Widget]
@@ -57,8 +57,16 @@ private[fltk] object Callbacks:
 
   private[fltk] def lookup(w: Ptr[Fl_Widget]) = Registry.get(w.asInstanceOf[Raw])
 
+  /** Widgets whose own callback is running (innermost first). FLTK keeps
+    * using a menu's picked item and a browser's selected line after the
+    * callback returns, so those widgets refuse changes that would free them.
+    */
+  private[fltk] var runningFor: List[Long] = Nil
+
   val onCallback: Fl_Callback = CFuncPtr2.fromScalaFunction { (w: Ptr[Fl_Widget], _: Ptr[Byte]) =>
-    Callbacks.guard(())(Callbacks.lookup(w).foreach(_.fireCallback()))
+    runningFor = w.toLong :: runningFor
+    try Callbacks.guard(())(Callbacks.lookup(w).foreach(_.fireCallback()))
+    finally runningFor = runningFor.tail
   }
 
   val onHandle: custom_handler_callback = CFuncPtr3.fromScalaFunction {

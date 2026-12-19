@@ -46,7 +46,7 @@ object TicTacToe:
       }
 
     newGame.setCallback { _ =>
-      // Dialog.choice waits for an answer (the window stays responsive) and
+      // Dialog.choice waits for an answer (the window keeps redrawing) and
       // returns the number of the button pressed.
       val sure = !inProgress ||
         Dialog.choice("This game isn't finished. Start a new one?", "Keep playing", "New game") == 1

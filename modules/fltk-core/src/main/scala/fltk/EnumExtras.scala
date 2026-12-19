@@ -62,10 +62,17 @@ trait ColorExtras:
 trait FontExtras:
   /** Font `i` (0-15 built in; more after `Font.loadSystemFonts()`). */
   def byIndex(i: Int): Font = Font(i)
+  // How far FLTK's font table can be read. Until fonts are loaded it is a
+  // static array of 16, and `Fl::get_font(i)` doesn't check bounds
+  // (Fl_Quartz_Graphics_Driver_font.cxx, `font_name(int)`), so looking for
+  // the end by reading until a null name read past the array.
+  private var readable = 16
+  private[fltk] def tableHolds(n: Int): Unit = readable = readable max n
+
   /** Loads the system's fonts into FLTK's table; returns how many fonts there are. */
-  def loadSystemFonts(): Int = { App.checkThread(); fl.Fl_set_fonts(null) }
+  def loadSystemFonts(): Int = App.setFonts()
   /** Number of fonts in FLTK's table: 16 until `loadSystemFonts()`. */
-  def count: Int = { App.checkThread(); Iterator.from(0).takeWhile(i => fl.Fl_get_font(i) != null).size }
+  def count: Int = { App.checkThread(); (0 until readable).takeWhile(i => fl.Fl_get_font(i) != null).size }
   /** Names of all fonts in FLTK's table, by index. */
   def all: IndexedSeq[String] = { App.checkThread(); (0 until count).map(i => fromCString(fl.Fl_get_font_name(i))) }
   /** The font with that name (as in `all`), if loaded. */
@@ -79,6 +86,7 @@ trait FontExtras:
   def set(slot: Font, name: String): Unit =
     App.checkThread()
     fl.Fl_set_font2(slot.code, mallocCString(name))
+    tableHolds(slot.code + 1) // FLTK grows the table to hold the slot
   extension (f: Font)
     /** FLTK's name for it. */
     def fontName: String = { App.checkThread(); val n = fl.Fl_get_font_name(f.code); if n == null then "" else fromCString(n) }

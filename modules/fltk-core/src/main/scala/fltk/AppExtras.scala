@@ -31,7 +31,7 @@ import fltk.sys.fl
   * Unlike Rust's (one global queue shared by all channels), each channel has
   * its own unbounded queue: no message is lost or mixed up, whatever the
   * number of senders. FLTK's own message mechanisms aren't used (its awake
-  * ring holds 1024 entries, `Fl::thread_msg` one value); FLTK only gets a
+  * ring holds 1023 entries, `Fl::thread_msg` one value); FLTK only gets a
   * wake-up, coalesced while one is pending.
   *
   * Threads: never call `fltk.sys.fl.Fl_lock()` on the GUI thread yourself
@@ -193,24 +193,28 @@ trait AppExtras:
 
   /** Thread-safe. Runs `f` on the GUI thread soon (Rust's `awake_callback`).
     * Same as [[App.execute]]: our own queue, so bursts of any size are fine
-    * (FLTK's `Fl::awake(cb, data)` ring drops entries past 1024).
+    * (FLTK's `Fl::awake(cb, data)` ring drops entries past 1023).
     */
   def awakeCallback(f: => Unit): Unit = App.execute(() => f)
 
   /** Thread-safe. Blocks the calling thread for `seconds` (Rust's `app::sleep`). */
   def sleep(seconds: Double): Unit = Thread.sleep((seconds * 1000).toLong)
 
-  /** Processes pending events without waiting or calling callbacks that
-    * could change things (FLTK's `Fl::ready`): true if events are pending.
+  /** True if events are pending, i.e. [[App.check]] would do something.
+    * Handles nothing itself (FLTK's `Fl::ready`).
     */
   def ready(): Boolean = { App.checkThread(); fl.Fl_ready() != 0 }
-  /** Whether the OS asked the program to quit (macOS Cmd-Q, ...). */
   /** One of FLTK's global options (`Fl::option`). Defaults come from FLTK's
     * preferences, so they may differ between machines.
     */
   def option(o: AppOption): Boolean = { App.checkThread(); fl.Fl_option(o.ordinal) != 0 }
   /** Sets one of FLTK's global options for this program (`Fl::option(o, b)`). */
   def setOption(o: AppOption, on: Boolean): Unit = { App.checkThread(); fl.Fl_set_option(o.ordinal, if on then 1 else 0) }
+  /** Whether the OS asked the program to quit (macOS Cmd-Q, once every window
+    * accepted closing). The flag stays set, and `run`, `runUntilQuit` and
+    * `waitEvent` return at once while it is: clear it with
+    * `programShouldQuit(false)` to keep going.
+    */
   def shouldProgramQuit: Boolean = { App.checkThread(); fl.Fl_should_program_quit() != 0 }
   def programShouldQuit(on: Boolean): Unit = { App.checkThread(); fl.Fl_program_should_quit(if on then 1 else 0) }
 
@@ -236,8 +240,9 @@ trait AppExtras:
   private var handlers: Vector[Event => Boolean] = Vector.empty
   private var handlerInstalled                   = false
   /** Sees events no widget used (and shortcuts, custom events sent to no
-    * window). Return true if you used it. FLTK can't remove handlers: this
-    * one stays until [[removeHandler]].
+    * window). Return true if you used it. cfltk has no `Fl_remove_handler`,
+    * so one C handler stays installed for good; [[removeHandler]] removes
+    * yours from it.
     */
   def addHandler(f: Event => Boolean): Unit =
     App.checkThread()
@@ -350,18 +355,20 @@ trait AppExtras:
   def setContrastLevel(level: Int): Unit = { App.checkThread(); fl.Fl_set_contrast_level(level) }
 
   // --- fonts ---
-  private var currentFont = 0
-  /** Makes `f` the default font (of labels and texts that use font 0), the
-    * way Rust's `app::set_font` does: font 0 takes `f`'s face, `f`'s slot
-    * takes the old one.
+  private var defaultFace: CString = null // font 0's own face, before any setFont
+  /** Makes `f` the default font: font 0 (`Font.Helvetica`, which labels and
+    * texts use unless told otherwise) gets `f`'s face. Anything that asks for
+    * `Font.Helvetica` by name gets it too; `setFont(Font.Helvetica)` puts the
+    * original back. No other font changes.
+    *
+    * (Rust's `app::set_font`, which this used to copy, also overwrote font 15
+    * and gave `f`'s slot a wrong face from the second call on: FINDINGS §11.)
     */
   def setFont(f: Font): Unit =
     App.checkThread()
-    val old = currentFont
-    fl.Fl_set_font(15, old)
-    fl.Fl_set_font(0, f.code)
-    fl.Fl_set_font(f.code, old)
-    currentFont = f.code
+    if defaultFace == null then defaultFace = fl.Fl_get_font(0)
+    // FLTK keeps the name pointer; both are FLTK's own, kept for good.
+    fl.Fl_set_font2(0, if f.code == 0 then defaultFace else fl.Fl_get_font(f.code))
   /** Default size of labels and texts (FLTK's FL_NORMAL_SIZE). */
   def fontSize: Int = { App.checkThread(); fl.Fl_font_size() }
   def fontSize_=(px: Int): Unit = setFontSize(px)
@@ -370,7 +377,10 @@ trait AppExtras:
     * X11 pattern); returns the number of fonts in the table.
     */
   def setFonts(pattern: String = ""): Int =
-    App.checkThread(); if pattern.isEmpty then fl.Fl_set_fonts(null) else Zone(fl.Fl_set_fonts(toCString(pattern)))
+    App.checkThread()
+    val n = if pattern.isEmpty then fl.Fl_set_fonts(null) else Zone(fl.Fl_set_fonts(toCString(pattern)))
+    Font.tableHolds(n)
+    n
   def loadSystemFonts(): Int = setFonts()
   /** Names of the fonts in FLTK's table, by index. */
   def fonts: IndexedSeq[String] = Font.all

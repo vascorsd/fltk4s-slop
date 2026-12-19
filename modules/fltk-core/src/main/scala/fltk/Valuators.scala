@@ -87,7 +87,10 @@ trait ValueInputMethods extends ValueTextLike:
   protected def setTextSize(s: Int) = V.Fl_Value_Input_set_text_size(vp, s)
   protected def getTextColor = V.Fl_Value_Input_text_color(vp)
   protected def setTextColor(c: UInt) = V.Fl_Value_Input_set_text_color(vp, c)
-  /** "Soft" bounds: typed values may go past min/max (dragging doesn't). */
+  /** "Soft" bounds: dragging may go past min/max (off by default; FLTK's
+    * header says otherwise, its constructor sets 0). Typed values are never
+    * clamped (`Fl_Value_Input::input_cb`).
+    */
   def soft: Boolean = V.Fl_Value_Input_soft(vp) != 0
   def soft_=(on: Boolean): Unit = V.Fl_Value_Input_set_soft(vp, (if on then 1 else 0).toByte)
 
@@ -129,8 +132,8 @@ trait ScrollbarMethods extends SliderLike:
 // --- buttons ----------------------------------------------------------------
 
 /** Rust's `toggle(on)` / `is_toggled` for two-state buttons (FLTK's `value`).
-  * Note: on a radio button, `toggle(true)` doesn't turn its siblings off; a
-  * click (or `doCallback` after `setonly`) does.
+  * Note: on a radio button, `toggle(true)` doesn't turn its siblings off;
+  * only a user's click does (cfltk doesn't bind `Fl_Button::setonly`).
   */
 trait Toggles extends ButtonExt:
   final def toggle(on: Boolean): Unit = value = on

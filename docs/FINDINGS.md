@@ -409,10 +409,10 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Effect:** a reallocation inside the callback leaves `value()`/`mvalue()` and the popup's result
   dangling.
 - **Here:** `add`, `addItem`, `insert`, `addChoice`, `remove`, `clear` and `clearSubmenu` throw
-  `IllegalStateException` when called from an item callback of the same menu; do it after the
-  callback with `App.execute` (`regress/research_fixes`). Relabeling items doesn't move them and is
-  allowed. The `go/choice` port did this and now defers. Not covered: the menu widget's own
-  `setCallback` (used for items without a callback).
+  `IllegalStateException` when called from a callback of the same menu, an item's or the menu
+  widget's own (used for items without one); do it after the callback with `App.execute`
+  (`regress/research_fixes`, `regress/review_fixes`). Relabeling items doesn't move them and is
+  allowed. The `go/choice` port did this and now defers.
 - **Source:** [research/fltk-docs.md](research/fltk-docs.md) N4 (doc text in the source).
 
 ### 5.6 The macOS system menu bar needs `update()` after item setters (FLTK behaviour, MED)
@@ -650,6 +650,11 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
 | `App.runUntilQuit` ignored macOS Quit (FLTK's `program_should_quit` flag) and kept running with no windows (1.12). | The loops check the flag. `regress/program_should_quit`. |
 | `show()` inside `within` made later widgets parentless (8.8); deleting a group then its child threw (8.10); a `SharedImage` as tree icon or window shape was freed while pooled (3.15, SIGSEGV); menus could be changed from their own item callback (5.5); text copied within one buffer used an overlapping memcpy (6.6). | `regress/research_fixes`; `go/choice` now changes its menu after the callback. |
 | fltk-effect's loop restarts after a reported quit, but after macOS Quit FLTK's `program_should_quit` flag stayed set, so each restart returned at once: a spin on the main thread until the release. | `Gui` clears the flag once the quit is reported; the fp smoke harness checks it after every quit (`regress/effect_program_should_quit`). |
+| A browser's own callback could free the line FLTK uses next: when the keyboard moves the selection, `Fl_Browser_::select_only` calls back inside `select` and then calls `display(item)` on the selected line ([FL]/src/Fl_Browser_.cxx#L671-L686). `remove`, `clear`, `load`, or `setText` with a longer text (`Fl_Browser::text` reallocates the line, [FL]/src/Fl_Browser.cxx#L318-L340) freed it. Same class as 5.5. | `BrowserExt` refuses those four from the browser's own callback with `IllegalStateException`; `add` is allowed (`regress/review_fixes`; reproducing the use-after-free needs a real key press, which the harness can't send). Tic-tac-toe's list only rewrites lines whose text changed, so its callback never does. |
+| `App.setFont`, copied from Rust's `app::set_font`, overwrote font 15 (Zapf Dingbats) and, from the second call on, gave the chosen font's slot a wrong face: `Fl::set_font(to, from)` copies `get_font(from)` after slot 0 was already overwritten ([FL]/src/fl_set_font.cxx#L69-L72). fltk-rs has the same code. | Only font 0 changes; `setFont(Font.Helvetica)` restores it (`regress/review_fixes`: Times became Courier, Zapf Dingbats became Courier, without the fix). |
+| `Font.count` read FLTK's font names until a null one, past the 16-entry built-in table on macOS (`font_name(int)` has no bounds check, [FL]/src/drivers/Quartz/Fl_Quartz_Graphics_Driver_font.cxx#L366-L369). | Reads only as far as the table is known to reach: 16, or what `set_fonts` returned, or the highest slot set. |
+| `Browser.selectedItems` was empty for a MultiBrowser once the line FLTK last touched was removed, even with other lines selected (`value` is that line, not "the first selected"). | Scans every line (`regress/review_fixes`). |
+| `rs/editor` (core and fp): "exit without saving?" and "clear the buffer?" used `Dialog.choice`, where Esc or closing the dialog counts as button 0, here "Yes": Esc quit without saving. | `Dialog.choice2(...).contains(0)`: closing gives None. |
 
 ## 12. Seen while porting FLTK's own `test/` and `examples/` programs
 

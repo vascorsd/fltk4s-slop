@@ -201,7 +201,7 @@ final class TextBuffer private (ptr0: Ptr[Fl_Text_Buffer], val owned: Boolean) e
   def searchForward(start: Int, s: String, matchCase: Boolean = true): Option[Int] =
     val q = p
     Zone { val f = alloc[CInt](1); if t.Fl_Text_Buffer_search_forward(q, start, toCString(s), f, if matchCase then 1 else 0) != 0 then Some(f(0)) else None }
-  /** Position of `s` ending at or before `start`. */
+  /** Start of the last match of `s` that begins at or before `start`. */
   def searchBackward(start: Int, s: String, matchCase: Boolean = true): Option[Int] =
     val q = p
     Zone { val f = alloc[CInt](1); if t.Fl_Text_Buffer_search_backward(q, start, toCString(s), f, if matchCase then 1 else 0) != 0 then Some(f(0)) else None }
@@ -214,7 +214,9 @@ final class TextBuffer private (ptr0: Ptr[Fl_Text_Buffer], val owned: Boolean) e
 
   // --- callbacks -----------------------------------------------------------------
   /** Runs `f(pos, inserted, deleted, restyled, deletedText)` after every
-    * change. `deletedText` is "" when FLTK doesn't provide it. Returns a
+    * change. `deletedText` is "" when FLTK doesn't provide it. Also runs when
+    * the selection changes (inserted = deleted = 0, FINDINGS 6.5): test
+    * `inserted != 0 || deleted != 0` to react to edits only. Returns a
     * handle to remove it.
     */
   def addModifyCallback(f: (Int, Int, Int, Int, String) => Unit): TextBuffer.Registration =

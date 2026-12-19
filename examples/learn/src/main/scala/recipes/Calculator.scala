@@ -7,22 +7,29 @@ import java.math.MathContext
 import fltk.*
 
 /** What a pocket calculator remembers: the number shown, the number before the
-  * operator, the operator, and whether the next digit starts a new number.
+  * operator, the operator, whether the next digit starts a new number
+  * (`fresh`), and whether a number was entered since the operator (`typed`).
   * Plain data: the widgets only show it.
   */
 final case class Calc(display: String = "0", left: Option[BigDecimal] = None, op: Option[Char] = None,
-                      fresh: Boolean = true):
+                      fresh: Boolean = true, typed: Boolean = false):
   def press(key: Char): Calc = key match
-    case d if d.isDigit => copy(display = if fresh || display == "0" then d.toString else display + d, fresh = false)
-    case '.'            => if fresh then copy(display = "0.", fresh = false)
-                           else if display.contains('.') then this else copy(display = display + ".")
-    case 'c'            => Calc()
-    case '±'            => copy(display = Calc.show(-value))
-    case '%'            => copy(display = Calc.show(value / 100))
-    case '='            => left.zip(op).fold(this) { (l, o) => Calc(Calc.compute(l, o, value)) }
-    case o              => // + - × ÷: finish the pending operation first, as pocket calculators do
-      val shown = left.zip(op).filterNot(_ => fresh).fold(display)((l, p) => Calc.compute(l, p, value))
-      Calc(shown, Calc.parse(shown), Some(o))
+    case d if d.isDigit =>
+      val shown = if fresh || display == "0" then d.toString else if display == "-0" then s"-$d" else display + d
+      copy(display = shown, fresh = false, typed = true)
+    case '.' => if fresh then copy(display = "0.", fresh = false, typed = true)
+                else if display.contains('.') then this else copy(display = display + ".")
+    case 'c' => Calc()
+    case '±' => // before a number is typed: start a negative one; otherwise negate what's shown
+      if (op.isDefined && !typed) || (fresh && display == "0") then copy(display = "-0", fresh = false, typed = true)
+      else copy(display = if display.startsWith("-") then display.tail else s"-$display")
+    case '%' => copy(display = Calc.show(value / 100), fresh = true, typed = true)
+    case '=' => left.zip(op).fold(this) { (l, o) => Calc(Calc.compute(l, o, value)) }
+    case o   => // + - × ÷: finish the pending operation first, as pocket calculators do
+      if display == "Error" then Calc().press(o)
+      else
+        val shown = left.zip(op).filter(_ => typed).fold(display)((l, p) => Calc.compute(l, p, value))
+        Calc(shown, Calc.parse(shown), Some(o))
 
   private def value: BigDecimal = Calc.parse(display).getOrElse(BigDecimal(0))
 
@@ -37,7 +44,6 @@ object Calc:
     case '×' => show(l * r)
     case '÷' => if r == 0 then "Error" else show(l / r)
     case _   => show(r)
-// ANCHOR_END: model
 
 /** A four-function calculator: a Grid of buttons over a display, each button
   * with a keyboard shortcut, and the arithmetic in a separate, plain model
@@ -45,7 +51,6 @@ object Calc:
   */
 object Calculator:
   def main(args: Array[String]): Unit =
-    // ANCHOR: ui
     val layout = List(
       "c±%÷",
       "789×",
@@ -88,4 +93,3 @@ object Calculator:
     window.resizable(grid)
     window.show()
     App.run()
-    // ANCHOR_END: ui

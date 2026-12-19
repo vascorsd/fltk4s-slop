@@ -64,7 +64,9 @@ object TicTacToe:
       val lines = shown
       while moves.size > lines.size do moves.remove(moves.size)
       for (m, n) <- lines.zipWithIndex do
-        if n < moves.size then moves.setText(n + 1, describe(m)) else moves.add(describe(m))
+        val text = describe(m)
+        if n >= moves.size then moves.add(text)
+        else if !moves.text(n + 1).contains(text) then moves.setText(n + 1, text)
       moves.select(lines.indexOf(game.move) + 1)
 
     def stopThinking(): Unit = { pending.foreach(_.cancel()); pending = None }

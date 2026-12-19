@@ -60,9 +60,11 @@ object Editor extends harness.Example:
       catch case e: IllegalStateException => Console.err.println(e.getMessage); None
     finally nfc.close()
 
+  // choice2, not choice: Esc or closing the dialog gives None. With choice it
+  // gives 0, here "&Yes", which would quit without saving.
   private def quitCb(): Unit =
     if State.saved then App.quit()
-    else if Dialog.choice("Are you sure you want to exit without saving?", "&Yes", "&No") == 0 then App.quit()
+    else if Dialog.choice2("Are you sure you want to exit without saving?", "&Yes", "&No").contains(0) then App.quit()
 
   private def handleDragDrop(editor: TextEditor): Unit =
     var dnd      = false
@@ -93,7 +95,7 @@ object Editor extends harness.Example:
     m.itemPathname().foreach {
       case "&File/&New...\t" =>
         if State.buf.text.nonEmpty then
-          if Dialog.choice("Are you sure you want to clear the buffer?", "&Yes", "&No") == 0 then
+          if Dialog.choice2("Are you sure you want to clear the buffer?", "&Yes", "&No").contains(0) then
             State.buf.text = ""
             State.saved = false
       case "&File/&Open...\t" =>

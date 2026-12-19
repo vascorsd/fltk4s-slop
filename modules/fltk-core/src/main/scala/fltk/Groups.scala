@@ -145,7 +145,7 @@ trait GridMethods:
   def showGrid(on: Boolean): Unit = G.Fl_Grid_show_grid(gp, if on then 1 else 0)
   def showGrid(on: Boolean, color: Color): Unit =
     G.Fl_Grid_show_grid_with_color(gp, if on then 1 else 0, color.code.toUInt)
-  /** Prints the layout to stdout (level 0-3). */
+  /** Prints the layout to stderr (any level above 0; 0 prints nothing). */
   def debug(level: Int): Unit = G.Fl_Grid_debug(gp, level)
 
 // ----------------------------------------------------------------- Tabs ----

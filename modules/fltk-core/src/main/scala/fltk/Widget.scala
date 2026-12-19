@@ -210,7 +210,7 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
   final def damage_=(d: Damage): Unit          = ops.set_damage(p, d.code.toUByte)
   final def setDamageArea(d: Damage, x: Int, y: Int, w: Int, h: Int): Unit = ops.set_damage_area(p, d.code.toUByte, x, y, w, h)
   final def clearDamage(): Unit                = ops.clear_damage(p)
-  /** True if `o` is this widget or one of its descendants. */
+  /** True if this widget is `o` or inside it (a descendant of `o`). */
   final def inside(o: Widget): Boolean = ops.inside(p, o.raw.asInstanceOf[Ptr[Byte]]) != 0
 
   // --- tree --------------------------------------------------------------------
@@ -276,8 +276,9 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
   // --- lifecycle ---------------------------------------------------------------
 
   /** Deletes the C++ widget and its children. Using it afterwards throws.
-    * Inside a callback FLTK deletes it once the callback returns (its rule
-    * for deleting widgets in callbacks), but this handle is dead right away.
+    * Inside a callback FLTK deletes it at the next event-loop turn (its rule
+    * for deleting widgets in callbacks; a dialog or `App.check()` later in the
+    * same callback is one, FINDINGS 13), but this handle is dead right away.
     */
   final def delete(): Unit =
     check()

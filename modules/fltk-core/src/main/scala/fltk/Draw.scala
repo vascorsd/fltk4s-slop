@@ -10,8 +10,11 @@ import fltk.sys.{draw => d}
 /** FLTK's drawing functions (`fl_draw.H`, Rust's `fltk::draw`).
   *
   * Only valid while FLTK is drawing: inside a `draw` hook (`widget.draw(w =>
-  * ...)`), or between `begin`/`end` of an offscreen or image surface. Outside
-  * of those there's no graphics context and FLTK may crash. Coordinates are
+  * ...)`), between `begin`/`end` of an offscreen or image surface, or after
+  * `window.makeCurrent()`. Outside of those there's no graphics context and
+  * FLTK may crash. Exception: the text-measuring functions (`width`,
+  * `measure`, `height`, `descent`, ...) work at any time on the GUI thread
+  * (FINDINGS 4.5). Coordinates are
   * window-relative (a widget's own area is `w.x, w.y, w.w, w.h`).
   */
 object Draw:

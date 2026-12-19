@@ -187,8 +187,8 @@ object MenuItem:
         m.Fl_Menu_Item_delete(root)
         labels.foreach(NativeStrings.free)
 
-  /** A standalone menu (for `popup`/`pulldown`): one item per label; use
-    * "/" in labels for submenus is NOT supported here (FLTK's flat array).
+  /** A standalone menu (for `popup`/`pulldown`): one item per label;
+    * "/" in a label doesn't make a submenu here (a flat array).
     * The returned handle is the first item and owns the array: `close()` it.
     */
   def apply(labels: String*): MenuItem =

@@ -63,23 +63,25 @@ trait MenuExt extends Widget:
     if menuOps.size(ptr0) == sizeBefore || MenuCallbacks.ownerCount(ptr0.toLong) > menuOps.size(ptr0) then sweep()
 
   // --- adding ------------------------------------------------------------------
+  // FLTK keeps using the picked item after the callback returns (an item's
+  // own callback or the menu's), so adding, inserting or removing items of a
+  // menu from one of its callbacks can leave it pointing at freed memory (the
+  // doc comments of `Fl_Menu_::add`, `insert`, `clear`; FINDINGS 5.5).
+  private def notFromOwnCallback(what: String): Unit =
+    val me = ptr0.toLong
+    if MenuCallbacks.running.contains(me) || Callbacks.runningFor.contains(me) then
+      throw IllegalStateException(
+        s"can't $what a menu from its own callback (FLTK still uses the picked item): " +
+          "do it after the callback, e.g. App.execute(() => ...)")
+
   /** Adds an item (or replaces the one with the same path) and returns its
-    * index. `cb` gets this menu when the item is picked.
+    * index. `cb` gets this menu when the item is picked. Not from one of this
+    * menu's own callbacks (throws `IllegalStateException`): use
+    * `App.execute(() => menu.add(...))` there.
     * {{{
-    * menu.add("&File/&Open...\t", Shortcut.Ctrl | 'o', MenuFlag.Normal)(m => open())
+    * menu.add("&File/&Open...\t", Shortcut.Command | 'o', MenuFlag.Normal)(m => open())
     * }}}
     */
-  /** FLTK keeps using the picked item after its callback returns, so adding,
-    * inserting or removing items of a menu from that menu's own item callback
-    * can leave it pointing at freed memory (the doc comments of
-    * `Fl_Menu_::add`, `insert`, `clear`; FINDINGS 5.5). Do it after the
-    * callback: `App.execute(() => menu.add(...))`.
-    */
-  private def notFromOwnCallback(what: String): Unit =
-    if MenuCallbacks.running.contains(ptr0.toLong) then
-      throw IllegalStateException(
-        s"can't $what a menu from its own item callback (FLTK still uses the item): " +
-          "do it after the callback, e.g. App.execute(() => ...)")
 
   final def add(name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal)(cb: this.type => Unit): Int =
     notFromOwnCallback("add to")
@@ -204,8 +206,9 @@ trait MenuExt extends Widget:
     val q = p
     require(index >= 0 && index < menuOps.size(q), s"menu index $index out of range")
     MenuFlag(menuOps.mode(q, index))
-  /** Sets the flags of entry `index`. (cfltk's `set_mode` ignores the index,
-    * so this sets the item's flags directly.)
+  /** Sets the flags of entry `index`. (cfltk's `set_mode` calls the getter,
+    * with the flags as the index (FINDINGS 5.1), so this sets the item's
+    * flags directly.)
     */
   final def setMode(index: Int, flag: MenuFlag): Unit =
     val q = p

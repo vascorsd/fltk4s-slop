@@ -70,8 +70,9 @@ object App extends AppExtras:
 
   // ---------------------------------------------------------- event loop ----
 
-  /** Runs the event loop until the last window is closed or [[quit]] is
-    * called. Like FLTK's `Fl::run()`.
+  /** Runs the event loop until the last window is closed, [[quit]] is
+    * called, or the program is asked to quit (macOS Quit, which leaves FLTK's
+    * `program_should_quit` flag set). Like FLTK's `Fl::run()`.
     */
   def run(): Unit = loop(untilNoWindows = true)
 
@@ -237,8 +238,9 @@ object App extends AppExtras:
   def apiVersion: Int = fl.Fl_api_version()
   def abiVersion: Int = fl.Fl_abi_version()
 
-  /** Processes pending events (or waits up to `seconds` for one). True if
-    * windows are still shown. GUI thread only; prefer [[run]].
+  /** Processes pending events (or waits up to `seconds` for one). False
+    * only if FLTK reports an error, not when no window is left (check
+    * `Windows.first` for that). GUI thread only; prefer [[run]].
     */
   def waitFor(seconds: Double): Boolean = { checkThread(); fl.Fl_wait_for(seconds) >= 0 }
   /** Redraws all windows. */

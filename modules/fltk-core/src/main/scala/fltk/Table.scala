@@ -65,14 +65,14 @@ trait TableExt extends GroupExt:
   final def setColWidth(col: Int, w: Int): Unit = tableOps.set_col_width(p, col, w)
   final def setRowHeightAll(h: Int): Unit = tableOps.set_row_height_all(p, h)
   final def setColWidthAll(w: Int): Unit = tableOps.set_col_width_all(p, w)
-  /** Scrolls so that `row` is at the top. */
+  /** The row scrolled to the top; setting it scrolls. */
   final def rowPosition: Int = tableOps.row_position(p)
   final def rowPosition_=(row: Int): Unit = tableOps.set_row_position(p, row)
   final def colPosition: Int = tableOps.col_position(p)
   final def colPosition_=(col: Int): Unit = tableOps.set_col_position(p, col)
   final def topRow: Int = tableOps.top_row(p)
   final def topRow_=(row: Int): Unit = tableOps.set_top_row(p, row)
-  /** Scrollbar width; 0 = FLTK's global default, negative = hidden. */
+  /** Scrollbar width; 0 = FLTK's global default. */
   final def scrollbarSize: Int = tableOps.scrollbar_size(p)
   final def scrollbarSize_=(s: Int): Unit = tableOps.set_scrollbar_size(p, s)
   /** Whether Tab moves between cells. */

@@ -19,7 +19,11 @@ object Calculator extends harness.Example:
   override def selfTest(): Unit =
     def model(keys: String) = keys.foldLeft(Calc())(_.press(_)).display
     val cases = List("12+3=" -> "15", "7÷2=" -> "3.5", "0.1+0.2=" -> "0.3", "5÷0=" -> "Error",
-                     "2+3×4=" -> "20", "9±" -> "-9", "50%" -> "0.5", "1..5" -> "1.5", "c" -> "0", "8-10=" -> "-2")
+                     "2+3×4=" -> "20", "9±" -> "-9", "50%" -> "0.5", "1..5" -> "1.5", "c" -> "0", "8-10=" -> "-2",
+                     // ± right after an operator starts a negative number; % gives a finished number
+                     "5+±3=" -> "2", "9±±" -> "9", "50%3" -> "3", "5+50%=" -> "5.5", "2×3=±" -> "-6", "±4" -> "-4",
+                     // an operator after Error starts over; pressing two operators keeps the last
+                     "5÷0=+2=" -> "2", "5+×2=" -> "10")
     for (in, want) <- cases do assert(model(in) == want, s"$in gave ${model(in)}, want $want")
 
     val display = Find.all[Frame].head

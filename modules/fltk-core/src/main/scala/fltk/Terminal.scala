@@ -60,7 +60,9 @@ trait TerminalMethods:
   def showUnknown: Boolean = t.Fl_Terminal_show_unknown(tp) != 0
   def showUnknown_=(on: Boolean): Unit = t.Fl_Terminal_set_show_unknown(tp, b(on))
 
-  /** The text: up to the cursor's line, or the whole screen if `linesBelowCursor`. */
+  /** All the text, scrollback history included: up to the cursor's line,
+    * or to the bottom of the screen if `linesBelowCursor`.
+    */
   def text(linesBelowCursor: Boolean = false): String =
     NativeStrings.takeMalloced(t.Fl_Terminal_text(tp, b(linesBelowCursor))).getOrElse("")
   def selectionText: String = NativeStrings.takeMalloced(t.Fl_Terminal_selection_text(tp)).getOrElse("")

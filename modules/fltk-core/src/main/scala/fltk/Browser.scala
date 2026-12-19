@@ -32,6 +32,17 @@ trait BrowserExt extends Widget:
   private var freeHooked         = false
 
   private def isFileBrowser = this.isInstanceOf[FileBrowser]
+
+  // When the keyboard moves the selection, FLTK calls back from inside
+  // `select` and then scrolls to the line it selected (`display(item)` in
+  // Fl_Browser_::select_only), so a line freed by the callback is used after
+  // free. `remove`, `clear`, `load` and `setText` (a longer text reallocates
+  // the line) can free lines: refused from this browser's own callback.
+  private def notFromOwnCallback(what: String): Unit =
+    if Callbacks.runningFor.contains(ptr0.toLong) then
+      throw IllegalStateException(
+        s"can't $what a browser's lines from its own callback (FLTK still uses the selected line): " +
+          "do it after the callback, e.g. App.execute(() => ...)")
   private def inRange(line: Int) = line >= 1 && line <= size
 
   // --- lines -------------------------------------------------------------------
@@ -52,11 +63,13 @@ trait BrowserExt extends Widget:
   final def swap(a: Int, b: Int): Unit = if inRange(a) && inRange(b) then browserOps.swap(p, a, b)
   /** Removes a line (and its icon and data). */
   final def remove(line: Int): Unit =
+    notFromOwnCallback("remove")
     if inRange(line) then
       dropData(line)
       browserOps.remove(p, line)
   /** Removes all lines (and their icons and data). */
   final def clear(): Unit =
+    notFromOwnCallback("clear")
     browserOps.clear(p)
     lineData.clear()
 
@@ -65,6 +78,7 @@ trait BrowserExt extends Widget:
     if !inRange(line) then None
     else Option(browserOps.text(p, line)).map(fromCString(_))
   final def setText(line: Int, txt: String): Unit =
+    notFromOwnCallback("change")
     if inRange(line) then { val q = p; Zone(browserOps.set_text(q, line, toCString(txt))) }
 
   /** Replaces the lines with a text file's (for a FileBrowser: with the
@@ -72,20 +86,24 @@ trait BrowserExt extends Widget:
     * the path doesn't exist.
     */
   final def load(path: String): Unit =
+    notFromOwnCallback("load")
     val q = p
     if !java.io.File(path).exists() then throw java.io.FileNotFoundException(path)
     lineData.clear()
     Zone(browserOps.load_file(q, toCString(path)))
 
   // --- selection ---------------------------------------------------------------
-  /** The selected line (the first one for a MultiBrowser), or 0. */
+  /** The selected line, or 0. For a MultiBrowser: the line last selected or
+    * deselected (FLTK's `selection_`), not necessarily a selected one; use
+    * [[selectedItems]].
+    */
   final def value: Int = browserOps.value(p)
   /** Selects a line (Select/Hold/Multi browsers). False if it didn't change. */
   final def select(line: Int): Boolean = inRange(line) && browserOps.select(p, line) != 0
   final def deselect(line: Int): Boolean = inRange(line) && browserOps.select_ext(p, line, 0) != 0
   final def selected(line: Int): Boolean = inRange(line) && browserOps.selected(p, line) != 0
   /** All selected lines. */
-  final def selectedItems: IndexedSeq[Int] = if value == 0 then IndexedSeq.empty else (1 to size).filter(selected)
+  final def selectedItems: IndexedSeq[Int] = (1 to size).filter(selected)
   final def selectedText: Option[String] = text(value)
 
   // --- per-line data -----------------------------------------------------------

@@ -42,7 +42,9 @@ object TicTacToe:
       // One line per board in the history; lines are numbered from 1.
       while moves.size > game.history.size do moves.remove(moves.size)
       for m <- game.history.indices do
-        if m < moves.size then moves.setText(m + 1, describe(m)) else moves.add(describe(m))
+        val text = describe(m)
+        if m >= moves.size then moves.add(text)
+        else if !moves.text(m + 1).contains(text) then moves.setText(m + 1, text)
       moves.select(game.move + 1)
 
     for (square, i) <- squares.zipWithIndex do

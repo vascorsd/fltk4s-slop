@@ -150,7 +150,10 @@ object Tooltip:
   def wrapWidth_=(v: Int): Unit = ck(M.Fl_Tooltip_set_wrap_width(v))
   /** The widget whose tooltip is showing (or about to). */
   def currentWidget: Option[Widget] = ck(Widget.fromRaw(M.Fl_Tooltip_current_widget()))
-  /** Shows `w`'s tooltip now, as if the mouse entered it (None hides it). */
+  /** Makes `w` the tooltip's current widget without showing its tooltip,
+    * as if the mouse had entered it (stops a tooltip popping up again after
+    * a modal window closes). None hides the tooltip. FLTK's `Fl_Tooltip::current`.
+    */
   def setCurrent(w: Option[Widget]): Unit = ck(M.Fl_Tooltip_current(w.fold(null)(_.widgetPtr)))
   /** The tooltip window, while one is shown. */
   def currentWindow: Option[WindowExt] = ck(Widget.fromRawWindow(M.Fl_Tooltip_current_window()))

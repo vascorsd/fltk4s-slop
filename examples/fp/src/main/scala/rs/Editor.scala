@@ -150,16 +150,16 @@ object Editor extends harness.FpExample:
     def quit: IO[Unit] =
       state.get.flatMap { s =>
         if s.saved then done.complete(()).void
-        else gui.choice("Are you sure you want to exit without saving?", "&Yes", "&No")
-          .flatMap(c => done.complete(()).whenA(c == 0))
+        else gui.modal(Dialog.choice2("Are you sure you want to exit without saving?", "&Yes", "&No"))
+          .flatMap(c => done.complete(()).whenA(c.contains(0)))
       }
     def done = ui.done
     msg match
       case Msg.Edited => state.update(_.copy(saved = false))
       case Msg.New =>
         gui.exec(buf.text).flatMap { t =>
-          (gui.choice("Are you sure you want to clear the buffer?", "&Yes", "&No").flatMap { c =>
-            (gui.exec(buf.text = "") >> state.update(_.copy(saved = false))).whenA(c == 0)
+          (gui.modal(Dialog.choice2("Are you sure you want to clear the buffer?", "&Yes", "&No")).flatMap { c =>
+            (gui.exec(buf.text = "") >> state.update(_.copy(saved = false))).whenA(c.contains(0))
           }).whenA(t.nonEmpty)
         }
       case Msg.Open =>
