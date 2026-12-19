@@ -139,6 +139,35 @@ trait PlainWindowMethods:
   /** Lets a subwindow be dragged outside its parent window. */
   def allowExpandOutsideParent(): Unit = sysWindow.Fl_Window_allow_expand_outside_parent(raw)
 
+trait OverlayWindowMethods:
+  self: OverlayWindow =>
+  private var overlayDrawer: (() => Unit) | Null = null
+
+  /** Draws the overlay: FLTK calls `f` (with the drawing functions of
+    * [[Draw]]) on top of the window's normal drawing, after [[redrawOverlay]].
+    * Replaces any earlier overlay drawing. Like the Rust `draw_overlay`.
+    */
+  final def drawOverlay(f: => Unit): Unit =
+    val q = raw.asInstanceOf[Ptr[fltk.sys.Fl_Overlay_Window]]
+    if overlayDrawer == null then sysWindow.Fl_Overlay_Window_draw_overlay(q, OverlayWindowMethods.onDrawOverlay, null)
+    overlayDrawer = () => f
+
+  /** Asks FLTK to draw the overlay again (cheap: the window isn't redrawn). */
+  final def redrawOverlay(): Unit = sysWindow.Fl_Overlay_Window_redraw_overlay(raw.asInstanceOf[Ptr[fltk.sys.Fl_Overlay_Window]])
+
+  private[fltk] final def fireOverlay(): Unit = { val f = overlayDrawer; if f != null && !isDeleted then f() }
+
+object OverlayWindowMethods:
+  // One static C callback; the Scala closure stays on the window's handle
+  // (nothing for cfltk's overlay destructor to free: it frees nothing).
+  private[fltk] val onDrawOverlay: fltk.sys.custom_draw_callback =
+    CFuncPtr2.fromScalaFunction { (w: Ptr[fltk.sys.Fl_Widget], _: Ptr[Byte]) =>
+      Callbacks.guard(())(Callbacks.lookup(w).foreach {
+        case o: OverlayWindow => o.fireOverlay()
+        case _                => ()
+      })
+    }
+
 object Windows:
   /** All shown top-level windows. */
   def all: List[WindowExt] =

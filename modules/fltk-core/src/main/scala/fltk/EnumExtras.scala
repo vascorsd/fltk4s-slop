@@ -9,6 +9,17 @@ import fltk.sys.fl
 // generated companions extend these traits, so the extension methods here are
 // in implicit scope: `Color.Red.darker` needs no import.
 
+trait BoxTypeExtras:
+  extension (b: BoxType)
+    /** Width of the box's left border: where the inside starts (`Fl::box_dx`). */
+    def dx: Int = fl.Fl_box_dx(b.code)
+    /** Height of the box's top border (`Fl::box_dy`). */
+    def dy: Int = fl.Fl_box_dy(b.code)
+    /** Left plus right border: the inside is `w - dw` wide (`Fl::box_dw`). */
+    def dw: Int = fl.Fl_box_dw(b.code)
+    /** Top plus bottom border: the inside is `h - dh` high (`Fl::box_dh`). */
+    def dh: Int = fl.Fl_box_dh(b.code)
+
 trait ColorExtras:
   /** A true-color value (FLTK's `fl_rgb_color`: 0xRRGGBB00; black is index 56). */
   def rgb(r: Int, g: Int, b: Int): Color =

@@ -55,7 +55,7 @@ private[fltk] object Callbacks:
     */
   var depth = 0
 
-  private def lookup(w: Ptr[Fl_Widget]) = Registry.get(w.asInstanceOf[Raw])
+  private[fltk] def lookup(w: Ptr[Fl_Widget]) = Registry.get(w.asInstanceOf[Raw])
 
   val onCallback: Fl_Callback = CFuncPtr2.fromScalaFunction { (w: Ptr[Fl_Widget], _: Ptr[Byte]) =>
     Callbacks.guard(())(Callbacks.lookup(w).foreach(_.fireCallback()))

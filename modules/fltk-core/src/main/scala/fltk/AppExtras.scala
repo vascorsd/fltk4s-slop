@@ -205,6 +205,12 @@ trait AppExtras:
     */
   def ready(): Boolean = { App.checkThread(); fl.Fl_ready() != 0 }
   /** Whether the OS asked the program to quit (macOS Cmd-Q, ...). */
+  /** One of FLTK's global options (`Fl::option`). Defaults come from FLTK's
+    * preferences, so they may differ between machines.
+    */
+  def option(o: AppOption): Boolean = { App.checkThread(); fl.Fl_option(o.ordinal) != 0 }
+  /** Sets one of FLTK's global options for this program (`Fl::option(o, b)`). */
+  def setOption(o: AppOption, on: Boolean): Unit = { App.checkThread(); fl.Fl_set_option(o.ordinal, if on then 1 else 0) }
   def shouldProgramQuit: Boolean = { App.checkThread(); fl.Fl_should_program_quit() != 0 }
   def programShouldQuit(on: Boolean): Unit = { App.checkThread(); fl.Fl_program_should_quit(if on then 1 else 0) }
 
@@ -415,3 +421,30 @@ private[fltk] def mallocCString(s: String): CString =
   while i < bytes.length do { c(i) = bytes(i); i += 1 }
   c(bytes.length) = 0.toByte
   c
+
+/** FLTK's global options (`Fl::Fl_Option`, in FLTK's order: the ordinal is
+  * FLTK's value).
+  */
+enum AppOption:
+  /** Moving the text cursor past the end of a text widget moves the focus to
+    * the next one (FLTK's old behaviour; off by default).
+    */
+  case ArrowFocus
+  /** Draw a dotted focus box (on by default). Off also disables keyboard navigation. */
+  case VisibleFocus
+  /** Drag and drop of text from text widgets (on by default). */
+  case DndText
+  /** Show tooltips (on by default). */
+  case ShowTooltips
+  /** Linux/Unix only: GTK file dialogs. */
+  case FnfcUsesGtk
+  /** Wayland/X11 only: Zenity file dialogs. */
+  case FnfcUsesZenity
+  /** Wayland/X11 only: kdialog file dialogs. */
+  case FnfcUsesKdialog
+  /** Linux/Unix only: the GTK printer dialog. */
+  case PrinterUsesGtk
+  /** Show the zoom factor in a transient window when it changes (on by default). */
+  case ShowScaling
+  /** Ctrl and the '+' key zoom in without Shift (no effect on macOS). */
+  case SimpleZoomShortcut

@@ -19,7 +19,7 @@ object Enums:
     def scalaName: String = cName.stripPrefix("Fl_").replace("_", "")
 
   /** Enums whose companion mixes in a hand-written `<Name>Extras` trait. */
-  val withExtras = Set("Color", "Font", "Event", "Key", "Shortcut")
+  val withExtras = Set("BoxType", "Color", "Font", "Event", "Key", "Shortcut")
 
   /** Bitflag-style enums (documented as combinable with `|`). */
   val flags = Set("Align", "Shortcut", "Damage", "Mode", "CallbackTrigger", "MenuFlag",

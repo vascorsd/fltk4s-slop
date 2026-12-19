@@ -382,7 +382,7 @@ final class MenuWindow private[fltk] (r: Raw, created: Boolean) extends Widget(r
 object MenuWindow extends WindowCompanion[MenuWindow](fltk.ops.Fl_Menu_Window, new MenuWindow(_, true))
 
 /** FLTK's `Fl_Overlay_Window`. */
-final class OverlayWindow private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Overlay_Window, created), GroupExt, WindowExt:
+final class OverlayWindow private[fltk] (r: Raw, created: Boolean) extends Widget(r, fltk.ops.Fl_Overlay_Window, created), GroupExt, WindowExt, OverlayWindowMethods:
   private[fltk] def groupOps = fltk.ops.Fl_Overlay_Window
   private[fltk] def windowOps = fltk.ops.Fl_Overlay_Window
 object OverlayWindow extends WindowCompanion[OverlayWindow](fltk.ops.Fl_Overlay_Window, new OverlayWindow(_, true))

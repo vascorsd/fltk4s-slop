@@ -203,7 +203,7 @@ object LabelType:
 
 /** FLTK's `Fl_BoxType`. An opaque Int: any value FLTK returns is kept as is. */
 opaque type BoxType = Int
-object BoxType:
+object BoxType extends BoxTypeExtras:
   inline def apply(code: Int): BoxType = code
   val NoBox: BoxType = 0
   val FlatBox: BoxType = 1
