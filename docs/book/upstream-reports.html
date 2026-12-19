@@ -99,7 +99,8 @@ callers must pass <code>&quot;&quot;</code>.</p>
 natural &quot;no image&quot;, crashes. Suggest <code>img ? (Fl_Image *)*img : nullptr</code>, or a <code>void *img</code> parameter.</p>
 <h3 id="4-fl_surface_device_pop_current-always-returns-null"><a class="anchor" href="#4-fl_surface_device_pop_current-always-returns-null">4. <code>Fl_Surface_Device_pop_current</code> always returns NULL</a></h3>
 <p><code>src/cfl_surface.cpp:28-31</code>: the result of <code>pop_current()</code> is discarded:
-<code>LOCK(ret = Fl_Surface_Device::pop_current())</code>.</p>
+<code>LOCK(Fl_Surface_Device::pop_current());</code> then <code>return ret;</code> with <code>ret</code> still <code>nullptr</code>. Suggest
+<code>LOCK(ret = Fl_Surface_Device::pop_current());</code>.</p>
 <h3 id="5-fl_svg_file_surface_new-doesnt-check-fopen"><a class="anchor" href="#5-fl_svg_file_surface_new-doesnt-check-fopen">5. <code>Fl_SVG_File_Surface_new</code> doesn&#x27;t check <code>fopen</code></a></h3>
 <p><code>src/cfl_surface.cpp:91</code>: an unwritable path gives a surface holding a NULL <code>FILE*</code>. Suggest
 returning NULL.</p>
@@ -149,6 +150,18 @@ crashed at least zfltk (enum conversion). A named constant in <code>cfl_enums.h<
 (<code>:451</code>, <code>:462</code>) assume FLTK&#x27;s growable array. Document it, or allocate through <code>Fl_Menu_Item::add</code>&#x27;s
 expectations.</p>
 <hr>
+<h3 id="20-shared-images-as-tree-icons-or-window-shapes-are-deleted-while-still-pooled"><a class="anchor" href="#20-shared-images-as-tree-icons-or-window-shapes-are-deleted-while-still-pooled">20. Shared images as tree icons or window shapes are deleted while still pooled</a></h3>
+<p><code>src/cfl_tree.cpp:410-414</code> (<code>Fl_Tree_set_usericon</code>), <code>:1059-1063</code> (<code>Fl_Tree_Item_set_usericon</code>) and
+<code>src/cfl_window.cpp:192-196</code> (<code>*_set_shape</code>) store <code>img-&gt;copy()</code> and <code>delete</code> the previous one. For an
+<code>Fl_Shared_Image</code>, <code>copy()</code> returns the pooled image itself (with its refcount raised), so the
+<code>delete</code> frees an image the pool still holds; setting the same shared image twice crashed here
+(FINDINGS 3.15). Suggest <code>old-&gt;release()</code> when the old image is an <code>Fl_Shared_Image</code>. Separately,
+<code>Fl_Tree_set_openicon</code> / <code>set_closeicon</code> (<code>:424-438</code>) store a copy and never free the previous one.</p>
+<h3 id="21-fl_watch_widget_pointer-watches-its-own-parameter"><a class="anchor" href="#21-fl_watch_widget_pointer-watches-its-own-parameter">21. <code>Fl_watch_widget_pointer</code> watches its own parameter</a></h3>
+<p><code>src/cfl.cpp:895-905</code>: <code>Fl::watch_widget_pointer(w)</code> takes <code>Fl_Widget *&amp;</code> and later writes NULL
+through it, but <code>w</code> is the function&#x27;s by-value parameter, so FLTK keeps the address of a stack slot
+that is gone when the function returns (FINDINGS 8.11). Suggest taking <code>Fl_Widget **</code>.</p>
+<hr>
 <h2 id="fltk-rs-httpsgithubcomfltk-rsfltk-rs-against-1524-fbc13b49"><a class="anchor" href="#fltk-rs-httpsgithubcomfltk-rsfltk-rs-against-1524-fbc13b49">fltk-rs (https://github.com/fltk-rs/fltk-rs), against 1.5.24 <code>fbc13b49</code></a></h2>
 <h3 id="a-xbmimageload-always-fails"><a class="anchor" href="#a-xbmimageload-always-fails">A. <code>XbmImage::load</code> always fails</a></h3>
 <p><code>fltk/src/image.rs:720</code>: <code>if Fl_XBM_Image_fail(image_ptr) &lt; 0</code>. FLTK&#x27;s <code>Fl_Image::fail()</code> returns
@@ -161,16 +174,19 @@ on <code>(cb, data)</code>, so it never matches the registered one, and the new 
 <h3 id="c-menuextset_mode-does-nothing"><a class="anchor" href="#c-menuextset_mode-does-nothing">C. <code>MenuExt::set_mode</code> does nothing</a></h3>
 <p>Inherited from cfltk #1 above.</p>
 <h3 id="d-pointer-keeping-setters-leak-by-design"><a class="anchor" href="#d-pointer-keeping-setters-leak-by-design">D. Pointer-keeping setters leak by design</a></h3>
-<p><code>Browser::set_column_widths</code>, <code>FileBrowser::set_filter</code>, and <code>SimpleTerminal</code> <code>text()</code> (whose
-result is not freed). These are probably known trade-offs, but worth documenting.</p>
+<p><code>FileBrowser::set_filter</code> leaks one string per call (its comment says the C++ side deletes it; FLTK
+only stores it, <code>src/Fl_File_Browser.cxx:482-490</code>). Separately, <code>SimpleTerminal::text()</code> doesn&#x27;t free
+cfltk&#x27;s malloc&#x27;d result. (<code>Browser::set_column_widths</code> was fixed in 1.5.24, fltk-rs #1698.)</p>
 <hr>
 <h2 id="fltk-httpsgithubcomfltkfltk"><a class="anchor" href="#fltk-httpsgithubcomfltkfltk">FLTK (https://github.com/fltk/fltk)</a></h2>
-<p>Nothing here is clearly a bug. Possible documentation improvements:</p>
+<p>Nothing here is a confirmed bug; the <code>fl_read_image</code> alpha item (FINDINGS 3.7) may be one. Possible
+documentation improvements:</p>
 <ul>
 <li><code>Fl::remove_timeout(cb, NULL)</code> removes <em>every</em> timeout with <code>cb</code>. This is documented, but language
 bindings regularly trip on it (pyFltk, MoonFLTK).</li>
-<li>Calling <code>Fl::lock()</code> more than once on the main thread starves workers, because <code>Fl::wait</code> releases
-the lock only once. Worth a sentence in the &quot;Advanced: Multithreading&quot; chapter.</li>
+<li>An extra, <em>unbalanced</em> <code>Fl::lock()</code> on the main thread starves workers, because <code>Fl::wait</code> releases
+the lock only once. The docs already require balanced calls (<code>advanced.dox</code>), so this is at most a
+clarification.</li>
 <li><code>fl_read_image</code> with <code>alpha != 0</code> on macOS image surfaces returns the surface&#x27;s own alpha (0)
 instead of the requested value. <em>This needs a minimal C++ reproduction before reporting</em>: it was only
 observed through cfltk.</li>

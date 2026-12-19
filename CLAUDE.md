@@ -31,13 +31,15 @@ sbt --batch "clean; compile"             # sbt 2: commands separated by ';'
 sbt --batch "reload; compile"            # after editing build.sbt (a running sbt server keeps the old one)
 examples/upstream/smoke.sh [regex]       # core examples, each self-checking (SKIP_LINK=1 reuses the binary)
 examples/fp/smoke.sh [regex]             # fp examples + fltk-effect regression tests
-examples/learn/run.sh recipes.Calculator # one standalone recipe/tutorial program (checks: smoke.sh learn/)
+examples/learn/run.sh recipes.Calculator # one standalone recipe/tutorial program (checks: examples/upstream/smoke.sh learn/)
 examples/fp/fp-compare.sh [regex]        # fp vs core: screenshots must be byte-identical
 SCALANATIVE_MAX_HEAP_SIZE=32m sbt stress/run
 sbt soak/run                             # 5 minutes (SOAK_SECONDS to change)
 target/out/native0.5/scala-3.10.1/fp/fp --soak   # fp soak, 5 minutes (SOAK_SECONDS)
 docs/gen-examples.sh [regex]             # docs/EXAMPLES.md + new screenshots + memory/CPU
 python3 -I docs/gen-pending.py           # docs/PENDING-EXAMPLES.md
+python3 -I tools/gen-book.py             # the manual; checks links, and that copied code matches its source
+python3 -I tools/gen-book.py --sync-snippets   # after editing a program the manual copies
 ```
 
 GUI tests need a quiet desktop: no one using the mouse or keyboard, screen awake, no other GUI

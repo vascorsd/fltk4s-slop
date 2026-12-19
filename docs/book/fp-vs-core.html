@@ -219,10 +219,10 @@ have these races because everything happens in one callback.</li>
 <h2 id="changes-to-fltk-effect"><a class="anchor" href="#changes-to-fltk-effect">Changes to fltk-effect</a></h2>
 <p>The layer was written early, when core had little more than buttons and inputs. This audit checked it
 against the current core and the rules in <a href="findings.html">FINDINGS.md</a>. It is still a thin shell:
-every operation is <code>gui.exec</code> (an <code>evalOn</code> to the GUI thread) around core calls. Core was not
-changed.</p>
+every operation is <code>gui.exec</code> (an <code>evalOn</code> to the GUI thread) around core calls. The audit itself
+didn&#x27;t change core.</p>
 <p>Bugs fixed. Each has a regression test in
-<a href="../../examples/fp/src/main/scala/regress/EffectRegressions.scala"><code>examples/fp/src/main/scala/regress</code></a>,
+<a href="../../examples/fp/src/main/scala/regress"><code>examples/fp/src/main/scala/regress/</code></a>,
 run by <code>examples/fp/smoke.sh</code>. The first three tests were also run against the old behaviour,
 restored temporarily, and they failed as expected: wrong events, a hang, a hang.</p>
 <div class="table-wrap"><table>

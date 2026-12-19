@@ -11,8 +11,8 @@ A proper Scala Native binding for FLTK that people can rely on:
   reachable from Scala), every FLTK/cfltk quirk either fixed in code or documented with a test.
 - **fltk-effect**: a thin functional layer (IO, Resource, fs2 streams) over core, never a second
   implementation.
-- **Evidence for all of it**: about 190 self-checking example programs ported from upstream
-  projects, regression tests for every bug found here or reported elsewhere, fp versions of the
+- **Evidence for all of it**: about 210 self-checking programs (146 ported from upstream
+  projects), regression tests for every bug found here or reported elsewhere, fp versions of the
   examples that must behave and draw exactly like the core ones, a stress test and a 5-minute soak.
 
 Nothing is published and no human has reviewed the code (see the README notice). The bar is: every
@@ -25,16 +25,17 @@ claim proved by a test or a source reference.
 | Raw bindings and their generator | `modules/fltk-sys`, `tools/bindgen` |
 | Typed API | `modules/fltk-core/src/main/scala/fltk/` (`ops/ops.scala` is generated: the Scala name → cfltk function table) |
 | Functional layer | `modules/fltk-effect/src/main/scala/fltk/effect/` |
-| Core examples and tests | `examples/upstream/src/main/scala/<origin>/` with the harness in `harness/`; `regress/` (bugs, gotchas), `upstreambugs/` (proof that upstream bugs still exist) |
+| Core examples and tests | `examples/upstream/src/main/scala/<origin>/` with the harness in `harness/`; `regress/` (bugs, gotchas), `upstreambugs/` (proof that upstream bugs still exist), `learn/` (checks for the programs in `examples/learn`) |
+| Standalone recipes and tutorial steps | `examples/learn` (only fltk-core; run with `examples/learn/run.sh`) |
 | fp versions | `examples/fp/src/main/scala/<origin>/`, same names as the core ones |
 | Code both example binaries use | `examples/shared/src/main/scala/` (added to both by `build.sbt`'s `sharedExamples`) |
 | Long-running tests | `examples/stress`, `examples/soak` |
 | Every known bug and quirk | [FINDINGS.md](FINDINGS.md) |
-| Catalog of examples, screenshots, memory/CPU | [EXAMPLES.md](EXAMPLES.md), `screenshots/`, `example-resources.tsv` |
+| Catalog of examples, screenshots, memory/CPU | [EXAMPLES.md](EXAMPLES.md), `docs/screenshots/`, `docs/example-resources.tsv` |
 | FLTK programs not yet ported | [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) |
 | Core vs fp comparison | [FP-VS-CORE.md](FP-VS-CORE.md) |
 | Licenses and provenance | [../NOTICE.md](../NOTICE.md), `examples/upstream/licenses/` |
-| The manual (static HTML) | `book/index.html`, built from `manual/` by `tools/gen-book.py` |
+| The manual (static HTML) | `docs/book/index.html`, built from `docs/manual/` by `tools/gen-book.py` |
 
 ## How to verify everything
 
@@ -54,13 +55,10 @@ target/out/native0.5/scala-3.10.1/fp/fp --soak     # 5 minutes, the same through
 git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"   # must print nothing
 ```
 
-The last full pass is in the message of commit `6edb57a`: 188/188 core, 149/149 fp, 135 identical
-screenshots and 0 different, stress and soak passed. Since then, at `4ab93da` (the autorelease-pool
-fix in `App.drain`): smoke 189/189 core and 150/150 fp, `fp --soak` 5 minutes PASS, the core soak
-45 s PASS. After the helper cleanup (examples/shared, harness.Kit): smoke 189/189 and 150/150 again,
-fp-compare 133 identical, 0 different, 27 skipped. (The "135 identical" recorded at `4e77329` was a
-miscount: `rs/threads_windows`, skipped there, has two screenshots.) Not rerun since the
-autorelease-pool fix: stress and the core soak's full 5 minutes.
+Latest results (commit `d0c0477`): core smoke 207/208 (`go/timeout` failed once, item 7), fp smoke
+150/150, fp-compare 133 identical, 0 different, 27 skipped (time-dependent). At `a1fc37c`: stress
+passed, the 5-minute core soak passed (53,890 cycles, no growth). The last pass that included a clean
+build is in the message of commit `6edb57a`.
 
 ## How the tests work, and how to add one
 
@@ -113,39 +111,33 @@ worktree, merged with `--no-ff`. Lessons:
 
 Smaller and provable first.
 
-1. **Done:** the native-memory leak of windows shown and deleted from tasks
-   ([FINDINGS 1.11](FINDINGS.md)): `App.drain` runs each task in an autorelease pool, tested by
-   `regress/window_show_delete_in_task`; both soaks check native memory in use.
-2. **fltk-effect event streams.** The fp helpers are merged (`harness.Loop` is the one state loop,
+1. **fltk-effect event streams.** The fp helpers are merged (`harness.Loop` is the one state loop,
    `Mvu` is built on it; `harness.Kit` and `harness.Assets` replace the copies in fltktest's
    `Support` and rs's `PortKit`; rs's `Inbox` became `Emitter`, which gained `send`). Open: observing
    events (`events`, `subscribeEvents`, `subscribeEventsWith`) installs the widget's handle hook for
    good, so the widget can never be claimed afterwards (`subscribeClaimedEvents` refuses). Removing
    the hook when the last observer leaves would lift that; it needs `Hub` to report it.
-3. **Done:** focus-independent screenshots (both harnesses clear focus and hover before capturing),
-   one owner per handle hook in fltk-effect, streams that end on release, and the fp soak test.
-4. **Done:** duplication between core and fp examples: `examples/shared` (screenshots, PNG writing,
-   `FlSchemeChoice`, `ResizeArrows`, `ResizeRule`, the terminal port's checks) is compiled into both.
-5. **Typed wrappers for core gaps** (FINDINGS §12): settable event data, animated GIF loading,
-   `box_dx`/`box_dy` (`Fl::option` and overlay drawing are done). Examples reach some of these through FLTK's
-   mangled C++ names, which is not acceptable in the library.
-6. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one
+2. **Typed wrappers for core gaps** (FINDINGS §12): settable event data
+   (`fltkexamples/howto_remap_numpad_keyboard_keys`) and animated GIF loading
+   (`fltktest/help_dialog`); both examples reach them through FLTK's mangled C++ names, which is not
+   acceptable in the library. Done: `Fl::option`, overlay drawing, box borders (`BoxType.dx`…).
+3. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one
    checked conversion used by all ~128 call sites.
-7. **The manual** (`docs/book`): keep it generated from code where possible; extend recipes. It is
+4. **The manual** (sources in `docs/manual`, generated into `docs/book` by `tools/gen-book.py`): keep it generated from code where possible; extend recipes. It is
    also served by GitHub Pages from `docs/` (README); after changing `tools/gen-book.py`'s links
    or `book.js`, run `node tools/check-pages.js <owner> <repo>`.
-8. **Tutorials and recipes** (plan in [research/recipe-catalog.md](research/recipe-catalog.md)):
+5. **Tutorials and recipes** (plan in [research/recipe-catalog.md](research/recipe-catalog.md)):
    standalone programs in `examples/learn` (one file, or one directory per tutorial step; only
    fltk-core; run with `examples/learn/run.sh`). Their checks are in upstream's `learn` package and
    find the widgets from outside (`harness.Find`), so the programs carry no test code. The manual
    copies whole files (`<!-- snippet: path -->`). Done: 4 recipes, T1 tic-tac-toe. Next: T2
    calculator, T3 7GUIs, then the larger ones; more recipes from the catalog.
-9. **Open items from the research notes**: 4.6 (drawing stacks unbalanced when a draw hook throws
+6. **Open items from the research notes**: 4.6 (drawing stacks unbalanced when a draw hook throws
    between a raw push and pop), 5.5's remaining case (a menu's own `setCallback`), cfltk's tree
-   open/close icon leak (3.15). Ideas for fltk-effect in
+   open/close icon leak (3.15, upstream; not fixable here). Ideas for fltk-effect in
    [research/fp-architectures.md](research/fp-architectures.md).
-10. **An intermittent failure to look at:** `go/timeout` (a repeating 0.1 s timer) once ended
+7. **An intermittent failure to look at:** `go/timeout` (a repeating 0.1 s timer) once ended
     abnormally in a full core smoke run (2026-12-19, after the research-round fixes); 86 reruns
     under the same conditions all passed. Cause unknown: watch for it in full runs.
-11. **More FLTK programs** (49 pending, all large or FLUID-based), each after a safety read.
-12. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.
+8. **More FLTK programs** (49 pending, all large or FLUID-based), each after a safety read.
+9. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.

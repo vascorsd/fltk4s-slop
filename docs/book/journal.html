@@ -79,8 +79,8 @@
 <p>Written so the work can be picked up later, and so that anyone doing the same thing (FLTK from a
 GC&#x27;d language, Scala Native FFI, or a new cfltk binding) can reuse the reasoning. Bugs and quirks
 are in <a href="findings.html">FINDINGS.md</a>. This file covers the process and the decisions.</p>
-<p>All of it was done by AI agents (Claude) driven by one person&#x27;s prompts over about two days
-(2026-12-15 to 2026-12-17). No human edited the code.</p>
+<p>All of it was done by AI agents (Claude) driven by one person&#x27;s prompts over about five days
+(2026-12-15 to 2026-12-19). No human edited the code.</p>
 <h2 id="why"><a class="anchor" href="#why">Why</a></h2>
 <ul>
 <li>To learn whether Scala Native can drive a real native GUI toolkit comfortably. That covers its
@@ -165,7 +165,7 @@ the macOS last-window hang (FINDINGS 1.10, fixed) and the deferred-delete trap (
 examples written with IO/Resource/fs2, next to their core versions, plus effect regression
 tests. The comparison is in <a href="fp-vs-core.html">FP-VS-CORE.md</a>.</li>
 <li>Timing-sensitive checks (<code>go/timeout</code>, <code>regress/channel_many_threads</code>) no longer depend on
-machine load.</li>
+machine load. (An unexplained <code>go/timeout</code> failure was seen once since; HANDOFF lists it.)</li>
 </ul></li>
 <li><p><strong>FLTK&#x27;s own programs</strong></p>
 <ul>
@@ -231,6 +231,21 @@ events that happen to wake the loop. A loop waiting on a plain flag reproduces i
 programs and a seven-step tic-tac-toe tutorial; <code>tools/gen-book.py</code> refuses code in the
 manual that differs from the tested program it is copied from.</li>
 </ul></li>
+<li><p><strong>Fixing what the research found; standalone learning programs</strong> (2026-12-19)</p>
+<ul>
+<li>Core fixes, each with a test in <code>regress/</code> that fails without it: <code>run</code>/<code>runUntilQuit</code> stop on
+macOS Quit (<code>program_should_quit</code>); <code>show()</code> inside <code>group.within</code> no longer leaves later
+widgets without a parent, a shared image as a tree icon or window shape no longer crashes, a
+menu refuses changes from its own item callback, deleting a group then its child in one
+callback no longer throws (<code>research_fixes</code>); <code>TextBuffer.copyFrom</code> from itself copies through
+a temporary buffer.</li>
+<li>Typed APIs instead of raw calls in the examples: <code>App.option</code>/<code>setOption</code>, overlay drawing,
+<code>BoxType.dx/dy/dw/dh</code>; every raw clip push/pop pair became <code>Draw.clipped</code>.</li>
+<li>Recipes and tutorial steps moved out of the example harness into <code>examples/learn</code>: plain
+programs that use only fltk-core, checked from outside by upstream&#x27;s <code>learn</code> package.</li>
+<li>A review of the tutorial found that looking back in tic-tac-toe&#x27;s move list (against the
+computer) erased the later moves; the list now shows rounds and looking never changes the game.</li>
+</ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
 <div class="table-wrap"><table>
@@ -252,9 +267,9 @@ manual that differs from the tested program it is copied from.</li>
 <h2 id="how-to-verify-the-whole-thing"><a class="anchor" href="#how-to-verify-the-whole-thing">How to verify the whole thing</a></h2>
 <pre><code class="language-sh">native/fetch.sh                  <span class="c"># prebuilt libs + fltk-sys crate (headers for bindgen)</span>
 sbt --batch <span class="s">&quot;clean; compile&quot;</span>     <span class="c"># clean, because sbt 2&#x27;s cache once hid a compile error</span>
-examples/upstream/smoke.sh       <span class="c"># 114 examples, each self-checking</span>
-sbt --batch stress/run           <span class="c"># GC + threads stress</span>
-docs/gen-examples.sh             <span class="c"># regenerates docs/EXAMPLES.md + screenshots</span></code></pre>
+examples/upstream/smoke.sh       <span class="c"># 208 programs (ports, regression tests, learn checks), each self-checking</span>
+SCALANATIVE_MAX_HEAP_SIZE=32m sbt --batch stress/run   <span class="c"># GC + threads stress</span>
+docs/gen-examples.sh             <span class="c"># docs/EXAMPLES.md, plus screenshots for new examples only</span></code></pre>
 <p>A fresh clone was tested the same way, and regenerating the bindings gave no diff.</p>
 <h2 id="lessons-about-the-process"><a class="anchor" href="#lessons-about-the-process">Lessons about the process</a></h2>
 <ul>
@@ -263,8 +278,8 @@ hours and broke <code>sbt clean compile</code>.</li>
 <li><strong>Use worktrees for agents.</strong> Parallel agents in separate git worktrees, merged one at a time
 with a smoke run in between, gave very few conflicts. The one real conflict, <code>Draw.drawTextBox</code>,
 turned out to be two independent fixes of the same cfltk bug.</li>
-<li><strong>Regression tests from other people&#x27;s bug trackers are cheap and valuable.</strong> Most of the 27
-regression tests come from bugs that other bindings hit. Several exposed real issues here:
+<li><strong>Regression tests from other people&#x27;s bug trackers are cheap and valuable.</strong> Most of the early
+regression tests (27 at the time; 42 now) come from bugs that other bindings hit. Several exposed real issues here:
 <ul>
 <li>the menu callback leak</li>
 <li>the timer registry leak</li>
@@ -293,7 +308,8 @@ need the other cfltk release archives.</li>
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>
-<li>Typed wrappers for the gaps in FINDINGS §12 (<code>Fl::option</code>, overlay drawing, settable event data).</li>
+<li>Typed wrappers for the gaps in FINDINGS §12 (settable event data, animated GIF loading;
+<code>Fl::option</code>, overlay drawing and box borders are done).</li>
 <li>The missing cfltk functions (FINDINGS §9) need cfltk changes or a small C shim.</li>
 <li>The fp layer covers what the 139 fp ports use. See <a href="fp-vs-core.html">FP-VS-CORE.md</a> for its known
 limits: cancelling a dialog hides the topmost modal window, and <code>events</code> needs widgets created

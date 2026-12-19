@@ -115,8 +115,6 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Fixed here:** `hide()` and `delete()` call `Fl::awake()` when no window is left (`App.wakeIfNoWindows`).
 - **Test:** `examples/soak`. Its final check hides the last window from a one-shot timer. Without the fix, 2 of 2 runs hung; with it, 2 of 2 exited. A small in-process test didn't reproduce it, because the window being hidden was in front.
 
----
-
 ### 1.11 Tasks run outside FLTK's autorelease pool: about 0.5 MB leaked per window shown and deleted (fixed here, macOS)
 
 - **Where:** FLTK pushes an autorelease pool around each wait and pops it at the end
@@ -150,11 +148,11 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   `Fl::program_should_quit(1)` ([FL]/src/Fl_cocoa.mm#L1611-L1627). FLTK's recommended loop is
   `while (!Fl::program_should_quit()) Fl::wait(1e20);`
   ([Fl](https://www.fltk.org/doc-1.4/classFl.html#a7a3b1236b41800d24267288c564b187a)).
-- **Effect:** `App.runUntilQuit` (`loop` in [`App.scala`](../modules/fltk-core/src/main/scala/fltk/App.scala))
-  never checks that flag, so a program using it keeps running with no windows after Cmd-Q.
-  `App.run` (until no window is left) is not affected.
+- **Effect (before the fix):** `App.runUntilQuit` (`loop` in [`App.scala`](../modules/fltk-core/src/main/scala/fltk/App.scala))
+  never checked that flag, so a program using it kept running with no windows after Cmd-Q.
+  `App.run` (until no window is left) usually stopped anyway, because Quit closes the windows.
 - **Here:** fixed: `run`, `runUntilQuit` and `waitEvent` also stop when `Fl_should_program_quit()`
-  is nonzero. The flag stays set, as in FLTK. `regress/program_should_quit` sets it the way Quit
+  is nonzero. The flag stays set, as in FLTK, so a later `run()` returns at once. `regress/program_should_quit` sets it the way Quit
   does (a real Cmd-Q isn't sent to the desktop); without the fix the loop never returned.
 - **Source:** [research/fltk-docs.md](research/fltk-docs.md) N5.
 
@@ -310,7 +308,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   `Window.shape_=` pass a `SharedImage` as an RGB copy (`Image.unshared`). `regress/research_fixes`
   replaces a tree icon and a window shape with the same shared image twice: SIGSEGV without the fix.
   The open/close icon leak is cfltk's and stays (one copy per call).
-- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N2 (read in the source, not run).
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N2; reproduced by `regress/research_fixes`.
 
 ### 3.16 BMP and GIF loaders overflow on crafted files (FLTK bug, fixed on master only, HIGH)
 
@@ -531,8 +529,6 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Here:** never unwound through C++. They are reported to `App.onError`.
 - **Test:** `regress/draw_hook_throws`.
 
----
-
 ### 8.6 `Fl_Flex` defaults differ between FLTK and fltk-rs (binding pitfall)
 
 - **Where:** FLTK's `Fl_Flex` defaults to a column with no gap ([FL]/FL/Fl_Flex.H#L43-L45). fltk-rs `Flex::new` sets `FlexType::Row` ([fltk-rs group.rs#L667](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/group.rs#L667)). go-fltk keeps FLTK's defaults.
@@ -553,12 +549,14 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Where:** on macOS, making the window calls `Fl_Group::current(0)` ([FL]/src/Fl_cocoa.mm#L3088); the
   `Fl_Window(w, h)` constructor does too ([FL]/src/Fl_Window.cxx#L81-L82;
   [Fl_Window](https://www.fltk.org/doc-1.4/classFl__Window.html#aa773a3f4d474e4f91d62064c1c829c1b)).
-- **Effect:** calling `show()` (or a modal dialog) inside `group.within { ... }` makes the widgets
-  created afterwards parentless, and `end()` then sets the current group to the group's parent.
+- **Effect:** calling `show()` on a window for the first time inside `group.within { ... }` makes the
+  widgets created afterwards parentless, and `end()` then sets the current group to the group's parent.
 - **Here:** fixed: `show()` puts the current group back after FLTK clears it, unless it was the window
-  itself or inside it (FLTK's fix for a missing `end()`). `regress/research_fixes`: the widget made
+  itself or inside it (FLTK's fix for a missing `end()`). FLTK's own message dialogs (`Dialog.message`, `alert`, `choice`,
+  `input`) save and restore the current group themselves ([FL]/src/Fl_Message.cxx#L391-L394).
+  `regress/research_fixes`: the widget made
   after `show()` inside `within` had no parent without the fix.
-- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N6 (read in the source, not run).
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N6.
 
 ### 8.9 Moving or resizing children by hand needs `init_sizes()` (FLTK behaviour, MED)
 
@@ -572,12 +570,12 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 - **Where:** FLTK says to delete only the top group
   ([fl_del_widget](https://www.fltk.org/doc-1.4/group__fl__del__widget.html#ga609413ac47ba433d1e7da8678a27164f)).
-- **Effect here:** `Widget.delete()` first removes the widget from its parent. When the parent's
-  deferred deletion is pending, the parent's handle is already dead, so `remove` throws
-  `WidgetDeletedException`. Safe, but the message is confusing.
+- **Effect here (before the fix):** `Widget.delete()` first removed the widget from its parent. When
+  the parent's deferred deletion was pending, the parent's handle was already dead, so `remove` threw
+  `WidgetDeletedException`. Safe, but the message was confusing.
 - **Fixed:** `delete()` of a widget whose parent was already deleted (deferred) only kills the
   handle: the parent's deletion takes the child with it (`regress/research_fixes`).
-- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N13 (reasoned from `Widget.scala`, not run).
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N13.
 
 ### 8.11 `Fl_watch_widget_pointer` / `Fl_release_widget_pointer` watch a stack slot (cfltk bug, HIGH)
 
@@ -619,7 +617,7 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
 - cfltk's `Fl_Preferences_from_path` uses the 3-argument path constructor ([CF]/src/cfl_prefs.cpp#L22-L26),
   which FLTK 1.4 deprecates as locale-dependent
   ([Fl_Preferences](https://www.fltk.org/doc-1.4/classFl__Preferences.html#a7e2ec1496b7eb3cc5b2b9e8f6584c979)).
-  Prefer the `*_L` roots (`Preferences(UserL, ...)`). Preferences are not thread-safe.
+  Prefer the `*_L` roots (`Preferences(PrefsRoot.UserL, ...)`). Preferences are not thread-safe.
   Source: [research/fltk-docs.md](research/fltk-docs.md) §3 d, N14.
 
 ---
@@ -668,12 +666,14 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
     on the window's handle and cfltk gets one static callback with no data, so its overlay
     destructor, which frees nothing ([CF]/src/cfl_window.cpp#L436-L441), has nothing to leak; fltk-rs
     leaked these closures until 1.5.24. `fltktest/overlay` (core and fp) uses it.
+  - **Fixed:** `Fl::box_dx/dy/dw/dh` are `BoxType.dx/dy/dw/dh` (`EnumExtras.scala`).
+    `fltkexamples/draggable_group` and `table_with_right_column_stretch_fit` use them.
   - Event data (`Fl::e_text`, `e_keysym`, `e_state`, …) can be read but not set.
     `fltkexamples/howto_remap_numpad_keyboard_keys` writes FLTK's static members through their
     mangled C++ symbol names.
   - `Fl_GIF_Image::animate` (load GIFs as animated) has no cfltk setter. `fltktest/help_dialog`
     sets it through its mangled symbol.
-  - No `Fl_Scheme_Choice` in cfltk. `fltktest/FlSchemeChoice.scala` rebuilds it from a `Choice`.
+  - No `Fl_Scheme_Choice` in cfltk. `examples/shared/src/main/scala/fltktest/FlSchemeChoice.scala` rebuilds it from a `Choice`.
   - The mangled-symbol trick depends on FLTK's C++ ABI and on those statics being exported from
     `libfltk.a`, so it is fine for examples but not for the core.
 - **Harness gap (fixed).** The harness ran `finalCheck` only from its deadline timer, inside the

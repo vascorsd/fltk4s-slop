@@ -4,8 +4,8 @@ Written so the work can be picked up later, and so that anyone doing the same th
 GC'd language, Scala Native FFI, or a new cfltk binding) can reuse the reasoning. Bugs and quirks
 are in [FINDINGS.md](FINDINGS.md). This file covers the process and the decisions.
 
-All of it was done by AI agents (Claude) driven by one person's prompts over about two days
-(2026-12-15 to 2026-12-17). No human edited the code.
+All of it was done by AI agents (Claude) driven by one person's prompts over about five days
+(2026-12-15 to 2026-12-19). No human edited the code.
 
 ## Why
 
@@ -72,7 +72,7 @@ The tags and commits are listed in the README's "History" section.
       examples written with IO/Resource/fs2, next to their core versions, plus effect regression
       tests. The comparison is in [FP-VS-CORE.md](FP-VS-CORE.md).
     - Timing-sensitive checks (`go/timeout`, `regress/channel_many_threads`) no longer depend on
-      machine load.
+      machine load. (An unexplained `go/timeout` failure was seen once since; HANDOFF lists it.)
 
 11. **FLTK's own programs**
     - `docs/gen-pending.py` lists FLTK's `test/` and `examples/` programs and sorts them into ported,
@@ -134,6 +134,20 @@ The tags and commits are listed in the README's "History" section.
       programs and a seven-step tic-tac-toe tutorial; `tools/gen-book.py` refuses code in the
       manual that differs from the tested program it is copied from.
 
+15. **Fixing what the research found; standalone learning programs** (2026-12-19)
+    - Core fixes, each with a test in `regress/` that fails without it: `run`/`runUntilQuit` stop on
+      macOS Quit (`program_should_quit`); `show()` inside `group.within` no longer leaves later
+      widgets without a parent, a shared image as a tree icon or window shape no longer crashes, a
+      menu refuses changes from its own item callback, deleting a group then its child in one
+      callback no longer throws (`research_fixes`); `TextBuffer.copyFrom` from itself copies through
+      a temporary buffer.
+    - Typed APIs instead of raw calls in the examples: `App.option`/`setOption`, overlay drawing,
+      `BoxType.dx/dy/dw/dh`; every raw clip push/pop pair became `Draw.clipped`.
+    - Recipes and tutorial steps moved out of the example harness into `examples/learn`: plain
+      programs that use only fltk-core, checked from outside by upstream's `learn` package.
+    - A review of the tutorial found that looking back in tic-tac-toe's move list (against the
+      computer) erased the later moves; the list now shows rounds and looking never changes the game.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |
@@ -156,9 +170,9 @@ The tags and commits are listed in the README's "History" section.
 ```sh
 native/fetch.sh                  # prebuilt libs + fltk-sys crate (headers for bindgen)
 sbt --batch "clean; compile"     # clean, because sbt 2's cache once hid a compile error
-examples/upstream/smoke.sh       # 114 examples, each self-checking
-sbt --batch stress/run           # GC + threads stress
-docs/gen-examples.sh             # regenerates docs/EXAMPLES.md + screenshots
+examples/upstream/smoke.sh       # 208 programs (ports, regression tests, learn checks), each self-checking
+SCALANATIVE_MAX_HEAP_SIZE=32m sbt --batch stress/run   # GC + threads stress
+docs/gen-examples.sh             # docs/EXAMPLES.md, plus screenshots for new examples only
 ```
 
 A fresh clone was tested the same way, and regenerating the bindings gave no diff.
@@ -170,8 +184,8 @@ A fresh clone was tested the same way, and regenerating the bindings gave no dif
 - **Use worktrees for agents.** Parallel agents in separate git worktrees, merged one at a time
   with a smoke run in between, gave very few conflicts. The one real conflict, `Draw.drawTextBox`,
   turned out to be two independent fixes of the same cfltk bug.
-- **Regression tests from other people's bug trackers are cheap and valuable.** Most of the 27
-  regression tests come from bugs that other bindings hit. Several exposed real issues here:
+- **Regression tests from other people's bug trackers are cheap and valuable.** Most of the early
+  regression tests (27 at the time; 42 now) come from bugs that other bindings hit. Several exposed real issues here:
   - the menu callback leak
   - the timer registry leak
   - the `Font.set` dangling string
@@ -197,7 +211,8 @@ Open ends:
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
-- Typed wrappers for the gaps in FINDINGS §12 (`Fl::option`, overlay drawing, settable event data).
+- Typed wrappers for the gaps in FINDINGS §12 (settable event data, animated GIF loading;
+  `Fl::option`, overlay drawing and box borders are done).
 - The missing cfltk functions (FINDINGS §9) need cfltk changes or a small C shim.
 - The fp layer covers what the 139 fp ports use. See [FP-VS-CORE.md](FP-VS-CORE.md) for its known
   limits: cancelling a dialog hides the topmost modal window, and `events` needs widgets created

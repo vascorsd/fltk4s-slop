@@ -192,7 +192,6 @@ test. Only bugs that can be shown safely in-process have one; crashes and memory
 <li><strong>Fixed here:</strong> <code>hide()</code> and <code>delete()</code> call <code>Fl::awake()</code> when no window is left (<code>App.wakeIfNoWindows</code>).</li>
 <li><strong>Test:</strong> <code>examples/soak</code>. Its final check hides the last window from a one-shot timer. Without the fix, 2 of 2 runs hung; with it, 2 of 2 exited. A small in-process test didn&#x27;t reproduce it, because the window being hidden was in front.</li>
 </ul>
-<hr>
 <h3 id="111-tasks-run-outside-fltks-autorelease-pool-about-05-mb-leaked-per-window-shown-and-deleted-fixed-here-macos"><a class="anchor" href="#111-tasks-run-outside-fltks-autorelease-pool-about-05-mb-leaked-per-window-shown-and-deleted-fixed-here-macos">1.11 Tasks run outside FLTK&#x27;s autorelease pool: about 0.5 MB leaked per window shown and deleted (fixed here, macOS)</a></h3>
 <ul>
 <li><strong>Where:</strong> FLTK pushes an autorelease pool around each wait and pops it at the end
@@ -226,11 +225,11 @@ between steps (the regression test queues each step from a timer), or it measure
 <code>Fl::program_should_quit(1)</code> ([FL]/src/Fl_cocoa.mm#L1611-L1627). FLTK&#x27;s recommended loop is
 <code>while (!Fl::program_should_quit()) Fl::wait(1e20);</code>
 (<a href="https://www.fltk.org/doc-1.4/classFl.html#a7a3b1236b41800d24267288c564b187a">Fl</a>).</li>
-<li><strong>Effect:</strong> <code>App.runUntilQuit</code> (<code>loop</code> in <a href="../../modules/fltk-core/src/main/scala/fltk/App.scala"><code>App.scala</code></a>)
-never checks that flag, so a program using it keeps running with no windows after Cmd-Q.
-<code>App.run</code> (until no window is left) is not affected.</li>
+<li><strong>Effect (before the fix):</strong> <code>App.runUntilQuit</code> (<code>loop</code> in <a href="../../modules/fltk-core/src/main/scala/fltk/App.scala"><code>App.scala</code></a>)
+never checked that flag, so a program using it kept running with no windows after Cmd-Q.
+<code>App.run</code> (until no window is left) usually stopped anyway, because Quit closes the windows.</li>
 <li><strong>Here:</strong> fixed: <code>run</code>, <code>runUntilQuit</code> and <code>waitEvent</code> also stop when <code>Fl_should_program_quit()</code>
-is nonzero. The flag stays set, as in FLTK. <code>regress/program_should_quit</code> sets it the way Quit
+is nonzero. The flag stays set, as in FLTK, so a later <code>run()</code> returns at once. <code>regress/program_should_quit</code> sets it the way Quit
 does (a real Cmd-Q isn&#x27;t sent to the desktop); without the fix the loop never returned.</li>
 <li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N5.</li>
 </ul>
@@ -382,7 +381,7 @@ free the previous one: a leak per call.</li>
 <code>Window.shape_=</code> pass a <code>SharedImage</code> as an RGB copy (<code>Image.unshared</code>). <code>regress/research_fixes</code>
 replaces a tree icon and a window shape with the same shared image twice: SIGSEGV without the fix.
 The open/close icon leak is cfltk&#x27;s and stays (one copy per call).</li>
-<li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N2 (read in the source, not run).</li>
+<li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N2; reproduced by <code>regress/research_fixes</code>.</li>
 </ul>
 <h3 id="316-bmp-and-gif-loaders-overflow-on-crafted-files-fltk-bug-fixed-on-master-only-high"><a class="anchor" href="#316-bmp-and-gif-loaders-overflow-on-crafted-files-fltk-bug-fixed-on-master-only-high">3.16 BMP and GIF loaders overflow on crafted files (FLTK bug, fixed on master only, HIGH)</a></h3>
 <ul>
@@ -593,7 +592,6 @@ to give the right text on macOS arm64 without the fix.</li>
 <li><strong>Here:</strong> never unwound through C++. They are reported to <code>App.onError</code>.</li>
 <li><strong>Test:</strong> <code>regress/draw_hook_throws</code>.</li>
 </ul>
-<hr>
 <h3 id="86-fl_flex-defaults-differ-between-fltk-and-fltk-rs-binding-pitfall"><a class="anchor" href="#86-fl_flex-defaults-differ-between-fltk-and-fltk-rs-binding-pitfall">8.6 <code>Fl_Flex</code> defaults differ between FLTK and fltk-rs (binding pitfall)</a></h3>
 <ul>
 <li><strong>Where:</strong> FLTK&#x27;s <code>Fl_Flex</code> defaults to a column with no gap ([FL]/FL/Fl_Flex.H#L43-L45). fltk-rs <code>Flex::new</code> sets <code>FlexType::Row</code> (<a href="https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/group.rs#L667">fltk-rs group.rs#L667</a>). go-fltk keeps FLTK&#x27;s defaults.</li>
@@ -614,12 +612,14 @@ to give the right text on macOS arm64 without the fix.</li>
 <li><strong>Where:</strong> on macOS, making the window calls <code>Fl_Group::current(0)</code> ([FL]/src/Fl_cocoa.mm#L3088); the
 <code>Fl_Window(w, h)</code> constructor does too ([FL]/src/Fl_Window.cxx#L81-L82;
 <a href="https://www.fltk.org/doc-1.4/classFl__Window.html#aa773a3f4d474e4f91d62064c1c829c1b">Fl_Window</a>).</li>
-<li><strong>Effect:</strong> calling <code>show()</code> (or a modal dialog) inside <code>group.within { ... }</code> makes the widgets
-created afterwards parentless, and <code>end()</code> then sets the current group to the group&#x27;s parent.</li>
+<li><strong>Effect:</strong> calling <code>show()</code> on a window for the first time inside <code>group.within { ... }</code> makes the
+widgets created afterwards parentless, and <code>end()</code> then sets the current group to the group&#x27;s parent.</li>
 <li><strong>Here:</strong> fixed: <code>show()</code> puts the current group back after FLTK clears it, unless it was the window
-itself or inside it (FLTK&#x27;s fix for a missing <code>end()</code>). <code>regress/research_fixes</code>: the widget made
+itself or inside it (FLTK&#x27;s fix for a missing <code>end()</code>). FLTK&#x27;s own message dialogs (<code>Dialog.message</code>, <code>alert</code>, <code>choice</code>,
+<code>input</code>) save and restore the current group themselves ([FL]/src/Fl_Message.cxx#L391-L394).
+<code>regress/research_fixes</code>: the widget made
 after <code>show()</code> inside <code>within</code> had no parent without the fix.</li>
-<li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N6 (read in the source, not run).</li>
+<li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N6.</li>
 </ul>
 <h3 id="89-moving-or-resizing-children-by-hand-needs-init_sizes-fltk-behaviour-med"><a class="anchor" href="#89-moving-or-resizing-children-by-hand-needs-init_sizes-fltk-behaviour-med">8.9 Moving or resizing children by hand needs <code>init_sizes()</code> (FLTK behaviour, MED)</a></h3>
 <ul>
@@ -633,12 +633,12 @@ after <code>show()</code> inside <code>within</code> had no parent without the f
 <ul>
 <li><strong>Where:</strong> FLTK says to delete only the top group
 (<a href="https://www.fltk.org/doc-1.4/group__fl__del__widget.html#ga609413ac47ba433d1e7da8678a27164f">fl_del_widget</a>).</li>
-<li><strong>Effect here:</strong> <code>Widget.delete()</code> first removes the widget from its parent. When the parent&#x27;s
-deferred deletion is pending, the parent&#x27;s handle is already dead, so <code>remove</code> throws
-<code>WidgetDeletedException</code>. Safe, but the message is confusing.</li>
+<li><strong>Effect here (before the fix):</strong> <code>Widget.delete()</code> first removed the widget from its parent. When
+the parent&#x27;s deferred deletion was pending, the parent&#x27;s handle was already dead, so <code>remove</code> threw
+<code>WidgetDeletedException</code>. Safe, but the message was confusing.</li>
 <li><strong>Fixed:</strong> <code>delete()</code> of a widget whose parent was already deleted (deferred) only kills the
 handle: the parent&#x27;s deletion takes the child with it (<code>regress/research_fixes</code>).</li>
-<li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N13 (reasoned from <code>Widget.scala</code>, not run).</li>
+<li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N13.</li>
 </ul>
 <h3 id="811-fl_watch_widget_pointer--fl_release_widget_pointer-watch-a-stack-slot-cfltk-bug-high"><a class="anchor" href="#811-fl_watch_widget_pointer--fl_release_widget_pointer-watch-a-stack-slot-cfltk-bug-high">8.11 <code>Fl_watch_widget_pointer</code> / <code>Fl_release_widget_pointer</code> watch a stack slot (cfltk bug, HIGH)</a></h3>
 <ul>
@@ -679,7 +679,7 @@ against cfltk <code>fltk1.4</code> and <code>main</code>), <a href="fltk-docs.ht
 <li>cfltk&#x27;s <code>Fl_Preferences_from_path</code> uses the 3-argument path constructor ([CF]/src/cfl_prefs.cpp#L22-L26),
 which FLTK 1.4 deprecates as locale-dependent
 (<a href="https://www.fltk.org/doc-1.4/classFl__Preferences.html#a7e2ec1496b7eb3cc5b2b9e8f6584c979">Fl_Preferences</a>).
-Prefer the <code>*_L</code> roots (<code>Preferences(UserL, ...)</code>). Preferences are not thread-safe.
+Prefer the <code>*_L</code> roots (<code>Preferences(PrefsRoot.UserL, ...)</code>). Preferences are not thread-safe.
 Source: <a href="fltk-docs.html">research/fltk-docs.md</a> §3 d, N14.</li>
 </ul>
 <hr>
@@ -728,12 +728,14 @@ and <code>Fl_set_option</code>, [CF]/include/cfltk/cfl.h#L389-L391). <code>fltkt
 on the window&#x27;s handle and cfltk gets one static callback with no data, so its overlay
 destructor, which frees nothing ([CF]/src/cfl_window.cpp#L436-L441), has nothing to leak; fltk-rs
 leaked these closures until 1.5.24. <code>fltktest/overlay</code> (core and fp) uses it.</li>
+<li><strong>Fixed:</strong> <code>Fl::box_dx/dy/dw/dh</code> are <code>BoxType.dx/dy/dw/dh</code> (<code>EnumExtras.scala</code>).
+<code>fltkexamples/draggable_group</code> and <code>table_with_right_column_stretch_fit</code> use them.</li>
 <li>Event data (<code>Fl::e_text</code>, <code>e_keysym</code>, <code>e_state</code>, …) can be read but not set.
 <code>fltkexamples/howto_remap_numpad_keyboard_keys</code> writes FLTK&#x27;s static members through their
 mangled C++ symbol names.</li>
 <li><code>Fl_GIF_Image::animate</code> (load GIFs as animated) has no cfltk setter. <code>fltktest/help_dialog</code>
 sets it through its mangled symbol.</li>
-<li>No <code>Fl_Scheme_Choice</code> in cfltk. <code>fltktest/FlSchemeChoice.scala</code> rebuilds it from a <code>Choice</code>.</li>
+<li>No <code>Fl_Scheme_Choice</code> in cfltk. <code>examples/shared/src/main/scala/fltktest/FlSchemeChoice.scala</code> rebuilds it from a <code>Choice</code>.</li>
 <li>The mangled-symbol trick depends on FLTK&#x27;s C++ ABI and on those statics being exported from
 <code>libfltk.a</code>, so it is fine for examples but not for the core.</li>
 </ul></li>

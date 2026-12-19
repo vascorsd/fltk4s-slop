@@ -38,7 +38,8 @@ natural "no image", crashes. Suggest `img ? (Fl_Image *)*img : nullptr`, or a `v
 ### 4. `Fl_Surface_Device_pop_current` always returns NULL
 
 `src/cfl_surface.cpp:28-31`: the result of `pop_current()` is discarded:
-`LOCK(ret = Fl_Surface_Device::pop_current())`.
+`LOCK(Fl_Surface_Device::pop_current());` then `return ret;` with `ret` still `nullptr`. Suggest
+`LOCK(ret = Fl_Surface_Device::pop_current());`.
 
 ### 5. `Fl_SVG_File_Surface_new` doesn't check `fopen`
 
@@ -120,6 +121,23 @@ expectations.
 
 ---
 
+### 20. Shared images as tree icons or window shapes are deleted while still pooled
+
+`src/cfl_tree.cpp:410-414` (`Fl_Tree_set_usericon`), `:1059-1063` (`Fl_Tree_Item_set_usericon`) and
+`src/cfl_window.cpp:192-196` (`*_set_shape`) store `img->copy()` and `delete` the previous one. For an
+`Fl_Shared_Image`, `copy()` returns the pooled image itself (with its refcount raised), so the
+`delete` frees an image the pool still holds; setting the same shared image twice crashed here
+(FINDINGS 3.15). Suggest `old->release()` when the old image is an `Fl_Shared_Image`. Separately,
+`Fl_Tree_set_openicon` / `set_closeicon` (`:424-438`) store a copy and never free the previous one.
+
+### 21. `Fl_watch_widget_pointer` watches its own parameter
+
+`src/cfl.cpp:895-905`: `Fl::watch_widget_pointer(w)` takes `Fl_Widget *&` and later writes NULL
+through it, but `w` is the function's by-value parameter, so FLTK keeps the address of a stack slot
+that is gone when the function returns (FINDINGS 8.11). Suggest taking `Fl_Widget **`.
+
+---
+
 ## fltk-rs (https://github.com/fltk-rs/fltk-rs), against 1.5.24 `fbc13b49`
 
 ### A. `XbmImage::load` always fails
@@ -140,19 +158,22 @@ Inherited from cfltk #1 above.
 
 ### D. Pointer-keeping setters leak by design
 
-`Browser::set_column_widths`, `FileBrowser::set_filter`, and `SimpleTerminal` `text()` (whose
-result is not freed). These are probably known trade-offs, but worth documenting.
+`FileBrowser::set_filter` leaks one string per call (its comment says the C++ side deletes it; FLTK
+only stores it, `src/Fl_File_Browser.cxx:482-490`). Separately, `SimpleTerminal::text()` doesn't free
+cfltk's malloc'd result. (`Browser::set_column_widths` was fixed in 1.5.24, fltk-rs #1698.)
 
 ---
 
 ## FLTK (https://github.com/fltk/fltk)
 
-Nothing here is clearly a bug. Possible documentation improvements:
+Nothing here is a confirmed bug; the `fl_read_image` alpha item (FINDINGS 3.7) may be one. Possible
+documentation improvements:
 
 - `Fl::remove_timeout(cb, NULL)` removes *every* timeout with `cb`. This is documented, but language
   bindings regularly trip on it (pyFltk, MoonFLTK).
-- Calling `Fl::lock()` more than once on the main thread starves workers, because `Fl::wait` releases
-  the lock only once. Worth a sentence in the "Advanced: Multithreading" chapter.
+- An extra, *unbalanced* `Fl::lock()` on the main thread starves workers, because `Fl::wait` releases
+  the lock only once. The docs already require balanced calls (`advanced.dox`), so this is at most a
+  clarification.
 - `fl_read_image` with `alpha != 0` on macOS image surfaces returns the surface's own alpha (0)
   instead of the requested value. *This needs a minimal C++ reproduction before reporting*: it was only
   observed through cfltk.

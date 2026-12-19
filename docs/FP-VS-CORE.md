@@ -159,11 +159,11 @@ differences.
 
 The layer was written early, when core had little more than buttons and inputs. This audit checked it
 against the current core and the rules in [FINDINGS.md](FINDINGS.md). It is still a thin shell:
-every operation is `gui.exec` (an `evalOn` to the GUI thread) around core calls. Core was not
-changed.
+every operation is `gui.exec` (an `evalOn` to the GUI thread) around core calls. The audit itself
+didn't change core.
 
 Bugs fixed. Each has a regression test in
-[`examples/fp/src/main/scala/regress`](../examples/fp/src/main/scala/regress/EffectRegressions.scala),
+[`examples/fp/src/main/scala/regress/`](../examples/fp/src/main/scala/regress/),
 run by `examples/fp/smoke.sh`. The first three tests were also run against the old behaviour,
 restored temporarily, and they failed as expected: wrong events, a hang, a hang.
 
