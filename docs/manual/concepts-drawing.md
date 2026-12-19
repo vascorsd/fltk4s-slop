@@ -137,9 +137,9 @@ Each mouse event draws into `surf` with `surf.drawing { ... }` and then calls `w
 
 [`Draw.readImage(x, y, w, h, alpha)`](api:Draw.readImage) reads the current target: a window after
 `makeCurrent()`, an offscreen inside `drawing`, or an image surface inside `drawing`. It returns RGB
-bytes, or RGBA when `alpha` isn't 0. On macOS FLTK leaves alpha at 0 for RGBA reads, so the library
+bytes, or RGBA when `alpha` isn't 0. On macOS FLTK leaves alpha at 0 for RGBA reads, contrary to its documentation, so the library
 writes the requested alpha into every pixel
-([Findings 3.7](../FINDINGS.md#37-fl_read_image-leaves-alpha-at-0-on-macos-rgba-reads-fltk-behaviour-macos)).
+([Findings 3.7](../FINDINGS.md#37-fl_read_image-leaves-alpha-at-0-on-macos-rgba-reads-fltk-bug-macos)).
 
 [`Draw.captureWindow`](api:Draw.captureWindow) and
 [`Draw.captureWindowPart`](api:Draw.captureWindowPart) return an `RgbImage` of a shown window. They

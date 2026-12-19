@@ -109,6 +109,11 @@ fltk-rs's own `remove_modify_callback` can never remove anything
 ([Findings §6.2](../FINDINGS.md#62-rusts-remove_modify_callback-can-never-remove-anything-fltk-rs-bug)).
 Here the callback lives in a registry under an integer id, and `remove()` really removes it.
 
+Modify callbacks also run when the selection changes, with `inserted` and `deleted` both 0 and only
+`restyled` set. A "modified" flag should test `inserted != 0 || deleted != 0`, as FLTK's own editor
+tutorial does
+([Findings 6.5](../FINDINGS.md#65-modify-callbacks-also-fire-when-the-selection-changes-fltk-behaviour-med)).
+
 ## Colours: the style buffer
 
 To colour text, use a second buffer, the *style buffer*, with one byte per byte of text. `'A'` selects

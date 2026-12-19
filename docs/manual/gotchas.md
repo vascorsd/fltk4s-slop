@@ -50,20 +50,21 @@ Tests: `examples/stress`, `cfltk/cthreads`,
 
 ### Never take FLTK's lock again on the GUI thread
 
-`App.init` takes `Fl::lock()` once. The lock is recursive, but `Fl::wait` releases it only once
-before it sleeps. If the GUI thread takes the lock a second time, it still holds it while it sleeps,
-and every worker that wants the lock waits forever. If you use `fltk.sys` directly, call
+`App.init` takes `Fl::lock()` once. The lock is recursive, and a nested lock balanced by an unlock
+is harmless, but `Fl::wait` releases it only once before it sleeps. If the GUI thread takes the lock a
+second time and doesn't release it, it still holds it while it sleeps, and every worker that wants the
+lock waits forever. If you use `fltk.sys` directly, call
 `fl.Fl_lock()` only on worker threads.
 **Documented** (in [`App.init`](api:App.init) and [`Channel`](api:Channel)).
-[Findings 1.2](../FINDINGS.md#12-never-call-fllock-twice-on-the-gui-thread-fltk-behaviour-high).
+[Findings 1.2](../FINDINGS.md#12-never-leave-an-extra-unbalanced-fllock-on-the-gui-thread-fltk-behaviour-high).
 Test: `cfltk/cthreads`.
 
-### FLTK's awake ring drops messages past 1024
+### FLTK's awake ring drops messages past 1023
 
-`Fl::awake(cb, data)` fails once 1024 entries are pending, and the message is lost. `App.execute` and
+`Fl::awake(cb, data)` fails once 1023 entries are pending (the ring has 1024 slots, one always empty), and the message is lost. `App.execute` and
 `Channel` keep their own unbounded queues and send FLTK only one pending wake-up at a time, so
 nothing is lost. **Fixed in code.**
-[Findings 1.3](../FINDINGS.md#13-the-awake-ring-holds-1024-entries-extra-awakes-are-dropped-fltk-behaviour).
+[Findings 1.3](../FINDINGS.md#13-the-awake-ring-holds-1023-entries-extra-awakes-are-dropped-fltk-behaviour).
 Tests: [`regress/awake_burst`](../EXAMPLES.md#regress-awake-burst) (10k posts from 8 threads),
 [`upstreambugs/awake_ring_limit`](../EXAMPLES.md#upstreambugs-awake-ring-limit).
 
@@ -273,7 +274,9 @@ this can't happen through `fltk-core`. **Not exposed.**
 ### Setting an image copies it
 
 `widget.image = Some(img)`, `deimage` and a browser's `setIcon` give FLTK a copy. You still own the
-original: close it when you no longer need it. Changing it later doesn't change the widget.
+original: close it when you no longer need it. Changing it later doesn't change the widget. Except for
+a `SharedImage`: FLTK's `copy()` of it is the same pooled image with its reference count raised, so
+the widget shares it.
 **Documented** (in [`Image`](api:Image)).
 [Findings 3.1](../FINDINGS.md#31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design).
 Tests: [`regress/set_image_copies`](../EXAMPLES.md#regress-set-image-copies),
@@ -357,9 +360,10 @@ Outside of those FLTK may crash. **Documented** (in [`Draw`](api:Draw)). See
 
 ### Reading pixels back on macOS
 
-`fl_read_image` leaves alpha at 0 when it reads RGBA on macOS. [`Draw.readImage`](api:Draw.readImage)
+`fl_read_image` leaves alpha at 0 when it reads RGBA on macOS, although FLTK documents the alpha
+argument as the value to write (an FLTK bug). [`Draw.readImage`](api:Draw.readImage)
 sets every alpha byte to the value you asked for. **Fixed in code.**
-[Findings 3.7](../FINDINGS.md#37-fl_read_image-leaves-alpha-at-0-on-macos-rgba-reads-fltk-behaviour-macos).
+[Findings 3.7](../FINDINGS.md#37-fl_read_image-leaves-alpha-at-0-on-macos-rgba-reads-fltk-bug-macos).
 Tests: [`regress/offscreen_readback`](../EXAMPLES.md#regress-offscreen-readback),
 [`upstreambugs/read_image_alpha`](../EXAMPLES.md#upstreambugs-read-image-alpha).
 
@@ -445,7 +449,8 @@ and entries, but each call with new entries still leaks one table. Set the style
 ### Style buffers need one byte per text byte
 
 A style buffer needs one style byte for every byte of text, newlines and every byte of a multi-byte
-UTF-8 character included. **Documented.**
+UTF-8 character included. Only the style of a character's first byte is read, so the others can hold
+anything (FLTK's documentation suggests 0). **Documented.**
 [Findings 13](../FINDINGS.md#13-from-fltks-and-fltk-rss-own-documentation).
 
 ### Removing modify callbacks
@@ -566,17 +571,19 @@ These come from [fp and core side by side](../FP-VS-CORE.md#changes-to-fltk-effe
 ## Missing from cfltk
 
 cfltk 1.5.24 has no C function for these, so neither this library nor fltk-rs has them:
-`Fl_Browser::show_line`, unchecking one `Fl_Check_Browser` item, a menu item's shortcut getter,
-`Fl_Menu_::replace`, `Fl::add_fd`, `Fl_Counter::lstep`, part of `Fl_Flex`'s layout API, and
-`FL_WHEN_CLOSED`. [Findings 9](../FINDINGS.md#9-missing-from-cfltk-1524-no-c-function).
+`Fl_Browser::show(line)` (showing a hidden line again; `makeVisible` exists), unchecking one
+`Fl_Check_Browser` item, a menu item's shortcut getter, `Fl_Menu_::replace`, `Fl::add_fd`,
+`Fl_Counter::lstep`, `Fl_Flex`'s `fixed(w)` getter and `need_layout`, `FL_WHEN_CLOSED`,
+`Fl_Preferences::flush()` and `Fl_Sys_Menu_Bar::update()`. [Findings 9](../FINDINGS.md#9-missing-from-cfltk-1524-no-c-function).
 
-Some ports reach a few more FLTK features through raw calls or mangled C++ symbols (`Fl::option`, the
-overlay hook, setting event data, animated `Fl_GIF_Image`). Those tricks are fine for examples but
-not for the library.
+Some ports reach a few more FLTK features through raw calls or mangled C++ symbols. `Fl::option` and
+the overlay hook are in cfltk (`Fl_option`, `Fl_Overlay_Window_draw_overlay`) and only lack a typed
+wrapper in `fltk-core`, so the ports call `fltk.sys`. Setting event data and animated `Fl_GIF_Image`
+need mangled C++ symbols: fine for examples, not for the library.
 [Findings 12](../FINDINGS.md#12-seen-while-porting-fltks-own-test-and-examples-programs).
 
 ## Preferences
 
 [`Preferences.fromPath`](api:Preferences.fromPath) writes `dir/app.prefs` with no vendor folder.
-Group headers read back as `[./Name]`. There is no flush: the file is written only when the root is
-closed. [Findings 10](../FINDINGS.md#10-preferences).
+Group headers read back as `[./Name]`. The file is written only when the root is closed: FLTK has
+`Fl_Preferences::flush()`, but cfltk doesn't bind it. [Findings 10](../FINDINGS.md#10-preferences).

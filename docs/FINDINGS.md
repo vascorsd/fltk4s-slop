@@ -12,7 +12,7 @@ language, not only for this repo. Each entry gives:
 
 Pinned sources:
 - cfltk 1.5.24 = [`f14494e8`](https://github.com/MoAlyousef/cfltk/tree/f14494e87eb772bdb9eb6cc1881e949218f41f6e). This is identical to the copy vendored in the `fltk-sys` 1.5.24 crate.
-- FLTK 1.4.5 = [`a4b9c297`](https://github.com/fltk/fltk/tree/a4b9c2975a2d67435300e3f96a02c751dc458a04). cfltk builds it with `fltk.patch` applied, but that patch only touches `src/Fl_win32.cxx`, so the line links are exact.
+- FLTK 1.4.5 = [`a4b9c297`](https://github.com/fltk/fltk/tree/a4b9c2975a2d67435300e3f96a02c751dc458a04). Strictly, this is the head of `branch-1.4`, 9 commits after the `release-1.4.5` tag (`a9b11135`). Those commits add the fixes for FLTK #1546 (crash with a copied SVG image), #1569 (use-after-free in Cairo `clean_utf8`) and #1583 (`Fl_Terminal` redraw) (`git log release-1.4.5..a4b9c297`); fltk-rs 1.5.24 says the same: "Update FLTK to latest branch 1.4" ([CHANGELOG](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/CHANGELOG.md)). "FLTK 1.4.5" below means this commit. cfltk builds it with `fltk.patch` applied, but that patch only touches `src/Fl_win32.cxx`, so the line links are exact.
 - fltk-rs 1.5.24 = [`fbc13b49`](https://github.com/fltk-rs/fltk-rs/tree/fbc13b491ac5a4d2030cefde61d6659f714cedc4).
 
 Every entry was verified by reading those sources. Behaviour notes were also verified by running code
@@ -50,21 +50,22 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   3. The worker is stuck in C and never gets there, so the process deadlocks.
   - This happens with Scala Native's GC, and with any runtime whose GC waits for threads in native code to check in.
 - **Here:** `Fl_lock`, `Fl_mutex_lock`, `Fl_wait` and every modal dialog call are declared `@blocking` in `fltk-sys`. That marks the thread as "in native code", and the GC does not wait for it.
+  - The same goes for any call from Scala that can start a nested event loop: menu popups, `*_handle_event` and `Fl_handle` (`FL_PUSH` on a menu runs its pulldown), and the text-file loaders (FLTK's transcoding alert). Scala Native switches the GC state only around `@blocking` calls; a call back from C into Scala enters the managed state and restores the previous one on return (`externalThreads.c` in Scala Native 0.5.13), so loops FLTK starts from inside the `@blocking` `Fl_wait` are fine (`regress/gc_during_nested_loop`, section 11).
 - **Test:** `examples/stress` (GC under worker load), `cfltk/cthreads`, `regress/channel_many_threads`.
 - **Upstream:** not a cfltk bug. Worth documenting for Go/Java/.NET/Julia-style bindings.
 
-### 1.2 Never call `Fl::lock()` twice on the GUI thread (FLTK behaviour, HIGH)
+### 1.2 Never leave an extra, unbalanced `Fl::lock()` on the GUI thread (FLTK behaviour, HIGH)
 
-- **Where:** the FLTK lock is recursive. `Fl::wait` releases it **once** before sleeping ([FL]/src/Fl_cocoa.mm#L839 `fl_unlock_function()`).
-- **Effect:** the GUI thread already holds the lock from `App.init` and calls `Fl_lock()` again, for example in a "safe" wrapper. While the GUI sleeps in `Fl::wait`, the lock count is still 1, so workers starve. The symptom is a hang that looks like a deadlock in worker code.
+- **Where:** the FLTK lock is a recursive pthread mutex ([FL]/src/drivers/Posix/Fl_Posix_System_Driver.cxx#L350-L367, #L399-L433). `Fl::wait` releases it **once** before sleeping ([FL]/src/Fl_cocoa.mm#L839 `fl_unlock_function()`). Nested locks are fine as long as each `lock()` is balanced by an `unlock()`: FLTK's manual calls recursive locking "benign" ([advanced.html#advanced_multithreading_lock](https://www.fltk.org/doc-1.4/advanced.html#advanced_multithreading_lock), [FL]/documentation/src/advanced.dox#L70), and cfltk's `LOCK(x)` itself takes and releases the lock around almost every call ([CF]/src/cfl_lock.cpp#L6-L14). The main thread's first `lock()` is the only one meant to stay unbalanced.
+- **Effect:** the GUI thread already holds the lock from `App.init` and calls `Fl_lock()` again without a matching `Fl_unlock()`, for example in a "safe" wrapper. While the GUI sleeps in `Fl::wait`, the lock count is still 1, so workers starve. The symptom is a hang that looks like a deadlock in worker code. (This mechanism is reasoned from the source; the hang below is what was seen.)
 - **Here:** `App.init` takes the lock exactly once. Raw-layer code must not take it on the GUI thread. The smoke driver uses raw `Fl_add_timeout` for this reason. Documented in the README ("GUI rules").
 - **Test:** `cfltk/cthreads` hung under the first smoke driver until this was fixed.
-- **Upstream:** FLTK documents `Fl::lock()` as "call once", but the effect of calling it twice is not obvious.
+- **Upstream:** not an FLTK bug: the documentation already requires balanced calls. Sources: [research/fltk-docs.md](research/fltk-docs.md) §3 a, [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1.
 
-### 1.3 The awake ring holds 1024 entries; extra awakes are dropped (FLTK behaviour)
-- **Still present:** `upstreambugs/awake_ring_limit`.
+### 1.3 The awake ring holds 1023 entries; extra awakes are dropped (FLTK behaviour)
+- **Still present:** `upstreambugs/awake_ring_limit` (it asserts `accepted <= 1024`, which still holds).
 
-- **Where:** [FL]/src/Fl_lock.cxx#L67 `AWAKE_RING_SIZE = 1024`.
+- **Where:** [FL]/src/Fl_lock.cxx#L67 `AWAKE_RING_SIZE = 1024`, but the ring counts as full when `next_head == tail`, so one slot always stays empty: 1023 usable entries ([FL]/src/Fl_lock.cxx#L84-L91). FLTK's manual says "over a thousand" ([fl_multithread](https://www.fltk.org/doc-1.4/group__fl__multithread.html#ga22a404bcaf6641369e0725627d881556)).
 - **Effect:** when the ring is full, `Fl::awake(cb, data)` returns -1 and the item is lost, so the payload leaks unless the caller frees it.
 - **Here:** `App.execute` keeps its own queue and coalesces wakeups with a CAS flag: at most one `Fl_awake` is pending at a time. This is the Lightfast pattern.
 - **Test:** `regress/awake_burst` (10k posts from 8 threads), `regress/channel_many_threads`.
@@ -89,6 +90,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Effect:** a binding that converts event numbers to a closed enum crashes, as zfltk did and added a `FILLER` member for. Unknown key codes crashed fltkhs the same way.
 - **Here:** all generated enums are opaque `Int`s with named constants, so any value is accepted.
 - **Test:** `regress/resize_event28`.
+- **Upgrade hazard:** FLTK 1.5 (master, unreleased) gives 28 to `FL_BEFORE_TOOLTIP` (29 `FL_BEFORE_MENU`, 30/31 `FL_APP_ACTIVATE`/`DEACTIVATE`; [FLTK master Enumerations.H#L336-L348](https://github.com/fltk/fltk/blob/7d9080aeda63e012de7be7b108f5223d29a26cc5/FL/Enumerations.H#L336-L348)), while cfltk2 still sends its synthetic resize as 28 ([cfltk main cfl_widget.hpp#L61](https://github.com/MoAlyousef/cfltk/blob/3dedc8fd0150b0b85e70b985ad1de2437195ede4/include/cfltk2/cfl_widget.hpp#L61)). After moving to cfltk2/FLTK 1.5, a handler can't tell the two apart. No cfltk or fltk-rs report found ([research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1, §3).
 
 ### 1.7 `fl_show_colormap` keeps looping after its window is hidden (FLTK behaviour)
 
@@ -142,6 +144,19 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   and Cocoa frees some things only when the loop runs. A memory test has to let the loop run
   between steps (the regression test queues each step from a timer), or it measures that backlog.
 
+### 1.12 `App.runUntilQuit` ignores Cmd-Q (binding gap, MED, open)
+
+- **Where:** on macOS, Quit sends `FL_CLOSE` to each window and, if all closed, sets
+  `Fl::program_should_quit(1)` ([FL]/src/Fl_cocoa.mm#L1611-L1627). FLTK's recommended loop is
+  `while (!Fl::program_should_quit()) Fl::wait(1e20);`
+  ([Fl](https://www.fltk.org/doc-1.4/classFl.html#a7a3b1236b41800d24267288c564b187a)).
+- **Effect:** `App.runUntilQuit` (`loop` in [`App.scala`](../modules/fltk-core/src/main/scala/fltk/App.scala))
+  never checks that flag, so a program using it keeps running with no windows after Cmd-Q.
+  `App.run` (until no window is left) is not affected.
+- **Here:** not fixed. Fix: also stop when `Fl_should_program_quit()` is nonzero
+  (`AppExtras.shouldProgramQuit` already wraps it). No test yet.
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N5 (read in the source, not run).
+
 ## 2. Strings and pointers
 
 ### 2.1 Constructors and label setters keep the caller's pointer (cfltk/FLTK behaviour, HIGH)
@@ -156,7 +171,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Still present:** `upstreambugs/pointers_kept`.
 
 - **Where:** [CF]/src/cfl_browser.cpp#L124 `self->column_widths(arr)`; [CF]/src/cfl_browser.cpp#L221; [CF]/src/cfl_dialog.cpp#L277; [CF]/src/cfl_draw.cpp#L785.
-- **Effect:** the caller's array or string must outlive the widget. fltk-rs leaks deliberately (`Box::leak`) to get that.
+- **Effect:** the caller's array or string must outlive the widget. fltk-rs 1.5.24 frees the previous `set_column_widths` array when it is replaced, but not when the widget is deleted ([fltk-rs browser.rs#L247-L272](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/macros/browser.rs#L247-L272), [fltk-rs#1698](https://github.com/fltk-rs/fltk-rs/issues/1698)). Its `FileBrowser::set_filter` still leaks one string per call; its comment says "This is deleted on the C++ side", but FLTK only stores the pointer ([FL]/src/Fl_File_Browser.cxx#L482-L490). Sources: [research/moalyousef-ecosystem.md](research/moalyousef-ecosystem.md) C5, [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §2 draft D.
 - **Here:** the memory is owned by a per-widget registry entry and freed in the widget's deletion callback.
 
 ### 2.3 Text getters return `malloc`'d strings that the caller must free (cfltk API contract)
@@ -198,6 +213,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 - **Where:** [CF]/src/cfl_browser.cpp#L75-L81 (`icon->copy()`). Widget `set_image` works the same way.
 - **Effect:** the caller still owns the original and must free it. Changing the original afterwards doesn't affect the widget.
+- **Except `Fl_Shared_Image`:** its `copy()` is `copy(w(), h())` ([FL]/FL/Fl_Image.H#L266), which for a shared image is `get(name, W, H)`: it returns *the same pooled object* with its reference count raised ([FL]/src/Fl_Shared_Image.cxx#L374-L379, #L579-L586; [manual](https://www.fltk.org/doc-1.4/classFl__Shared__Image.html#a6455f59e6900f0787ead588af121e18f)). The widget later calls `release()` ([FL]/src/Fl_Widget.cxx#L315-L317). Reference counting keeps the widget safe, but it is not a copy: a change to the shared image shows in every widget that uses it. Where cfltk frees such a "copy" with `delete` instead, it breaks (3.15). Source: [research/fltk-docs.md](research/fltk-docs.md) §3 c.
 - **Test:** `regress/set_image_copies`, `regress/image_replace_loop` (an image replaced every frame keeps memory flat).
 
 ### 3.2 `copy()` of a scaled image resamples to the drawing size (FLTK behaviour)
@@ -212,6 +228,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Effect:** fltk-rs `XbmImage::load` checks `fail() < 0` ([fltk-rs image.rs#L720](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/image.rs#L720)), so it **always** returns an error for valid XBM files.
 - **Here:** bitmap and tiled loaders check `w > 0 && h > 0` instead of `fail()` (`ImageTypes.scala`).
 - **Test:** `regress/image_loaders`.
+- **Upstream:** fixed for bitmaps on FLTK master only (1.5, unreleased): [ad537edd](https://github.com/fltk/fltk/commit/ad537eddce76482de084fb6202c38649afe0b1fa) "Fix Fl_Image::fail() that reported always failure for Fl_Bitmap's"; `fail()` now fails only when `d_ <= 0 && count_ == 0`. Not backported to `branch-1.4`. `Fl_Tiled_Image` still has `count_ == 0` on master, so tiled images would still fail (an inference from the code, not tested). After an upgrade to 1.5, `upstreambugs/depth_zero_images_fail` will fail for XBM. Source: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1.
 
 ### 3.4 `Fl_Tiled_Image_new` copies the image and the copy leaks (cfltk bug)
 
@@ -228,8 +245,14 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Where:** [CF]/src/cfl_draw.cpp#L623-L629. It returns `tmp->data()` of an `Fl_RGB_Image` that is never freed. The data is an array of row pointers (`const char* const*`), not the pixels the caller expects.
 - **Here:** not exposed. Use `ImageSurface` readback.
 
-### 3.7 `fl_read_image` leaves alpha at 0 on macOS RGBA reads (FLTK behaviour, macOS)
+### 3.7 `fl_read_image` leaves alpha at 0 on macOS RGBA reads (FLTK bug, macOS)
 - **Still present:** `upstreambugs/read_image_alpha`.
+
+- **Where:** FLTK documents `fl_read_image`'s alpha argument as the value written to the alpha
+  channel ([drawing.html#drawing_direct_image_reading](https://www.fltk.org/doc-1.4/drawing.html#drawing_direct_image_reading)),
+  so zero alpha on macOS deviates from the documented behaviour. The macOS driver source was not
+  re-checked for this ([research/fltk-docs.md](research/fltk-docs.md) §3 g). Not reported upstream;
+  a report would need a C++ reproduction.
 
 - **Here:** `Draw.readImage(..., alpha)` overwrites every alpha byte with the requested value.
 - **Test:** `regress/offscreen_readback`.
@@ -257,6 +280,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Effect:** passing a PNG/SVG/XPM image is undefined behaviour.
 - **Others:** fltkhs had icon freezes on Windows (deech/fltkhs#152).
 - **Here:** non-RGB images are converted with `toRgb` first. No getter is exposed.
+- **Same cast elsewhere:** `set_cursor_image` ([CF]/src/cfl_window.cpp#L212-L216) and `set_icons`, which also takes no lock ([CF]/src/cfl_window.cpp#L271-L273) ([research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1). `Window.setCursorImage` passed the image unconverted; it now converts like `setIcon` (FLTK copies the pixels, [FL]/src/Fl_cocoa.mm#L4080-L4100). With an XPM image the process died with SIGILL before the fix (`regress/research_findings`). `set_icons` isn't wrapped.
 
 ### 3.13 Animated GIF canvas lifetime (binding pitfall)
 
@@ -268,6 +292,34 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Effect:** a borrowed buffer must outlive the image. In a GC'd language that means pinned or native memory, never a managed array.
 - **Here:** `RgbImage.apply` copies. `fromBuffer` borrows a native `PixelBuffer`, and closing the buffer closes every image attached to it.
 - **Test:** `regress/rgb_data_lifetime`.
+
+### 3.15 Tree icons and window shapes are freed with `delete`, which breaks shared images; tree open/close icons leak (cfltk bug, HIGH)
+
+- **Where:** `Fl_Tree_set_usericon` ([CF]/src/cfl_tree.cpp#L410-L414), `Fl_Tree_Item_set_usericon`
+  ([CF]/src/cfl_tree.cpp#L1059-L1063) and the window `set_shape` macro ([CF]/src/cfl_window.cpp#L192-L196)
+  store `img->copy()` and later `delete` the old one. For an `Fl_Shared_Image`, `copy()` is the pooled
+  object itself (3.1), and `~Fl_Shared_Image` doesn't take it out of the pool
+  ([FL]/src/Fl_Shared_Image.cxx#L209-L212; compare `release()` at #L220-L242). Replacing the icon frees
+  an image the pool and other widgets still use: a use-after-free.
+  `Fl_Tree_set_openicon` / `set_closeicon` ([CF]/src/cfl_tree.cpp#L424-L438) store a copy and never
+  free the previous one: a leak per call.
+- **Doc:** tree item icons: "No internal copy is made, caller must manage"
+  ([Fl_Tree_Item](https://www.fltk.org/doc-1.4/classFl__Tree__Item.html#a36253e554fa4bd6132851b63bd9be99d)).
+- **Here:** not guarded yet. `Tree.setUserIcon` / `setOpenIcon` / `setCloseIcon`, `TreeItem.setUserIcon`
+  and `Window.shape_=` pass any image. Fix: convert a `SharedImage` to an RGB image first, or reject it.
+  No test yet.
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N2 (read in the source, not run).
+
+### 3.16 BMP and GIF loaders overflow on crafted files (FLTK bug, fixed on master only, HIGH)
+
+- **Where:** BMP stack and heap overflow: FLTK [#1632](https://github.com/fltk/fltk/issues/1632)
+  (3a049d82) and [#1647](https://github.com/fltk/fltk/issues/1647) (a28e3927). GIF out-of-bounds write
+  when there is no colour table and the LZW code size is outside [2, 8]:
+  [bdf615d7](https://github.com/fltk/fltk/commit/bdf615d7); the diff of `src/Fl_GIF_Image.cxx` shows our
+  pin lacks the check. All on FLTK master only, not on `branch-1.4`.
+- **Effect:** loading an untrusted BMP or GIF can corrupt memory.
+- **Here:** nothing guards it. Don't load untrusted BMP or GIF files with FLTK 1.4.5.
+- **Source:** [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §4.
 
 ---
 
@@ -293,6 +345,31 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 - FLTK 1.4 box types (`FL_OXY_*`, `FL_ROUNDED_FRAME` variants, …) are reachable only by number.
 - **Here:** enum values are generated from FLTK's `Enumerations.H` through clang and checked against it.
+
+### 4.5 Measuring text before any font is set crashes on macOS (FLTK bug, fixed on master, HIGH)
+
+- **Where:** FLTK 1.4.5's Quartz driver measures through a font descriptor that is created when a
+  font is first set (`src/drivers/Quartz/Fl_Quartz_Graphics_Driver_font.cxx`). Measuring before that,
+  as layout code does at startup, dereferences NULL. FLTK fixed it after 1.4.5 (master `d2552f83`).
+- **Effect:** `Draw.width("hello, world")` before any window was drawn: SIGSEGV, `si_addr=0x0`.
+- **Here:** `Draw`'s measuring functions (`width`, `width2`, `charWidth`, `textExtents`, `measure`,
+  `height`, `descent`) set the current font once before the first measurement.
+- **Test:** `regress/measure_before_font` (crashed before the fix).
+- **Source:** found by [research/fltk-upstream-status.md](research/fltk-upstream-status.md).
+
+### 4.6 Drawing state must be balanced before returning to FLTK, also when a hook throws (FLTK rule, binding pitfall)
+
+- **Where:** the clip stack ([drawing.html#drawing_clipping](https://www.fltk.org/doc-1.4/drawing.html#drawing_clipping)),
+  the matrix stack (at most 32 levels) and `Fl_Surface_Device::push_current` (at most 16,
+  [Fl_Surface_Device](https://www.fltk.org/doc-1.4/classFl__Surface__Device.html#a7d900af6e878df0a392bd2b4dbfa1172))
+  must be balanced when a draw returns. The current font is not kept between draws
+  ([drawing.html#drawing_fonts](https://www.fltk.org/doc-1.4/drawing.html#drawing_fonts)).
+- **Effect:** a draw hook that throws between a push and its pop leaves the stack unbalanced for
+  every later draw.
+- **Here:** 8.5 catches exceptions in hooks but doesn't restore these stacks. `Draw.clipped` and
+  `Surface.drawing` use `try`/`finally` and are fine; raw `pushClip`/`popClip` pairs are not.
+  Documentation only; no test.
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N11 (manual only).
 
 ---
 
@@ -322,6 +399,30 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 - **Test:** `regress/empty_menu_popup` checks that it returns null and doesn't crash.
 
+### 5.5 Don't change a menu from its own callback (FLTK rule, MED-HIGH)
+
+- **Where:** the doc comments of `Fl_Menu_::add`, `insert`, `clear` and `clear_submenu`
+  ([FL]/src/Fl_Menu_add.cxx#L236, #L440; [FL]/src/Fl_Menu_.cxx#L560;
+  [Fl_Menu_](https://www.fltk.org/doc-1.4/classFl__Menu__.html#a67b693829c184e98bb9b9cd0eb165a84)).
+  `picked()` stores `value_ = v` and uses it after the callback returns ([FL]/src/Fl_Menu_.cxx#L385-L410).
+- **Effect:** a reallocation inside the callback leaves `value()`/`mvalue()` and the popup's result
+  dangling.
+- **Here:** not guarded. `regress/MenuPitfalls.scala` rebuilds menus outside callbacks only. Defer a
+  rebuild with `App.execute` or a 0 s timeout.
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N4 (doc text in the source).
+
+### 5.6 The macOS system menu bar needs `update()` after item setters (FLTK behaviour, MED)
+
+- **Where:** [FL]/FL/Fl_Sys_Menu_Bar.H#L55. Changes through `Fl_Menu_Item` setters (`activate`, `set`,
+  `label`) don't reach the native menu; the driver refreshes only in its own mutators (`add`, `insert`,
+  `remove`, `replace`, `mode`, `shortcut`, `setonly`, `clear_submenu`:
+  [FL]/src/Fl_MacOS_Sys_Menu_Bar.mm#L470-L530).
+- **Effect:** a `SysMenuBar` item changed through its `MenuItem` keeps its old state on screen.
+- **Here:** cfltk has no `update` binding (section 9), and the 5.1 workaround sets item flags
+  directly, so those changes don't show in a `SysMenuBar`. `mode()` would call `update()`, but cfltk's
+  `set_mode` is broken (5.1). No tested workaround yet.
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N8 (read in the source, not run).
+
 ---
 
 ## 6. Text widgets
@@ -345,6 +446,25 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 ### 6.4 `undo` on a fresh editor
 
 - **Test:** `regress/undo_fresh_editor`.
+
+### 6.5 Modify callbacks also fire when the selection changes (FLTK behaviour, MED)
+
+- **Where:** selecting text calls the modify callbacks with `inserted = deleted = 0` and
+  `restyled > 0` ([FL]/src/Fl_Text_Buffer.cxx#L1678-L1704). FLTK's editor tutorial tests for this
+  ([editor.html#editor_text_widget](https://www.fltk.org/doc-1.4/editor.html#editor_text_widget)).
+- **Effect:** a "modified" flag set in every modify callback turns on when the user only selects.
+  Test `inserted != 0 || deleted != 0`. The buffer must not be changed from a modify callback
+  ([Fl_Text_Display](https://www.fltk.org/doc-1.4/classFl__Text__Display.html#a517a780e90c5e8bdfd63590dd42feaee)).
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N7.
+
+### 6.6 `Fl_Text_Buffer::copy()` uses `memcpy` on overlapping memory (FLTK bug, fixed on master only)
+
+- **Where:** fixed on FLTK master only: [bfd24d0b](https://github.com/fltk/fltk/commit/bfd24d0b)
+  (from [#1624](https://github.com/fltk/fltk/issues/1624)); our pin still has it.
+- **Effect:** copying part of a buffer into the same buffer is undefined behaviour.
+- **Here:** `TextBuffer.copyFrom(source, …)` with `source` the buffer itself reaches it; `copy()` (into
+  a new buffer) doesn't. Not guarded, not tested.
+- **Source:** [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §4.
 
 ---
 
@@ -415,27 +535,81 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 ### 8.7 `delete()` inside a callback is deferred, so shared resources can't be released right away (binding pitfall)
 
-- **Where:** inside any callback (including timers), deleting a widget goes through `Fl::delete_widget`, which deletes it when the event loop next runs (fltk-rs does the same; deleting immediately would free the widget whose callback is running).
+- **Where:** inside any callback (including timers), deleting a widget goes through `Fl::delete_widget`, which deletes it when the event loop next runs. Deleting immediately would free the widget whose callback is running. This is this library's own choice: fltk-rs does **not** defer. Its `WidgetBase::delete` calls cfltk's `X_delete`, a plain `delete` ([fltk-rs widget.rs#L861-L868](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/macros/widget.rs#L861-L868), [CF]/include/cfltk/cfl_macros.h#L250-L252), and `app::delete_widget` just calls it ([fltk-rs app/widget.rs#L143-L146](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/app/widget.rs#L143-L146)); fltk-rs never uses `Fl::delete_widget` ([research/moalyousef-ecosystem.md](research/moalyousef-ecosystem.md) C1). `Group.clear()` inside a callback is deferred the same way (section 11).
+- **FLTK's manual** contradicts itself: "You cannot delete a widget inside a callback" ([common.html#common_callbacks](https://www.fltk.org/doc-1.4/common.html#common_callbacks)) versus "It is legal to delete the widget in the callback" with an `Fl_Widget_Tracker` ([Fl_Widget](https://www.fltk.org/doc-1.4/classFl__Widget.html#a6eb54e06a2655a2d459d2383b3df1115)). Both are consistent with deferring: `do_callback` checks a tracker after the callback, so plain C++ survives deleting the *calling* widget, but other widgets on the call stack are not protected, and cfltk's `Widget_Derived::handle` reads the widget after FLTK's `handle` returns ([research/fltk-docs.md](research/fltk-docs.md) §3 f).
 - **Effect:** code that deletes a window with a text editor in it and then closes the editor's buffer fails: the editor still exists and still uses the buffer. Without the check in `TextBuffer.close`, that would be a use-after-free.
 - **Here:** `TextBuffer.close` throws while any display uses it. Detach first (`editor.setBuffer(None)`), then delete, then close.
 - **Test:** found by `examples/soak` on its first run.
 
+### 8.8 `show()` resets the current group (FLTK behaviour, MED)
+
+- **Where:** on macOS, making the window calls `Fl_Group::current(0)` ([FL]/src/Fl_cocoa.mm#L3088); the
+  `Fl_Window(w, h)` constructor does too ([FL]/src/Fl_Window.cxx#L81-L82;
+  [Fl_Window](https://www.fltk.org/doc-1.4/classFl__Window.html#aa773a3f4d474e4f91d62064c1c829c1b)).
+- **Effect:** calling `show()` (or a modal dialog) inside `group.within { ... }` makes the widgets
+  created afterwards parentless, and `end()` then sets the current group to the group's parent.
+- **Here:** not guarded, no regression test yet.
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N6 (read in the source, not run).
+
+### 8.9 Moving or resizing children by hand needs `init_sizes()` (FLTK behaviour, MED)
+
+- **Where:** a group caches its children's positions on its first resize ([FL]/src/Fl_Group.cxx#L692-L770;
+  [Fl_Group](https://www.fltk.org/doc-1.4/classFl__Group.html#ad6b50dddf8f0914dc6a7b89ab3663930)).
+- **Effect:** after a child is moved or resized by code, the next window resize puts it back.
+- **Here:** call `Group.initSizes()` after moving children.
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N9.
+
+### 8.10 Deleting a parent and then its child in the same callback (binding pitfall, MED)
+
+- **Where:** FLTK says to delete only the top group
+  ([fl_del_widget](https://www.fltk.org/doc-1.4/group__fl__del__widget.html#ga609413ac47ba433d1e7da8678a27164f)).
+- **Effect here:** `Widget.delete()` first removes the widget from its parent. When the parent's
+  deferred deletion is pending, the parent's handle is already dead, so `remove` throws
+  `WidgetDeletedException`. Safe, but the message is confusing.
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N13 (reasoned from `Widget.scala`, not run).
+
+### 8.11 `Fl_watch_widget_pointer` / `Fl_release_widget_pointer` watch a stack slot (cfltk bug, HIGH)
+
+- **Where:** [CF]/src/cfl.cpp#L895-L905 passes its by-value parameter `w` to
+  `Fl::watch_widget_pointer(Fl_Widget *&w)` ([FL]/FL/Fl.H#L1388-L1389), and FLTK stores the address of
+  that parameter ([FL]/src/Fl.cxx#L1925-L1936). FLTK requires the address of a long-lived pointer
+  ([Fl](https://www.fltk.org/doc-1.4/classFl.html)).
+- **Effect:** when the widget dies, `clear_widget_pointer` writes NULL through a dead stack address
+  ([FL]/src/Fl.cxx#L1996-L2004), and `release` can never match.
+- **Others:** the same class of bug as fltkhs ([other-bindings B7](research/other-bindings.md)).
+- **Here:** exposed raw in `fltk-sys` (`fl.scala`); never call them. The core uses
+  `Fl_Widget_Tracker_new` instead (8.1).
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N1 (read in the source, not run).
+
 ## 9. Missing from cfltk 1.5.24 (no C function)
 
-- `Fl_Browser::show_line` (no `make_visible` equivalent besides `topline`).
-- Unchecking a single `Fl_Check_Browser` item.
-- A menu item shortcut getter.
-- `Fl_Menu_::replace`.
-- `Fl::add_fd`.
-- `Fl_Counter::lstep`.
-- `Fl_Flex` layout (`fixed`, margins) is only partly exposed.
-- `FL_WHEN_CLOSED`.
+- `Fl_Browser::show(int line)`, which shows a hidden line again ([FL]/FL/Fl_Browser.H#L189); cfltk has only `hide_line` ([CF]/include/cfltk/cfl_browser.h#L55). (`make_visible`, which scrolls a line into view, *is* in cfltk, [CF]/include/cfltk/cfl_browser.h#L41, and `Browser.makeVisible` uses it; an earlier version of this list said otherwise.)
+- Unchecking a single `Fl_Check_Browser` item (FLTK's `checked(int item, int b)`, [FL]/FL/Fl_Check_Browser.H#L98; cfltk has only `set_checked(item)`).
+- A menu item shortcut getter (`Fl_Menu_Item::shortcut()`, [FL]/FL/Fl_Menu_Item.H#L370).
+- `Fl_Menu_::replace` ([FL]/FL/Fl_Menu_.H#L152).
+- `Fl::add_fd` ([FL]/FL/Fl.H#L497).
+- `Fl_Counter::lstep` ([FL]/FL/Fl_Counter.H#L73).
+- `Fl_Flex`: only the `fixed(w)` getter and `need_layout` ([FL]/FL/Fl_Flex.H#L162-L191). `set_size` (FLTK's `fixed`), `margin`, `margins` and `pad` are there ([CF]/include/cfltk/cfl_group.h#L104-L118) and wrapped (`Groups.scala`).
+- `FL_WHEN_CLOSED` (= 16, [FL]/FL/Enumerations.H#L444).
+- `Fl_Preferences::flush()` ([FL]/FL/Fl_Preferences.H#L270), so the file is written only when the root is deleted (section 10).
+- `Fl_Sys_Menu_Bar::update()` ([FL]/FL/Fl_Sys_Menu_Bar.H#L55; see 5.6).
+- `Fl::remove_next_timeout` ([Fl](https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0)).
+- A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
+
+Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1 (rechecked each entry
+against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.md) §3 d, N3, N8, N17.
 
 ## 10. Preferences
 
 - `fromPath` writes `dir/app.prefs` with no vendor folder.
 - Group headers read back as `[./Name]`.
-- There is no flush: the file is written only when the root is deleted.
+- The file is written only when the root is deleted. FLTK has `Fl_Preferences::flush()`
+  ([FL]/FL/Fl_Preferences.H#L270), but cfltk doesn't bind it (section 9).
+- cfltk's `Fl_Preferences_from_path` uses the 3-argument path constructor ([CF]/src/cfl_prefs.cpp#L22-L26),
+  which FLTK 1.4 deprecates as locale-dependent
+  ([Fl_Preferences](https://www.fltk.org/doc-1.4/classFl__Preferences.html#a7e2ec1496b7eb3cc5b2b9e8f6584c979)).
+  Prefer the `*_L` roots (`Preferences(UserL, ...)`). Preferences are not thread-safe.
+  Source: [research/fltk-docs.md](research/fltk-docs.md) §3 d, N14.
 
 ---
 
@@ -457,6 +631,13 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 | `fltk-effect` `child` created widgets parentless and then added them. FLTK hides a window created without a parent, so subwindows weren't shown and took the focus. | Create inside the group (`regress/effect_child_window`). Found by an fp-vs-core screenshot. |
 | `fltk-effect` `child` put a macOS `SysMenuBar` back into its group after FLTK took it out, so it used 30 px of the window. | Leave it out (`regress/effect_sys_menu_bar`). Found by an fp-vs-core screenshot. |
 | Tasks queued with `App.execute` ran outside FLTK's autorelease pool on macOS, leaking about 0.5 MB per window shown and deleted from a task (1.11). | `App.drain` runs each task in its own pool (`regress/window_show_delete_in_task`). Found by the fp soak test. |
+| Handles compared C++ addresses in `equals`: a deleted widget's (or closed buffer's, removed tree item's) handle was `==` to a new object malloc placed at the same address. | Widget handles are canonical, so `==` is identity; tree items, menu items and buffers are equal only while both are valid (`regress/handle_address_reuse`, which failed before). Found by [research/gc-cpp-interop.md](research/gc-cpp-interop.md). |
+| `Group.clear()` inside a child's callback deleted the child at once; cfltk's `Widget_Derived::handle` reads the widget after FLTK's `handle` returns (`cfl_widget.hpp`): use after free. | Inside callbacks `clear()` defers like `delete()` (`regress/research_findings`, which failed before: 3 C++ objects deleted inside the callback). Found by [research/moalyousef-ecosystem.md](research/moalyousef-ecosystem.md). |
+| `Tabs.value = tab` threw when `tab` was already selected: FLTK returns 0 for "no change" (`Fl_Tabs::value`). | Check membership with `find` (`regress/research_findings`). Same source. |
+| Native calls that can run a nested event loop weren't all `@blocking`: `TextBuffer.loadFile/insertFile/appendFile` (a non-UTF-8 file shows FLTK's modal transcoding alert) and `handleEvent`/`Fl::handle` (`FL_PUSH` on a menu runs its pulldown). Garbage collections started by other threads waited until the loop ended (1.1). | bindgen marks `*_handle_event`, `Fl_handle`, `Fl_handle_` and the three file loaders `@blocking` (`regress/gc_during_nested_loop`: 2 collections in 0.45 s of alert before, about 1,000 after). Found by [research/gc-cpp-interop.md](research/gc-cpp-interop.md) and [research/fltk-docs.md](research/fltk-docs.md). |
+| `App`'s drain check, called by FLTK in nested loops, was the one C callback without `Callbacks.guard`: a fatal error from a task could unwind through FLTK's C++ frames. | `Callbacks.noUnwind`. Found by the same research (code reading; no test can trigger a fatal error safely). |
+| A nested event loop (a modal dialog, `gui.modal`) ended by an `App.execute` task could sleep until the next unrelated event: FLTK runs its checks (where tasks drain in nested loops) and then sleeps (`Fl_Darwin_System_Driver::wait`, Fl_cocoa.mm), so the loop looked at its condition again only after something else woke it. The fp `fltktest/message` hung on its last dialog 1 to 4 runs in 5. | The drain check calls `Fl_awake()` when it ran a task. `regress/nested_loop_ended_by_task`: every round took 2.8 s (until a rescue timer) without the fix; fp `fltktest/message` 10/10 with it. |
+| `Window.setCursorImage` passed any image to cfltk, which casts it to `Fl_RGB_Image*` (3.12). | Converts with `toRgb` first. `regress/research_findings` died with SIGILL without it. |
 
 ## 12. Seen while porting FLTK's own `test/` and `examples/` programs
 
@@ -467,8 +648,15 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   shows it.
 - **Gaps in `fltk-core` that the ports work around with raw calls.** Each is a candidate for a
   typed wrapper:
-  - No `Fl::option` wrapper (`fltktest/navigation` calls `Fl_option`).
+  - No `Fl::option` wrapper (`fltktest/navigation` calls `Fl_option`). A gap in `fltk-core` only:
+    cfltk has `Fl_option` and `Fl_set_option` ([CF]/include/cfltk/cfl.h#L389-L391).
   - No overlay hook on `OverlayWindow` (`fltktest/overlay` installs cfltk's `draw_overlay` callback).
+    Also a gap in `fltk-core` only: cfltk has `Fl_Overlay_Window_draw_overlay` and
+    `overlay_draw_data` ([CF]/include/cfltk/cfl_window.h#L109-L113). When it is added, free its
+    closure on replace and on deletion: cfltk's overlay destructor frees nothing
+    ([CF]/src/cfl_window.cpp#L436-L441), and fltk-rs leaked these closures until 1.5.24.
+    Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1,
+    [research/moalyousef-ecosystem.md](research/moalyousef-ecosystem.md) §5 item 15.
   - Event data (`Fl::e_text`, `e_keysym`, `e_state`, …) can be read but not set.
     `fltkexamples/howto_remap_numpad_keyboard_keys` writes FLTK's static members through their
     mangled C++ symbol names.
@@ -548,5 +736,48 @@ Tests and protections (all in `examples/upstream/src/main/scala/regress/ManualGo
 - **Line styles.** The dash list must have an even number of entries. On Windows, set the line style
   after the color or it is lost. Reset it with `setLineStyle(LineStyle.Solid)` after drawing.
 - **Style buffers** need one style byte per text byte, including newlines and every byte of a
-  multi-byte UTF-8 character.
+  multi-byte UTF-8 character, so that the lengths match byte for byte. Only the style at the first
+  byte of each character is read (checked: [FL]/src/Fl_Text_Display.cxx#L2122-L2126, `position_style`
+  at #L2666-L2700); FLTK's documentation says the continuation bytes "should" be 0
+  ([Fl_Text_Display](https://www.fltk.org/doc-1.4/classFl__Text__Display.html#ae09d61739b737a32868ffe0295a25dec)),
+  but any value works ([research/fltk-docs.md](research/fltk-docs.md) §3 e).
 - **macOS: Ctrl-click is not a right click.** Programs must check `Ctrl` + button 1 themselves.
+
+More rules from the FLTK 1.4 manual, collected in [research/fltk-docs.md](research/fltk-docs.md)
+(N10, N12, N15–N17). None has a test here; "checked" means it was read in the pinned source.
+
+- **Setters don't redraw.** Most setters don't call `redraw()`; `value()` and `label()` do
+  ([basics.html#basics_redrawing](https://www.fltk.org/doc-1.4/basics.html#basics_redrawing)). After
+  changing the size or position of a shown widget, redraw its parent
+  ([common.html#common_sizeposition](https://www.fltk.org/doc-1.4/common.html#common_sizeposition)).
+- **Box types come in pairs.** `fl_down()` and `fl_frame()` rely on up/down pairs (and quads for
+  custom box types) ([common.html#common_fl_down](https://www.fltk.org/doc-1.4/common.html#common_fl_down)).
+- **Flex and Grid.** `Fl_Grid` needs `layout()` after its children are added, and they must already
+  belong to the grid. Below their minimum size, Flex and Grid layout is undefined; set `size_range`
+  ([Fl_Flex](https://www.fltk.org/doc-1.4/classFl__Flex.html#details),
+  [Fl_Grid](https://www.fltk.org/doc-1.4/classFl__Grid.html#details)).
+- **Window sizing.** Call `size_range` after `resizable` and before `show`
+  ([Fl_Window](https://www.fltk.org/doc-1.4/classFl__Window.html#a42b397597e3d0004792f3bf2baacaf8c)).
+  `maximize()` works only on a shown, resizable top-level window
+  ([Fl_Window](https://www.fltk.org/doc-1.4/classFl__Window.html#a90422bd1ad22aa61599ed4bcf2b38068)).
+- **Events.** `event_text()` may contain NUL bytes; use `event_length()`. `event_button()` is valid
+  only for push and release events. `event_inside(widget)` works only for widgets in the same window.
+  `FL_KEYUP` may go to a different widget than the key down
+  ([fl_events](https://www.fltk.org/doc-1.4/group__fl__events.html), [events.html](https://www.fltk.org/doc-1.4/events.html)).
+  `FL_DND_*` events can't be used in widgets derived from `Fl_Group`/`Fl_Window`: `Fl_Group` returns 0
+  after `belowmouse(this)` (checked: [FL]/src/Fl_Group.cxx#L205-L219). Whether a cfltk handle hook that
+  returns 1 changes this is untested.
+- **Timers.** `has_timeout(cb, NULL)` doesn't treat NULL as a wildcard, unlike `remove_timeout` (see 1.4)
+  ([Fl](https://www.fltk.org/doc-1.4/classFl.html#a6a227105cdfc2acde46070114a360370)). Idle callbacks
+  are never called recursively. Call `Fl::flush()` only from the main thread
+  ([Fl](https://www.fltk.org/doc-1.4/classFl.html#a08d29d807ea3874b8bb16f7457f64bdc)).
+- **`Fl::lock()` returns nonzero if threads are unavailable.** `App.init` ignores the result.
+- **Groups.** `child(n)` returns NULL out of range since 1.4. `clear()` resets `resizable` to the
+  group itself ([Fl_Group](https://www.fltk.org/doc-1.4/classFl__Group.html#ab498768e4d1b9f4c63414ebc1a8ad9ed)).
+  `Fl_Scroll::resize` doesn't resize its children. `Fl_Tabs` children should all be the same size
+  and leave room for the tabs. `Fl_Table` needs `when(FL_WHEN_CHANGED)` to report row and column
+  resizes.
+- **Images and text.** The copy of a GIF image is an `Fl_Pixmap`
+  ([Fl_Image](https://www.fltk.org/doc-1.4/classFl__Image.html#aceff9719ed8049b1dd52ed1d0804f6e6)).
+  Invalid UTF-8 is shown as CP1252 by default; menu shortcuts are limited to the BMP; there is no
+  bidirectional (RTL) editing ([unicode.html#unicode_illegals](https://www.fltk.org/doc-1.4/unicode.html#unicode_illegals)).

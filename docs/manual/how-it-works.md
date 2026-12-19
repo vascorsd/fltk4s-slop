@@ -157,8 +157,8 @@ Two details matter for any garbage-collected runtime:
   would hang. The C functions that can block are declared `@blocking`, which tells the GC not to
   wait for them ([Findings 1.1](../FINDINGS.md#11-fl_lock-must-be-blocking-for-any-gc-that-stops-the-world-binding-pitfall-high)).
 - **FLTK's lock is taken once.** [`App.init`](api:App.init) calls `Fl::lock()` to turn on FLTK's thread
-  support. Taking it again on the GUI thread starves every other thread
-  ([Findings 1.2](../FINDINGS.md#12-never-call-fllock-twice-on-the-gui-thread-fltk-behaviour-high)).
+  support. Taking it again on the GUI thread without releasing it starves every other thread
+  ([Findings 1.2](../FINDINGS.md#12-never-leave-an-extra-unbalanced-fllock-on-the-gui-thread-fltk-behaviour-high)).
 
 [Threads and the event loop](concepts-threading.md) has the full rules.
 

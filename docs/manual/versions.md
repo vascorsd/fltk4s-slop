@@ -13,9 +13,12 @@
 | cats-effect / fs2 | 3.7.1 / 3.16.0 | |
 
 The prebuilt libraries are for macOS on arm64 only, and have no OpenGL: `GlWindow` and `GlutWindow`
-are left out. cfltk builds FLTK with its `fltk.patch`, which only touches `src/Fl_win32.cxx`, so on
-macOS this is plain FLTK 1.4.5 ([Findings](../FINDINGS.md)). `native/fetch.sh` downloads exactly these
-versions and checks their sha256 sums ([Building and running](getting-started.md)).
+are left out. Strictly, the FLTK commit is the head of `branch-1.4`, 9 commits after the
+`release-1.4.5` tag, with fixes for FLTK #1546, #1569 and #1583; fltk-rs 1.5.24 pins the same
+("Update FLTK to latest branch 1.4"). cfltk builds FLTK with its `fltk.patch`, which only touches
+`src/Fl_win32.cxx`, so on macOS this is plain FLTK 1.4.5 plus those fixes
+([Findings](../FINDINGS.md)). `native/fetch.sh` downloads exactly these versions and checks their
+sha256 sums ([Building and running](getting-started.md)).
 
 ## Reading documentation written for other versions
 
@@ -60,8 +63,14 @@ appendix lists the incompatible changes.
   (`Flex.fixed` and its older name `setSize`, `layout` and `recalc`).
 - **Flex defaults.** fltk-rs's `Flex::new` makes a row; FLTK's `Fl_Flex` is a column. This library
   follows fltk-rs ([Findings 8.6](../FINDINGS.md#86-fl_flex-defaults-differ-between-fltk-and-fltk-rs-binding-pitfall)).
-- **Channels.** fltk-rs's `app::channel` shares one global queue between all channels. Here each
-  channel has its own queue ([`Channel`](api:Channel)).
+- **Channels.** fltk-rs's `app::channel` shares one global queue between all channels, and a `recv`
+  that pops a message of another type drops it (fltk-rs `fltk/src/app/channel.rs:94-104` at the pinned
+  commit). Here each channel has its own queue ([`Channel`](api:Channel)), so nothing is lost.
+- **Changing widgets from worker threads.** The fltk-rs book changes widgets from worker threads and
+  then calls `awake` (`src/Animations.md` in the fltk-book repository), and fltk-rs maintainers suggest
+  the same ([fltk-rs#1580](https://github.com/fltk-rs/fltk-rs/issues/1580)). This library allows FLTK
+  calls only on the GUI thread, so move such code into [`App.execute`](api:App.execute) or a timer
+  ([Threads and the event loop](concepts-threading.md)).
 - **Known fltk-rs bugs** that this library avoids: `XbmImage::load` always fails
   ([Findings 3.3](../FINDINGS.md#33-tiled-and-xbm-images-report-fail-fltk-behaviour-affects-fltk-rs)),
   and `remove_modify_callback` never removes anything

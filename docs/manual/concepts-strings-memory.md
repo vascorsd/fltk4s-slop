@@ -88,7 +88,8 @@ into the UTF-8 text, not `String` indices: [`InputExt.position`](api:InputExt.po
 `s.substring(0, i).getBytes("UTF-8").length`.
 
 A text display's style buffer needs one style byte per text byte, including newlines and every byte
-of a multi-byte character ([Findings 13](../FINDINGS.md#13-from-fltks-and-fltk-rss-own-documentation)).
+of a multi-byte character. FLTK reads only the style of a character's first byte, so the value of the
+others doesn't matter, but the lengths must match ([Findings 13](../FINDINGS.md#13-from-fltks-and-fltk-rss-own-documentation)).
 
 ## Characters with a meaning
 

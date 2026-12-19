@@ -122,7 +122,14 @@ Using.resource(Pixmap(Pxm)) { pxm =>
 }
 ```
 
-Setting an image on a widget gives FLTK a *copy*, so closing yours afterwards is fine. An image read
+Setting an image on a widget gives FLTK a *copy*, so closing yours afterwards is fine. The exception
+is a [`SharedImage`](api:SharedImage): its "copy" is the same pooled image with its reference count
+raised, so the widget shares it, and a change to it shows in every widget that uses it
+([Findings 3.1](../FINDINGS.md#31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design)).
+For the same reason, don't give a `SharedImage` to a tree's icon setters or a window's `shape`: cfltk
+frees those with `delete`, which breaks the pool
+([Findings 3.15](../FINDINGS.md#315-tree-icons-and-window-shapes-are-freed-with-delete-which-breaks-shared-images-tree-openclose-icons-leak-cfltk-bug-high)).
+An image read
 back from a widget (`widget.image`) is *borrowed*: the widget owns it and closing it does nothing. See
 [Images and pixel buffers](concepts-images.md).
 

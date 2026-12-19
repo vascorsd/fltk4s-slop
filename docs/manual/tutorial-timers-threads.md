@@ -66,9 +66,9 @@ Thread(() => App.execute(() => startupTests(term)), "startup-tests").start()
 ```
 
 Queued tasks keep running while a modal dialog or a menu popup runs its nested event loop. The queue
-belongs to this library, and FLTK only receives a wake-up. FLTK's own awake ring holds 1024 entries
+belongs to this library, and FLTK only receives a wake-up. FLTK's own awake ring holds 1023 entries
 and silently drops the rest under load
-([Findings §1.3](../FINDINGS.md#13-the-awake-ring-holds-1024-entries-extra-awakes-are-dropped-fltk-behaviour)),
+([Findings §1.3](../FINDINGS.md#13-the-awake-ring-holds-1023-entries-extra-awakes-are-dropped-fltk-behaviour)),
 so the ring isn't used for tasks.
 [`App.executionContext`](api:App.executionContext) is the same queue as a Scala `ExecutionContext`.
 
@@ -145,10 +145,11 @@ directly, two rules apply:
    ([Findings §1.1](../FINDINGS.md#11-fl_lock-must-be-blocking-for-any-gc-that-stops-the-world-binding-pitfall-high)).
    Nearly every cfltk function takes the lock internally. Take it explicitly around FLTK calls on other
    threads, so the internal locks never have to wait.
-2. **Never call `Fl_lock()` again on the GUI thread.** [`App.init`](api:App.init) takes it once. The lock
-   is recursive, but `Fl::wait` releases it only once, so a second hold is never released while the GUI
-   sleeps, and every other thread that locks waits forever
-   ([Findings §1.2](../FINDINGS.md#12-never-call-fllock-twice-on-the-gui-thread-fltk-behaviour-high)).
+2. **Never leave an extra `Fl_lock()` on the GUI thread.** [`App.init`](api:App.init) takes it once. The
+   lock is recursive, and a nested lock balanced by `Fl_unlock()` is harmless, but `Fl::wait` releases
+   it only once, so an unbalanced second hold is never released while the GUI sleeps, and every other
+   thread that locks waits forever
+   ([Findings §1.2](../FINDINGS.md#12-never-leave-an-extra-unbalanced-fllock-on-the-gui-thread-fltk-behaviour-high)).
 
 [Threads and the event loop](concepts-threading.md) explains the whole model, including nested event
 loops and what happens when the last window is hidden from a timer on macOS

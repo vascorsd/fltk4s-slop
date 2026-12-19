@@ -75,10 +75,11 @@ while true do
   count += 1
 ```
 
-FLTK's own `Fl::awake(cb, data)` ring holds 1024 entries and drops the rest, and FLTK's
+FLTK's own `Fl::awake(cb, data)` ring holds 1023 entries (an array of 1024, one slot always empty)
+and drops the rest, and FLTK's
 `Fl::thread_msg` holds one value. The library uses neither for data: it keeps its own queues and only
 asks FLTK to wake up, at most once while a wake-up is pending
-([Findings 1.3](../FINDINGS.md#13-the-awake-ring-holds-1024-entries-extra-awakes-are-dropped-fltk-behaviour),
+([Findings 1.3](../FINDINGS.md#13-the-awake-ring-holds-1023-entries-extra-awakes-are-dropped-fltk-behaviour),
 [`regress/awake_burst`](../EXAMPLES.md#regress-awake-burst): 10k posts from 8 threads, none lost).
 
 Throughput is about 10k messages a second, which is plenty for UI updates. Don't stream bulk data
@@ -122,10 +123,12 @@ This part matters only if you call `fltk.sys` from threads other than the GUI th
 FLTK has a global recursive lock. `App.init` takes it once on the GUI thread, and `Fl::wait` releases
 it while the loop sleeps. cfltk takes it again inside almost every function (1376 `LOCK(...)` sites).
 
-**Rule 1: lock once.** Never call `fl.Fl_lock()` on the GUI thread after `App.init`. The lock is
-recursive, but `Fl::wait` releases it only once, so a second hold is never released while the GUI
-sleeps, and workers waiting for it hang forever
-([Findings 1.2](../FINDINGS.md#12-never-call-fllock-twice-on-the-gui-thread-fltk-behaviour-high)).
+**Rule 1: lock once.** Never leave an extra `fl.Fl_lock()` on the GUI thread after `App.init`. The
+lock is recursive, and a nested `Fl_lock()` that is balanced by `Fl_unlock()` is harmless (FLTK's
+manual calls it "benign"; cfltk does exactly that inside every call). But `Fl::wait` releases the lock
+only once, so an unbalanced second hold is never released while the GUI sleeps, and workers waiting
+for it hang forever
+([Findings 1.2](../FINDINGS.md#12-never-leave-an-extra-unbalanced-fllock-on-the-gui-thread-fltk-behaviour-high)).
 
 **Rule 2: `Fl_lock` must not stall the GC.** Scala Native stops every thread before collecting. A
 worker blocked in C waiting for the lock can't reach a safepoint. If the GUI thread, which holds the

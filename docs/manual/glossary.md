@@ -2,12 +2,12 @@
 
 - **`@blocking`**: A Scala Native annotation on an `@extern` function. While a thread is inside the function, the garbage collector doesn't wait for it. `fltk-sys` puts it on every function that can block: `Fl_lock`, the event loop, dialogs, popups. See [Threads](concepts-threading.md#fltks-lock-and-the-garbage-collector).
 - **`@extern`**: Scala Native's way to declare a C function. Every function in `fltk-sys` is one.
-- **Awake**: FLTK's `Fl::awake()`: wakes the event loop from another thread. [`App.awake`](api:App.awake). FLTK's `Fl::awake(cb, data)` variant has a 1024-entry ring that drops messages; the library uses its own queues instead ([Findings 1.3](../FINDINGS.md#13-the-awake-ring-holds-1024-entries-extra-awakes-are-dropped-fltk-behaviour)).
+- **Awake**: FLTK's `Fl::awake()`: wakes the event loop from another thread. [`App.awake`](api:App.awake). FLTK's `Fl::awake(cb, data)` variant has a ring of 1023 usable entries that drops messages; the library uses its own queues instead ([Findings 1.3](../FINDINGS.md#13-the-awake-ring-holds-1023-entries-extra-awakes-are-dropped-fltk-behaviour)).
 - **Borrowed image**: An image FLTK owns, such as `widget.image`. Valid until the widget changes it; `close()` does nothing. See [Images](concepts-images.md).
 - **Box type**: How FLTK draws a widget's background and border: [`BoxType`](api:BoxType), FLTK's `Fl_Boxtype`, set with [`box`](api:Widget.box) (fltk-rs: `frame`).
 - **Callback**: A widget's main action (button pressed, input edited, window close requested), one per widget, set with `setCallback`. When it runs is decided by [`when`](api:Widget.when).
 - **cfltk**: The C API over FLTK's C++ classes, by the author of fltk-rs. Every `fltk-sys` function is a cfltk function. Version 1.5.24 here.
-- **Channel**: A thread-safe queue to the GUI thread (fltk-rs's `app::channel`): [`Channel`](api:Channel).
+- **Channel**: A thread-safe queue to the GUI thread (fltk-rs's `app::channel`, but with one queue per channel rather than one shared by all): [`Channel`](api:Channel).
 - **Claimed event**: In `fltk-effect`, a low-level event a widget takes, by returning true from its `handle` hook, so that FLTK sends it the events that follow (Drag after Push). [`subscribeClaimedEvents`](api:effect.Widget.subscribeClaimedEvents).
 - **Current group**: The group new widgets are added to. Creating a group or window makes it current until `end()`. [`Group.current`](api:GroupStatics.current).
 - **Damage**: FLTK's record of which parts of a widget need redrawing: [`Damage`](api:Damage).
