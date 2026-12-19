@@ -75,7 +75,9 @@ object App extends AppExtras:
     */
   def run(): Unit = loop(untilNoWindows = true)
 
-  /** Runs the event loop until [[quit]] is called, even with no windows. */
+  /** Runs the event loop until [[quit]] is called, even with no windows, or
+    * until the program is asked to quit (macOS Quit, `Fl::program_should_quit`).
+    */
   def runUntilQuit(): Unit = loop(untilNoWindows = false)
 
   /** Thread-safe. Makes `run`/`runUntilQuit` return. */
@@ -90,7 +92,7 @@ object App extends AppExtras:
     */
   def waitEvent(): Boolean =
     checkThread()
-    def goOn = !quitRequested && fl.Fl_first_window() != null
+    def goOn = !quitRequested && fl.Fl_should_program_quit() == 0 && fl.Fl_first_window() != null
     loopDrain()
     val more = goOn && { fl.Fl_wait_for(Forever); loopDrain(); goOn }
     if !more then quitRequested = false
@@ -105,7 +107,11 @@ object App extends AppExtras:
 
   private def loop(untilNoWindows: Boolean): Unit =
     checkThread()
-    def keepGoing = !quitRequested && !(untilNoWindows && fl.Fl_first_window() == null)
+    // Fl::program_should_quit is set by the macOS Quit menu item (Cmd-Q)
+    // once every window accepted FL_CLOSE (Fl_cocoa.mm:1611-1627). FLTK's
+    // own recommended loop stops on it; runUntilQuit ignored it (FINDINGS 1.12).
+    def keepGoing = !quitRequested && fl.Fl_should_program_quit() == 0 &&
+      !(untilNoWindows && fl.Fl_first_window() == null)
     try
       while keepGoing do
         loopDrain()

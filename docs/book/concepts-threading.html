@@ -93,7 +93,7 @@ it turns a crash, or a race that shows up once a week, into an exception at the 
 <thead><tr><th>Call</th><th>What it does</th></tr></thead>
 <tbody>
 <tr><td><a href="api/core/App.html#run"><code>App.run()</code></a></td><td>Runs the loop until the last window is closed or <code>App.quit()</code> is called.</td></tr>
-<tr><td><a href="api/core/App.html#runUntilQuit"><code>App.runUntilQuit()</code></a></td><td>Runs until <code>App.quit()</code>, even with no window shown.</td></tr>
+<tr><td><a href="api/core/App.html#runUntilQuit"><code>App.runUntilQuit()</code></a></td><td>Runs until <code>App.quit()</code> or macOS Quit (Cmd-Q), even with no window shown.</td></tr>
 <tr><td><a href="api/core/App.html#waitEvent"><code>App.waitEvent()</code></a></td><td>One step, for hand-written loops (fltk-rs&#x27;s <code>app::wait()</code>). False once no window is shown or after <code>quit()</code>.</td></tr>
 <tr><td><a href="api/core/App.html#check"><code>App.check()</code></a></td><td>Handles pending events without waiting.</td></tr>
 <tr><td><a href="api/core/App.html#waitFor"><code>App.waitFor(seconds)</code></a></td><td>Waits up to <code>seconds</code> for an event.</td></tr>

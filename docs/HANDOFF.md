@@ -134,5 +134,13 @@ Smaller and provable first.
 7. **The manual** (`docs/book`): keep it generated from code where possible; extend recipes. It is
    also served by GitHub Pages from `docs/` (README); after changing `tools/gen-book.py`'s links
    or `book.js`, run `node tools/check-pages.js <owner> <repo>`.
-8. **More FLTK programs** (49 pending, all large or FLUID-based), each after a safety read.
-9. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.
+8. **Tutorials and recipes** (plan in [research/recipe-catalog.md](research/recipe-catalog.md)):
+   T1 tic-tac-toe is done (`examples/upstream/.../tictactoe`, `docs/manual/tutorial-tictactoe.md`).
+   Next: T2 calculator, T3 7GUIs, then the larger ones; recipe screenshots. Each step is a whole
+   program with a `selfTest`, and the manual copies its code through `<!-- snippet: -->`.
+9. **Open items from the research notes**: FINDINGS 8.8
+   (`show()` resets the current group, which breaks `within`), 5.5 (menus changed from their own
+   callback), 3.15 (tree icons deleted, not released). Ideas for fltk-effect in
+   [research/fp-architectures.md](research/fp-architectures.md).
+10. **More FLTK programs** (49 pending, all large or FLUID-based), each after a safety read.
+11. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.

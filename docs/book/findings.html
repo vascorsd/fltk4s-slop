@@ -220,7 +220,7 @@ Wrapping the cycle in an autorelease pool (an experiment, since removed) made it
 and Cocoa frees some things only when the loop runs. A memory test has to let the loop run
 between steps (the regression test queues each step from a timer), or it measures that backlog.</li>
 </ul>
-<h3 id="112-apprununtilquit-ignores-cmd-q-binding-gap-med-open"><a class="anchor" href="#112-apprununtilquit-ignores-cmd-q-binding-gap-med-open">1.12 <code>App.runUntilQuit</code> ignores Cmd-Q (binding gap, MED, open)</a></h3>
+<h3 id="112-apprununtilquit-ignored-cmd-q-binding-gap-med-fixed"><a class="anchor" href="#112-apprununtilquit-ignored-cmd-q-binding-gap-med-fixed">1.12 <code>App.runUntilQuit</code> ignored Cmd-Q (binding gap, MED, fixed)</a></h3>
 <ul>
 <li><strong>Where:</strong> on macOS, Quit sends <code>FL_CLOSE</code> to each window and, if all closed, sets
 <code>Fl::program_should_quit(1)</code> ([FL]/src/Fl_cocoa.mm#L1611-L1627). FLTK&#x27;s recommended loop is
@@ -229,9 +229,10 @@ between steps (the regression test queues each step from a timer), or it measure
 <li><strong>Effect:</strong> <code>App.runUntilQuit</code> (<code>loop</code> in <a href="../../modules/fltk-core/src/main/scala/fltk/App.scala"><code>App.scala</code></a>)
 never checks that flag, so a program using it keeps running with no windows after Cmd-Q.
 <code>App.run</code> (until no window is left) is not affected.</li>
-<li><strong>Here:</strong> not fixed. Fix: also stop when <code>Fl_should_program_quit()</code> is nonzero
-(<code>AppExtras.shouldProgramQuit</code> already wraps it). No test yet.</li>
-<li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N5 (read in the source, not run).</li>
+<li><strong>Here:</strong> fixed: <code>run</code>, <code>runUntilQuit</code> and <code>waitEvent</code> also stop when <code>Fl_should_program_quit()</code>
+is nonzero. The flag stays set, as in FLTK. <code>regress/program_should_quit</code> sets it the way Quit
+does (a real Cmd-Q isn&#x27;t sent to the desktop); without the fix the loop never returned.</li>
+<li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N5.</li>
 </ul>
 <h2 id="2-strings-and-pointers"><a class="anchor" href="#2-strings-and-pointers">2. Strings and pointers</a></h2>
 <h3 id="21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high"><a class="anchor" href="#21-constructors-and-label-setters-keep-the-callers-pointer-cfltkfltk-behaviour-high">2.1 Constructors and label setters keep the caller&#x27;s pointer (cfltk/FLTK behaviour, HIGH)</a></h3>
@@ -697,6 +698,7 @@ Source: <a href="fltk-docs.html">research/fltk-docs.md</a> §3 d, N14.</li>
 <tr><td><code>App</code>&#x27;s drain check, called by FLTK in nested loops, was the one C callback without <code>Callbacks.guard</code>: a fatal error from a task could unwind through FLTK&#x27;s C++ frames.</td><td><code>Callbacks.noUnwind</code>. Found by the same research (code reading; no test can trigger a fatal error safely).</td></tr>
 <tr><td>A nested event loop (a modal dialog, <code>gui.modal</code>) ended by an <code>App.execute</code> task could sleep until the next unrelated event: FLTK runs its checks (where tasks drain in nested loops) and then sleeps (<code>Fl_<wbr>Darwin_<wbr>System_<wbr>Driver::<wbr>wait</code>, Fl_cocoa.mm), so the loop looked at its condition again only after something else woke it. The fp <code>fltktest/message</code> hung on its last dialog 1 to 4 runs in 5.</td><td>The drain check calls <code>Fl_awake()</code> when it ran a task. <code>regress/<wbr>nested_<wbr>loop_<wbr>ended_<wbr>by_<wbr>task</code>: every round took 2.8 s (until a rescue timer) without the fix; fp <code>fltktest/message</code> 10/10 with it.</td></tr>
 <tr><td><code>Window.setCursorImage</code> passed any image to cfltk, which casts it to <code>Fl_RGB_Image*</code> (3.12).</td><td>Converts with <code>toRgb</code> first. <code>regress/<wbr>research_<wbr>findings</code> died with SIGILL without it.</td></tr>
+<tr><td><code>App.runUntilQuit</code> ignored macOS Quit (FLTK&#x27;s <code>program_should_quit</code> flag) and kept running with no windows (1.12).</td><td>The loops check the flag. <code>regress/<wbr>program_<wbr>should_<wbr>quit</code>.</td></tr>
 </tbody></table></div>
 <h2 id="12-seen-while-porting-fltks-own-test-and-examples-programs"><a class="anchor" href="#12-seen-while-porting-fltks-own-test-and-examples-programs">12. Seen while porting FLTK&#x27;s own <code>test/</code> and <code>examples/</code> programs</a></h2>
 <ul>

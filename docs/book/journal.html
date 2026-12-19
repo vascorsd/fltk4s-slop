@@ -212,6 +212,25 @@ task leaked about 0.5 MB (FINDINGS 1.11). The timer-driven core soak could not s
 hid it in noise. Measuring malloc&#x27;s bytes in use and bisecting with soak variants found it.
 Both soaks now check native memory in use.</li>
 </ul></li>
+<li><p><strong>Research round: rechecking the assumptions</strong> (2026-12-18/19)</p>
+<ul>
+<li>Five notes in <a href="readme.html">research/</a>: FLTK&#x27;s manual read whole and compared with our
+claims, each finding looked up in FLTK&#x27;s, cfltk&#x27;s and fltk-rs&#x27;s trackers, the cfltk author&#x27;s
+other projects, functional UI architectures, and how other GC&#x27;d languages bind C++ toolkits.</li>
+<li>They corrected FINDINGS in a dozen places (fltk-rs does not defer deletion; balanced recursive
+locks are fine; <code>SharedImage</code> is shared, not copied; several &quot;cfltk gaps&quot; are our core&#x27;s) and
+pointed at seven real bugs, each now fixed with a test that fails without the fix: handles of
+dead objects equal to new ones at the same address, <code>Group.clear()</code> inside a child&#x27;s callback,
+<code>Tabs.value</code> on the selected tab, measuring text before any font was set (crash), nested-loop
+functions not <code>@blocking</code> (GCs from other threads stalled during dialogs), a non-RGB cursor
+image (crash), and a nested loop ended by a queued task sleeping until the next event (the
+intermittent fp <code>fltktest/message</code> hang).</li>
+<li>Lesson: the last one hid in a dialog-based test, because hiding a window makes Cocoa send
+events that happen to wake the loop. A loop waiting on a plain flag reproduces it every time.</li>
+<li>The manual gained &quot;How it works, from first principles&quot; with diagrams, four complete recipe
+programs and a seven-step tic-tac-toe tutorial; <code>tools/gen-book.py</code> refuses code in the
+manual that differs from the tested program it is copied from.</li>
+</ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
 <div class="table-wrap"><table>

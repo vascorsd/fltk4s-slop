@@ -116,6 +116,24 @@ The tags and commits are listed in the README's "History" section.
       hid it in noise. Measuring malloc's bytes in use and bisecting with soak variants found it.
       Both soaks now check native memory in use.
 
+14. **Research round: rechecking the assumptions** (2026-12-18/19)
+    - Five notes in [research/](research/README.md): FLTK's manual read whole and compared with our
+      claims, each finding looked up in FLTK's, cfltk's and fltk-rs's trackers, the cfltk author's
+      other projects, functional UI architectures, and how other GC'd languages bind C++ toolkits.
+    - They corrected FINDINGS in a dozen places (fltk-rs does not defer deletion; balanced recursive
+      locks are fine; `SharedImage` is shared, not copied; several "cfltk gaps" are our core's) and
+      pointed at seven real bugs, each now fixed with a test that fails without the fix: handles of
+      dead objects equal to new ones at the same address, `Group.clear()` inside a child's callback,
+      `Tabs.value` on the selected tab, measuring text before any font was set (crash), nested-loop
+      functions not `@blocking` (GCs from other threads stalled during dialogs), a non-RGB cursor
+      image (crash), and a nested loop ended by a queued task sleeping until the next event (the
+      intermittent fp `fltktest/message` hang).
+    - Lesson: the last one hid in a dialog-based test, because hiding a window makes Cocoa send
+      events that happen to wake the loop. A loop waiting on a plain flag reproduces it every time.
+    - The manual gained "How it works, from first principles" with diagrams, four complete recipe
+      programs and a seven-step tic-tac-toe tutorial; `tools/gen-book.py` refuses code in the
+      manual that differs from the tested program it is copied from.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |

@@ -23,7 +23,7 @@ it turns a crash, or a race that shows up once a week, into an exception at the 
 | Call | What it does |
 |---|---|
 | [`App.run()`](api:App.run) | Runs the loop until the last window is closed or `App.quit()` is called. |
-| [`App.runUntilQuit()`](api:App.runUntilQuit) | Runs until `App.quit()`, even with no window shown. |
+| [`App.runUntilQuit()`](api:App.runUntilQuit) | Runs until `App.quit()` or macOS Quit (Cmd-Q), even with no window shown. |
 | [`App.waitEvent()`](api:App.waitEvent) | One step, for hand-written loops (fltk-rs's `app::wait()`). False once no window is shown or after `quit()`. |
 | [`App.check()`](api:App.check) | Handles pending events without waiting. |
 | [`App.waitFor(seconds)`](api:App.waitFor) | Waits up to `seconds` for an event. |

@@ -110,14 +110,17 @@ it wait forever.</p>
 <p>Runs the event loop until the last window is closed or <a href="App.html#quit"><code>quit</code></a> is
 called. Like FLTK&#x27;s <code>Fl::run()</code>.</p>
 <ul>
+<li><a href="../sys/fl.html#Fl_should_program_quit"><code>Fl_should_program_quit</code></a> → C++ <code>Fl::program_should_quit</code> — cfltk: <code>return Fl::program_should_quit()</code> <em>(via <code>loop</code>)</em></li>
 <li><a href="../sys/fl.html#Fl_first_window"><code>Fl_first_window</code></a> → C++ <code>Fl::first_window</code> — cfltk: <code>return (void *)Fl::first_window()</code> <em>(via <code>loop</code>)</em></li>
 <li><a href="../sys/fl.html#Fl_wait"><code>Fl_wait</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait()</code> <em>(via <code>loop</code>)</em></li>
 <li><a href="../sys/fl.html#Fl_wait_for"><code>Fl_wait_for</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait(dur)</code> <em>(via <code>loop</code>)</em></li>
 </ul>
 <h3 id="runUntilQuit"><a class="anchor" href="#runUntilQuit"><code>runUntilQuit</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> runUntilQuit(): Unit</code></pre>
-<p>Runs the event loop until <a href="App.html#quit"><code>quit</code></a> is called, even with no windows.</p>
+<p>Runs the event loop until <a href="App.html#quit"><code>quit</code></a> is called, even with no windows, or
+until the program is asked to quit (macOS Quit, <code>Fl::program_should_quit</code>).</p>
 <ul>
+<li><a href="../sys/fl.html#Fl_should_program_quit"><code>Fl_should_program_quit</code></a> → C++ <code>Fl::program_should_quit</code> — cfltk: <code>return Fl::program_should_quit()</code> <em>(via <code>loop</code>)</em></li>
 <li><a href="../sys/fl.html#Fl_first_window"><code>Fl_first_window</code></a> → C++ <code>Fl::first_window</code> — cfltk: <code>return (void *)Fl::first_window()</code> <em>(via <code>loop</code>)</em></li>
 <li><a href="../sys/fl.html#Fl_wait"><code>Fl_wait</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait()</code> <em>(via <code>loop</code>)</em></li>
 <li><a href="../sys/fl.html#Fl_wait_for"><code>Fl_wait_for</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait(dur)</code> <em>(via <code>loop</code>)</em></li>
@@ -135,6 +138,7 @@ called. Like FLTK&#x27;s <code>Fl::run()</code>.</p>
 it. False (without waiting) once no window is shown or <a href="App.html#quit"><code>quit</code></a> was
 called: <code>while App.waitEvent() do ...</code> (<code>wait</code> is taken by <code>Object.wait</code>).</p>
 <ul>
+<li><a href="../sys/fl.html#Fl_should_program_quit"><code>Fl_should_program_quit</code></a> → C++ <code>Fl::program_should_quit</code> — cfltk: <code>return Fl::program_should_quit()</code></li>
 <li><a href="../sys/fl.html#Fl_first_window"><code>Fl_first_window</code></a> → C++ <code>Fl::first_window</code> — cfltk: <code>return (void *)Fl::first_window()</code></li>
 <li><a href="../sys/fl.html#Fl_wait_for"><code>Fl_wait_for</code></a> <em>(blocking)</em> → C++ <code>Fl::wait</code> — cfltk: <code>return Fl::wait(dur)</code></li>
 </ul>

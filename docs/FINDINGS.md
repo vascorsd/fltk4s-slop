@@ -144,7 +144,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   and Cocoa frees some things only when the loop runs. A memory test has to let the loop run
   between steps (the regression test queues each step from a timer), or it measures that backlog.
 
-### 1.12 `App.runUntilQuit` ignores Cmd-Q (binding gap, MED, open)
+### 1.12 `App.runUntilQuit` ignored Cmd-Q (binding gap, MED, fixed)
 
 - **Where:** on macOS, Quit sends `FL_CLOSE` to each window and, if all closed, sets
   `Fl::program_should_quit(1)` ([FL]/src/Fl_cocoa.mm#L1611-L1627). FLTK's recommended loop is
@@ -153,9 +153,10 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Effect:** `App.runUntilQuit` (`loop` in [`App.scala`](../modules/fltk-core/src/main/scala/fltk/App.scala))
   never checks that flag, so a program using it keeps running with no windows after Cmd-Q.
   `App.run` (until no window is left) is not affected.
-- **Here:** not fixed. Fix: also stop when `Fl_should_program_quit()` is nonzero
-  (`AppExtras.shouldProgramQuit` already wraps it). No test yet.
-- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N5 (read in the source, not run).
+- **Here:** fixed: `run`, `runUntilQuit` and `waitEvent` also stop when `Fl_should_program_quit()`
+  is nonzero. The flag stays set, as in FLTK. `regress/program_should_quit` sets it the way Quit
+  does (a real Cmd-Q isn't sent to the desktop); without the fix the loop never returned.
+- **Source:** [research/fltk-docs.md](research/fltk-docs.md) N5.
 
 ## 2. Strings and pointers
 
@@ -638,6 +639,7 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
 | `App`'s drain check, called by FLTK in nested loops, was the one C callback without `Callbacks.guard`: a fatal error from a task could unwind through FLTK's C++ frames. | `Callbacks.noUnwind`. Found by the same research (code reading; no test can trigger a fatal error safely). |
 | A nested event loop (a modal dialog, `gui.modal`) ended by an `App.execute` task could sleep until the next unrelated event: FLTK runs its checks (where tasks drain in nested loops) and then sleeps (`Fl_Darwin_System_Driver::wait`, Fl_cocoa.mm), so the loop looked at its condition again only after something else woke it. The fp `fltktest/message` hung on its last dialog 1 to 4 runs in 5. | The drain check calls `Fl_awake()` when it ran a task. `regress/nested_loop_ended_by_task`: every round took 2.8 s (until a rescue timer) without the fix; fp `fltktest/message` 10/10 with it. |
 | `Window.setCursorImage` passed any image to cfltk, which casts it to `Fl_RGB_Image*` (3.12). | Converts with `toRgb` first. `regress/research_findings` died with SIGILL without it. |
+| `App.runUntilQuit` ignored macOS Quit (FLTK's `program_should_quit` flag) and kept running with no windows (1.12). | The loops check the flag. `regress/program_should_quit`. |
 
 ## 12. Seen while porting FLTK's own `test/` and `examples/` programs
 
