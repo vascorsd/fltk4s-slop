@@ -45,7 +45,7 @@ object table:
   def Fl_Table_delete(arg0: Ptr[Fl_Table]): Unit = extern
   def Fl_Table_set_image(arg0: Ptr[Fl_Table], arg1: Ptr[Byte]): Unit = extern
   def Fl_Table_handle(self: Ptr[Fl_Table], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Table_handle_event(self: Ptr[Fl_Table], event: CInt): CInt = extern
+  @blocking def Fl_Table_handle_event(self: Ptr[Fl_Table], event: CInt): CInt = extern
   def Fl_Table_draw(self: Ptr[Fl_Table], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Table_resize_callback(self: Ptr[Fl_Table], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Table_set_when(arg0: Ptr[Fl_Table], arg1: CInt): Unit = extern
@@ -209,7 +209,7 @@ object table:
   def Fl_Table_Row_delete(arg0: Ptr[Fl_Table_Row]): Unit = extern
   def Fl_Table_Row_set_image(arg0: Ptr[Fl_Table_Row], arg1: Ptr[Byte]): Unit = extern
   def Fl_Table_Row_handle(self: Ptr[Fl_Table_Row], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Table_Row_handle_event(self: Ptr[Fl_Table_Row], event: CInt): CInt = extern
+  @blocking def Fl_Table_Row_handle_event(self: Ptr[Fl_Table_Row], event: CInt): CInt = extern
   def Fl_Table_Row_draw(self: Ptr[Fl_Table_Row], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Table_Row_resize_callback(self: Ptr[Fl_Table_Row], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Table_Row_set_when(arg0: Ptr[Fl_Table_Row], arg1: CInt): Unit = extern

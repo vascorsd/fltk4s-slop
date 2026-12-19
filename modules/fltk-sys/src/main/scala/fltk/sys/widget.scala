@@ -45,7 +45,7 @@ object widget:
   def Fl_Widget_delete(arg0: Ptr[Fl_Widget]): Unit = extern
   def Fl_Widget_set_image(arg0: Ptr[Fl_Widget], arg1: Ptr[Byte]): Unit = extern
   def Fl_Widget_handle(self: Ptr[Fl_Widget], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Widget_handle_event(self: Ptr[Fl_Widget], event: CInt): CInt = extern
+  @blocking def Fl_Widget_handle_event(self: Ptr[Fl_Widget], event: CInt): CInt = extern
   def Fl_Widget_draw(self: Ptr[Fl_Widget], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Widget_resize_callback(self: Ptr[Fl_Widget], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Widget_set_when(arg0: Ptr[Fl_Widget], arg1: CInt): Unit = extern

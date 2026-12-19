@@ -45,7 +45,7 @@ object term:
   def Fl_Terminal_delete(arg0: Ptr[Fl_Terminal]): Unit = extern
   def Fl_Terminal_set_image(arg0: Ptr[Fl_Terminal], arg1: Ptr[Byte]): Unit = extern
   def Fl_Terminal_handle(self: Ptr[Fl_Terminal], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Terminal_handle_event(self: Ptr[Fl_Terminal], event: CInt): CInt = extern
+  @blocking def Fl_Terminal_handle_event(self: Ptr[Fl_Terminal], event: CInt): CInt = extern
   def Fl_Terminal_draw(self: Ptr[Fl_Terminal], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Terminal_resize_callback(self: Ptr[Fl_Terminal], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Terminal_set_when(arg0: Ptr[Fl_Terminal], arg1: CInt): Unit = extern

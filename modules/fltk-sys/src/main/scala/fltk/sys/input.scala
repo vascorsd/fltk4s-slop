@@ -45,7 +45,7 @@ object input:
   def Fl_Input_delete(arg0: Ptr[Fl_Input]): Unit = extern
   def Fl_Input_set_image(arg0: Ptr[Fl_Input], arg1: Ptr[Byte]): Unit = extern
   def Fl_Input_handle(self: Ptr[Fl_Input], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Input_handle_event(self: Ptr[Fl_Input], event: CInt): CInt = extern
+  @blocking def Fl_Input_handle_event(self: Ptr[Fl_Input], event: CInt): CInt = extern
   def Fl_Input_draw(self: Ptr[Fl_Input], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Input_resize_callback(self: Ptr[Fl_Input], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Input_set_when(arg0: Ptr[Fl_Input], arg1: CInt): Unit = extern
@@ -159,7 +159,7 @@ object input:
   def Fl_Int_Input_delete(arg0: Ptr[Fl_Int_Input]): Unit = extern
   def Fl_Int_Input_set_image(arg0: Ptr[Fl_Int_Input], arg1: Ptr[Byte]): Unit = extern
   def Fl_Int_Input_handle(self: Ptr[Fl_Int_Input], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Int_Input_handle_event(self: Ptr[Fl_Int_Input], event: CInt): CInt = extern
+  @blocking def Fl_Int_Input_handle_event(self: Ptr[Fl_Int_Input], event: CInt): CInt = extern
   def Fl_Int_Input_draw(self: Ptr[Fl_Int_Input], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Int_Input_resize_callback(self: Ptr[Fl_Int_Input], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Int_Input_set_when(arg0: Ptr[Fl_Int_Input], arg1: CInt): Unit = extern
@@ -273,7 +273,7 @@ object input:
   def Fl_Float_Input_delete(arg0: Ptr[Fl_Float_Input]): Unit = extern
   def Fl_Float_Input_set_image(arg0: Ptr[Fl_Float_Input], arg1: Ptr[Byte]): Unit = extern
   def Fl_Float_Input_handle(self: Ptr[Fl_Float_Input], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Float_Input_handle_event(self: Ptr[Fl_Float_Input], event: CInt): CInt = extern
+  @blocking def Fl_Float_Input_handle_event(self: Ptr[Fl_Float_Input], event: CInt): CInt = extern
   def Fl_Float_Input_draw(self: Ptr[Fl_Float_Input], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Float_Input_resize_callback(self: Ptr[Fl_Float_Input], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Float_Input_set_when(arg0: Ptr[Fl_Float_Input], arg1: CInt): Unit = extern
@@ -387,7 +387,7 @@ object input:
   def Fl_Multiline_Input_delete(arg0: Ptr[Fl_Multiline_Input]): Unit = extern
   def Fl_Multiline_Input_set_image(arg0: Ptr[Fl_Multiline_Input], arg1: Ptr[Byte]): Unit = extern
   def Fl_Multiline_Input_handle(self: Ptr[Fl_Multiline_Input], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Multiline_Input_handle_event(self: Ptr[Fl_Multiline_Input], event: CInt): CInt = extern
+  @blocking def Fl_Multiline_Input_handle_event(self: Ptr[Fl_Multiline_Input], event: CInt): CInt = extern
   def Fl_Multiline_Input_draw(self: Ptr[Fl_Multiline_Input], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Multiline_Input_resize_callback(self: Ptr[Fl_Multiline_Input], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Multiline_Input_set_when(arg0: Ptr[Fl_Multiline_Input], arg1: CInt): Unit = extern
@@ -501,7 +501,7 @@ object input:
   def Fl_Secret_Input_delete(arg0: Ptr[Fl_Secret_Input]): Unit = extern
   def Fl_Secret_Input_set_image(arg0: Ptr[Fl_Secret_Input], arg1: Ptr[Byte]): Unit = extern
   def Fl_Secret_Input_handle(self: Ptr[Fl_Secret_Input], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Secret_Input_handle_event(self: Ptr[Fl_Secret_Input], event: CInt): CInt = extern
+  @blocking def Fl_Secret_Input_handle_event(self: Ptr[Fl_Secret_Input], event: CInt): CInt = extern
   def Fl_Secret_Input_draw(self: Ptr[Fl_Secret_Input], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Secret_Input_resize_callback(self: Ptr[Fl_Secret_Input], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Secret_Input_set_when(arg0: Ptr[Fl_Secret_Input], arg1: CInt): Unit = extern
@@ -615,7 +615,7 @@ object input:
   def Fl_File_Input_delete(arg0: Ptr[Fl_File_Input]): Unit = extern
   def Fl_File_Input_set_image(arg0: Ptr[Fl_File_Input], arg1: Ptr[Byte]): Unit = extern
   def Fl_File_Input_handle(self: Ptr[Fl_File_Input], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_File_Input_handle_event(self: Ptr[Fl_File_Input], event: CInt): CInt = extern
+  @blocking def Fl_File_Input_handle_event(self: Ptr[Fl_File_Input], event: CInt): CInt = extern
   def Fl_File_Input_draw(self: Ptr[Fl_File_Input], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_File_Input_resize_callback(self: Ptr[Fl_File_Input], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_File_Input_set_when(arg0: Ptr[Fl_File_Input], arg1: CInt): Unit = extern
@@ -731,7 +731,7 @@ object input:
   def Fl_Output_delete(arg0: Ptr[Fl_Output]): Unit = extern
   def Fl_Output_set_image(arg0: Ptr[Fl_Output], arg1: Ptr[Byte]): Unit = extern
   def Fl_Output_handle(self: Ptr[Fl_Output], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Output_handle_event(self: Ptr[Fl_Output], event: CInt): CInt = extern
+  @blocking def Fl_Output_handle_event(self: Ptr[Fl_Output], event: CInt): CInt = extern
   def Fl_Output_draw(self: Ptr[Fl_Output], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Output_resize_callback(self: Ptr[Fl_Output], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Output_set_when(arg0: Ptr[Fl_Output], arg1: CInt): Unit = extern
@@ -845,7 +845,7 @@ object input:
   def Fl_Multiline_Output_delete(arg0: Ptr[Fl_Multiline_Output]): Unit = extern
   def Fl_Multiline_Output_set_image(arg0: Ptr[Fl_Multiline_Output], arg1: Ptr[Byte]): Unit = extern
   def Fl_Multiline_Output_handle(self: Ptr[Fl_Multiline_Output], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Multiline_Output_handle_event(self: Ptr[Fl_Multiline_Output], event: CInt): CInt = extern
+  @blocking def Fl_Multiline_Output_handle_event(self: Ptr[Fl_Multiline_Output], event: CInt): CInt = extern
   def Fl_Multiline_Output_draw(self: Ptr[Fl_Multiline_Output], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Multiline_Output_resize_callback(self: Ptr[Fl_Multiline_Output], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Multiline_Output_set_when(arg0: Ptr[Fl_Multiline_Output], arg1: CInt): Unit = extern

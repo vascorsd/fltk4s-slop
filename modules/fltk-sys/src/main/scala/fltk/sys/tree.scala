@@ -45,7 +45,7 @@ object tree:
   def Fl_Tree_delete(arg0: Ptr[Fl_Tree]): Unit = extern
   def Fl_Tree_set_image(arg0: Ptr[Fl_Tree], arg1: Ptr[Byte]): Unit = extern
   def Fl_Tree_handle(self: Ptr[Fl_Tree], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Tree_handle_event(self: Ptr[Fl_Tree], event: CInt): CInt = extern
+  @blocking def Fl_Tree_handle_event(self: Ptr[Fl_Tree], event: CInt): CInt = extern
   def Fl_Tree_draw(self: Ptr[Fl_Tree], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Tree_resize_callback(self: Ptr[Fl_Tree], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Tree_set_when(arg0: Ptr[Fl_Tree], arg1: CInt): Unit = extern

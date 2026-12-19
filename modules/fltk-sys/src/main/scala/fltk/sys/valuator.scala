@@ -45,7 +45,7 @@ object valuator:
   def Fl_Slider_delete(arg0: Ptr[Fl_Slider]): Unit = extern
   def Fl_Slider_set_image(arg0: Ptr[Fl_Slider], arg1: Ptr[Byte]): Unit = extern
   def Fl_Slider_handle(self: Ptr[Fl_Slider], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Slider_handle_event(self: Ptr[Fl_Slider], event: CInt): CInt = extern
+  @blocking def Fl_Slider_handle_event(self: Ptr[Fl_Slider], event: CInt): CInt = extern
   def Fl_Slider_draw(self: Ptr[Fl_Slider], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Slider_resize_callback(self: Ptr[Fl_Slider], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Slider_set_when(arg0: Ptr[Fl_Slider], arg1: CInt): Unit = extern
@@ -151,7 +151,7 @@ object valuator:
   def Fl_Nice_Slider_delete(arg0: Ptr[Fl_Nice_Slider]): Unit = extern
   def Fl_Nice_Slider_set_image(arg0: Ptr[Fl_Nice_Slider], arg1: Ptr[Byte]): Unit = extern
   def Fl_Nice_Slider_handle(self: Ptr[Fl_Nice_Slider], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Nice_Slider_handle_event(self: Ptr[Fl_Nice_Slider], event: CInt): CInt = extern
+  @blocking def Fl_Nice_Slider_handle_event(self: Ptr[Fl_Nice_Slider], event: CInt): CInt = extern
   def Fl_Nice_Slider_draw(self: Ptr[Fl_Nice_Slider], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Nice_Slider_resize_callback(self: Ptr[Fl_Nice_Slider], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Nice_Slider_set_when(arg0: Ptr[Fl_Nice_Slider], arg1: CInt): Unit = extern
@@ -252,7 +252,7 @@ object valuator:
   def Fl_Counter_delete(arg0: Ptr[Fl_Counter]): Unit = extern
   def Fl_Counter_set_image(arg0: Ptr[Fl_Counter], arg1: Ptr[Byte]): Unit = extern
   def Fl_Counter_handle(self: Ptr[Fl_Counter], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Counter_handle_event(self: Ptr[Fl_Counter], event: CInt): CInt = extern
+  @blocking def Fl_Counter_handle_event(self: Ptr[Fl_Counter], event: CInt): CInt = extern
   def Fl_Counter_draw(self: Ptr[Fl_Counter], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Counter_resize_callback(self: Ptr[Fl_Counter], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Counter_set_when(arg0: Ptr[Fl_Counter], arg1: CInt): Unit = extern
@@ -353,7 +353,7 @@ object valuator:
   def Fl_Simple_Counter_delete(arg0: Ptr[Fl_Simple_Counter]): Unit = extern
   def Fl_Simple_Counter_set_image(arg0: Ptr[Fl_Simple_Counter], arg1: Ptr[Byte]): Unit = extern
   def Fl_Simple_Counter_handle(self: Ptr[Fl_Simple_Counter], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Simple_Counter_handle_event(self: Ptr[Fl_Simple_Counter], event: CInt): CInt = extern
+  @blocking def Fl_Simple_Counter_handle_event(self: Ptr[Fl_Simple_Counter], event: CInt): CInt = extern
   def Fl_Simple_Counter_draw(self: Ptr[Fl_Simple_Counter], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Simple_Counter_resize_callback(self: Ptr[Fl_Simple_Counter], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Simple_Counter_set_when(arg0: Ptr[Fl_Simple_Counter], arg1: CInt): Unit = extern
@@ -454,7 +454,7 @@ object valuator:
   def Fl_Dial_delete(arg0: Ptr[Fl_Dial]): Unit = extern
   def Fl_Dial_set_image(arg0: Ptr[Fl_Dial], arg1: Ptr[Byte]): Unit = extern
   def Fl_Dial_handle(self: Ptr[Fl_Dial], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Dial_handle_event(self: Ptr[Fl_Dial], event: CInt): CInt = extern
+  @blocking def Fl_Dial_handle_event(self: Ptr[Fl_Dial], event: CInt): CInt = extern
   def Fl_Dial_draw(self: Ptr[Fl_Dial], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Dial_resize_callback(self: Ptr[Fl_Dial], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Dial_set_when(arg0: Ptr[Fl_Dial], arg1: CInt): Unit = extern
@@ -559,7 +559,7 @@ object valuator:
   def Fl_Line_Dial_delete(arg0: Ptr[Fl_Line_Dial]): Unit = extern
   def Fl_Line_Dial_set_image(arg0: Ptr[Fl_Line_Dial], arg1: Ptr[Byte]): Unit = extern
   def Fl_Line_Dial_handle(self: Ptr[Fl_Line_Dial], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Line_Dial_handle_event(self: Ptr[Fl_Line_Dial], event: CInt): CInt = extern
+  @blocking def Fl_Line_Dial_handle_event(self: Ptr[Fl_Line_Dial], event: CInt): CInt = extern
   def Fl_Line_Dial_draw(self: Ptr[Fl_Line_Dial], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Line_Dial_resize_callback(self: Ptr[Fl_Line_Dial], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Line_Dial_set_when(arg0: Ptr[Fl_Line_Dial], arg1: CInt): Unit = extern
@@ -660,7 +660,7 @@ object valuator:
   def Fl_Roller_delete(arg0: Ptr[Fl_Roller]): Unit = extern
   def Fl_Roller_set_image(arg0: Ptr[Fl_Roller], arg1: Ptr[Byte]): Unit = extern
   def Fl_Roller_handle(self: Ptr[Fl_Roller], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Roller_handle_event(self: Ptr[Fl_Roller], event: CInt): CInt = extern
+  @blocking def Fl_Roller_handle_event(self: Ptr[Fl_Roller], event: CInt): CInt = extern
   def Fl_Roller_draw(self: Ptr[Fl_Roller], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Roller_resize_callback(self: Ptr[Fl_Roller], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Roller_set_when(arg0: Ptr[Fl_Roller], arg1: CInt): Unit = extern
@@ -761,7 +761,7 @@ object valuator:
   def Fl_Scrollbar_delete(arg0: Ptr[Fl_Scrollbar]): Unit = extern
   def Fl_Scrollbar_set_image(arg0: Ptr[Fl_Scrollbar], arg1: Ptr[Byte]): Unit = extern
   def Fl_Scrollbar_handle(self: Ptr[Fl_Scrollbar], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Scrollbar_handle_event(self: Ptr[Fl_Scrollbar], event: CInt): CInt = extern
+  @blocking def Fl_Scrollbar_handle_event(self: Ptr[Fl_Scrollbar], event: CInt): CInt = extern
   def Fl_Scrollbar_draw(self: Ptr[Fl_Scrollbar], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Scrollbar_resize_callback(self: Ptr[Fl_Scrollbar], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Scrollbar_set_when(arg0: Ptr[Fl_Scrollbar], arg1: CInt): Unit = extern
@@ -865,7 +865,7 @@ object valuator:
   def Fl_Value_Slider_delete(arg0: Ptr[Fl_Value_Slider]): Unit = extern
   def Fl_Value_Slider_set_image(arg0: Ptr[Fl_Value_Slider], arg1: Ptr[Byte]): Unit = extern
   def Fl_Value_Slider_handle(self: Ptr[Fl_Value_Slider], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Value_Slider_handle_event(self: Ptr[Fl_Value_Slider], event: CInt): CInt = extern
+  @blocking def Fl_Value_Slider_handle_event(self: Ptr[Fl_Value_Slider], event: CInt): CInt = extern
   def Fl_Value_Slider_draw(self: Ptr[Fl_Value_Slider], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Value_Slider_resize_callback(self: Ptr[Fl_Value_Slider], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Value_Slider_set_when(arg0: Ptr[Fl_Value_Slider], arg1: CInt): Unit = extern
@@ -972,7 +972,7 @@ object valuator:
   def Fl_Adjuster_delete(arg0: Ptr[Fl_Adjuster]): Unit = extern
   def Fl_Adjuster_set_image(arg0: Ptr[Fl_Adjuster], arg1: Ptr[Byte]): Unit = extern
   def Fl_Adjuster_handle(self: Ptr[Fl_Adjuster], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Adjuster_handle_event(self: Ptr[Fl_Adjuster], event: CInt): CInt = extern
+  @blocking def Fl_Adjuster_handle_event(self: Ptr[Fl_Adjuster], event: CInt): CInt = extern
   def Fl_Adjuster_draw(self: Ptr[Fl_Adjuster], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Adjuster_resize_callback(self: Ptr[Fl_Adjuster], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Adjuster_set_when(arg0: Ptr[Fl_Adjuster], arg1: CInt): Unit = extern
@@ -1073,7 +1073,7 @@ object valuator:
   def Fl_Value_Input_delete(arg0: Ptr[Fl_Value_Input]): Unit = extern
   def Fl_Value_Input_set_image(arg0: Ptr[Fl_Value_Input], arg1: Ptr[Byte]): Unit = extern
   def Fl_Value_Input_handle(self: Ptr[Fl_Value_Input], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Value_Input_handle_event(self: Ptr[Fl_Value_Input], event: CInt): CInt = extern
+  @blocking def Fl_Value_Input_handle_event(self: Ptr[Fl_Value_Input], event: CInt): CInt = extern
   def Fl_Value_Input_draw(self: Ptr[Fl_Value_Input], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Value_Input_resize_callback(self: Ptr[Fl_Value_Input], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Value_Input_set_when(arg0: Ptr[Fl_Value_Input], arg1: CInt): Unit = extern
@@ -1182,7 +1182,7 @@ object valuator:
   def Fl_Value_Output_delete(arg0: Ptr[Fl_Value_Output]): Unit = extern
   def Fl_Value_Output_set_image(arg0: Ptr[Fl_Value_Output], arg1: Ptr[Byte]): Unit = extern
   def Fl_Value_Output_handle(self: Ptr[Fl_Value_Output], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Value_Output_handle_event(self: Ptr[Fl_Value_Output], event: CInt): CInt = extern
+  @blocking def Fl_Value_Output_handle_event(self: Ptr[Fl_Value_Output], event: CInt): CInt = extern
   def Fl_Value_Output_draw(self: Ptr[Fl_Value_Output], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Value_Output_resize_callback(self: Ptr[Fl_Value_Output], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Value_Output_set_when(arg0: Ptr[Fl_Value_Output], arg1: CInt): Unit = extern
@@ -1289,7 +1289,7 @@ object valuator:
   def Fl_Fill_Slider_delete(arg0: Ptr[Fl_Fill_Slider]): Unit = extern
   def Fl_Fill_Slider_set_image(arg0: Ptr[Fl_Fill_Slider], arg1: Ptr[Byte]): Unit = extern
   def Fl_Fill_Slider_handle(self: Ptr[Fl_Fill_Slider], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Fill_Slider_handle_event(self: Ptr[Fl_Fill_Slider], event: CInt): CInt = extern
+  @blocking def Fl_Fill_Slider_handle_event(self: Ptr[Fl_Fill_Slider], event: CInt): CInt = extern
   def Fl_Fill_Slider_draw(self: Ptr[Fl_Fill_Slider], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Fill_Slider_resize_callback(self: Ptr[Fl_Fill_Slider], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Fill_Slider_set_when(arg0: Ptr[Fl_Fill_Slider], arg1: CInt): Unit = extern
@@ -1390,7 +1390,7 @@ object valuator:
   def Fl_Fill_Dial_delete(arg0: Ptr[Fl_Fill_Dial]): Unit = extern
   def Fl_Fill_Dial_set_image(arg0: Ptr[Fl_Fill_Dial], arg1: Ptr[Byte]): Unit = extern
   def Fl_Fill_Dial_handle(self: Ptr[Fl_Fill_Dial], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Fill_Dial_handle_event(self: Ptr[Fl_Fill_Dial], event: CInt): CInt = extern
+  @blocking def Fl_Fill_Dial_handle_event(self: Ptr[Fl_Fill_Dial], event: CInt): CInt = extern
   def Fl_Fill_Dial_draw(self: Ptr[Fl_Fill_Dial], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Fill_Dial_resize_callback(self: Ptr[Fl_Fill_Dial], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Fill_Dial_set_when(arg0: Ptr[Fl_Fill_Dial], arg1: CInt): Unit = extern
@@ -1491,7 +1491,7 @@ object valuator:
   def Fl_Hor_Slider_delete(arg0: Ptr[Fl_Hor_Slider]): Unit = extern
   def Fl_Hor_Slider_set_image(arg0: Ptr[Fl_Hor_Slider], arg1: Ptr[Byte]): Unit = extern
   def Fl_Hor_Slider_handle(self: Ptr[Fl_Hor_Slider], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Hor_Slider_handle_event(self: Ptr[Fl_Hor_Slider], event: CInt): CInt = extern
+  @blocking def Fl_Hor_Slider_handle_event(self: Ptr[Fl_Hor_Slider], event: CInt): CInt = extern
   def Fl_Hor_Slider_draw(self: Ptr[Fl_Hor_Slider], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Hor_Slider_resize_callback(self: Ptr[Fl_Hor_Slider], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Hor_Slider_set_when(arg0: Ptr[Fl_Hor_Slider], arg1: CInt): Unit = extern
@@ -1592,7 +1592,7 @@ object valuator:
   def Fl_Hor_Fill_Slider_delete(arg0: Ptr[Fl_Hor_Fill_Slider]): Unit = extern
   def Fl_Hor_Fill_Slider_set_image(arg0: Ptr[Fl_Hor_Fill_Slider], arg1: Ptr[Byte]): Unit = extern
   def Fl_Hor_Fill_Slider_handle(self: Ptr[Fl_Hor_Fill_Slider], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Hor_Fill_Slider_handle_event(self: Ptr[Fl_Hor_Fill_Slider], event: CInt): CInt = extern
+  @blocking def Fl_Hor_Fill_Slider_handle_event(self: Ptr[Fl_Hor_Fill_Slider], event: CInt): CInt = extern
   def Fl_Hor_Fill_Slider_draw(self: Ptr[Fl_Hor_Fill_Slider], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Hor_Fill_Slider_resize_callback(self: Ptr[Fl_Hor_Fill_Slider], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Hor_Fill_Slider_set_when(arg0: Ptr[Fl_Hor_Fill_Slider], arg1: CInt): Unit = extern
@@ -1693,7 +1693,7 @@ object valuator:
   def Fl_Hor_Nice_Slider_delete(arg0: Ptr[Fl_Hor_Nice_Slider]): Unit = extern
   def Fl_Hor_Nice_Slider_set_image(arg0: Ptr[Fl_Hor_Nice_Slider], arg1: Ptr[Byte]): Unit = extern
   def Fl_Hor_Nice_Slider_handle(self: Ptr[Fl_Hor_Nice_Slider], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Hor_Nice_Slider_handle_event(self: Ptr[Fl_Hor_Nice_Slider], event: CInt): CInt = extern
+  @blocking def Fl_Hor_Nice_Slider_handle_event(self: Ptr[Fl_Hor_Nice_Slider], event: CInt): CInt = extern
   def Fl_Hor_Nice_Slider_draw(self: Ptr[Fl_Hor_Nice_Slider], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Hor_Nice_Slider_resize_callback(self: Ptr[Fl_Hor_Nice_Slider], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Hor_Nice_Slider_set_when(arg0: Ptr[Fl_Hor_Nice_Slider], arg1: CInt): Unit = extern
@@ -1794,7 +1794,7 @@ object valuator:
   def Fl_Hor_Value_Slider_delete(arg0: Ptr[Fl_Hor_Value_Slider]): Unit = extern
   def Fl_Hor_Value_Slider_set_image(arg0: Ptr[Fl_Hor_Value_Slider], arg1: Ptr[Byte]): Unit = extern
   def Fl_Hor_Value_Slider_handle(self: Ptr[Fl_Hor_Value_Slider], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Hor_Value_Slider_handle_event(self: Ptr[Fl_Hor_Value_Slider], event: CInt): CInt = extern
+  @blocking def Fl_Hor_Value_Slider_handle_event(self: Ptr[Fl_Hor_Value_Slider], event: CInt): CInt = extern
   def Fl_Hor_Value_Slider_draw(self: Ptr[Fl_Hor_Value_Slider], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Hor_Value_Slider_resize_callback(self: Ptr[Fl_Hor_Value_Slider], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Hor_Value_Slider_set_when(arg0: Ptr[Fl_Hor_Value_Slider], arg1: CInt): Unit = extern

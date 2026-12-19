@@ -20,7 +20,7 @@ object text:
   def Fl_Text_Buffer_undo(self: Ptr[Fl_Text_Buffer], cp: Ptr[CInt]): CInt = extern
   def Fl_Text_Buffer_canUndo(self: Ptr[Fl_Text_Buffer], flag: CChar): Unit = extern
   def Fl_Text_Buffer_can_undo(self: Ptr[Fl_Text_Buffer]): CInt = extern
-  def Fl_Text_Buffer_load_file(self: Ptr[Fl_Text_Buffer], file: CString): CInt = extern
+  @blocking def Fl_Text_Buffer_load_file(self: Ptr[Fl_Text_Buffer], file: CString): CInt = extern
   def Fl_Text_Buffer_save_file(self: Ptr[Fl_Text_Buffer], file: CString): CInt = extern
   def Fl_Text_Buffer_tab_distance(self: Ptr[Fl_Text_Buffer]): CInt = extern
   def Fl_Text_Buffer_set_tab_distance(self: Ptr[Fl_Text_Buffer], tabDist: CInt): Unit = extern
@@ -64,8 +64,8 @@ object text:
   def Fl_Text_Buffer_findchar_backward(self: Ptr[Fl_Text_Buffer], start_pos: CInt, search_char: CUnsignedInt, found_pos: Ptr[CInt]): CInt = extern
   def Fl_Text_Buffer_redo(self: Ptr[Fl_Text_Buffer], cp: Ptr[CInt]): CInt = extern
   def Fl_Text_Buffer_can_redo(self: Ptr[Fl_Text_Buffer]): CInt = extern
-  def Fl_Text_Buffer_insertfile(self: Ptr[Fl_Text_Buffer], file: CString, pos: CInt, buflen: CInt): CInt = extern
-  def Fl_Text_Buffer_appendfile(self: Ptr[Fl_Text_Buffer], file: CString, buflen: CInt): CInt = extern
+  @blocking def Fl_Text_Buffer_insertfile(self: Ptr[Fl_Text_Buffer], file: CString, pos: CInt, buflen: CInt): CInt = extern
+  @blocking def Fl_Text_Buffer_appendfile(self: Ptr[Fl_Text_Buffer], file: CString, buflen: CInt): CInt = extern
   def Fl_Text_Buffer_outputfile(self: Ptr[Fl_Text_Buffer], file: CString, start: CInt, end: CInt, buflen: CInt): CInt = extern
   def Fl_Text_Buffer_add_predelete_callback(self: Ptr[Fl_Text_Buffer], bufPredeleteCB: Fl_Text_Predelete_Cb, cbArg: Ptr[Byte]): Unit = extern
   def Fl_Text_Buffer_remove_predelete_callback(self: Ptr[Fl_Text_Buffer], bufPredeleteCB: Fl_Text_Predelete_Cb, cbArg: Ptr[Byte]): Unit = extern
@@ -110,7 +110,7 @@ object text:
   def Fl_Text_Display_delete(arg0: Ptr[Fl_Text_Display]): Unit = extern
   def Fl_Text_Display_set_image(arg0: Ptr[Fl_Text_Display], arg1: Ptr[Byte]): Unit = extern
   def Fl_Text_Display_handle(self: Ptr[Fl_Text_Display], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Text_Display_handle_event(self: Ptr[Fl_Text_Display], event: CInt): CInt = extern
+  @blocking def Fl_Text_Display_handle_event(self: Ptr[Fl_Text_Display], event: CInt): CInt = extern
   def Fl_Text_Display_draw(self: Ptr[Fl_Text_Display], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Text_Display_resize_callback(self: Ptr[Fl_Text_Display], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Text_Display_set_when(arg0: Ptr[Fl_Text_Display], arg1: CInt): Unit = extern
@@ -273,7 +273,7 @@ object text:
   def Fl_Text_Editor_delete(arg0: Ptr[Fl_Text_Editor]): Unit = extern
   def Fl_Text_Editor_set_image(arg0: Ptr[Fl_Text_Editor], arg1: Ptr[Byte]): Unit = extern
   def Fl_Text_Editor_handle(self: Ptr[Fl_Text_Editor], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Text_Editor_handle_event(self: Ptr[Fl_Text_Editor], event: CInt): CInt = extern
+  @blocking def Fl_Text_Editor_handle_event(self: Ptr[Fl_Text_Editor], event: CInt): CInt = extern
   def Fl_Text_Editor_draw(self: Ptr[Fl_Text_Editor], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Text_Editor_resize_callback(self: Ptr[Fl_Text_Editor], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Text_Editor_set_when(arg0: Ptr[Fl_Text_Editor], arg1: CInt): Unit = extern
@@ -468,7 +468,7 @@ object text:
   def Fl_Simple_Terminal_delete(arg0: Ptr[Fl_Simple_Terminal]): Unit = extern
   def Fl_Simple_Terminal_set_image(arg0: Ptr[Fl_Simple_Terminal], arg1: Ptr[Byte]): Unit = extern
   def Fl_Simple_Terminal_handle(self: Ptr[Fl_Simple_Terminal], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Simple_Terminal_handle_event(self: Ptr[Fl_Simple_Terminal], event: CInt): CInt = extern
+  @blocking def Fl_Simple_Terminal_handle_event(self: Ptr[Fl_Simple_Terminal], event: CInt): CInt = extern
   def Fl_Simple_Terminal_draw(self: Ptr[Fl_Simple_Terminal], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Simple_Terminal_resize_callback(self: Ptr[Fl_Simple_Terminal], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Simple_Terminal_set_when(arg0: Ptr[Fl_Simple_Terminal], arg1: CInt): Unit = extern

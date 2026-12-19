@@ -45,7 +45,7 @@ object misc:
   def Fl_Spinner_delete(arg0: Ptr[Fl_Spinner]): Unit = extern
   def Fl_Spinner_set_image(arg0: Ptr[Fl_Spinner], arg1: Ptr[Byte]): Unit = extern
   def Fl_Spinner_handle(self: Ptr[Fl_Spinner], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Spinner_handle_event(self: Ptr[Fl_Spinner], event: CInt): CInt = extern
+  @blocking def Fl_Spinner_handle_event(self: Ptr[Fl_Spinner], event: CInt): CInt = extern
   def Fl_Spinner_draw(self: Ptr[Fl_Spinner], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Spinner_resize_callback(self: Ptr[Fl_Spinner], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Spinner_set_when(arg0: Ptr[Fl_Spinner], arg1: CInt): Unit = extern
@@ -150,7 +150,7 @@ object misc:
   def Fl_Clock_delete(arg0: Ptr[Fl_Clock]): Unit = extern
   def Fl_Clock_set_image(arg0: Ptr[Fl_Clock], arg1: Ptr[Byte]): Unit = extern
   def Fl_Clock_handle(self: Ptr[Fl_Clock], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Clock_handle_event(self: Ptr[Fl_Clock], event: CInt): CInt = extern
+  @blocking def Fl_Clock_handle_event(self: Ptr[Fl_Clock], event: CInt): CInt = extern
   def Fl_Clock_draw(self: Ptr[Fl_Clock], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Clock_resize_callback(self: Ptr[Fl_Clock], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Clock_set_when(arg0: Ptr[Fl_Clock], arg1: CInt): Unit = extern
@@ -236,7 +236,7 @@ object misc:
   def Fl_Chart_delete(arg0: Ptr[Fl_Chart]): Unit = extern
   def Fl_Chart_set_image(arg0: Ptr[Fl_Chart], arg1: Ptr[Byte]): Unit = extern
   def Fl_Chart_handle(self: Ptr[Fl_Chart], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Chart_handle_event(self: Ptr[Fl_Chart], event: CInt): CInt = extern
+  @blocking def Fl_Chart_handle_event(self: Ptr[Fl_Chart], event: CInt): CInt = extern
   def Fl_Chart_draw(self: Ptr[Fl_Chart], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Chart_resize_callback(self: Ptr[Fl_Chart], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Chart_set_when(arg0: Ptr[Fl_Chart], arg1: CInt): Unit = extern
@@ -339,7 +339,7 @@ object misc:
   def Fl_Progress_delete(arg0: Ptr[Fl_Progress]): Unit = extern
   def Fl_Progress_set_image(arg0: Ptr[Fl_Progress], arg1: Ptr[Byte]): Unit = extern
   def Fl_Progress_handle(self: Ptr[Fl_Progress], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Progress_handle_event(self: Ptr[Fl_Progress], event: CInt): CInt = extern
+  @blocking def Fl_Progress_handle_event(self: Ptr[Fl_Progress], event: CInt): CInt = extern
   def Fl_Progress_draw(self: Ptr[Fl_Progress], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Progress_resize_callback(self: Ptr[Fl_Progress], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Progress_set_when(arg0: Ptr[Fl_Progress], arg1: CInt): Unit = extern
@@ -458,7 +458,7 @@ object misc:
   def Fl_Help_View_delete(arg0: Ptr[Fl_Help_View]): Unit = extern
   def Fl_Help_View_set_image(arg0: Ptr[Fl_Help_View], arg1: Ptr[Byte]): Unit = extern
   def Fl_Help_View_handle(self: Ptr[Fl_Help_View], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Help_View_handle_event(self: Ptr[Fl_Help_View], event: CInt): CInt = extern
+  @blocking def Fl_Help_View_handle_event(self: Ptr[Fl_Help_View], event: CInt): CInt = extern
   def Fl_Help_View_draw(self: Ptr[Fl_Help_View], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Help_View_resize_callback(self: Ptr[Fl_Help_View], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Help_View_set_when(arg0: Ptr[Fl_Help_View], arg1: CInt): Unit = extern
@@ -565,7 +565,7 @@ object misc:
   def Fl_Input_Choice_delete(arg0: Ptr[Fl_Input_Choice]): Unit = extern
   def Fl_Input_Choice_set_image(arg0: Ptr[Fl_Input_Choice], arg1: Ptr[Byte]): Unit = extern
   def Fl_Input_Choice_handle(self: Ptr[Fl_Input_Choice], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Input_Choice_handle_event(self: Ptr[Fl_Input_Choice], event: CInt): CInt = extern
+  @blocking def Fl_Input_Choice_handle_event(self: Ptr[Fl_Input_Choice], event: CInt): CInt = extern
   def Fl_Input_Choice_draw(self: Ptr[Fl_Input_Choice], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Input_Choice_resize_callback(self: Ptr[Fl_Input_Choice], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Input_Choice_set_when(arg0: Ptr[Fl_Input_Choice], arg1: CInt): Unit = extern

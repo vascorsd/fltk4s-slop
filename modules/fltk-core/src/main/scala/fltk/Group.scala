@@ -35,7 +35,23 @@ trait GroupExt extends Widget:
   final def remove(w: Widget): Unit = groupOps.remove(p, w.raw.asInstanceOf[Ptr[Byte]])
   final def removeByIndex(index: Int): Unit = groupOps.remove_by_index(p, index)
   /** Deletes all children (FLTK's `clear()`). */
-  final def clear(): Unit = { groupOps.clear(p); redraw() }
+  final def clear(): Unit =
+    // Terminal (the screen) and Table (rows and columns) give clear() another
+    // meaning: always FLTK's.
+    val ownMeaning = this match
+      case _: Terminal | _: TableExt => true
+      case _                         => false
+    if Callbacks.depth > 0 && !ownMeaning then
+      // Inside a callback the widget whose callback runs may be one of the
+      // children, and FLTK/cfltk still use it after the callback returns: defer
+      // like `delete()` (handles die now, C++ objects at the next loop).
+      // A Scroll keeps its scrollbars, as its own clear() does.
+      val keep: Set[Widget] = this match
+        case s: Scroll => Set(s.scrollbar, s.hscrollbar)
+        case _         => Set.empty
+      children.reverse.filterNot(keep).foreach(_.delete())
+    else groupOps.clear(p)
+    redraw()
   /** Index of `w` among the children, or `children` if it isn't one. */
   final def find(w: Widget): Int = groupOps.find(p, w.raw.asInstanceOf[Ptr[Byte]])
   final def childCount: Int = groupOps.children(p)

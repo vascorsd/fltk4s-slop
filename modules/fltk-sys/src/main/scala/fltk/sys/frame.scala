@@ -45,7 +45,7 @@ object frame:
   def Fl_Box_delete(arg0: Ptr[Fl_Box]): Unit = extern
   def Fl_Box_set_image(arg0: Ptr[Fl_Box], arg1: Ptr[Byte]): Unit = extern
   def Fl_Box_handle(self: Ptr[Fl_Box], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Box_handle_event(self: Ptr[Fl_Box], event: CInt): CInt = extern
+  @blocking def Fl_Box_handle_event(self: Ptr[Fl_Box], event: CInt): CInt = extern
   def Fl_Box_draw(self: Ptr[Fl_Box], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Box_resize_callback(self: Ptr[Fl_Box], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Box_set_when(arg0: Ptr[Fl_Box], arg1: CInt): Unit = extern

@@ -45,7 +45,7 @@ object menu:
   def Fl_Menu_Bar_delete(arg0: Ptr[Fl_Menu_Bar]): Unit = extern
   def Fl_Menu_Bar_set_image(arg0: Ptr[Fl_Menu_Bar], arg1: Ptr[Byte]): Unit = extern
   def Fl_Menu_Bar_handle(self: Ptr[Fl_Menu_Bar], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Menu_Bar_handle_event(self: Ptr[Fl_Menu_Bar], event: CInt): CInt = extern
+  @blocking def Fl_Menu_Bar_handle_event(self: Ptr[Fl_Menu_Bar], event: CInt): CInt = extern
   def Fl_Menu_Bar_draw(self: Ptr[Fl_Menu_Bar], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Menu_Bar_resize_callback(self: Ptr[Fl_Menu_Bar], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Menu_Bar_set_when(arg0: Ptr[Fl_Menu_Bar], arg1: CInt): Unit = extern
@@ -164,7 +164,7 @@ object menu:
   def Fl_Menu_Button_delete(arg0: Ptr[Fl_Menu_Button]): Unit = extern
   def Fl_Menu_Button_set_image(arg0: Ptr[Fl_Menu_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Menu_Button_handle(self: Ptr[Fl_Menu_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Menu_Button_handle_event(self: Ptr[Fl_Menu_Button], event: CInt): CInt = extern
+  @blocking def Fl_Menu_Button_handle_event(self: Ptr[Fl_Menu_Button], event: CInt): CInt = extern
   def Fl_Menu_Button_draw(self: Ptr[Fl_Menu_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Menu_Button_resize_callback(self: Ptr[Fl_Menu_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Menu_Button_set_when(arg0: Ptr[Fl_Menu_Button], arg1: CInt): Unit = extern
@@ -284,7 +284,7 @@ object menu:
   def Fl_Choice_delete(arg0: Ptr[Fl_Choice]): Unit = extern
   def Fl_Choice_set_image(arg0: Ptr[Fl_Choice], arg1: Ptr[Byte]): Unit = extern
   def Fl_Choice_handle(self: Ptr[Fl_Choice], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Choice_handle_event(self: Ptr[Fl_Choice], event: CInt): CInt = extern
+  @blocking def Fl_Choice_handle_event(self: Ptr[Fl_Choice], event: CInt): CInt = extern
   def Fl_Choice_draw(self: Ptr[Fl_Choice], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Choice_resize_callback(self: Ptr[Fl_Choice], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Choice_set_when(arg0: Ptr[Fl_Choice], arg1: CInt): Unit = extern
@@ -403,7 +403,7 @@ object menu:
   def Fl_Sys_Menu_Bar_delete(arg0: Ptr[Fl_Sys_Menu_Bar]): Unit = extern
   def Fl_Sys_Menu_Bar_set_image(arg0: Ptr[Fl_Sys_Menu_Bar], arg1: Ptr[Byte]): Unit = extern
   def Fl_Sys_Menu_Bar_handle(self: Ptr[Fl_Sys_Menu_Bar], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Sys_Menu_Bar_handle_event(self: Ptr[Fl_Sys_Menu_Bar], event: CInt): CInt = extern
+  @blocking def Fl_Sys_Menu_Bar_handle_event(self: Ptr[Fl_Sys_Menu_Bar], event: CInt): CInt = extern
   def Fl_Sys_Menu_Bar_draw(self: Ptr[Fl_Sys_Menu_Bar], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Sys_Menu_Bar_resize_callback(self: Ptr[Fl_Sys_Menu_Bar], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Sys_Menu_Bar_set_when(arg0: Ptr[Fl_Sys_Menu_Bar], arg1: CInt): Unit = extern

@@ -151,11 +151,21 @@ object App extends AppExtras:
   // Called by FLTK: nothing may unwind into C. drain() reports non-fatal errors
   // per task; noUnwind stops fatal ones (without counting as a callback, so
   // deleting widgets from these tasks isn't deferred).
+  //
+  // FLTK runs checks first and then sleeps (Fl_Darwin_System_Driver::wait:
+  // Fl_System_Driver::wait, then do_queued_events). A task run here may end
+  // the nested loop (hide a modal dialog), but that loop only looks again
+  // after the sleep: with nothing else to wake it, it slept forever (the fp
+  // fltktest/message hung on its last dialog). So wake it if a task ran.
   private val drainCheck: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
-    Callbacks.noUnwind(if App.loopDraining || Callbacks.depth > 0 then App.drain())
+    Callbacks.noUnwind(
+      if (App.loopDraining || Callbacks.depth > 0) && App.drain() > 0 then fl.Fl_awake()
+    )
   }
 
-  private def drain(): Unit =
+  /** Runs the queued tasks; returns how many ran. */
+  private def drain(): Int =
+    var ran  = 0
     var more = true
     while more do
       // Clear the flag before EVERY poll, so a drain only ends after an empty
@@ -166,6 +176,7 @@ object App extends AppExtras:
       val task = tasks.poll()
       if task == null then more = false
       else
+        ran += 1
         // macOS: tasks run outside Fl::wait, so outside the autorelease pool
         // FLTK keeps around event handling. Cocoa objects autoreleased by a
         // task (showing, hiding, deleting windows) would never be freed:
@@ -174,6 +185,7 @@ object App extends AppExtras:
         try task.run()
         catch case NonFatal(t) => reportError(t)
         finally if LinktimeInfo.isMac then ObjC.objc_autoreleasePoolPop(pool)
+    ran
 
   // ------------------------------------------------------------ errors ----
 

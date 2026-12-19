@@ -123,7 +123,7 @@ scala-cli run tools/bindgen -- native/fltk-sys-1.5.24/cfltk/include \
 
 1. **One GUI thread.** FLTK isn't thread-safe, and macOS only allows UI work on the main thread. Other threads use `App.execute`, `App.awake`, `Channel`, or `gui.exec` in the effect layer. Calling from the wrong thread throws `NotOnGuiThreadException`.
 2. **The GC must never wait for a thread that's blocked in C.** Scala Native stops every thread to collect garbage, and a thread waiting inside C can't stop. These functions are therefore `@blocking`:
-   - Event loops and dialogs (`Fl_wait` and similar).
+   - Event loops and dialogs (`Fl_wait` and similar), menu popups, and calls that can start a nested loop: sending an event by hand (`*_handle_event`, `Fl_handle`) and loading a text file (FLTK may show an alert).
    - `Fl_lock`: a worker waiting for FLTK's lock while the GUI thread allocates would deadlock otherwise. Nearly every cfltk function takes that lock internally (1376 `LOCK` sites). From the raw layer, take `Fl_lock()` explicitly around FLTK calls on other threads.
 3. **Lock once.** `App.init` calls `Fl::lock()` once. Never call `Fl_lock()` again on the GUI thread: the lock is recursive and `Fl::wait` releases it only once, so worker threads would wait forever.
 4. **C never holds Scala objects.**

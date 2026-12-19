@@ -121,21 +121,30 @@ object Draw:
   def transformedVertex(x: Double, y: Double): Unit = d.Fl_transformed_vertex(x, y)
 
   // --------------------------------------------------------------- text ----
-  def setFont(f: Font, size: Int): Unit = d.Fl_set_draw_font(f.code, size)
+  def setFont(f: Font, size: Int): Unit = { d.Fl_set_draw_font(f.code, size); fontReady = true }
+  // FLTK 1.4.5 on macOS measures through a font descriptor that exists only
+  // once a font was set: measuring before that (layout code at startup) crashes
+  // (fixed on FLTK master, d2552f83; regress/measure_before_font). Setting the
+  // current font again is harmless, so the measuring functions do it once.
+  private var fontReady = false
+  private def readyFont(): Unit =
+    if !fontReady then { App.checkThread(); d.Fl_set_draw_font(d.Fl_font(), d.Fl_size()); fontReady = true }
   def font: Font                        = Font(d.Fl_font())
   def size: Int                         = d.Fl_size()
   /** Recommended line spacing for the current font. */
-  def height: Int                       = d.Fl_height()
-  def descent: Int                      = d.Fl_descent()
-  def width(s: String): Double          = Zone(d.Fl_width(toCString(s)))
-  def charWidth(c: Int): Double         = d.Fl_width3(c.toUInt)
+  def height: Int                       = { readyFont(); d.Fl_height() }
+  def descent: Int                      = { readyFont(); d.Fl_descent() }
+  def width(s: String): Double          = { readyFont(); Zone(d.Fl_width(toCString(s))) }
+  def charWidth(c: Int): Double         = { readyFont(); d.Fl_width3(c.toUInt) }
   /** Exact ink box of the text: (dx, dy, w, h) relative to the drawing origin. */
   def textExtents(s: String): (Int, Int, Int, Int) =
+    readyFont()
     val a = stackalloc[CInt](4)
     Zone(d.Fl_text_extents(toCString(s), a, a + 1, a + 2, a + 3))
     (a(0), a(1), a(2), a(3))
   /** Size of the text as `drawText` would lay it out, wrapping at `wrapWidth` (0 = no wrap). */
   def measure(s: String, wrapWidth: Int = 0, drawSymbols: Boolean = true): (Int, Int) =
+    readyFont()
     val a = stackalloc[CInt](2)
     a(0) = wrapWidth; a(1) = 0
     Zone(d.Fl_measure(toCString(s), a, a + 1, if drawSymbols then 1 else 0))
@@ -222,6 +231,7 @@ object Draw:
     Zone(d.Fl_draw_text2(toCString(s), x, y, w, h, align.code))
   /** Width of the first `n` bytes of `s`. */
   def width2(s: String, n: Int): Double =
+    readyFont()
     Zone { val c = toCString(s); d.Fl_width2(c, math.max(0, math.min(n, strlenBytes(s)))) }
   /** Line height of `font` at `size` (FLTK's `fl_height(font, size)`). */
   def fontHeight(font: Font, size: Int): Int = d.Fl_set_height(font.code, size)

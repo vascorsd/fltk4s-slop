@@ -45,7 +45,7 @@ object window:
   def Fl_Window_delete(arg0: Ptr[Fl_Window]): Unit = extern
   def Fl_Window_set_image(arg0: Ptr[Fl_Window], arg1: Ptr[Byte]): Unit = extern
   def Fl_Window_handle(self: Ptr[Fl_Window], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Window_handle_event(self: Ptr[Fl_Window], event: CInt): CInt = extern
+  @blocking def Fl_Window_handle_event(self: Ptr[Fl_Window], event: CInt): CInt = extern
   def Fl_Window_draw(self: Ptr[Fl_Window], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Window_resize_callback(self: Ptr[Fl_Window], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Window_set_when(arg0: Ptr[Fl_Window], arg1: CInt): Unit = extern
@@ -203,7 +203,7 @@ object window:
   def Fl_Single_Window_delete(arg0: Ptr[Fl_Single_Window]): Unit = extern
   def Fl_Single_Window_set_image(arg0: Ptr[Fl_Single_Window], arg1: Ptr[Byte]): Unit = extern
   def Fl_Single_Window_handle(self: Ptr[Fl_Single_Window], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Single_Window_handle_event(self: Ptr[Fl_Single_Window], event: CInt): CInt = extern
+  @blocking def Fl_Single_Window_handle_event(self: Ptr[Fl_Single_Window], event: CInt): CInt = extern
   def Fl_Single_Window_draw(self: Ptr[Fl_Single_Window], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Single_Window_resize_callback(self: Ptr[Fl_Single_Window], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Single_Window_set_when(arg0: Ptr[Fl_Single_Window], arg1: CInt): Unit = extern
@@ -351,7 +351,7 @@ object window:
   def Fl_Double_Window_delete(arg0: Ptr[Fl_Double_Window]): Unit = extern
   def Fl_Double_Window_set_image(arg0: Ptr[Fl_Double_Window], arg1: Ptr[Byte]): Unit = extern
   def Fl_Double_Window_handle(self: Ptr[Fl_Double_Window], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Double_Window_handle_event(self: Ptr[Fl_Double_Window], event: CInt): CInt = extern
+  @blocking def Fl_Double_Window_handle_event(self: Ptr[Fl_Double_Window], event: CInt): CInt = extern
   def Fl_Double_Window_draw(self: Ptr[Fl_Double_Window], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Double_Window_resize_callback(self: Ptr[Fl_Double_Window], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Double_Window_set_when(arg0: Ptr[Fl_Double_Window], arg1: CInt): Unit = extern
@@ -500,7 +500,7 @@ object window:
   def Fl_Menu_Window_delete(arg0: Ptr[Fl_Menu_Window]): Unit = extern
   def Fl_Menu_Window_set_image(arg0: Ptr[Fl_Menu_Window], arg1: Ptr[Byte]): Unit = extern
   def Fl_Menu_Window_handle(self: Ptr[Fl_Menu_Window], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Menu_Window_handle_event(self: Ptr[Fl_Menu_Window], event: CInt): CInt = extern
+  @blocking def Fl_Menu_Window_handle_event(self: Ptr[Fl_Menu_Window], event: CInt): CInt = extern
   def Fl_Menu_Window_draw(self: Ptr[Fl_Menu_Window], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Menu_Window_resize_callback(self: Ptr[Fl_Menu_Window], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Menu_Window_set_when(arg0: Ptr[Fl_Menu_Window], arg1: CInt): Unit = extern
@@ -648,7 +648,7 @@ object window:
   def Fl_Overlay_Window_delete(arg0: Ptr[Fl_Overlay_Window]): Unit = extern
   def Fl_Overlay_Window_set_image(arg0: Ptr[Fl_Overlay_Window], arg1: Ptr[Byte]): Unit = extern
   def Fl_Overlay_Window_handle(self: Ptr[Fl_Overlay_Window], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Overlay_Window_handle_event(self: Ptr[Fl_Overlay_Window], event: CInt): CInt = extern
+  @blocking def Fl_Overlay_Window_handle_event(self: Ptr[Fl_Overlay_Window], event: CInt): CInt = extern
   def Fl_Overlay_Window_draw(self: Ptr[Fl_Overlay_Window], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Overlay_Window_resize_callback(self: Ptr[Fl_Overlay_Window], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Overlay_Window_set_when(arg0: Ptr[Fl_Overlay_Window], arg1: CInt): Unit = extern
@@ -802,7 +802,7 @@ object window:
   def Fl_Gl_Window_delete(arg0: Ptr[Fl_Gl_Window]): Unit = extern
   def Fl_Gl_Window_set_image(arg0: Ptr[Fl_Gl_Window], arg1: Ptr[Byte]): Unit = extern
   def Fl_Gl_Window_handle(self: Ptr[Fl_Gl_Window], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Gl_Window_handle_event(self: Ptr[Fl_Gl_Window], event: CInt): CInt = extern
+  @blocking def Fl_Gl_Window_handle_event(self: Ptr[Fl_Gl_Window], event: CInt): CInt = extern
   def Fl_Gl_Window_draw(self: Ptr[Fl_Gl_Window], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Gl_Window_resize_callback(self: Ptr[Fl_Gl_Window], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Gl_Window_set_when(arg0: Ptr[Fl_Gl_Window], arg1: CInt): Unit = extern
@@ -972,7 +972,7 @@ object window:
   def Fl_Glut_Window_delete(arg0: Ptr[Fl_Glut_Window]): Unit = extern
   def Fl_Glut_Window_set_image(arg0: Ptr[Fl_Glut_Window], arg1: Ptr[Byte]): Unit = extern
   def Fl_Glut_Window_handle(self: Ptr[Fl_Glut_Window], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Glut_Window_handle_event(self: Ptr[Fl_Glut_Window], event: CInt): CInt = extern
+  @blocking def Fl_Glut_Window_handle_event(self: Ptr[Fl_Glut_Window], event: CInt): CInt = extern
   def Fl_Glut_Window_draw(self: Ptr[Fl_Glut_Window], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Glut_Window_resize_callback(self: Ptr[Fl_Glut_Window], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Glut_Window_set_when(arg0: Ptr[Fl_Glut_Window], arg1: CInt): Unit = extern

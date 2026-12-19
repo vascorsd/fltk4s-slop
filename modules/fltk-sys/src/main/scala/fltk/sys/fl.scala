@@ -117,8 +117,8 @@ object fl:
   def Fl_selection_color(r: CUnsignedChar, g: CUnsignedChar, b: CUnsignedChar): Unit = extern
   def Fl_inactive_color(r: CUnsignedChar, g: CUnsignedChar, b: CUnsignedChar): Unit = extern
   def Fl_get_system_colors(): Unit = extern
-  def Fl_handle(arg0: CInt, arg1: Ptr[Byte]): CInt = extern
-  def Fl_handle_(arg0: CInt, arg1: Ptr[Byte]): CInt = extern
+  @blocking def Fl_handle(arg0: CInt, arg1: Ptr[Byte]): CInt = extern
+  @blocking def Fl_handle_(arg0: CInt, arg1: Ptr[Byte]): CInt = extern
   def Fl_add_idle(arg0: CFuncPtr1[Ptr[Byte], Unit], arg1: Ptr[Byte]): Unit = extern
   def Fl_has_idle(arg0: CFuncPtr1[Ptr[Byte], Unit], arg1: Ptr[Byte]): CInt = extern
   def Fl_remove_idle(arg0: CFuncPtr1[Ptr[Byte], Unit], arg1: Ptr[Byte]): Unit = extern

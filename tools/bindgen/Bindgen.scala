@@ -53,6 +53,13 @@ object Bindgen:
     blocking(name) || name == "Fl_dnd" // drag & drop: modal loop on X11/Windows
     || name.endsWith("_wait_for_expose")
     || name.endsWith("_popup") || name.endsWith("_pulldown") // menus loop on Fl::wait()
+    // Sending an event by hand can start a nested loop (FL_PUSH on a menu
+    // button or choice runs its pulldown), and loading a text file that isn't
+    // UTF-8 shows a modal fl_alert (Fl_Text_Buffer::transcoding_warning_action).
+    // Found by docs/research/gc-cpp-interop.md and fltk-docs.md.
+    || name.endsWith("_handle_event") || name == "Fl_handle" || name == "Fl_handle_"
+    || name == "Fl_Text_Buffer_load_file" || name == "Fl_Text_Buffer_insertfile"
+    || name == "Fl_Text_Buffer_appendfile"
 
   // ---------------------------------------------------------------- C types --
   enum TypeDef:

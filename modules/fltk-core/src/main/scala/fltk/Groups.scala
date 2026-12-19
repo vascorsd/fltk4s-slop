@@ -167,9 +167,13 @@ trait TabsMethods:
 
   /** The selected tab (child). */
   def value: Option[Widget] = Widget.fromRaw(G.Fl_Tabs_value(tp))
-  /** Selects tab `w`; throws if it isn't a child. */
+  /** Selects tab `w`; throws if it isn't a child. (FLTK returns 0 both for
+    * "not a child" and "already selected", so membership is checked first.)
+    */
   def value_=(w: Widget): Unit =
-    if G.Fl_Tabs_set_value(tp, w.widgetPtr) == 0 then throw IllegalArgumentException(s"$w is not a tab of $self")
+    if find(w) >= childCount then throw IllegalArgumentException(s"$w is not a tab of $self")
+    G.Fl_Tabs_set_value(tp, w.widgetPtr)
+    ()
   def setValue(w: Widget): Unit = value = w
   /** The tab being pushed (mouse down on its label), if any. */
   def push: Option[Widget] = Widget.fromRaw(G.Fl_Tabs_push(tp))

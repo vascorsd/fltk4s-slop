@@ -45,7 +45,7 @@ object button:
   def Fl_Button_delete(arg0: Ptr[Fl_Button]): Unit = extern
   def Fl_Button_set_image(arg0: Ptr[Fl_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Button_handle(self: Ptr[Fl_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Button_handle_event(self: Ptr[Fl_Button], event: CInt): CInt = extern
+  @blocking def Fl_Button_handle_event(self: Ptr[Fl_Button], event: CInt): CInt = extern
   def Fl_Button_draw(self: Ptr[Fl_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Button_resize_callback(self: Ptr[Fl_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Button_set_when(arg0: Ptr[Fl_Button], arg1: CInt): Unit = extern
@@ -140,7 +140,7 @@ object button:
   def Fl_Check_Button_delete(arg0: Ptr[Fl_Check_Button]): Unit = extern
   def Fl_Check_Button_set_image(arg0: Ptr[Fl_Check_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Check_Button_handle(self: Ptr[Fl_Check_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Check_Button_handle_event(self: Ptr[Fl_Check_Button], event: CInt): CInt = extern
+  @blocking def Fl_Check_Button_handle_event(self: Ptr[Fl_Check_Button], event: CInt): CInt = extern
   def Fl_Check_Button_draw(self: Ptr[Fl_Check_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Check_Button_resize_callback(self: Ptr[Fl_Check_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Check_Button_set_when(arg0: Ptr[Fl_Check_Button], arg1: CInt): Unit = extern
@@ -237,7 +237,7 @@ object button:
   def Fl_Radio_Button_delete(arg0: Ptr[Fl_Radio_Button]): Unit = extern
   def Fl_Radio_Button_set_image(arg0: Ptr[Fl_Radio_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Radio_Button_handle(self: Ptr[Fl_Radio_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Radio_Button_handle_event(self: Ptr[Fl_Radio_Button], event: CInt): CInt = extern
+  @blocking def Fl_Radio_Button_handle_event(self: Ptr[Fl_Radio_Button], event: CInt): CInt = extern
   def Fl_Radio_Button_draw(self: Ptr[Fl_Radio_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Radio_Button_resize_callback(self: Ptr[Fl_Radio_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Radio_Button_set_when(arg0: Ptr[Fl_Radio_Button], arg1: CInt): Unit = extern
@@ -334,7 +334,7 @@ object button:
   def Fl_Toggle_Button_delete(arg0: Ptr[Fl_Toggle_Button]): Unit = extern
   def Fl_Toggle_Button_set_image(arg0: Ptr[Fl_Toggle_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Toggle_Button_handle(self: Ptr[Fl_Toggle_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Toggle_Button_handle_event(self: Ptr[Fl_Toggle_Button], event: CInt): CInt = extern
+  @blocking def Fl_Toggle_Button_handle_event(self: Ptr[Fl_Toggle_Button], event: CInt): CInt = extern
   def Fl_Toggle_Button_draw(self: Ptr[Fl_Toggle_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Toggle_Button_resize_callback(self: Ptr[Fl_Toggle_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Toggle_Button_set_when(arg0: Ptr[Fl_Toggle_Button], arg1: CInt): Unit = extern
@@ -431,7 +431,7 @@ object button:
   def Fl_Round_Button_delete(arg0: Ptr[Fl_Round_Button]): Unit = extern
   def Fl_Round_Button_set_image(arg0: Ptr[Fl_Round_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Round_Button_handle(self: Ptr[Fl_Round_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Round_Button_handle_event(self: Ptr[Fl_Round_Button], event: CInt): CInt = extern
+  @blocking def Fl_Round_Button_handle_event(self: Ptr[Fl_Round_Button], event: CInt): CInt = extern
   def Fl_Round_Button_draw(self: Ptr[Fl_Round_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Round_Button_resize_callback(self: Ptr[Fl_Round_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Round_Button_set_when(arg0: Ptr[Fl_Round_Button], arg1: CInt): Unit = extern
@@ -528,7 +528,7 @@ object button:
   def Fl_Radio_Round_Button_delete(arg0: Ptr[Fl_Radio_Round_Button]): Unit = extern
   def Fl_Radio_Round_Button_set_image(arg0: Ptr[Fl_Radio_Round_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Radio_Round_Button_handle(self: Ptr[Fl_Radio_Round_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Radio_Round_Button_handle_event(self: Ptr[Fl_Radio_Round_Button], event: CInt): CInt = extern
+  @blocking def Fl_Radio_Round_Button_handle_event(self: Ptr[Fl_Radio_Round_Button], event: CInt): CInt = extern
   def Fl_Radio_Round_Button_draw(self: Ptr[Fl_Radio_Round_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Radio_Round_Button_resize_callback(self: Ptr[Fl_Radio_Round_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Radio_Round_Button_set_when(arg0: Ptr[Fl_Radio_Round_Button], arg1: CInt): Unit = extern
@@ -625,7 +625,7 @@ object button:
   def Fl_Radio_Light_Button_delete(arg0: Ptr[Fl_Radio_Light_Button]): Unit = extern
   def Fl_Radio_Light_Button_set_image(arg0: Ptr[Fl_Radio_Light_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Radio_Light_Button_handle(self: Ptr[Fl_Radio_Light_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Radio_Light_Button_handle_event(self: Ptr[Fl_Radio_Light_Button], event: CInt): CInt = extern
+  @blocking def Fl_Radio_Light_Button_handle_event(self: Ptr[Fl_Radio_Light_Button], event: CInt): CInt = extern
   def Fl_Radio_Light_Button_draw(self: Ptr[Fl_Radio_Light_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Radio_Light_Button_resize_callback(self: Ptr[Fl_Radio_Light_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Radio_Light_Button_set_when(arg0: Ptr[Fl_Radio_Light_Button], arg1: CInt): Unit = extern
@@ -722,7 +722,7 @@ object button:
   def Fl_Light_Button_delete(arg0: Ptr[Fl_Light_Button]): Unit = extern
   def Fl_Light_Button_set_image(arg0: Ptr[Fl_Light_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Light_Button_handle(self: Ptr[Fl_Light_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Light_Button_handle_event(self: Ptr[Fl_Light_Button], event: CInt): CInt = extern
+  @blocking def Fl_Light_Button_handle_event(self: Ptr[Fl_Light_Button], event: CInt): CInt = extern
   def Fl_Light_Button_draw(self: Ptr[Fl_Light_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Light_Button_resize_callback(self: Ptr[Fl_Light_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Light_Button_set_when(arg0: Ptr[Fl_Light_Button], arg1: CInt): Unit = extern
@@ -819,7 +819,7 @@ object button:
   def Fl_Repeat_Button_delete(arg0: Ptr[Fl_Repeat_Button]): Unit = extern
   def Fl_Repeat_Button_set_image(arg0: Ptr[Fl_Repeat_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Repeat_Button_handle(self: Ptr[Fl_Repeat_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Repeat_Button_handle_event(self: Ptr[Fl_Repeat_Button], event: CInt): CInt = extern
+  @blocking def Fl_Repeat_Button_handle_event(self: Ptr[Fl_Repeat_Button], event: CInt): CInt = extern
   def Fl_Repeat_Button_draw(self: Ptr[Fl_Repeat_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Repeat_Button_resize_callback(self: Ptr[Fl_Repeat_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Repeat_Button_set_when(arg0: Ptr[Fl_Repeat_Button], arg1: CInt): Unit = extern
@@ -914,7 +914,7 @@ object button:
   def Fl_Return_Button_delete(arg0: Ptr[Fl_Return_Button]): Unit = extern
   def Fl_Return_Button_set_image(arg0: Ptr[Fl_Return_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Return_Button_handle(self: Ptr[Fl_Return_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Return_Button_handle_event(self: Ptr[Fl_Return_Button], event: CInt): CInt = extern
+  @blocking def Fl_Return_Button_handle_event(self: Ptr[Fl_Return_Button], event: CInt): CInt = extern
   def Fl_Return_Button_draw(self: Ptr[Fl_Return_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Return_Button_resize_callback(self: Ptr[Fl_Return_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Return_Button_set_when(arg0: Ptr[Fl_Return_Button], arg1: CInt): Unit = extern
@@ -1009,7 +1009,7 @@ object button:
   def Fl_Shortcut_Button_delete(arg0: Ptr[Fl_Shortcut_Button]): Unit = extern
   def Fl_Shortcut_Button_set_image(arg0: Ptr[Fl_Shortcut_Button], arg1: Ptr[Byte]): Unit = extern
   def Fl_Shortcut_Button_handle(self: Ptr[Fl_Shortcut_Button], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Shortcut_Button_handle_event(self: Ptr[Fl_Shortcut_Button], event: CInt): CInt = extern
+  @blocking def Fl_Shortcut_Button_handle_event(self: Ptr[Fl_Shortcut_Button], event: CInt): CInt = extern
   def Fl_Shortcut_Button_draw(self: Ptr[Fl_Shortcut_Button], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Shortcut_Button_resize_callback(self: Ptr[Fl_Shortcut_Button], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Shortcut_Button_set_when(arg0: Ptr[Fl_Shortcut_Button], arg1: CInt): Unit = extern

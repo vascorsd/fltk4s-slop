@@ -54,9 +54,20 @@ trait WindowExt extends GroupExt:
   final def opacity_=(a: Int): Unit      = windowOps.set_alpha(p, a.toUByte)
   final def setCursor(c: Cursor): Unit   = windowOps.set_cursor(p, c.code) // FLTK has no getter
   final def defaultCursor(c: Cursor): Unit = windowOps.default_cursor(p, c.code)
-  /** Uses `img` as mouse cursor, with its hot spot at (hotX, hotY). */
+  /** Uses `img` as mouse cursor, with its hot spot at (hotX, hotY).
+    *
+    * cfltk casts the image to `Fl_RGB_Image*` (cfl_window.cpp:212-216), so
+    * other image types are converted first, as for [[setIcon]]. FLTK copies
+    * the pixels (Fl_cocoa.mm:4080), so the converted copy is closed after.
+    */
   final def setCursorImage(img: Image, hotX: Int, hotY: Int): Unit =
-    windowOps.set_cursor_image(p, img.raw.asInstanceOf[Ptr[Byte]], hotX, hotY)
+    val q = p
+    img match
+      case rgb: RgbImage => windowOps.set_cursor_image(q, rgb.raw.asInstanceOf[Ptr[Byte]], hotX, hotY)
+      case other =>
+        val rgb = other.toRgb
+        try windowOps.set_cursor_image(q, rgb.raw.asInstanceOf[Ptr[Byte]], hotX, hotY)
+        finally rgb.close()
   /** Window class name (X11 WM_CLASS, Wayland app id). */
   final def xclass: String               = str(windowOps.xclass(p))
   final def xclass_=(s: String): Unit    = { val q = p; Zone(windowOps.set_xclass(q, toCString(s))) }

@@ -45,7 +45,7 @@ object browser:
   def Fl_Browser_delete(arg0: Ptr[Fl_Browser]): Unit = extern
   def Fl_Browser_set_image(arg0: Ptr[Fl_Browser], arg1: Ptr[Byte]): Unit = extern
   def Fl_Browser_handle(self: Ptr[Fl_Browser], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Browser_handle_event(self: Ptr[Fl_Browser], event: CInt): CInt = extern
+  @blocking def Fl_Browser_handle_event(self: Ptr[Fl_Browser], event: CInt): CInt = extern
   def Fl_Browser_draw(self: Ptr[Fl_Browser], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Browser_resize_callback(self: Ptr[Fl_Browser], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Browser_set_when(arg0: Ptr[Fl_Browser], arg1: CInt): Unit = extern
@@ -176,7 +176,7 @@ object browser:
   def Fl_Hold_Browser_delete(arg0: Ptr[Fl_Hold_Browser]): Unit = extern
   def Fl_Hold_Browser_set_image(arg0: Ptr[Fl_Hold_Browser], arg1: Ptr[Byte]): Unit = extern
   def Fl_Hold_Browser_handle(self: Ptr[Fl_Hold_Browser], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Hold_Browser_handle_event(self: Ptr[Fl_Hold_Browser], event: CInt): CInt = extern
+  @blocking def Fl_Hold_Browser_handle_event(self: Ptr[Fl_Hold_Browser], event: CInt): CInt = extern
   def Fl_Hold_Browser_draw(self: Ptr[Fl_Hold_Browser], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Hold_Browser_resize_callback(self: Ptr[Fl_Hold_Browser], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Hold_Browser_set_when(arg0: Ptr[Fl_Hold_Browser], arg1: CInt): Unit = extern
@@ -307,7 +307,7 @@ object browser:
   def Fl_Select_Browser_delete(arg0: Ptr[Fl_Select_Browser]): Unit = extern
   def Fl_Select_Browser_set_image(arg0: Ptr[Fl_Select_Browser], arg1: Ptr[Byte]): Unit = extern
   def Fl_Select_Browser_handle(self: Ptr[Fl_Select_Browser], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Select_Browser_handle_event(self: Ptr[Fl_Select_Browser], event: CInt): CInt = extern
+  @blocking def Fl_Select_Browser_handle_event(self: Ptr[Fl_Select_Browser], event: CInt): CInt = extern
   def Fl_Select_Browser_draw(self: Ptr[Fl_Select_Browser], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Select_Browser_resize_callback(self: Ptr[Fl_Select_Browser], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Select_Browser_set_when(arg0: Ptr[Fl_Select_Browser], arg1: CInt): Unit = extern
@@ -438,7 +438,7 @@ object browser:
   def Fl_Multi_Browser_delete(arg0: Ptr[Fl_Multi_Browser]): Unit = extern
   def Fl_Multi_Browser_set_image(arg0: Ptr[Fl_Multi_Browser], arg1: Ptr[Byte]): Unit = extern
   def Fl_Multi_Browser_handle(self: Ptr[Fl_Multi_Browser], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Multi_Browser_handle_event(self: Ptr[Fl_Multi_Browser], event: CInt): CInt = extern
+  @blocking def Fl_Multi_Browser_handle_event(self: Ptr[Fl_Multi_Browser], event: CInt): CInt = extern
   def Fl_Multi_Browser_draw(self: Ptr[Fl_Multi_Browser], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Multi_Browser_resize_callback(self: Ptr[Fl_Multi_Browser], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Multi_Browser_set_when(arg0: Ptr[Fl_Multi_Browser], arg1: CInt): Unit = extern
@@ -569,7 +569,7 @@ object browser:
   def Fl_File_Browser_delete(arg0: Ptr[Fl_File_Browser]): Unit = extern
   def Fl_File_Browser_set_image(arg0: Ptr[Fl_File_Browser], arg1: Ptr[Byte]): Unit = extern
   def Fl_File_Browser_handle(self: Ptr[Fl_File_Browser], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_File_Browser_handle_event(self: Ptr[Fl_File_Browser], event: CInt): CInt = extern
+  @blocking def Fl_File_Browser_handle_event(self: Ptr[Fl_File_Browser], event: CInt): CInt = extern
   def Fl_File_Browser_draw(self: Ptr[Fl_File_Browser], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_File_Browser_resize_callback(self: Ptr[Fl_File_Browser], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_File_Browser_set_when(arg0: Ptr[Fl_File_Browser], arg1: CInt): Unit = extern
@@ -706,7 +706,7 @@ object browser:
   def Fl_Check_Browser_delete(arg0: Ptr[Fl_Check_Browser]): Unit = extern
   def Fl_Check_Browser_set_image(arg0: Ptr[Fl_Check_Browser], arg1: Ptr[Byte]): Unit = extern
   def Fl_Check_Browser_handle(self: Ptr[Fl_Check_Browser], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Check_Browser_handle_event(self: Ptr[Fl_Check_Browser], event: CInt): CInt = extern
+  @blocking def Fl_Check_Browser_handle_event(self: Ptr[Fl_Check_Browser], event: CInt): CInt = extern
   def Fl_Check_Browser_draw(self: Ptr[Fl_Check_Browser], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Check_Browser_resize_callback(self: Ptr[Fl_Check_Browser], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Check_Browser_set_when(arg0: Ptr[Fl_Check_Browser], arg1: CInt): Unit = extern

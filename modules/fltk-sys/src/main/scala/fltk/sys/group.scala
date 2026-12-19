@@ -45,7 +45,7 @@ object group:
   def Fl_Group_delete(arg0: Ptr[Fl_Group]): Unit = extern
   def Fl_Group_set_image(arg0: Ptr[Fl_Group], arg1: Ptr[Byte]): Unit = extern
   def Fl_Group_handle(self: Ptr[Fl_Group], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Group_handle_event(self: Ptr[Fl_Group], event: CInt): CInt = extern
+  @blocking def Fl_Group_handle_event(self: Ptr[Fl_Group], event: CInt): CInt = extern
   def Fl_Group_draw(self: Ptr[Fl_Group], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Group_resize_callback(self: Ptr[Fl_Group], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Group_set_when(arg0: Ptr[Fl_Group], arg1: CInt): Unit = extern
@@ -151,7 +151,7 @@ object group:
   def Fl_Overlay_Group_delete(arg0: Ptr[Fl_Overlay_Group]): Unit = extern
   def Fl_Overlay_Group_set_image(arg0: Ptr[Fl_Overlay_Group], arg1: Ptr[Byte]): Unit = extern
   def Fl_Overlay_Group_handle(self: Ptr[Fl_Overlay_Group], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Overlay_Group_handle_event(self: Ptr[Fl_Overlay_Group], event: CInt): CInt = extern
+  @blocking def Fl_Overlay_Group_handle_event(self: Ptr[Fl_Overlay_Group], event: CInt): CInt = extern
   def Fl_Overlay_Group_draw(self: Ptr[Fl_Overlay_Group], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Overlay_Group_resize_callback(self: Ptr[Fl_Overlay_Group], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Overlay_Group_set_when(arg0: Ptr[Fl_Overlay_Group], arg1: CInt): Unit = extern
@@ -255,7 +255,7 @@ object group:
   def Fl_Pack_delete(arg0: Ptr[Fl_Pack]): Unit = extern
   def Fl_Pack_set_image(arg0: Ptr[Fl_Pack], arg1: Ptr[Byte]): Unit = extern
   def Fl_Pack_handle(self: Ptr[Fl_Pack], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Pack_handle_event(self: Ptr[Fl_Pack], event: CInt): CInt = extern
+  @blocking def Fl_Pack_handle_event(self: Ptr[Fl_Pack], event: CInt): CInt = extern
   def Fl_Pack_draw(self: Ptr[Fl_Pack], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Pack_resize_callback(self: Ptr[Fl_Pack], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Pack_set_when(arg0: Ptr[Fl_Pack], arg1: CInt): Unit = extern
@@ -361,7 +361,7 @@ object group:
   def Fl_Scroll_delete(arg0: Ptr[Fl_Scroll]): Unit = extern
   def Fl_Scroll_set_image(arg0: Ptr[Fl_Scroll], arg1: Ptr[Byte]): Unit = extern
   def Fl_Scroll_handle(self: Ptr[Fl_Scroll], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Scroll_handle_event(self: Ptr[Fl_Scroll], event: CInt): CInt = extern
+  @blocking def Fl_Scroll_handle_event(self: Ptr[Fl_Scroll], event: CInt): CInt = extern
   def Fl_Scroll_draw(self: Ptr[Fl_Scroll], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Scroll_resize_callback(self: Ptr[Fl_Scroll], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Scroll_set_when(arg0: Ptr[Fl_Scroll], arg1: CInt): Unit = extern
@@ -472,7 +472,7 @@ object group:
   def Fl_Tabs_delete(arg0: Ptr[Fl_Tabs]): Unit = extern
   def Fl_Tabs_set_image(arg0: Ptr[Fl_Tabs], arg1: Ptr[Byte]): Unit = extern
   def Fl_Tabs_handle(self: Ptr[Fl_Tabs], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Tabs_handle_event(self: Ptr[Fl_Tabs], event: CInt): CInt = extern
+  @blocking def Fl_Tabs_handle_event(self: Ptr[Fl_Tabs], event: CInt): CInt = extern
   def Fl_Tabs_draw(self: Ptr[Fl_Tabs], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Tabs_resize_callback(self: Ptr[Fl_Tabs], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Tabs_set_when(arg0: Ptr[Fl_Tabs], arg1: CInt): Unit = extern
@@ -584,7 +584,7 @@ object group:
   def Fl_Tile_delete(arg0: Ptr[Fl_Tile]): Unit = extern
   def Fl_Tile_set_image(arg0: Ptr[Fl_Tile], arg1: Ptr[Byte]): Unit = extern
   def Fl_Tile_handle(self: Ptr[Fl_Tile], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Tile_handle_event(self: Ptr[Fl_Tile], event: CInt): CInt = extern
+  @blocking def Fl_Tile_handle_event(self: Ptr[Fl_Tile], event: CInt): CInt = extern
   def Fl_Tile_draw(self: Ptr[Fl_Tile], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Tile_resize_callback(self: Ptr[Fl_Tile], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Tile_set_when(arg0: Ptr[Fl_Tile], arg1: CInt): Unit = extern
@@ -691,7 +691,7 @@ object group:
   def Fl_Wizard_delete(arg0: Ptr[Fl_Wizard]): Unit = extern
   def Fl_Wizard_set_image(arg0: Ptr[Fl_Wizard], arg1: Ptr[Byte]): Unit = extern
   def Fl_Wizard_handle(self: Ptr[Fl_Wizard], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Wizard_handle_event(self: Ptr[Fl_Wizard], event: CInt): CInt = extern
+  @blocking def Fl_Wizard_handle_event(self: Ptr[Fl_Wizard], event: CInt): CInt = extern
   def Fl_Wizard_draw(self: Ptr[Fl_Wizard], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Wizard_resize_callback(self: Ptr[Fl_Wizard], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Wizard_set_when(arg0: Ptr[Fl_Wizard], arg1: CInt): Unit = extern
@@ -799,7 +799,7 @@ object group:
   def Fl_Color_Chooser_delete(arg0: Ptr[Fl_Color_Chooser]): Unit = extern
   def Fl_Color_Chooser_set_image(arg0: Ptr[Fl_Color_Chooser], arg1: Ptr[Byte]): Unit = extern
   def Fl_Color_Chooser_handle(self: Ptr[Fl_Color_Chooser], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Color_Chooser_handle_event(self: Ptr[Fl_Color_Chooser], event: CInt): CInt = extern
+  @blocking def Fl_Color_Chooser_handle_event(self: Ptr[Fl_Color_Chooser], event: CInt): CInt = extern
   def Fl_Color_Chooser_draw(self: Ptr[Fl_Color_Chooser], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Color_Chooser_resize_callback(self: Ptr[Fl_Color_Chooser], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Color_Chooser_set_when(arg0: Ptr[Fl_Color_Chooser], arg1: CInt): Unit = extern
@@ -907,7 +907,7 @@ object group:
   def Fl_Flex_delete(arg0: Ptr[Fl_Flex]): Unit = extern
   def Fl_Flex_set_image(arg0: Ptr[Fl_Flex], arg1: Ptr[Byte]): Unit = extern
   def Fl_Flex_handle(self: Ptr[Fl_Flex], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Flex_handle_event(self: Ptr[Fl_Flex], event: CInt): CInt = extern
+  @blocking def Fl_Flex_handle_event(self: Ptr[Fl_Flex], event: CInt): CInt = extern
   def Fl_Flex_draw(self: Ptr[Fl_Flex], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Flex_resize_callback(self: Ptr[Fl_Flex], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Flex_set_when(arg0: Ptr[Fl_Flex], arg1: CInt): Unit = extern
@@ -1018,7 +1018,7 @@ object group:
   def Fl_Grid_delete(arg0: Ptr[Fl_Grid]): Unit = extern
   def Fl_Grid_set_image(arg0: Ptr[Fl_Grid], arg1: Ptr[Byte]): Unit = extern
   def Fl_Grid_handle(self: Ptr[Fl_Grid], cb: custom_handler_callback, data: Ptr[Byte]): Unit = extern
-  def Fl_Grid_handle_event(self: Ptr[Fl_Grid], event: CInt): CInt = extern
+  @blocking def Fl_Grid_handle_event(self: Ptr[Fl_Grid], event: CInt): CInt = extern
   def Fl_Grid_draw(self: Ptr[Fl_Grid], cb: custom_draw_callback, data: Ptr[Byte]): Unit = extern
   def Fl_Grid_resize_callback(self: Ptr[Fl_Grid], cb: CFuncPtr6[Ptr[Fl_Widget], CInt, CInt, CInt, CInt, Ptr[Byte], Unit], data: Ptr[Byte]): Unit = extern
   def Fl_Grid_set_when(arg0: Ptr[Fl_Grid], arg1: CInt): Unit = extern
