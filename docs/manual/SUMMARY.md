@@ -30,6 +30,7 @@ Chapter order of the book. `tools/gen-book.py` reads this file.
 - [Images](tutorial-images.md)
 - [Timers and threads](tutorial-timers-threads.md)
 - [The fp layer: IO, Resource, Stream](tutorial-fp.md)
+- [Tic-tac-toe, from nothing to a game](tutorial-tictactoe.md)
 
 # Concepts
 
@@ -68,5 +69,12 @@ Chapter order of the book. `tools/gen-book.py` reads this file.
 - [Examples not ported yet](../PENDING-EXAMPLES.md)
 - [Journal](../JOURNAL.md)
 - [Draft upstream reports](../upstream-reports.md)
-- [Other FLTK bindings](../research/other-bindings.md)
+- [Research notes](../research/README.md)
+  - [Other FLTK bindings](../research/other-bindings.md)
+  - [The FLTK manual, checked](../research/fltk-docs.md)
+  - [Upstream status of our findings](../research/fltk-upstream-status.md)
+  - [The cfltk/fltk-rs ecosystem](../research/moalyousef-ecosystem.md)
+  - [Functional UI architectures](../research/fp-architectures.md)
+  - [GC'd languages and C++ toolkits](../research/gc-cpp-interop.md)
+  - [Recipe and tutorial catalog](../research/recipe-catalog.md)
 - [Licenses and notices](../../NOTICE.md)

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>Tic-tac-toe, from nothing to a game - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-tictactoe.html"><strong>13.</strong> Tic-tac-toe, from nothing to a game</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="how-it-works.html"><strong>14.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>15.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>16.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>17.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>18.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>19.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>20.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>21.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>22.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>23.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>24.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>25.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>26.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>27.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>28.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>29.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>30.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>31.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>32.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>33.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>34.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>35.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>36.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>37.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>38.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>39.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="readme.html"><strong>40.</strong> Research notes</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>41.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="fltk-docs.html"><strong>42.</strong> The FLTK manual, checked</a></li>
+<li class="chapter-item"><a href="fltk-upstream-status.html"><strong>43.</strong> Upstream status of our findings</a></li>
+<li class="chapter-item"><a href="moalyousef-ecosystem.html"><strong>44.</strong> The cfltk/fltk-rs ecosystem</a></li>
+<li class="chapter-item"><a href="fp-architectures.html"><strong>45.</strong> Functional UI architectures</a></li>
+<li class="chapter-item"><a href="gc-cpp-interop.html"><strong>46.</strong> GC&#x27;d languages and C++ toolkits</a></li>
+<li class="chapter-item"><a href="recipe-catalog.html"><strong>47.</strong> Recipe and tutorial catalog</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>48.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="tic-tac-toe-from-nothing-to-a-game"><a class="anchor" href="#tic-tac-toe-from-nothing-to-a-game">Tic-tac-toe, from nothing to a game</a></h1>
+<p>This chapter builds a complete game in seven steps. Each step is a whole program that runs on its
+own, so you can stop at any step and have something that works. It assumes you know some Scala and
+nothing about GUIs.</p>
+<p>The finished game has a 3×3 board, a status line, a list of moves you can click to go back in time,
+a highlighted winning line, keyboard keys 1 to 9, and a computer that plays O.</p>
+<p>Every program is in <code>examples/upstream/src/main/scala/tictactoe/</code>. Run one with</p>
+<pre><code class="language-sh">sbt <span class="s">&quot;upstream/run tictactoe/step1&quot;</span></code></pre>
+<p>The code below is copied from those files by <code>tools/gen-book.py</code>, which refuses to build the manual
+if the two differ. Each program also has a <code>selfTest</code> that presses its buttons and checks the
+result; <code>examples/upstream/smoke.sh tictactoe</code> runs them all. The order of the steps follows the
+React tutorial&#x27;s (board, state, turns, winner, history); the code is our own.</p>
+<h2 id="step-1-a-window-with-one-button"><a class="anchor" href="#step-1-a-window-with-one-button">Step 1: a window with one button</a></h2>
+<pre><code class="language-scala"><span class="k">val</span> window = Window(300, 300, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+<span class="k">val</span> square = Button(110, 110, 80, 80, <span class="s">&quot;X&quot;</span>)
+square.labelSize = 40
+window.end()
+
+window.show()
+App.run()</code></pre>
+<ul>
+<li><strong>Layout instead of coordinates.</strong> A <code>Grid</code> divides its area into rows and columns and places each
+widget with <code>setWidget(widget, row, column)</code>. The buttons are created without a position; the
+grid gives them one, and resizes them if the grid changes size. Square <code>i</code> goes in row <code>i / 3</code>,
+column <code>i % 3</code>. <code>margin</code> is the space around the grid, <code>gap</code> the space between cells.</li>
+<li><strong>Widgets are made in a loop.</strong> <code>Vector.tabulate(9)</code> makes nine buttons and keeps them in a
+<code>Vector</code>, so later code can find square <code>i</code> as <code>squares(i)</code>.</li>
+<li><strong>Callbacks.</strong> <code>setCallback { b =&gt; ... }</code> gives the button a function to run when it is clicked.
+The function receives the button that was clicked (<code>b</code>). Here it writes &quot;X&quot; on it.</li>
+</ul>
+<p>Every square says X, and nothing stops you clicking it twice. The program has no idea of whose turn
+it is, because it remembers nothing except what&#x27;s written on the buttons.</p>
+<h2 id="step-3-the-board-as-data-taking-turns"><a class="anchor" href="#step-3-the-board-as-data-taking-turns">Step 3: the board as data, taking turns</a></h2>
+<p>First, a few lines of plain Scala that describe the game, with no GUI at all. They live in
+<code>Board.scala</code> and the next steps use them:</p>
+<pre><code class="language-scala"><span class="k">enum</span> Player:
+  <span class="k">case</span> X, O
+  <span class="k">def</span> other: Player = <span class="k">if</span> this == X <span class="k">then</span> O <span class="k">else</span> X</code></pre>
+<p>Now the program keeps the state in two variables and <em>draws the buttons from it</em>:</p>
+<pre><code class="language-scala"><span class="k">val</span> window = Window(300, 300, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+<span class="k">val</span> grid   = Grid(0, 0, 300, 300)
+grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
+<span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
+  <span class="k">val</span> square = Button()
+  square.labelSize = 40
+  grid.setWidget(square, i / 3, i % 3)
+  square
+}
+grid.end()
+window.end()
+
+<span class="c">// The state: what is in each square and whose turn it is.</span>
+<span class="k">var</span> board: Board = Board.empty
+<span class="k">var</span> next         = Player.X
+
+<span class="c">// Make the buttons show the state. Called after every change.</span>
+<span class="k">def</span> render(): Unit =
+  <span class="k">for</span> (square, cell) &lt;- squares.zip(board) <span class="k">do</span>
+    square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
+
+<span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
+  square.setCallback { _ =&gt;
+    <span class="k">if</span> board(i).isEmpty <span class="k">then</span> <span class="c">// a full square ignores clicks</span>
+      board = board.updated(i, Some(next))
+      next = next.other
+      render()
+  }
+
+render()
+window.show()
+App.run()</code></pre>
+<ul>
+<li><code>Frame</code> is a widget that only shows a label. It sits under the grid, at y = 300.</li>
+<li><code>Board.winner(board)</code> (from <code>Board.scala</code>) checks the eight lines. It is a plain function of the
+board, so the status is computed in <code>render()</code> every time, never stored. Stored copies of
+something you can compute are how GUIs end up showing stale information.</li>
+<li>Once there is a winner or the board is full, clicks are ignored.</li>
+</ul>
+<h2 id="step-5-a-new-game-button-a-question-keyboard-keys"><a class="anchor" href="#step-5-a-new-game-button-a-question-keyboard-keys">Step 5: a new-game button, a question, keyboard keys</a></h2>
+<pre><code class="language-scala"><span class="k">val</span> window = Window(300, 340, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+<span class="k">val</span> grid   = Grid(0, 0, 300, 300)
+grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
+<span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
+  <span class="k">val</span> square = Button()
+  square.labelSize = 40
+  square.shortcut = Shortcut((&#x27;1&#x27; + i).toChar) <span class="c">// keys 1 to 9, in reading order</span>
+  grid.setWidget(square, i / 3, i % 3)
+  square
+}
+grid.end()
+<span class="k">val</span> status  = Frame(10, 300, 170, 30)
+status.labelSize = 18
+status.align = Align.Left | Align.Inside
+<span class="k">val</span> newGame = Button(190, 302, 100, 28, <span class="s">&quot;New game&quot;</span>)
+window.end()
+
+<span class="k">var</span> board: Board = Board.empty
+<span class="k">var</span> next         = Player.X
+
+<span class="k">def</span> over       = Board.winner(board).isDefined || Board.full(board)
+<span class="k">def</span> inProgress = board.exists(_.isDefined) &amp;&amp; !over
+
+<span class="k">def</span> render(): Unit =
+  <span class="k">for</span> (square, cell) &lt;- squares.zip(board) <span class="k">do</span> square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
+  status.label = Board.winner(board) <span class="k">match</span>
+    <span class="k">case</span> Some(p)                   =&gt; s<span class="s">&quot;Winner: $p&quot;</span>
+    <span class="k">case</span> None <span class="k">if</span> Board.full(board) =&gt; <span class="s">&quot;Draw&quot;</span>
+    <span class="k">case</span> None                      =&gt; s<span class="s">&quot;Next: $next&quot;</span>
+
+<span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
+  square.setCallback { _ =&gt;
+    <span class="k">if</span> !over &amp;&amp; board(i).isEmpty <span class="k">then</span>
+      board = board.updated(i, Some(next))
+      next = next.other
+      render()
+  }
+
+newGame.setCallback { _ =&gt;
+  <span class="c">// Dialog.choice waits for an answer (the window stays responsive) and</span>
+  <span class="c">// returns the number of the button pressed.</span>
+  <span class="k">val</span> sure = !inProgress ||
+    Dialog.choice(<span class="s">&quot;This game isn&#x27;t finished. Start a new one?&quot;</span>, <span class="s">&quot;Keep playing&quot;</span>, <span class="s">&quot;New game&quot;</span>) == 1
+  <span class="k">if</span> sure <span class="k">then</span>
+    board = Board.empty
+    next = Player.X
+    render()
+}
+
+render()
+window.show()
+App.run()</code></pre>
+<p><code>play</code> makes a new <code>Game</code>. If you went back and play a different move, the moves after it are dropped
+(<code>history.take(move + 1)</code>). All the rules are in this class; the GUI below only calls <code>play</code> and
+<code>goTo</code>:</p>
+<pre><code class="language-scala"><span class="k">val</span> window = Window(460, 340, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+<span class="k">val</span> grid   = Grid(0, 0, 300, 300)
+grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
+<span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
+  <span class="k">val</span> square = Button()
+  square.labelSize = 40
+  square.shortcut = Shortcut((&#x27;1&#x27; + i).toChar)
+  grid.setWidget(square, i / 3, i % 3)
+  square
+}
+grid.end()
+<span class="k">val</span> status = Frame(10, 300, 280, 30)
+status.labelSize = 18
+status.align = Align.Left | Align.Inside
+<span class="k">val</span> moves = HoldBrowser(300, 10, 150, 320) <span class="c">// a list where one line is selected</span>
+window.end()
+
+<span class="k">var</span> game = Game()
+
+<span class="k">def</span> render(): Unit =
+  <span class="k">for</span> (square, cell) &lt;- squares.zip(game.board) <span class="k">do</span> square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
+  status.label = game.status
+  <span class="c">// One line per board in the history; lines are numbered from 1.</span>
+  <span class="k">while</span> moves.size &gt; game.history.size <span class="k">do</span> moves.remove(moves.size)
+  <span class="k">while</span> moves.size &lt; game.history.size <span class="k">do</span>
+    moves.add(<span class="k">if</span> moves.size == 0 <span class="k">then</span> <span class="s">&quot;Game start&quot;</span> <span class="k">else</span> s<span class="s">&quot;Move #${moves.size}&quot;</span>)
+  moves.select(game.move + 1)
+
+<span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
+  square.setCallback { _ =&gt; game = game.play(i); render() }
+
+moves.setCallback { m =&gt;
+  <span class="k">if</span> m.value &gt; 0 <span class="k">then</span> <span class="c">// 0: a click below the last line selects nothing</span>
+    game = game.goTo(m.value - 1)
+  render()
+}
+
+render()
+window.show()
+App.run()</code></pre>
+<pre><code class="language-scala"></code></pre>
+<ul>
+<li><strong>Never sleep in a callback.</strong> To make the computer &quot;think&quot; for half a second, the tempting code is
+<code>Thread.sleep(500)</code> before its move. That would freeze the window: while a callback runs, the event
+loop doesn&#x27;t, so nothing is drawn and no click is handled. <code>App.addTimeout(0.5)(...)</code> asks the loop
+to call a function later and returns at once (<a href="tutorial-timers-threads.html">Timers and threads</a>).</li>
+<li>The <code>Timeout</code> it returns can be cancelled. Clicking a move in the list cancels a pending computer
+move (<code>stopThinking</code>), so the computer never plays on a board you just left.</li>
+<li><strong>Colours.</strong> The squares of the winning line get <code>Color.Green</code>; the others go back to
+<code>Color.Background</code>, the default for buttons. <code>redraw()</code> asks FLTK to draw them again.</li>
+<li><strong>Scheme.</strong> <code>App.setScheme(Scheme.Gtk)</code> changes how every widget is drawn (gradients, rounded
+boxes). Try <code>Scheme.Plastic</code>, <code>Scheme.Gleam</code> or <code>Scheme.Oxy</code>.</li>
+</ul>
+<h2 id="where-to-go-next"><a class="anchor" href="#where-to-go-next">Where to go next</a></h2>
+<ul>
+<li>Make the computer unbeatable (minimax: it&#x27;s a pure function of the board, and there are fewer than
+9! games).</li>
+<li>Let the window resize: <code>window.resizable(grid)</code>, and make the status and list follow (a <code>Flex</code>
+row, <a href="tutorial-layouts.html">Layouts</a>).</li>
+<li>Write the same game with the fp layer (<a href="tutorial-fp.html">The fp layer</a>): the <code>Game</code> class doesn&#x27;t
+change at all, only the code around it.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="tutorial-fp.html" title="The fp layer: IO, Resource, Stream">&larr; The fp layer: IO, Resource, Stream</a><a class="next" href="how-it-works.html" title="How it works, from first principles">How it works, from first principles &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>The cfltk/fltk-rs ecosystem - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="chapter-item"><a href="tutorial-tictactoe.html"><strong>13.</strong> Tic-tac-toe, from nothing to a game</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="how-it-works.html"><strong>14.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>15.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>16.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>17.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>18.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>19.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>20.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>21.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>22.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>23.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>24.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>25.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>26.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>27.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>28.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>29.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>30.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>31.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>32.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>33.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>34.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>35.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>36.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>37.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>38.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>39.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="readme.html"><strong>40.</strong> Research notes</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>41.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="fltk-docs.html"><strong>42.</strong> The FLTK manual, checked</a></li>
+<li class="chapter-item"><a href="fltk-upstream-status.html"><strong>43.</strong> Upstream status of our findings</a></li>
+<li class="chapter-item"><a class="active" href="moalyousef-ecosystem.html"><strong>44.</strong> The cfltk/fltk-rs ecosystem</a></li>
+<li class="chapter-item"><a href="fp-architectures.html"><strong>45.</strong> Functional UI architectures</a></li>
+<li class="chapter-item"><a href="gc-cpp-interop.html"><strong>46.</strong> GC&#x27;d languages and C++ toolkits</a></li>
+<li class="chapter-item"><a href="recipe-catalog.html"><strong>47.</strong> Recipe and tutorial catalog</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>48.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="the-cfltkfltk-rs-authors-ecosystem-what-to-learn-and-what-to-port"><a class="anchor" href="#the-cfltkfltk-rs-authors-ecosystem-what-to-learn-and-what-to-port">The cfltk/fltk-rs author&#x27;s ecosystem: what to learn and what to port</a></h1>
+<p><em>Rendered from <a href="moalyousef-ecosystem.html"><code>docs/research/moalyousef-ecosystem.md</code></a> in the repository.</em></p>
+<p>Date: 2026-12-18. Complements <a href="other-bindings.html">other-bindings.md</a> (which covers zfltk and the
+cfltk tracker up to #262) and is not a repeat of it.</p>
+<p><strong>Path conventions.</strong> <code>repo/path:12</code> means that file and line at the commit in the header, in
+<code>https://github.com/&lt;owner&gt;/&lt;repo&gt;/blob/&lt;commit&gt;/&lt;path&gt;</code>. Short names:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Short</th><th>Repository at commit</th></tr></thead>
+<tbody>
+<tr><td><code>fltk-rs/</code></td><td><a href="https://github.com/fltk-rs/fltk-rs/tree/fbc13b491ac5a4d2030cefde61d6659f714cedc4">fltk-rs/fltk-rs@fbc13b49</a> (the 1.5.24 we model)</td></tr>
+<tr><td><code>[CF]</code></td><td><a href="https://github.com/MoAlyousef/cfltk/tree/f14494e87eb772bdb9eb6cc1881e949218f41f6e">MoAlyousef/<wbr>cfltk@f14494e8</a> (1.5.24)</td></tr>
+<tr><td><code>[FL]</code></td><td><a href="https://github.com/fltk/fltk/tree/a4b9c2975a2d67435300e3f96a02c751dc458a04">fltk/fltk@a4b9c297</a> (1.4.5)</td></tr>
+<tr><td>others</td><td><code>https:/<wbr>/<wbr>github.<wbr>com/<wbr>fltk-<wbr>rs/<wbr>&lt;name&gt;</code> or <code>https:/<wbr>/<wbr>github.<wbr>com/<wbr>MoAlyousef/<wbr>&lt;name&gt;</code> at the commit in the header</td></tr>
+</tbody></table></div>
+<p>Paths starting with <code>../../</code> are files in this repository.</p>
+<p><strong>Ratings:</strong> HIGH = should change code, tests or docs here; MED = worth a recipe, test or note;
+LOW = background.</p>
+<h2 id="1-repositories"><a class="anchor" href="#1-repositories">1. Repositories</a></h2>
+<p>Stars and last push are from the GitHub API on 2026-12-18.</p>
+<h3 id="fltk-rs-organisation"><a class="anchor" href="#fltk-rs-organisation">fltk-rs organisation</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Repository</th><th>Purpose</th><th>Last commit, stars</th><th>License</th><th>Relevance</th></tr></thead>
+<tbody>
+<tr><td>fltk-rs</td><td>The Rust binding we model</td><td>2026-11-22, ~1880</td><td>MIT</td><td>HIGH: issues and discussions in section 5</td></tr>
+<tr><td>flemish</td><td>Elm/Iced-style architecture: view → virtual tree → diff → FLTK</td><td>2025-09-22, 26</td><td>MIT</td><td>HIGH (P1, P2, P3)</td></tr>
+<tr><td>fltk-theme</td><td>Colour themes, widget schemes (custom box drawing), widget themes</td><td>2026-11-30, 134</td><td>MIT</td><td>HIGH (P8)</td></tr>
+<tr><td>fl2rust + MoAlyousef/fluid-parser</td><td>FLUID <code>.fl</code> → Rust code generator, and its parser</td><td>2025-08-02, 56 / 2</td><td>MIT</td><td>HIGH (P12)</td></tr>
+<tr><td>fltk-book</td><td>The fltk-rs book</td><td>2025-04-15, 20</td><td>MIT</td><td>HIGH as a recipe map. Gotchas already in <a href="findings.html">FINDINGS §13</a></td></tr>
+<tr><td>demos</td><td>34 demos, mostly interop with other Rust crates</td><td>2025-04-01, 148</td><td>MIT</td><td>MED (section 4)</td></tr>
+<tr><td>fltk-evented</td><td>&quot;Listener&quot; widgets: poll <code>triggered()</code> in the loop, or <code>on_&lt;event&gt;</code></td><td>2024-11-02, 15</td><td>MIT</td><td>MED (P4)</td></tr>
+<tr><td>fltk-observe</td><td>Global state + custom-event broadcast</td><td>2025-04-02, 0</td><td>MIT</td><td>MED (P5)</td></tr>
+<tr><td>fltk-form</td><td>Derive a form from a struct</td><td>2023-04-01, 4</td><td>MIT</td><td>MED (P6)</td></tr>
+<tr><td>fltk-decl</td><td>UI from JSON/YAML/XML/TOML, hot reload</td><td>2023-09-09, 23</td><td>MIT</td><td>MED (P2, anti-pattern A2)</td></tr>
+<tr><td>fltk-extras</td><td>Toggle switches, cards, dials made from primitives</td><td>2023-09-05, 5</td><td><strong>none</strong></td><td>MED (P7); rewrite, don&#x27;t copy</td></tr>
+<tr><td>fltk-table</td><td><code>SmartTable</code>: data-backed, editable table</td><td>2025-08-10, 22</td><td>MIT</td><td>MED (P10)</td></tr>
+<tr><td>fltk-calendar</td><td>Date-picker dialog built on a table</td><td>2024-10-26, 10</td><td>MIT</td><td>MED (P11)</td></tr>
+<tr><td>fltk-anchor</td><td>Anchored resizing</td><td>2023-04-01, 3</td><td>MIT</td><td>MED (P9)</td></tr>
+<tr><td>fltk-accesskit</td><td>Screen-reader support through AccessKit</td><td>2025-09-22, 13</td><td>MIT</td><td>MED-LOW (P14)</td></tr>
+<tr><td>fltk-flow</td><td>Wraps the C++ <code>Fl_Flow</code> layout</td><td>2024-07-18, 3</td><td>MIT</td><td>LOW (needs a C++ module)</td></tr>
+<tr><td>fltk-grid, fltk-flex</td><td>Superseded by <code>Fl_Grid</code>/<code>Fl_Flex</code></td><td>2024-12-10 / 2021-09-24</td><td>MIT</td><td>LOW</td></tr>
+<tr><td>fltk-term</td><td>PTY terminal widget</td><td>2026-11-30, 2</td><td>MIT</td><td>LOW; examples SKIP (processes)</td></tr>
+<tr><td>fltk-webview, fltk-egui</td><td>Webview / egui inside an FLTK window</td><td>2026-11-30 / 2024-12-17</td><td>MIT</td><td>LOW</td></tr>
+<tr><td>fluid, fltk-build, fltk-check-env, flandres, fl2rust-<wbr>template(<wbr>-<wbr>multiwin)</td><td>Tooling, Android experiments, templates</td><td>2021–2024</td><td>MIT / none</td><td>LOW</td></tr>
+</tbody></table></div>
+<h3 id="moalyousef-besides-cfltk-and-zfltk"><a class="anchor" href="#moalyousef-besides-cfltk-and-zfltk">MoAlyousef (besides cfltk and zfltk)</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Repository</th><th>Purpose</th><th>Last commit, stars</th><th>License</th><th>Relevance</th></tr></thead>
+<tbody>
+<tr><td>fltk7guis</td><td>7GUIs in fltk-rs, <strong>including Circle Drawer and Cells</strong></td><td>2021-03-17, 0</td><td>MIT</td><td>HIGH (tutorials, section 4)</td></tr>
+<tr><td>FLMH</td><td>Single-header C++ helper: lambdas, handle/draw without subclassing, channels</td><td>2025-11-03, 7</td><td>MIT</td><td>MED (A1, handle order)</td></tr>
+<tr><td>reactif</td><td>Elm-like layer over FLTK in C++</td><td>2024-06-24, 1</td><td>MIT</td><td>MED-LOW (A1)</td></tr>
+<tr><td>fltk-richtext</td><td>Builder for styled <code>TextDisplay</code> text</td><td>2022-11-01, 2</td><td>MIT</td><td>MED (P13)</td></tr>
+<tr><td>sysinfo-gui</td><td>Real app: sidebar of views, dials, SVG buttons</td><td>2025-10-15, 36</td><td>MIT</td><td>MED as design reference; port SKIP (kills processes, writes files)</td></tr>
+<tr><td>tada</td><td>Todo app in x86-64 assembly over cfltk</td><td>2025-10-23, 0</td><td>MIT</td><td>MED (smallest tutorial target)</td></tr>
+<tr><td>Fl_Theme, fltk_theme_demo</td><td>C++ themes (precursor of fltk-theme); OS-look demo</td><td>2022 / 2026-12-09</td><td>MIT</td><td>LOW</td></tr>
+<tr><td>red</td><td>Tabbed editor with file tree and terminal</td><td>2025-10-02, 6</td><td>MIT</td><td>LOW; SKIP (processes, files)</td></tr>
+<tr><td>fltk-listview</td><td>Table-based list view</td><td>2025-01-14, 0</td><td><strong>none</strong></td><td>LOW</td></tr>
+<tr><td>FLTK_Dockable_Group</td><td>Dockable toolbars</td><td>2022-09-27, 5</td><td><strong>none</strong></td><td>LOW</td></tr>
+<tr><td>fl2json, fltk-scintilla, Fl_WebView, ufb, fltk-imgui, fleet (fork, BSD-3), erco-fltk-examples (fork, 4 examples, all covered here)</td><td>Experiments and forks</td><td>2021–2025</td><td>MIT / BSD-3</td><td>LOW</td></tr>
+<tr><td>blog</td><td>Posts: &quot;fltk-rs in 2022&quot;, FLTK on the web, ObjC runtime from Rust</td><td>2025-10-09</td><td>none</td><td>LOW: no post on FFI ownership design</td></tr>
+<tr><td>diskfmt, resters, focusmon, wv, red</td><td>Apps (disk formatting, REST tester, Windows focus monitor, webview)</td><td>2022–2026</td><td>MIT</td><td>LOW; all SKIP</td></tr>
+</tbody></table></div>
+<p>Not cloned (listed only): <code>fltk_prebuilds</code>, <code>fltk-gha</code>, <code>fltk_arm64_linux</code>, <code>fltk_arm64_macos</code>,
+<code>test-fltk-fluid</code>, <code>test_wayland</code>, <code>fluid-prebuilds</code>, <code>fltk_emscripten</code>, <code>fltk_wasm</code>,
+<code>fltk-rs-emscripten-example</code>, <code>cfltk-android</code>, and forks <code>go-fltk</code>, <code>FL_Flex</code>, <code>dillo</code>,
+<code>tablecruncher</code>, <code>egui-fltk-frontend</code>, <code>fltk_wasm32_emscripten</code>. Non-FLTK (floui, soloud-rs, …) skipped.</p>
+<p><strong>cfltk after 1.5.24.</strong> The <code>fltk1.4</code> branch is identical to the <code>1.5.24</code> tag (GitHub compare:
+0 ahead, 0 behind). No issue or PR after #262. The <code>main</code> branch is &quot;cfltk2&quot; (FLTK 1.5), 61 commits
+ahead; its widget hook header has the same <code>handle</code>/deletion code as 1.5.24. zfltk HEAD is still
+e73965b6, the commit other-bindings.md read.</p>
+<h2 id="2-patterns-worth-adopting"><a class="anchor" href="#2-patterns-worth-adopting">2. Patterns worth adopting</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Pattern</th><th>Source</th><th>What it solves</th><th>Where it maps</th></tr></thead>
+<tbody>
+<tr><td>P1</td><td><strong>Callbacks only send messages; the tree is rebuilt outside callbacks</strong></td><td>flemish <code>src/<wbr>application.<wbr>rs:192-<wbr>243</code> (one loop: <code>recv</code> → <code>update</code> → <code>view</code> → <code>patch</code>); fltk-rs discussion <a href="https://github.com/fltk-rs/fltk-rs/discussions/1398">#1398</a> (users defer rebuilds with a 0 s timeout); sysinfo-gui <code>src/gui/app.rs:126-139</code> (stop the view&#x27;s timer, then <code>clear()</code>, then build)</td><td>Deleting the widget whose callback is running</td><td>Core: a deferred <code>Group.clear()</code> (section 5, item 1). fltk-effect: already the <code>Mvu</code> shape</td></tr>
+<tr><td>P2</td><td><strong>Declarative view with property diffing</strong></td><td>flemish <code>src/<wbr>utils/<wbr>macros.<wbr>rs:56-<wbr>92</code> (same node type → patch, else replace subtree), <code>src/props.rs:160+</code> (<code>update_wprops</code> sets only changed props), <code>src/view/group.rs:8-43</code> (children diffed by position)</td><td>No redundant FLTK calls; stable widgets, so focus and typed text survive</td><td>A possible fltk-effect <code>View</code> DSL above <code>Mvu</code>. Two flemish flaws to avoid: children have no keys, and <code>replace_subtree</code> (<code>src/<wbr>utils/<wbr>subtree.<wbr>rs:5-<wbr>14</code>) mounts the new widget without <code>begin()</code> on the parent, so it lands in whatever <code>Fl_Group::current()</code> is (by reading, not run)</td></tr>
+<tr><td>P3</td><td><strong>Subscriptions keyed by identity</strong></td><td>flemish <code>src/<wbr>subscription.<wbr>rs:126-<wbr>178</code>: hash each subscription; restart it only when the hash changes</td><td>Timers and streams that survive re-renders</td><td>fltk-effect: keyed <code>switchMap</code> over a <code>Stream</code> of subscription keys</td></tr>
+<tr><td>P4</td><td><strong>Immediate-mode &quot;listener&quot; latch</strong></td><td>fltk-evented <code>src/blocking.rs:22-73</code>: the callback sets a flag; <code>triggered()</code> reads and clears it in <code>while app.wait()</code></td><td>Small programs without closures</td><td>Core helper for <code>while App.waitEvent() do …</code>. Its <code>on(event)</code> returns true and can swallow events (<code>:37-49</code>)</td></tr>
+<tr><td>P5</td><td><strong>State observers through a custom event</strong></td><td>fltk-observe <code>src/<wbr>lib.<wbr>rs:43,<wbr>70-<wbr>91,<wbr>131-<wbr>155</code>: <code>app::<wbr>handle(<wbr>STATE_<wbr>CHANGED, win)</code>; each view&#x27;s handle hook redraws from the state</td><td>One state, many views</td><td>Don&#x27;t copy the transport: FLTK only passes an unknown event to children that <code>takesevents()</code> ([FL] <code>src/Fl_Group.cxx:286-298</code>, <code>FL/Fl_Widget.H:976</code>), so <strong>hidden or inactive views miss updates</strong>. Prefer a registry of observers (fltk-effect <code>Hub</code>)</td></tr>
+<tr><td>P6</td><td><strong>Forms derived from a type</strong></td><td>fltk-form <code>fltk-<wbr>form/<wbr>src/<wbr>lib.<wbr>rs:414-<wbr>417</code> (trait), derive <code>fltk-<wbr>form-<wbr>derive/<wbr>src/<wbr>implementation.<wbr>rs:13-<wbr>110</code> (enum → <code>Choice</code>, struct → labelled <code>Pack</code>)</td><td>A settings form in one line</td><td>Scala 3 <code>Mirror</code>-derived <code>Form[A]</code> with <strong>typed</strong> read-back. fltk-form reads values back as strings found by label (<code>lib.rs:273-316</code>)</td></tr>
+<tr><td>P7</td><td><strong>Composite widgets that act like one widget</strong></td><td>fltk-extras <code>src/button.rs:7-68</code> (toggle switch = <code>ToggleButton</code> + symbol label <code>@+6square</code> moved left/right); fltk-rs <code>widget_extends!</code> (used at <code>:68</code>)</td><td>Reusable custom widgets</td><td>Core: a <code>Composite</code> base delegating geometry/label to its outer group. Recipes: toggle switch, card, hover button. No license: reimplement</td></tr>
+<tr><td>P8</td><td><strong>Themes as data plus box-drawing functions</strong></td><td>fltk-theme <code>src/lib.rs:59,117,175</code> (<code>apply</code>), <code>src/<wbr>widget_<wbr>schemes/<wbr>clean.<wbr>rs:39-<wbr>47</code> (<code>app::set_frame_type_cb</code> per box type)</td><td>Modern looks without subclassing</td><td>Core gap: no typed wrapper for <code>Fl_set_box_type_cb</code> (only <code>setFrameType2</code>, <code>.<wbr>.<wbr>/<wbr>.<wbr>.<wbr>/<wbr>modules/<wbr>fltk-<wbr>core/<wbr>src/<wbr>main/<wbr>scala/<wbr>fltk/<wbr>AppExtras.<wbr>scala:334</code>; <code>zfltk/CustomSwitch</code> calls fltk-sys directly). The C callback gets no user data and no box id, so a typed API needs one static <code>CFuncPtr5</code> per box slot. Colour themes are tables of <code>(index, r, g, b)</code>: easy to port as data. Avoid <code>svg_based.rs:4-11</code>, which parses a new SVG on every box draw</td></tr>
+<tr><td>P9</td><td><strong>Anchors</strong></td><td>fltk-anchor <code>src/lib.rs:80-110</code> (handle cfltk&#x27;s synthetic resize event 28)</td><td>Resizing beyond FLTK&#x27;s <code>resizable()</code> rule</td><td>Our <code>examples/<wbr>shared/<wbr>.<wbr>.<wbr>.<wbr>/<wbr>ResizeRule.<wbr>scala</code> already does this. Event 28 also reaches only <code>takesevents()</code> children, and a handler returning true stops it (fltk-rs <a href="https://github.com/fltk-rs/fltk-rs/issues/1211">#1211</a>)</td></tr>
+<tr><td>P10</td><td><strong>Data-backed editable table</strong></td><td>fltk-table <code>src/lib.rs:196-290</code>: <code>draw_cell</code> from a matrix; one <code>Input</code> added to the window, moved over the cell on click, Esc hides it</td><td>A spreadsheet-like grid in few lines</td><td>Recipe or core helper (we have <code>rs/Spreadsheet</code>, <code>fltkexamples/<wbr>table_<wbr>spreadsheet</code>)</td></tr>
+<tr><td>P11</td><td><strong>Dialog widget with a nested loop</strong></td><td>fltk-calendar <code>src/calendar.rs:54-131</code> (<code>make_modal</code>, <code>while wind.shown() { app::wait() }</code>)</td><td>Date picker returning a value</td><td>fltk-effect: a cancelable <code>IO[Option[LocalDate]]</code> like our modal dialogs. Note it hides the window and never deletes it</td></tr>
+<tr><td>P12</td><td><strong>FLUID → code</strong></td><td>fl2rust <code>fl2rust/src/gen.rs</code> (741 lines; callbacks copied verbatim at <code>:99-100</code>), fluid-parser <code>src/parser.rs</code> (643 lines)</td><td>49 FLTK programs are pending, many FLUID-based (<a href="../HANDOFF.md">HANDOFF</a> item 8)</td><td>A <code>tools/fl2scala</code> would generate layout code; C++ callback bodies still need hand porting</td></tr>
+<tr><td>P13</td><td><strong>Rich-text builder</strong></td><td>fltk-richtext <code>src/lib.rs:28-127</code> (append text with a style; builds text, style buffer and table)</td><td>The &quot;one style byte per text byte&quot; rule (<a href="findings.html">FINDINGS §13</a>)</td><td>Core helper counting UTF-8 bytes. Each <code>set_highlight_data</code> leaks a table in cfltk (<a href="findings.html">FINDINGS 6.1</a>), so set the table once</td></tr>
+<tr><td>P14</td><td><strong>Accessibility adapter</strong></td><td>fltk-accesskit (README, 1570 lines)</td><td>FLTK has no screen-reader support</td><td>Future: AccessKit has a C API. Not needed now</td></tr>
+</tbody></table></div>
+<p>Anti-patterns seen in the same ecosystem (useful as &quot;don&#x27;t&quot; notes in the manual):</p>
+<ul>
+<li><strong>A1. Messages as raw pointers through <code>Fl::awake(void*)</code> / <code>Fl::thread_message()</code></strong>: FLMH
+<code>include/flmh.hpp:39-57</code>, reactif <code>include/reactif/button.hpp:29-31</code> and <code>reactif.hpp:142-165</code>.
+On POSIX the message is one slot that each wake overwrites (other-bindings I2), so messages are lost and
+their <code>new T</code> leaks. reactif also sends pointers into closures owned by a view that may be replaced.
+Our <code>Channel</code> keeps its own queue and uses awake only to wake (<code>AppExtras.scala:42-54</code>).</li>
+<li><strong>A2. GUI calls from a non-GUI thread</strong>: fltk-decl&#x27;s hot reload runs <code>win.clear()</code> and builds widgets
+inside the file-watcher callback, on the watcher&#x27;s thread (<code>src/lib.rs:186-221</code>). The fltk-book&#x27;s
+&quot;Spawning threads&quot; animation resizes a button from a worker thread (<code>src/Animations.md:46-80</code>).
+Our core throws <code>NotOnGuiThreadException</code> instead; ports must move such code into <code>App.execute</code> or a timer.</li>
+<li><strong>A3. Liveness panics as thread cancellation</strong>: sysinfo-gui installs a panic hook that hides panics
+containing <code>self.was_deleted</code>, &quot;to end spawned threads&quot; (<code>src/gui/app.rs:18-30</code>). In fltk-effect,
+releasing the <code>Resource</code> cancels the fibers.</li>
+<li><strong>Three handler orders from one author</strong>: cfltk runs FLTK&#x27;s <code>handle</code> first and ORs the results
+([CF] <code>include/cfltk/cfl_widget.hpp:70-89</code>); FLMH runs the user&#x27;s first and FLTK&#x27;s always
+(<code>include/flmh.hpp:76-87</code>); cfltk&#x27;s <code>super_handle_first(false)</code> runs FLTK&#x27;s only if the user&#x27;s returns 0.
+Discussion <a href="https://github.com/fltk-rs/fltk-rs/discussions/1501">#1501</a> explains why FLTK&#x27;s must
+usually run (otherwise buttons stop calling back). Recipes should say which order they assume.</li>
+</ul>
+<h2 id="3-repositories-not-studied-in-depth"><a class="anchor" href="#3-repositories-not-studied-in-depth">3. Repositories not studied in depth</a></h2>
+<p>Read only from their README and file list: fltk-webview, fltk-egui, fltk-term, fltk-flow,
+fltk-accesskit (beyond its README), Fl_WebView, fltk-scintilla, fltk-imgui, fleet, wv, red,
+diskfmt, focusmon, resters, FLTK_Dockable_Group, Fl_Theme. The fltk-book chapters were mapped by
+heading only (their gotchas are already in FINDINGS §13). Most of the 34 demos were only checked for
+size, dependencies and risky APIs.</p>
+<h2 id="4-examples-and-demos-not-ported-yet-recipe-and-tutorial-candidates"><a class="anchor" href="#4-examples-and-demos-not-ported-yet-recipe-and-tutorial-candidates">4. Examples and demos not ported yet (recipe and tutorial candidates)</a></h2>
+<p>All fltk-rs 1.5.24 examples are already ported (50 of 50 under <code>examples/*/src/main/scala/rs/</code>).
+Safety marks follow <a href="../../CLAUDE.md">CLAUDE.md</a>: <strong>SKIP</strong> = runs processes, uses network or
+clipboard, reads argv, or writes outside a temp dir. &quot;Drop argv&quot; = it only passes argv to <code>show()</code>,
+so a port can simply not do that.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Name</th><th>Source</th><th>What it shows</th><th>Use</th><th>Safety</th></tr></thead>
+<tbody>
+<tr><td>7GUIs Circle Drawer</td><td>fltk7guis <code>examples/circledrawer.rs</code> (231 lines)</td><td>Custom drawing, click hit-testing, undo/redo, popup menu, adjust dialog</td><td>Intermediate tutorial; completes our 7GUIs set (we have counter, temperature, flight booker, timer, CRUD)</td><td>Safe</td></tr>
+<tr><td>7GUIs Cells</td><td>fltk7guis <code>examples/cells.rs</code> (167)</td><td>Spreadsheet with formulas on <code>Fl_Table</code></td><td>Advanced tutorial (formula parser instead of the regex crate)</td><td>Safe</td></tr>
+<tr><td>flemish examples</td><td><code>examples/<wbr>{counter,<wbr>dynamic,<wbr>toggle_<wbr>children,<wbr>input,<wbr>valuator,<wbr>menu,<wbr>table,<wbr>timer,<wbr>progress,<wbr>task,<wbr>events,<wbr>custom,<wbr>image,<wbr>colors}.<wbr>rs</code> (28–180 lines)</td><td>The same small apps written Elm-style</td><td>fp recipes and an fp-vs-core comparison</td><td>Safe; <code>editor.rs</code> SKIP (process, argv, file writes); <code>http_server</code>, <code>client</code> SKIP (network)</td></tr>
+<tr><td>fltk-observe examples</td><td><code>examples/<wbr>{counter,<wbr>mvc,<wbr>mvvm,<wbr>decoupled,<wbr>handle,<wbr>menu,<wbr>menu2,<wbr>combined}.<wbr>rs</code> (37–99)</td><td>One counter as observer, MVC and MVVM</td><td>&quot;Architectures compared&quot; recipe</td><td>Safe; <code>client</code>, <code>server</code> SKIP</td></tr>
+<tr><td>fltk-evented examples</td><td><code>examples/<wbr>{evented,<wbr>on_<wbr>event,<wbr>triggered}.<wbr>rs</code> (35–62)</td><td>Immediate-mode event loop</td><td>Recipe &quot;no callbacks&quot;</td><td>Safe; <code>async_examples/*</code> SKIP (network)</td></tr>
+<tr><td>fltk-form examples</td><td><code>fltk-<wbr>form/<wbr>examples/<wbr>{basic,<wbr>vec,<wbr>rename,<wbr>generic,<wbr>form_<wbr>widget,<wbr>image}.<wbr>rs</code> (44–118)</td><td>Form from a struct, renamed fields, read-back</td><td>Recipe &quot;a settings form from a case class&quot; (P6)</td><td>Safe (<code>image.rs</code> reads a bundled image)</td></tr>
+<tr><td>fltk-extras examples</td><td><code>examples/<wbr>{buttons,<wbr>sliders,<wbr>dials,<wbr>radiogroup}.<wbr>rs</code> (19–25 + widgets)</td><td>Toggle switches, styled sliders and dials</td><td>Recipes &quot;toggle switch&quot;, &quot;dial with a value&quot;</td><td>Safe, but <strong>no license</strong>: reimplement from the screenshots&#x27; idea only</td></tr>
+<tr><td>SmartTable</td><td>fltk-table README example</td><td>Editable grid</td><td>Recipe</td><td>Safe</td></tr>
+<tr><td>Calendar</td><td>fltk-calendar README; also <code>demos/calendar</code></td><td>Date-picker dialog</td><td>Recipe &quot;pick a date&quot;</td><td>Safe</td></tr>
+<tr><td>Anchors</td><td>fltk-anchor README</td><td>Anchored layout on resize</td><td>Recipe &quot;keep the buttons bottom-right&quot;</td><td>Safe</td></tr>
+<tr><td>Declarative UI</td><td>fltk-decl <code>examples/<wbr>{basic,<wbr>counter_<wbr>json,<wbr>counter_<wbr>all,<wbr>inline,<wbr>menu}.<wbr>rs</code></td><td>UI described in JSON/TOML</td><td>Recipe without hot reload</td><td>Reads files in the repo; hot reload SKIP (watcher thread touches the GUI, A2)</td></tr>
+<tr><td>Framebuffer</td><td>demos <code>framebuffer/src/main.rs</code> (92)</td><td>Animating a pixel buffer every frame</td><td>Recipe &quot;draw pixels&quot;; use a timer instead of its busy <code>wait</code>/<code>awake</code> loop (<code>:39-46</code>) and mind <a href="findings.html">FINDINGS 3.14</a></td><td>Safe</td></tr>
+<tr><td>CSV plot</td><td>demos <code>csv/</code> (130)</td><td>Loads CSV files from a folder and draws a chart</td><td>Intermediate tutorial with bundled data</td><td>Reads files only; needs a CSV reader</td></tr>
+<tr><td>Todo app</td><td>MoAlyousef <code>tada/src/main.S</code>; reactif <code>examples/todo.cpp</code> (82)</td><td>Input + list of check buttons that remove themselves</td><td>Beginner tutorial</td><td>Drop argv; removing an item from its own callback needs P1</td></tr>
+<tr><td>reactif greeter, counter, flutter-like, custom_widgets</td><td><code>examples/*.cpp</code> (49–107)</td><td>Elm-like C++ versions of small apps</td><td>fp recipes</td><td>Drop argv</td></tr>
+<tr><td>Event inspector</td><td>FLMH README &quot;custom handling&quot; example</td><td>Label shows <code>fl_eventnames[event]</code> for each event</td><td>Recipe &quot;see which events a widget gets&quot;</td><td>Safe</td></tr>
+<tr><td>fltk-book chapter code</td><td><code>src/<wbr>{Buttons,<wbr>Dialogs,<wbr>Layouts,<wbr>Animations,<wbr>Drag-<wbr>&amp;-<wbr>Drop,<wbr>Menus,<wbr>Trees,<wbr>Tables,<wbr>Valuators,<wbr>Styling,<wbr>State-<wbr>Management,<wbr>Events}.<wbr>md</code></td><td>One topic per chapter</td><td>A table of contents for recipes</td><td>Safe; the threaded animation must become a timer (A2)</td></tr>
+<tr><td>Dashboard</td><td>sysinfo-gui <code>src/view/*.rs</code></td><td>Sidebar navigation between views, dials, SVG buttons</td><td>Tutorial &quot;dashboard&quot; with fake data</td><td>Port SKIP (<code>procs.rs</code> kills processes, <code>app.rs</code> writes files); design only</td></tr>
+<tr><td>Other demos</td><td>demos <code>terminal</code>, <code>xterm</code> (SKIP: processes), <code>web-todo*</code> (SKIP: network; the UI could be reused with a fake service), <code>systray</code> (Windows), <code>musicplayer</code> (audio), <code>glyphmap</code>, <code>plotters</code>, <code>raqote</code>, <code>tinyskia</code>, GL/wgpu ones</td><td>Interop with Rust crates</td><td>LOW</td><td>As marked</td></tr>
+</tbody></table></div>
+<h2 id="5-fltk-rs-issues-and-discussions-not-covered-in-findings-or-other-bindingsmd"><a class="anchor" href="#5-fltk-rs-issues-and-discussions-not-covered-in-findings-or-other-bindingsmd">5. fltk-rs issues and discussions not covered in FINDINGS or other-bindings.md</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Item</th><th>Source</th><th>What it means here</th><th>Rating</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><strong>Rebuilding a group from one of its children&#x27;s callbacks</strong></td><td>Discussion <a href="https://github.com/fltk-rs/fltk-rs/discussions/1398">#1398</a> (&quot;nasty failure&quot;; workaround: 0 s timeout)</td><td>Our <code>Group.clear()</code> calls <code>Fl_Group::clear</code> at once, even inside a callback (<code>.<wbr>.<wbr>/<wbr>.<wbr>.<wbr>/<wbr>modules/<wbr>fltk-<wbr>core/<wbr>src/<wbr>main/<wbr>scala/<wbr>fltk/<wbr>Group.<wbr>scala:38</code>); only <code>Widget.delete()</code> defers (<code>Widget.scala:266-272</code>). FLTK&#x27;s own <code>do_callback</code> survives the deletion ([FL] <code>src/<wbr>Fl_<wbr>Widget.<wbr>cxx:379-<wbr>387</code>), but cfltk&#x27;s <code>Widget_Derived::handle</code> reads <code>inner_handler</code> from <code>this</code> <strong>after</strong> <code>T::handle</code> returns ([CF] <code>include/<wbr>cfltk/<wbr>cfl_<wbr>widget.<wbr>hpp:70-<wbr>79</code>): a read of freed memory. If the callback then creates widgets, the address may be reused and our pointer-keyed registry could dispatch the stale event to a new widget. Found by reading, not run. Needs a regression test, then <code>clear()</code> should defer (remove and <code>Fl_delete_widget</code> each child) while <code>Callbacks.depth &gt; 0</code></td><td>HIGH</td></tr>
+<tr><td>2</td><td><strong><code>Tabs::set_value</code> fails outside callbacks</strong></td><td>Issue <a href="https://github.com/fltk-rs/fltk-rs/issues/1355">#1355</a>; fltk-rs <code>fltk/<wbr>src/<wbr>group.<wbr>rs:272-<wbr>280</code> returns <code>Err</code> on 0</td><td>FLTK returns 0 when the tab was <strong>already</strong> selected, not when it isn&#x27;t a child ([FL] <code>src/Fl_Tabs.cxx:740-760</code>). Before <code>show()</code> every child is visible, so selecting the first tab returns 0. Our <code>value_=</code> throws &quot;is not a tab&quot; on 0 (<code>.<wbr>.<wbr>/<wbr>.<wbr>.<wbr>/<wbr>modules/<wbr>fltk-<wbr>core/<wbr>src/<wbr>main/<wbr>scala/<wbr>fltk/<wbr>Groups.<wbr>scala:171-<wbr>172</code>). Bug by reading; check membership with <code>find</code> instead</td><td>HIGH</td></tr>
+<tr><td>3</td><td><code>while app.wait()</code> message loops stall while a menu or dialog runs its own loop</td><td>Discussions <a href="https://github.com/fltk-rs/fltk-rs/discussions/1619">#1619</a>, <a href="https://github.com/fltk-rs/fltk-rs/discussions/1631">#1631</a></td><td>Our tasks also run from an <code>Fl::add_check</code> callback, so they keep flowing in nested loops (<code>.<wbr>.<wbr>/<wbr>.<wbr>.<wbr>/<wbr>modules/<wbr>fltk-<wbr>core/<wbr>src/<wbr>main/<wbr>scala/<wbr>fltk/<wbr>App.<wbr>scala:47,<wbr>118-<wbr>127</code>). Worth a regression test (&quot;a task updates a label while a Choice popup is open&quot;)</td><td>MED</td></tr>
+<tr><td>4</td><td>Spurious awakes gave 100% CPU while a popup menu was open</td><td>Issue <a href="https://github.com/fltk-rs/fltk-rs/issues/822">#822</a></td><td>We coalesce awakes; a CPU check during a popup would prove it</td><td>MED</td></tr>
+<tr><td>5</td><td><code>NoBox</code> widgets don&#x27;t erase their old drawing: redraw the parent</td><td>Issues <a href="https://github.com/fltk-rs/fltk-rs/issues/866">#866</a> (links fltk/fltk#263), <a href="https://github.com/fltk-rs/fltk-rs/issues/1607">#1607</a></td><td>Not in FINDINGS. Recipe note: give changing widgets a real box, or redraw the parent</td><td>MED</td></tr>
+<tr><td>6</td><td>Leave and resize-event propagation</td><td>Issues <a href="https://github.com/fltk-rs/fltk-rs/issues/1440">#1440</a> (leaving the window sends Leave to children), <a href="https://github.com/fltk-rs/fltk-rs/issues/1211">#1211</a> (returning true stops event 28)</td><td>Notes for event recipes</td><td>MED</td></tr>
+<tr><td>7</td><td>Some widget calls only work once the window is shown</td><td><a href="https://github.com/fltk-rs/fltk-rs/issues/1355">#1355</a> (tabs), <a href="https://github.com/fltk-rs/fltk-rs/issues/1129">#1129</a> (<code>Tree::show_item_*</code>), <a href="https://github.com/fltk-rs/fltk-rs/issues/1484">#1484</a> (macOS crash handling events of an unshown window; the check is now commented out, fltk-rs <code>fltk/<wbr>src/<wbr>macros/<wbr>widget.<wbr>rs:889-<wbr>891</code>)</td><td>Recipes should show windows before scrolling trees or selecting tabs</td><td>MED</td></tr>
+<tr><td>8</td><td>Closures stored as one type, freed as another (UB)</td><td>Issue <a href="https://github.com/fltk-rs/fltk-rs/issues/1700">#1700</a>, fixed in 1.5.24</td><td>Rust-specific. Our registry keeps one closure object per slot</td><td>LOW</td></tr>
+<tr><td>9</td><td><code>from_dyn_image</code> gave two owners to one C++ image</td><td>Issue <a href="https://github.com/fltk-rs/fltk-rs/issues/1699">#1699</a> (methods removed)</td><td>Our <code>Image.wrap(owned = false)</code> for borrowed images avoids it; keep it that way</td><td>LOW</td></tr>
+<tr><td>10</td><td><code>wait_for</code> treated poll counts &gt; 1 as errors (Linux)</td><td>Issue <a href="https://github.com/fltk-rs/fltk-rs/issues/1697">#1697</a></td><td>Ours uses <code>&gt;= 0</code> (<code>App.scala:222</code>). Confirmed fine</td><td>LOW</td></tr>
+<tr><td>11</td><td><code>Event</code> as a closed <code>repr(i32)</code> enum broke on custom events in release builds</td><td>Issue <a href="https://github.com/fltk-rs/fltk-rs/issues/704">#704</a></td><td>Confirms our opaque <code>Int</code> enums (<a href="findings.html">FINDINGS 1.6</a>)</td><td>LOW</td></tr>
+<tr><td>12</td><td>Widget tracker moved to Rust in 1.5.18, back to FLTK in 1.5.19 &quot;since it needs a stable address&quot;</td><td>fltk-rs <code>CHANGELOG.md:39,44</code>; issue <a href="https://github.com/fltk-rs/fltk-rs/issues/1452">#1452</a> (a leak from the tracker rewrite)</td><td>Confirms other-bindings B7 and our native <code>Fl_Widget_Tracker</code></td><td>LOW</td></tr>
+<tr><td>13</td><td>A <code>TextBuffer</code> given to a display can never be dropped safely</td><td>Issue <a href="https://github.com/fltk-rs/fltk-rs/issues/1454">#1454</a></td><td>Ours is stricter: <code>TextBuffer.close</code> throws while in use (<a href="findings.html">FINDINGS 8.7</a>)</td><td>LOW</td></tr>
+<tr><td>14</td><td><code>Tooltip::enter_area</code> keeps the string pointer</td><td>Issue <a href="https://github.com/fltk-rs/fltk-rs/issues/1402">#1402</a></td><td>Not wrapped in our core; if added, own the string like <a href="findings.html">FINDINGS 2.2</a></td><td>LOW</td></tr>
+<tr><td>15</td><td>Overlay and resize closures leaked until 1.5.24</td><td>fltk-rs <code>CHANGELOG.md:12</code></td><td>When the overlay hook (FINDINGS §12) is added, free its closure on replace and on deletion; cfltk&#x27;s overlay destructor frees nothing ([CF] <code>src/<wbr>cfl_<wbr>window.<wbr>cpp:436-<wbr>441</code>)</td><td>LOW</td></tr>
+<tr><td>16</td><td>Callbacks never released at exit, because windows are hidden, not deleted</td><td>Issue <a href="https://github.com/fltk-rs/fltk-rs/issues/1480">#1480</a></td><td>Known (FINDINGS §13, parentless widgets)</td><td>LOW</td></tr>
+<tr><td>17</td><td>Others read, platform-specific or fixed upstream</td><td><a href="https://github.com/fltk-rs/fltk-rs/issues/757">#757</a> (Windows drops awake messages of hidden windows), <a href="https://github.com/fltk-rs/fltk-rs/issues/1471">#1471</a> (scroll bug fixed in FLTK, fltk/fltk#811), <a href="https://github.com/fltk-rs/fltk-rs/issues/1555">#1555</a> (0×0 borderless window at 100% CPU), <a href="https://github.com/fltk-rs/fltk-rs/issues/1568">#1568</a> (wheel scrolls the other editor; FLTK behaviour), <a href="https://github.com/fltk-rs/fltk-rs/issues/1499">#1499</a> (<code>TransparentBg</code> colour index crash), <a href="https://github.com/fltk-rs/fltk-rs/issues/1580">#1580</a> (rebuild in a timeout not drawn until an event; on macOS <code>Fl::wait</code> flushes after timers, [FL] <code>src/Fl_cocoa.mm:861-866</code>)</td><td>LOW</td></tr>
+</tbody></table></div>
+<h2 id="6-contradictions-with-this-repository"><a class="anchor" href="#6-contradictions-with-this-repository">6. Contradictions with this repository</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Here</th><th>There</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>C1</td><td><a href="findings.html">FINDINGS 8.7</a>: deletion in callbacks is deferred, &quot;fltk-rs does the same&quot;</td><td>fltk-rs <code>WidgetBase::delete</code> calls cfltk&#x27;s <code>X_delete</code>, a plain <code>delete</code> (fltk-rs <code>fltk/<wbr>src/<wbr>macros/<wbr>widget.<wbr>rs:861-<wbr>868</code>, [CF] <code>include/<wbr>cfltk/<wbr>cfl_<wbr>macros.<wbr>h:250-<wbr>252</code>); <code>app::delete_widget</code> just calls it (<code>fltk/<wbr>src/<wbr>app/<wbr>widget.<wbr>rs:143-<wbr>146</code>). fltk-rs never uses <code>Fl::delete_widget</code></td><td>FINDINGS is wrong about fltk-rs; our deferral is our own choice. Fix the sentence</td></tr>
+<tr><td>C2</td><td>FINDINGS 8.7 implies deleting inside callbacks is safe</td><td><code>Group.clear()</code> is not deferred (section 5, item 1)</td><td>Gap in our core</td></tr>
+<tr><td>C3</td><td>Our <code>Tabs.value_=</code> treats 0 as &quot;not a child&quot;</td><td>FLTK documents 0 as &quot;no change&quot; ([FL] <code>src/Fl_Tabs.cxx:745-751</code>)</td><td>Bug here (section 5, item 2)</td></tr>
+<tr><td>C4</td><td><code>Channel</code> is documented as &quot;Rust&#x27;s <code>app::channel</code>&quot; (<code>AppExtras.scala:20,191</code>)</td><td>fltk-rs has <strong>one global queue</strong> for every channel; <code>recv</code> pops a message and <strong>drops it</strong> if it has another type (<code>fltk/<wbr>src/<wbr>app/<wbr>channel.<wbr>rs:11-<wbr>14,<wbr>94-<wbr>104</code>); every <code>send</code> calls <code>awake</code> (<code>:63-68</code>). Ours is one queue per channel</td><td>Ours is safer. Document the difference; Rust programs using two channel types lose messages, ports here don&#x27;t</td></tr>
+<tr><td>C5</td><td><a href="findings.html">FINDINGS 2.2</a>: fltk-rs &quot;leaks deliberately (<code>Box::leak</code>)&quot; column widths</td><td>At 1.5.24 it frees the previous array on replace (fltk-rs <code>fltk/<wbr>src/<wbr>macros/<wbr>browser.<wbr>rs:247-<wbr>272</code>, issue <a href="https://github.com/fltk-rs/fltk-rs/issues/1698">#1698</a>); still not on widget deletion</td><td>Outdated wording</td></tr>
+<tr><td>C6</td><td>Core forbids FLTK calls off the GUI thread</td><td>The fltk-book teaches mutating widgets from worker threads plus <code>awake</code> (<code>src/Animations.md:46-80</code>); fltk-rs maintainers suggest the same (<a href="https://github.com/fltk-rs/fltk-rs/issues/1580">#1580</a>, discussion <a href="https://github.com/fltk-rs/fltk-rs/discussions/1585">#1585</a>)</td><td>Design difference, not an error here. Ported book code must move into <code>App.execute</code> or timers</td></tr>
+</tbody></table></div>
+
+<nav class="pager"><a class="prev" href="fltk-upstream-status.html" title="Upstream status of our findings">&larr; Upstream status of our findings</a><a class="next" href="fp-architectures.html" title="Functional UI architectures">Functional UI architectures &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

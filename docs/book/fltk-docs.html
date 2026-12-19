@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>The FLTK manual, checked - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="chapter-item"><a href="tutorial-tictactoe.html"><strong>13.</strong> Tic-tac-toe, from nothing to a game</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="how-it-works.html"><strong>14.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>15.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>16.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>17.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>18.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>19.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>20.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>21.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>22.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>23.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>24.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>25.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>26.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>27.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>28.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>29.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>30.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>31.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>32.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>33.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>34.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>35.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>36.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>37.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>38.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>39.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="readme.html"><strong>40.</strong> Research notes</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>41.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a class="active" href="fltk-docs.html"><strong>42.</strong> The FLTK manual, checked</a></li>
+<li class="chapter-item"><a href="fltk-upstream-status.html"><strong>43.</strong> Upstream status of our findings</a></li>
+<li class="chapter-item"><a href="moalyousef-ecosystem.html"><strong>44.</strong> The cfltk/fltk-rs ecosystem</a></li>
+<li class="chapter-item"><a href="fp-architectures.html"><strong>45.</strong> Functional UI architectures</a></li>
+<li class="chapter-item"><a href="gc-cpp-interop.html"><strong>46.</strong> GC&#x27;d languages and C++ toolkits</a></li>
+<li class="chapter-item"><a href="recipe-catalog.html"><strong>47.</strong> Recipe and tutorial catalog</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>48.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="what-the-official-fltk-14-manual-says-compared-with-this-repo"><a class="anchor" href="#what-the-official-fltk-14-manual-says-compared-with-this-repo">What the official FLTK 1.4 manual says, compared with this repo</a></h1>
+<p><em>Rendered from <a href="fltk-docs.html"><code>docs/research/fltk-docs.md</code></a> in the repository.</em></p>
+<p>Date: 2026-12-18. Pages were downloaded as untrusted data, converted to text, and read. Nothing was
+built or run.</p>
+<h2 id="1-sources-and-how-to-read-this-file"><a class="anchor" href="#1-sources-and-how-to-read-this-file">1. Sources and how to read this file</a></h2>
+<ul>
+<li><strong>Manual:</strong> <code>https://www.fltk.org/doc-1.4/</code>. In this file, a link like <code>common.html#common_labels</code>
+means <code>https://www.fltk.org/doc-1.4/common.html#common_labels</code>. The site says &quot;FLTK 1.4.5&quot;, but the
+pages were generated from a later git revision of the 1.4 branch. The text spot-checked matches the
+manual source in the pinned tree (for example <code>documentation/src/advanced.dox:70</code>).</li>
+<li><strong>Pinned sources:</strong> <code>[FL]</code> = <code>native/fltk-sys-1.5.24/cfltk/fltk/</code> (FLTK 1.4.5, a4b9c297),
+<code>[CF]</code> = <code>native/fltk-sys-1.5.24/cfltk/</code> (cfltk 1.5.24, f14494e8). They come from
+<code>native/fetch.sh</code>.</li>
+<li><strong>Labels:</strong> &quot;verified 1.4.5&quot; means the claim was read in the pinned source at the given
+<code>file:line</code>. &quot;Doc only&quot; means only the manual says so.</li>
+<li><strong>Read:</strong> all chapters (intro, basics, common, editor, drawing, events, subclassing, opengl,
+fluid, advanced, unicode, osissues, migration_1_4, development, examples, FAQ, resize,
+coordinates, fltk-options, enumerations). Class pages: <code>Fl</code>, <code>Fl_Widget</code>, <code>Fl_Group</code>,
+<code>Fl_Window</code>, <code>Fl_Double_Window</code>, <code>Fl_Widget_Tracker</code>, <code>Fl_Image</code>, <code>Fl_Shared_Image</code>,
+<code>Fl_RGB_Image</code>, <code>Fl_Anim_GIF_Image</code>, <code>Fl_Text_Buffer</code>, <code>Fl_Text_Display</code>, <code>Fl_Text_Editor</code>,
+<code>Fl_Menu_</code>, <code>Fl_Menu_Item</code>, <code>Fl_Sys_Menu_Bar</code>, <code>Fl_Browser</code>, <code>Fl_Browser_</code>, <code>Fl_Tree</code>,
+<code>Fl_Tree_Item</code>, <code>Fl_Table</code>, <code>Fl_Flex</code>, <code>Fl_Grid</code>, <code>Fl_Pack</code>, <code>Fl_Scroll</code>, <code>Fl_Tabs</code>, <code>Fl_Tile</code>,
+<code>Fl_Tooltip</code>, <code>Fl_Input_</code>, <code>Fl_Preferences</code>, <code>Fl_Native_File_Chooser</code>, <code>Fl_Image_Surface</code>,
+<code>Fl_Copy_Surface</code>, <code>Fl_Surface_Device</code>. Groups: <code>fl_del_widget</code>, <code>fl_multithread</code>, <code>fl_events</code>,
+<code>fl_windows</code>, <code>fl_attributes</code>, <code>fl_screen</code>, <code>fl_clipboard</code>, <code>group_comdlg</code>.</li>
+<li><strong>Read only for what matters to a binding:</strong> the FLUID and OpenGL chapters (this repo has no
+FLUID or OpenGL support), and the development chapter. Not read: the generated pages of classes
+not listed above.</li>
+</ul>
+<h2 id="2-confirmations-findings-items-the-manual-documents"><a class="anchor" href="#2-confirmations-findings-items-the-manual-documents">2. Confirmations: FINDINGS items the manual documents</a></h2>
+<p>These let FINDINGS and the manual cite FLTK&#x27;s own words.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>FINDINGS</th><th>What the manual says</th><th>Doc URL</th></tr></thead>
+<tbody>
+<tr><td>1.1, 1.2</td><td>Worker threads take <code>Fl::lock()</code>; <code>main()</code> calls <code>Fl::lock()</code> once before the loop.</td><td><code>advanced.<wbr>html#advanced_<wbr>multithreading_<wbr>lock</code></td></tr>
+<tr><td>1.3</td><td>The awake ring holds &quot;over a thousand&quot; entries, then <code>Fl::awake</code> returns -1.</td><td><code>group_<wbr>_<wbr>fl_<wbr>_<wbr>multithread.<wbr>html#ga22a404bcaf6641369e0725627d881556</code></td></tr>
+<tr><td>1.4</td><td><code>remove_timeout(cb)</code> with no data removes every timeout using <code>cb</code>.</td><td><code>classFl.<wbr>html#acc9aec286a10ff0eefb3e9f4d93f5b29</code></td></tr>
+<tr><td>1.5</td><td><code>Fl::wait()</code> returns immediately if no windows are shown (and no timeouts etc.).</td><td><code>classFl.<wbr>html#a108a84216f0b3fa1cb0c46ab7449a312</code></td></tr>
+<tr><td>1.8</td><td>Caveats: no window show/hide or dialogs from worker threads; only <code>Fl::awake</code> to talk to main.</td><td><code>advanced.<wbr>html#advanced_<wbr>multithreading_<wbr>caveats</code></td></tr>
+<tr><td>2.1</td><td>Labels and titles are &quot;stored unchanged&quot;, not copied; use <code>copy_label()</code>. Menu labels added with <code>add()</code> are copied.</td><td><code>basics.<wbr>html#basics_<wbr>creating</code>, <code>classFl_<wbr>_<wbr>Widget.<wbr>html#a8b8d231929f3a5f5726811af50161ec9</code>, <code>structFl_<wbr>_<wbr>Menu_<wbr>_<wbr>Item.<wbr>html#details</code></td></tr>
+<tr><td>2.2</td><td><code>column_widths</code> takes a static array in the manual&#x27;s own example (no explicit &quot;not copied&quot; sentence).</td><td><code>classFl_<wbr>_<wbr>Browser.<wbr>html#details</code></td></tr>
+<tr><td>2.5</td><td><code>fl_message</code>, <code>fl_alert</code> etc. take a printf-style format.</td><td><code>group_<wbr>_<wbr>group_<wbr>_<wbr>comdlg.<wbr>html</code></td></tr>
+<tr><td>3.1</td><td><code>bind_image()</code> makes the widget own an image; <code>image()</code> does not. cfltk <code>set_image</code> does <code>bind_image(img<span class="nb">-&gt;</span>copy())</code> (<code>[CF]/<wbr>include/<wbr>cfltk/<wbr>cfl_<wbr>macros.<wbr>h:253-<wbr>254</code>, verified).</td><td><code>classFl_<wbr>_<wbr>Widget.<wbr>html#a3b39a8940aeb832156ece4945e8beb88</code></td></tr>
+<tr><td>3.8</td><td><code>Fl_Image::ld()</code> must be positive; 0 means &quot;rows are packed&quot;.</td><td><code>classFl_<wbr>_<wbr>Image.<wbr>html#aa4bc0fa11331f6c25f9f191f4d0c371c</code></td></tr>
+<tr><td>3.13</td><td>Animated GIF frames draw on a canvas widget that must outlive the image.</td><td><code>classFl_<wbr>_<wbr>Anim_<wbr>_<wbr>GIF_<wbr>_<wbr>Image.<wbr>html#a04a4b1ad10edd36daa6e08f2dcd1e4e1</code></td></tr>
+<tr><td>4.4</td><td>Box type table (1.4 adds more types than cfltk exposes).</td><td><code>common.<wbr>html#common_<wbr>boxtypes</code></td></tr>
+<tr><td>6.1</td><td>The highlight style table is &quot;managed by the caller&quot;.</td><td><code>classFl_<wbr>_<wbr>Text_<wbr>_<wbr>Display.<wbr>html</code> (<code>highlight_data</code>)</td></tr>
+<tr><td>6.3</td><td>A display uses its buffer in its destructor; the buffer must outlive it.</td><td><code>classFl_<wbr>_<wbr>Text_<wbr>_<wbr>Display.<wbr>html#aa473b5387fd9f06daea61036b8271b05</code>, <code>#a0244a43078c78af8f528f933a6719490</code></td></tr>
+<tr><td>7.1</td><td>Browser lines are numbered from 1.</td><td><code>classFl_<wbr>_<wbr>Browser.<wbr>html#details</code></td></tr>
+<tr><td>8.3</td><td><code>Fl_Scroll</code> keeps its scrollbars as children; <code>clear()</code> keeps them; <code>delete_child</code> refuses them.</td><td><code>classFl_<wbr>_<wbr>Scroll.<wbr>html#a5086557479a720ca2bd79e3ab4e7bcc7</code>, <code>#a2db34bcdcd1d78d17b4152d0238833a9</code>, <code>classFl_<wbr>_<wbr>Group.<wbr>html#aa6c65fb423de88c51dca35665d7fd3fd</code></td></tr>
+<tr><td>8.6</td><td><code>Fl_Flex</code> defaults to <code>VERTICAL</code> in FLTK.</td><td><code>classFl_<wbr>_<wbr>Flex.<wbr>html#details</code></td></tr>
+<tr><td>8.7, 13</td><td><code>Fl::delete_widget</code> defers deletion to the next <code>Fl::wait</code>/<code>check</code>/<code>flush</code>; delete only the top group, not its children too.</td><td><code>group_<wbr>_<wbr>fl_<wbr>_<wbr>del_<wbr>_<wbr>widget.<wbr>html#ga609413ac47ba433d1e7da8678a27164f</code></td></tr>
+<tr><td>13 (window lands in current group)</td><td>A window created while a group is current becomes a subwindow.</td><td><code>classFl_<wbr>_<wbr>Window.<wbr>html#a9718a55f909d150394f4a67ba762aa0c</code></td></tr>
+<tr><td>13 (widgets with no parent)</td><td><code>~Fl_Group</code> deletes its children; widgets not in a group must be deleted by the program.</td><td><code>classFl_<wbr>_<wbr>Group.<wbr>html#af48163bbf0a8d18844b5d751946897c0</code>, <code>#a9a71aac1ca586825ff0c790f8f99f9cf</code></td></tr>
+<tr><td>13 (Esc and Cmd-Q)</td><td>Escape sends the window callback; the <code>callback_reason</code> idiom tells Esc from the close button. On macOS Cmd-Q sends <code>FL_CLOSE</code> to every window.</td><td><code>FAQ.html#faq_escape</code>, <code>osissues.<wbr>html#osissues_<wbr>macos</code>, <code>classFl_<wbr>_<wbr>Window.<wbr>html#details</code></td></tr>
+<tr><td>13 (handle return values)</td><td>Return 1 from <code>FL_PUSH</code> to get drag/release, from <code>FL_ENTER</code> to get <code>FL_MOVE</code>, from <code>FL_FOCUS</code> to accept focus, from <code>FL_KEYBOARD</code> to stop propagation.</td><td><code>events.<wbr>html#events_<wbr>fl_<wbr>push</code>, <code>#events_fl_enter</code>, <code>#events_fl_focus</code>, <code>#events_fl_keydown</code></td></tr>
+<tr><td>13 (DnD)</td><td>Return 1 from <code>FL_DND_ENTER</code>/<code>DRAG</code>/<code>RELEASE</code>, read data in <code>FL_PASTE</code>.</td><td><code>events.html#events_dnd</code>, <code>#events_fl_dnd_enter</code>, <code>#events_fl_dnd_release</code>, <code>#events_fl_dnd_files</code></td></tr>
+<tr><td>13 (labels, <code>@</code> symbols)</td><td><code>@</code> starts a symbol in labels; <code>@@</code> for a literal <code>@</code>.</td><td><code>common.<wbr>html#common_<wbr>labels</code></td></tr>
+<tr><td>13 (line styles)</td><td>Reset the line style to solid after drawing; dashes come in pairs.</td><td><code>drawing.<wbr>html#drawing_<wbr>lines</code></td></tr>
+<tr><td>13 (scaling, env vars)</td><td><code>FLTK_SCALING_FACTOR</code>, Ctrl/Cmd +/-/0 rescale; <code>fltk-options</code>.</td><td><code>drawing.<wbr>html#drawing_<wbr>DrawingUnit</code>, <code>events.<wbr>html#events_<wbr>fl_<wbr>shortcut</code>, <code>fltk-options.html</code></td></tr>
+<tr><td>13 (macOS Ctrl-click)</td><td>Ctrl-click is a right click on macOS.</td><td><code>osissues.<wbr>html#osissues_<wbr>macos</code></td></tr>
+<tr><td>13 (idle callbacks)</td><td>Idle callbacks run when nothing else happens; they make <code>Fl::wait</code> return at once.</td><td><code>classFl.<wbr>html#a4e7a1b5d18c2f073238a8466a62a3e7a</code></td></tr>
+<tr><td>versions.md</td><td>1.4 timers need the event loop; <code>Fl_Preferences</code> <code>_L</code> roots.</td><td><code>migration_<wbr>1_<wbr>4.<wbr>html#migration_<wbr>1_<wbr>4_<wbr>timeout</code>, <code>#migration_<wbr>1_<wbr>4_<wbr>preferences</code></td></tr>
+<tr><td>Image <code>release()</code></td><td>Use <code>release()</code>, not <code>delete</code>, on images. cfltk image delete calls <code>release()</code> (<code>[CF]/<wbr>src/<wbr>cfl_<wbr>image.<wbr>cpp:87-<wbr>88</code>, verified).</td><td><code>classFl_<wbr>_<wbr>Image.<wbr>html#ab422d461c36baf0f27c29e79ef25b754</code></td></tr>
+<tr><td>Tooltips</td><td>cfltk uses <code>copy_tooltip</code> (<code>[CF]/<wbr>include/<wbr>cfltk/<wbr>cfl_<wbr>macros.<wbr>h:178-<wbr>179</code>, verified), so tooltips are safe.</td><td><code>classFl_<wbr>_<wbr>Widget.<wbr>html#a794140ed451d427e9990ea01c06ac390</code></td></tr>
+</tbody></table></div>
+<h2 id="3-contradictions-and-nuances"><a class="anchor" href="#3-contradictions-and-nuances">3. Contradictions and nuances</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>#</th><th>Ours</th><th>Manual</th><th>Source 1.4.5 supports</th><th>Suggested change</th></tr></thead>
+<tbody>
+<tr><td>a</td><td>FINDINGS 1.2 and <code>docs/<wbr>manual/<wbr>concepts-<wbr>threading.<wbr>md</code> (Rule 1): never call <code>Fl::lock()</code> twice on the GUI thread.</td><td>Recursive locking in <code>main()</code> &quot;is benign&quot; if each <code>lock()</code> is balanced by <code>unlock()</code> (<code>advanced.<wbr>html#advanced_<wbr>multithreading_<wbr>lock</code>; <code>[FL]/<wbr>documentation/<wbr>src/<wbr>advanced.<wbr>dox:70</code>).</td><td><strong>The manual.</strong> FLTK&#x27;s lock is a recursive pthread mutex (<code>[FL]/<wbr>src/<wbr>drivers/<wbr>Posix/<wbr>Fl_<wbr>Posix_<wbr>System_<wbr>Driver.<wbr>cxx:350-<wbr>367, 399-433</code>). cfltk&#x27;s <code>LOCK(x)</code> takes and releases it around almost every call (<code>[CF]/<wbr>src/<wbr>cfl_<wbr>lock.<wbr>cpp:6-<wbr>14</code>), and <code>tools/<wbr>bindgen/<wbr>Bindgen.<wbr>scala:44-<wbr>49</code> already says so. The hazard is an <em>unbalanced</em> extra lock (reasoned, not run): the GUI thread would keep the mutex while it sleeps in <code>Fl::wait</code>, and workers would block.</td><td>Reword 1.2 to &quot;never leave an extra, unbalanced <code>Fl::lock()</code> on the GUI thread&quot;. The advice (don&#x27;t do it) stays.</td></tr>
+<tr><td>b</td><td>FINDINGS 1.3 and <code>concepts-threading.md:78</code>: the ring holds 1024 entries.</td><td>&quot;over a thousand&quot; (<code>group_<wbr>_<wbr>fl_<wbr>_<wbr>multithread.<wbr>html#ga22a404bcaf6641369e0725627d881556</code>).</td><td><strong>1023 usable.</strong> <code>AWAKE_RING_SIZE</code> is 1024, but the full test is <code>next_head == tail</code>, so one slot is always empty (<code>[FL]/<wbr>src/<wbr>Fl_<wbr>lock.<wbr>cxx:84-<wbr>91</code>). <code>UpstreamBugs.scala</code> asserts <code>accepted &lt;= 1024</code>, which still passes.</td><td>Say 1023. Tighten the test if wanted.</td></tr>
+<tr><td>c</td><td>FINDINGS 3.1 and <code>concepts-<wbr>ownership.<wbr>md:121-<wbr>125</code>: setting an image gives FLTK a copy, so closing or changing yours is fine.</td><td><code>Fl_Shared_Image::copy()</code> returns a shared, pooled object (<code>classFl_<wbr>_<wbr>Shared_<wbr>_<wbr>Image.<wbr>html#a6455f59e6900f0787ead588af121e18f</code>).</td><td><strong>The manual.</strong> <code>copy()</code> calls <code>copy(w(),h())</code> (<code>[FL]/FL/Fl_Image.H:266</code>); for a shared image that is <code>get(name,W,H)</code>, which returns <em>the same object</em> with its refcount raised (<code>[FL]/<wbr>src/<wbr>Fl_<wbr>Shared_<wbr>Image.<wbr>cxx:374-<wbr>379, 579-586</code>). The widget later calls <code>release()</code> (<code>[FL]/<wbr>src/<wbr>Fl_<wbr>Widget.<wbr>cxx:315-<wbr>317</code>). Refcounting keeps widgets safe, but it is not a copy: changes to the shared image show in every widget. See also new item N2.</td><td>Add &quot;except <code>SharedImage</code>: the widget shares the pooled image&quot; to 3.1 and the ownership chapter.</td></tr>
+<tr><td>d</td><td>FINDINGS 10: &quot;There is no flush: the file is written only when the root is deleted.&quot;</td><td><code>Fl_Preferences::flush()</code> exists (<code>classFl_<wbr>_<wbr>Preferences.<wbr>html#abc2e8744ccf075f633cad706b81d0d9e</code>).</td><td><strong>The manual</strong> for FLTK (<code>[FL]/<wbr>FL/<wbr>Fl_<wbr>Preferences.<wbr>H:270</code>). cfltk has no binding for it.</td><td>Move to section 9 (&quot;missing from cfltk&quot;).</td></tr>
+<tr><td>e</td><td>FINDINGS 13: style buffers need a style byte for every byte, including each byte of a UTF-8 character.</td><td>Continuation bytes of a UTF-8 character &quot;should&quot; be 0 (<code>classFl_<wbr>_<wbr>Text_<wbr>_<wbr>Display.<wbr>html#ae09d61739b737a32868ffe0295a25dec</code>).</td><td><strong>Both work.</strong> The display reads the style at the first byte of each character only (<code>[FL]/<wbr>src/<wbr>Fl_<wbr>Text_<wbr>Display.<wbr>cxx:2122-<wbr>2126</code>, <code>position_style</code> at 2666-2700). The length must still match byte for byte.</td><td>Say: one style byte per text byte; only the first byte of a character is read.</td></tr>
+<tr><td>f</td><td>Our core defers <code>delete()</code> inside callbacks (FINDINGS 8.7).</td><td>The manual contradicts itself: &quot;You cannot delete a widget inside a callback&quot; (<code>common.<wbr>html#common_<wbr>callbacks</code>) versus &quot;It is legal to delete the widget in the callback&quot; with a <code>Fl_Widget_Tracker</code> (<code>classFl_<wbr>_<wbr>Widget.<wbr>html#a6eb54e06a2655a2d459d2383b3df1115</code>).</td><td>Both are consistent with deferring. <code>do_callback</code> checks a tracker after the callback, so immediate deletion of the <em>calling</em> widget is survivable in plain C++; other widgets on the call stack are not protected.</td><td>Keep deferring; cite both.</td></tr>
+<tr><td>g</td><td>FINDINGS 3.7 calls zero alpha on macOS &quot;FLTK behaviour&quot;.</td><td><code>fl_read_image</code>&#x27;s alpha argument is the value written to the alpha channel (<code>drawing.<wbr>html#drawing_<wbr>direct_<wbr>image_<wbr>reading</code>).</td><td>Not re-checked here.</td><td>Call 3.7 a deviation from documented behaviour (FLTK macOS bug).</td></tr>
+</tbody></table></div>
+<h2 id="4-new-items-not-yet-in-findings"><a class="anchor" href="#4-new-items-not-yet-in-findings">4. New items not yet in FINDINGS</a></h2>
+<p>Rating is for a garbage-collected binding. &quot;Here&quot; says what our code does today.</p>
+<h3 id="n1-cfltk-fl_watch_widget_pointer--fl_release_widget_pointer-register-a-stack-slot-cfltk-bug-high-verified-145"><a class="anchor" href="#n1-cfltk-fl_watch_widget_pointer--fl_release_widget_pointer-register-a-stack-slot-cfltk-bug-high-verified-145">N1. cfltk <code>Fl_watch_widget_pointer</code> / <code>Fl_release_widget_pointer</code> register a stack slot (cfltk bug, HIGH, verified 1.4.5)</a></h3>
+<ul>
+<li><strong>Where:</strong> <code>[CF]/src/cfl.cpp:895-905</code> passes its by-value parameter <code>w</code> to
+<code>Fl::watch_widget_pointer(Fl_Widget *&amp;w)</code> (<code>[FL]/FL/Fl.H:1388-1389</code>). FLTK stores the address of
+that parameter (<code>[FL]/src/Fl.cxx:1925-1936</code>). When the widget dies, <code>clear_widget_pointer</code> writes
+NULL through a dead stack address (<code>[FL]/src/Fl.cxx:1996-2004</code>), and <code>release</code> can never match.</li>
+<li><strong>Doc:</strong> <code>classFl.html</code> (<code>watch_widget_pointer</code>) requires the address of a long-lived pointer.</li>
+<li><strong>Here:</strong> exposed raw in <code>modules/fltk-sys/src/main/scala/fltk/sys/fl.scala:196</code>; the core does
+not call it and uses <code>Fl_Widget_Tracker_new</code> instead. Same bug class as
+<a href="other-bindings.html">other-bindings B7</a> (fltkhs). Add to FINDINGS and never call it.</li>
+</ul>
+<h3 id="n2-cfltk-frees-tree-icons-and-window-shapes-with-delete-which-breaks-shared-images-tree-openclose-icons-leak-cfltk-bug-high-verified-145"><a class="anchor" href="#n2-cfltk-frees-tree-icons-and-window-shapes-with-delete-which-breaks-shared-images-tree-openclose-icons-leak-cfltk-bug-high-verified-145">N2. cfltk frees tree icons and window shapes with <code>delete</code>, which breaks shared images; tree open/close icons leak (cfltk bug, HIGH, verified 1.4.5)</a></h3>
+<ul>
+<li><strong>Where:</strong> <code>Fl_Tree_set_usericon</code> (<code>[CF]/src/cfl_tree.cpp:410-414</code>), <code>Fl_Tree_Item_set_usericon</code>
+(<code>[CF]/src/cfl_tree.cpp:1059-1063</code>) and the window <code>set_shape</code> macro
+(<code>[CF]/src/cfl_window.cpp:192-196</code>) store <code>img-&gt;copy()</code> and later <code>delete old</code>.
+For an <code>Fl_Shared_Image</code>, <code>copy()</code> is the pooled object itself (contradiction c), and
+<code>~Fl_Shared_Image</code> does not remove it from the pool (<code>[FL]/src/Fl_Shared_Image.cxx:209-212</code>,
+compare <code>release()</code> at 220-242). Replacing the icon frees an image the pool and other widgets
+still use: a use-after-free.</li>
+<li><code>Fl_Tree_set_openicon</code> and <code>Fl_Tree_set_closeicon</code> (<code>[CF]/src/cfl_tree.cpp:424-438</code>) store a
+copy and never free the previous one: a leak per call.</li>
+<li><strong>Doc:</strong> tree item icons: &quot;No internal copy is made, caller must manage&quot;
+(<code>classFl__Tree__Item.html#a36253e554fa4bd6132851b63bd9be99d</code>).</li>
+<li><strong>Fix:</strong> in <code>Tree.setUserIcon</code> / <code>setOpenIcon</code> / window <code>shape</code>, convert a <code>SharedImage</code> to an
+RGB image first, or reject it. Not yet tested here.</li>
+</ul>
+<h3 id="n3-text-file-loads-can-open-a-modal-alert-from-a-non-blocking-call-fltk-behaviour-highmed-verified-145"><a class="anchor" href="#n3-text-file-loads-can-open-a-modal-alert-from-a-non-blocking-call-fltk-behaviour-highmed-verified-145">N3. Text file loads can open a modal alert from a non-<code>@blocking</code> call (FLTK behaviour, HIGH/MED, verified 1.4.5)</a></h3>
+<ul>
+<li><strong>Where:</strong> <code>loadfile</code>, <code>insertfile</code> and <code>appendfile</code> call <code>transcoding_warning_action</code> when the
+file was not UTF-8 (<code>[FL]/src/Fl_Text_Buffer.cxx:2037-2038</code>). The default action is
+<code>fl_alert(...)</code> (<code>:199-202</code>, set at <code>:233</code>): a nested event loop that waits for the user.</li>
+<li><strong>Doc:</strong> <code>classFl__Text__Buffer.html#a11241a972d065c3914ce6645216511d2</code>.</li>
+<li><strong>Here:</strong> <code>TextBuffer.loadFile</code> / <code>insertFile</code> / <code>appendFile</code> call these, and they are not in the
+<code>@blocking</code> set (<code>tools/bindgen/Bindgen.scala:37-55</code>). cfltk has no setter for the warning action.
+Reasoned, not run: a GC started by a worker thread would wait until the user dismisses the alert.</li>
+<li><strong>Fix:</strong> add the three functions to the <code>@blocking</code> set, or check that the file is UTF-8 first.</li>
+</ul>
+<h3 id="n4-dont-change-a-menu-from-its-own-callback-fltk-rule-med-high-doc-text-in-source"><a class="anchor" href="#n4-dont-change-a-menu-from-its-own-callback-fltk-rule-med-high-doc-text-in-source">N4. Don&#x27;t change a menu from its own callback (FLTK rule, MED-HIGH, doc text in source)</a></h3>
+<ul>
+<li><strong>Where:</strong> the doc comments of <code>Fl_Menu_::add</code>, <code>insert</code>, <code>clear</code>, <code>clear_submenu</code>
+(<code>[FL]/src/Fl_Menu_add.cxx:236, 440</code>; <code>[FL]/src/Fl_Menu_.cxx:560</code>). <code>picked()</code> stores
+<code>value_ = v</code> and uses it after the callback returns (<code>[FL]/src/Fl_Menu_.cxx:385-410</code>); a
+reallocation inside the callback leaves <code>value()</code>/<code>mvalue()</code> and the popup&#x27;s result dangling.</li>
+<li><strong>Doc:</strong> <code>classFl__Menu__.html#a67b693829c184e98bb9b9cd0eb165a84</code>,
+<code>#ac380c9009765c4288577f01af9a3e4d5</code>, <code>#a0e96567cab88c6b60e0be3dfcda00a99</code>.</li>
+<li><strong>Here:</strong> <code>regress/MenuPitfalls.scala:96</code> rebuilds outside a callback only. The core does not
+guard this. <strong>Fix:</strong> defer the rebuild (<code>App.execute</code> or a 0-second timeout), document it, and
+consider deferring automatically like <code>delete()</code>.</li>
+</ul>
+<h3 id="n5-apprununtilquit-ignores-cmd-q-binding-gap-med-verified-145"><a class="anchor" href="#n5-apprununtilquit-ignores-cmd-q-binding-gap-med-verified-145">N5. <code>App.runUntilQuit</code> ignores Cmd-Q (binding gap, MED, verified 1.4.5)</a></h3>
+<ul>
+<li><strong>Where:</strong> on macOS, Quit sends <code>FL_CLOSE</code> to each window and, if all closed, sets
+<code>Fl::program_should_quit(1)</code> (<code>[FL]/src/Fl_cocoa.mm:1611-1627</code>). Our <code>loop</code>
+(<code>modules/fltk-core/src/main/scala/fltk/App.scala</code>, around lines 104-116) never checks it, so a
+program using <code>runUntilQuit</code> keeps running with no windows. <code>App.run</code> (until no windows) is fine.</li>
+<li><strong>Doc:</strong> the recommended loop is <code>while (!Fl::program_should_quit()) Fl::wait(1e20);</code>
+(<code>classFl.html#a7a3b1236b41800d24267288c564b187a</code>, <code>#a2e47798ab952686bc084e061a4a88da7</code>).</li>
+<li><strong>Fix:</strong> also stop when <code>Fl_should_program_quit()</code> is nonzero (<code>AppExtras.scala:208-209</code> has it).</li>
+</ul>
+<h3 id="n6-show-resets-the-current-group-fltk-behaviour-med-verified-145"><a class="anchor" href="#n6-show-resets-the-current-group-fltk-behaviour-med-verified-145">N6. <code>show()</code> resets the current group (FLTK behaviour, MED, verified 1.4.5)</a></h3>
+<ul>
+<li><strong>Where:</strong> <code>[FL]/src/Fl_cocoa.mm:3088</code> (<code>Fl_Group::current(0)</code> while making the window); the
+<code>Fl_Window(w,h)</code> constructor resets it too (<code>[FL]/src/Fl_Window.cxx:81-82</code>).</li>
+<li><strong>Doc:</strong> <code>classFl__Window.html#aa773a3f4d474e4f91d62064c1c829c1b</code>.</li>
+<li><strong>Effect:</strong> calling <code>show()</code> (or a modal dialog) inside <code>group.within { ... }</code> makes widgets
+created afterwards parentless, and <code>end()</code> then sets the current group to the group&#x27;s parent.
+Worth a gotcha entry and a regression test.</li>
+</ul>
+<h3 id="n7-modify-callbacks-fire-on-selection-changes-fltk-behaviour-med-verified-145"><a class="anchor" href="#n7-modify-callbacks-fire-on-selection-changes-fltk-behaviour-med-verified-145">N7. Modify callbacks fire on selection changes (FLTK behaviour, MED, verified 1.4.5)</a></h3>
+<ul>
+<li><strong>Where:</strong> selecting text calls modify callbacks with <code>inserted = deleted = 0</code> and <code>restyled &gt; 0</code>
+(<code>[FL]/src/Fl_Text_Buffer.cxx:1678-1704</code>). A &quot;dirty&quot; flag must test <code>inserted || deleted</code>.</li>
+<li><strong>Doc:</strong> the editor tutorial does exactly this (<code>editor.html#editor_text_widget</code>). Buffers must
+not be changed from a modify callback (<code>classFl__Text__Display.html#a517a780e90c5e8bdfd63590dd42feaee</code>).</li>
+<li><strong>Here:</strong> check <code>docs/manual/tutorial-text-editor.md</code> and <code>TextBuffer.addModifyCallback</code> examples.</li>
+</ul>
+<h3 id="n8-macos-system-menu-bar-needs-update-after-item-setters-fltk-behaviour-med-verified-145"><a class="anchor" href="#n8-macos-system-menu-bar-needs-update-after-item-setters-fltk-behaviour-med-verified-145">N8. macOS system menu bar needs <code>update()</code> after item setters (FLTK behaviour, MED, verified 1.4.5)</a></h3>
+<ul>
+<li><strong>Where:</strong> <code>[FL]/FL/Fl_Sys_Menu_Bar.H:55</code>. Changing an item through <code>Fl_Menu_Item</code> setters
+(<code>activate</code>, <code>set</code>, <code>label</code>) does not reach the native menu. The driver refreshes only in its own
+mutators (<code>add</code>, <code>insert</code>, <code>remove</code>, <code>replace</code>, <code>mode</code>, <code>shortcut</code>, <code>setonly</code>, <code>clear_submenu</code>:
+<code>[FL]/src/Fl_MacOS_Sys_Menu_Bar.mm:470-530</code>).</li>
+<li><strong>Here:</strong> cfltk has no <code>update</code> binding, and our FINDINGS 5.1 workaround sets item flags directly,
+so a <code>SysMenuBar</code> won&#x27;t show those changes. <code>Fl_Sys_Menu_Bar::mode()</code> would call <code>update()</code>, but
+cfltk&#x27;s <code>set_mode</code> is broken (FINDINGS 5.1); no tested workaround yet.</li>
+</ul>
+<h3 id="n9-moving-children-by-hand-needs-init_sizes-fltk-behaviour-med-verified-145"><a class="anchor" href="#n9-moving-children-by-hand-needs-init_sizes-fltk-behaviour-med-verified-145">N9. Moving children by hand needs <code>init_sizes()</code> (FLTK behaviour, MED, verified 1.4.5)</a></h3>
+<ul>
+<li><strong>Where:</strong> a group caches child positions on its first resize (<code>[FL]/src/Fl_Group.cxx:692-770</code>).
+After moving or resizing a child yourself, the next window resize puts it back unless you call
+<code>init_sizes()</code>.</li>
+<li><strong>Doc:</strong> <code>classFl__Group.html#ad6b50dddf8f0914dc6a7b89ab3663930</code>; diagrams in <code>resize.html</code>.</li>
+<li><strong>Here:</strong> <code>Group.initSizes</code> exists (<code>Group.scala:54</code>); the manual doesn&#x27;t mention it.</li>
+</ul>
+<h3 id="n10-setters-dont-redraw-fltk-rule-med-doc-only"><a class="anchor" href="#n10-setters-dont-redraw-fltk-rule-med-doc-only">N10. Setters don&#x27;t redraw (FLTK rule, MED, doc only)</a></h3>
+<ul>
+<li>Most setters do not call <code>redraw()</code>; <code>value()</code> and <code>label()</code> do (<code>basics.html#basics_redrawing</code>).
+After changing size or position of a shown widget, redraw the parent
+(<code>common.html#common_sizeposition</code>). Not in our manual.</li>
+</ul>
+<h3 id="n11-drawing-state-must-be-balanced-including-on-exceptions-fltk-rule-med-doc-only"><a class="anchor" href="#n11-drawing-state-must-be-balanced-including-on-exceptions-fltk-rule-med-doc-only">N11. Drawing state must be balanced, including on exceptions (FLTK rule, MED, doc only)</a></h3>
+<ul>
+<li>The clip stack (<code>drawing.html#drawing_clipping</code>), the matrix stack (max 32 levels) and
+<code>push_current</code> (max 16, <code>classFl__Surface__Device.html#a7d900af6e878df0a392bd2b4dbfa1172</code>) must be
+balanced before returning to FLTK. The current font is not kept between draws; set it before
+measuring text (<code>drawing.html#drawing_fonts</code>).</li>
+<li><strong>Here:</strong> FINDINGS 8.5 catches exceptions in hooks but does not restore these stacks.
+<code>docs/manual/concepts-drawing.md</code> lists the rule; a hook that throws mid-<code>pushClip</code> still leaves
+the stack unbalanced. <code>Draw.clipped</code> and <code>Surface.drawing</code> use try/finally and are fine.</li>
+</ul>
+<h3 id="n12-pairs-of-box-types-fltk-rule-med-doc-only"><a class="anchor" href="#n12-pairs-of-box-types-fltk-rule-med-doc-only">N12. Pairs of box types (FLTK rule, MED, doc only)</a></h3>
+<ul>
+<li><code>fl_down()</code> and <code>fl_frame()</code> rely on box types coming in up/down pairs (and quads for custom
+types) (<code>common.html#common_fl_down</code>, <code>#common_custom_boxtypes</code>). Adds to other-bindings H5.</li>
+</ul>
+<h3 id="n13-deleting-a-parent-and-then-its-child-in-one-callback-binding-pitfall-med-reasoned"><a class="anchor" href="#n13-deleting-a-parent-and-then-its-child-in-one-callback-binding-pitfall-med-reasoned">N13. Deleting a parent and then its child in one callback (binding pitfall, MED, reasoned)</a></h3>
+<ul>
+<li>FLTK says delete only the top group (<code>group__fl__del__widget.html#ga609413ac47ba433d1e7da8678a27164f</code>).
+Our <code>Widget.delete()</code> (<code>Widget.scala:266-277</code>) first removes the widget from its parent; when the
+parent&#x27;s deletion is pending, the parent handle is already marked deleted and <code>remove</code> throws
+<code>WidgetDeletedException</code>. Safe, but the message is confusing. Not run.</li>
+</ul>
+<h3 id="n14-fl_preferences_from_path-uses-the-deprecated-constructor-cfltk-med-verified-145"><a class="anchor" href="#n14-fl_preferences_from_path-uses-the-deprecated-constructor-cfltk-med-verified-145">N14. <code>Fl_Preferences_from_path</code> uses the deprecated constructor (cfltk, MED, verified 1.4.5)</a></h3>
+<ul>
+<li><code>[CF]/src/cfl_prefs.cpp:22-26</code> calls the 3-argument path constructor, which 1.4 deprecates as
+locale-dependent (<code>classFl__Preferences.html#a7e2ec1496b7eb3cc5b2b9e8f6584c979</code>). Preferences are
+not thread-safe. Recipes should use <code>Preferences(UserL, ...)</code>.</li>
+</ul>
+<h3 id="n15-flex-and-grid-fltk-rule-low-med-doc-only"><a class="anchor" href="#n15-flex-and-grid-fltk-rule-low-med-doc-only">N15. Flex and Grid (FLTK rule, LOW-MED, doc only)</a></h3>
+<ul>
+<li><code>Fl_Grid</code> needs <code>layout()</code> after children are added, and the children must already belong to the
+grid. Below their minimum size, Flex and Grid layout is undefined; set <code>size_range</code>
+(<code>classFl__Flex.html#details</code>, <code>classFl__Grid.html#details</code>, <code>#a3548f30178ce3a43b4d70e04ed368274</code>).</li>
+</ul>
+<h3 id="n16-window-sizing-fltk-rule-low-med-doc-only"><a class="anchor" href="#n16-window-sizing-fltk-rule-low-med-doc-only">N16. Window sizing (FLTK rule, LOW-MED, doc only)</a></h3>
+<ul>
+<li>Call <code>size_range</code> after <code>resizable</code> and before <code>show</code> (<code>classFl__Window.html#a42b397597e3d0004792f3bf2baacaf8c</code>).</li>
+<li><code>maximize()</code> works only on a shown, resizable top-level window
+(<code>classFl__Window.html#a90422bd1ad22aa61599ed4bcf2b38068</code>). This is the &quot;maximized window&quot; recipe.</li>
+</ul>
+<h3 id="n17-smaller-items-low-unless-stated"><a class="anchor" href="#n17-smaller-items-low-unless-stated">N17. Smaller items (LOW unless stated)</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Item</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><code>event_text()</code> may contain NUL bytes; use <code>event_length()</code>.</td><td><code>group_<wbr>_<wbr>fl_<wbr>_<wbr>events.<wbr>html#gae5cf69191d2381f0333dbc83bdd32f75</code></td></tr>
+<tr><td><code>event_button()</code> is only valid for push/release events.</td><td><code>group_<wbr>_<wbr>fl_<wbr>_<wbr>events.<wbr>html#ga7ae6d99ceb1a2afb8a1dc4455ac941cd</code></td></tr>
+<tr><td><code>event_inside(widget)</code> only works for widgets in the same window.</td><td><code>group_<wbr>_<wbr>fl_<wbr>_<wbr>events.<wbr>html#ga143c28ca9e41cb919be1c4c72227a475</code></td></tr>
+<tr><td><code>FL_DND_*</code> events can&#x27;t be used in widgets derived from <code>Fl_Group</code>/<code>Fl_Window</code>; <code>Fl_Group</code> returns 0 after <code>belowmouse(this)</code> (<code>[FL]/<wbr>src/<wbr>Fl_<wbr>Group.<wbr>cxx:205-<wbr>219</code>, verified). A cfltk handle hook that returns 1 may change this (untested).</td><td><code>events.html#events_dnd</code></td></tr>
+<tr><td><code>FL_KEYUP</code> may go to a different widget than the key down.</td><td><code>events.<wbr>html#events_<wbr>fl_<wbr>keyup</code></td></tr>
+<tr><td>Timeouts may be added from a worker holding <code>Fl::lock()</code> since 1.4.</td><td><code>classFl.<wbr>html#aa5c07bd72650c71f4863a50c681cad69</code></td></tr>
+<tr><td><code>has_timeout(cb, NULL)</code> doesn&#x27;t treat NULL as a wildcard.</td><td><code>classFl.<wbr>html#a6a227105cdfc2acde46070114a360370</code></td></tr>
+<tr><td><code>remove_next_timeout</code> returns the data pointer (not in cfltk).</td><td><code>classFl.<wbr>html#a6c8645681c8f203fe978c07407ac20d0</code></td></tr>
+<tr><td>Idle callbacks are never called recursively.</td><td><code>classFl.<wbr>html#a4e7a1b5d18c2f073238a8466a62a3e7a</code></td></tr>
+<tr><td><code>Fl::lock()</code> returns nonzero if threads are unavailable; <code>App.init</code> ignores the result (<code>App.scala:46</code>).</td><td><code>classFl.html</code> (<code>lock</code>)</td></tr>
+<tr><td><code>Fl::flush()</code> only from the main thread.</td><td><code>classFl.<wbr>html#a08d29d807ea3874b8bb16f7457f64bdc</code></td></tr>
+<tr><td><code>Fl::check()</code> and <code>add_check()</code> semantics.</td><td><code>classFl.<wbr>html#a1dbb83f1d52001c152ccf8415e3ee6f0</code>, <code>#a7b689a9e42582fe6e87f7c7eb1dce94f</code></td></tr>
+<tr><td><code>wait_for_expose()</code> before drawing into a just-shown window.</td><td><code>classFl_<wbr>_<wbr>Window.<wbr>html#aafbec14ca8ff8abdaff77a35ebb23dd8</code></td></tr>
+<tr><td>The copy of a GIF image is an <code>Fl_Pixmap</code>.</td><td><code>classFl_<wbr>_<wbr>Image.<wbr>html#aceff9719ed8049b1dd52ed1d0804f6e6</code></td></tr>
+<tr><td>Invalid UTF-8 is shown as CP1252 by default; menu shortcuts are BMP only; no bidi/RTL editing.</td><td><code>unicode.<wbr>html#unicode_<wbr>illegals</code></td></tr>
+<tr><td><code>Fl_Tabs</code> children should be the same size and leave room for the tabs.</td><td><code>classFl_<wbr>_<wbr>Tabs.<wbr>html#details</code></td></tr>
+<tr><td><code>Fl_Table</code> needs <code>when(FL_WHEN_CHANGED)</code> to report row/column resizes.</td><td><code>classFl__Table.html</code></td></tr>
+<tr><td><code>Fl_Scroll::resize</code> doesn&#x27;t resize its children.</td><td><code>classFl__Scroll.html</code></td></tr>
+<tr><td><code>child(n)</code> returns NULL out of range since 1.4.</td><td><code>classFl__Group.html</code></td></tr>
+<tr><td><code>clear()</code> resets <code>resizable</code> to the group itself.</td><td><code>classFl_<wbr>_<wbr>Group.<wbr>html#ab498768e4d1b9f4c63414ebc1a8ad9ed</code></td></tr>
+<tr><td><code>Fl_Double_Window</code> is the same as <code>Fl_Window</code> on macOS.</td><td><code>osissues.<wbr>html#double_<wbr>window</code></td></tr>
+<tr><td>Options worth pinning in test harnesses (<code>OPTION_VISIBLE_FOCUS</code>, <code>OPTION_SHOW_TOOLTIPS</code>, <code>OPTION_SHOW_SCALING</code>) via <code>Fl::option</code>.</td><td><code>classFl.<wbr>html#a9b040cad5d6fc04bb139877015091c16</code></td></tr>
+<tr><td>cfltk <code>Fl_disable_wayland</code> does nothing (<code>[CF]/src/cfl.cpp:788-790</code>, verified). Linux only.</td><td>-</td></tr>
+</tbody></table></div>
+<h2 id="5-material-for-our-manual"><a class="anchor" href="#5-material-for-our-manual">5. Material for our manual</a></h2>
+<h3 id="diagrams-and-images-worth-linking-all-under-httpswwwfltkorgdoc-14"><a class="anchor" href="#diagrams-and-images-worth-linking-all-under-httpswwwfltkorgdoc-14">Diagrams and images worth linking (all under <code>https://www.fltk.org/doc-1.4/</code>)</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Topic</th><th>Page</th><th>Images</th></tr></thead>
+<tbody>
+<tr><td>How resizing works</td><td><code>resize.html</code></td><td><code>resize-example1.png</code> ... <code>resize-example5c.png</code></td></tr>
+<tr><td>Coordinates and layout groups</td><td><code>coordinates.html</code></td><td><code>coordinates.png</code>, <code>Fl_Flex_simple.png</code>, <code>Fl_Grid.png</code>, <code>pack.png</code>, <code>Fl_Scroll.png</code>, <code>tabs.png</code>, <code>Fl_Tile.png</code>, <code>wizard.png</code></td></tr>
+<tr><td>Box, button, valuator, symbol galleries</td><td><code>common.html</code></td><td><code>boxtypes.png</code>, <code>buttons.png</code>, <code>valuators.png</code>, <code>symbols.png</code>, <code>symbol-examples.png</code>; tables of <code>align</code> and label types</td></tr>
+<tr><td>Drawing</td><td><code>drawing.html</code></td><td><code>fl_line_style.png</code>, <code>fl_pie_arc_diagram.png</code>, <code>fl_arc_xyr_diagram.png</code>, <code>fltk-colormap.png</code></td></tr>
+<tr><td>Table</td><td><code>classFl__Table.html</code></td><td><code>table-dimensions.png</code>, <code>table-simple.png</code>, <code>table-as-container.png</code></td></tr>
+<tr><td>Tree</td><td><code>classFl__Tree.html</code></td><td><code>tree-dimensions.png</code>, <code>tree-elements.png</code>, <code>tree-simple.png</code></td></tr>
+<tr><td>Tabs</td><td><code>classFl__Tabs.html</code></td><td><code>tabs_default.png</code>, <code>tabs_selection.png</code>, <code>tabs_uniform.png</code></td></tr>
+<tr><td>Text editor</td><td><code>classFl_<wbr>_<wbr>Text_<wbr>_<wbr>Display.<wbr>html</code></td><td><code>editor.png</code>, <code>editor-linenumbers.png</code></td></tr>
+<tr><td>Grid</td><td><code>classFl__Grid.html</code></td><td><code>Fl_Grid_show_grid_1.png</code></td></tr>
+<tr><td>macOS app menu</td><td><code>classFl_<wbr>_<wbr>Sys_<wbr>_<wbr>Menu_<wbr>_<wbr>Bar.<wbr>html</code></td><td><code>mac-<wbr>app-<wbr>menu-<wbr>preferences.<wbr>png</code></td></tr>
+<tr><td>Tooltips</td><td><code>classFl__Tooltip.html</code></td><td><code>tooltip-options.png</code></td></tr>
+<tr><td>Browsers</td><td><code>classFl__Browser.html</code></td><td><code>fl_hold_browser.png</code>, <code>fl_multi_browser.png</code></td></tr>
+<tr><td>Dialogs</td><td><code>group_<wbr>_<wbr>group_<wbr>_<wbr>comdlg.<wbr>html</code></td><td><code>fl_alert.png</code>, <code>fl_ask.png</code>, <code>fl_choice*.png</code>, <code>fl_input.png</code>, <code>fl_password.png</code>, <code>fl_message.png</code></td></tr>
+<tr><td>Widget gallery (one per class page)</td><td>class pages</td><td><code>adjuster1</code>, <code>charts</code>, <code>clock</code>, <code>round_clock</code>, <code>counter</code>, <code>dial</code>, <code>slider</code>, <code>value_slider</code>, <code>scrollbar</code>, <code>positioner</code>, <code>Fl_Roller</code>, <code>Fl_Spinner</code>, <code>Fl_Value_Input</code>, <code>Fl_Value_Output</code>, <code>Fl_Check_Button</code>, <code>Fl_Light_Button</code>, <code>Fl_Round_Button</code>, <code>Fl_Return_Button</code>, <code>choice</code>, <code>input_choice</code>, <code>menu</code>, <code>menubar</code>, <code>menu_button</code>, <code>Fl_Help_Dialog</code>, <code>Fl_File_Chooser.jpg</code>, <code>fl_color_chooser.jpg</code>, <code>Fl_Terminal-*</code>, <code>compact_buttons_*</code></td></tr>
+</tbody></table></div>
+<p>Reference tables: <code>enumerations.html</code> anchors <code>#enumerations_events</code>, <code>_when</code>, <code>_event_key</code>,
+<code>_event_state</code>, <code>_alignment</code>, <code>_fonts</code>, <code>_colors</code>, <code>_cursors</code>, <code>_damage</code>.</p>
+<h3 id="keyboard-and-focus-conventions"><a class="anchor" href="#keyboard-and-focus-conventions">Keyboard and focus conventions</a></h3>
+<ul>
+<li>Escape closes the top window via its callback; shortcuts try the other letter case
+(<code>events.html#events_propagation</code>).</li>
+<li>Arrow keys move focus only with <code>OPTION_ARROW_FOCUS</code>; the focus box shows with
+<code>OPTION_VISIBLE_FOCUS</code> (<code>classFl.html#a9b040cad5d6fc04bb139877015091c16</code>).</li>
+<li>Tab moves focus between inputs (<code>classFl__Input__.html</code>); a text editor takes Tab unless
+<code>tab_nav</code> is on (<code>classFl__Text__Editor.html</code>).</li>
+</ul>
+<h3 id="tutorials-and-recipes"><a class="anchor" href="#tutorials-and-recipes">Tutorials and recipes</a></h3>
+<ul>
+<li><code>editor.html</code> is a good model for a step-by-step tutorial (dirty flag, file menu, syntax
+highlighting). Ours already follows it.</li>
+<li><code>FAQ.html#faq_escape</code> gives the &quot;confirm before exit&quot; pattern.</li>
+<li>Pending FLTK programs that make good recipes (see <code>docs/PENDING-EXAMPLES.md</code>): <code>test/ask</code>,
+<code>boxtype</code>, <code>label</code>, <code>input</code>, <code>menubar</code>, <code>browser</code>, <code>table</code>, <code>threads</code>, <code>offscreen</code>, <code>subwindow</code>,
+<code>line_style</code>, <code>mandelbrot</code> (idle callbacks), <code>flex_demo</code>, <code>grid_dialog</code>, <code>grid_alignment</code>,
+<code>preferences</code>; games for tutorials: <code>sudoku</code>, <code>blocks</code>, <code>checkers</code>. From <code>examples/</code>:
+<code>howto-drag-and-drop</code>, <code>howto-menu-with-images</code>, <code>howto-browser-with-icons</code>, <code>table-sort</code>,
+<code>table-with-keynav</code>, <code>callbacks</code>. Read each whole before porting (CLAUDE.md safety rule).</li>
+</ul>
+<h2 id="6-deprecated-or-changed-in-14-avoid-in-a-binding"><a class="anchor" href="#6-deprecated-or-changed-in-14-avoid-in-a-binding">6. Deprecated or changed in 1.4: avoid in a binding</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Avoid</th><th>Use</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><code>fl_clip()</code></td><td><code>fl_push_clip()</code></td><td><code>drawing.<wbr>html#drawing_<wbr>clipping</code></td></tr>
+<tr><td><code>Fl::release()</code></td><td><code>Fl::grab(0)</code></td><td><code>classFl.html</code></td></tr>
+<tr><td><code>Fl_<wbr>Image::<wbr>label(<wbr>Fl_<wbr>Menu_<wbr>Item*)</code></td><td><code>Fl_Menu_Item::image()</code></td><td><code>classFl__Image.html</code></td></tr>
+<tr><td><code>Fl_Menu_Item::check()</code> / <code>checked()</code></td><td><code>set()</code> / <code>value()</code></td><td><code>structFl_<wbr>_<wbr>Menu_<wbr>_<wbr>Item.<wbr>html</code></td></tr>
+<tr><td><code>FL/x.H</code></td><td><code>FL/platform.H</code></td><td><code>migration_1_4.html</code></td></tr>
+<tr><td><code>fl_mac_set_about()</code></td><td><code>Fl_Sys_Menu_Bar::about()</code></td><td><code>classFl_<wbr>_<wbr>Sys_<wbr>_<wbr>Menu_<wbr>_<wbr>Bar.<wbr>html</code></td></tr>
+<tr><td><code>Fl_Window::icon(const void*)</code></td><td><code>icon(const Fl_RGB_Image*)</code></td><td><code>classFl__Window.html</code></td></tr>
+<tr><td>Preference roots <code>USER</code>, <code>SYSTEM</code>; 3-argument path constructor</td><td><code>USER_L</code>, <code>SYSTEM_L</code>; the 4-argument constructor with <code>C_LOCALE</code></td><td><code>migration_<wbr>1_<wbr>4.<wbr>html#migration_<wbr>1_<wbr>4_<wbr>preferences</code></td></tr>
+<tr><td><code>Fl_Group::sizes()</code></td><td><code>init_sizes()</code> / layout widgets</td><td><code>classFl__Group.html</code></td></tr>
+<tr><td><code>Fl_<wbr>Surface_<wbr>Device::<wbr>set_<wbr>current(<wbr>)</code></td><td><code>push_current()</code> / <code>pop_current()</code></td><td><code>classFl_<wbr>_<wbr>Surface_<wbr>_<wbr>Device.<wbr>html</code></td></tr>
+<tr><td><code>Fl::<wbr>insertion_<wbr>point_<wbr>location(<wbr>)</code>, <code>draw_scaled()</code>, <code>fltk_cairo</code> library</td><td>(see migration page)</td><td><code>migration_1_4.html</code></td></tr>
+<tr><td><code>Fl_Pack</code> for new layouts</td><td><code>Fl_Flex</code>, <code>Fl_Grid</code></td><td><code>classFl__Pack.html</code></td></tr>
+<tr><td>Timers without an event loop</td><td>run the loop</td><td><code>migration_<wbr>1_<wbr>4.<wbr>html#migration_<wbr>1_<wbr>4_<wbr>timeout</code></td></tr>
+</tbody></table></div>
+<p>Changed behaviour to remember: <code>Fl_Image::copy()</code> is now <code>const</code>; <code>Fl_Tabs::which()</code>/<code>find()</code>
+return -1 for &quot;none&quot;; <code>child(n)</code> out of range returns NULL. New ownership helpers worth exposing:
+<code>bind_image()</code>, <code>copy_tooltip()</code>, and callbacks with <code>auto_free</code> user data.</p>
+
+<nav class="pager"><a class="prev" href="other-bindings.html" title="Other FLTK bindings">&larr; Other FLTK bindings</a><a class="next" href="fltk-upstream-status.html" title="Upstream status of our findings">Upstream status of our findings &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

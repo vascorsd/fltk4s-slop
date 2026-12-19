@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>Recipe and tutorial catalog - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="chapter-item"><a href="tutorial-tictactoe.html"><strong>13.</strong> Tic-tac-toe, from nothing to a game</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="how-it-works.html"><strong>14.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>15.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>16.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>17.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>18.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>19.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>20.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>21.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>22.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>23.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>24.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>25.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>26.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>27.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>28.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>29.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>30.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>31.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>32.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>33.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>34.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>35.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>36.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>37.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>38.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>39.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="readme.html"><strong>40.</strong> Research notes</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>41.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="fltk-docs.html"><strong>42.</strong> The FLTK manual, checked</a></li>
+<li class="chapter-item"><a href="fltk-upstream-status.html"><strong>43.</strong> Upstream status of our findings</a></li>
+<li class="chapter-item"><a href="moalyousef-ecosystem.html"><strong>44.</strong> The cfltk/fltk-rs ecosystem</a></li>
+<li class="chapter-item"><a href="fp-architectures.html"><strong>45.</strong> Functional UI architectures</a></li>
+<li class="chapter-item"><a href="gc-cpp-interop.html"><strong>46.</strong> GC&#x27;d languages and C++ toolkits</a></li>
+<li class="chapter-item"><a class="active" href="recipe-catalog.html"><strong>47.</strong> Recipe and tutorial catalog</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>48.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="recipe-and-tutorial-catalogue"><a class="anchor" href="#recipe-and-tutorial-catalogue">Recipe and tutorial catalogue</a></h1>
+<p><em>Rendered from <a href="recipe-catalog.html"><code>docs/research/recipe-catalog.md</code></a> in the repository.</em></p>
+<p>Date: 2026-12-18.</p>
+<p>This is a plan for the manual&#x27;s recipes and tutorials. It borrows the usual exercises from other GUI
+toolkits&#x27; teaching material, and maps each one to this library&#x27;s API. Nothing here is written as
+manual text yet. Each recipe will become a small compiled program with its screenshot (see the
+round 2 plan in <a href="readme.html">README.md</a>).</p>
+<p>Key to the tables:</p>
+<ul>
+<li><strong>API</strong>: the fltk-core (or fltk-effect) names the recipe uses. All were grepped in <code>modules/</code>.</li>
+<li><strong>In recipes.md</strong>: <em>yes</em> if <a href="recipes.html">recipes.md</a> already answers it, <em>tutorial</em> if
+only a tutorial chapter covers it, <em>example</em> if only a ported example shows it, <em>no</em> otherwise.</li>
+<li><strong>Shot</strong>: whether the recipe needs a screenshot. <em>Desktop</em> means the result depends on the screen
+(size, position, other windows), so a screenshot of the window alone doesn&#x27;t show it; test it with a
+getter instead (for example <code>maximizeActive</code>).</li>
+<li><strong>Idea from</strong>: where the question comes from. &quot;ours&quot; means one of our ported examples.</li>
+</ul>
+<h2 id="1-recipes"><a class="anchor" href="#1-recipes">1. Recipes</a></h2>
+<h3 id="11-windows"><a class="anchor" href="#11-windows">1.1 Windows</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>a window with a button that does something</td><td>Create the window, the button, <code>end()</code>, <code>show()</code>, then run the loop.</td><td><code>Window(...)</code>, <code>Button(...)</code>, <code>setCallback</code>, <code>end</code>, <code>show</code>, <code>App.run</code></td><td>yes</td><td>yes</td><td><a href="https://tkdocs.com/tutorial/firstexample.html">TkDocs first example</a>, fltk-rs <code>hello_button</code></td></tr>
+<tr><td>a maximized window</td><td>Make it resizable, show it, then maximize. FLTK ignores <code>maximize()</code> before <code>show()</code> or on a window that can&#x27;t be resized (<a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Window.cxx#L1017"><code>Fl_Window.cxx:1017</code></a>). <code>unMaximize()</code> undoes it. Unchecked on macOS: whether it must wait for the window to be mapped (<code>waitForExpose()</code>).</td><td><code>resizable</code>, <code>show</code>, <code>maximize</code>, <code>maximizeActive</code>, <code>unMaximize</code>, <code>waitForExpose</code></td><td>no</td><td>desktop</td><td>user; <a href="https://rosettacode.org/wiki/Window_management">Rosetta &quot;Window management&quot;</a></td></tr>
+<tr><td>a full-screen window</td><td><code>fullscreen(true)</code>; Esc does not leave it unless you handle it.</td><td><code>fullscreen</code>, <code>fullscreenActive</code></td><td>no</td><td>desktop</td><td><a href="https://github.com/ocornut/imgui/blob/master/imgui_demo.cpp">ImGui &quot;Fullscreen window&quot;</a></td></tr>
+<tr><td>a window centred on the screen</td><td><code>centerScreen()</code> before <code>show()</code>.</td><td><code>centerScreen</code></td><td>no</td><td>desktop</td><td>common</td></tr>
+<tr><td>a minimum / maximum size, or a fixed size</td><td><code>sizeRange(minW, minH, maxW, maxH)</code>; equal min and max means fixed.</td><td><code>sizeRange</code></td><td>no</td><td>no</td><td><a href="https://github.com/ocornut/imgui/blob/master/imgui_demo.cpp">ImGui &quot;Constrained-resizing window&quot;</a></td></tr>
+<tr><td>the contents to follow the window when resized</td><td>Give the window a resizable child.</td><td><code>resizable</code></td><td>tutorial</td><td>yes (two sizes)</td><td><a href="https://tkdocs.com/tutorial/grid.html">TkDocs grid chapter</a>, ours <code>fltktest/resize_example*</code></td></tr>
+<tr><td>to change the title while running</td><td>A window&#x27;s label is its title.</td><td><code>label_=</code></td><td>no</td><td>no</td><td><a href="https://github.com/ocornut/imgui/blob/master/imgui_demo.cpp">ImGui &quot;Manipulating window titles&quot;</a></td></tr>
+<tr><td>a splash screen</td><td>A borderless window, hidden by a timeout, then show the main window.</td><td><code>border_=</code>, <code>centerScreen</code>, <code>App.addTimeout</code>, <code>hide</code></td><td>no</td><td>yes</td><td>common</td></tr>
+<tr><td>a window icon</td><td>Set an RGB image as icon (FLTK copies it).</td><td><code>setIcon</code></td><td>yes (in the SVG recipe)</td><td>no</td><td>ours <code>rs/hello_svg</code></td></tr>
+<tr><td>a semi-transparent window</td><td><code>opacity = 200</code> (0 to 255).</td><td><code>opacity_=</code></td><td>no</td><td>desktop</td><td>common</td></tr>
+<tr><td>a window that isn&#x27;t a rectangle</td><td>Set a shape image.</td><td><code>shape_=</code></td><td>example</td><td>yes</td><td>ours <code>fltkexamples/<wbr>shapedwindow</code></td></tr>
+<tr><td>a second window</td><td>Create another top-level <code>Window(w, h, title)</code> and show it.</td><td><code>Window(w, h, title)</code>, <code>show</code>, <code>Windows.all</code></td><td>example</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/multi_window">iced <code>multi_window</code></a>, ours <code>fltktest/twowin</code></td></tr>
+<tr><td>to minimize a window from code</td><td><code>iconize()</code>.</td><td><code>iconize</code></td><td>example</td><td>desktop</td><td>ours <code>fltktest/iconize</code></td></tr>
+<tr><td>to know the screens and their usable area</td><td><code>Screen.count</code>, <code>Screen.workArea(n)</code>; put a window on screen <code>n</code>.</td><td><code>Screen.count</code>, <code>Screen.workArea</code>, <code>screenNum_=</code></td><td>example</td><td>no</td><td>ours <code>rs/screens_info</code>, <a href="https://rosettacode.org/wiki/GUI/Maximum_window_dimensions">Rosetta &quot;GUI/Maximum window dimensions&quot;</a></td></tr>
+<tr><td>a busy (wait) cursor</td><td>Set it on the window, restore <code>Cursor.Default</code> after.</td><td><code>setCursor</code>, <code>Cursor.Wait</code>, <code>Cursor.Default</code></td><td>example</td><td>no</td><td>ours <code>fltktest/cursor</code></td></tr>
+<tr><td>to ask before closing</td><td>Set the window callback; check <code>App.event == Event.Close</code>.</td><td><code>setCallback</code>, <code>App.event</code>, <code>Event.Close</code>, <code>Dialog.choice</code>, <code>App.quit</code></td><td>yes</td><td>no</td><td>ours <code>rs/editor</code></td></tr>
+<tr><td>a tool window that floats above its owner</td><td>Not available: FLTK&#x27;s <code>set_non_modal()</code> has no cfltk function.</td><td>gap (section 3)</td><td>no</td><td>–</td><td><a href="https://tkdocs.com/tutorial/windows.html">TkDocs windows chapter</a></td></tr>
+</tbody></table></div>
+<h3 id="12-buttons"><a class="anchor" href="#12-buttons">1.2 Buttons</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>a button, explained line by line</td><td>The beginner version of the first recipe: what <code>(x, y, w, h, label)</code> means, why <code>end()</code>, what a callback gets.</td><td><code>Button</code>, <code>setCallback</code>, <code>label_=</code></td><td>partly (no explanation)</td><td>yes</td><td>user; <a href="https://doc.qt.io/qt-6/widget-tutorials.html">Qt &quot;Widgets Tutorial&quot;</a></td></tr>
+<tr><td>a default button that Enter presses</td><td><code>ReturnButton</code>: it draws the return symbol and takes Enter.</td><td><code>ReturnButton</code></td><td>no</td><td>yes</td><td><a href="https://tkdocs.com/tutorial/windows.html">TkDocs dialogs</a>, Qt dialogs</td></tr>
+<tr><td>Esc to press &quot;Cancel&quot;</td><td>Give the button an Escape shortcut. FLTK only closes the window on Esc when no widget or handler took the key (<a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl.cxx#L1567-L1571"><code>Fl.cxx:1567-1571</code></a>).</td><td><code>shortcut_=</code>, <code>Shortcut.key</code>, <code>Key.Escape</code></td><td>no</td><td>no</td><td>common</td></tr>
+<tr><td>a keyboard shortcut on a button (Alt-S, <code>&amp;Save</code>)</td><td><code>&amp;</code> in the label underlines the letter; or set <code>shortcut</code>.</td><td><code>label_=</code>, <code>shortcut_=</code>, <code>Shortcut.Alt</code>, <code>Key.fromChar</code></td><td>no</td><td>yes</td><td><a href="https://tkdocs.com/tutorial/widgets.html">Tk underline option</a></td></tr>
+<tr><td>to disable a button until a form is valid</td><td><code>deactivate()</code> / <code>activate()</code>, or <code>active = ok</code>.</td><td><code>activate</code>, <code>deactivate</code>, <code>active_=</code></td><td>no</td><td>yes (greyed)</td><td><a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs flight booker</a></td></tr>
+<tr><td>a toggle (on/off) button</td><td><code>ToggleButton</code>; read <code>value</code>.</td><td><code>ToggleButton</code>, <code>value</code>, <code>isToggled</code></td><td>example</td><td>yes</td><td>ours <code>go/toggle</code></td></tr>
+<tr><td>a check box</td><td><code>CheckButton</code>; <code>checked</code> / <code>checked_=</code>.</td><td><code>CheckButton</code>, <code>checked</code>, <code>checked_=</code></td><td>no</td><td>yes</td><td><a href="https://tkdocs.com/tutorial/widgets.html">TkDocs basic widgets</a>, <a href="https://github.com/iced-rs/iced/tree/master/examples/checkbox">iced <code>checkbox</code></a></td></tr>
+<tr><td>radio buttons (one of several)</td><td><code>RadioRoundButton</code>s in their own <code>Group</code>; FLTK unsets the others.</td><td><code>RadioRoundButton</code>, <code>Group</code>, <code>value</code></td><td>no</td><td>yes</td><td>TkDocs basic widgets</td></tr>
+<tr><td>a button that repeats while held</td><td><code>RepeatButton</code>.</td><td><code>RepeatButton</code></td><td>example</td><td>no</td><td>ours <code>fltktest/buttons</code></td></tr>
+<tr><td>a button with an icon</td><td>Set an image and align it next to the text.</td><td><code>image_=</code>, <code>align_=</code>, <code>Align.ImageNextToText</code></td><td>example</td><td>yes</td><td>ours <code>fltkexamples/<wbr>howto_<wbr>text_<wbr>over_<wbr>image_<wbr>button</code></td></tr>
+<tr><td>a coloured / flat / rounded button</td><td>Box type, colours, down box.</td><td><code>box_=</code>, <code>BoxType.RFlatBox</code>, <code>color_=</code>, <code>selectionColor_=</code>, <code>labelColor_=</code>, <code>downBox_=</code></td><td>example</td><td>yes</td><td>ours <code>rs/calculator2</code>, <code>rs/frames</code></td></tr>
+<tr><td>a tooltip</td><td>Set <code>tooltip</code>; global delays on <code>Tooltip</code>.</td><td><code>tooltip_=</code>, <code>Tooltip.delay_=</code></td><td>no</td><td>no (hover)</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Slider+Tooltip&quot;</a></td></tr>
+</tbody></table></div>
+<h3 id="13-input-and-forms"><a class="anchor" href="#13-input-and-forms">1.3 Input and forms</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>a text field I can read and set</td><td><code>Input</code>; <code>value</code> and <code>value_=</code>.</td><td><code>Input</code>, <code>value</code>, <code>value_=</code></td><td>no</td><td>yes</td><td><a href="https://guide.elm-lang.org/architecture/text_fields.html">Elm &quot;Text Fields&quot;</a></td></tr>
+<tr><td>to react on every keystroke, or only on Enter</td><td><code>when = CallbackTrigger.Changed</code> or <code>CallbackTrigger.EnterKey</code>.</td><td><code>when_=</code>, <code>CallbackTrigger.*</code></td><td>partly (editor uses <code>Changed</code>)</td><td>no</td><td><a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs temperature</a></td></tr>
+<tr><td>a password field</td><td><code>SecretInput</code>.</td><td><code>SecretInput</code></td><td>no</td><td>yes</td><td><a href="https://guide.elm-lang.org/architecture/forms.html">Elm &quot;Forms&quot;</a></td></tr>
+<tr><td>numbers only</td><td><code>IntInput</code> / <code>FloatInput</code> (FLTK refuses other keys).</td><td><code>IntInput</code>, <code>FloatInput</code></td><td>no</td><td>no</td><td>TkDocs &quot;validation&quot;</td></tr>
+<tr><td>a maximum length</td><td><code>maximumSize = 20</code>.</td><td><code>maximumSize_=</code></td><td>no</td><td>no</td><td>Qt &quot;Line Edits&quot;</td></tr>
+<tr><td>a read-only field</td><td><code>Output</code>, or <code>readonly = true</code>.</td><td><code>Output</code>, <code>readonly_=</code></td><td>example</td><td>yes</td><td>ours <code>fltktest/output</code></td></tr>
+<tr><td>several lines of text</td><td><code>MultilineInput</code> (or a <code>TextEditor</code> for real editing).</td><td><code>MultilineInput</code>, <code>wrap_=</code></td><td>no</td><td>yes</td><td>TkDocs &quot;Text&quot;</td></tr>
+<tr><td>to show the field is invalid</td><td>Red background or text colour, and a message frame.</td><td><code>color_=</code>, <code>textColor_=</code>, <code>redraw</code></td><td>no</td><td>yes</td><td><a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs flight booker</a>, <a href="https://guide.elm-lang.org/architecture/forms.html">Elm &quot;Forms&quot;</a></td></tr>
+<tr><td>grey hint text in an empty field (&quot;placeholder&quot;)</td><td>FLTK has none. Draw it in a draw hook when the value is empty.</td><td>gap (section 3); <code>draw</code>, <code>Draw.drawText</code></td><td>no</td><td>yes</td><td>Qt <code>QLineEdit::<wbr>placeholderText</code></td></tr>
+<tr><td>a drop-down list</td><td><code>Choice</code>; <code>add</code> items, read <code>value</code> (index) or <code>choice</code> (text).</td><td><code>Choice</code>, <code>add</code>, <code>addChoice</code>, <code>value</code>, <code>choice</code></td><td>example</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/pick_list">iced <code>pick_list</code></a>, ours <code>go/choice</code></td></tr>
+<tr><td>an editable combo box</td><td><code>InputChoice</code>.</td><td><code>InputChoice</code>, <code>add</code>, <code>value</code></td><td>example</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/combo_box">iced <code>combo_box</code></a>, ours <code>fltktest/input_choice</code></td></tr>
+<tr><td>a number with up/down arrows</td><td><code>Spinner</code> with <code>setRange</code>, <code>step_=</code>.</td><td><code>Spinner</code>, <code>setRange</code>, <code>step_=</code>, <code>value</code></td><td>no</td><td>yes</td><td>TkDocs &quot;spinbox&quot;</td></tr>
+<tr><td>a slider that shows its value</td><td><code>HorValueSlider</code> with <code>setBounds</code>/<code>minimum_=</code>/<code>maximum_=</code>.</td><td><code>HorValueSlider</code>, <code>minimum_=</code>, <code>maximum_=</code>, <code>step</code></td><td>example</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Slider+Input&quot;</a>, <a href="https://github.com/iced-rs/iced/tree/master/examples/slider">iced <code>slider</code></a></td></tr>
+<tr><td>a login form</td><td>Grid or Flex with labels, <code>Input</code>, <code>SecretInput</code>, two buttons.</td><td><code>Grid</code>, <code>setWidget</code>, <code>Input</code>, <code>SecretInput</code>, <code>ReturnButton</code></td><td>yes (grid excerpt)</td><td>yes</td><td>ours <code>fltktest/grid_login</code>, <code>fltktest/flex_login</code></td></tr>
+<tr><td>a form with Save / Reset / Defaults / Back</td><td>One <code>Model</code> case class; <code>load(model)</code> fills the widgets, <code>read()</code> builds a model. Save validates then stores; Reset reloads the last saved model; Defaults loads <code>Model.default</code>; Back asks if dirty.</td><td><code>Input</code>, <code>CheckButton</code>, <code>Choice</code>, <code>changed</code>, <code>clearChanged</code>, <code>Dialog.choice</code>, <code>Wizard.prev</code></td><td>no</td><td>yes</td><td>user; Qt 5 &quot;Config Dialog&quot; example, <a href="https://gtk-rs.org/gtk4-rs/stable/latest/book/settings.html">gtk-rs book &quot;Settings&quot;</a></td></tr>
+<tr><td>to know if the user changed anything</td><td>Each widget&#x27;s <code>changed</code> flag; clear it after saving.</td><td><code>changed</code>, <code>clearChanged</code></td><td>no</td><td>no</td><td>common</td></tr>
+<tr><td>to keep settings between runs</td><td><code>Preferences</code> (writes on close).</td><td><code>Preferences.fromPath</code>, <code>newGroup</code>, <code>setString</code>, <code>getInt</code></td><td>yes</td><td>no</td><td><a href="https://gtk-rs.org/gtk4-rs/stable/latest/book/saving_window_state.html">gtk-rs book &quot;Saving Window State&quot;</a></td></tr>
+<tr><td>a date field</td><td>No date widget in FLTK: validate an <code>Input</code> with <code>java.time</code>, or build a calendar (composite).</td><td><code>Input</code>, <code>WidgetWrapper</code></td><td>example (flight booker)</td><td>yes</td><td><a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs flight booker</a>, <a href="https://github.com/fltk-rs/demos">fltk-rs/demos <code>calendar</code></a></td></tr>
+<tr><td>a feet-to-metres (unit) converter</td><td><code>FloatInput</code>, a button and an <code>Output</code>; Enter also converts.</td><td><code>FloatInput</code>, <code>ReturnButton</code>, <code>Output</code>, <code>takeFocus</code></td><td>no</td><td>yes</td><td><a href="https://tkdocs.com/tutorial/firstexample.html">TkDocs first example</a></td></tr>
+</tbody></table></div>
+<h3 id="14-layout"><a class="anchor" href="#14-layout">1.4 Layout</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>widgets placed relative to each other</td><td>Builder methods.</td><td><code>withSize</code>, <code>withLabel</code>, <code>belowOf</code>, <code>rightOf</code>, <code>centerOfParent</code></td><td>yes</td><td>yes</td><td>fltk-rs</td></tr>
+<tr><td>a column that fills the window</td><td><code>Flex.<wbr>defaultFill(<wbr>).<wbr>column(<wbr>)</code>, <code>fixed</code> for fixed rows.</td><td><code>Flex</code>, <code>column</code>, <code>row</code>, <code>fixed</code></td><td>yes</td><td>yes</td><td>ours <code>rs/flex</code></td></tr>
+<tr><td>a grid</td><td><code>Grid.setLayout</code>, <code>setWidget</code>.</td><td><code>Grid</code>, <code>setLayout</code>, <code>setWidget</code>, <code>setRowGap</code></td><td>yes</td><td>yes</td><td>ours <code>fltktest/grid_login</code></td></tr>
+<tr><td>a form whose input column stretches</td><td>Grid column weights: labels weight 0, inputs weight 1.</td><td><code>setColWeight</code>, <code>setColWidth</code>, <code>setMargin</code>, <code>setGap</code></td><td>no</td><td>yes (two sizes)</td><td><a href="https://tkdocs.com/tutorial/grid.html">TkDocs grid chapter</a></td></tr>
+<tr><td>tabs</td><td><code>Tabs</code> with one group per tab.</td><td><code>Tabs</code>, <code>value</code></td><td>yes</td><td>yes</td><td>TkDocs &quot;notebook&quot;</td></tr>
+<tr><td>a draggable splitter between panes</td><td><code>Tile</code> with two children.</td><td><code>Tile</code></td><td>example</td><td>yes</td><td>TkDocs &quot;paned window&quot;, <a href="https://github.com/iced-rs/iced/tree/master/examples/pane_grid">iced <code>pane_grid</code></a>, ours <code>rs/tile</code></td></tr>
+<tr><td>a scrolling area</td><td><code>Scroll</code> larger content; <code>scrollTo</code>.</td><td><code>Scroll</code>, <code>scrollTo</code>, <code>scrollType_=</code></td><td>example</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/scrollable">iced <code>scrollable</code></a>, ours <code>fltktest/scroll</code></td></tr>
+<tr><td>a toolbar</td><td>A horizontal <code>Pack</code> (or <code>Flex</code> row) of small image buttons.</td><td><code>Pack</code>, <code>packType_=</code>, <code>PackType.Horizontal</code>, <code>spacing_=</code></td><td>no</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;A Toolbar Widget with Fl_Pack&quot;</a></td></tr>
+<tr><td>a status bar</td><td><code>Flex</code> column: content, then a <code>Frame</code> with <code>fixed(frame, 24)</code>.</td><td><code>Flex</code>, <code>fixed</code>, <code>Frame</code>, <code>align_=</code></td><td>no</td><td>yes</td><td>Qt main window examples</td></tr>
+<tr><td>pages with Next / Back</td><td><code>Wizard</code> with one group per page.</td><td><code>Wizard</code>, <code>next</code>, <code>prev</code>, <code>value</code></td><td>example</td><td>yes</td><td>ours <code>fltktest/wizard</code>, <code>rs/wizard</code></td></tr>
+</tbody></table></div>
+<h3 id="15-menus"><a class="anchor" href="#15-menus">1.5 Menus</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>a menu bar with shortcuts</td><td><code>add(&quot;&amp;File/&amp;Open&quot;, shortcut)(cb)</code>.</td><td><code>MenuBar</code>, <code>SysMenuBar</code>, <code>add</code>, <code>Shortcut.Ctrl</code>, <code>Key.fromChar</code></td><td>yes</td><td>yes</td><td>ours <code>rs/editor</code></td></tr>
+<tr><td>Cmd-key shortcuts on macOS</td><td>Use <code>Shortcut.Meta</code> (the Cmd key). A platform-neutral <code>Shortcut.Command</code> is missing.</td><td><code>Shortcut.Meta</code>; gap (section 3)</td><td>no</td><td>no</td><td>TkDocs &quot;platform menus&quot;</td></tr>
+<tr><td>a right-click menu</td><td><code>MenuButton</code> with <code>MenuButtonType.Popup3</code>.</td><td><code>MenuButton</code>, <code>withType</code>, <code>addChoice</code>, <code>choice</code></td><td>yes</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Right-Click Context Menu&quot;</a></td></tr>
+<tr><td>a check or radio menu item</td><td><code>MenuFlag.Toggle</code> / <code>MenuFlag.Radio</code>; read the item&#x27;s <code>value</code>.</td><td><code>add</code>, <code>MenuFlag.Toggle</code>, <code>MenuFlag.Radio</code>, <code>at</code>, <code>MenuItem.value</code></td><td>no</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Toggling menu items&quot;</a></td></tr>
+<tr><td>to grey out a menu item</td><td><code>at(idx).get.deactivate()</code>.</td><td><code>at</code>, <code>MenuItem.activate</code>, <code>MenuItem.deactivate</code></td><td>no</td><td>yes</td><td>common</td></tr>
+<tr><td>an &quot;Open Recent&quot; submenu</td><td>Clear the submenu, then add the paths again. Escape <code>/</code> and <code>&amp;</code> in paths.</td><td><code>clearSubmenu</code>, <code>findIndex</code>, <code>add</code>, <code>Labels.escape</code></td><td>no</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Dynamic Open Recent submenu&quot;</a></td></tr>
+<tr><td>an About item in the macOS app menu</td><td><code>MacAppMenu.<wbr>setAboutCallback</code>.</td><td><code>MacAppMenu.<wbr>setAboutCallback</code>, <code>MacAppMenu.setAbout</code></td><td>no</td><td>no</td><td>TkDocs &quot;platform menus&quot;</td></tr>
+</tbody></table></div>
+<h3 id="16-dialogs"><a class="anchor" href="#16-dialogs">1.6 Dialogs</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>a message, a question, a text prompt</td><td><code>Dialog.message</code>, <code>choice</code>, <code>input</code>, <code>password</code>.</td><td><code>Dialog.*</code></td><td>yes</td><td>yes</td><td>TkDocs dialogs</td></tr>
+<tr><td>to set the dialogs&#x27; title</td><td><code>Dialog.messageTitle</code> (next dialog) or <code>messageTitleDefault</code>.</td><td><code>Dialog.messageTitle</code>, <code>Dialog.<wbr>messageTitleDefault</code></td><td>no</td><td>yes</td><td>common</td></tr>
+<tr><td>to pick a file</td><td><code>NativeFileChooser</code>, closed after use.</td><td><code>NativeFileChooser</code>, <code>show</code>, <code>filename</code>, <code>close</code></td><td>yes</td><td>no (native)</td><td>ours <code>rs/editor</code></td></tr>
+<tr><td>to pick a colour</td><td><code>Dialog.colorChooser</code> returns <code>Option[(r, g, b)]</code>.</td><td><code>Dialog.colorChooser</code>, <code>Color.rgb</code></td><td>tutorial</td><td>yes</td><td>TkDocs &quot;colors&quot;</td></tr>
+<tr><td>my own modal dialog</td><td>A window with <code>makeModal(true)</code>, then a nested loop until hidden.</td><td><code>makeModal</code>, <code>shown</code>, <code>App.waitFor</code>, <code>hide</code></td><td>tutorial</td><td>yes</td><td>ours <code>rs/custom_popup</code></td></tr>
+<tr><td>an About box</td><td>Own dialog with an image and a <code>HelpView</code> for formatted text, or <code>Dialog.message</code>.</td><td><code>HelpView</code>, <code>value_=</code>, <code>Frame</code>, <code>image_=</code></td><td>no</td><td>yes</td><td>Qt main-window &quot;Application&quot; example</td></tr>
+<tr><td>a &quot;toast&quot; that fades out</td><td>A borderless window near the corner, hidden by a timeout.</td><td><code>border_=</code>, <code>App.addTimeout</code>, <code>opacity_=</code>, <code>hide</code></td><td>no</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/toast">iced <code>toast</code></a></td></tr>
+</tbody></table></div>
+<h3 id="17-lists-tables-and-trees"><a class="anchor" href="#17-lists-tables-and-trees">1.7 Lists, tables and trees</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>a list to pick one line from</td><td><code>HoldBrowser</code>; lines start at 1.</td><td><code>HoldBrowser</code>, <code>add</code>, <code>value</code>, <code>text</code></td><td>yes</td><td>yes</td><td>ours <code>fltkexamples/<wbr>browser_<wbr>simple</code></td></tr>
+<tr><td>several selected lines</td><td><code>MultiBrowser</code>; <code>selectedItems</code>.</td><td><code>MultiBrowser</code>, <code>selectedItems</code></td><td>no</td><td>yes</td><td>TkDocs &quot;listbox&quot;</td></tr>
+<tr><td>a list with columns</td><td>Tab-separated lines plus <code>columnWidths</code>.</td><td><code>columnWidths_=</code>, <code>columnChar_=</code>, <code>formatChar_=</code></td><td>no</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Fl_Browser with Columns&quot;</a></td></tr>
+<tr><td>a to-do list with check boxes</td><td><code>CheckBrowser</code>; <code>add(text, checked)</code>, <code>nchecked</code>. Unchecking one item has no cfltk call (<a href="gotchas.html#missing-from-cfltk">gotchas</a>).</td><td><code>CheckBrowser</code>, <code>add</code>, <code>checked</code>, <code>setChecked</code>, <code>nchecked</code></td><td>no</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/todos">iced <code>todos</code></a>, <a href="https://gtk-rs.org/gtk4-rs/stable/latest/book/todo_1.html">gtk-rs book to-do app</a></td></tr>
+<tr><td>a list that filters as I type</td><td>Rebuild the browser from the model in the input&#x27;s <code>Changed</code> callback.</td><td><code>Input</code>, <code>when_=</code>, <code>clear</code>, <code>add</code></td><td>example</td><td>yes</td><td><a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs CRUD</a>, ours <code>go/crud</code></td></tr>
+<tr><td>a table drawn cell by cell</td><td><code>Table.drawCell</code>.</td><td><code>Table</code>, <code>drawCell</code>, <code>rows_=</code>, <code>cols_=</code></td><td>yes</td><td>yes</td><td>ours <code>rs/table</code></td></tr>
+<tr><td>a million rows without slowness</td><td>Same: a <code>Table</code> only draws visible cells; keep the data in Scala.</td><td><code>Table</code>, <code>drawCell</code>, <code>rows_=</code></td><td>no</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/lazy">iced <code>lazy</code></a>, ImGui &quot;Long text display&quot;</td></tr>
+<tr><td>rows that sort on a header click</td><td><code>TableRow</code>; in its callback check <code>callbackContext == TableContext.ColHeader</code>, sort, <code>redraw</code>.</td><td><code>TableRow</code>, <code>callbackContext</code>, <code>callbackCol</code>, <code>selectRow</code></td><td>no</td><td>yes</td><td>FLTK <code>examples/table-sort.cxx</code> (pending)</td></tr>
+<tr><td>editable cells</td><td>An <code>Input</code> moved over the cell being edited.</td><td><code>Table</code>, <code>findCell</code>, <code>Input</code>, <code>resize</code>, <code>show</code>, <code>hide</code></td><td>example</td><td>yes</td><td>ours <code>fltkexamples/<wbr>table_<wbr>spreadsheet</code></td></tr>
+<tr><td>a tree</td><td><code>Tree.add(&quot;a/b/c&quot;)</code>.</td><td><code>Tree</code>, <code>add</code>, <code>selectedItems</code>, <code>itemPathname</code></td><td>yes</td><td>yes</td><td>ours <code>rs/tree</code></td></tr>
+<tr><td>widgets inside tree items</td><td>Tree items as containers.</td><td><code>Tree</code>, <code>TreeItem.widget_=</code></td><td>example</td><td>yes</td><td>ours <code>fltkexamples/<wbr>tree_<wbr>as_<wbr>container</code></td></tr>
+</tbody></table></div>
+<h3 id="18-drawing"><a class="anchor" href="#18-drawing">1.8 Drawing</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>a widget that draws itself</td><td><code>CustomWidget</code> + <code>draw</code> hook.</td><td><code>CustomWidget</code>, <code>draw</code>, <code>Draw.*</code></td><td>yes</td><td>yes</td><td>ours <code>fltkexamples/<wbr>howto_<wbr>draw_<wbr>an_<wbr>x</code></td></tr>
+<tr><td>to draw circles, lines, text</td><td>Inside a draw hook: set the colour, then draw.</td><td><code>Draw.setDrawColor</code>, <code>Draw.line</code>, <code>Draw.drawCircle</code>, <code>Draw.pie</code>, <code>Draw.drawText</code>, <code>Draw.setFont</code></td><td>partly</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples">iced <code>arc</code>, <code>clock</code></a></td></tr>
+<tr><td>to draw with the mouse</td><td><code>handle</code>: Push and Drag return true.</td><td><code>handle</code>, <code>Event.Push</code>, <code>Event.Drag</code>, <code>App.eventX</code></td><td>yes</td><td>yes</td><td>ours <code>rs/paint</code>, <a href="https://doc.qt.io/qt-6/examples-widgets.html">Qt &quot;Scribble&quot;</a></td></tr>
+<tr><td>click to place shapes, click to select</td><td>Keep shapes in a Scala list; hit-test on Push; <code>redraw()</code>.</td><td><code>handle</code>, <code>App.eventX</code>, <code>App.eventY</code>, <code>App.eventButton</code>, <code>redraw</code></td><td>no</td><td>yes</td><td><a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs circle drawer</a></td></tr>
+<tr><td>a simple animation</td><td><code>App.repeat(1.0 / 60)</code> updates the model and calls <code>redraw</code>.</td><td><code>App.repeat</code>, <code>Timeout.cancel</code>, <code>redraw</code></td><td>partly (pixels recipe)</td><td>yes</td><td><a href="https://rosettacode.org/wiki/Animation">Rosetta &quot;Animation&quot;</a>, ours <code>rs/animations</code></td></tr>
+<tr><td>a clock face</td><td><code>Clock</code> widget, or draw it with <code>Draw.pie</code>/<code>Draw.line</code>.</td><td><code>Clock</code>, <code>ClockType.Round</code></td><td>example</td><td>yes</td><td><a href="https://doc.qt.io/qt-6/examples-widgets.html">Qt &quot;Analog Clock&quot;</a>, ours <code>fltkhs/clock</code></td></tr>
+<tr><td>a bar or pie chart</td><td><code>Chart</code>; <code>add(value, label, colour)</code>, <code>chartType_=</code>.</td><td><code>Chart</code>, <code>add</code>, <code>chartType_=</code>, <code>ChartType.Pie</code></td><td>example</td><td>yes</td><td>ours <code>rs/charts</code>, <a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Fl_Chart&quot;</a></td></tr>
+<tr><td>smooth drawing with no flicker</td><td>Draw into an <code>Offscreen</code>, then copy it.</td><td><code>Offscreen</code>, <code>Offscreen.copy</code></td><td>example</td><td>yes</td><td>ours <code>fltktest/doublebuffer</code></td></tr>
+<tr><td>a grid simulation (Game of Life)</td><td>A <code>CustomWidget</code> that draws cells with <code>Draw.rectf</code>; a timer steps the model.</td><td><code>CustomWidget</code>, <code>Draw.rectf</code>, <code>App.repeat</code></td><td>no</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/game_of_life">iced <code>game_of_life</code></a></td></tr>
+<tr><td>to measure text before drawing it</td><td><code>Draw.measure</code> (or <code>measureLabel</code> on a widget).</td><td><code>Draw.measure</code>, <code>measureLabel</code></td><td>no</td><td>no</td><td>common</td></tr>
+</tbody></table></div>
+<h3 id="19-images"><a class="anchor" href="#19-images">1.9 Images</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>to show an image file</td><td>Load, set on a frame (copied), close yours.</td><td><code>SharedImage.load</code>, <code>image_=</code>, <code>close</code></td><td>yes</td><td>yes</td><td>ours <code>rs/image</code></td></tr>
+<tr><td>to scale an image to fit, keeping its shape</td><td>Set first, then <code>scale(w, h, proportional = true, canExpand = true)</code> on the widget&#x27;s copy.</td><td><code>image_=</code>, <code>Image.scale</code></td><td>yes</td><td>yes</td><td>ours <code>rs/image</code></td></tr>
+<tr><td>an image viewer with scroll bars and zoom</td><td>A <code>Scroll</code> holding a <code>Frame</code> the size of the scaled image; +/- buttons rescale.</td><td><code>Scroll</code>, <code>Frame</code>, <code>Image.scale</code>, <code>resize</code></td><td>no</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Scrollable Image Viewer&quot;</a>, ImGui &quot;Image Viewer&quot;</td></tr>
+<tr><td>thumbnails in a grid</td><td>A <code>Scroll</code> of <code>Frame</code>s, each with a scaled copy.</td><td><code>Scroll</code>, <code>Pack</code>, <code>Frame</code>, <code>image_=</code></td><td>no</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Thumbnails In Scroller&quot;</a></td></tr>
+<tr><td>an animated GIF</td><td><code>AnimGifImage</code> on a canvas widget that outlives it.</td><td><code>AnimGifImage</code>, <code>start</code>, <code>stop</code></td><td>example</td><td>yes</td><td>ours <code>fltkexamples/<wbr>animgifimage_<wbr>simple</code></td></tr>
+<tr><td>an SVG image or icon</td><td><code>SvgImage.load</code> / <code>fromData</code>.</td><td><code>SvgImage</code></td><td>yes</td><td>yes</td><td>ours <code>rs/hello_svg</code></td></tr>
+<tr><td>a screenshot of my window</td><td><code>Draw.captureWindow(win)</code> gives an <code>RgbImage</code>.</td><td><code>Draw.captureWindow</code></td><td>partly (tutorial)</td><td>no</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/screenshot">iced <code>screenshot</code></a></td></tr>
+<tr><td>to save an image as PNG</td><td>Not in cfltk. SVG output works through <code>SvgFileSurface</code>.</td><td>gap (section 3); <code>SvgFileSurface</code></td><td>no</td><td>–</td><td>common</td></tr>
+<tr><td>rounded-corner images</td><td>Draw through a mask or use the fltk-rs approach.</td><td><code>RgbImage</code>, <code>Draw.*</code></td><td>example</td><td>yes</td><td>ours <code>rs/rounded_images</code></td></tr>
+</tbody></table></div>
+<h3 id="110-time-and-threads"><a class="anchor" href="#110-time-and-threads">1.10 Time and threads</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>to run something later, or repeatedly</td><td><code>App.addTimeout</code>, <code>App.repeat</code>; both return a cancellable <code>Timeout</code>.</td><td><code>App.addTimeout</code>, <code>App.repeat</code>, <code>Timeout.cancel</code></td><td>yes</td><td>no</td><td>ours</td></tr>
+<tr><td>a stopwatch (start, stop, lap, reset)</td><td><code>App.repeat(0.05)</code> reads <code>System.nanoTime</code> (don&#x27;t count ticks); Stop cancels the timeout.</td><td><code>App.repeat</code>, <code>Timeout.cancel</code>, <code>Output</code>, <code>label_=</code></td><td>no</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/stopwatch">iced <code>stopwatch</code></a></td></tr>
+<tr><td>a countdown with a progress bar</td><td>7GUIs Timer.</td><td><code>Progress</code>, <code>HorValueSlider</code>, <code>App.repeat</code></td><td>example</td><td>yes</td><td><a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs timer</a>, ours <code>sevenguis/timer</code></td></tr>
+<tr><td>a progress bar for work on another thread</td><td>The worker posts progress with <code>App.awakeCallback</code>; the GUI sets <code>Progress.value</code>.</td><td><code>Progress</code>, <code>minimum_=</code>, <code>maximum_=</code>, <code>value_=</code>, <code>App.awakeCallback</code></td><td>partly</td><td>yes</td><td><a href="https://github.com/iced-rs/iced/tree/master/examples/download_progress">iced <code>download_progress</code></a>, <a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Progress Bar Demo&quot;</a></td></tr>
+<tr><td>to cancel a running worker</td><td>An <code>AtomicBoolean</code> the worker checks; Cancel sets it. The GUI side stays on the GUI thread.</td><td><code>App.awakeCallback</code>, <code>deactivate</code></td><td>no</td><td>yes</td><td>TkDocs &quot;event loop&quot;</td></tr>
+<tr><td>messages from workers</td><td><code>App.channel</code>.</td><td><code>App.channel</code>, <code>Sender.send</code>, <code>Receiver.recv</code></td><td>yes</td><td>no</td><td>ours <code>rs/threads_windows</code></td></tr>
+<tr><td>to search only when the user stops typing (debounce)</td><td>On each <code>Changed</code>, cancel the pending timeout and add a new one (300 ms).</td><td><code>when_=</code>, <code>App.addTimeout</code>, <code>Timeout.cancel</code></td><td>no</td><td>no</td><td>common</td></tr>
+</tbody></table></div>
+<h3 id="111-keyboard-mouse-and-focus"><a class="anchor" href="#111-keyboard-mouse-and-focus">1.11 Keyboard, mouse and focus</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>to handle keys in a window</td><td><code>handle</code>: true on <code>Focus</code>, then <code>KeyDown</code> and <code>App.eventKey</code>.</td><td><code>handle</code>, <code>Event.Focus</code>, <code>Event.KeyDown</code>, <code>App.eventKey</code></td><td>yes</td><td>no</td><td>ours <code>rs/pong</code></td></tr>
+<tr><td>an app-wide shortcut</td><td><code>App.addHandler</code> for <code>Event.Shortcut</code>.</td><td><code>App.addHandler</code>, <code>Event.Shortcut</code>, <code>App.eventKey</code>, <code>App.eventCommand</code></td><td>no</td><td>no</td><td>Qt &quot;Shortcut Editor&quot;</td></tr>
+<tr><td>the cursor in the first field at start</td><td><code>takeFocus()</code> after <code>show()</code>.</td><td><code>takeFocus</code>, <code>App.focus_=</code></td><td>no</td><td>no</td><td><a href="https://tkdocs.com/tutorial/firstexample.html">TkDocs first example</a></td></tr>
+<tr><td>a sensible Tab order</td><td>Tab follows the order widgets were added to their group.</td><td><code>Group.insert</code>, <code>children</code></td><td>no</td><td>no</td><td>common</td></tr>
+<tr><td>to hide the dotted focus box</td><td><code>App.visibleFocus = false</code>, or per widget <code>visibleFocus_=</code>.</td><td><code>App.visibleFocus_=</code>, <code>visibleFocus_=</code></td><td>no</td><td>yes</td><td>common</td></tr>
+<tr><td>double click</td><td><code>App.eventClicks &gt; 0</code> on Push.</td><td><code>App.eventClicks</code>, <code>App.eventIsClick</code></td><td>no</td><td>no</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Double Click Detection&quot;</a></td></tr>
+<tr><td>the mouse wheel</td><td><code>Event.MouseWheel</code>, <code>App.eventDy</code>.</td><td><code>Event.MouseWheel</code>, <code>App.eventDy</code></td><td>no</td><td>no</td><td>common</td></tr>
+<tr><td>hover effects</td><td><code>Event.Enter</code> / <code>Event.Leave</code> (return true on Enter).</td><td><code>Event.Enter</code>, <code>Event.Leave</code>, <code>color_=</code>, <code>redraw</code></td><td>no</td><td>yes</td><td>common</td></tr>
+<tr><td>to drop files from Finder onto a widget</td><td>Return true for <code>DndEnter</code>, <code>DndDrag</code>, <code>DndRelease</code>; the paths arrive in <code>Event.Paste</code> as <code>App.eventText</code>.</td><td><code>Event.DndEnter</code>, <code>Event.DndRelease</code>, <code>Event.Paste</code>, <code>App.eventText</code></td><td>no</td><td>no</td><td>FLTK <code>examples/<wbr>howto-<wbr>drag-<wbr>and-<wbr>drop.<wbr>cxx</code> (pending)</td></tr>
+<tr><td>copy and paste</td><td><code>App.copy(text)</code>; <code>App.paste(widget)</code> sends <code>Event.Paste</code>. Not to be run by the smoke tests on a shared desktop (CLAUDE.md safety rule).</td><td><code>App.copy</code>, <code>App.paste</code>, <code>App.clipboardContains</code></td><td>no</td><td>no</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Right-Click Copy/Paste Menu&quot;</a></td></tr>
+</tbody></table></div>
+<h3 id="112-look-and-feel"><a class="anchor" href="#112-look-and-feel">1.12 Look and feel</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>a more modern look</td><td><code>App.<wbr>setScheme(<wbr>Scheme.<wbr>Gtk)</code> (also <code>Gleam</code>, <code>Plastic</code>, <code>Oxy</code>).</td><td><code>App.setScheme</code>, <code>Scheme</code></td><td>partly (tutorial)</td><td>yes, one per scheme</td><td>ours <code>rs/defaults</code>; <a href="https://tkdocs.com/tutorial/styles.html">TkDocs themes</a></td></tr>
+<tr><td>a dark theme</td><td>Set background, foreground, selection colours before creating widgets.</td><td><code>App.setBackground</code>, <code>App.setForeground</code>, <code>App.setSelectionColor</code>, <code>App.setColor</code>, <code>Color.fromHex</code></td><td>no</td><td>yes</td><td>ours <code>rs/calculator2</code>; <a href="https://fltk-rs.github.io/fltk-book/">fltk-book &quot;Style&quot;</a></td></tr>
+<tr><td>to follow the system&#x27;s dark mode</td><td>FLTK 1.4 has no query for it.</td><td>gap (section 3)</td><td>no</td><td>–</td><td>gtk-rs, Qt</td></tr>
+<tr><td>bigger text everywhere</td><td><code>App.setFontSize</code>, or scale the whole UI with <code>App.scale_=</code>.</td><td><code>App.setFontSize</code>, <code>App.scale_=</code></td><td>no</td><td>yes</td><td>common</td></tr>
+<tr><td>rounded frames, shadows</td><td><code>App.<wbr>frameBorderRadiusMax_<wbr>=</code>, <code>App.frameShadowWidth_=</code>; box types.</td><td><code>App.<wbr>frameBorderRadiusMax_<wbr>=</code>, <code>box_=</code>, <code>BoxType.RoundedBox</code></td><td>no</td><td>yes</td><td>ours <code>rs/frames</code></td></tr>
+<tr><td>a system font</td><td><code>Font.loadSystemFonts()</code>, then <code>Font.byName</code>.</td><td><code>Font.loadSystemFonts</code>, <code>Font.byName</code>, <code>labelFont_=</code></td><td>example</td><td>yes</td><td>ours <code>rs/system_fonts</code></td></tr>
+<tr><td>symbols in labels (arrows, etc.)</td><td><code>@<span class="nb">-&gt;</span></code>, <code>@+9circle</code>, ... in the label; escape user text.</td><td><code>label_=</code>, <code>Labels.escape</code></td><td>yes (escaping)</td><td>yes</td><td>ours <code>fltktest/symbols</code></td></tr>
+</tbody></table></div>
+<h3 id="113-the-fp-layer"><a class="anchor" href="#113-the-fp-layer">1.13 The fp layer</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
+<tbody>
+<tr><td>button clicks as a stream</td><td><code>subscribeCallbacks</code>, then <code>through(frame.labels)</code>.</td><td><code>subscribeCallbacks</code>, <code>labels</code></td><td>yes</td><td>yes</td><td>ours fp <code>rs/hello_button</code></td></tr>
+<tr><td>model / update / view</td><td>Fold messages into an immutable model; draw from it. The loop helper is in the examples, not the library.</td><td><code>Mvu</code> (examples/fp/harness), <code>SignallingRef</code></td><td>tutorial</td><td>yes</td><td><a href="https://guide.elm-lang.org/architecture/">Elm architecture</a>, <a href="https://fltk-rs.github.io/fltk-book/State-Management.html">fltk-book &quot;State Management&quot;</a> (flemish, fltk-observe)</td></tr>
+<tr><td>a confirm-before-quit that doesn&#x27;t block</td><td><code>closeRequests.<wbr>evalFilter(<wbr>gui.<wbr>choice(<wbr>.<wbr>.<wbr>.<wbr>))</code>.</td><td><code>closeRequests</code>, <code>gui.choice</code></td><td>yes</td><td>no</td><td>ours <code>Demo.scala</code></td></tr>
+<tr><td>a timer as a stream</td><td><code>Stream.<wbr>awakeEvery[IO](<wbr>1.<wbr>second)</code> merged into the messages.</td><td>fs2 <code>Stream.awakeEvery</code></td><td>partly (tutorial)</td><td>no</td><td><a href="https://guide.elm-lang.org/effects/time.html">Elm &quot;Time&quot;</a></td></tr>
+<tr><td>menu picks as values</td><td><code>subscribeItems(<wbr>Seq(<wbr>MenuEntry(<wbr>path, value, shortcut)))</code>.</td><td><code>subscribeItems</code>, <code>MenuEntry</code></td><td>no</td><td>yes</td><td>ours</td></tr>
+<tr><td>a text input as a stream</td><td><code>changes</code> (each edit) and <code>setValue</code>.</td><td><code>changes</code>, <code>value</code>, <code>setValue</code></td><td>no</td><td>no</td><td><a href="https://guide.elm-lang.org/architecture/text_fields.html">Elm &quot;Text Fields&quot;</a></td></tr>
+<tr><td>drawing with mouse events in fp</td><td><code>subscribeClaimedEvents</code> (claims Push/Drag).</td><td><code>subscribeClaimedEvents</code>, <code>EventInfo</code></td><td>yes (mentioned)</td><td>yes</td><td>ours fp <code>rs/paint</code></td></tr>
+<tr><td>a prompt as an <code>IO</code></td><td><code>gui.prompt(text, default)</code> gives <code>IO[Option[String]]</code>.</td><td><code>gui.prompt</code>, <code>gui.message</code>, <code>gui.alert</code></td><td>no</td><td>yes</td><td>ours</td></tr>
+<tr><td>any core call or blocking dialog from <code>IO</code></td><td><code>gui.exec</code> for short calls, <code>gui.modal</code> for blocking ones (file and colour choosers).</td><td><code>gui.exec</code>, <code>gui.modal</code></td><td>partly</td><td>no</td><td>ours</td></tr>
+<tr><td>a core object freed for me</td><td><code>gui.owned(TextBuffer())</code>.</td><td><code>gui.owned</code></td><td>yes</td><td>no</td><td>ours fp <code>go/text_editor</code></td></tr>
+<tr><td>messages from my own code into the stream</td><td><code>Emitter[Msg]</code>, <code>emit</code>, <code>stream</code>.</td><td><code>Emitter</code>, <code>emit</code>, <code>send</code>, <code>stream</code></td><td>partly</td><td>no</td><td>ours</td></tr>
+</tbody></table></div>
+<h3 id="114-counts"><a class="anchor" href="#114-counts">1.14 Counts</a></h3>
+<ul>
+<li>137 recipe rows. 29 are already answered in recipes.md (<em>yes</em>). 4 more are covered only by a
+tutorial, 27 only by a ported example, and 10 are partly covered. 67 are new.</li>
+<li>5 rows need a gap closed, or a workaround written, first (section 3).</li>
+<li>5 rows need care with screenshots (<em>desktop</em>); test them with getters.</li>
+</ul>
+<h2 id="2-tutorials"><a class="anchor" href="#2-tutorials">2. Tutorials</a></h2>
+<p>Each step is a small program that compiles and runs on its own, adds one concept, and has a
+screenshot. A step&#x27;s program is the previous one plus a short diff, so the reader can follow along.
+All are fltk-core unless they say fp. The games are generic (tic-tac-toe, Game of Life, memory pairs).</p>
+<h3 id="t1-beginner-tic-tac-toe"><a class="anchor" href="#t1-beginner-tic-tac-toe">T1. Beginner: tic-tac-toe</a></h3>
+<p><strong>End result.</strong> A 300×380 window titled &quot;Tic-tac-toe&quot;. A 3×3 grid of big square buttons. Under it a
+status line: &quot;Next: X&quot;, &quot;Winner: O&quot; or &quot;Draw&quot;. A &quot;New game&quot; button. A list of moves on the right,
+&quot;Go to move #3&quot;, that rewinds the board (time travel). The winning three squares are drawn in green.
+Keys 1 to 9 play the squares. Optional last step: the computer plays O.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Program</th><th>Concepts taught</th><th>API</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A window with one <code>Button</code> labelled &quot;X&quot;</td><td>window, button, <code>end</code>, <code>show</code>, <code>run</code>; what the GUI thread is</td><td><code>Window</code>, <code>Button</code>, <code>end</code>, <code>show</code>, <code>App.run</code></td></tr>
+<tr><td>2</td><td>Nine buttons in a <code>Grid</code></td><td>layout instead of coordinates; loops create widgets</td><td><code>Grid</code>, <code>setLayout</code>, <code>setWidget</code>, <code>labelSize_=</code></td></tr>
+<tr><td>3</td><td>Clicking a square writes X</td><td>callbacks; a handle is not the widget</td><td><code>setCallback</code>, <code>label_=</code></td></tr>
+<tr><td>4</td><td>Board state in Scala: <code>Vector[Option[Player]]</code>, buttons drawn from it</td><td>the model is the truth, widgets show it</td><td><code>label_=</code>, a <code>render()</code> function</td></tr>
+<tr><td>5</td><td>Taking turns; full squares ignore clicks</td><td>state transitions</td><td><code>deactivate</code></td></tr>
+<tr><td>6</td><td>Declaring a winner; status <code>Frame</code></td><td>pure function <code>winner(board)</code>; derived state</td><td><code>Frame</code>, <code>label_=</code>, <code>color_=</code></td></tr>
+<tr><td>7</td><td>New game button; ask if a game is running</td><td>dialogs</td><td><code>Dialog.choice</code></td></tr>
+<tr><td>8</td><td>History list and time travel</td><td>immutable history; <code>HoldBrowser</code></td><td><code>HoldBrowser</code>, <code>add</code>, <code>clear</code>, <code>value</code>, <code>setCallback</code></td></tr>
+<tr><td>9</td><td>Keyboard: keys 1 to 9</td><td>shortcuts</td><td><code>shortcut_=</code>, <code>Key.fromChar</code></td></tr>
+<tr><td>10</td><td>Highlight the winning line; a scheme</td><td>look and feel</td><td><code>color_=</code>, <code>App.setScheme</code></td></tr>
+<tr><td>11 (optional)</td><td>Computer plays O after a short delay</td><td>timers; never block the loop</td><td><code>App.addTimeout</code></td></tr>
+</tbody></table></div>
+<p><strong>Borrows from</strong>: <a href="https://react.dev/learn/tutorial-tic-tac-toe">React &quot;Tutorial: Tic-Tac-Toe&quot;</a>
+(order of steps: board, props, state, lifting state up, taking turns, winner, history, time travel,
+and its closing ideas: highlight the winning squares, show move coordinates). Ideas only; we write our
+own code (section 4).</p>
+<h3 id="t2-beginner-a-calculator"><a class="anchor" href="#t2-beginner-a-calculator">T2. Beginner: a calculator</a></h3>
+<p><strong>End result.</strong> A 240×320 window. An <code>Output</code> display at the top. A 4×5 grid of buttons: digits,
+<code>.</code>, <code>+ − × ÷</code>, <code>=</code>, <code>C</code>, <code>±</code>. The keyboard works (digits, operators, Enter, Esc, Backspace).
+Division by zero shows &quot;Error&quot;. A dark variant in the last step.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Program</th><th>Concepts taught</th><th>API</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Display and one digit button</td><td>output widgets</td><td><code>Output</code>, <code>value_=</code>, <code>Button</code></td></tr>
+<tr><td>2</td><td>All buttons in a <code>Grid</code>, one callback per kind</td><td>building widgets from data</td><td><code>Grid</code>, <code>setWidget</code>, <code>setCallback</code></td></tr>
+<tr><td>3</td><td>A pure <code>Calc</code> state machine (<code>enter digit</code>, <code>apply op</code>, <code>equals</code>)</td><td>keep logic out of the GUI; test it without a window</td><td>– (plain Scala)</td></tr>
+<tr><td>4</td><td>Keyboard input</td><td><code>handle</code>, keys, shortcuts</td><td><code>handle</code>, <code>Event.KeyDown</code>, <code>App.eventKey</code>, <code>App.eventText</code>, <code>Key.Enter</code>, <code>Key.Escape</code>, <code>Key.BackSpace</code></td></tr>
+<tr><td>5</td><td>Resizable: the grid grows with the window</td><td>resizing</td><td><code>resizable</code>, <code>sizeRange</code></td></tr>
+<tr><td>6</td><td>Dark theme, flat rounded buttons</td><td>colours, box types</td><td><code>App.setBackground</code>, <code>App.setForeground</code>, <code>box_=</code>, <code>BoxType.RFlatBox</code>, <code>Color.fromHex</code></td></tr>
+</tbody></table></div>
+<p><strong>Borrows from</strong>: <a href="https://doc.qt.io/qt-6/examples-widgets.html">Qt &quot;Calculator&quot; example</a> (BSD-3:
+code may be adapted with notice), fltk-rs <code>calculator.rs</code> and <code>calculator2.rs</code> (MIT, already ported:
+<code>rs/calculator</code>, <code>rs/calculator2</code>). The tutorial writes new, smaller code and links to the ports.</p>
+<h3 id="t3-intermediate-the-7guis-as-a-series"><a class="anchor" href="#t3-intermediate-the-7guis-as-a-series">T3. Intermediate: the 7GUIs, as a series</a></h3>
+<p><strong>End result.</strong> Seven programs, one per task, each in core and fp, each with screenshots and a
+self-test. Together they cover the usual GUI problems in order of difficulty.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Task</th><th>Concepts taught</th><th>API</th><th>Status here</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Counter</td><td>state, one callback</td><td><code>Output</code>, <code>Button</code>, <code>setCallback</code></td><td>ported (<code>sevenguis/counter</code>, fp too)</td></tr>
+<tr><td>2</td><td>Temperature converter</td><td>two-way binding, validation, no feedback loops</td><td><code>FloatInput</code>, <code>when_=</code>, <code>CallbackTrigger.Changed</code>, <code>value_=</code></td><td>ported (<code>sevenguis/temperature</code>, fp too; also <code>rs/temp_converter*</code>)</td></tr>
+<tr><td>3</td><td>Flight booker</td><td>constraints between widgets; enabling and colouring</td><td><code>Choice</code>, <code>Input</code>, <code>active_=</code>, <code>color_=</code>, <code>Dialog.message</code></td><td>ported (<code>sevenguis/flight_booker</code>, fp too)</td></tr>
+<tr><td>4</td><td>Timer</td><td>a timer and the user at once</td><td><code>Progress</code>, <code>HorValueSlider</code>, <code>App.repeat</code></td><td>ported (<code>sevenguis/timer</code>, fp too)</td></tr>
+<tr><td>5</td><td>CRUD</td><td>domain model apart from the view; filtering; layout that fills</td><td><code>HoldBrowser</code>, <code>Input</code>, <code>Flex</code>, <code>Grid</code></td><td>core ported (<code>go/crud</code>); <strong>no fp version</strong></td></tr>
+<tr><td>6</td><td>Circle drawer</td><td>custom drawing, hit tests, undo/redo, a modal dialog with a live slider</td><td><code>CustomWidget</code>, <code>draw</code>, <code>handle</code>, <code>App.eventButton</code>, <code>Draw.drawCircle</code>, <code>makeModal</code>, <code>HorValueSlider</code></td><td><strong>not ported</strong> (go-fltk has <code>circle</code>, MIT)</td></tr>
+<tr><td>7</td><td>Cells</td><td>a spreadsheet: <code>Table</code> + editing <code>Input</code>, formula parsing, change propagation</td><td><code>Table</code>, <code>drawCell</code>, <code>findCell</code>, <code>Input</code>, <code>App.eventClicks</code></td><td><strong>not ported</strong> (go-fltk has <code>cells</code>, SUM only, MIT; FLTK <code>table-spreadsheet</code> ported)</td></tr>
+</tbody></table></div>
+<p><strong>Borrows from</strong>: the <a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs tasks</a> (specification only;
+no license stated, so we take the task, not any code) and
+<a href="https://github.com/pwiecz/go-fltk/tree/main/examples/7GUIs">go-fltk&#x27;s 7GUIs</a> (MIT, ported already).</p>
+<h3 id="t4-intermediate-an-address-book-forms-and-crud"><a class="anchor" href="#t4-intermediate-an-address-book-forms-and-crud">T4. Intermediate: an address book (forms and CRUD)</a></h3>
+<p><strong>End result.</strong> A main window split by a <code>Tile</code>: on the left a filtered list of contacts with a search
+field; on the right a form (name, surname, e-mail, phone as text, birthday as text with
+validation, a &quot;favourite&quot; check box, a category <code>Choice</code>). Buttons: New, Save, Reset, Defaults,
+Delete. Unsaved changes are marked in the title with <code>*</code>, and leaving a changed contact asks first.
+The data is stored with <code>Preferences</code> in a temp directory. A menu bar with File/Edit and shortcuts.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Program</th><th>Concepts taught</th><th>API</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>The form alone, in a <code>Grid</code> with stretching inputs</td><td>grid weights, labels</td><td><code>Grid</code>, <code>setColWeight</code>, <code>Input</code>, <code>CheckButton</code>, <code>Choice</code></td></tr>
+<tr><td>2</td><td>A <code>Contact</code> case class; <code>load</code> and <code>read</code></td><td>model ↔ form mapping</td><td><code>value</code>, <code>value_=</code>, <code>checked_=</code></td></tr>
+<tr><td>3</td><td>Validation: red fields, Save disabled</td><td>live validation</td><td><code>when_=</code>, <code>color_=</code>, <code>deactivate</code></td></tr>
+<tr><td>4</td><td>Save / Reset / Defaults; dirty flag in the title</td><td>change tracking</td><td><code>changed</code>, <code>clearChanged</code>, window <code>label_=</code></td></tr>
+<tr><td>5</td><td>The list and the search field, in a <code>Tile</code></td><td>filtering, selection</td><td><code>HoldBrowser</code>, <code>Tile</code>, <code>value</code>, <code>select</code></td></tr>
+<tr><td>6</td><td>Ask before leaving a changed contact, and before quitting</td><td>dialogs, window callback</td><td><code>Dialog.choice</code>, <code>Event.Close</code>, <code>App.quit</code></td></tr>
+<tr><td>7</td><td>Menu bar and shortcuts</td><td>menus</td><td><code>SysMenuBar</code>, <code>add</code>, <code>Shortcut.Meta</code></td></tr>
+<tr><td>8</td><td>Persist with <code>Preferences</code></td><td>settings files</td><td><code>Preferences.fromPath</code>, <code>newGroup</code>, <code>setString</code></td></tr>
+<tr><td>9</td><td>Sort by clicking the list&#x27;s column header (switch to <code>TableRow</code>)</td><td>tables</td><td><code>TableRow</code>, <code>drawCell</code>, <code>callbackContext</code></td></tr>
+</tbody></table></div>
+<p><strong>Borrows from</strong>: <a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs CRUD</a>, the classic Qt &quot;Address
+Book&quot; tutorial (Qt 5 docs; Qt 6 examples are BSD-3), <a href="https://guide.elm-lang.org/architecture/forms.html">Elm &quot;Forms&quot;</a>
+(validation messages; ideas only), <a href="https://gtk-rs.org/gtk4-rs/stable/latest/book/">gtk-rs book &quot;Settings&quot; and &quot;Saving Window State&quot;</a>
+(CC BY 4.0 text, MIT code).</p>
+<h3 id="t5-intermediate-to-advanced-a-drawing-program"><a class="anchor" href="#t5-intermediate-to-advanced-a-drawing-program">T5. Intermediate to advanced: a drawing program</a></h3>
+<p><strong>End result.</strong> A window with a toolbar (pen, line, rectangle, ellipse, eraser as radio toggle
+buttons; a colour button; a width <code>Spinner</code>), a canvas in a <code>Scroll</code>, a status bar with the mouse
+position, Undo/Redo (menu and Cmd-Z / Shift-Cmd-Z), and &quot;Export as SVG&quot; to a temp file.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Program</th><th>Concepts taught</th><th>API</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>A canvas that draws a dot on click</td><td>custom widget, <code>handle</code>, <code>draw</code></td><td><code>CustomWidget</code>, <code>handle</code>, <code>draw</code>, <code>Event.Push</code></td></tr>
+<tr><td>2</td><td>Freehand lines</td><td>drag events</td><td><code>Event.Drag</code>, <code>Event.Released</code>, <code>Draw.line</code></td></tr>
+<tr><td>3</td><td>Shapes as data (<code>List[Shape]</code>), redrawn from the list</td><td>retained model, <code>redraw</code></td><td><code>redraw</code>, <code>Draw.rect</code>, <code>Draw.drawCircle</code></td></tr>
+<tr><td>4</td><td>Toolbar of tools</td><td>radio buttons, <code>Pack</code></td><td><code>Pack</code>, <code>RadioButton</code>, <code>image_=</code></td></tr>
+<tr><td>5</td><td>Colour and width</td><td>colour dialog, spinner</td><td><code>Dialog.colorChooser</code>, <code>Spinner</code>, <code>Draw.setLineStyle</code></td></tr>
+<tr><td>6</td><td>Undo / redo</td><td>two stacks of immutable states</td><td><code>MenuBar.add</code>, <code>Shortcut.Meta</code></td></tr>
+<tr><td>7</td><td>Status bar and cursor</td><td><code>Flex</code> fixed rows; cursors</td><td><code>Flex</code>, <code>fixed</code>, <code>setCursor</code>, <code>Cursor.Cross</code></td></tr>
+<tr><td>8</td><td>Faster drawing</td><td>offscreen buffer</td><td><code>Offscreen</code>, <code>Offscreen.copy</code></td></tr>
+<tr><td>9</td><td>Export</td><td>surfaces</td><td><code>SvgFileSurface</code>, <code>ImageSurface</code></td></tr>
+</tbody></table></div>
+<p><strong>Borrows from</strong>: <a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs circle drawer</a> (undo/redo,
+selection), <a href="https://doc.qt.io/qt-6/examples-widgets.html">Qt &quot;Scribble&quot;</a> (BSD-3), fltk-rs <code>paint.rs</code>
+(MIT, ported as <code>rs/paint</code>), <a href="https://github.com/iced-rs/iced/tree/master/examples/bezier_tool">iced <code>bezier_tool</code></a>
+(MIT), <a href="https://tkdocs.com/tutorial/canvas.html">TkDocs &quot;Canvas&quot;</a> (sketch example; ideas only).</p>
+<h3 id="t6-advanced-fp-tic-tac-toe-and-the-address-book-again-with-model--update--view"><a class="anchor" href="#t6-advanced-fp-tic-tac-toe-and-the-address-book-again-with-model--update--view">T6. Advanced (fp): tic-tac-toe and the address book again, with model / update / view</a></h3>
+<p><strong>End result.</strong> T1 and T4 rewritten in <code>fltk-effect</code>. Each has a <code>Model</code>, a <code>Msg</code> enum, a pure
+<code>update</code>, and a <code>view</code> that only changes widgets whose part of the model changed. Timers and the
+computer player are streams. Dialogs are <code>IO</code>s that keep the app running. A test runs <code>update</code> with no
+window at all.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Step</th><th>Program</th><th>Concepts taught</th><th>API</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><code>FltkApp</code> with one button and a label</td><td><code>Gui</code>, resources, streams</td><td><code>FltkApp</code>, <code>gui.window</code>, <code>button</code>, <code>subscribeCallbacks</code>, <code>labels</code></td></tr>
+<tr><td>2</td><td>Tic-tac-toe model and <code>update</code>; tests without a GUI</td><td>pure core</td><td>– (plain Scala)</td></tr>
+<tr><td>3</td><td>Nine buttons as one message stream</td><td>merging streams</td><td><code>subscribeCallbacks</code>, <code>parJoinUnbounded</code></td></tr>
+<tr><td>4</td><td><code>view(prev, next)</code></td><td>rendering from the model; skipping stale states</td><td><code>Mvu</code>, <code>setLabel</code>, <code>setColor</code></td></tr>
+<tr><td>5</td><td>Computer player as a delayed stream</td><td>time as a stream</td><td><code>Stream.sleep</code>, <code>Emitter</code></td></tr>
+<tr><td>6</td><td>Confirm quit, new game</td><td>dialogs as <code>IO</code></td><td><code>closeRequests</code>, <code>gui.choice</code></td></tr>
+<tr><td>7</td><td>Address book form: <code>changes</code> into <code>Msg.FieldEdited</code></td><td>inputs as streams</td><td><code>changes</code>, <code>setValue</code></td></tr>
+<tr><td>8</td><td>Menus as values</td><td>menu streams</td><td><code>subscribeItems</code>, <code>MenuEntry</code></td></tr>
+<tr><td>9</td><td>Save in the background</td><td><code>IO</code> effects off the GUI thread</td><td><code>IO.blocking</code>, <code>gui.exec</code></td></tr>
+</tbody></table></div>
+<p><strong>Borrows from</strong>: <a href="https://guide.elm-lang.org/architecture/">The Elm Architecture</a> (ideas only:
+CC BY-NC-ND), <a href="https://fltk-rs.github.io/fltk-book/State-Management.html">fltk-book &quot;State Management&quot;</a>
+(flemish, fltk-observe MVVM; MIT), <a href="https://github.com/iced-rs/iced/tree/master/examples">iced <code>tour</code> and <code>todos</code></a>
+(MIT), and this repo&#x27;s <a href="tutorial-fp.html">tutorial-fp.md</a>.</p>
+<h3 id="smaller-tutorials-worth-keeping-in-reserve"><a class="anchor" href="#smaller-tutorials-worth-keeping-in-reserve">Smaller tutorials worth keeping in reserve</a></h3>
+<ul>
+<li><strong>A to-do list</strong> (iced <code>todos</code>, gtk-rs book to-do chapters): <code>CheckBrowser</code> or a <code>Scroll</code> of rows,
+filter All / Active / Done, persistence. Good second beginner tutorial.</li>
+<li><strong>A stopwatch and a countdown</strong> (iced <code>stopwatch</code>, 7GUIs timer): timers, monotonic time.</li>
+<li><strong>Game of Life</strong> (iced <code>game_of_life</code>): custom drawing, a timer, mouse editing. Generic game.</li>
+<li><strong>Memory pairs</strong>: a grid of face-down buttons, two flips per turn, a timer that hides a wrong
+pair. Generic game.</li>
+<li><strong>An image viewer</strong> (Erco, ImGui, Qt &quot;Image Viewer&quot;): file chooser, <code>Scroll</code>, zoom, thumbnails.</li>
+<li><strong>A settings dialog with tabs</strong> (Qt 5 &quot;Config Dialog&quot; example, TkDocs IDLE case study): <code>Tabs</code>, <code>Preferences</code>,
+OK / Cancel / Apply / Defaults.</li>
+<li><strong>A worker with progress and cancel</strong> (iced <code>download_progress</code>, FLTK <code>test/threads.cxx</code>, pending):
+threads, <code>App.awakeCallback</code>, <code>Progress</code>.</li>
+<li><strong>A text editor</strong> exists already: <a href="tutorial-text-editor.html">tutorial-text-editor.md</a>.</li>
+</ul>
+<h2 id="3-api-gaps-found-while-mapping"><a class="anchor" href="#3-api-gaps-found-while-mapping">3. API gaps found while mapping</a></h2>
+<p>&quot;cfltk has it&quot; was checked by grepping <code>native/fltk-sys-1.5.24/cfltk/include/cfltk/*.h</code>, including the
+macro families in <code>cfl_macros.h</code> and <code>cfl_window.h</code>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Gap</th><th>Needed by</th><th>Where it would go in fltk-core</th><th>cfltk has it?</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><code>Shortcut.Command</code> (Cmd on macOS, Ctrl elsewhere)</td><td>menus, shortcuts in every tutorial</td><td><code>EnumExtras.scala</code>, <code>ShortcutExtras</code></td><td>no: <code>FL_COMMAND</code> is a C++ macro (<code>FL/<wbr>platform_<wbr>types.<wbr>h:75,<wbr>136</code>)</td><td>Pure Scala. On our only platform (macOS) it equals <code>Shortcut.Meta</code>. Our editor example uses <code>Ctrl</code>, which is not the Mac convention.</td></tr>
+<tr><td>Open a URL in the browser</td><td>About box, help links</td><td><code>App</code> or <code>Utils.scala</code></td><td><strong>yes</strong>: <code>Fl_open_uri</code> (<code>cfl_utils.h:12</code>); bound in <code>fltk-sys</code> (<code>sys/utils.scala</code>)</td><td>Not in fltk-core. Examples must not run it (it starts a process).</td></tr>
+<tr><td>Several icon sizes for a window</td><td>window icons</td><td><code>Window.scala</code>, <code>WindowExt</code></td><td><strong>yes</strong>: <code>Fl_Window_set_icons</code>; bound in <code>fltk-sys</code> (<code>sys/window.scala</code>)</td><td>fltk-core has only <code>setIcon(img)</code>.</td></tr>
+<tr><td>Default icon for all windows</td><td>window icons</td><td><code>Window.scala</code>, <code>WindowCompanion</code></td><td>no (<code>Fl_<wbr>Window::<wbr>default_<wbr>icon(<wbr>s)</code>, <code>Fl_Window.H:383-384</code>)</td><td></td></tr>
+<tr><td>Non-modal (floating tool) windows</td><td>tool palettes</td><td><code>Window.scala</code>, <code>WindowExt</code></td><td>no (<code>Fl_Window::set_non_modal</code>, inline in <code>Fl_Window.H:255</code>)</td><td></td></tr>
+<tr><td>Full screen across several monitors</td><td>full screen</td><td><code>Window.scala</code>, <code>WindowExt</code></td><td>no (<code>fullscreen_screens</code>)</td><td>Low priority.</td></tr>
+<tr><td>Save an image as PNG</td><td>screenshots, paint export</td><td><code>ImageTypes.scala</code> (<code>RgbImage</code>)</td><td>no; FLTK 1.4 has <code>fl_write_png</code> (<code>FL/Fl_PNG_Image.H:43-45</code>), present in the prebuilt <code>libfltk_images.a</code> only as a mangled C++ symbol</td><td>Options: the mangled-symbol trick (examples only, per gotchas), or a small pure-Scala PNG encoder. <code>SvgFileSurface</code> covers vector output.</td></tr>
+<tr><td>Placeholder text in inputs</td><td>forms</td><td><code>Button.scala</code>, <code>InputExt</code> (a helper using <code>draw</code>)</td><td>n/a: FLTK has no placeholder</td><td>Write a helper or a recipe with a draw hook; needs a test for focus and redraw.</td></tr>
+<tr><td><code>Input</code> redo / can-undo / can-redo</td><td>forms, editors</td><td><code>Button.scala</code>, <code>InputExt</code></td><td>no (<code>Fl_Input_::redo</code>, <code>can_redo</code>, <code>Fl_Input_.H:404,407</code>)</td><td><code>undo</code> exists.</td></tr>
+<tr><td>Follow the system&#x27;s dark mode</td><td>themes</td><td><code>App</code></td><td>n/a: FLTK 1.4 has no dark-mode query</td><td>Would need the macOS appearance API through the Objective-C runtime (App.scala already calls <code>objc_autoreleasePoolPush</code>). Unchecked.</td></tr>
+<tr><td>A date picker / calendar</td><td>flight booker, forms</td><td>a composite (<code>WidgetWrapper</code>, <code>Custom.scala</code>)</td><td>n/a: FLTK has no calendar widget</td><td>fltk-rs/demos has a <code>calendar</code> dialog (MIT) to compare with.</td></tr>
+<tr><td><code>Mvu</code> in the library</td><td>T6, fp recipes</td><td><code>modules/fltk-effect</code></td><td>n/a</td><td>It lives in <code>examples/<wbr>fp/<wbr>src/<wbr>main/<wbr>scala/<wbr>harness/<wbr>Mvu.<wbr>scala</code>; tutorial-fp says &quot;copy it&quot;. Decide whether to promote it.</td></tr>
+<tr><td>fp file and colour choosers</td><td>fp dialogs</td><td><code>fltk-effect</code>, <code>Gui</code></td><td>n/a</td><td>Only through <code>gui.modal(...)</code>. A thin <code>gui.pickFile</code> / <code>gui.pickColor</code> would read better in tutorials.</td></tr>
+<tr><td>Unchecking one <code>CheckBrowser</code> item</td><td>to-do list</td><td><code>Browser.scala</code>, <code>CheckBrowserMethods</code></td><td>no (already in <a href="gotchas.html#missing-from-cfltk">gotchas</a>)</td><td>Workaround: rebuild the list from the model.</td></tr>
+<tr><td><code>Fl::option</code> (arrow-key focus, etc.)</td><td>keyboard navigation recipe</td><td><code>App</code></td><td>no (already in gotchas)</td><td>Reached in examples by mangled symbol only.</td></tr>
+<tr><td>Accessibility (screen readers)</td><td>all</td><td>–</td><td>n/a: FLTK 1.4 has none</td><td>The fltk-book has an &quot;Accessibility&quot; chapter (fltk-rs uses an AccessKit crate). Out of scope; say so in the manual.</td></tr>
+<tr><td>System tray, notifications</td><td>–</td><td>–</td><td>n/a: not part of FLTK</td><td>Out of scope; say so.</td></tr>
+</tbody></table></div>
+<p>Behaviour to check with a test before writing the recipe (not gaps):</p>
+<ul>
+<li><code>maximize()</code> straight after <code>show()</code> on macOS: does it need <code>waitForExpose()</code>? The C++ returns
+early when the window isn&#x27;t shown or isn&#x27;t resizable (<code>Fl_Window.cxx:1017</code>).</li>
+<li>A button with an Escape shortcut takes Esc before the window callback (<code>Fl.cxx:1550-1571</code> says
+yes: widgets and handlers see <code>FL_SHORTCUT</code> first).</li>
+<li><code>opacity_=</code> on a double-buffered window on macOS.</li>
+</ul>
+<h2 id="4-licensing-what-may-be-adapted-and-what-is-ideas-only"><a class="anchor" href="#4-licensing-what-may-be-adapted-and-what-is-ideas-only">4. Licensing: what may be adapted, and what is ideas only</a></h2>
+<p>The rule in this repo: ported code keeps its upstream header and license; what we write is CC0.
+Recipes and tutorials should be <strong>our own code</strong>. They borrow the <em>exercise</em> (a task, a step order),
+and cite it. Only port code where the license allows it, with the usual provenance header.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Source</th><th>License</th><th>Use</th></tr></thead>
+<tbody>
+<tr><td>FLTK <code>test/</code>, <code>examples/</code></td><td>LGPL-2.0 with the FLTK exceptions</td><td>Code may be ported (as now).</td></tr>
+<tr><td>fltk-rs examples, fltk-rs book, fltk-rs/demos</td><td>MIT</td><td>Code may be adapted with notice. Many are ported already.</td></tr>
+<tr><td>go-fltk (including its 7GUIs)</td><td>MIT</td><td>Code may be adapted with notice. <code>circle</code> and <code>cells</code> are not ported yet.</td></tr>
+<tr><td>Qt 6 widget examples</td><td>BSD-3-Clause or commercial (checked: <code>calculator.cpp</code> header, <code>SPDX-License-Identifier: LicenseRef-Qt-Commercial OR BSD-3-Clause</code>)</td><td>Code may be adapted with notice. Qt&#x27;s documentation text is GFDL 1.3: don&#x27;t copy prose.</td></tr>
+<tr><td>iced examples</td><td>MIT</td><td>Code may be adapted with notice (Rust, Elm-style).</td></tr>
+<tr><td>Dear ImGui demo</td><td>MIT (<code>LICENSE.txt</code>, Omar Cornut)</td><td>Code may be adapted with notice; mostly ideas (immediate mode).</td></tr>
+<tr><td>gtk-rs book</td><td>Text CC BY 4.0, code snippets MIT (stated on the book&#x27;s introduction)</td><td>Code may be adapted; text may be adapted with attribution. Prefer our own text.</td></tr>
+<tr><td>React tic-tac-toe tutorial</td><td>Docs CC BY 4.0 (<code>LICENSE-DOCS.md</code> in react.dev&#x27;s repository); a separate code license was not confirmed</td><td>Take the step order and cite it. Write our own text and code.</td></tr>
+<tr><td>7GUIs</td><td>No license found on the site or repository</td><td>The task specifications as ideas, cited. No code.</td></tr>
+<tr><td>TkDocs</td><td>CC BY-NC-SA 4.0 (stated on the tutorial page)</td><td>Ideas only. NC and SA are not compatible with a CC0 manual.</td></tr>
+<tr><td>Elm guide</td><td>CC BY-NC-ND 4.0 (<code>LICENSE</code> in its repository)</td><td>Ideas only.</td></tr>
+<tr><td>Rosetta Code</td><td>GFDL 1.3</td><td>Ideas only (task names).</td></tr>
+<tr><td>Greg Ercolano&#x27;s cheat page</td><td>No license stated; the page says the examples are meant to be copied to get started</td><td>Ideas only, unless the same program is in FLTK&#x27;s own tree (then LGPL as above).</td></tr>
+</tbody></table></div>
+<p>Nothing here is legal advice. When in doubt, take the idea, cite it, and write new code.</p>
+
+<nav class="pager"><a class="prev" href="gc-cpp-interop.html" title="GC&#x27;d languages and C++ toolkits">&larr; GC&#x27;d languages and C++ toolkits</a><a class="next" href="notice.html" title="Licenses and notices">Licenses and notices &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

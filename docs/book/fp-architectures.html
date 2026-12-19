@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>Functional UI architectures - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="chapter-item"><a href="tutorial-tictactoe.html"><strong>13.</strong> Tic-tac-toe, from nothing to a game</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="how-it-works.html"><strong>14.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>15.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>16.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>17.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>18.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>19.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>20.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>21.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>22.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>23.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>24.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>25.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>26.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>27.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>28.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>29.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>30.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>31.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>32.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>33.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>34.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>35.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>36.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>37.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>38.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>39.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="readme.html"><strong>40.</strong> Research notes</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>41.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="fltk-docs.html"><strong>42.</strong> The FLTK manual, checked</a></li>
+<li class="chapter-item"><a href="fltk-upstream-status.html"><strong>43.</strong> Upstream status of our findings</a></li>
+<li class="chapter-item"><a href="moalyousef-ecosystem.html"><strong>44.</strong> The cfltk/fltk-rs ecosystem</a></li>
+<li class="chapter-item"><a class="active" href="fp-architectures.html"><strong>45.</strong> Functional UI architectures</a></li>
+<li class="chapter-item"><a href="gc-cpp-interop.html"><strong>46.</strong> GC&#x27;d languages and C++ toolkits</a></li>
+<li class="chapter-item"><a href="recipe-catalog.html"><strong>47.</strong> Recipe and tutorial catalog</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>48.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="functional-architectures-over-fltk-compared-with-fltk-effect"><a class="anchor" href="#functional-architectures-over-fltk-compared-with-fltk-effect">Functional architectures over FLTK, compared with fltk-effect</a></h1>
+<p><em>Rendered from <a href="fp-architectures.html"><code>docs/research/fp-architectures.md</code></a> in the repository.</em></p>
+<p>Date: 2026-12-18.</p>
+<p>The question: what functional or reactive designs have others built over FLTK, and over other
+toolkits, and what should <code>fltk-effect</code> take from them? The short answer is in
+<a href="#5-proposals-ranked-by-value-and-effort">section 5</a>.</p>
+<p><strong>Conventions</strong></p>
+<ul>
+<li>Links to other projects point at the commit in section 1, with line anchors.</li>
+<li>Paths such as <code>modules/fltk-effect/.../Hub.scala:54</code> are this repo&#x27;s, relative to its root.</li>
+<li><code>cfltk/...</code> means the cfltk 1.5.24 sources and <code>fltk/src/...</code> the FLTK 1.4.5 sources vendored
+with them (<code>native/fltk-sys-1.5.24/cfltk/</code> after <code>native/fetch.sh</code>).</li>
+<li>&quot;By reading&quot; marks a conclusion drawn from the code that was not confirmed by running it.</li>
+</ul>
+<h2 id="1-projects"><a class="anchor" href="#1-projects">1. Projects</a></h2>
+<p>How they were found: GitHub repository search for &quot;fltk&quot; with lisp, sbcl, ecl, cffi, elm, mvu,
+reactive, frp, signal, declarative, functional, haskell, ocaml, racket, clojure, elixir, fsharp,
+scheme, chicken and guile; the crates.io search and the 78 crates that depend on <code>fltk</code>; the
+<a href="https://fltk-rs.github.io/fltk-book/State-Management.html">fltk-rs book&#x27;s State management page</a>;
+web searches. <strong>No FLTK binding was found for OCaml, Racket, Clojure, Elixir, F#, Scheme or Guile.</strong></p>
+<h3 id="11-over-fltk"><a class="anchor" href="#11-over-fltk">1.1 Over FLTK</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Project</th><th>Lang</th><th>Architecture</th><th>How it treats C++-owned mutable widgets</th><th>Maturity</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/fltk-rs/flemish">flemish</a> (fltk-rs org, by the cfltk author)</td><td>Rust</td><td>MVU with a virtual tree, diffed against the previous tree; iced-like <code>Subscription</code> and <code>Task</code></td><td>Keeps a map from node id to widget; patches changed properties; positional child diff; deletes removed subtrees</td><td>0.7.0 (2025-09), 26 stars, no tests</td></tr>
+<tr><td><a href="https://github.com/HeroineOS/HeroUI">HeroUI</a></td><td>Rust (fltk-rs)</td><td>MVU without a diff: <code>view</code> runs once and registers <strong>bindings</strong> (<code>State =&gt; value</code>), re-run after every batch of messages</td><td>A binding writes a widget only when its value changed; inputs compare with the widget&#x27;s own text</td><td>0.1.20 (2026-12), active, Linux-only features</td></tr>
+<tr><td><a href="https://github.com/MoAlyousef/reactif">reactif</a> (by the cfltk author)</td><td>C++</td><td>MVU, rebuild-and-diff of a typed widget tree</td><td>Positional diff; replaces a child whose type changed</td><td>2024, small, header-only</td></tr>
+<tr><td><a href="https://github.com/fltk-rs/fltk-observe">fltk-observe</a></td><td>Rust</td><td>Global state + observer: a custom event number makes widgets re-read the state</td><td>Each widget&#x27;s <code>handle</code> hook re-runs its view function</td><td>0.1.7 (2025-04)</td></tr>
+<tr><td><a href="https://github.com/fltk-rs/fltk-evented">fltk-evented</a></td><td>Rust</td><td>Polling (&quot;immediate-mode style&quot;): flags set by callbacks, read in the user&#x27;s <code>wait()</code> loop</td><td>Wraps each widget; installs callback and handle hook at creation, for good</td><td>0.5.3 (2024-11)</td></tr>
+<tr><td><a href="https://github.com/fltk-rs/fltk-decl">fltk-decl</a></td><td>Rust</td><td>Declarative UI from JSON/<wbr>YAML/<wbr>XML/<wbr>TOML/<wbr>S-<wbr>expr files, hot reload</td><td>Clears the window and rebuilds the tree on every file change</td><td>0.2.7 (2023-09)</td></tr>
+<tr><td><a href="https://github.com/MoosicBox/MoosicBox/tree/457b067a17fdbd62ceb57097354be0794d504aee/packages/hyperchad/renderer/fltk">hyperchad FLTK renderer</a></td><td>Rust</td><td>One backend of an HTML-like, server-driven UI: full re-render of a container tree</td><td>Removes the old root, builds a new one</td><td>0.5.0, part of a large app</td></tr>
+<tr><td><a href="https://github.com/lambda-symbolics/lightfast">Lightfast</a></td><td>Common Lisp (SBCL)</td><td>Imperative + callbacks; a <strong>pure</strong> layout engine</td><td>C++ bridge with integer ids; one permanent C++ handler per widget looks up a Lisp callback by (widget, event)</td><td>2026-12, active, smoke tests</td></tr>
+<tr><td><a href="https://github.com/luciusmagn/fltk-experiments">fltk-experiments</a></td><td>Common Lisp</td><td>Same bridge as Lightfast (its predecessor), plus apps (CRM, time tracker, music player) and design notes</td><td>As Lightfast</td><td>2026-08, experiments</td></tr>
+<tr><td><a href="https://github.com/sanel/commonfl">commonfl</a></td><td>Common Lisp</td><td>SWIG + CLOS wrappers, FLTK 1.3</td><td>Raw pointers</td><td>2013, abandoned</td></tr>
+<tr><td><a href="https://cliki.net/cl-fltk">cl-fltk</a></td><td>Common Lisp</td><td>CFFI bindings to FLTK 2.0</td><td></td><td>Marked obsolete on CLiki (FLTK 2.0 was abandoned); not read</td></tr>
+<tr><td><a href="https://github.com/deech/fltkhs">fltkhs</a></td><td>Haskell</td><td>Imperative <code>IO</code>; no FRP layer was found (<a href="https://hackage.haskell.org/package/fltkhs">search</a>)</td><td>Own C shim; <code>handle</code> override fixed at construction</td><td>0.8.0.3, last commit 2020</td></tr>
+<tr><td><a href="https://hackage.haskell.org/package/hs-fltk">hs-fltk</a></td><td>Haskell</td><td>&quot;Quite high-level&quot;, work in progress</td><td></td><td>0.2.5, 2008; not read</td></tr>
+</tbody></table></div>
+<p><strong>The Common Lisp binding &quot;that did some weird things&quot;</strong> is most likely Lightfast or its
+predecessor fltk-experiments (same bridge, same author, both 2026). Their unusual choices are in
+§2.8: integer ids instead of pointers, FP traps masked around every call, a pure layout engine,
+callbacks suppressed during layout, and &quot;consume&quot; decided by a flag set inside the callback.
+commonfl (2013) has one genuinely odd pattern too (§2.8).</p>
+<p><strong>The FP-style architecture over FLTK</strong> is flemish (Elm architecture, the one listed in the
+fltk-rs book). reactif is its C++ sibling by the same author, and HeroUI is a later, independent
+and more careful design.</p>
+<h3 id="12-functional-ui-libraries-elsewhere"><a class="anchor" href="#12-functional-ui-libraries-elsewhere">1.2 Functional UI libraries elsewhere</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Project</th><th>Lang</th><th>Architecture</th><th>Widgets</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/armanbilge/calico">Calico</a></td><td>Scala.js</td><td>cats-effect + fs2: <code>Resource</code>-scoped DOM nodes, <code>Signal</code>s bound to properties</td><td>DOM, mutable, owned by the browser</td></tr>
+<tr><td><a href="https://github.com/PurpleKingdomGames/tyrian">Tyrian</a></td><td>Scala.js</td><td>Elm architecture on cats-effect, virtual DOM (snabbdom)</td><td>DOM</td></tr>
+<tr><td><a href="https://github.com/raquo/Airstream">Airstream</a> (Laminar&#x27;s FRP)</td><td>Scala.js</td><td>Synchronous FRP with transactions and owners</td><td>DOM</td></tr>
+<tr><td><a href="https://github.com/outwatch/outwatch">Outwatch</a></td><td>Scala.js</td><td>Streams embedded in a virtual DOM</td><td>DOM</td></tr>
+<tr><td><a href="https://github.com/iced-rs/iced">iced</a></td><td>Rust</td><td>Elm architecture; own renderer</td><td>Its own retained tree</td></tr>
+<tr><td><a href="https://github.com/Relm4/Relm4">Relm4</a></td><td>Rust</td><td>Elm-like components over GTK4</td><td>GTK widgets, mutable, ref-counted by GObject</td></tr>
+<tr><td>Elm, re-frame, Fabulous</td><td>Elm, ClojureScript, F#</td><td>Read only in their documentation</td><td></td></tr>
+</tbody></table></div>
+<p>Not examined: Halogen, Elmish (other than Fabulous), SwiftUI.</p>
+<h2 id="2-fp-layers-over-fltk-one-by-one"><a class="anchor" href="#2-fp-layers-over-fltk-one-by-one">2. FP layers over FLTK, one by one</a></h2>
+<h3 id="21-flemish-elm-architecture-virtual-tree"><a class="anchor" href="#21-flemish-elm-architecture-virtual-tree">2.1 flemish (Elm architecture, virtual tree)</a></h3>
+<p>Base: <code>https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/</code></p>
+<ul>
+<li><strong>State and loop.</strong> The user&#x27;s struct, <code>update(&amp;mut T, Message) -&gt; Task</code> and
+<code>view(&amp;T) -&gt; View&lt;Message&gt;</code>. The loop runs on the GUI thread inside <code>rt.block_on</code> (a tokio
+runtime): <code>while a.wait() { if let Some(msg) = r.recv() { update; view; patch; redraw } }</code>
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/application.rs#L197-L243">application.rs#L197-L243</a>).
+<strong>Everything happens synchronously on the GUI thread</strong>, one message per <code>wait()</code>.</li>
+<li><strong>View updates.</strong> Each node has an id (assigned top-down after every <code>view</code>) and the tree keeps
+<code>node id → widget</code> (<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/vdom.rs#L7-L58">vdom.rs</a>).
+<code>patch</code> compares old and new properties and writes only the changed ones
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/utils/macros.rs#L56-L92">utils/macros.rs#L56-L92</a>).
+Children are diffed <strong>by position</strong>: common prefix patched, extra children mounted inside
+<code>begin()/end()</code>, missing ones removed
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/view/group.rs#L8-L42">view/group.rs#L8-L42</a>).
+A node whose type changed is replaced, but the replacement is mounted without making its parent
+group current (<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/utils/subtree.rs#L5-L14">utils/subtree.rs#L5-L14</a>),
+so where it lands depends on FLTK&#x27;s current group (by reading).</li>
+<li><strong>Inputs write back what the user typed.</strong> An input&#x27;s patch compares the old and new <em>virtual</em>
+values and calls <code>set_value</code> when they differ
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/view/input.rs#L83-L109">view/input.rs#L83-L109</a>).
+With <code>on_input</code> feeding the model, that happens on every keystroke. FLTK&#x27;s
+<code>Fl_Input_::value()</code> clears the undo history before it checks whether the text changed
+(<code>fltk/src/Fl_Input_.cxx:1378-1393</code>), so by reading, undo never works in such a field. When the
+text does differ it also moves the cursor to the end (<code>Fl_Input_.cxx:1406</code>).</li>
+<li><strong>Widget lifetime.</strong> Removing a subtree deletes its widgets and drops the subscriptions they own
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/utils/subtree.rs#L16-L33">utils/subtree.rs#L16-L33</a>).</li>
+<li><strong>Imperative escape.</strong> Some widgets subscribe to every dispatched message, keyed by node, to run
+commands such as copy/cut/paste on the real widget
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/view/text.rs#L106-L129">view/text.rs#L106-L129</a>).
+This is their answer to &quot;MVU can&#x27;t express imperative widget operations&quot;; ours is <code>exec</code>.</li>
+<li><strong>Subscriptions</strong> are iced-style recipes identified by a hash
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/subscription.rs#L28-L45">subscription.rs#L28-L45</a>).
+By reading, <strong>an old subscription is never cancelled</strong>: <code>spawn_new_subscription</code> returns
+<code>Subscription::None</code> (<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/subscription.rs#L126-L154">#L126-L154</a>),
+that is what the loop stores as the current one
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/application.rs#L203-L205">application.rs#L203-L205</a>),
+and <code>cancel_subscription</code> only acts on a <code>Recipe</code> with a cancel flag
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/subscription.rs#L156-L167">#L156-L167</a>).</li>
+<li><strong>Low-level events are polled.</strong> <code>Subscription::events()</code> wakes every 8 ms and emits FLTK&#x27;s
+last event number if it changed
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/subscription.rs#L208-L243">#L208-L243</a>),
+fed by a window <code>handle</code> hook that stores it in an atomic
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/application.rs#L155-L179">application.rs#L155-L179</a>).
+Events between two polls are lost, and so are repeats of the same event (two clicks).</li>
+<li><strong>Effects.</strong> <code>Task::perform</code> runs on a new thread, <code>perform_async</code> on tokio, and the result
+comes back through the fltk-rs channel
+(<a href="https://github.com/fltk-rs/flemish/blob/efcce8eb224eb5aeaf80caa66a5a39a0c22c86a3/src/task.rs#L40-L198">task.rs</a>).</li>
+<li><strong>Testing:</strong> none (no <code>#[test]</code> in <code>src/</code>).</li>
+</ul>
+<h3 id="22-heroui-bindings-instead-of-a-diff"><a class="anchor" href="#22-heroui-bindings-instead-of-a-diff">2.2 HeroUI (bindings instead of a diff)</a></h3>
+<p>Base: <code>https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/</code></p>
+<p>The closest design to what fltk-effect needs, and the most thought-through of the FLTK ones.</p>
+<ul>
+<li><strong>State and loop.</strong> <code>App { update(&amp;mut self, Msg) -&gt; Task; view(&amp;self) -&gt; Element }</code>
+(<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/lib.rs#L84-L119">lib.rs#L84-L119</a>).
+Callbacks push messages onto a GUI-thread <code>VecDeque</code> and wake the loop once per batch; worker
+results arrive over an <code>mpsc</code> channel (<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/lib.rs#L430-L447">#L430-L447</a>).
+After each <code>wait()</code> the loop <strong>handles every queued message, then runs the bindings once</strong>
+(<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/lib.rs#L571-L601">#L571-L601</a>):
+messages are never dropped, views are conflated.</li>
+<li><strong>View updates.</strong> &quot;<code>view</code> runs once. State-dependent parts are bindings that update only the
+widgets whose value changed; nothing is rebuilt or diffed&quot;
+(<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/lib.rs#L8-L9">lib.rs#L8-L9</a>).
+A binding is <code>Box&lt;dyn FnMut(&amp;S)&gt;</code> registered with <code>ctx.bind</code>
+(<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/element.rs#L17-L46">element.rs#L17-L46</a>).
+Each keeps its last value and writes only on change
+(<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/element.rs#L218-L225">element.rs#L218-L225</a>).</li>
+<li><strong>Inputs compare with the widget, not with the last model.</strong> <code>if w.value() != v { w.set_value(&amp;v) }</code>
+(<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/widgets.rs#L641-L649">widgets.rs#L641-L649</a>),
+documented as &quot;the field is only overwritten when the state differs from what&#x27;s typed, so the
+cursor doesn&#x27;t jump&quot; (<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/widgets.rs#L582-L584">#L582-L584</a>).
+Given <code>Fl_Input_.cxx:1379-1382</code> (undo cleared on every <code>value()</code> call), this is the right rule.</li>
+<li><strong>Dynamic lists</strong> rebuild all items when the count changes; items read their data by index
+(<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/widgets.rs#L150-L200">widgets.rs#L150-L200</a>).
+Not keyed.</li>
+<li><strong>Components</strong> are elements over their own state and messages, plugged in with a lens and a
+message map, Elm&#x27;s <code>Html.map</code> (<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/element.rs#L350-L380">element.rs#L350-L380</a>).</li>
+<li><strong>Close requests</strong> become a message the app may refuse
+(<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/lib.rs#L107-L113">lib.rs#L107-L113</a>),
+as our <code>closeRequests</code> does.</li>
+<li><strong>Threading.</strong> No async runtime by default: blocking work runs on a short-lived thread and posts
+a message back, waking FLTK with <code>awake()</code>
+(<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/README.md#L8-L11">README.md#L8-L11</a>,
+<a href="https://github.com/HeroineOS/HeroUI/blob/f1feffd480bb85d6d64d69bafddbfd659b75c5bc/src/lib.rs#L673-L700">lib.rs#L673-L700</a>).</li>
+<li><strong>Testing:</strong> 16 unit tests of helpers (theme, animation, tasks); none of the loop or bindings.</li>
+</ul>
+<h3 id="23-reactif-c-by-the-cfltk-author"><a class="anchor" href="#23-reactif-c-by-the-cfltk-author">2.3 reactif (C++, by the cfltk author)</a></h3>
+<p>Base: <code>https://github.com/MoAlyousef/reactif/blob/e23a6ac5945e6a943bb88ddd68b8b479e53e52b7/</code></p>
+<ul>
+<li><strong>Loop.</strong> <code>while (Fl::wait()) { msg = Fl::thread_message(); update; view(); widget-&gt;update(widget2) }</code>
+(<a href="https://github.com/MoAlyousef/reactif/blob/e23a6ac5945e6a943bb88ddd68b8b479e53e52b7/include/reactif/reactif.hpp#L142-L165">reactif.hpp#L142-L165</a>).
+Synchronous on the GUI thread. If the root&#x27;s type changes, the window is cleared and rebuilt.</li>
+<li><strong>Messages travel through <code>Fl::awake(void*)</code></strong> as a raw pointer to a <code>std::function&lt;Message()&gt;</code>
+(<a href="https://github.com/MoAlyousef/reactif/blob/e23a6ac5945e6a943bb88ddd68b8b479e53e52b7/include/reactif/button.hpp#L29-L32">button.hpp#L29-L32</a>).
+On POSIX FLTK writes that pointer into a pipe and <code>Fl::thread_message()</code> returns one at a time
+(<code>fltk/src/drivers/Posix/Fl_Posix_System_Driver.cxx:371-385</code>). The pointee must outlive the
+trip; Lightfast&#x27;s notes warn about exactly that (<a href="other-bindings.html">other-bindings.md</a>, &quot;never
+frees an entry that may still be queued&quot;).</li>
+<li><strong>The first view&#x27;s trigger stays.</strong> <code>on_trigger</code> is set in <code>view()</code> and <code>update()</code> never
+replaces it (<a href="https://github.com/MoAlyousef/reactif/blob/e23a6ac5945e6a943bb88ddd68b8b479e53e52b7/include/reactif/button.hpp#L22-L52">button.hpp#L22-L52</a>),
+so a trigger that captured a local value keeps the first one (by reading).</li>
+<li><strong>Uncontrolled inputs.</strong> An input bound to a <code>shared_ptr&lt;string&gt;</code> writes every edit into it
+without a message, and sends a message only on Enter
+(<a href="https://github.com/MoAlyousef/reactif/blob/e23a6ac5945e6a943bb88ddd68b8b479e53e52b7/include/reactif/input.hpp#L70-L91">input.hpp#L70-L91</a>).
+The view writes the field only if a <em>different</em> cell is bound (pointer comparison,
+<a href="https://github.com/MoAlyousef/reactif/blob/e23a6ac5945e6a943bb88ddd68b8b479e53e52b7/include/reactif/input.hpp#L32-L39">#L32-L39</a>).
+This is React&#x27;s &quot;uncontrolled component&quot;, another way around the write-back problem.</li>
+<li><strong>Children</strong> are diffed by position; when the list shrinks, the loop removes <code>child(i)</code> for
+increasing <code>i</code> from the same group (<a href="https://github.com/MoAlyousef/reactif/blob/e23a6ac5945e6a943bb88ddd68b8b479e53e52b7/include/reactif/group.hpp#L31-L60">group.hpp#L31-L60</a>),
+so indices shift under it (by reading: every other child is skipped).</li>
+</ul>
+<h3 id="24-fltk-observe-global-state-custom-event"><a class="anchor" href="#24-fltk-observe-global-state-custom-event">2.4 fltk-observe (global state, custom event)</a></h3>
+<p>Base: <code>https://github.com/fltk-rs/fltk-observe/blob/88fa175a988a74558d8171f551bd1544857ccc26/</code></p>
+<ul>
+<li>One global <code>Mutex&lt;Box&lt;dyn Any&gt;&gt;</code> holds the state
+(<a href="https://github.com/fltk-rs/fltk-observe/blob/88fa175a988a74558d8171f551bd1544857ccc26/src/lib.rs#L16">lib.rs#L16</a>).</li>
+<li><code>set_action</code> wraps the callback: mutate the state, then send the custom event <code>100</code>
+(<code>STATE_CHANGED</code>) to the window (<a href="https://github.com/fltk-rs/fltk-observe/blob/88fa175a988a74558d8171f551bd1544857ccc26/src/lib.rs#L43">#L43</a>,
+<a href="https://github.com/fltk-rs/fltk-observe/blob/88fa175a988a74558d8171f551bd1544857ccc26/src/lib.rs#L70-L76">#L70-L76</a>).</li>
+<li><code>set_view</code> installs a <code>handle</code> hook that re-runs the view function on that event and returns
+false (<a href="https://github.com/fltk-rs/fltk-observe/blob/88fa175a988a74558d8171f551bd1544857ccc26/src/lib.rs#L78-L91">#L78-L91</a>).
+FLTK&#x27;s <code>Fl_Group::handle</code> passes an unknown event only to children that <code>takesevents()</code>
+(visible and active) and stops at the first that returns 1 (<code>fltk/src/Fl_Group.cxx:285-298</code>).
+So, by reading, <strong>hidden or inactive widgets are not refreshed</strong>.</li>
+<li>Clever reuse of FLTK&#x27;s own dispatch, but the hook is owned for good, and state is global.</li>
+</ul>
+<h3 id="25-fltk-evented-polling"><a class="anchor" href="#25-fltk-evented-polling">2.5 fltk-evented (polling)</a></h3>
+<p>Base: <code>https://github.com/fltk-rs/fltk-evented/blob/3a7adbd16b7b843174b7877691088aa0dbb05455/</code></p>
+<ul>
+<li><code>Listener::from(widget)</code> installs the callback and the <code>handle</code> hook at once, for good
+(<a href="https://github.com/fltk-rs/fltk-evented/blob/3a7adbd16b7b843174b7877691088aa0dbb05455/src/blocking.rs#L22-L58">blocking.rs#L22-L58</a>).</li>
+<li>The callback sets a flag; <code>triggered()</code> reads and clears it
+(<a href="https://github.com/fltk-rs/fltk-evented/blob/3a7adbd16b7b843174b7877691088aa0dbb05455/src/blocking.rs#L64-L67">#L64-L67</a>).
+Two callbacks between polls count once.</li>
+<li><strong>One hook serves both observing and claiming.</strong> <code>on(ev, cb)</code> puts a closure in a per-event map;
+the hook runs it and returns true for those events, and only records the event (returning false)
+while the map is empty (<a href="https://github.com/fltk-rs/fltk-evented/blob/3a7adbd16b7b843174b7877691088aa0dbb05455/src/blocking.rs#L34-L52">#L34-L52</a>,
+<a href="https://github.com/fltk-rs/fltk-evented/blob/3a7adbd16b7b843174b7877691088aa0dbb05455/src/blocking.rs#L76-L80">#L76-L80</a>).
+So once any <code>on</code> is registered, <code>event()</code> stops reporting.</li>
+<li>The async variant spawns a task per callback and per event just to store an atomic
+(<a href="https://github.com/fltk-rs/fltk-evented/blob/3a7adbd16b7b843174b7877691088aa0dbb05455/src/asynch.rs#L26-L55">asynch.rs#L26-L55</a>).</li>
+</ul>
+<h3 id="26-fltk-decl-declarative-files-hot-reload"><a class="anchor" href="#26-fltk-decl-declarative-files-hot-reload">2.6 fltk-decl (declarative files, hot reload)</a></h3>
+<p>Base: <code>https://github.com/fltk-rs/fltk-decl/blob/c33e0924ad3a9eecd961682601e6019ec9e19926/</code></p>
+<p>On a file change it clears the window and rebuilds everything, then re-runs the user&#x27;s wiring
+callback, which finds widgets by id (<a href="https://github.com/fltk-rs/fltk-decl/blob/c33e0924ad3a9eecd961682601e6019ec9e19926/src/lib.rs#L152-L227">lib.rs#L152-L227</a>).
+The rebuild runs inside the file watcher&#x27;s callback
+(<a href="https://github.com/fltk-rs/fltk-decl/blob/c33e0924ad3a9eecd961682601e6019ec9e19926/src/lib.rs#L187-L213">#L187-L213</a>),
+which the <code>notify</code> crate calls on its own thread, not the GUI thread (by reading). Our core would
+throw <code>NotOnGuiThreadException</code> there.</p>
+<h3 id="27-hyperchad-fltk-renderer"><a class="anchor" href="#27-hyperchad-fltk-renderer">2.7 hyperchad FLTK renderer</a></h3>
+<p>Base: <code>https://github.com/MoosicBox/MoosicBox/blob/457b067a17fdbd62ceb57097354be0794d504aee/packages/hyperchad/renderer/fltk/src/</code></p>
+<p>An HTML-like container tree, laid out by its own calculator, rendered to FLTK by removing the old
+root and building a new one (<a href="https://github.com/MoosicBox/MoosicBox/blob/457b067a17fdbd62ceb57097354be0794d504aee/packages/hyperchad/renderer/fltk/src/lib.rs#L474-L554">lib.rs#L474-L554</a>).
+<code>render</code> calls that through <code>spawn_blocking</code>, a worker thread
+(<a href="https://github.com/MoosicBox/MoosicBox/blob/457b067a17fdbd62ceb57097354be0794d504aee/packages/hyperchad/renderer/fltk/src/lib.rs#L1614-L1632">#L1614-L1632</a>),
+and the old root is removed but, in the code shown, not deleted. User actions go out as
+<code>(String, Option&lt;Value&gt;)</code> on a channel (<a href="https://github.com/MoosicBox/MoosicBox/blob/457b067a17fdbd62ceb57097354be0794d504aee/packages/hyperchad/renderer/fltk/src/lib.rs#L198">#L198</a>).
+Its unit tests cover only the sizing arithmetic
+(<a href="https://github.com/MoosicBox/MoosicBox/blob/457b067a17fdbd62ceb57097354be0794d504aee/packages/hyperchad/renderer/fltk/src/lib.rs#L1937-L2310">#L1937-L2310</a>).
+Useful as a counter-example: full rebuilds off the GUI thread.</p>
+<h3 id="28-common-lisp-lightfast-fltk-experiments-commonfl"><a class="anchor" href="#28-common-lisp-lightfast-fltk-experiments-commonfl">2.8 Common Lisp: Lightfast, fltk-experiments, commonfl</a></h3>
+<p>Lightfast base: <code>https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/</code>
+(<a href="other-bindings.html">other-bindings.md</a> covers its memory, threading and macOS notes; here only the event model.)</p>
+<ul>
+<li><strong>One permanent C++ handler, a table of Lisp callbacks.</strong> Widgets are C++ subclasses whose
+<code>handle</code> always asks <code>dispatch_input_callback(widget, event)</code>, which looks up
+<code>entry-&gt;callbacks[event]</code> and calls it if present
+(<a href="https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/native/cl_fltk_bridge_events.cpp#L158-L182">native/cl_fltk_bridge_events.cpp#L158-L182</a>,
+<a href="https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/native/cl_fltk_bridge_text.cpp#L137-L160">native/cl_fltk_bridge_text.cpp#L137-L160</a>).
+Subscribing is a table insert; there is no hook to install or remove. Registering another
+callback for the same widget and event replaces the first
+(<a href="https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/README.md#L143-L144">README.md#L143-L144</a>,
+<a href="https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/src/runtime.lisp#L204-L217">src/runtime.lisp#L204-L217</a>).</li>
+<li><strong>Claiming is a flag set during the callback.</strong> <code>consume-event</code> sets <code>g_event_consumed</code>, and the
+handler returns 1 if it was set (<a href="https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/native/cl_fltk_bridge_events.cpp#L244-L251">cl_fltk_bridge_events.cpp#L244-L251</a>,
+<a href="https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/src/runtime.lisp#L59-L67">src/runtime.lisp#L59-L67</a>).
+The decision is made synchronously, as our <code>subscribeHandledEvents</code> claim predicate is.</li>
+<li><strong>Cleanup by tree walk.</strong> Destroying a widget walks its subtree and drops ids, callbacks and
+menu callbacks (<a href="https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/native/cl_fltk_bridge_state.cpp#L70-L99">native/cl_fltk_bridge_state.cpp#L70-L99</a>).</li>
+<li><strong>Pure layout.</strong> &quot;Layout calculation is pure. Applying it to FLTK widgets is a separate
+operation&quot; (<a href="https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/README.md#L158-L193">README.md#L158-L193</a>),
+which is what lets its <code>check-headless</code> target test layout without a display
+(<a href="https://github.com/lambda-symbolics/lightfast/blob/38df29651a63cf20a6e2f8bd8b3b24ecd1a6423b/README.md#L14">README.md#L14</a>).</li>
+</ul>
+<p>fltk-experiments (<code>https://github.com/luciusmagn/fltk-experiments/blob/db0691fe8e62eb060801562a82d0dcd8620ebf25/</code>)
+holds the same bridge plus written design advice
+(<a href="https://github.com/luciusmagn/fltk-experiments/blob/db0691fe8e62eb060801562a82d0dcd8620ebf25/docs/fltk-notes.org#L107-L200">docs/fltk-notes.org#L107-L200</a>,
+<a href="https://github.com/luciusmagn/fltk-experiments/blob/db0691fe8e62eb060801562a82d0dcd8620ebf25/docs/gui-guide.org#L55-L95">docs/gui-guide.org#L55-L95</a>):</p>
+<ul>
+<li>callbacks caused by the program&#x27;s own <code>resize-widget</code> are suppressed, so a layout pass doesn&#x27;t
+call back into Lisp for every panel;</li>
+<li>resize work is coalesced onto a timer, one layout pass per frame;</li>
+<li>stale background results are rejected with <strong>generation tokens</strong>;</li>
+<li>&quot;Controls read from the model in one synchronization pass and callbacks write through public
+model operations&quot;: MVU in all but name.</li>
+</ul>
+<p>commonfl (<code>https://github.com/sanel/commonfl/blob/3669a8fb96a6c7e62959b5c1a10dfaab0dd87d26/</code>):
+its sample defines a CFFI callback with <code>cffi:defcallback cb</code> <em>inside</em> the function that
+registers a widget&#x27;s handler (<a href="https://github.com/sanel/commonfl/blob/3669a8fb96a6c7e62959b5c1a10dfaab0dd87d26/test/sample.lisp#L10-L13">test/sample.lisp#L10-L13</a>).
+<code>defcallback</code> defines one global named callback, so by reading, every widget registered this way
+shares it, and which Lisp closure runs depends on the CFFI implementation. A reminder of why
+cfltk&#x27;s <code>(callback, user data)</code> pairs, and our registry, exist.</p>
+<h3 id="29-haskell-fltkhs"><a class="anchor" href="#29-haskell-fltkhs">2.9 Haskell: fltkhs</a></h3>
+<p>Base: <code>https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/</code></p>
+<ul>
+<li><code>handle</code> overrides are part of <code>CustomWidgetFuncs</code>, passed when the widget is <strong>created</strong>, so
+they can&#x27;t be added or removed later. The handler&#x27;s result is typed:
+<code>Ref a -&gt; Event -&gt; IO (Either UnknownEvent ())</code>, <code>Right ()</code> meaning &quot;handled&quot;
+(<a href="https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/src/Graphics/UI/FLTK/LowLevel/Base/Widget.chs#L118-L142">src/Graphics/UI/FLTK/LowLevel/Base/Widget.chs#L118-L142</a>).</li>
+<li><code>setCallback</code> frees the previous <code>FunPtr</code> it replaces
+(<a href="https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/src/Graphics/UI/FLTK/LowLevel/Base/Widget.chs#L528-L535">#L528-L535</a>).</li>
+<li>No reactive layer.</li>
+</ul>
+<h2 id="3-functional-ui-libraries-elsewhere"><a class="anchor" href="#3-functional-ui-libraries-elsewhere">3. Functional UI libraries elsewhere</a></h2>
+<p>These were read for one question: what carries over to a retained-mode C++ toolkit whose widgets
+are mutable and owned by C++, with one callback and one <code>handle</code> hook per widget?</p>
+<h3 id="31-calico-cats-effect--fs2-scalajs"><a class="anchor" href="#31-calico-cats-effect--fs2-scalajs">3.1 Calico (cats-effect + fs2, Scala.js)</a></h3>
+<p>Base: <code>https://github.com/armanbilge/calico/blob/fc14a2c9d741a7aebe090ef6be761addf366d845/</code></p>
+<ul>
+<li><strong>Lifetime is <code>Resource</code>.</strong> <code>HtmlTag.apply</code> creates the element and <code>flatTap</code>s its modifiers,
+each <code>Modifier.modify(a, e): Resource[F, Unit]</code>
+(<a href="https://github.com/armanbilge/calico/blob/fc14a2c9d741a7aebe090ef6be761addf366d845/calico/src/main/scala/calico/html/HtmlTag.scala#L31-L37">calico/src/main/scala/calico/html/HtmlTag.scala#L31-L37</a>,
+<a href="https://github.com/armanbilge/calico/blob/fc14a2c9d741a7aebe090ef6be761addf366d845/calico/src/main/scala/calico/html/Modifier.scala#L32-L35">Modifier.scala#L32-L35</a>).
+Same model as our <code>group.child(create)</code>.</li>
+<li><strong>Signals are bound to properties</strong> by a background fiber that consumes
+<code>signal.getAndDiscreteUpdates</code> and writes each value
+(<a href="https://github.com/armanbilge/calico/blob/fc14a2c9d741a7aebe090ef6be761addf366d845/calico/src/main/scala/calico/html/Modifier.scala#L70-L86">Modifier.scala#L70-L86</a>).
+No diff. <code>discrete</code> skips intermediate values when the writer lags.</li>
+<li><strong>Events:</strong> each <code>onX --&gt; pipe</code> starts its own listener as a <code>.background</code> resource; release
+cancels it (<a href="https://github.com/armanbilge/calico/blob/fc14a2c9d741a7aebe090ef6be761addf366d845/calico/src/main/scala/calico/html/Prop.scala#L189-L194">Prop.scala#L189-L194</a>).
+The DOM allows many listeners per element, so no sharing or counting is needed. FLTK has one
+hook per widget, so we can&#x27;t copy this part as is.</li>
+<li><strong>Keyed children.</strong> <code>KeyedChildren</code> keeps <code>Map[K, (node, finalizer)]</code>, reuses nodes for kept
+keys, allocates new keys, re-inserts in key order before a sentinel, and finalizes the dropped
+ones (<a href="https://github.com/armanbilge/calico/blob/fc14a2c9d741a7aebe090ef6be761addf366d845/calico/src/main/scala/calico/html/Children.scala#L119-L182">Children.scala#L119-L182</a>).
+Unkeyed <code>children &lt;--</code> swaps the whole list each time
+(<a href="https://github.com/armanbilge/calico/blob/fc14a2c9d741a7aebe090ef6be761addf366d845/calico/src/main/scala/calico/html/Children.scala#L57-L107">#L57-L107</a>).</li>
+<li><strong>Glitches:</strong> its JS runtime never auto-cedes, &quot;to prevent glitchy rendering&quot;
+(<a href="https://github.com/armanbilge/calico/blob/fc14a2c9d741a7aebe090ef6be761addf366d845/calico/src/main/scala/calico/unsafe/runtime.scala#L22-L30">calico/src/main/scala/calico/unsafe/runtime.scala#L22-L30</a>).</li>
+<li><strong>Testing:</strong> Signal laws under <code>TestControl</code>
+(<a href="https://github.com/armanbilge/calico/blob/fc14a2c9d741a7aebe090ef6be761addf366d845/frp/src/test/scala/calico/frp/SignalSuite.scala#L37-L76">frp/src/test/scala/calico/frp/SignalSuite.scala#L37-L76</a>);
+no DOM tests.</li>
+</ul>
+<h3 id="32-tyrian-elm-on-cats-effect"><a class="anchor" href="#32-tyrian-elm-on-cats-effect">3.2 Tyrian (Elm on cats-effect)</a></h3>
+<p>Base: <code>https://github.com/PurpleKingdomGames/tyrian/blob/10da68e3119230d01821b720c5a9fe4d841bfdf4/</code></p>
+<ul>
+<li><code>update: Model =&gt; Msg =&gt; (Model, Cmd)</code>, <code>view: Model =&gt; Html</code>, messages in <code>Queue.unbounded</code>,
+model in a <code>Ref</code> (<a href="https://github.com/PurpleKingdomGames/tyrian/blob/10da68e3119230d01821b720c5a9fe4d841bfdf4/tyrian/src-js/tyrian/runtime/TyrianRuntime.scala#L20-L69">tyrian/src-js/tyrian/runtime/TyrianRuntime.scala#L20-L69</a>).
+Rendering reads the latest model on <code>requestAnimationFrame</code>: several messages, one render
+(<a href="https://github.com/PurpleKingdomGames/tyrian/blob/10da68e3119230d01821b720c5a9fe4d841bfdf4/tyrian/src-js/tyrian/runtime/Renderer.scala#L25-L90">Renderer.scala#L25-L90</a>).</li>
+<li><strong>Subscriptions are a function of the model, diffed by id.</strong> After each update,
+<code>subscriptions(model)</code> is compared with the running set; new ids are started as resources and
+gone ids cancelled (<a href="https://github.com/PurpleKingdomGames/tyrian/blob/10da68e3119230d01821b720c5a9fe4d841bfdf4/tyrian/src-js/tyrian/runtime/TyrianRuntime.scala#L80-L100">TyrianRuntime.scala#L80-L100</a>,
+<a href="https://github.com/PurpleKingdomGames/tyrian/blob/10da68e3119230d01821b720c5a9fe4d841bfdf4/tyrian/src-js/tyrian/runtime/SubHelper.scala#L35-L63">SubHelper.scala#L35-L63</a>).
+<code>Sub.fromEvent</code> adds the DOM listener on acquire and removes it on release
+(<a href="https://github.com/PurpleKingdomGames/tyrian/blob/10da68e3119230d01821b720c5a9fe4d841bfdf4/tyrian/src-js/tyrian/Sub.scala#L209-L220">tyrian/src-js/tyrian/Sub.scala#L209-L220</a>).</li>
+<li><code>Cmd</code> tasks run as fibers and their result is offered to the queue
+(<a href="https://github.com/PurpleKingdomGames/tyrian/blob/10da68e3119230d01821b720c5a9fe4d841bfdf4/tyrian/src-js/tyrian/runtime/TyrianRuntime.scala#L75-L78">TyrianRuntime.scala#L75-L78</a>).</li>
+<li><strong>Testing:</strong> pure <code>update</code>, plus law tests for <code>Cmd</code> and <code>Sub</code>
+(<a href="https://github.com/PurpleKingdomGames/tyrian/blob/10da68e3119230d01821b720c5a9fe4d841bfdf4/tyrian/test/src-js/tyrian/SubTests.scala#L12-L58">tyrian/test/src-js/tyrian/SubTests.scala#L12-L58</a>).</li>
+</ul>
+<h3 id="33-airstream-laminar"><a class="anchor" href="#33-airstream-laminar">3.3 Airstream (Laminar)</a></h3>
+<p>Base: <code>https://github.com/raquo/Airstream/blob/a298d66f1a174c41089882847d5b58aa1e225279/src/main/scala/com/raquo/airstream/</code></p>
+<ul>
+<li><strong>Reference-counted sources.</strong> An observable&#x27;s <code>onStart</code> runs when its observer count goes
+0 → 1 and <code>onStop</code> when it goes 1 → 0
+(<a href="https://github.com/raquo/Airstream/blob/a298d66f1a174c41089882847d5b58aa1e225279/src/main/scala/com/raquo/airstream/core/WritableObservable.scala#L58-L133">core/WritableObservable.scala#L58-L133</a>).
+<code>DomEventStream</code> adds its one listener in <code>onStart</code> and removes the same function in <code>onStop</code>
+(<a href="https://github.com/raquo/Airstream/blob/a298d66f1a174c41089882847d5b58aa1e225279/src/main/scala/com/raquo/airstream/web/DomEventStream.scala#L24-L41">web/DomEventStream.scala#L24-L41</a>).
+<strong>This is exactly the mechanism our HANDOFF item 2 asks for</strong>: one native hook shared by many
+subscribers, removed when the last one leaves.</li>
+<li><strong>Owners.</strong> Subscriptions belong to an <code>Owner</code> that kills them together; <code>DynamicOwner</code>
+activates and deactivates them on mount and unmount
+(<a href="https://github.com/raquo/Airstream/blob/a298d66f1a174c41089882847d5b58aa1e225279/src/main/scala/com/raquo/airstream/ownership/Owner.scala#L21-L68">ownership/Owner.scala#L21-L68</a>,
+<a href="https://github.com/raquo/Airstream/blob/a298d66f1a174c41089882847d5b58aa1e225279/src/main/scala/com/raquo/airstream/ownership/DynamicOwner.scala#L19-L120">ownership/DynamicOwner.scala#L19-L120</a>).
+In cats-effect, <code>Resource</code> scopes play this role.</li>
+<li><strong>No glitches by construction:</strong> each transaction fires observables in topological order
+(<a href="https://github.com/raquo/Airstream/blob/a298d66f1a174c41089882847d5b58aa1e225279/src/main/scala/com/raquo/airstream/core/Transaction.scala#L26-L90">core/Transaction.scala#L26-L90</a>),
+and is synchronous. No back-pressure at all.</li>
+</ul>
+<h3 id="34-outwatch"><a class="anchor" href="#34-outwatch">3.4 Outwatch</a></h3>
+<p>Base: <code>https://github.com/outwatch/outwatch/blob/2c80d4cea162c877b9b266e61d57097579788e28/</code></p>
+<p>Subscriptions start on insert and stop on unmount hooks
+(<a href="https://github.com/outwatch/outwatch/blob/2c80d4cea162c877b9b266e61d57097579788e28/outwatch/src/main/scala/outwatch/interpreter/SnabbdomOps.scala#L163-L194">outwatch/src/main/scala/outwatch/interpreter/SnabbdomOps.scala#L163-L194</a>).
+Each emission schedules a patch on the microtask queue and cancels a pending one, so bursts
+collapse into one patch (<a href="https://github.com/outwatch/outwatch/blob/2c80d4cea162c877b9b266e61d57097579788e28/outwatch/src/main/scala/outwatch/interpreter/SnabbdomOps.scala#L129-L161">#L129-L161</a>).</p>
+<h3 id="35-iced"><a class="anchor" href="#35-iced">3.5 iced</a></h3>
+<p>Base: <code>https://github.com/iced-rs/iced/blob/1778a675d3183f40c2e7cc2ab3234fe03cdba734/</code></p>
+<ul>
+<li>A subscription recipe&#x27;s identity is a hash of its type and data
+(<a href="https://github.com/iced-rs/iced/blob/1778a675d3183f40c2e7cc2ab3234fe03cdba734/futures/src/subscription.rs#L490-L506">futures/src/subscription.rs#L490-L506</a>);
+the tracker starts new ids and drops gone ones, which cancels their streams
+(<a href="https://github.com/iced-rs/iced/blob/1778a675d3183f40c2e7cc2ab3234fe03cdba734/futures/src/subscription/tracker.rs#L55-L123">futures/src/subscription/tracker.rs#L55-L123</a>).
+flemish copied this design (§2.1) but lost the cancellation.</li>
+<li><strong>iced drops events under load.</strong> Runtime events reach each subscription through a channel of
+capacity 100 with <code>try_send</code>; when it is full the event is dropped with a log warning
+(<a href="https://github.com/iced-rs/iced/blob/1778a675d3183f40c2e7cc2ab3234fe03cdba734/futures/src/subscription/tracker.rs#L86">tracker.rs#L86</a>,
+<a href="https://github.com/iced-rs/iced/blob/1778a675d3183f40c2e7cc2ab3234fe03cdba734/futures/src/subscription/tracker.rs#L135-L144">#L135-L144</a>).</li>
+</ul>
+<h3 id="36-relm4-elm-over-gtk-the-closest-analogue"><a class="anchor" href="#36-relm4-elm-over-gtk-the-closest-analogue">3.6 Relm4 (Elm over GTK, the closest analogue)</a></h3>
+<p>Base: <code>https://github.com/Relm4/Relm4/blob/8ce783911554d96a5815f306dd892b07fdd85808/</code></p>
+<ul>
+<li>Mutable model plus a struct of widgets; <code>update_with_view</code> runs <code>update</code> then <code>update_view</code>,
+which calls setters; no diff (<a href="https://github.com/Relm4/Relm4/blob/8ce783911554d96a5815f306dd892b07fdd85808/relm4/src/component/sync/traits.rs#L80-L117">relm4/src/component/sync/traits.rs#L80-L117</a>).
+<code>#[watch]</code> setters re-run after every update; one built-in setter had to be made idempotent
+because of that (<a href="https://github.com/Relm4/Relm4/blob/8ce783911554d96a5815f306dd892b07fdd85808/relm4/src/extensions/widget_ext.rs#L93-L119">relm4/src/extensions/widget_ext.rs#L93-L119</a>).
+(The <code>view!</code> macro and <code>#[track]</code> live in <code>relm4-macros</code>, not read.)</li>
+<li>Factory lists keep per-item &quot;changed&quot; flags and uid-keyed state, update only changed items and
+move only reordered ones (<a href="https://github.com/Relm4/Relm4/blob/8ce783911554d96a5815f306dd892b07fdd85808/relm4/src/factory/sync/collections/vec_deque.rs#L570-L662">relm4/src/factory/sync/collections/vec_deque.rs#L570-L662</a>).</li>
+<li>Component loops are futures on GLib&#x27;s main context; commands run on a tokio runtime; dropping a
+<code>Controller</code> sends a shutdown that runs <code>shutdown(widgets, output)</code> and drops the model and
+widgets (<a href="https://github.com/Relm4/Relm4/blob/8ce783911554d96a5815f306dd892b07fdd85808/relm4/src/runtime_util.rs#L28-L105">relm4/src/runtime_util.rs#L28-L105</a>).
+Channels are unbounded (<a href="https://github.com/Relm4/Relm4/blob/8ce783911554d96a5815f306dd892b07fdd85808/relm4/src/channel/mod.rs#L14-L20">relm4/src/channel/mod.rs#L14-L20</a>).</li>
+</ul>
+<h3 id="37-from-documentation-only"><a class="anchor" href="#37-from-documentation-only">3.7 From documentation only</a></h3>
+<ul>
+<li><strong>Elm</strong>: <code>subscriptions</code> is a function of the model returning <code>Sub Msg</code>
+(<a href="https://guide.elm-lang.org/effects/time.html">guide: Time</a>). Tyrian and iced implement the
+&quot;start new, stop gone&quot; runtime behind it.</li>
+<li><strong>re-frame</strong>: subscriptions form a signal graph; a node whose output equals its previous one
+doesn&#x27;t re-run its dependants, and a sub-graph no view uses is destroyed
+(<a href="https://day8.github.io/re-frame/subscriptions/">Subscriptions</a>). Again: reference counting.</li>
+<li><strong>Fabulous</strong> &quot;reconciles successive widget descriptions with the native UI&quot;
+(<a href="https://github.com/fabulous-dev/Fabulous">README</a>). (Its documentation domain currently
+redirects to an unrelated site; not followed.)</li>
+</ul>
+<h2 id="4-fltk-effect-compared-point-by-point"><a class="anchor" href="#4-fltk-effect-compared-point-by-point">4. fltk-effect compared, point by point</a></h2>
+<h3 id="41-summary"><a class="anchor" href="#41-summary">4.1 Summary</a></h3>
+<div class="table-wrap"><table>
+<thead><tr><th>Point</th><th>fltk-effect today</th><th>Others</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Widget lifetime</td><td><code>Resource</code> per widget, children released before parents (<code>modules/<wbr>fltk-<wbr>effect/<wbr>.<wbr>.<wbr>.<wbr>/<wbr>Widget.<wbr>scala:143-<wbr>162</code>, <code>Gui.scala:61-68</code>); streams end on delete (<code>Widget.scala:35</code>)</td><td>Calico: same model. flemish, reactif, hyperchad: rebuild or diff, with the gaps listed in §2. HeroUI: view built once</td><td><strong>Stronger</strong> than every FLTK layer; equal to Calico</td></tr>
+<tr><td>Threading</td><td>Program on cats-effect threads, every GUI touch through <code>gui.exec</code> (<code>Gui.scala:33-38</code>); quits and dead loops handled (<code>Gui.scala:128-145</code>)</td><td>FLTK layers run update and view <strong>on the GUI thread, synchronously</strong>; hyperchad and fltk-decl touch FLTK from other threads</td><td>Stronger on safety, <strong>weaker on latency</strong>: our view is one async hop behind (<code>docs/<wbr>FP-<wbr>VS-<wbr>CORE.<wbr>md:67-<wbr>71, 85-87, 154-156</code>). No FLTK MVU has that race</td></tr>
+<tr><td>Events in</td><td>One <code>Hub</code> per widget and source, any number of subscribers, each with its own unbounded queue, snapshot taken in the callback (<code>Hub.scala:10-26</code>)</td><td>Polling flags (fltk-evented, flemish events): lossy. Lightfast: table lookup. Airstream: refcounted source</td><td><strong>Stronger</strong> than every FLTK layer (lossless, ordered, snapshot at the right moment)</td></tr>
+<tr><td>Unsubscribe</td><td>Stream ends on release, but the <code>handle</code> hook stays installed for good (<code>Widget.scala:119-130</code>)</td><td>Airstream, Tyrian, iced, re-frame: native listener removed when the last user leaves</td><td><strong>Weaker</strong>: HANDOFF item 2 (§4.2)</td></tr>
+<tr><td>State + view</td><td>Not in the library. <code>harness.Mvu</code>/<code>Loop</code> in examples (<code>examples/<wbr>fp/<wbr>.<wbr>.<wbr>.<wbr>/<wbr>harness/<wbr>Mvu.<wbr>scala:28-<wbr>37</code>, <code>Loop.scala:28-34</code>), used by 34 and 14 of 146 fp example files; 44 use <code>harness.Logic</code></td><td>Every FP layer found ships its loop in the library</td><td><strong>Weaker</strong>: the pattern is proven but not offered (§4.3)</td></tr>
+<tr><td>View writes</td><td>Hand-written <code>if prev.forall(_.x != m.x)</code> (10 occurrences in fp examples; e.g. <code>examples/<wbr>fp/<wbr>.<wbr>.<wbr>.<wbr>/<wbr>go/<wbr>Crud.<wbr>scala:89-<wbr>101</code>); <code>Demo</code> issues four separate <code>exec</code>s per view (<code>examples/<wbr>demo/<wbr>.<wbr>.<wbr>.<wbr>/<wbr>Demo.<wbr>scala:55-<wbr>62</code>)</td><td>HeroUI: per-binding memo, compare with the widget for inputs. Relm4: setters every time. flemish: writes inputs back</td><td>Ours is correct where written, but by hand. No helper (§4.3)</td></tr>
+<tr><td>Dynamic children</td><td>By hand in <code>exec</code> (clear and refill)</td><td>Calico and Relm4: keyed. HeroUI, flemish, reactif: rebuild or positional</td><td>Same as FLTK layers, <strong>weaker</strong> than Calico and Relm4</td></tr>
+<tr><td>Back-pressure</td><td>Never drops; unbounded per-subscriber queues; <code>Mvu</code> draws every message (<code>Mvu.scala:14-16</code>); the demo conflates with <code>discrete</code> (<code>Demo.scala:101-103</code>)</td><td>HeroUI, Tyrian, Outwatch: all messages, one view per batch. iced: drops when full</td><td>Lossless is right for messages. <strong>Missing: conflated drawing and bounded buffers for high-rate events</strong> (§4.4)</td></tr>
+<tr><td>Testing</td><td>Pure <code>update</code>; <code>mvu.after(action)</code> waits until the message is drawn (<code>Loop.scala:20-26</code>); offscreen pixels (<code>harness/Kit.scala:34-48</code>); fp vs core screenshots byte-identical</td><td>Tyrian/Calico: law tests. Lightfast: headless layout tests. FLTK MVU layers: none</td><td><strong>Stronger</strong> than every FLTK layer; helpers live in the examples, not the library (§4.5)</td></tr>
+</tbody></table></div>
+<h3 id="42-a-the-hook-problem-and-how-others-subscribe-and-unsubscribe"><a class="anchor" href="#42-a-the-hook-problem-and-how-others-subscribe-and-unsubscribe">4.2 (a) The hook problem, and how others subscribe and unsubscribe</a></h3>
+<p>What we do. <code>events</code>, <code>subscribeEvents</code> and <code>subscribeEventsWith</code> call <code>installHandle()</code>
+(<code>modules/fltk-effect/src/main/scala/fltk/effect/Widget.scala:101-113</code>). It sets <code>handleSet</code>,
+switches cfltk to &quot;our hook first&quot; with <code>superHandleFirst(false)</code> and installs a hook that
+publishes while <code>eventHub.hasSubscribers</code> (<code>Widget.scala:119-130</code>). Nothing ever undoes that:
+<code>Hub</code>&#x27;s release only removes the subscriber (<code>Hub.scala:67-71</code>), and nothing tells the widget the
+hub is empty. <code>subscribeHandledEvents</code> then refuses the widget for good (<code>Claim.scala:46-48</code>).</p>
+<p>Why FLTK makes this harder than the DOM. A widget has exactly one <code>handle</code> hook, and cfltk runs it
+either before FLTK&#x27;s own handling or after it (<code>cfltk/include/cfltk/cfl_widget.hpp:70-89</code>; the
+default is &quot;FLTK first&quot;, <code>cfl_widget.hpp:28</code>). Observers need &quot;ours first&quot;, so they snapshot event
+state before a nested loop (a popup) changes it (<code>docs/FP-VS-CORE.md</code>, table row 1). Claimers need
+&quot;FLTK first, then OR the results&quot;, because returning 1 from a first-running hook skips FLTK&#x27;s own
+handling. One hook can&#x27;t serve both orders at once.</p>
+<p>How others do it:</p>
+<ul>
+<li><strong>Airstream</strong> (3.3) and <strong>re-frame</strong> (3.7): share one native listener; start on 0 → 1, stop on 1 → 0.</li>
+<li><strong>Tyrian</strong> and <strong>iced</strong> (3.2, 3.5): subscriptions identified by id; the runtime starts new ids
+and releases gone ones.</li>
+<li><strong>Calico</strong> (3.1): one native listener per subscriber, released with its resource. Possible only
+because the DOM allows many listeners.</li>
+<li><strong>Lightfast</strong> (2.8): the hook is permanent C++ code; subscribing edits a table keyed by event
+type; claiming is a flag set during the callback.</li>
+<li><strong>fltk-evented</strong> (2.5): one permanent hook with a per-event table: claimed events return true,
+others are observed. But observing stops once anything is claimed.</li>
+<li><strong>fltk-observe</strong>, <strong>flemish</strong>, <strong>fltkhs</strong>: hooks set once and never removed (fltkhs can&#x27;t even
+add one after construction).</li>
+</ul>
+<p>Conclusion: <strong>Airstream&#x27;s reference counting is the right model for us</strong>, because FLTK forces
+sharing one hook. The fix is small (proposal 1). A Lightfast-style single router that also lets
+observers and a claimer coexist is possible later, but with &quot;FLTK first&quot; order the observers would
+snapshot after FLTK&#x27;s handling, which is the bug fixed earlier. Not worth it until a program needs
+both on one widget.</p>
+<h3 id="43-b-should-mvu-or-calico-style-signal-binding-be-in-the-library"><a class="anchor" href="#43-b-should-mvu-or-calico-style-signal-binding-be-in-the-library">4.3 (b) Should MVU, or Calico-style signal binding, be in the library?</a></h3>
+<p><strong>MVU: yes.</strong> The reason it was kept out, &quot;it isn&#x27;t GUI-specific&quot;
+(<code>docs/FP-VS-CORE.md:195</code>, <code>docs/manual/concepts-fp-rules.md:178-184</code>), no longer holds:</p>
+<ul>
+<li>Its semantics are GUI-specific: <code>view(previous, next)</code> exists because a view over stateful
+widgets must not write back what the user types (<code>Mvu.scala:10-12</code>), and &quot;each message drawn
+before the next&quot; exists so tests can wait for a message to be on screen (<code>Mvu.scala:14-16</code>).</li>
+<li>48 of 146 fp example files use <code>Mvu</code> or <code>Loop</code>. Every FP layer over FLTK found (flemish,
+HeroUI, reactif) and every Elm-like library (Tyrian, iced, Relm4) ships its loop.</li>
+</ul>
+<p><strong>Signal binding: yes, but small.</strong> Calico&#x27;s lifetime model is already ours (<code>child</code> is a
+<code>Resource</code>). What we lack is the <em>write</em> side: a helper that turns a model or <code>Signal</code> into
+property writes with HeroUI&#x27;s two rules:</p>
+<ol>
+<li>write a property only when the selected value changed (memo per binding);</li>
+<li>for stateful widgets (inputs, sliders, browsers&#x27; selection), compare with the widget&#x27;s
+current value on the GUI thread, never with the previous model. <code>Fl_Input_::value()</code> clears
+undo even when the text is the same (<code>fltk/src/Fl_Input_.cxx:1379-1393</code>); flemish loses undo
+because it compares virtual values (§2.1).</li>
+</ol>
+<p>And one rule of our own, from Calico&#x27;s &quot;never auto-cede to avoid glitchy rendering&quot;: <strong>one view,
+one <code>gui.exec</code></strong>. The demo&#x27;s view is four <code>IO</code>s, each its own hop to the GUI thread
+(<code>examples/demo/src/main/scala/Demo.scala:55-62</code>); FLTK may draw between them and show a
+half-applied model. <code>go/Crud.scala:89</code> does it right with one <code>exec</code>.</p>
+<p>A full Calico-style DSL (the whole widget tree as signals) is <strong>not</strong> recommended. FLTK layouts are
+coordinates and <code>Flex</code> calls made in a group, and core code inside <code>exec</code> already builds them
+better (<code>docs/FP-VS-CORE.md</code>, CRUD notes). Keyed dynamic children are the one structural piece
+worth having (proposal 6).</p>
+<p><strong>The async hop.</strong> Every FLTK MVU layer runs <code>update</code> and the view synchronously on the GUI
+thread (flemish, HeroUI, reactif). That is why none of them has the races documented in
+<code>docs/FP-VS-CORE.md:67-71</code> and <code>:85-87</code>. A pure <code>update</code> and a core-code view could run inside
+the callback, on the GUI thread, with effects sent to fibers afterwards. That keeps the fp
+benefits (pure, testable update; effects as <code>IO</code>) and removes the hop (proposal 4).</p>
+<h3 id="44-c-back-pressure-and-dropped-events"><a class="anchor" href="#44-c-back-pressure-and-dropped-events">4.4 (c) Back-pressure and dropped events</a></h3>
+<ul>
+<li><strong>Ours drops nothing.</strong> Each subscriber has its own unbounded queue, filled with a non-blocking
+<code>unsafeOffer</code> (<code>Hub.scala:14-23, 29-33</code>); <code>Emitter</code> likewise (<code>Emitter.scala:8-22</code>). Waking the
+GUI thread is coalesced (<code>modules/fltk-core/src/main/scala/fltk/App.scala:31, 134, 162</code>, the
+Lightfast pattern). This is right for clicks, edits and menu picks, and better than flemish&#x27;s
+8 ms polling, fltk-evented&#x27;s single flags, and iced&#x27;s capacity-100 <code>try_send</code>.</li>
+<li><strong>The risk is memory, not loss.</strong> A stalled consumer of <code>Move</code>/<code>Drag</code> events or a fast timer
+grows its queue without bound. Nobody else bounds this either (Tyrian, Relm4 and HeroUI are
+unbounded too); iced bounds by dropping.</li>
+<li><strong>Drawing should conflate.</strong> <code>Mvu</code> draws after every message (<code>Mvu.scala:32-36</code>). Under a burst
+it falls behind the user by the whole queue. HeroUI handles all queued messages and then runs
+the bindings once (§2.2); Tyrian renders once per animation frame (§3.2); Outwatch cancels a
+pending patch (§3.4). The demo already does this with <code>discrete</code> (<code>Demo.scala:101-103</code>). fs2
+gives the batch for free: one <code>update</code> per element of a chunk, one view per chunk.</li>
+</ul>
+<h3 id="45-d-testing-uis-functionally"><a class="anchor" href="#45-d-testing-uis-functionally">4.5 (d) Testing UIs functionally</a></h3>
+<ul>
+<li><strong>What we have that others don&#x27;t:</strong> <code>mvu.after(action)</code> (wait until that message is drawn,
+<code>Loop.scala:20-26</code>); <code>Check.eventually</code> (<code>examples/fp/.../harness/FpExample.scala:50-56</code>);
+offscreen pixel checks (<code>harness/Kit.scala:34-48</code>); the fp-vs-core byte-identical screenshot
+comparison; regression tests for the layer (<code>examples/fp/src/main/scala/regress/</code>). None of the
+FLTK MVU layers has any test of its loop.</li>
+<li><strong>What others have that we don&#x27;t:</strong> law tests for the composition types (Calico&#x27;s Signal suite,
+Tyrian&#x27;s <code>Cmd</code>/<code>Sub</code> suites under <code>TestControl</code>); Lightfast&#x27;s headless layout tests, possible
+because its layout is a pure function; Airstream&#x27;s deterministic glitch specs.</li>
+<li><strong>Gaps:</strong> the helpers live in <code>examples/fp/.../harness</code>, not in a test kit users can depend on;
+<code>Mvu</code> and <code>Loop</code> themselves have no direct tests (they are tested through 48 examples).</li>
+</ul>
+<h2 id="5-proposals-ranked-by-value-and-effort"><a class="anchor" href="#5-proposals-ranked-by-value-and-effort">5. Proposals, ranked by value and effort</a></h2>
+<p>Each has a sketch (types only) and the test that would prove it. &quot;Small&quot; is under a day.</p>
+<h3 id="1-release-the-handle-hook-when-the-last-observer-leaves-handoff-item-2-high-value-small"><a class="anchor" href="#1-release-the-handle-hook-when-the-last-observer-leaves-handoff-item-2-high-value-small">1. Release the <code>handle</code> hook when the last observer leaves (HANDOFF item 2). High value, small.</a></h3>
+<pre><code class="language-scala"><span class="k">private</span>[effect] <span class="k">final</span> <span class="k">class</span> Hub[E](gui: Gui, onIdle: () =&gt; Unit = () =&gt; ()):
+  <span class="c">// release: gui.exec { subs -= s; s.end(); if subs.isEmpty &amp;&amp; !closed then onIdle() }</span>
+  <span class="k">def</span> subscribe[A](snapshot: E =&gt; A)(install: =&gt; Unit): Resource[IO, Stream[IO, A]]
+
+<span class="c">// Widget: eventHub = Hub[Event](gui, onIdle = () =&gt; uninstallHandle())</span>
+<span class="k">private</span> <span class="k">def</span> uninstallHandle(): Unit <span class="c">// if handleSet &amp;&amp; !w.isDeleted: clearHandle(); superHandleFirst(true); handleSet = false</span></code></pre>
+<p><code>superHandleFirst(true)</code> restores cfltk&#x27;s default (<code>cfl_widget.hpp:28</code>). <code>install</code> already runs on
+every subscribe and is idempotent (<code>Hub.scala:62</code>, <code>Widget.scala:122</code>), so 0 → 1 reinstalls.
+Tests (new <code>regress/effect_events_release</code>):</p>
+<ul>
+<li><code>subscribeEvents.use(_ =&gt; …)</code> then <code>subscribeClaimedEvents</code> succeeds (fails today with
+IllegalStateException);</li>
+<li>two observers, one leaves, events still arrive; both leave, a third subscribes, events arrive;</li>
+<li>after the last observer leaves, a <code>Push</code> sent with <code>handleEvent</code> returns the same result as on a
+widget that was never observed;</li>
+<li>release from inside a nested loop (a <code>gui.modal</code> dialog opened by an event handler) doesn&#x27;t
+crash.</li>
+</ul>
+<h3 id="2-put-loop-and-mvu-in-the-library-high-value-small"><a class="anchor" href="#2-put-loop-and-mvu-in-the-library-high-value-small">2. Put <code>Loop</code> and <code>Mvu</code> in the library. High value, small.</a></h3>
+<pre><code class="language-scala"><span class="k">package</span> fltk.effect.mvu
+<span class="k">final</span> <span class="k">class</span> Loop[S]:
+  <span class="k">def</span> state: IO[S]
+  <span class="k">def</span> failed: IO[Nothing]
+  <span class="k">def</span> after(action: IO[Unit]): IO[S]
+<span class="k">object</span> Loop:
+  <span class="k">def</span> apply[S, Msg](init: S, messages: Stream[IO, Msg])(step: (S, Msg) =&gt; IO[S]): Resource[IO, Loop[S]]
+<span class="k">object</span> Mvu:
+  <span class="k">def</span> apply[M, Msg](init: M, messages: Stream[IO, Msg])(update: (M, Msg) =&gt; M)(
+      view: (Option[M], M) =&gt; IO[Unit]): Resource[IO, Mvu[M]]</code></pre>
+<p>Same code as <code>examples/fp/.../harness/{Loop,Mvu}.scala</code>; the harness re-exports it. Tests: the
+48 examples compile against it unchanged; unit tests (no GUI) for ordering, &quot;one message, one
+view&quot;, and <code>after</code> failing when the loop fails.</p>
+<h3 id="3-view-helpers-memoised-writes-read-before-write-for-stateful-widgets-one-exec-per-view-high-value-small-to-medium"><a class="anchor" href="#3-view-helpers-memoised-writes-read-before-write-for-stateful-widgets-one-exec-per-view-high-value-small-to-medium">3. View helpers: memoised writes, read-before-write for stateful widgets, one <code>exec</code> per view. High value, small to medium.</a></h3>
+<pre><code class="language-scala"><span class="c">/** Writes to widgets, collected and applied in one gui.exec. */</span>
+<span class="k">final</span> <span class="k">class</span> Writes <span class="k">private</span> (<span class="c">/* GUI-thread actions */</span>)
+<span class="k">object</span> View:
+  <span class="c">/** `write` runs only if `select(next)` differs from `select(prev)` (always on the first view). */</span>
+  <span class="k">def</span> field[M, A](prev: Option[M], next: M)(select: M =&gt; A)(write: A =&gt; Unit): Writes
+  <span class="k">def</span> apply(gui: Gui)(writes: Writes*): IO[Unit]   <span class="c">// one gui.exec</span>
+
+<span class="k">extension</span> [I &lt;: fltk.InputExt](i: Widget[I])
+  <span class="c">/** Sets the text only if it differs from the widget&#x27;s own (keeps undo and the cursor). */</span>
+  <span class="k">def</span> syncValue(s: String): Writes
+<span class="k">extension</span> [W &lt;: fltk.Widget](w: Widget[W])
+  <span class="c">/** Calico-style: writes every distinct value of `s`; skips stale ones. */</span>
+  <span class="k">def</span> bind[A](s: fs2.concurrent.Signal[IO, A])(set: (W, A) =&gt; Unit): Resource[IO, Unit]</code></pre>
+<p>Tests:</p>
+<ul>
+<li>type into an input with <code>handleEvent</code>, run a view that &quot;writes back&quot; the same text, then undo
+still restores the previous text (it doesn&#x27;t after a plain <code>value = …</code>, <code>Fl_Input_.cxx:1380</code>);</li>
+<li>the cursor position is kept;</li>
+<li>a counter of writes shows unchanged fields aren&#x27;t written;</li>
+<li>the demo&#x27;s view as one <code>View(gui)(…)</code> makes one <code>exec</code> (count tasks run by <code>App.drain</code>).</li>
+</ul>
+<h3 id="4-a-gui-thread-mvu-update-and-view-inside-the-callback-effects-on-fibers-high-value-medium"><a class="anchor" href="#4-a-gui-thread-mvu-update-and-view-inside-the-callback-effects-on-fibers-high-value-medium">4. A GUI-thread MVU: update and view inside the callback, effects on fibers. High value, medium.</a></h3>
+<pre><code class="language-scala"><span class="k">object</span> Mvu:
+  <span class="c">/** `update` and `view` run on the GUI thread, in the callback that produced the message,
+    * before FLTK draws: no async hop. `Cmd`s run as fibers; their messages come back the same way. */</span>
+  <span class="k">def</span> sync[M, Msg](gui: Gui, init: M)(update: (M, Msg) =&gt; (M, Cmd[Msg]))(
+      view: (Option[M], M) =&gt; Unit): Resource[IO, SyncMvu[M, Msg]]
+<span class="k">final</span> <span class="k">class</span> SyncMvu[M, Msg]:
+  <span class="k">def</span> dispatch: Msg =&gt; Unit        <span class="c">// GUI thread, for core callbacks</span>
+  <span class="k">def</span> send(msg: Msg): IO[Unit]     <span class="c">// from fibers</span>
+  <span class="k">def</span> model: IO[M]
+<span class="k">opaque</span> <span class="k">type</span> Cmd[+Msg] <span class="c">// none, perform(IO[Msg]), batch</span></code></pre>
+<p>This is what flemish, HeroUI and reactif do, plus cats-effect for effects. Re-entrancy (a view that
+triggers a callback) needs a GUI-thread queue drained after the view, as HeroUI&#x27;s loop does.
+Tests: the flight booker &quot;Book is still active right after an invalid edit&quot; window
+(<code>docs/FP-VS-CORE.md:85-87</code>) disappears: after <code>doCallback()</code> returns, the button is already
+inactive, with no waiting; the temperature race (<code>:67-71</code>) can&#x27;t be produced by two
+back-to-back <code>handleEvent</code> calls.</p>
+<h3 id="5-conflated-drawing-for-mvu-medium-value-small"><a class="anchor" href="#5-conflated-drawing-for-mvu-medium-value-small">5. Conflated drawing for <code>Mvu</code>. Medium value, small.</a></h3>
+<pre><code class="language-scala"><span class="k">enum</span> Draw:
+  <span class="k">case</span> EveryMessage   <span class="c">// today: each message drawn before the next</span>
+  <span class="k">case</span> PerBatch       <span class="c">// update every queued message, then one view (HeroUI, Tyrian)</span>
+<span class="k">object</span> Mvu:
+  <span class="k">def</span> apply[M, Msg](init: M, messages: Stream[IO, Msg], draw: Draw = Draw.EveryMessage)(...)</code></pre>
+<p>With <code>PerBatch</code>, <code>after(action)</code> still works because the counter advances by the batch size.
+Tests: 10 000 messages emitted at once give the right final model, far fewer views, and the UI
+catches up within one view; existing examples unchanged with the default.</p>
+<h3 id="6-keyed-dynamic-children-medium-value-medium-to-high-effort"><a class="anchor" href="#6-keyed-dynamic-children-medium-value-medium-to-high-effort">6. Keyed dynamic children. Medium value, medium to high effort.</a></h3>
+<pre><code class="language-scala"><span class="k">extension</span> [G &lt;: fltk.GroupExt](g: Widget[G])
+  <span class="c">/** Keeps one child per key, in key order: new keys acquired, gone keys released,
+    * kept keys keep their widget (focus, selection, scroll position). */</span>
+  <span class="k">def</span> children[K](keys: fs2.concurrent.Signal[IO, List[K]])(item: K =&gt; Resource[IO, Widget[fltk.Widget]]): Resource[IO, Unit]</code></pre>
+<p>Calico&#x27;s <code>KeyedChildren</code> is the model (§3.1); FLTK has <code>insert(child, index)</code> and <code>remove</code>.
+No FLTK layer found does this (HeroUI rebuilds, flemish and reactif diff by position). Tests:
+reordering keeps each key&#x27;s core widget (same pointer) and its focus; removed keys are deleted
+(<code>Widget.liveCount</code>); a <code>Flex</code> parent is laid out once per change.</p>
+<h3 id="7-subscriptions-as-a-function-of-the-model-medium-value-medium"><a class="anchor" href="#7-subscriptions-as-a-function-of-the-model-medium-value-medium">7. Subscriptions as a function of the model. Medium value, medium.</a></h3>
+<pre><code class="language-scala"><span class="k">object</span> Mvu:
+  <span class="k">def</span> withSubscriptions[M, Msg](init: M, messages: Stream[IO, Msg])(update: (M, Msg) =&gt; M)(
+      view: (Option[M], M) =&gt; IO[Unit])(subscriptions: M =&gt; Map[String, Stream[IO, Msg]]): Resource[IO, Mvu[M]]</code></pre>
+<p>After each update, start streams for new ids and cancel those whose id is gone (Tyrian, iced;
+flemish&#x27;s version never cancels, §2.1). Covers &quot;tick only while running&quot; (7GUIs timer) and
+&quot;listen to mouse moves only while dragging&quot; without hand-written fibers. With proposal 1, the
+second case also releases the widget&#x27;s hook. Tests: a timer subscription present for exactly the
+models that ask for it (count ticks); the stream&#x27;s finaliser runs when its id disappears.</p>
+<h3 id="8-bounded-buffers-for-high-rate-event-streams-medium-value-medium"><a class="anchor" href="#8-bounded-buffers-for-high-rate-event-streams-medium-value-medium">8. Bounded buffers for high-rate event streams. Medium value, medium.</a></h3>
+<pre><code class="language-scala"><span class="k">enum</span> Buffer:
+  <span class="k">case</span> Unbounded          <span class="c">// today</span>
+  <span class="k">case</span> Latest             <span class="c">// keep only the newest (mouse moves, resizes)</span>
+  <span class="k">case</span> DropOldest(n: Int)
+<span class="k">extension</span> [W &lt;: fltk.Widget](w: Widget[W])
+  <span class="k">def</span> subscribeEventsWith[A](snapshot: EventInfo =&gt; A, buffer: Buffer): Resource[IO, Stream[IO, A]]</code></pre>
+<p>The callback side must stay non-blocking (<code>unsafeOffer</code>); <code>Latest</code> can be an atomic slot plus a
+wake-up. Tests: 100 000 <code>Move</code> events to a stalled consumer keep memory flat and deliver the last
+one; clicks on the same widget are still all delivered on their own stream.</p>
+<h3 id="9-a-test-kit-medium-value-small"><a class="anchor" href="#9-a-test-kit-medium-value-small">9. A test kit. Medium value, small.</a></h3>
+<p>Move <code>Check.eventually</code>, <code>Kit.render</code>/<code>pixel</code>/<code>at</code> and a <code>withUi(resource)(test)</code> runner into a
+<code>fltk-effect-testkit</code> module, so users can test their UIs as the examples do. Add direct tests for
+<code>Mvu</code>/<code>Loop</code> with <code>TestControl</code> where no GUI is involved. Test: the fp examples&#x27; harness re-exports
+the kit and <code>examples/fp/smoke.sh</code> passes unchanged.</p>
+<h3 id="not-recommended"><a class="anchor" href="#not-recommended">Not recommended</a></h3>
+<ul>
+<li>Polling events (flemish, fltk-evented): lossy.</li>
+<li>Global mutable state (fltk-observe).</li>
+<li>Rebuilding widget trees on every change (fltk-decl, hyperchad): loses focus, selection, undo.</li>
+<li>Touching FLTK from worker threads (fltk-decl, hyperchad): our core refuses it, rightly.</li>
+<li>Sending raw pointers through <code>Fl::awake(void*)</code> (reactif).</li>
+<li>A full declarative widget DSL over FLTK: core code in <code>exec</code> builds layouts better.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="moalyousef-ecosystem.html" title="The cfltk/fltk-rs ecosystem">&larr; The cfltk/fltk-rs ecosystem</a><a class="next" href="gc-cpp-interop.html" title="GC&#x27;d languages and C++ toolkits">GC&#x27;d languages and C++ toolkits &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

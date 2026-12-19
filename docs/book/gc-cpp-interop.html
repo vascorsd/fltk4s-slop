@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>GC&#x27;d languages and C++ toolkits - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="chapter-item"><a href="tutorial-tictactoe.html"><strong>13.</strong> Tic-tac-toe, from nothing to a game</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="how-it-works.html"><strong>14.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>15.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>16.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>17.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>18.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>19.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>20.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>21.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>22.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>23.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>24.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>25.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>26.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>27.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>28.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>29.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>30.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>31.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>32.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>33.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>34.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>35.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>36.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>37.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>38.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>39.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="readme.html"><strong>40.</strong> Research notes</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>41.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="fltk-docs.html"><strong>42.</strong> The FLTK manual, checked</a></li>
+<li class="chapter-item"><a href="fltk-upstream-status.html"><strong>43.</strong> Upstream status of our findings</a></li>
+<li class="chapter-item"><a href="moalyousef-ecosystem.html"><strong>44.</strong> The cfltk/fltk-rs ecosystem</a></li>
+<li class="chapter-item"><a href="fp-architectures.html"><strong>45.</strong> Functional UI architectures</a></li>
+<li class="chapter-item"><a class="active" href="gc-cpp-interop.html"><strong>46.</strong> GC&#x27;d languages and C++ toolkits</a></li>
+<li class="chapter-item"><a href="recipe-catalog.html"><strong>47.</strong> Recipe and tutorial catalog</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>48.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="how-garbage-collected-languages-bind-c-gui-toolkits-and-what-this-repo-does"><a class="anchor" href="#how-garbage-collected-languages-bind-c-gui-toolkits-and-what-this-repo-does">How garbage-collected languages bind C++ GUI toolkits, and what this repo does</a></h1>
+<p><em>Rendered from <a href="gc-cpp-interop.html"><code>docs/research/gc-cpp-interop.md</code></a> in the repository.</em></p>
+<p>Date: 2026-12-18.</p>
+<p>The same problems come back in every binding of a C++ toolkit from a garbage-collected (GC)
+language. Who frees a C++ object? How does a handle learn its object is gone? How does C call back
+into managed code? Who owns a string? Which thread may touch the UI? What happens to an exception
+thrown inside a callback? Are finalizers allowed to help? This note names the patterns that Qt, GTK,
+wxWidgets, SWT, JavaFX, Go, .NET, Kotlin and Swift bindings use, shows where each one broke, and maps
+them onto this repo.</p>
+<p><strong>Path conventions</strong></p>
+<ul>
+<li><code>core/X.scala:N</code> means <code>modules/fltk-core/src/main/scala/fltk/X.scala</code>, line N.
+<code>effect/X.scala:N</code> means <code>modules/fltk-effect/src/main/scala/fltk/effect/X.scala</code>.
+<code>sys/X.scala:N</code> means <code>modules/fltk-sys/src/main/scala/fltk/sys/X.scala</code>.</li>
+<li><code>cfltk/...</code> means <code>native/fltk-sys-1.5.24/cfltk/...</code> after <code>native/fetch.sh</code> (cfltk 1.5.24,
+<a href="https://github.com/MoAlyousef/cfltk/tree/f14494e87eb772bdb9eb6cc1881e949218f41f6e"><code>f14494e8</code></a>).
+<code>fltk/src/...</code> means the FLTK 1.4.5 copy inside it, <code>cfltk/fltk/src/...</code>
+(<a href="https://github.com/fltk/fltk/tree/a4b9c2975a2d67435300e3f96a02c751dc458a04"><code>a4b9c297</code></a>).</li>
+<li><code>[SN]/path#Lx</code> means
+<code>https://github.com/scala-native/scala-native/blob/de14ea747ce5aa199d137bee41e1f7b9de8b0108/path#Lx</code>
+(the v0.5.13 tag).</li>
+</ul>
+<hr>
+<h2 id="1-vocabulary-of-patterns"><a class="anchor" href="#1-vocabulary-of-patterns">1. Vocabulary of patterns</a></h2>
+<p>Each pattern has a short name used in the rest of this note.</p>
+<p><strong>Parent owns.</strong> A container frees its children when it is freed. The binding must not free a child
+a second time, and must cope with children vanishing without being asked. Used by Qt&#x27;s <code>QObject</code> tree
+(PyQt&#x27;s <a href="https://www.riverbankcomputing.com/static/Docs/PyQt6/gotchas.html">gotchas</a>: a parent &quot;keeps
+pointers to its children and will automatically call their destructors&quot;), SWT (&quot;Rule 2: Disposing the
+parent disposes the children&quot;,
+<a href="https://www.eclipse.org/articles/swt-design-2/swt-design-2.html">SWT design part 2</a>), wxWidgets, and
+FLTK (<code>Fl_Group::~Fl_Group</code> calls <code>clear()</code>, <code>fltk/src/Fl_Group.cxx:446-450</code>).</p>
+<p><strong>Ownership transfer.</strong> The binding records, per object, whether the GC side or the C++ side must
+free it, and flips the flag when a call hands the object over. SIP declares it per argument with the
+<code>Transfer</code>, <code>TransferBack</code> and <code>TransferThis</code> annotations
+(<a href="https://python-sip.readthedocs.io/en/stable/annotations.html">SIP annotations</a>). Shiboken has the
+same in its typesystem, plus a &quot;parent heuristic&quot; that treats a constructor argument named <code>parent</code> as
+the owner (<a href="https://doc.qt.io/qtforpython-6.10/shiboken6/typesystem_ownership.html">Shiboken: object ownership</a>).
+Qt Jambi starts every object with &quot;Java ownership&quot; and switches to C++ ownership when it gets a parent
+(<a href="https://lists.qt-project.org/pipermail/qt-jambi-interest/2008-November/000778.html">qt-jambi-interest, 2008</a>).</p>
+<p><strong>Toggle reference.</strong> A strong reference from the C object to its wrapper that the runtime turns weak
+when the wrapper is the only thing keeping the object alive, and strong again when C code takes
+another reference. It exists &quot;for binding object to a proxy object managed by another memory manager&quot;,
+and only one per object works (<a href="https://docs.gtk.org/gobject/method.Object.add_toggle_ref.html"><code>g_object_add_toggle_ref</code></a>).
+Used by PyGObject until 3.55.0, whose changelog lists &quot;Replace toggle references (!449)&quot;
+(<a href="https://pygobject.gnome.org/changelog.html">PyGObject changelog</a>), and by GJS.</p>
+<p><strong>Id registry (handle table).</strong> C is given an integer, never a GC pointer. A table on the managed side
+maps the integer to the object. An unknown id does nothing. Go&#x27;s <code>runtime/cgo.Handle</code> is exactly this:
+an integer whose &quot;zero value is an invalid sentinel&quot;, valid &quot;until the program calls Delete on it&quot;
+(<a href="https://pkg.go.dev/runtime/cgo#Handle">cgo.Handle</a>). Scala Native&#x27;s own embedding guide recommends it:
+&quot;expose opaque handles backed by a Scala-owned registry and a release function&quot;
+(<code>[SN]/docs/user/embedding.md#L77-L80</code>).</p>
+<p><strong>Stable reference.</strong> The runtime gives you a pointer-sized token that keeps an object alive and can
+be turned back into it, until you release the token. Kotlin/Native&#x27;s <code>StableRef.create(x).asCPointer()</code>
+/ <code>asStableRef()</code> / <code>dispose()</code> (<a href="https://kotlinlang.org/docs/native-c-interop.html">Kotlin/Native C interop</a>),
+JNI global references (&quot;remain valid until they are explicitly freed&quot;,
+<a href="https://docs.oracle.com/en/java/javase/21/docs/specs/jni/design.html">JNI design</a>), .NET <code>GCHandle</code>,
+Swift&#x27;s <code>Unmanaged.passRetained(...).toOpaque()</code> (<a href="https://developer.apple.com/documentation/swift/unmanaged">Unmanaged</a>;
+the page could not be read by the fetch tool, so this is from the API names only). Scala Native 0.5.13
+has the raw form: <code>scalanative_GC_add_roots(low, high)</code> on native memory that holds Scala pointers
+(<code>[SN]/docs/user/embedding.md#L70-L75</code>). Unlike an id registry, a stale token is a dangling pointer.</p>
+<p><strong>Weak handle + deletion hook (guarded pointer).</strong> The wrapper does not keep the C++ object alive. The
+C++ side tells the wrapper when the object dies, or the wrapper asks before each use. Qt&#x27;s <code>QPointer</code> &quot;is
+automatically cleared when the referenced object is destroyed&quot; (<a href="https://doc.qt.io/qt-6/qpointer.html">QPointer</a>),
+and <code>QObject::destroyed</code> &quot;is emitted immediately before the object obj is destroyed&quot;
+(<a href="https://doc.qt.io/qt-6/qobject.html">QObject</a>). FLTK has the same pair: <code>Fl_Widget_Tracker</code>
+(<code>fltk/src/Fl.cxx:2158-2170</code>, cleared by <code>Fl::clear_widget_pointer</code> from <code>~Fl_Widget</code>,
+<code>fltk/src/Fl_Widget.cxx:166</code>) and cfltk&#x27;s single deletion-callback slot in <code>Widget_Derived&lt;T&gt;</code>
+(<code>cfltk/include/cfltk/cfl_widget.hpp:105-109</code>). Python bindings turn a dead wrapper into an exception:
+Shiboken says an invalidated wrapper &quot;can&#x27;t be passed as argument or have an attribute or method accessed&quot;;
+wxPython Phoenix raises <code>RuntimeError</code> and lets <code>if window:</code> test liveness
+(<a href="https://docs.wxpython.org/MigrationGuide.html">migration guide</a>).</p>
+<p><strong>Canonical wrapper (identity map).</strong> One wrapper per C++ object, so getting an object back from C
+returns the same wrapper (with its subclass and its state). wxPython called this OOR, &quot;Original Object
+Return&quot;; its demo describes the bug it fixes: <code>FindWindowById</code> returned a fresh base-class wrapper, so
+calling a subclass method on it failed (<a href="https://git.saurik.com/wxWidgets.git/blob/6ee2116be1a8abc2cf8734bf407767c04a617990:/wxPython/demo/OOR.py">OOR demo</a>).</p>
+<p><strong>Deferred delete.</strong> Deleting an object while its own code is on the stack is a use-after-free, so the
+toolkit queues the deletion until the event loop runs again. Qt: <code>deleteLater()</code>, &quot;the object will be
+deleted when control returns to the event loop&quot;, because &quot;deleting a QObject while it is handling an
+event delivered to it can cause a crash&quot; (<a href="https://doc.qt.io/qt-6/qobject.html">QObject</a>). wxWidgets:
+<code>wxWindow::Destroy()</code> puts frames and dialogs on a pending-delete list processed at idle time
+(<a href="https://docs.wxwidgets.org/3.2/classwx_window.html">wxWindow</a>; the page refused the fetch tool, so
+this is from memory of that page and not re-checked). FLTK: <code>Fl::delete_widget</code>
+(<code>fltk/src/Fl.cxx:1823-1851</code>), flushed by <code>Fl::do_widget_deletion</code> at the start of every wait
+(<code>fltk/src/Fl_System_Driver.cxx:357</code>).</p>
+<p><strong>Trampoline + user data.</strong> C callbacks are plain function pointers plus a <code>void*</code>. The binding
+installs one static function per C signature and passes something in the <code>void*</code> that leads back to
+the managed closure. What goes in the <code>void*</code> is the real design choice: a GC pointer (needs pinning
+or a stable reference), a stable reference, or an id (needs a registry). Runtimes that can&#x27;t make a
+closure into a C function make the static part mandatory: Kotlin&#x27;s <code>staticCFunction</code> &quot;must not
+capture any values&quot;, .NET&#x27;s <code>[UnmanagedCallersOnly]</code> methods &quot;must be marked static&quot;
+(<a href="https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.unmanagedcallersonlyattribute">UnmanagedCallersOnly</a>),
+and Scala Native rejects a capturing lambda with &quot;Closing over local state of ... in function
+transformed to CFuncPtr results in undefined behaviour&quot;
+(<code>[SN]/nscplugin/src/main/scala-3/scala/scalanative/nscplugin/NirGenExpr.scala#L2922</code>).</p>
+<p><strong>Thunk lifetime.</strong> Runtimes that <em>can</em> turn a closure into a C function pointer allocate a thunk, and
+the thunk dies with the closure. .NET: &quot;once a delegate has been marshalled out as an unmanaged function
+pointer, the garbage collector cannot track its lifetime&quot;, which gives random access violations
+(<a href="https://learn.microsoft.com/en-us/dotnet/framework/debug-trace-profile/callbackoncollecteddelegate-mda">callbackOnCollectedDelegate</a>).
+FLTKSharp fell into exactly this (other-bindings A1).</p>
+<p><strong>Pinning.</strong> The GC promises not to move (or free) an object while C holds a pointer into it. Go:
+&quot;All Go pointers passed to C must point to pinned Go memory&quot;, pinned for the duration of the call, or
+longer with <code>runtime.Pinner</code> (<a href="https://pkg.go.dev/cmd/cgo">cmd/cgo</a>). Kotlin: <code>usePinned</code>. JNI: the
+&quot;notion of pinning&quot; behind the array-access functions (<a href="https://docs.oracle.com/en/java/javase/21/docs/specs/jni/design.html">JNI design</a>).
+Scala Native&#x27;s Immix and Commix don&#x27;t move objects (section 4), so pinning reduces to &quot;keep it reachable&quot;.</p>
+<p><strong>Dispose (explicit close).</strong> The program, not the GC, frees native resources: &quot;If you created it, you
+dispose it&quot; (SWT, link above). .NET&#x27;s <code>IDisposable</code>, Java&#x27;s <code>AutoCloseable</code>, Qt Jambi&#x27;s <code>QScope</code>
+(<a href="https://www.omix-visualization.com/qtjambidocs/latest/qtjambi/io/qt/core/QScope.html">QScope</a>).</p>
+<p><strong>Finalizer hand-off.</strong> If a finalizer or cleaner is used at all, it only <em>enqueues</em> the native pointer;
+the owning thread frees it later. FLTK.jl does this (other-bindings B4). .NET&#x27;s <code>SafeHandle</code> is the
+industrial version: a critical finalizer plus a reference count that P/Invoke bumps during calls, so a
+handle is never freed or recycled mid-call (<a href="https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.safehandle">SafeHandle</a>).</p>
+<p><strong>Arena / zone.</strong> Temporary native memory tied to a lexical scope and freed at its end. Scala Native&#x27;s
+<code>Zone</code> (<code>[SN]/docs/user/interop.md#L348-L388</code>), Kotlin&#x27;s <code>memScoped</code>. Right for arguments C only reads
+during the call; wrong for anything C keeps.</p>
+<p><strong>Thread confinement + marshal to the UI thread.</strong> One thread owns the UI. Other threads post work to
+it. SWT: &quot;SWT will trigger an SWTException for any calls made from a non-UI thread&quot;, and
+<code>Display.asyncExec</code>/<code>syncExec</code> post work
+(<a href="https://help.eclipse.org/latest/topic/org.eclipse.platform.doc.isv/guide/swt_threading.htm">SWT threading</a>).
+JavaFX: <code>Platform.runLater</code>. GTK: &quot;only one thread, the main thread, is allowed to call GTK code&quot;, use
+<code>GLib.idle_add</code> (<a href="https://pygobject.gnome.org/guide/threading.html">PyGObject threading</a>). Qt: thread
+affinity. Go: <code>runtime.LockOSThread</code> from <code>init</code> so <code>main</code> stays on the startup thread
+(<a href="https://pkg.go.dev/runtime#LockOSThread">runtime</a>).</p>
+<p><strong>GC transition at the boundary.</strong> While a thread runs native code, the GC must not wait for it. Go&#x27;s
+<code>cgocall</code> &quot;calls entersyscall so as not to block other goroutines or the garbage collector&quot;
+(<a href="https://github.com/golang/go/blob/go1.23.0/src/runtime/cgocall.go">cgocall.go</a>). .NET switches from
+cooperative to preemptive mode on every P/Invoke, unless you opt out with <code>[SuppressGCTransition]</code>, which
+is only allowed for calls that never block, never call back, and never take locks
+(<a href="https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.suppressgctransitionattribute">SuppressGCTransition</a>).
+Scala Native does the opposite by default: only <code>@blocking</code> externs transition (section 4).</p>
+<p><strong>Exception firewall.</strong> Nothing unwinds out of a callback into C or C++. Rust 1.81: &quot;the non-unwind ABIs
+(e.g., &quot;C&quot;) will now abort on uncaught unwinds&quot; (<a href="https://blog.rust-lang.org/2024/09/05/Rust-1.81.0/">Rust 1.81</a>).
+PyQt 5.5: &quot;an unhandled Python exception will result in a call to Qt&#x27;s <code>qFatal()</code>&quot;, which aborts
+(<a href="https://www.riverbankcomputing.com/static/Docs/PyQt5/incompatibilities.html">PyQt5 incompatibilities</a>).
+JNI keeps a &quot;pending exception&quot; that the native code must check and clear
+(<a href="https://docs.oracle.com/en/java/javase/21/docs/specs/jni/design.html">JNI design</a>).</p>
+<hr>
+<h2 id="2-where-this-repo-stands-in-one-table"><a class="anchor" href="#2-where-this-repo-stands-in-one-table">2. Where this repo stands, in one table</a></h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Pattern</th><th>Used here?</th><th>Where</th></tr></thead>
+<tbody>
+<tr><td>Parent owns</td><td>Yes, FLTK&#x27;s rule kept as is</td><td><code>core/Widget.scala:26-28</code>, manual <a href="concepts-ownership.html">concepts-ownership</a></td></tr>
+<tr><td>Ownership transfer (tracked flag)</td><td>Only for non-widgets: <code>Image.owned</code>, <code>TextBuffer.owned</code></td><td><code>core/Image.scala:21</code>, <code>core/TextBuffer.scala:29</code></td></tr>
+<tr><td>Toggle reference</td><td>No; not needed (the GC never owns a C++ object)</td><td></td></tr>
+<tr><td>Id registry</td><td>Yes, for every callback that carries data</td><td><code>core/App.scala:327-343</code> (timers), <code>core/<wbr>MenuItem.<wbr>scala:210-<wbr>232</code> (menus), <code>core/<wbr>Callbacks.<wbr>scala:24-<wbr>47</code> (widgets, keyed by C++ address)</td></tr>
+<tr><td>Stable reference / GC roots</td><td>No</td><td></td></tr>
+<tr><td>Weak handle + deletion hook</td><td>Yes, both kinds</td><td><code>core/Widget.scala:40-53</code>, <code>core/<wbr>Callbacks.<wbr>scala:83-<wbr>86</code></td></tr>
+<tr><td>Canonical wrapper</td><td>Yes</td><td><code>core/<wbr>Widget.<wbr>scala:295-<wbr>297</code>, <code>core/Widget.scala:351</code></td></tr>
+<tr><td>Deferred delete</td><td>Yes, inside callbacks</td><td><code>core/<wbr>Widget.<wbr>scala:266-<wbr>277</code></td></tr>
+<tr><td>Trampoline + user data</td><td>Yes; data is NULL (widgets) or an integer id</td><td><code>core/<wbr>Callbacks.<wbr>scala:60-<wbr>86</code>, <code>core/App.scala:334-343</code></td></tr>
+<tr><td>Pinning</td><td>Implicit: Scala arrays passed only for the duration of a call</td><td><code>core/Draw.scala:169</code>, <code>core/ImageTypes.scala:35</code></td></tr>
+<tr><td>Dispose</td><td>Yes: <code>delete()</code>, <code>close()</code>, <code>AutoCloseable</code>, <code>Resource</code> in the effect layer</td><td><code>core/Image.scala:34-43</code>, <code>effect/Owned.scala:13-14</code></td></tr>
+<tr><td>Finalizer hand-off</td><td>No finalizers or cleaners at all</td><td></td></tr>
+<tr><td>Arena / zone</td><td>Yes, for strings C copies</td><td><code>core/Widget.scala:123</code></td></tr>
+<tr><td>Thread confinement</td><td>Yes, checked on every call</td><td><code>core/App.scala:62-69</code>, <code>core/Widget.scala:55-57</code></td></tr>
+<tr><td>GC transition</td><td><code>@blocking</code> on 34 externs</td><td><code>sys/fl.scala:15,75-76</code>, <code>sys/lock.scala:8</code>, <code>sys/dialog.scala:15-36</code></td></tr>
+<tr><td>Exception firewall</td><td>Yes, with one gap</td><td><code>core/<wbr>Callbacks.<wbr>scala:91-<wbr>102</code>; gap in <code>core/App.scala:151-153</code> (section 3.6)</td></tr>
+</tbody></table></div>
+<hr>
+<h2 id="3-problem-by-problem"><a class="anchor" href="#3-problem-by-problem">3. Problem by problem</a></h2>
+<h3 id="31-ownership-who-frees-the-c-object"><a class="anchor" href="#31-ownership-who-frees-the-c-object">3.1 Ownership: who frees the C++ object?</a></h3>
+<p><strong>Options.</strong></p>
+<ol>
+<li><em>GC owns everything.</em> The wrapper&#x27;s finalizer deletes the C++ object.</li>
+<li><em>C++ owns, the binding follows</em> (parent owns, plus dispose for roots).</li>
+<li><em>Mixed, with ownership transfer flags</em> (SIP, Shiboken, Qt Jambi).</li>
+<li><em>Shared, with toggle references</em> (GObject bindings).</li>
+</ol>
+<p><strong>What fails.</strong></p>
+<ul>
+<li><em>GC owns</em> fights the parent rule. Qt Jambi relied on &quot;GC collecting the window and thus taking the
+button with it&quot;, but kept a JNI global reference to every child widget. An anonymous listener class
+then pointed back at the window, so &quot;one has created a circular reference that the GC cannot detect
+and none of them will be collected&quot;. Their fix was to tell users that &quot;all top level widgets should
+be explicitly disposed&quot; (<a href="https://lists.qt-project.org/pipermail/qt-jambi-interest/2008-November/000778.html">qt-jambi-interest, 2008</a>).
+So GC ownership degraded into dispose anyway.</li>
+<li><em>GC owns</em> also makes shutdown order random. PyQt: &quot;The order in which it is done is, in effect,
+random&quot;, &quot;only likely to be a problem when the application is terminating&quot;; PyQt6 now destroys
+Python-owned <code>QObject</code>s before the application object for that reason
+(<a href="https://www.riverbankcomputing.com/static/Docs/PyQt6/gotchas.html">PyQt6 gotchas</a>).</li>
+<li><em>Transfer flags</em> must be right on every function: SIP says it is &quot;very important that these are
+specified correctly to avoid crashes&quot;; a wrong flag means a double free or a leak
+(<a href="https://python-sip.readthedocs.io/en/stable/other_topics.html">SIP other topics</a>). Shiboken needs
+heuristics and per-method overrides to get them right (link above).</li>
+<li><em>Toggle references</em> are subtle enough that PyGObject removed them in 3.55.0 (changelog above). Older
+bugs show the failure modes: a wrapper whose callbacks outlived the link that kept it alive
+(<a href="https://bugzilla.gnome.org/546802">GNOME bug 546802</a>), and a toggle-notify callback touching a
+dead wrapper (<a href="https://bugzilla.gnome.org/show_bug.cgi?id=709223">GNOME bug 709223</a>).</li>
+</ul>
+<p><strong>What this repo chose.</strong> Option 2. The GC never frees a C++ object, and dropping a Scala reference
+does nothing (manual, <a href="concepts-ownership.html">concepts-ownership</a>). Widgets follow FLTK&#x27;s
+parent rule. Root widgets and every non-widget resource are disposed explicitly: <code>Widget.delete()</code>
+(<code>core/Widget.scala:266-277</code>), <code>Image.close()</code> (<code>core/Image.scala:34-43</code>), <code>TextBuffer.close()</code>
+(<code>core/TextBuffer.scala:66-74</code>), <code>PixelBuffer.close()</code> (<code>core/ImageTypes.scala:485-491</code>). The effect
+layer turns each into a <code>Resource</code> released on the GUI thread (<code>effect/Owned.scala:13-14</code>,
+<code>effect/Gui.scala:61-68</code>). The journal records the decision and rejects finalizers
+(<a href="journal.html">JOURNAL</a>, &quot;Key decisions&quot;).</p>
+<p><strong>Confirmed by others.</strong> Qt Jambi and SWT both ended at &quot;dispose top-level objects yourself&quot;. The
+Qt Jambi leak needs a strong root from native code to a wrapper <em>plus</em> reliance on the GC to free the
+native object. Here the registry is such a root (<code>Registry.own</code>, <code>core/Callbacks.scala:25</code>), and a
+callback closure that captures its window is the same cycle. It does not leak, because nothing waits
+for the GC: the C++ delete drops the registry entry (<code>core/Callbacks.scala:40-41</code>).</p>
+<p><strong>Where the repo has an ownership transfer without a flag.</strong> <code>GroupExt.remove</code> takes a widget out of
+its group; it then has no owner, and &quot;nobody frees it but you&quot; (manual). SIP would record this with
+<code>TransferBack</code>. Here it is documented but not tracked (idea 6 in section 6).</p>
+<h3 id="32-deletion-notice-how-does-a-handle-learn-its-object-is-gone"><a class="anchor" href="#32-deletion-notice-how-does-a-handle-learn-its-object-is-gone">3.2 Deletion notice: how does a handle learn its object is gone?</a></h3>
+<p><strong>Options.</strong></p>
+<ol>
+<li><em>Derived class with a hooked destructor.</em> The binding subclasses every C++ class it creates and
+overrides the destructor to notify the wrapper. SIP and Shiboken generate such &quot;shadow&quot; classes; cfltk&#x27;s
+<code>Widget_Derived&lt;T&gt;</code> is the same thing (<code>cfltk/include/cfltk/cfl_widget.hpp:16-110</code>).</li>
+<li><em>Toolkit signal.</em> <code>QObject::destroyed</code>, GTK&#x27;s <code>destroy</code>.</li>
+<li><em>Weak pointer polled before use.</em> <code>QPointer</code>, <code>Fl_Widget_Tracker</code>.</li>
+<li><em>Nothing.</em> The wrapper dangles.</li>
+</ol>
+<p><strong>What fails.</strong></p>
+<ul>
+<li>Option 1 only covers objects the binding created. A PyQt user found <code>sip.isdeleted()</code> reported false
+for a plain C++ class deleted by C++, but true once the class derived from <code>QObject</code>
+(<a href="https://riverbankcomputing.com/pipermail/pyqt/2010-March/026197.html">PyQt list, 2010</a>; the answer
+was not in the archive page). Objects the toolkit creates itself need option 2 or 3.</li>
+<li>Without any notice, wrappers dangle. wxPython users still meet
+&quot;RuntimeError: wrapped C/C++ object of type TreeCtrl has been deleted&quot; when an event handler fires
+during teardown (<a href="https://discuss.wxpython.org/t/binding-events-from-a-tree-control/36808">discuss.wxpython.org #36808</a>,
+<a href="https://discuss.wxpython.org/t/runtimeerror-wrapped-c-c-object-of-type-statictext-has-been-deleted/35367">#35367</a>).
+An exception is the good outcome; a segfault is the usual one.</li>
+<li>A notice that runs managed code at the wrong time is its own bug. GJS refuses to run JavaScript
+during GC sweeping, so a widget&#x27;s <code>destroy</code> handler triggered from a finalizer is dropped with
+&quot;Attempting to call back into JSAPI during the sweeping phase of GC&quot;
+(<a href="https://discourse.gnome.org/t/gjs-looking-for-more-information-about-the-error-attempting-to-call-back-into-jsapi-during-the-sweeping-phase-of-gc/4797">GNOME discourse</a>).</li>
+</ul>
+<p><strong>What this repo chose.</strong> Options 1 and 3 together, split by who created the widget
+(<code>core/Widget.scala:17-24</code>):</p>
+<ul>
+<li>Widgets created from Scala get the cfltk deletion callback at construction
+(<code>core/Widget.scala:40-42</code> → <code>cfltk/include/cfltk/cfl_macros.h:415-420</code>). It runs inside the C++
+destructor, before <code>~Fl_Group</code> deletes the children (<code>cfltk/include/cfltk/cfl_widget.hpp:105-109</code>,
+<code>fltk/src/Fl_Group.cxx:446-450</code>), so a parent and then each child are notified in turn. The callback
+only touches Scala state (<code>core/Callbacks.scala:82-86</code>).</li>
+<li>Widgets FLTK created get an <code>Fl_Widget_Tracker</code> (<code>core/Widget.scala:43-45</code>), polled by <code>isDeleted</code>
+(<code>core/Widget.scala:51-53</code>).</li>
+<li>Every call goes through <code>p</code>, which throws <code>WidgetDeletedException</code> (<code>core/Widget.scala:55-68</code>). This
+is Shiboken&#x27;s &quot;invalidated wrapper&quot; and wxPython&#x27;s <code>RuntimeError</code>.</li>
+</ul>
+<p>The notice never runs during a GC, because nothing in this repo is freed by the GC. GJS&#x27;s problem
+can&#x27;t happen here.</p>
+<p><strong>One gap, from .NET&#x27;s <code>SafeHandle</code>.</strong> .NET warns about handle <em>recycling</em>: a freed handle value gets
+reused for another object (<a href="https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.safehandle">SafeHandle</a>).
+Here, <code>equals</code> and <code>hashCode</code> compare the C++ address (<code>core/Widget.scala:71-74</code>). After a widget is
+deleted, <code>malloc</code> may hand the same address to a new widget. The registry is safe (the entry goes before
+the memory is freed, <code>core/Callbacks.scala:40-41</code>; foreign entries are filtered by liveness,
+<code>core/Callbacks.scala:37</code>), but a dead handle kept by user code is <code>==</code> to the new widget, and a
+<code>Set</code> or <code>Map</code> keyed by widgets would mix them up. Not tested. Idea 5 in section 6.</p>
+<h3 id="33-callbacks-from-c-into-the-managed-world"><a class="anchor" href="#33-callbacks-from-c-into-the-managed-world">3.3 Callbacks from C into the managed world</a></h3>
+<p><strong>Options for the <code>void*</code>.</strong></p>
+<ol>
+<li>A GC pointer to the closure (needs pinning, and the GC must know C holds it).</li>
+<li>A stable reference (StableRef, JNI global ref, GCHandle, <code>Unmanaged</code>, <code>scalanative_GC_add_roots</code>).</li>
+<li>An integer id into a managed registry (cgo.Handle).</li>
+<li>Nothing: look the object up by the C++ pointer the callback already receives.</li>
+</ol>
+<p><strong>What fails.</strong></p>
+<ul>
+<li>Thunks that die with the closure: .NET&#x27;s <code>callbackOnCollectedDelegate</code> (link above), FLTKSharp.</li>
+<li>Stable references leak if nobody releases them (Kotlin: &quot;must be manually disposed ... to prevent
+memory leaks&quot;; the cgo.Handle docs: the program &quot;must call Delete&quot;), and dangle if released too early.
+The FLTK-specific versions of both are in other-bindings A2 to A4.</li>
+<li>Capturing thread- or fiber-local context in the callback (other-bindings A9).</li>
+</ul>
+<p><strong>What this repo chose.</strong> Options 3 and 4.</p>
+<ul>
+<li>Widget callbacks pass <code>NULL</code> as user data (<code>core/Widget.scala:219</code>) and look the widget up by the
+<code>Fl_Widget*</code> cfltk passes in (<code>core/Callbacks.scala:58-62</code>). Hooks do the same
+(<code>core/Callbacks.scala:64-80</code>).</li>
+<li>Timers, idle and check callbacks, menu items, text-buffer callbacks and file choosers pass an integer
+id cast to a pointer (<code>core/App.scala:334</code>, <code>core/MenuItem.scala:220-225</code>,
+<code>core/TextBuffer.scala:302-304</code>). Ids are never reused (<code>core/App.scala:321,330-331</code>). Menu ids carry
+a tag so the binding can tell its own data from someone else&#x27;s (<code>core/MenuItem.scala:215,227</code>).</li>
+<li>The trampolines are non-capturing <code>CFuncPtr</code> values in objects, one per C signature
+(<code>core/Callbacks.scala:60-86</code>), which is what Scala Native requires.</li>
+</ul>
+<p><strong>Confirmed by others.</strong> Scala Native&#x27;s own embedding guide recommends the registry (option 3) over
+raw roots (<code>[SN]/docs/user/embedding.md#L77-L80</code>). Go&#x27;s cgo.Handle is the same design, and its &quot;zero
+value is an invalid sentinel&quot; is the same rule as &quot;an unknown id does nothing&quot;. The repo never needs
+<code>scalanative_GC_add_roots</code>.</p>
+<h3 id="34-strings-and-buffers-crossing-the-boundary"><a class="anchor" href="#34-strings-and-buffers-crossing-the-boundary">3.4 Strings and buffers crossing the boundary</a></h3>
+<p><strong>Options.</strong> Copy into temporary native memory for the call (arena/zone; .NET&#x27;s default marshalling);
+copy into <code>malloc</code> memory that somebody frees later (Go&#x27;s <code>C.CString</code>, &quot;allocated in the C heap using
+malloc&quot;, caller frees, <a href="https://pkg.go.dev/cmd/cgo">cmd/cgo</a>); pass a pointer into managed memory
+pinned for the call (Go arguments, Kotlin <code>usePinned</code>, JNI array access).</p>
+<p><strong>What fails.</strong> A temporary given to a C function that <em>keeps</em> the pointer. That is the FLTK constructor
+label bug every binding hits (FINDINGS 2.1, other-bindings C2). The general rule from Go applies: &quot;C code
+may not keep a copy of a Go pointer after the call returns, unless the memory it points to is pinned&quot;
+(<a href="https://pkg.go.dev/cmd/cgo">cmd/cgo</a>), and the same holds for arena memory.</p>
+<p><strong>What this repo chose.</strong> All three, chosen per function (manual,
+<a href="concepts-strings-memory.html">concepts-strings-memory</a>):</p>
+<ul>
+<li><code>Zone</code> strings for calls that copy (<code>core/Widget.scala:123</code>; cfltk&#x27;s setter calls <code>copy_label</code>,
+<code>cfltk/include/cfltk/cfl_macros.h:145-147</code>).</li>
+<li><code>malloc</code> copies the binding owns for calls that keep the pointer (<code>core/NativeStrings.scala:17-24</code>),
+and <code>NULL</code> plus <code>copy_label</code> for constructors (<code>core/Widget.scala:313-317</code>).</li>
+<li>Strings C returns are copied at once (<code>core/NativeStrings.scala:31-39</code>), and freed when cfltk
+allocated them (FINDINGS 2.3).</li>
+<li>Scala arrays are passed directly only to calls that use them during the call
+(<code>core/ImageTypes.scala:31-35</code>, <code>core/Draw.scala:169</code>). Memory FLTK keeps (<code>Fl_RGB_Image_from_data</code>)
+comes from a <code>calloc</code>&#x27;d <code>PixelBuffer</code> that closes its images before freeing
+(<code>core/ImageTypes.scala:454-491</code>; FINDINGS 3.14).</li>
+</ul>
+<p>Passing <code>arr.at(0)</code> relies on two facts about Scala Native: the GC does not move objects, and the array
+is reachable from the caller&#x27;s stack for the whole call (section 4). Go needs explicit rules for the
+same thing because its GC may one day move objects.</p>
+<h3 id="35-threads-and-the-gui-thread"><a class="anchor" href="#35-threads-and-the-gui-thread">3.5 Threads and the GUI thread</a></h3>
+<p><strong>Options.</strong> Confine all UI calls to one thread and check it (SWT, JavaFX); confine without checking
+(GTK, most bindings); lock around every call from any thread (FLTK&#x27;s <code>Fl::lock</code>, cfltk&#x27;s per-call
+<code>LOCK</code>).</p>
+<p><strong>What fails.</strong></p>
+<ul>
+<li>Checks that cover only some calls. JavaFX throws &quot;Not on FX application thread&quot; from some setters and
+not from others, which users reported as inconsistent
+(<a href="https://mail.openjdk.org/pipermail/openjfx-dev/2018-November/022881.html">openjfx-dev, 2018</a>).</li>
+<li>Flooding the UI thread. JavaFX&#x27;s <code>runLater</code>: &quot;applications should avoid flooding JavaFX with too many
+pending Runnables&quot;, &quot;batch up multiple operations into fewer runLater calls&quot;
+(<a href="https://openjfx.io/javadoc/21/javafx.graphics/javafx/application/Platform.html">Platform</a>).</li>
+<li>A runtime that moves the main routine to another OS thread (go-fltk #126, other-bindings I5; Go&#x27;s
+answer is <code>LockOSThread</code> in <code>init</code>, link above).</li>
+<li>GC versus threads blocked in C: covered in section 4.</li>
+</ul>
+<p><strong>What this repo chose.</strong> Confinement with a check on every core call (<code>core/App.scala:62-69</code>, called by
+<code>core/Widget.scala:56</code> and every <code>App</code> method). Other threads use one queue and at most one pending
+<code>Fl::awake</code> (<code>core/App.scala:130-134,155-173</code>), which is JavaFX&#x27;s batching advice built in. Like SWT&#x27;s
+<code>asyncExec</code>, <code>App.execute</code> is asynchronous; the effect layer&#x27;s <code>gui.exec</code> adds the <code>syncExec</code>-style
+&quot;wait for the result&quot; as an <code>IO</code> (<code>effect/Gui.scala:33-37</code>). The event loop stays on the main thread
+in the effect layer too (<code>effect/Gui.scala:132</code>).</p>
+<p><strong>Confirmed by others.</strong> SWT checks every call and throws, as here. FLTK&#x27;s own lock is not used for
+cross-thread UI updates in core, matching GTK&#x27;s and Qt&#x27;s &quot;post to the main loop&quot; advice.</p>
+<h3 id="36-exceptions-crossing-c-frames"><a class="anchor" href="#36-exceptions-crossing-c-frames">3.6 Exceptions crossing C frames</a></h3>
+<p><strong>Options.</strong> Let them unwind (undefined, or works by luck); catch at every entry and report (FLTK.jl,
+this repo); catch and abort (Rust since 1.81, PyQt since 5.5); store as pending and rethrow later (JNI).</p>
+<p><strong>What fails.</strong> Unwinding through C++ compiled without exceptions skips every cleanup. cfltk is built
+with <code>-fno-exceptions</code> on macOS and Linux (<code>cfltk/CMakeLists.txt:53</code>), and its <code>LOCK</code> macro is a plain
+lock/unlock pair, not a scoped guard (<code>cfltk/include/cfltk/cfl_lock.h:11-16</code>). An exception unwinding
+out of a callback inside a <code>LOCK</code> would leave FLTK&#x27;s recursive lock held once more, which is the hang
+of FINDINGS 1.2. FLTK&#x27;s own state (pushed and focused widget, <code>Fl::e_number</code>, saved and restored around
+dispatch in <code>fltk/src/Fl.cxx:1257-1279</code>) would also be left half updated (other-bindings A6). PyQt moved
+from &quot;print and continue&quot; to &quot;abort&quot; because the printed message goes to <code>stderr</code>, which nobody reads
+(PyQt5 incompatibilities, link above).</p>
+<p><strong>What this repo chose.</strong> Every trampoline body runs inside <code>Callbacks.guard</code>
+(<code>core/Callbacks.scala:91-102</code>): non-fatal exceptions go to <code>App.onError</code> and are counted
+(<code>core/App.scala:181-187</code>), fatal ones abort. Queued tasks catch non-fatal exceptions too
+(<code>core/App.scala:171-172</code>). Scala Native 0.5.13 also documents that exceptions escaping a guarded
+callback restore its entry scope, but warns that C and foreign code &quot;cannot unwind Scala exceptions&quot;
+(<code>[SN]/docs/user/embedding.md#L58-L68</code>), so catching first is required, not optional.</p>
+<p><strong>Gap.</strong> <code>App.drainCheck</code> (<code>core/App.scala:151-153</code>), the check callback FLTK calls at the start of
+every wait, is not wrapped in <code>Callbacks.guard</code>. <code>drain</code> catches only <code>NonFatal</code>
+(<code>core/App.scala:171-172</code>). A fatal throwable from a task run in a nested loop (a <code>StackOverflowError</code>,
+an <code>InterruptedException</code>, a <code>ControlThrowable</code> from a misplaced <code>boundary.break</code>) therefore unwinds
+through FLTK&#x27;s <code>run_checks</code> instead of aborting like every other callback. Found by reading; not
+tested. Idea 2 in section 6.</p>
+<h3 id="37-finalizers-and-cleaners"><a class="anchor" href="#37-finalizers-and-cleaners">3.7 Finalizers and cleaners</a></h3>
+<p><strong>Options.</strong> Free native memory from finalizers (old Java, Python <code>__del__</code>); hand off from finalizers
+to the owning thread (FLTK.jl, <code>SafeHandle</code>-like); no finalizers, only dispose (SWT, this repo).</p>
+<p><strong>What fails.</strong></p>
+<ul>
+<li>Timing and threads. SWT&#x27;s authors list it: finalizers run at undefined times, may never run, and
+would need UI-thread synchronization; &quot;We believe it is reasonable to expect programs to explicitly
+free operating system resources&quot; (SWT design part 2).</li>
+<li>Finalizers that call back into the toolkit during GC: the GJS errors in 3.2.</li>
+<li>Handles freed while a native call still uses them: .NET&#x27;s reason for <code>SafeHandle</code>&#x27;s reference count
+(&quot;finalizable objects can be reclaimed by garbage collection while executing a method within a platform
+invoke call&quot;, <a href="https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.safehandle">SafeHandle</a>).</li>
+</ul>
+<p><strong>What this repo chose.</strong> No finalizers, no cleaners, no weak references
+(<code>grep</code> for <code>Cleaner|finalize|WeakReference</code> in <code>modules/</code> finds nothing). The journal rejects
+finalizers that delete widgets because &quot;they run on the wrong thread and race FLTK&quot; (JOURNAL, &quot;Key
+decisions&quot;). Scala Native would not run a <code>finalize</code> anyway (section 4). A cleaner is still useful as
+a <em>leak detector</em>, not a destructor (idea 4 in section 6).</p>
+<hr>
+<h2 id="4-scala-native-0513-specifics-that-matter"><a class="anchor" href="#4-scala-native-0513-specifics-that-matter">4. Scala Native 0.5.13 specifics that matter</a></h2>
+<p><strong>Default GC: Immix, non-moving.</strong> <code>GC.default</code> is Immix (<code>[SN]/tools/src/main/scala/scala/scalanative/build/GC.scala#L60</code>).
+The docs call it &quot;a mostly-precise mark-region tracing garbage collector&quot;; Commix is &quot;parallel mark and
+concurrent sweep ... based on Immix&quot; (<code>[SN]/docs/user/sbt.md#L229-L240</code>). A search of
+<code>nativelib/src/main/resources/scala-native/gc/</code> for evacuation, compaction or forwarding finds nothing,
+so objects never move. This repo&#x27;s build does not choose a GC, so it uses Immix with multithreading on
+(<code>build.sbt</code>, <code>withMultithreading(true)</code>). Consequence: a <code>Ptr</code> into a Scala array stays valid as long as
+the array is reachable; no pinning API is needed.</p>
+<p><strong>What the GC scans.</strong> The GC scans Scala thread stacks and the Scala heap. It does not scan the C++ heap
+or <code>malloc</code> memory: &quot;This memory is not scanned by the garbage collector&quot; (<code>[SN]/docs/user/interop.md#L409-L419</code>).
+Open zones are the exception: &quot;Memory of an open zone is scanned conservatively by the garbage collector&quot;
+(<code>[SN]/docs/user/interop.md#L386-L388</code>). &quot;Native storage retaining Scala object pointers is not
+automatically a GC root&quot;; <code>scalanative_GC_add_roots</code> makes it one (<code>[SN]/docs/user/embedding.md#L70-L75</code>,
+declared in <code>[SN]/nativelib/src/main/resources/scala-native/gc/shared/ScalaNativeGC.h#L98</code>).
+So it is safe for C to hold: integers, C++ pointers, <code>malloc</code> pointers, and static <code>CFuncPtr</code>s. It is
+not safe for C to hold any pointer to a Scala object or into a Scala array after the call returns. This
+repo holds none (3.3).</p>
+<p><strong>Stop-the-world and threads in C: <code>@blocking</code>.</strong> With multithreading the GC stops every thread at a
+safepoint. &quot;By default only calls to methods annotated with <code>@scala.scalanative.unsafe.blocking</code> would
+notify the GC&quot;; others &quot;might lead to deadlocks or longer GC pauses&quot;; <code>NativeConfig.strictExternCallSemantics</code>
+makes every extern call notify the GC (<code>[SN]/docs/user/lang.md#L41-L43</code>). The annotation is declared in
+<code>[SN]/nativelib/src/main/scala/scala/scalanative/unsafe/package.scala#L105-L108</code>. The compiler wraps a
+blocking call in &quot;switch to unmanaged; call; yieldpoint; switch to managed&quot;
+(<code>[SN]/tools/src/main/scala/scala/scalanative/codegen/Lower.scala#L1153-L1160</code>). The GC still scans the
+stack of a thread in a blocking call, including callee-saved registers (0.5.13 changelog, #5203,
+<code>[SN]/docs/changelog/0.5.x/0.5.13.md#L212</code>). A stuck thread makes the GC abort the process after
+<code>syncTimeout</code>, 60 seconds by default, <code>SCALANATIVE_GC_SYNC_TIMEOUT_MS</code> to change
+(<code>[SN]/docs/user/runtime.md#L150-L163</code>).</p>
+<p>This is the reverse of Go, .NET and JNI, which transition on every native call and make <em>skipping</em> the
+transition the expert option (section 1, &quot;GC transition&quot;). .NET&#x27;s rule for skipping it is a useful
+checklist for any extern that is <em>not</em> <code>@blocking</code> here: it must run briefly, never block, never call
+back into the runtime, never take locks
+(<a href="https://learn.microsoft.com/en-us/dotnet/api/system.runtime.interopservices.suppressgctransitionattribute">SuppressGCTransition</a>).
+Almost every cfltk function takes FLTK&#x27;s lock (FINDINGS 1.1) and many call back into Scala, so by .NET&#x27;s
+standard they all fail the checklist. In practice the lock is uncontended on the GUI thread, so the real
+risk is narrower: <strong>a non-<code>@blocking</code> extern that runs a nested event loop.</strong> <code>Fl_Menu_Item::pulldown</code>
+loops on <code>Fl::wait()</code> (<code>fltk/src/Fl_Menu.cxx:1053</code>) and is reachable from a menu widget&#x27;s <code>handle</code>, so a
+Scala call to <code>handleEvent(Event.Push)</code> on a menu bar or choice (<code>core/Widget.scala:233</code>) would enter it
+with the thread still marked managed. While that loop sleeps, a GC requested by another thread (every
+cats-effect worker allocates) waits until the next FLTK event re-enters Scala, and aborts after 60 s.
+The repo&#x27;s <code>@blocking</code> list covers the direct entry points (<code>sys/menu.scala:213,490-491</code>, the dialogs,
+<code>Fl_wait</code>, <code>Fl_run</code>) but not this indirect path. This is a hypothesis from reading the code; it has not
+been run. Idea 1 in section 6.</p>
+<p><strong>Callbacks re-enter managed state.</strong> In 0.5.13, every <code>@exported</code> method and every <code>CFuncPtr</code> wrapper
+gets an entry guard (<code>[SN]/tools/src/main/scala/scala/scalanative/codegen/Lower.scala#L178-L186</code>,
+<code>[SN]/tools/src/main/scala/scala/scalanative/codegen/ExternalThreadEntry.scala#L62-L77</code>). On entry it
+re-admits the thread to the GC and remembers the previous state; on return it restores it
+(<code>[SN]/nativelib/src/main/resources/scala-native/externalThreads.c#L391-L427</code>). So a callback FLTK makes
+while the GUI thread sleeps in the <code>@blocking</code> <code>Fl_wait_for</code> correctly becomes managed for its duration,
+and may pause there for a GC. The same guard lets threads created outside Scala Native call in
+(0.5.13 changelog, #5115, <code>[SN]/docs/changelog/0.5.x/0.5.13.md#L28-L32</code>). FLTK only calls back on the GUI
+thread, so this repo doesn&#x27;t need that.</p>
+<p><strong><code>CFuncPtr</code> restrictions.</strong> <code>CFuncPtrN.fromScalaFunction</code> accepts a lambda or method reference
+(<code>[SN]/docs/user/interop.md#L300-L340</code>) but refuses a lambda that captures local state, at compile time
+(<code>[SN]/nscplugin/src/main/scala-3/scala/scalanative/nscplugin/NirGenExpr.scala#L2914-L2923</code>). Module
+fields are not local state, so a trampoline may read global registries, which is the design here
+(<code>core/Callbacks.scala:60-86</code>).</p>
+<p><strong>Zone.</strong> <code>Zone { ... }</code> frees on exit; &quot;Dereferencing zone-allocated memory after the end of the zone is
+undefined behavior&quot; (<code>[SN]/docs/user/interop.md#L381-L384</code>). <code>stackalloc</code> memory lives until the method
+returns and is zeroed (<code>[SN]/docs/user/interop.md#L390-L405</code>).</p>
+<p><strong>Finalizers and <code>Cleaner</code>.</strong> &quot;Finalize method from <code>java.lang.Object</code> is never called in Scala Native&quot;
+(<code>[SN]/docs/user/lang.md#L46-L48</code>). <code>java.lang.ref.Cleaner</code> exists since 0.5.10 (changelog
+<code>[SN]/docs/changelog/0.5.x/0.5.10.md#L135-L137</code>). Its actions run on a daemon thread named
+<code>GC-WeakReferenceCleaner</code> (<code>[SN]/javalib/src/main/scala/java/lang/ref/Cleaner.scala#L20-L28</code>), never on the
+GUI thread, and only when the GC supports weak references (<code>Cleaner.scala#L42-L46</code>). Soft and phantom
+references work in Immix and Commix since 0.5.13 (<code>[SN]/docs/changelog/0.5.x/0.5.13.md#L36</code>). So a
+cleaner here could only hand work to <code>App.execute</code>, the FLTK.jl pattern.</p>
+<p><strong>Exceptions.</strong> Scala Native exceptions use the platform unwinder. The embedding guide says to &quot;catch
+failures inside Scala entry points&quot; for C callers and that &quot;arbitrary C++ exceptions must not propagate
+through Scala frames&quot; (<code>[SN]/docs/user/embedding.md#L58-L68</code>). FLTK and cfltk don&#x27;t throw (<code>-fno-exceptions</code>,
+3.6), so only the first rule matters here.</p>
+<hr>
+<h2 id="5-two-stories-step-by-step"><a class="anchor" href="#5-two-stories-step-by-step">5. Two stories, step by step</a></h2>
+<p>Each step names the world it happens in: <strong>Scala</strong> (Scala code, GC heap), <strong>C ABI</strong> (the cfltk C
+functions and <code>CFuncPtr</code> trampolines), <strong>C++</strong> (FLTK objects), <strong>OS</strong> (Cocoa / the window server).
+&quot;Memory&quot; says what is read or written. The four memory regions are: the <strong>GC heap</strong> (Scala objects),
+<strong>malloc memory</strong> (zones, <code>NativeStrings</code>, <code>PixelBuffer</code>), the <strong>C++ heap</strong> (FLTK objects made with
+<code>new</code>), and <strong>FLTK globals</strong> (event state, timer list, delete list, watch list).</p>
+<h3 id="51-the-story-of-a-click"><a class="anchor" href="#51-the-story-of-a-click">5.1 The story of a click</a></h3>
+<p>Setup: a <code>Button</code> created from Scala, with <code>setCallback(b =&gt; b.label = &quot;clicked&quot;)</code>, in a shown window,
+and the program in <code>App.run()</code>.</p>
+<ol>
+<li><strong>Scala.</strong> <code>App.loop</code> drains queued tasks, then calls <code>fl.Fl_wait_for(1e20)</code> (<code>core/App.scala:110-115</code>).
+Memory: GC heap (the task queue).</li>
+<li><strong>Scala → C ABI.</strong> <code>Fl_wait_for</code> is <code>@blocking</code> (<code>sys/fl.scala:76</code>), so the generated code marks the
+thread <em>unmanaged</em> before the call (<code>[SN]/.../Lower.scala#L1153-L1160</code>). From now on a GC on another
+thread does not wait for this thread, but still scans its stack.</li>
+<li><strong>C ABI → C++.</strong> cfltk&#x27;s <code>Fl_wait_for</code> calls <code>Fl::wait(dur)</code> (<code>cfltk/src/cfl.cpp:384-386</code>), which calls
+the macOS driver&#x27;s <code>wait</code> (<code>fltk/src/Fl_cocoa.mm:854-874</code>). It pushes an autorelease pool
+(<code>Fl_cocoa.mm:859</code>). Memory: ObjC autorelease pool.</li>
+<li><strong>C++.</strong> The generic part of <code>wait</code> deletes widgets queued with <code>Fl::delete_widget</code>, runs due timers,
+runs check callbacks and idle callbacks (<code>fltk/src/Fl_System_Driver.cxx:354-361</code>). One check callback is
+ours, <code>App.drainCheck</code> (<code>core/App.scala:48,151-153</code>), which here does nothing because no nested loop
+runs. Memory: FLTK globals (delete list, timer list).</li>
+<li><strong>C++ → OS.</strong> <code>do_queued_events</code> releases FLTK&#x27;s lock and sleeps in <code>nextEventMatchingMask</code>
+(<code>fltk/src/Fl_cocoa.mm:836-849</code>). The thread is idle in Cocoa.</li>
+<li><strong>OS.</strong> The user presses the mouse. The window server queues an <code>NSEvent</code>; <code>nextEventMatchingMask</code>
+returns it, and <code>sendEvent</code> dispatches it (<code>Fl_cocoa.mm:846</code>) to the window&#x27;s view, whose <code>mouseDown</code>
+calls <code>cocoaMouseHandler</code> (<code>Fl_cocoa.mm:2583-2585</code>). Memory: Cocoa objects (autoreleased).</li>
+<li><strong>C++.</strong> <code>cocoaMouseHandler</code> takes FLTK&#x27;s lock, converts coordinates, and calls
+<code>Fl::handle(FL_PUSH, window)</code> (<code>Fl_cocoa.mm:1056-1066,1143</code>). FLTK finds the widget under the mouse and
+calls <code>send_event</code>, which saves and sets <code>Fl::e_number</code>, <code>Fl::e_x</code>, <code>Fl::e_y</code> and calls the widget&#x27;s
+<code>handle</code> (<code>fltk/src/Fl.cxx:1257-1279</code>). Memory: FLTK globals (event state).</li>
+<li><strong>C++.</strong> The widget is a <code>Widget_Derived&lt;Fl_Button&gt;</code>. Its <code>handle</code> runs <code>Fl_Button::handle</code> first
+(<code>cfltk/include/cfltk/cfl_widget.hpp:70-79</code>): on push it sets the value and asks for a redraw
+(<code>fltk/src/Fl_Button.cxx:111-128</code>). No <code>handle</code> hook is installed, so <code>inner_handler</code> is null.
+Memory: the button&#x27;s C++ fields.</li>
+<li><strong>OS → C++.</strong> The release arrives the same way (steps 6 to 8 with <code>FL_RELEASE</code>). <code>Fl_Button::handle</code>
+reaches <code>do_callback(FL_REASON_RELEASED)</code> (<code>Fl_Button.cxx:130-150</code>).</li>
+<li><strong>C++.</strong> <code>Fl_Widget::do_callback</code> records the reason, puts an <code>Fl_Widget_Tracker</code> on the stack (it
+registers itself in FLTK&#x27;s watch list), and calls <code>callback_(widget, user_data)</code>
+(<code>fltk/src/Fl_Widget.cxx:379-383</code>). <code>callback_</code> is <code>Callbacks.onCallback</code> and <code>user_data</code> is NULL,
+both set when the callback was first installed (<code>core/Widget.scala:217-220</code> →
+<code>cfltk/include/cfltk/cfl_macros.h:392-394</code>). Memory: C stack, FLTK globals (watch list).</li>
+<li><strong>C ABI → Scala.</strong> <code>onCallback</code> is a static function made from a non-capturing lambda
+(<code>core/Callbacks.scala:60-62</code>). Its entry guard re-admits the thread to the GC
+(<code>[SN]/.../externalThreads.c#L391-L412</code>). If a GC is running, the thread waits here.</li>
+<li><strong>Scala.</strong> <code>Callbacks.guard</code> increments <code>depth</code> and opens the exception firewall
+(<code>core/Callbacks.scala:91-93</code>). <code>Registry.get</code> looks the C++ address up in a <code>LongMap</code>
+(<code>core/Callbacks.scala:32-37</code>) and finds the <code>Button</code> handle. <code>fireCallback</code> reads its <code>callback</code>
+field and calls the closure (<code>core/Widget.scala:254,326</code>). Memory: GC heap (registry, handle,
+closure).</li>
+<li><strong>Scala → C ABI → C++.</strong> The closure sets the label. <code>label_=</code> checks the thread and liveness, copies
+the string into a <code>Zone</code>, and calls <code>Fl_Button_set_label</code> (<code>core/Widget.scala:55-57,123</code>). That
+extern is not <code>@blocking</code>, so the thread stays managed. cfltk takes FLTK&#x27;s lock (already held by this
+thread, so it only bumps the count) and calls <code>copy_label</code> (<code>cfltk/include/cfltk/cfl_macros.h:145-147</code>),
+which <code>malloc</code>s FLTK&#x27;s own copy. The zone is freed when the call returns. Memory: malloc (zone, FLTK&#x27;s
+label copy), C++ heap (the button&#x27;s label field).</li>
+<li><strong>Scala → C ABI.</strong> The closure returns; <code>guard</code> decrements <code>depth</code> (<code>core/Callbacks.scala:102</code>). The
+entry guard restores the <em>unmanaged</em> state the thread had in step 2
+(<code>[SN]/.../externalThreads.c#L414-L427</code>).</li>
+<li><strong>C++.</strong> <code>do_callback</code> checks the tracker: if the callback deleted the button, it stops; otherwise it
+clears the &quot;changed&quot; flag (<code>fltk/src/Fl_Widget.cxx:384-386</code>). The tracker leaves the watch list.
+<code>cocoaMouseHandler</code> unlocks (<code>Fl_cocoa.mm:1156</code>).</li>
+<li><strong>C++ → OS.</strong> Back in <code>do_queued_events</code>, the loop takes FLTK&#x27;s lock again and returns
+(<code>Fl_cocoa.mm:849-851</code>). On the next <code>wait</code>, <code>Fl::flush</code> redraws the button with its new label
+(<code>Fl_cocoa.mm:866</code>); with a <code>draw</code> hook, that would re-enter Scala through <code>onDraw</code>, as in steps 11
+to 14. The autorelease pool is released (<code>Fl_cocoa.mm:873</code>).</li>
+<li><strong>C ABI → Scala.</strong> <code>Fl_wait_for</code> returns; the thread switches back to managed. <code>App.loop</code> drains any
+queued tasks, each inside its own autorelease pool (<code>core/App.scala:111,155-173</code>, FINDINGS 1.11),
+and waits again.</li>
+</ol>
+<p><strong>In the effect layer</strong>, step 12 differs. The callback installed by <code>installCallback</code> publishes to a
+<code>Hub</code> (<code>effect/Widget.scala:88-95</code>). Each subscriber&#x27;s snapshot runs right there, on the GUI thread,
+and its result is pushed into that subscriber&#x27;s queue without blocking (<code>effect/Hub.scala:30-41</code>).
+The fiber reading <code>callbacks(...)</code> (<code>effect/Widget.scala:73-74</code>) wakes later on a cats-effect thread.
+Memory: GC heap (queues), touched by two threads through a lock-free queue.</p>
+<h3 id="52-the-story-of-a-widgets-life"><a class="anchor" href="#52-the-story-of-a-widgets-life">5.2 The story of a widget&#x27;s life</a></h3>
+<ol>
+<li><strong>Scala.</strong> <code>Button(10, 10, 80, 30, &quot;Hi&quot;)</code> calls <code>WidgetCompanion.apply</code> → <code>Widget.create</code>
+(<code>core/Widget.scala:346,313-317</code>). <code>checkThread</code> makes this the GUI thread on first use, and <code>App.init</code>
+initialises FLTK, takes FLTK&#x27;s lock once and installs <code>drainCheck</code> (<code>core/App.scala:42-50,62-69</code>).</li>
+<li><strong>Scala → C ABI → C++.</strong> <code>ops.new(x, y, w, h, null)</code> calls <code>Fl_Button_new</code>, which does
+<code>new Fl_Button_Derived(...)</code> under the lock (<code>cfltk/include/cfltk/cfl_macros.h:119-124</code>). The C++
+constructor adds the widget to <code>Fl_Group::current()</code>, so the open window now owns it. The title is NULL
+on purpose (FINDINGS 2.1). Memory: C++ heap (the widget, with cfltk&#x27;s extra hook fields,
+<code>cfl_widget.hpp:22-37</code>), the parent&#x27;s child array.</li>
+<li><strong>Scala.</strong> The <code>Button</code> handle is constructed. Because it was created from Scala, the constructor
+adds it to <code>Registry.own</code> under its C++ address and installs <code>onDeleted</code> as cfltk&#x27;s deletion callback
+(<code>core/Widget.scala:40-42</code>). Memory: GC heap (handle, registry entry), C++ heap (the <code>deleter</code> field,
+<code>cfl_macros.h:415-420</code>).</li>
+<li><strong>Scala → C++.</strong> The label is set with <code>copy_label</code> (<code>core/Widget.scala:316</code>; step 13 of the click).</li>
+<li><strong>Scala.</strong> <code>setCallback</code> stores the closure in the handle and, the first time, points the C++
+<code>callback_</code> at <code>onCallback</code> with NULL user data (<code>core/Widget.scala:217-220</code>). Memory: GC heap
+(closure), C++ heap (<code>callback_</code>, <code>user_data_</code>).</li>
+<li><strong>Scala.</strong> Each later call goes through <code>p</code>: GUI-thread check, then <code>isDeleted</code>, then the C call
+(<code>core/Widget.scala:55-68</code>). The handle stays strongly reachable from the registry while the C++
+widget exists, even if user code drops it, so <code>parent.child(0)</code> returns the same object later
+(<code>core/Widget.scala:295-297</code>).</li>
+<li><strong>Scala → C++ (immediate delete).</strong> Outside any callback, <code>window.delete()</code> removes the window from its
+parent and calls <code>ops.delete</code>, cfltk&#x27;s <code>delete (Fl_Window_Derived *)self</code>
+(<code>core/Widget.scala:266-273</code>, <code>cfltk/include/cfltk/cfl_macros.h:250-252</code>).</li>
+<li><strong>C++ → C ABI → Scala.</strong> <code>~Widget_Derived&lt;Fl_Window&gt;</code> runs first and calls the deleter
+(<code>cfl_widget.hpp:105-109</code>). <code>onDeleted</code> enters Scala and calls <code>Registry.ownDeleted</code>, which removes the
+entry and calls <code>markDeleted</code>: the handle is marked gone, its closures are dropped, and <code>onDelete</code>
+listeners run (<code>core/Callbacks.scala:40-41,83-86</code>, <code>core/Widget.scala:280-287</code>). Nothing touches the
+C++ object. Memory: GC heap only.</li>
+<li><strong>C++.</strong> Then <code>~Fl_Group</code> calls <code>clear()</code>, which deletes each child (<code>fltk/src/Fl_Group.cxx:446-450</code>).
+For the button this repeats step 8: its deleter runs, its registry entry goes, its closure is dropped.
+Then <code>~Fl_Widget</code> runs for each object: it nulls every watched pointer to it (which is how trackers
+learn), frees the copied label and removes the widget from its parent (<code>fltk/src/Fl_Widget.cxx:165-185</code>,
+<code>fltk/src/Fl.cxx:1996-2005</code>). Memory: C++ heap freed, malloc (label copies) freed, FLTK globals (watch
+list) updated.</li>
+<li><strong>Scala (deferred delete).</strong> If step 7 happens inside a callback (<code>Callbacks.depth &gt; 0</code>), the handle is
+marked dead at once and <code>Fl_delete_widget</code> queues the C++ object instead (<code>core/Widget.scala:270-272</code>;
+<code>fltk/src/Fl.cxx:1823-1851</code> hides it and appends it to the delete list). Steps 8 and 9 happen at the
+start of the next wait (<code>fltk/src/Fl_System_Driver.cxx:357</code>, <code>fltk/src/Fl.cxx:1865-1872</code>).
+<code>markDeleted</code> runs a second time from the deleter and does nothing (<code>core/Widget.scala:281</code>).</li>
+<li><strong>Scala.</strong> The handle object is now an ordinary dead Scala object. Any use throws
+<code>WidgetDeletedException</code>. When user code drops its last reference, the GC frees it. The GC never frees
+C++ memory, at any step.</li>
+<li><strong>Foreign variant.</strong> A widget FLTK created itself, reached through <code>child(i)</code> or <code>parent</code>, is wrapped
+once by <code>Foreign.wrap</code>, which finds its real class with a chain of <code>dynamic_cast</code>s
+(<code>core/Foreign.scala:14-17</code>). Its handle gets an <code>Fl_Widget_Tracker</code> instead of a deleter
+(<code>core/Widget.scala:43-45</code>; C++ heap, and an entry in FLTK&#x27;s watch list). Its death is noticed when the
+handle is next used (<code>core/Widget.scala:51-53</code>) or by the sweep every 256 lookups
+(<code>core/Callbacks.scala:35-36,45-47</code>); the tracker is then freed (<code>core/Widget.scala:284</code>).</li>
+</ol>
+<hr>
+<h2 id="6-ideas-from-other-ecosystems-ranked"><a class="anchor" href="#6-ideas-from-other-ecosystems-ranked">6. Ideas from other ecosystems, ranked</a></h2>
+<p>Ranked by risk removed per unit of work. None is implemented. Items 1 to 3 need tests that run a GUI,
+so they wait for a quiet desktop.</p>
+<ol>
+<li><strong>Close the &quot;nested loop inside a non-<code>@blocking</code> extern&quot; GC gap.</strong> <em>Problem:</em> a nested loop entered
+from Scala through a non-blocking extern (for example <code>handleEvent(Event.Push)</code> on a menu widget,
+<code>core/Widget.scala:233</code> → <code>Fl_Menu_Item::pulldown</code>, <code>fltk/src/Fl_Menu.cxx:1053</code>) keeps the GUI thread
+marked managed while it sleeps, so other threads&#x27; GCs wait for the next event and the process aborts
+after 60 s (section 4). <em>From:</em> Go, .NET and JNI transition on every native call by default; .NET&#x27;s
+<code>SuppressGCTransition</code> checklist. <em>Options:</em> mark the <code>handle_event</code> and <code>do_callback</code> externs of the
+menu family <code>@blocking</code>; or measure <code>NativeConfig.strictExternCallSemantics</code> (every extern
+transitions; the cost is likely small next to cfltk&#x27;s per-call pthread lock, but unmeasured).
+<em>Test:</em> a worker allocating in a loop while the GUI thread sits in a menu pulled down from
+<code>handleEvent</code>, with <code>SCALANATIVE_GC_SYNC_TIMEOUT_MS</code> set low.</li>
+<li><strong>One exception firewall for every trampoline.</strong> <em>Problem:</em> <code>drainCheck</code> is the only C entry point
+not wrapped in <code>Callbacks.guard</code> (<code>core/App.scala:151-153</code>); a fatal throwable from a task in a nested
+loop unwinds through <code>-fno-exceptions</code> C++ and leaves FLTK&#x27;s lock count wrong (3.6). <em>From:</em> Rust 1.81
+(abort on unwind out of <code>extern &quot;C&quot;</code>), PyQt 5.5 (<code>qFatal</code>). <em>Fix:</em> wrap it, and add a test that greps
+every <code>CFuncPtr.fromScalaFunction</code> in <code>modules/</code> for a <code>guard</code> call.</li>
+<li><strong>GC-stress mode for callbacks.</strong> <em>Problem:</em> the claim &quot;C never holds a Scala pointer&quot; is checked by
+design, not by a test that would catch a regression. <em>From:</em> .NET&#x27;s <code>gcUnmanagedToManaged</code> debugging
+assistant, which &quot;force[s] a garbage collection before every callback&quot;
+(<a href="https://learn.microsoft.com/en-us/dotnet/framework/debug-trace-profile/callbackoncollecteddelegate-mda">callbackOnCollectedDelegate</a>),
+and Go&#x27;s <code>cgocheck</code>. <em>How:</em> a debug flag that calls <code>System.gc()</code> at the start of <code>Callbacks.guard</code>,
+used by <code>examples/stress</code> and the soak; plus a low <code>SCALANATIVE_GC_SYNC_TIMEOUT_MS</code> in those runs so a
+missing <code>@blocking</code> fails fast with Scala Native&#x27;s stuck-thread report (<code>[SN]/docs/user/runtime.md#L150-L172</code>).</li>
+<li><strong>Leak detector for closeables, built on <code>Cleaner</code>.</strong> <em>Problem:</em> an owned <code>Image</code>, <code>PixelBuffer</code>,
+<code>Offscreen</code> or surface that is dropped without <code>close()</code> leaks native memory silently. <em>From:</em> FLTK.jl&#x27;s
+finalizers that only enqueue (other-bindings B4), .NET&#x27;s <code>SafeHandle</code>, and Netty-style leak detection.
+<em>How:</em> register each owned closeable with a <code>Cleaner</code> whose action captures only the raw pointer and
+the <code>ops</code> object, and calls <code>App.execute</code> to report (debug) or free (optional) on the GUI thread. The
+action runs on Scala Native&#x27;s cleaner thread (<code>[SN]/javalib/.../Cleaner.scala#L20-L28</code>), so it must not
+call FLTK itself. <code>TextBuffer.live</code> holds owned buffers strongly (<code>core/TextBuffer.scala:236</code>), so
+buffers would need a weak registry first.</li>
+<li><strong>Handle equality that survives address reuse.</strong> <em>Problem:</em> a dead handle is <code>==</code> to a new widget that
+<code>malloc</code> placed at the same address (<code>core/Widget.scala:71-74</code>; 3.2). <em>From:</em> .NET&#x27;s handle-recycling
+warning in <code>SafeHandle</code>. <em>Fix:</em> make a deleted handle equal only to itself (<code>eq</code>), or add an incarnation
+number. Cheap; needs a regression test that deletes and recreates widgets until an address repeats.</li>
+<li><strong>Track detached widgets, like SIP&#x27;s ownership flags.</strong> <em>Problem:</em> <code>GroupExt.remove</code> leaves a widget
+with no owner, and nothing reports it if it is never deleted. <em>From:</em> SIP&#x27;s <code>TransferBack</code> and
+<code>sip.ispyowned</code>-style queries. <em>How:</em> a <code>Diagnostics.counts</code> entry for widgets created from Scala that
+have no parent and are not windows; the soak would then catch the leak.</li>
+<li><strong>A &quot;fatal&quot; error policy for tests.</strong> <em>Problem:</em> <code>App.onError</code> prints and continues
+(<code>core/App.scala:181</code>); a test run can pass with errors nobody reads (the runner checks
+<code>App.errorCount</code>, but user programs don&#x27;t). <em>From:</em> PyQt 5.5&#x27;s change to abort by default because
+<code>stderr</code> goes unread. <em>How:</em> an option that stops the loop and rethrows the first error from <code>run()</code>
+(other-bindings A6 proposed the same).</li>
+</ol>
+<p><strong>Patterns examined and not recommended.</strong></p>
+<ul>
+<li><em>Toggle references.</em> They solve &quot;the GC may free a C object while C still uses it&quot;. Here the GC
+never frees C++ objects, and PyGObject has just removed them (3.1).</li>
+<li><em>GC-owned widgets with finalizers.</em> Qt Jambi&#x27;s leak and SWT&#x27;s reasoning (3.1, 3.7), and Scala Native
+runs no <code>finalize</code>.</li>
+<li><em>Stable references / <code>scalanative_GC_add_roots</code> for callback data.</em> A stale root is a dangling pointer;
+a stale id is harmless. Scala Native&#x27;s own guide prefers the registry (3.3).</li>
+<li><em>Locking around calls from any thread instead of confinement.</em> JavaFX&#x27;s inconsistent checks show what
+partial enforcement costs; SWT and this repo check every call (3.5).</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="fp-architectures.html" title="Functional UI architectures">&larr; Functional UI architectures</a><a class="next" href="recipe-catalog.html" title="Recipe and tutorial catalog">Recipe and tutorial catalog &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>
