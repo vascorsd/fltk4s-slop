@@ -148,8 +148,11 @@ object App extends AppExtras:
   // Only drain when a nested loop is running: started by a task we're running
   // (loopDraining) or by a widget callback (depth > 0). The checks run at the
   // start of our own top-level wait are skipped: our loop drains right after.
+  // Called by FLTK: nothing may unwind into C. drain() reports non-fatal errors
+  // per task; noUnwind stops fatal ones (without counting as a callback, so
+  // deleting widgets from these tasks isn't deferred).
   private val drainCheck: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
-    if App.loopDraining || Callbacks.depth > 0 then App.drain()
+    Callbacks.noUnwind(if App.loopDraining || Callbacks.depth > 0 then App.drain())
   }
 
   private def drain(): Unit =

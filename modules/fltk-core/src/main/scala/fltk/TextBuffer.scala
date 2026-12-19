@@ -46,8 +46,11 @@ final class TextBuffer private (ptr0: Ptr[Fl_Text_Buffer], val owned: Boolean) e
   def raw: Ptr[Fl_Text_Buffer] = { check(); ptr0 }
   private def p = raw
 
+  /** The same open buffer. A closed buffer equals only itself, not a new buffer
+    * at the same address (regress/handle_address_reuse).
+    */
   override def equals(o: Any): Boolean = o match
-    case b: TextBuffer => b.ptr0Long == ptr0Long
+    case b: TextBuffer => (b eq this) || (b.ptr0Long == ptr0Long && !closed && !b.closed)
     case _             => false
   private[fltk] def ptr0Long: Long = ptr0.toLong
   override def hashCode: Int = ptr0Long.hashCode

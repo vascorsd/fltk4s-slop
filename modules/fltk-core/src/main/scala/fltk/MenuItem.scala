@@ -46,8 +46,11 @@ final class MenuItem private[fltk] (private[fltk] val ptr0: Ptr[Fl_Menu_Item], p
       case MenuItem.Owner.Of(menu) => !menu.isDeleted && menu.menuGeneration == gen
       case MenuItem.Owner.Array(a) => !a.closed
 
+  /** The same item of an unchanged menu. A stale handle equals only itself, not
+    * whatever item later sits at its address (regress/handle_address_reuse).
+    */
   override def equals(o: Any): Boolean = o match
-    case i: MenuItem => i.ptr0 == ptr0
+    case i: MenuItem => (i eq this) || (i.ptr0 == ptr0 && isValid && i.isValid)
     case _           => false
   override def hashCode: Int = ptr0.toLong.hashCode
   override def toString: String = s"MenuItem@${java.lang.Long.toHexString(ptr0.toLong)}"

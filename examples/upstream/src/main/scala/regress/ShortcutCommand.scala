@@ -14,7 +14,7 @@ private object ShortcutCommandFltk:
 
 /** `Shortcut.Command` and `Shortcut.Control` must be what FLTK itself uses
   * for `FL_COMMAND` and `FL_CONTROL` (Cmd and Ctrl on macOS). Checked against
-  * FLTK's functions, so no window is needed.
+  * FLTK's functions (the window only gives the smoke test an event loop).
   */
 object ShortcutCommand extends harness.Example:
   def source = harness.Source.regression(
@@ -24,6 +24,12 @@ object ShortcutCommand extends harness.Example:
   )
 
   def run(): Unit =
+    val w = Window(200, 60, "Shortcut.Command")
+    w.end()
+    w.show()
+    App.run()
+
+  override def selfTest(): Unit =
     val cmd  = ShortcutCommandFltk.fl_command_modifier()
     val ctrl = ShortcutCommandFltk.fl_control_modifier()
     if Shortcut.Command.code != cmd then throw AssertionError(s"Shortcut.Command ${Shortcut.Command.code}, FLTK $cmd")

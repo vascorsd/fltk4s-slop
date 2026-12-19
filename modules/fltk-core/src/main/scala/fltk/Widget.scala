@@ -67,10 +67,12 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
   final def widgetPtr: Ptr[Fl_Widget] = raw.asInstanceOf[Ptr[Fl_Widget]]
   protected final def p: Raw = { check(); ptr0 }
 
-  /** Same C++ widget (two handles to one widget are `==` too). */
-  override def equals(o: Any): Boolean = o match
-    case w: Widget => w.ptr0 == ptr0
-    case _         => false
+  /** Identity. There is one handle per C++ widget (every lookup goes through
+    * the registry), so this is "the same widget". Comparing addresses instead
+    * made a deleted widget's handle equal to a new widget malloc put at the
+    * same address (regress/handle_address_reuse).
+    */
+  override def equals(o: Any): Boolean = o.asInstanceOf[AnyRef] eq this
   override def hashCode: Int = ptr0.toLong.hashCode
   override def toString: String =
     s"${getClass.getSimpleName}@${java.lang.Long.toHexString(ptr0.toLong)}" + (if gone then " (deleted)" else "")

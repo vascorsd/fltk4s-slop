@@ -306,8 +306,12 @@ final class TreeItem private[fltk] (val tree: Tree, private val ptr0: Ptr[Fl_Tre
   /** The C++ pointer, for calling `fltk.sys` directly. */
   def raw: Ptr[Fl_Tree_Item] = ip
 
+  private def alive: Boolean = !tree.isDeleted && !tree.itemDead(ptr0, born)
+  /** The same live item. A handle of a deleted item equals only itself, not a
+    * new item at the same address (regress/handle_address_reuse).
+    */
   override def equals(o: Any): Boolean = o match
-    case i: TreeItem => i.ptr0 == ptr0
+    case i: TreeItem => (i eq this) || (i.ptr0 == ptr0 && (i.tree eq tree) && alive && i.alive)
     case _           => false
   override def hashCode: Int = ptr0.toLong.hashCode
   override def toString: String = s"TreeItem@${java.lang.Long.toHexString(ptr0.toLong)}"

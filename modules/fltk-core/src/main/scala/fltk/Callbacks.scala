@@ -100,3 +100,14 @@ private[fltk] object Callbacks:
         stdlib.abort()
         fallback
     finally depth -= 1
+
+  /** [[guard]] without counting as a callback: for C entry points that run
+    * library code which already reports its own errors (App's task drain).
+    */
+  def noUnwind(body: => Unit): Unit =
+    try body
+    catch
+      case NonFatal(t) => App.reportError(t)
+      case t: Throwable =>
+        t.printStackTrace()
+        stdlib.abort()

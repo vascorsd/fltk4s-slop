@@ -47,6 +47,8 @@ enum Project(
   case ThisRepo extends Project("scala-native-fltk", "", "", "CC0-1.0", "", "no copyright claimed")
   /** Written for this repo's manual (docs/manual/recipes.md): small programs that answer one question. */
   case Recipe extends Project("recipe", "", "", "CC0-1.0", "", "no copyright claimed")
+  /** A step of one of the manual's tutorials (docs/manual/tutorial-*.md). */
+  case Tutorial extends Project("tutorial", "", "", "CC0-1.0", "", "no copyright claimed")
 
 /** A link to a bug report, a line of upstream code, a note... */
 final case class Ref(title: String, url: String)
@@ -66,7 +68,7 @@ final case class Source(
     summary: String = ""
 ):
   def url: Option[String] = Option.when(!project.local)(project.url(path))
-  override def toString: String = url.getOrElse(s"${if project == Project.Recipe then "recipe" else "regression test"}: $summary")
+  override def toString: String = url.getOrElse(s"${if project == Project.ThisRepo then "regression test" else project.title}: $summary")
 
 object Source:
   def fltkRs(path: String, derived: Source*): Source      = Source(Project.FltkRs, path, derived.toList)
@@ -86,3 +88,7 @@ object Source:
   /** A recipe for the manual. `summary`: the question it answers; `refs`: where the idea came from. */
   def recipe(summary: String, refs: Ref*): Source =
     Source(Project.Recipe, "", Nil, refs.toList, summary)
+
+  /** A tutorial step. `summary`: what this step adds; `refs`: where the idea came from. */
+  def tutorial(summary: String, refs: Ref*): Source =
+    Source(Project.Tutorial, "", Nil, refs.toList, summary)
