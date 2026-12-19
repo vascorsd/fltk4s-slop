@@ -412,13 +412,21 @@ number of the board on screen:</p>
 
     <span class="k">var</span> game = Game()
 
+    <span class="c">// &quot;3. X 5&quot;: the third move, X took square 5 (the keys 1 to 9).</span>
+    <span class="k">def</span> describe(m: Int): String =
+      <span class="k">if</span> m == 0 <span class="k">then</span> <span class="s">&quot;Game start&quot;</span>
+      <span class="k">else</span>
+        <span class="k">val</span> square = (0 to 8).find(s =&gt; game.history(m)(s) != game.history(m - 1)(s)).fold(0)(_ + 1)
+        <span class="k">val</span> player = <span class="k">if</span> m % 2 == 1 <span class="k">then</span> Player.X <span class="k">else</span> Player.O
+        s<span class="s">&quot;$m. $player $square&quot;</span>
+
     <span class="k">def</span> render(): Unit =
       <span class="k">for</span> (square, cell) &lt;- squares.zip(game.board) <span class="k">do</span> square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
       status.label = game.status
       <span class="c">// One line per board in the history; lines are numbered from 1.</span>
       <span class="k">while</span> moves.size &gt; game.history.size <span class="k">do</span> moves.remove(moves.size)
-      <span class="k">while</span> moves.size &lt; game.history.size <span class="k">do</span>
-        moves.add(<span class="k">if</span> moves.size == 0 <span class="k">then</span> <span class="s">&quot;Game start&quot;</span> <span class="k">else</span> s<span class="s">&quot;Move #${moves.size}&quot;</span>)
+      <span class="k">for</span> m &lt;- game.history.indices <span class="k">do</span>
+        <span class="k">if</span> m &lt; moves.size <span class="k">then</span> moves.setText(m + 1, describe(m)) <span class="k">else</span> moves.add(describe(m))
       moves.select(game.move + 1)
 
     <span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
@@ -437,9 +445,14 @@ number of the board on screen:</p>
 <ul>
 <li><code>HoldBrowser</code> is a list where one line stays selected. Its lines are numbered from 1; <code>value</code> is the
 selected line, or 0 when none is.</li>
-<li><code>render()</code> makes the list as long as the history, removing or adding lines at the end, and selects
-the line of the board on screen. It doesn&#x27;t clear and refill the list, which would lose the scroll
-position.</li>
+<li><code>render()</code> makes the list as long as the history, removing or adding lines at the end, rewrites
+the text of the others (going back and playing a different move changes them), and selects the line
+of the board on screen. It doesn&#x27;t clear and refill the list, which would lose the scroll position.</li>
+<li><code>describe(m)</code> finds the square move <code>m</code> took by comparing the board with the one before it. Its
+number is the key that plays it.</li>
+<li>Clicking a line only shows that board; the moves after it stay in the list until you play a square
+from there. &quot;Game start&quot; followed by a square is a new game, so the &quot;New game&quot; button of step 5 is
+gone.</li>
 <li>The whole game is in one variable, <code>game</code>. Going back is <code>game = game.goTo(n)</code>; no square needs
 to be &quot;un-played&quot;.</li>
 </ul>
@@ -486,6 +499,20 @@ function too, so it can be tested without a window.</p>
     <span class="k">var</span> game = Game()
     <span class="k">var</span> pending: Option[Timeout] = None <span class="c">// the computer&#x27;s move, while it &quot;thinks&quot;</span>
 
+    <span class="c">// The list shows the start, every board where it&#x27;s your turn again, and</span>
+    <span class="c">// the last board. Choosing a line only shows that board: nothing is lost</span>
+    <span class="c">// until you play a square from there.</span>
+    <span class="k">def</span> shown: Vector[Int] =
+      game.history.indices.filter(m =&gt; m % 2 == 0 || m == game.history.size - 1).toVector
+
+    <span class="c">// &quot;2. X 5, O 1&quot;: round 2, X took square 5 and O took square 1 (the keys 1 to 9).</span>
+    <span class="k">def</span> describe(m: Int): String =
+      <span class="k">def</span> square(k: Int) = (0 to 8).find(s =&gt; game.history(k)(s) != game.history(k - 1)(s)).fold(0)(_ + 1)
+      <span class="k">val</span> round = (m + 1) / 2
+      <span class="k">if</span> m == 0 <span class="k">then</span> <span class="s">&quot;Game start&quot;</span>
+      <span class="k">else</span> <span class="k">if</span> m % 2 == 1 <span class="k">then</span> s<span class="s">&quot;$round. X ${square(m)}&quot;</span>
+      <span class="k">else</span> s<span class="s">&quot;$round. X ${square(m - 1)}, O ${square(m)}&quot;</span>
+
     <span class="k">def</span> render(): Unit =
       <span class="k">val</span> winning = Board.winningLine(game.board).getOrElse(Nil)
       <span class="k">for</span> ((square, cell), i) &lt;- squares.zip(game.board).zipWithIndex <span class="k">do</span>
@@ -493,10 +520,11 @@ function too, so it can be tested without a window.</p>
         square.color = <span class="k">if</span> winning.contains(i) <span class="k">then</span> Color.Green <span class="k">else</span> Color.Background
         square.redraw()
       status.label = game.status
-      <span class="k">while</span> moves.size &gt; game.history.size <span class="k">do</span> moves.remove(moves.size)
-      <span class="k">while</span> moves.size &lt; game.history.size <span class="k">do</span>
-        moves.add(<span class="k">if</span> moves.size == 0 <span class="k">then</span> <span class="s">&quot;Game start&quot;</span> <span class="k">else</span> s<span class="s">&quot;Move #${moves.size}&quot;</span>)
-      moves.select(game.move + 1)
+      <span class="k">val</span> lines = shown
+      <span class="k">while</span> moves.size &gt; lines.size <span class="k">do</span> moves.remove(moves.size)
+      <span class="k">for</span> (m, n) &lt;- lines.zipWithIndex <span class="k">do</span>
+        <span class="k">if</span> n &lt; moves.size <span class="k">then</span> moves.setText(n + 1, describe(m)) <span class="k">else</span> moves.add(describe(m))
+      moves.select(lines.indexOf(game.move) + 1)
 
     <span class="k">def</span> stopThinking(): Unit = { pending.foreach(_.cancel()); pending = None }
 
@@ -505,23 +533,26 @@ function too, so it can be tested without a window.</p>
       computerMove(game.board, game.next).foreach(i =&gt; game = game.play(i))
       render()
 
+    <span class="c">// Never sleep in a callback: the window would freeze. Ask for a call</span>
+    <span class="c">// later instead; the event loop keeps running meanwhile.</span>
+    <span class="k">def</span> thinkThenPlay(): Unit = pending = Some(App.addTimeout(0.5)(_ =&gt; computerPlays()))
+
     <span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
       square.setCallback { _ =&gt;
         <span class="k">if</span> pending.isEmpty &amp;&amp; game.next == Player.X <span class="k">then</span>
           <span class="k">val</span> before = game
           game = game.play(i)
           render()
-          <span class="k">if</span> game != before &amp;&amp; !game.over <span class="k">then</span>
-            <span class="c">// Never sleep in a callback: the window would freeze. Ask for a</span>
-            <span class="c">// call later instead; the event loop keeps running meanwhile.</span>
-            pending = Some(App.addTimeout(0.5)(_ =&gt; computerPlays()))
+          <span class="k">if</span> game != before &amp;&amp; !game.over <span class="k">then</span> thinkThenPlay()
       }
 
     moves.setCallback { m =&gt;
       stopThinking()
-      <span class="k">if</span> m.value &gt; 0 <span class="k">then</span> game = game.goTo(m.value - 1)
+      <span class="k">if</span> m.value &gt; 0 <span class="k">then</span> game = game.goTo(shown(m.value - 1))
       render()
-      <span class="k">if</span> !game.over &amp;&amp; game.next == Player.O <span class="k">then</span> computerPlays()
+      <span class="c">// Only the last board can be one where the computer hasn&#x27;t answered</span>
+      <span class="c">// yet, so its move here drops nothing.</span>
+      <span class="k">if</span> !game.over &amp;&amp; game.next == Player.O <span class="k">then</span> thinkThenPlay()
     }
 
     render()
@@ -533,8 +564,14 @@ function too, so it can be tested without a window.</p>
 <code>Thread.sleep(500)</code> before its move. That would freeze the window: while a callback runs, the event
 loop doesn&#x27;t, so nothing is drawn and no click is handled. <code>App.addTimeout(0.5)(...)</code> asks the loop
 to call a function later and returns at once (<a href="tutorial-timers-threads.html">Timers and threads</a>).</li>
-<li>The <code>Timeout</code> it returns can be cancelled. Clicking a move in the list cancels a pending computer
+<li>The <code>Timeout</code> it returns can be cancelled. Clicking a line in the list cancels a pending computer
 move (<code>stopThinking</code>), so the computer never plays on a board you just left.</li>
+<li><strong>The list shows rounds now.</strong> With a computer opponent, a board where it&#x27;s the computer&#x27;s turn is
+only a moment between your move and its answer. If the list showed it, choosing it would leave two
+bad choices: wait for you (but you can&#x27;t play O) or let the computer play at once, which throws away
+every move after it, just for looking. So <code>shown</code> keeps the boards where it&#x27;s your turn, plus the
+last board. Looking back never changes the game; only playing a square does. The one board in the
+list where the computer still has to answer is the last one, so answering there drops nothing.</li>
 <li><strong>Colours.</strong> The squares of the winning line get <code>Color.Green</code>; the others go back to
 <code>Color.Background</code>, the default for buttons. <code>redraw()</code> asks FLTK to draw them again.</li>
 <li><strong>Scheme.</strong> <code>App.setScheme(Scheme.Gtk)</code> changes how every widget is drawn (gradients, rounded

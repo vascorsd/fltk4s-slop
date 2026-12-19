@@ -392,13 +392,21 @@ object TicTacToe:
 
     var game = Game()
 
+    // "3. X 5": the third move, X took square 5 (the keys 1 to 9).
+    def describe(m: Int): String =
+      if m == 0 then "Game start"
+      else
+        val square = (0 to 8).find(s => game.history(m)(s) != game.history(m - 1)(s)).fold(0)(_ + 1)
+        val player = if m % 2 == 1 then Player.X else Player.O
+        s"$m. $player $square"
+
     def render(): Unit =
       for (square, cell) <- squares.zip(game.board) do square.label = cell.fold("")(_.toString)
       status.label = game.status
       // One line per board in the history; lines are numbered from 1.
       while moves.size > game.history.size do moves.remove(moves.size)
-      while moves.size < game.history.size do
-        moves.add(if moves.size == 0 then "Game start" else s"Move #${moves.size}")
+      for m <- game.history.indices do
+        if m < moves.size then moves.setText(m + 1, describe(m)) else moves.add(describe(m))
       moves.select(game.move + 1)
 
     for (square, i) <- squares.zipWithIndex do
@@ -419,9 +427,14 @@ object TicTacToe:
 
 - `HoldBrowser` is a list where one line stays selected. Its lines are numbered from 1; `value` is the
   selected line, or 0 when none is.
-- `render()` makes the list as long as the history, removing or adding lines at the end, and selects
-  the line of the board on screen. It doesn't clear and refill the list, which would lose the scroll
-  position.
+- `render()` makes the list as long as the history, removing or adding lines at the end, rewrites
+  the text of the others (going back and playing a different move changes them), and selects the line
+  of the board on screen. It doesn't clear and refill the list, which would lose the scroll position.
+- `describe(m)` finds the square move `m` took by comparing the board with the one before it. Its
+  number is the key that plays it.
+- Clicking a line only shows that board; the moves after it stay in the list until you play a square
+  from there. "Game start" followed by a square is a new game, so the "New game" button of step 5 is
+  gone.
 - The whole game is in one variable, `game`. Going back is `game = game.goTo(n)`; no square needs
   to be "un-played".
 
@@ -472,6 +485,20 @@ object TicTacToe:
     var game = Game()
     var pending: Option[Timeout] = None // the computer's move, while it "thinks"
 
+    // The list shows the start, every board where it's your turn again, and
+    // the last board. Choosing a line only shows that board: nothing is lost
+    // until you play a square from there.
+    def shown: Vector[Int] =
+      game.history.indices.filter(m => m % 2 == 0 || m == game.history.size - 1).toVector
+
+    // "2. X 5, O 1": round 2, X took square 5 and O took square 1 (the keys 1 to 9).
+    def describe(m: Int): String =
+      def square(k: Int) = (0 to 8).find(s => game.history(k)(s) != game.history(k - 1)(s)).fold(0)(_ + 1)
+      val round = (m + 1) / 2
+      if m == 0 then "Game start"
+      else if m % 2 == 1 then s"$round. X ${square(m)}"
+      else s"$round. X ${square(m - 1)}, O ${square(m)}"
+
     def render(): Unit =
       val winning = Board.winningLine(game.board).getOrElse(Nil)
       for ((square, cell), i) <- squares.zip(game.board).zipWithIndex do
@@ -479,10 +506,11 @@ object TicTacToe:
         square.color = if winning.contains(i) then Color.Green else Color.Background
         square.redraw()
       status.label = game.status
-      while moves.size > game.history.size do moves.remove(moves.size)
-      while moves.size < game.history.size do
-        moves.add(if moves.size == 0 then "Game start" else s"Move #${moves.size}")
-      moves.select(game.move + 1)
+      val lines = shown
+      while moves.size > lines.size do moves.remove(moves.size)
+      for (m, n) <- lines.zipWithIndex do
+        if n < moves.size then moves.setText(n + 1, describe(m)) else moves.add(describe(m))
+      moves.select(lines.indexOf(game.move) + 1)
 
     def stopThinking(): Unit = { pending.foreach(_.cancel()); pending = None }
 
@@ -491,23 +519,26 @@ object TicTacToe:
       computerMove(game.board, game.next).foreach(i => game = game.play(i))
       render()
 
+    // Never sleep in a callback: the window would freeze. Ask for a call
+    // later instead; the event loop keeps running meanwhile.
+    def thinkThenPlay(): Unit = pending = Some(App.addTimeout(0.5)(_ => computerPlays()))
+
     for (square, i) <- squares.zipWithIndex do
       square.setCallback { _ =>
         if pending.isEmpty && game.next == Player.X then
           val before = game
           game = game.play(i)
           render()
-          if game != before && !game.over then
-            // Never sleep in a callback: the window would freeze. Ask for a
-            // call later instead; the event loop keeps running meanwhile.
-            pending = Some(App.addTimeout(0.5)(_ => computerPlays()))
+          if game != before && !game.over then thinkThenPlay()
       }
 
     moves.setCallback { m =>
       stopThinking()
-      if m.value > 0 then game = game.goTo(m.value - 1)
+      if m.value > 0 then game = game.goTo(shown(m.value - 1))
       render()
-      if !game.over && game.next == Player.O then computerPlays()
+      // Only the last board can be one where the computer hasn't answered
+      // yet, so its move here drops nothing.
+      if !game.over && game.next == Player.O then thinkThenPlay()
     }
 
     render()
@@ -521,8 +552,14 @@ object TicTacToe:
   `Thread.sleep(500)` before its move. That would freeze the window: while a callback runs, the event
   loop doesn't, so nothing is drawn and no click is handled. `App.addTimeout(0.5)(...)` asks the loop
   to call a function later and returns at once ([Timers and threads](tutorial-timers-threads.md)).
-- The `Timeout` it returns can be cancelled. Clicking a move in the list cancels a pending computer
+- The `Timeout` it returns can be cancelled. Clicking a line in the list cancels a pending computer
   move (`stopThinking`), so the computer never plays on a board you just left.
+- **The list shows rounds now.** With a computer opponent, a board where it's the computer's turn is
+  only a moment between your move and its answer. If the list showed it, choosing it would leave two
+  bad choices: wait for you (but you can't play O) or let the computer play at once, which throws away
+  every move after it, just for looking. So `shown` keeps the boards where it's your turn, plus the
+  last board. Looking back never changes the game; only playing a square does. The one board in the
+  list where the computer still has to answer is the last one, so answering there drops nothing.
 - **Colours.** The squares of the winning line get `Color.Green`; the others go back to
   `Color.Background`, the default for buttons. `redraw()` asks FLTK to draw them again.
 - **Scheme.** `App.setScheme(Scheme.Gtk)` changes how every widget is drawn (gradients, rounded

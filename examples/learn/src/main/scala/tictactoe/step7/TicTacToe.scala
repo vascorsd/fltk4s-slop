@@ -40,6 +40,20 @@ object TicTacToe:
     var game = Game()
     var pending: Option[Timeout] = None // the computer's move, while it "thinks"
 
+    // The list shows the start, every board where it's your turn again, and
+    // the last board. Choosing a line only shows that board: nothing is lost
+    // until you play a square from there.
+    def shown: Vector[Int] =
+      game.history.indices.filter(m => m % 2 == 0 || m == game.history.size - 1).toVector
+
+    // "2. X 5, O 1": round 2, X took square 5 and O took square 1 (the keys 1 to 9).
+    def describe(m: Int): String =
+      def square(k: Int) = (0 to 8).find(s => game.history(k)(s) != game.history(k - 1)(s)).fold(0)(_ + 1)
+      val round = (m + 1) / 2
+      if m == 0 then "Game start"
+      else if m % 2 == 1 then s"$round. X ${square(m)}"
+      else s"$round. X ${square(m - 1)}, O ${square(m)}"
+
     def render(): Unit =
       val winning = Board.winningLine(game.board).getOrElse(Nil)
       for ((square, cell), i) <- squares.zip(game.board).zipWithIndex do
@@ -47,10 +61,11 @@ object TicTacToe:
         square.color = if winning.contains(i) then Color.Green else Color.Background
         square.redraw()
       status.label = game.status
-      while moves.size > game.history.size do moves.remove(moves.size)
-      while moves.size < game.history.size do
-        moves.add(if moves.size == 0 then "Game start" else s"Move #${moves.size}")
-      moves.select(game.move + 1)
+      val lines = shown
+      while moves.size > lines.size do moves.remove(moves.size)
+      for (m, n) <- lines.zipWithIndex do
+        if n < moves.size then moves.setText(n + 1, describe(m)) else moves.add(describe(m))
+      moves.select(lines.indexOf(game.move) + 1)
 
     def stopThinking(): Unit = { pending.foreach(_.cancel()); pending = None }
 
@@ -59,23 +74,26 @@ object TicTacToe:
       computerMove(game.board, game.next).foreach(i => game = game.play(i))
       render()
 
+    // Never sleep in a callback: the window would freeze. Ask for a call
+    // later instead; the event loop keeps running meanwhile.
+    def thinkThenPlay(): Unit = pending = Some(App.addTimeout(0.5)(_ => computerPlays()))
+
     for (square, i) <- squares.zipWithIndex do
       square.setCallback { _ =>
         if pending.isEmpty && game.next == Player.X then
           val before = game
           game = game.play(i)
           render()
-          if game != before && !game.over then
-            // Never sleep in a callback: the window would freeze. Ask for a
-            // call later instead; the event loop keeps running meanwhile.
-            pending = Some(App.addTimeout(0.5)(_ => computerPlays()))
+          if game != before && !game.over then thinkThenPlay()
       }
 
     moves.setCallback { m =>
       stopThinking()
-      if m.value > 0 then game = game.goTo(m.value - 1)
+      if m.value > 0 then game = game.goTo(shown(m.value - 1))
       render()
-      if !game.over && game.next == Player.O then computerPlays()
+      // Only the last board can be one where the computer hasn't answered
+      // yet, so its move here drops nothing.
+      if !game.over && game.next == Player.O then thinkThenPlay()
     }
 
     render()

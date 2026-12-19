@@ -28,13 +28,21 @@ object TicTacToe:
 
     var game = Game()
 
+    // "3. X 5": the third move, X took square 5 (the keys 1 to 9).
+    def describe(m: Int): String =
+      if m == 0 then "Game start"
+      else
+        val square = (0 to 8).find(s => game.history(m)(s) != game.history(m - 1)(s)).fold(0)(_ + 1)
+        val player = if m % 2 == 1 then Player.X else Player.O
+        s"$m. $player $square"
+
     def render(): Unit =
       for (square, cell) <- squares.zip(game.board) do square.label = cell.fold("")(_.toString)
       status.label = game.status
       // One line per board in the history; lines are numbered from 1.
       while moves.size > game.history.size do moves.remove(moves.size)
-      while moves.size < game.history.size do
-        moves.add(if moves.size == 0 then "Game start" else s"Move #${moves.size}")
+      for m <- game.history.indices do
+        if m < moves.size then moves.setText(m + 1, describe(m)) else moves.add(describe(m))
       moves.select(game.move + 1)
 
     for (square, i) <- squares.zipWithIndex do
