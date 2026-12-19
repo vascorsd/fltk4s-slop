@@ -9,7 +9,9 @@ plus API reference pages parsed from the Scala sources and the cfltk sources.
 
 Snippets: a code block right after `<!-- snippet: ../../examples/x/Y.scala#name -->` in a manual
 page must equal the lines between `// ANCHOR: name` and `// ANCHOR_END: name` in that file, so the
-manual shows code that compiles and passes its example's self-test. Local .svg images (the diagrams
+manual shows code that compiles and passes its example's self-test. Without `#name`, the block is the
+whole file minus the comment lines it starts with. An empty block (to be filled by --sync-snippets)
+is the opening fence directly followed by the closing one. Local .svg images (the diagrams
 from tools/gen-diagrams.py) are inlined so they take the theme's colours.
 
 Python 3 standard library only. Output is deterministic (no timestamps) and uses
@@ -2450,16 +2452,20 @@ THEME_PICKER = ('<div class="theme"><button id="theme-button" type="button" aria
                     for k, v in THEME_NAMES))
 
 
-SNIPPET_RE = re.compile(r"^<!-- snippet: (\S+?)#([\w-]+) -->\n(`{3,})(\w*)\n(.*?)\n\3$", re.S | re.M)
+SNIPPET_RE = re.compile(r"^<!-- snippet: (\S+?)(?:#([\w-]+))? -->\n(`{3,})(\w*)\n(?:(.*?)\n)??\3$", re.S | re.M)
 
 
 def source_region(rel, name):
-    """Lines between `// ANCHOR: name` and `// ANCHOR_END: name` (mdBook's convention), dedented,
+    """Without a name: the whole file, minus the comment lines it starts with (its licence line).
+    With one: the Lines between `// ANCHOR: name` and `// ANCHOR_END: name` (mdBook's convention), dedented,
     without other anchor lines and without lines ending in `// test-only` (what the example's
     self-test needs but a reader doesn't). None if the file or the region is missing."""
     if not exists(rel):
         return None
     lines = read(rel).split("\n")
+    if name is None:
+        start = next((i for i, l in enumerate(lines) if l.strip() and not l.startswith("//")), len(lines))
+        return "\n".join(l.rstrip() for l in lines[start:]).strip("\n")
     try:
         start = next(i for i, l in enumerate(lines) if l.strip() == "// ANCHOR: " + name)
         end = next(i for i in range(start + 1, len(lines)) if lines[i].strip() == "// ANCHOR_END: " + name)
@@ -2482,14 +2488,16 @@ def check_snippets(fix):
 
         def repl(m):
             path, name, fence, lang, body = m.groups()
+            body = body or ""  # an empty block: ``` right after the opening fence
             src = posixpath.normpath(posixpath.join(MANUAL, path))
             want = source_region(src, name)
+            ref = path if name is None else path + "#" + name
             if want is None:
-                err("%s: snippet %s#%s: no such file or ANCHOR region" % (rel, path, name))
+                err("%s: snippet %s: no such file or ANCHOR region" % (rel, ref))
                 return m.group(0)
             if body != want and not fix:
-                err("%s: snippet %s#%s differs from the source (run tools/gen-book.py --sync-snippets)" % (rel, path, name))
-            return "<!-- snippet: %s#%s -->\n%s%s\n%s\n%s" % (path, name, fence, lang, want, fence)
+                err("%s: snippet %s differs from the source (run tools/gen-book.py --sync-snippets)" % (rel, ref))
+            return "<!-- snippet: %s -->\n%s%s\n%s\n%s" % (ref, fence, lang, want, fence)
 
         new = SNIPPET_RE.sub(repl, text)
         if fix and new != text:

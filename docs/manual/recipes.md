@@ -9,28 +9,80 @@ Snippets use `import fltk.*` unless they say otherwise.
 
 ## Complete small programs
 
-Each of these is a whole program in `examples/upstream/src/main/scala/recipes/`. The code below is
-copied from it by `tools/gen-book.py`, which refuses to build the manual if the two differ, so what
-you read compiles and passes the program's self-test (`examples/upstream/smoke.sh recipes`).
+Each of these is a whole, standalone program in `examples/learn/src/main/scala/recipes/`: one file
+that uses only fltk-core, with no test code or helpers from this repository, so you can copy it into
+your own project. Run one with `examples/learn/run.sh recipes.ClickCounter`. The code below is copied
+from those files by `tools/gen-book.py`, which refuses to build the manual if the two differ. A check
+in `examples/upstream/src/main/scala/learn/recipes/` drives each program from outside (it finds the
+widgets, presses the buttons and checks the result): `examples/upstream/smoke.sh learn/recipes`.
 
 ### A button that does something
 
-<!-- snippet: ../../examples/upstream/src/main/scala/recipes/ClickCounter.scala#ui -->
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/ClickCounter.scala -->
 ```scala
-val window = Window(300, 140, "A button")
-val status = Frame(20, 20, 260, 40, "Not clicked yet")
-val button = Button(100, 80, 100, 34, "Click me")
-window.end()
+package recipes
 
-var clicks = 0
-button.setCallback { _ =>
-  clicks += 1
-  status.label = s"Clicked $clicks time${if clicks == 1 then "" else "s"}"
-}
+import fltk.*
 
-window.show()
-App.run()
+/** A window with a button that counts its clicks. */
+object ClickCounter:
+  def main(args: Array[String]): Unit =
+    val window = Window(300, 140, "A button")
+    val status = Frame(20, 20, 260, 40, "Not clicked yet")
+    val button = Button(100, 80, 100, 34, "Click me")
+    window.end()
+
+    var clicks = 0
+    button.setCallback { _ =>
+      clicks += 1
+      status.label = s"Clicked $clicks time${if clicks == 1 then "" else "s"}"
+    }
+
+    window.show()
+    App.run()
 ```
+
+![The click counter after three clicks](../screenshots/learn_recipes_click_counter.png)
+
+The window is created first, so it becomes the *current group* and the frame and the button go
+inside it, until `window.end()`. `setCallback` gives the button a function to run on each click; the
+function changes the frame's label, and FLTK redraws it. `var clicks` is ordinary Scala state that the
+function closes over.
+
+### A window that opens maximized
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/MaximizedWindow.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A window that opens maximized, with a button to restore or maximize it again.
+  * FLTK's maximize() does nothing unless the window is shown, top-level,
+  * resizable and not fullscreen.
+  */
+object MaximizedWindow:
+  def main(args: Array[String]): Unit =
+    val window = Window(400, 300, "Maximized")
+    val toggle = Button(130, 130, 140, 40, "Restore")
+    window.end()
+    window.resizable(toggle) // maximize() needs a resizable window; the button grows with it
+
+    toggle.setCallback { _ =>
+      if window.maximizeActive then
+        window.unMaximize()
+        toggle.label = "Maximize"
+      else
+        window.maximize()
+        toggle.label = "Restore"
+    }
+
+    window.show() // maximize() does nothing before show()
+    window.maximize()
+    App.run()
+```
+
+![The maximized window](../screenshots/learn_recipes_maximized_window.png)
 
 FLTK's `maximize()` quietly does nothing unless the window is already shown, is top-level, is
 resizable and isn't fullscreen (`Fl_Window::maximize` in `src/Fl_Window.cxx`). So make it resizable
@@ -38,14 +90,16 @@ resizable and isn't fullscreen (`Fl_Window::maximize` in `src/Fl_Window.cxx`). S
 `maximizeActive` tells you the current state; `unMaximize()` restores the earlier size. For the whole
 screen without decorations, use `fullscreen(true)` instead.
 
-From [recipes/MaximizedWindow.scala](../../examples/upstream/src/main/scala/recipes/MaximizedWindow.scala).
-
 ### A calculator
 
-The arithmetic is plain data and a function, so it can be tested without any window:
-
-<!-- snippet: ../../examples/upstream/src/main/scala/recipes/Calculator.scala#model -->
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/Calculator.scala -->
 ```scala
+package recipes
+
+import java.math.MathContext
+
+import fltk.*
+
 /** What a pocket calculator remembers: the number shown, the number before the
   * operator, the operator, and whether the next digit starts a new number.
   * Plain data: the widgets only show it.
@@ -77,21 +131,76 @@ object Calc:
     case '×' => show(l * r)
     case '÷' => if r == 0 then "Error" else show(l / r)
     case _   => show(r)
+// ANCHOR_END: model
+
+/** A four-function calculator: a Grid of buttons over a display, each button
+  * with a keyboard shortcut, and the arithmetic in a separate, plain model
+  * (Calc) that can be tested without a window.
+  */
+object Calculator:
+  def main(args: Array[String]): Unit =
+    // ANCHOR: ui
+    val layout = List(
+      "c±%÷",
+      "789×",
+      "456-",
+      "123+",
+      "0.=",
+    )
+    val window = Window(260, 330, "Calculator")
+    val grid   = Grid(0, 0, 260, 330)
+    grid.setLayout(rows = 6, cols = 4, margin = 10, gap = 6)
+
+    val display = Frame()
+    display.box = BoxType.DownBox
+    display.color = Color.White
+    display.labelSize = 28
+    display.align = Align.Right | Align.Inside
+    grid.setWidget(display, 0 to 0, 0 to 3) // row 0, columns 0 to 3
+
+    var state = Calc()
+    for (row, r) <- layout.zipWithIndex; (key, c) <- row.zipWithIndex do
+      val button = Button()
+      button.label = key match { case 'c' => "C"; case '-' => "−"; case other => other.toString }
+      button.labelSize = 18
+      button.shortcut = key match // the key that presses it
+        case '×' => Shortcut('*')
+        case '÷' => Shortcut('/')
+        case '=' => Shortcut('=')
+        case '±' => Shortcut.None
+        case k   => Shortcut(k)
+      button.setCallback { _ =>
+        state = state.press(key)
+        display.label = state.display
+      }
+      if key == '0' then grid.setWidget(button, r + 1 to r + 1, 0 to 1) // "0" is two columns wide
+      else grid.setWidget(button, r + 1, if r == 4 then c + 1 else c)
+    grid.end()
+    display.label = state.display
+
+    window.end()
+    window.resizable(grid)
+    window.show()
+    App.run()
+    // ANCHOR_END: ui
 ```
 
+![The calculator](../screenshots/learn_recipes_calculator.png)
+
+- The arithmetic (`Calc`) is plain data and a function, so it can be tested without any window.
 - `grid.setLayout(rows, cols, margin, gap)` fixes the grid's shape; `setWidget(w, row, col)` places a
   child in a cell, and `setWidget(w, rows, cols)` over several.
 - `button.shortcut = Shortcut('7')` makes the key press the button wherever the focus is.
 - `window.resizable(grid)` lets the window grow; the grid shares the new space between its cells.
 
-From [recipes/Calculator.scala](../../examples/upstream/src/main/scala/recipes/Calculator.scala).
-
 ### A form with Save, Reset, Defaults and Back
 
-The data the form edits, with its checks:
-
-<!-- snippet: ../../examples/upstream/src/main/scala/recipes/SettingsForm.scala#model -->
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/SettingsForm.scala -->
 ```scala
+package recipes
+
+import fltk.*
+
 /** What the form edits. Plain data: easy to compare, copy and check. */
 final case class Profile(name: String, email: String, age: Int, country: String, newsletter: Boolean):
   def problems: List[String] =
@@ -103,7 +212,101 @@ final case class Profile(name: String, email: String, age: Int, country: String,
 object Profile:
   val countries = List("Portugal", "Spain", "France", "Germany", "Other")
   val defaults  = Profile("", "", 30, "Portugal", newsletter = false)
+
+/** A settings form with the four usual buttons: Save (checks the fields
+  * first), Reset (back to the last saved values), Defaults, and Back (asks
+  * before throwing away unsaved changes). Save and Reset are only active
+  * while there are unsaved changes.
+  */
+object SettingsForm:
+  def main(args: Array[String]): Unit =
+    val window = Window(440, 300, "Profile")
+    val column = Flex(0, 0, 440, 300).column()
+    column.setMargin(12)
+    column.setPad(8)
+
+    // One labelled row: a caption on the left, the field filling the rest.
+    def field[W <: Widget](caption: String)(make: => W): W =
+      val row   = Flex.row()
+      val label = Frame()
+      label.label = caption
+      label.align = Align.Right | Align.Inside
+      row.fixed(label, 80)
+      val w = make
+      row.end()
+      column.fixed(row, 30)
+      w
+
+    val name    = field("Name")(Input())
+    val email   = field("Email")(Input())
+    val age     = field("Age")(Spinner())
+    val country = field("Country")(Choice())
+    val news    = field("")(CheckButton())
+    news.label = "Send me the newsletter"
+    age.setRange(0, 130)
+    age.step = 1
+    country.addChoice(Profile.countries.mkString("|"))
+
+    val status = Frame() // takes the free space between the fields and the buttons
+    status.align = Align.Left | Align.Inside
+
+    val buttons = Flex.row()
+    val back     = Button(); back.label = "Back"
+    Frame()                 // a spacer: pushes the other three to the right
+    val defaults = Button(); defaults.label = "Defaults"
+    val reset    = Button(); reset.label = "Reset"
+    val save     = ReturnButton(); save.label = "Save" // Enter presses it
+    for b <- List(back, defaults, reset, save) do buttons.fixed(b, 80)
+    buttons.end()
+    column.fixed(buttons, 30)
+    column.end()
+    window.end()
+    window.resizable(column)
+
+    // Widgets <-> data
+    def current = Profile(name.value, email.value, age.value.toInt, country.choice.getOrElse(""), news.isChecked)
+    def show(p: Profile): Unit =
+      name.value = p.name
+      email.value = p.email
+      age.value = p.age
+      country.value = Profile.countries.indexOf(p.country)
+      news.setChecked(p.newsletter)
+
+    var saved = Profile.defaults
+    def refresh(): Unit = // Save and Reset only make sense with unsaved changes
+      val changed = current != saved
+      for b <- List(save, reset) do if changed then b.activate() else b.deactivate()
+    def tell(text: String, color: Color): Unit =
+      status.label = text
+      status.labelColor = color
+
+    for w <- List(name, email) do w.when = CallbackTrigger.Changed // on every keystroke
+    for w <- List(name, email, age, country, news) do w.setCallback(_ => { tell("", Color.Foreground); refresh() })
+
+    save.setCallback { _ =>
+      current.problems match
+        case Nil =>
+          saved = current
+          tell("Saved.", Color.DarkGreen)
+        case problems => tell(problems.mkString(" "), Color.DarkRed)
+      refresh()
+    }
+    reset.setCallback { _ => show(saved); tell("Back to the saved values.", Color.Foreground); refresh() }
+    defaults.setCallback { _ => show(Profile.defaults); tell("Defaults (not saved yet).", Color.Foreground); refresh() }
+
+    def leave(): Unit =
+      val discard = current == saved || Dialog.choice("Discard your changes?", "Keep editing", "Discard") == 1
+      if discard then window.hide()
+    back.setCallback(_ => leave())
+    window.setCallback(_ => leave()) // the window's close button and Esc, too
+
+    show(saved)
+    refresh()
+    window.show()
+    App.run()
 ```
+
+![The settings form after Reset](../screenshots/learn_recipes_settings_form.png)
 
 - **Layout.** A column of fixed-height rows (`column.fixed(row, 30)`); the status `Frame` is the
   only child without a fixed size, so it takes the free space. In the button row, an empty `Frame`
@@ -116,8 +319,6 @@ object Profile:
   Defaults shows the defaults without saving them. Back, the window's close button and Esc all go
   through `leave()`, which asks before discarding changes. `ReturnButton` is a button that Enter
   presses.
-
-From [recipes/SettingsForm.scala](../../examples/upstream/src/main/scala/recipes/SettingsForm.scala).
 
 ## Windows and layout
 

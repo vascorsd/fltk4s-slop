@@ -91,11 +91,6 @@ again after <code>add</code>/<code>insert</code>/<code>remove</code>/<code>clear
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="add"><a class="anchor" href="#add"><code>add</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> add(name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal)(cb: this.<span class="k">type</span> =&gt; Unit): Int</code></pre>
-<p>Adds an item (or replaces the one with the same path) and returns its
-index. <code>cb</code> gets this menu when the item is picked.
-{{{
-menu.add(&quot;&amp;File/&amp;Open...\t&quot;, Shortcut.Ctrl | &#x27;o&#x27;, MenuFlag.Normal)(m =&gt; open())
-}}}</p>
 <ul>
 <li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
 <li><a href="../sys/families.html#MENU_DEFINE.add"><code>Fl_*_add</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_add</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add(name, shortcut, cb, data, flag)</code></li>

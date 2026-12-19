@@ -85,10 +85,13 @@ object Source:
   def regression(summary: String, refs: Ref*): Source =
     Source(Project.ThisRepo, "", Nil, refs.toList, summary)
 
-  /** A recipe for the manual. `summary`: the question it answers; `refs`: where the idea came from. */
-  def recipe(summary: String, refs: Ref*): Source =
-    Source(Project.Recipe, "", Nil, refs.toList, summary)
+  /** A check of a recipe program in examples/learn. `program`: its file or
+    * directory under examples/learn/src/main/scala; `summary`: the question it
+    * answers; `refs`: where the idea came from.
+    */
+  def recipe(program: String, summary: String, refs: Ref*): Source =
+    Source(Project.Recipe, program, Nil, refs.toList, summary)
 
-  /** A tutorial step. `summary`: what this step adds; `refs`: where the idea came from. */
-  def tutorial(summary: String, refs: Ref*): Source =
-    Source(Project.Tutorial, "", Nil, refs.toList, summary)
+  /** A check of a tutorial step program in examples/learn (see [[recipe]]). */
+  def tutorial(program: String, summary: String, refs: Ref*): Source =
+    Source(Project.Tutorial, program, Nil, refs.toList, summary)

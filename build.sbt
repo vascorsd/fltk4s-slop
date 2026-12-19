@@ -131,10 +131,20 @@ lazy val fp = project
 //   sbt "upstream/run --list"     sbt "upstream/run rs/hello_button"
 //   examples/upstream/smoke.sh    runs them all briefly (CI-style check)
 // Every `object X extends Example` is registered by the generator below.
+// Recipes and tutorial steps for the manual: each file (or tutorial step
+// directory) is a standalone program, `object X: def main`, using only
+// fltk-core. Run one with examples/learn/run.sh; their checks are in
+// upstream's `learn` package, which drives them from outside.
+lazy val learn = project
+  .in(file("examples/learn"))
+  .enablePlugins(ScalaNativePlugin)
+  .dependsOn(core)
+  .settings(native, publish / skip := true)
+
 lazy val upstream = project
   .in(file("examples/upstream"))
   .enablePlugins(ScalaNativePlugin)
-  .dependsOn(effect)
+  .dependsOn(effect, learn)
   .settings(
     native,
     sharedExamples,
@@ -179,5 +189,5 @@ lazy val upstream = project
 
 lazy val root = project
   .in(file("."))
-  .aggregate(sys, core, effect, demo, plain, stress, soak, upstream, fp)
+  .aggregate(sys, core, effect, demo, plain, stress, soak, learn, upstream, fp)
   .settings(publish / skip := true)

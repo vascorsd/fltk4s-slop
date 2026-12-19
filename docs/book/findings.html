@@ -378,9 +378,10 @@ an image the pool and other widgets still use: a use-after-free.
 free the previous one: a leak per call.</li>
 <li><strong>Doc:</strong> tree item icons: &quot;No internal copy is made, caller must manage&quot;
 (<a href="https://www.fltk.org/doc-1.4/classFl__Tree__Item.html#a36253e554fa4bd6132851b63bd9be99d">Fl_Tree_Item</a>).</li>
-<li><strong>Here:</strong> not guarded yet. <code>Tree.setUserIcon</code> / <code>setOpenIcon</code> / <code>setCloseIcon</code>, <code>TreeItem.setUserIcon</code>
-and <code>Window.shape_=</code> pass any image. Fix: convert a <code>SharedImage</code> to an RGB image first, or reject it.
-No test yet.</li>
+<li><strong>Here:</strong> fixed: <code>Tree.setUserIcon</code> / <code>setOpenIcon</code> / <code>setCloseIcon</code>, <code>TreeItem.setUserIcon</code> and
+<code>Window.shape_=</code> pass a <code>SharedImage</code> as an RGB copy (<code>Image.unshared</code>). <code>regress/research_fixes</code>
+replaces a tree icon and a window shape with the same shared image twice: SIGSEGV without the fix.
+The open/close icon leak is cfltk&#x27;s and stays (one copy per call).</li>
 <li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N2 (read in the source, not run).</li>
 </ul>
 <h3 id="316-bmp-and-gif-loaders-overflow-on-crafted-files-fltk-bug-fixed-on-master-only-high"><a class="anchor" href="#316-bmp-and-gif-loaders-overflow-on-crafted-files-fltk-bug-fixed-on-master-only-high">3.16 BMP and GIF loaders overflow on crafted files (FLTK bug, fixed on master only, HIGH)</a></h3>
@@ -476,8 +477,11 @@ Documentation only; no test.</li>
 <code>picked()</code> stores <code>value_ = v</code> and uses it after the callback returns ([FL]/src/Fl_Menu_.cxx#L385-L410).</li>
 <li><strong>Effect:</strong> a reallocation inside the callback leaves <code>value()</code>/<code>mvalue()</code> and the popup&#x27;s result
 dangling.</li>
-<li><strong>Here:</strong> not guarded. <code>regress/MenuPitfalls.scala</code> rebuilds menus outside callbacks only. Defer a
-rebuild with <code>App.execute</code> or a 0 s timeout.</li>
+<li><strong>Here:</strong> <code>add</code>, <code>addItem</code>, <code>insert</code>, <code>addChoice</code>, <code>remove</code>, <code>clear</code> and <code>clearSubmenu</code> throw
+<code>IllegalStateException</code> when called from an item callback of the same menu; do it after the
+callback with <code>App.execute</code> (<code>regress/research_fixes</code>). Relabeling items doesn&#x27;t move them and is
+allowed. The <code>go/choice</code> port did this and now defers. Not covered: the menu widget&#x27;s own
+<code>setCallback</code> (used for items without a callback).</li>
 <li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N4 (doc text in the source).</li>
 </ul>
 <h3 id="56-the-macos-system-menu-bar-needs-update-after-item-setters-fltk-behaviour-med"><a class="anchor" href="#56-the-macos-system-menu-bar-needs-update-after-item-setters-fltk-behaviour-med">5.6 The macOS system menu bar needs <code>update()</code> after item setters (FLTK behaviour, MED)</a></h3>
@@ -529,8 +533,9 @@ Test <code>inserted != 0 || deleted != 0</code>. The buffer must not be changed 
 <li><strong>Where:</strong> fixed on FLTK master only: <a href="https://github.com/fltk/fltk/commit/bfd24d0b">bfd24d0b</a>
 (from <a href="https://github.com/fltk/fltk/issues/1624">#1624</a>); our pin still has it.</li>
 <li><strong>Effect:</strong> copying part of a buffer into the same buffer is undefined behaviour.</li>
-<li><strong>Here:</strong> <code>TextBuffer.copyFrom(source, …)</code> with <code>source</code> the buffer itself reaches it; <code>copy()</code> (into
-a new buffer) doesn&#x27;t. Not guarded, not tested.</li>
+<li><strong>Here:</strong> <code>TextBuffer.copyFrom</code> with the buffer itself as source goes through a temporary buffer.
+<code>regress/research_fixes</code> checks the result, but couldn&#x27;t show the bug: the overlapping copy happened
+to give the right text on macOS arm64 without the fix.</li>
 <li><strong>Source:</strong> <a href="fltk-upstream-status.html">research/fltk-upstream-status.md</a> §4.</li>
 </ul>
 <hr>
@@ -610,7 +615,9 @@ a new buffer) doesn&#x27;t. Not guarded, not tested.</li>
 <a href="https://www.fltk.org/doc-1.4/classFl__Window.html#aa773a3f4d474e4f91d62064c1c829c1b">Fl_Window</a>).</li>
 <li><strong>Effect:</strong> calling <code>show()</code> (or a modal dialog) inside <code>group.within { ... }</code> makes the widgets
 created afterwards parentless, and <code>end()</code> then sets the current group to the group&#x27;s parent.</li>
-<li><strong>Here:</strong> not guarded, no regression test yet.</li>
+<li><strong>Here:</strong> fixed: <code>show()</code> puts the current group back after FLTK clears it, unless it was the window
+itself or inside it (FLTK&#x27;s fix for a missing <code>end()</code>). <code>regress/research_fixes</code>: the widget made
+after <code>show()</code> inside <code>within</code> had no parent without the fix.</li>
 <li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N6 (read in the source, not run).</li>
 </ul>
 <h3 id="89-moving-or-resizing-children-by-hand-needs-init_sizes-fltk-behaviour-med"><a class="anchor" href="#89-moving-or-resizing-children-by-hand-needs-init_sizes-fltk-behaviour-med">8.9 Moving or resizing children by hand needs <code>init_sizes()</code> (FLTK behaviour, MED)</a></h3>
@@ -628,6 +635,8 @@ created afterwards parentless, and <code>end()</code> then sets the current grou
 <li><strong>Effect here:</strong> <code>Widget.delete()</code> first removes the widget from its parent. When the parent&#x27;s
 deferred deletion is pending, the parent&#x27;s handle is already dead, so <code>remove</code> throws
 <code>WidgetDeletedException</code>. Safe, but the message is confusing.</li>
+<li><strong>Fixed:</strong> <code>delete()</code> of a widget whose parent was already deleted (deferred) only kills the
+handle: the parent&#x27;s deletion takes the child with it (<code>regress/research_fixes</code>).</li>
 <li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N13 (reasoned from <code>Widget.scala</code>, not run).</li>
 </ul>
 <h3 id="811-fl_watch_widget_pointer--fl_release_widget_pointer-watch-a-stack-slot-cfltk-bug-high"><a class="anchor" href="#811-fl_watch_widget_pointer--fl_release_widget_pointer-watch-a-stack-slot-cfltk-bug-high">8.11 <code>Fl_watch_widget_pointer</code> / <code>Fl_release_widget_pointer</code> watch a stack slot (cfltk bug, HIGH)</a></h3>
@@ -699,6 +708,7 @@ Source: <a href="fltk-docs.html">research/fltk-docs.md</a> §3 d, N14.</li>
 <tr><td>A nested event loop (a modal dialog, <code>gui.modal</code>) ended by an <code>App.execute</code> task could sleep until the next unrelated event: FLTK runs its checks (where tasks drain in nested loops) and then sleeps (<code>Fl_<wbr>Darwin_<wbr>System_<wbr>Driver::<wbr>wait</code>, Fl_cocoa.mm), so the loop looked at its condition again only after something else woke it. The fp <code>fltktest/message</code> hung on its last dialog 1 to 4 runs in 5.</td><td>The drain check calls <code>Fl_awake()</code> when it ran a task. <code>regress/<wbr>nested_<wbr>loop_<wbr>ended_<wbr>by_<wbr>task</code>: every round took 2.8 s (until a rescue timer) without the fix; fp <code>fltktest/message</code> 10/10 with it.</td></tr>
 <tr><td><code>Window.setCursorImage</code> passed any image to cfltk, which casts it to <code>Fl_RGB_Image*</code> (3.12).</td><td>Converts with <code>toRgb</code> first. <code>regress/<wbr>research_<wbr>findings</code> died with SIGILL without it.</td></tr>
 <tr><td><code>App.runUntilQuit</code> ignored macOS Quit (FLTK&#x27;s <code>program_should_quit</code> flag) and kept running with no windows (1.12).</td><td>The loops check the flag. <code>regress/<wbr>program_<wbr>should_<wbr>quit</code>.</td></tr>
+<tr><td><code>show()</code> inside <code>within</code> made later widgets parentless (8.8); deleting a group then its child threw (8.10); a <code>SharedImage</code> as tree icon or window shape was freed while pooled (3.15, SIGSEGV); menus could be changed from their own item callback (5.5); text copied within one buffer used an overlapping memcpy (6.6).</td><td><code>regress/research_fixes</code>; <code>go/choice</code> now changes its menu after the callback.</td></tr>
 </tbody></table></div>
 <h2 id="12-seen-while-porting-fltks-own-test-and-examples-programs"><a class="anchor" href="#12-seen-while-porting-fltks-own-test-and-examples-programs">12. Seen while porting FLTK&#x27;s own <code>test/</code> and <code>examples/</code> programs</a></h2>
 <ul>

@@ -8,6 +8,7 @@ package harness
   */
 object Catalog:
   private val portsDir = "../examples/upstream/src/main/scala"
+  private val learnDir = "../examples/learn/src/main/scala"
 
   private def link(s: Source): String = s.url match
     case Some(u) => s"[${s.project.title} `${s.path}`]($u)"
@@ -96,7 +97,11 @@ object Catalog:
       val s           = ex.source
       val (doc, file) = Examples.docs.getOrElse(name, ("", ""))
       sb ++= s"### ${anchor(name)}\n\n"
-      sb ++= s"`$name`: [${s.project match { case Project.ThisRepo => "test source"; case Project.Recipe | Project.Tutorial => "source"; case _ => "port source" }}]($portsDir/$file)\n\n"
+      s.project match
+        case Project.Recipe | Project.Tutorial =>
+          sb ++= s"`$name`: [program]($learnDir/${s.path}) (standalone), [its check]($portsDir/$file)\n\n"
+        case p =>
+          sb ++= s"`$name`: [${if p == Project.ThisRepo then "test source" else "port source"}]($portsDir/$file)\n\n"
       if s.project == Project.ThisRepo then sb ++= s"- **Regression test:** ${s.summary}\n"
       if s.project == Project.Recipe then sb ++= s"- **Recipe:** ${s.summary}\n"
       if s.project == Project.Tutorial then sb ++= s"- **Tutorial step:** ${s.summary}\n"

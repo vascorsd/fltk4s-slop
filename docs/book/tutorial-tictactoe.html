@@ -80,20 +80,70 @@ own, so you can stop at any step and have something that works. It assumes you k
 nothing about GUIs.</p>
 <p>The finished game has a 3×3 board, a status line, a list of moves you can click to go back in time,
 a highlighted winning line, keyboard keys 1 to 9, and a computer that plays O.</p>
-<p>Every program is in <code>examples/upstream/src/main/scala/tictactoe/</code>. Run one with</p>
-<pre><code class="language-sh">sbt <span class="s">&quot;upstream/run tictactoe/step1&quot;</span></code></pre>
+<p>Each step is a directory in <code>examples/learn/src/main/scala/tictactoe/</code> (<code>step1</code> to <code>step7</code>) with
+one to three files and nothing else: no test code, no helpers from this repository. Copy a directory
+into your own project and it compiles with fltk-core alone. Run a step with</p>
+<pre><code class="language-sh">examples/learn/run.sh tictactoe.step1.TicTacToe</code></pre>
 <p>The code below is copied from those files by <code>tools/gen-book.py</code>, which refuses to build the manual
-if the two differ. Each program also has a <code>selfTest</code> that presses its buttons and checks the
-result; <code>examples/upstream/smoke.sh tictactoe</code> runs them all. The order of the steps follows the
-React tutorial&#x27;s (board, state, turns, winner, history); the code is our own.</p>
+if the two differ. Each step is also checked by a test in <code>examples/upstream/src/main/scala/learn/</code>
+that finds its widgets, presses its buttons and checks the result:
+<code>examples/upstream/smoke.sh learn/tictactoe</code>. The order of the steps follows the React tutorial&#x27;s
+(board, state, turns, winner, history); the code is our own.</p>
 <h2 id="step-1-a-window-with-one-button"><a class="anchor" href="#step-1-a-window-with-one-button">Step 1: a window with one button</a></h2>
-<pre><code class="language-scala"><span class="k">val</span> window = Window(300, 300, <span class="s">&quot;Tic-tac-toe&quot;</span>)
-<span class="k">val</span> square = Button(110, 110, 80, 80, <span class="s">&quot;X&quot;</span>)
-square.labelSize = 40
-window.end()
+<pre><code class="language-scala"><span class="k">package</span> tictactoe.step1
 
-window.show()
-App.run()</code></pre>
+<span class="k">import</span> fltk.*
+
+<span class="c">/** Step 1: a window with one button. */</span>
+<span class="k">object</span> TicTacToe:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(300, 300, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+    <span class="k">val</span> square = Button(110, 110, 80, 80, <span class="s">&quot;X&quot;</span>)
+    square.labelSize = 40
+    window.end()
+
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_tictactoe_step1.png" alt="Step 1"></p>
+<p>Four things happen in <code>main</code>, and every FLTK program does them:</p>
+<ol>
+<li><strong>Create a window.</strong> <code>Window(300, 300, &quot;Tic-tac-toe&quot;)</code> is 300 pixels wide and tall. Creating a
+window also makes it the <em>current group</em>: widgets created after it go inside it.</li>
+<li><strong>Create widgets.</strong> <code>Button(x, y, w, h, label)</code> puts a button at (110, 110), measured from the
+window&#x27;s top-left corner. <code>labelSize</code> is the font size of its label.</li>
+<li><strong><code>window.end()</code></strong> closes the window: widgets created after this line don&#x27;t go into it. Forgetting
+<code>end()</code> is the most common beginner mistake (see <a href="gotchas.html">Gotchas</a>).</li>
+<li><strong><code>show()</code> and <code>App.run()</code>.</strong> <code>show</code> asks the system to put the window on screen; <code>App.run()</code> is the
+<em>event loop</em>: it waits for clicks, keys and redraws and handles them, until the last window
+closes. All GUI code runs on this one thread, the <em>GUI thread</em>
+(<a href="concepts-threading.html">Threads and the event loop</a>).</li>
+</ol>
+<p>Clicking the button does nothing yet: nobody asked it to.</p>
+<h2 id="step-2-nine-squares-that-react-to-clicks"><a class="anchor" href="#step-2-nine-squares-that-react-to-clicks">Step 2: nine squares that react to clicks</a></h2>
+<pre><code class="language-scala"><span class="k">package</span> tictactoe.step2
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** Step 2: nine squares in a grid; clicking one writes X in it. */</span>
+<span class="k">object</span> TicTacToe:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(300, 300, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+    <span class="k">val</span> grid   = Grid(0, 0, 300, 300)
+    grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
+
+    <span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
+      <span class="k">val</span> square = Button()
+      square.labelSize = 40
+      grid.setWidget(square, i / 3, i % 3) <span class="c">// row, column</span>
+      square.setCallback { b =&gt; b.label = <span class="s">&quot;X&quot;</span> }
+      square
+    }
+    grid.end()
+    window.end()
+
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_tictactoe_step2.png" alt="Step 2"></p>
 <ul>
 <li><strong>Layout instead of coordinates.</strong> A <code>Grid</code> divides its area into rows and columns and places each
 widget with <code>setWidget(widget, row, column)</code>. The buttons are created without a position; the
@@ -107,148 +157,377 @@ The function receives the button that was clicked (<code>b</code>). Here it writ
 <p>Every square says X, and nothing stops you clicking it twice. The program has no idea of whose turn
 it is, because it remembers nothing except what&#x27;s written on the buttons.</p>
 <h2 id="step-3-the-board-as-data-taking-turns"><a class="anchor" href="#step-3-the-board-as-data-taking-turns">Step 3: the board as data, taking turns</a></h2>
-<p>First, a few lines of plain Scala that describe the game, with no GUI at all. They live in
-<code>Board.scala</code> and the next steps use them:</p>
-<pre><code class="language-scala"><span class="k">enum</span> Player:
+<p>First, a file of plain Scala that describes the game, with no GUI at all:</p>
+<pre><code class="language-scala"><span class="k">package</span> tictactoe.step3
+
+<span class="k">enum</span> Player:
   <span class="k">case</span> X, O
-  <span class="k">def</span> other: Player = <span class="k">if</span> this == X <span class="k">then</span> O <span class="k">else</span> X</code></pre>
+  <span class="k">def</span> other: Player = <span class="k">if</span> this == X <span class="k">then</span> O <span class="k">else</span> X
+
+<span class="c">/** Nine squares, row by row (0 1 2 / 3 4 5 / 6 7 8). `None` is an empty square. */</span>
+<span class="k">type</span> Board = Vector[Option[Player]]
+
+<span class="k">object</span> Board:
+  <span class="k">val</span> empty: Board = Vector.fill(9)(None)
+
+  <span class="c">/** The eight ways to win: three rows, three columns, two diagonals. */</span>
+  <span class="k">val</span> lines: List[List[Int]] = List(
+    List(0, 1, 2), List(3, 4, 5), List(6, 7, 8),
+    List(0, 3, 6), List(1, 4, 7), List(2, 5, 8),
+    List(0, 4, 8), List(2, 4, 6),
+  )
+
+  <span class="c">/** The three squares that won, if someone did. */</span>
+  <span class="k">def</span> winningLine(board: Board): Option[List[Int]] =
+    lines.find(line =&gt; board(line.head).isDefined &amp;&amp; line.forall(board(_) == board(line.head)))
+
+  <span class="k">def</span> winner(board: Board): Option[Player] = winningLine(board).flatMap(line =&gt; board(line.head))
+
+  <span class="k">def</span> full(board: Board): Boolean = board.forall(_.isDefined)</code></pre>
 <p>Now the program keeps the state in two variables and <em>draws the buttons from it</em>:</p>
-<pre><code class="language-scala"><span class="k">val</span> window = Window(300, 300, <span class="s">&quot;Tic-tac-toe&quot;</span>)
-<span class="k">val</span> grid   = Grid(0, 0, 300, 300)
-grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
-<span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
-  <span class="k">val</span> square = Button()
-  square.labelSize = 40
-  grid.setWidget(square, i / 3, i % 3)
-  square
-}
-grid.end()
-window.end()
+<pre><code class="language-scala"><span class="k">package</span> tictactoe.step3
 
-<span class="c">// The state: what is in each square and whose turn it is.</span>
-<span class="k">var</span> board: Board = Board.empty
-<span class="k">var</span> next         = Player.X
+<span class="k">import</span> fltk.*
 
-<span class="c">// Make the buttons show the state. Called after every change.</span>
-<span class="k">def</span> render(): Unit =
-  <span class="k">for</span> (square, cell) &lt;- squares.zip(board) <span class="k">do</span>
-    square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
+<span class="c">/** Step 3: the board lives in Scala; the buttons only show it. X and O take turns. */</span>
+<span class="k">object</span> TicTacToe:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(300, 300, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+    <span class="k">val</span> grid   = Grid(0, 0, 300, 300)
+    grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
+    <span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
+      <span class="k">val</span> square = Button()
+      square.labelSize = 40
+      grid.setWidget(square, i / 3, i % 3)
+      square
+    }
+    grid.end()
+    window.end()
 
-<span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
-  square.setCallback { _ =&gt;
-    <span class="k">if</span> board(i).isEmpty <span class="k">then</span> <span class="c">// a full square ignores clicks</span>
-      board = board.updated(i, Some(next))
-      next = next.other
-      render()
-  }
+    <span class="c">// The state: what is in each square and whose turn it is.</span>
+    <span class="k">var</span> board: Board = Board.empty
+    <span class="k">var</span> next         = Player.X
 
-render()
-window.show()
-App.run()</code></pre>
+    <span class="c">// Make the buttons show the state. Called after every change.</span>
+    <span class="k">def</span> render(): Unit =
+      <span class="k">for</span> (square, cell) &lt;- squares.zip(board) <span class="k">do</span>
+        square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
+
+    <span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
+      square.setCallback { _ =&gt;
+        <span class="k">if</span> board(i).isEmpty <span class="k">then</span> <span class="c">// a full square ignores clicks</span>
+          board = board.updated(i, Some(next))
+          next = next.other
+          render()
+      }
+
+    render()
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_tictactoe_step3.png" alt="Step 3"></p>
+<p>This is the most important idea in the tutorial: <strong>the data is the truth and the widgets only show
+it.</strong> A click changes the data (<code>board</code>, <code>next</code>) and then calls <code>render()</code>, which writes every label
+again from the data. The program never reads a label to find out what&#x27;s on the board.</p>
+<p>Why bother? Because from now on every new feature (a winner, a new game, going back in time) is a
+change to the data plus one <code>render()</code>. Nothing has to remember to update the right buttons.</p>
+<p><code>board.updated(i, Some(next))</code> doesn&#x27;t change the old board: it makes a new one with one square
+changed. <code>Board</code> is a <code>Vector</code>, which is immutable. That will make history easy in step 6.</p>
+<h2 id="step-4-winning-drawing-and-a-status-line"><a class="anchor" href="#step-4-winning-drawing-and-a-status-line">Step 4: winning, drawing and a status line</a></h2>
+<p><code>Board.scala</code> stays as in step 3 (each step directory has its own copy).</p>
+<pre><code class="language-scala"><span class="k">package</span> tictactoe.step4
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** Step 4: a status line; the game ends with a winner or a draw. */</span>
+<span class="k">object</span> TicTacToe:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(300, 340, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+    <span class="k">val</span> grid   = Grid(0, 0, 300, 300)
+    grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
+    <span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
+      <span class="k">val</span> square = Button()
+      square.labelSize = 40
+      grid.setWidget(square, i / 3, i % 3)
+      square
+    }
+    grid.end()
+    <span class="k">val</span> status = Frame(10, 300, 280, 30)
+    status.labelSize = 18
+    window.end()
+
+    <span class="k">var</span> board: Board = Board.empty
+    <span class="k">var</span> next         = Player.X
+
+    <span class="k">def</span> render(): Unit =
+      <span class="k">for</span> (square, cell) &lt;- squares.zip(board) <span class="k">do</span> square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
+      <span class="c">// The status is computed from the board each time, never stored.</span>
+      status.label = Board.winner(board) <span class="k">match</span>
+        <span class="k">case</span> Some(p)                   =&gt; s<span class="s">&quot;Winner: $p&quot;</span>
+        <span class="k">case</span> None <span class="k">if</span> Board.full(board) =&gt; <span class="s">&quot;Draw&quot;</span>
+        <span class="k">case</span> None                      =&gt; s<span class="s">&quot;Next: $next&quot;</span>
+
+    <span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
+      square.setCallback { _ =&gt;
+        <span class="k">val</span> over = Board.winner(board).isDefined || Board.full(board)
+        <span class="k">if</span> !over &amp;&amp; board(i).isEmpty <span class="k">then</span>
+          board = board.updated(i, Some(next))
+          next = next.other
+          render()
+      }
+
+    render()
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_tictactoe_step4.png" alt="Step 4"></p>
 <ul>
 <li><code>Frame</code> is a widget that only shows a label. It sits under the grid, at y = 300.</li>
-<li><code>Board.winner(board)</code> (from <code>Board.scala</code>) checks the eight lines. It is a plain function of the
-board, so the status is computed in <code>render()</code> every time, never stored. Stored copies of
-something you can compute are how GUIs end up showing stale information.</li>
+<li><code>Board.winner(board)</code> checks the eight lines. It is a plain function of the board, so the status
+is computed in <code>render()</code> every time, never stored. Stored copies of something you can compute are
+how GUIs end up showing stale information.</li>
 <li>Once there is a winner or the board is full, clicks are ignored.</li>
 </ul>
 <h2 id="step-5-a-new-game-button-a-question-keyboard-keys"><a class="anchor" href="#step-5-a-new-game-button-a-question-keyboard-keys">Step 5: a new-game button, a question, keyboard keys</a></h2>
-<pre><code class="language-scala"><span class="k">val</span> window = Window(300, 340, <span class="s">&quot;Tic-tac-toe&quot;</span>)
-<span class="k">val</span> grid   = Grid(0, 0, 300, 300)
-grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
-<span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
-  <span class="k">val</span> square = Button()
-  square.labelSize = 40
-  square.shortcut = Shortcut((&#x27;1&#x27; + i).toChar) <span class="c">// keys 1 to 9, in reading order</span>
-  grid.setWidget(square, i / 3, i % 3)
-  square
-}
-grid.end()
-<span class="k">val</span> status  = Frame(10, 300, 170, 30)
-status.labelSize = 18
-status.align = Align.Left | Align.Inside
-<span class="k">val</span> newGame = Button(190, 302, 100, 28, <span class="s">&quot;New game&quot;</span>)
-window.end()
+<pre><code class="language-scala"><span class="k">package</span> tictactoe.step5
 
-<span class="k">var</span> board: Board = Board.empty
-<span class="k">var</span> next         = Player.X
+<span class="k">import</span> fltk.*
 
-<span class="k">def</span> over       = Board.winner(board).isDefined || Board.full(board)
-<span class="k">def</span> inProgress = board.exists(_.isDefined) &amp;&amp; !over
+<span class="c">/** Step 5: a &quot;New game&quot; button that asks before throwing away a game, and keys 1 to 9. */</span>
+<span class="k">object</span> TicTacToe:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(300, 340, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+    <span class="k">val</span> grid   = Grid(0, 0, 300, 300)
+    grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
+    <span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
+      <span class="k">val</span> square = Button()
+      square.labelSize = 40
+      square.shortcut = Shortcut((&#x27;1&#x27; + i).toChar) <span class="c">// keys 1 to 9, in reading order</span>
+      grid.setWidget(square, i / 3, i % 3)
+      square
+    }
+    grid.end()
+    <span class="k">val</span> status  = Frame(10, 300, 170, 30)
+    status.labelSize = 18
+    status.align = Align.Left | Align.Inside
+    <span class="k">val</span> newGame = Button(190, 302, 100, 28, <span class="s">&quot;New game&quot;</span>)
+    window.end()
 
-<span class="k">def</span> render(): Unit =
-  <span class="k">for</span> (square, cell) &lt;- squares.zip(board) <span class="k">do</span> square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
-  status.label = Board.winner(board) <span class="k">match</span>
+    <span class="k">var</span> board: Board = Board.empty
+    <span class="k">var</span> next         = Player.X
+
+    <span class="k">def</span> over       = Board.winner(board).isDefined || Board.full(board)
+    <span class="k">def</span> inProgress = board.exists(_.isDefined) &amp;&amp; !over
+
+    <span class="k">def</span> render(): Unit =
+      <span class="k">for</span> (square, cell) &lt;- squares.zip(board) <span class="k">do</span> square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
+      status.label = Board.winner(board) <span class="k">match</span>
+        <span class="k">case</span> Some(p)                   =&gt; s<span class="s">&quot;Winner: $p&quot;</span>
+        <span class="k">case</span> None <span class="k">if</span> Board.full(board) =&gt; <span class="s">&quot;Draw&quot;</span>
+        <span class="k">case</span> None                      =&gt; s<span class="s">&quot;Next: $next&quot;</span>
+
+    <span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
+      square.setCallback { _ =&gt;
+        <span class="k">if</span> !over &amp;&amp; board(i).isEmpty <span class="k">then</span>
+          board = board.updated(i, Some(next))
+          next = next.other
+          render()
+      }
+
+    newGame.setCallback { _ =&gt;
+      <span class="c">// Dialog.choice waits for an answer (the window stays responsive) and</span>
+      <span class="c">// returns the number of the button pressed.</span>
+      <span class="k">val</span> sure = !inProgress ||
+        Dialog.choice(<span class="s">&quot;This game isn&#x27;t finished. Start a new one?&quot;</span>, <span class="s">&quot;Keep playing&quot;</span>, <span class="s">&quot;New game&quot;</span>) == 1
+      <span class="k">if</span> sure <span class="k">then</span>
+        board = Board.empty
+        next = Player.X
+        render()
+    }
+
+    render()
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_tictactoe_step5.png" alt="Step 5"></p>
+<ul>
+<li><strong>A question.</strong> <code>Dialog.choice(text, button0, button1)</code> shows a small window and returns the number
+of the button pressed (0 or 1). It doesn&#x27;t return until the user answers, but the program doesn&#x27;t
+freeze either: FLTK runs a <em>nested</em> event loop while it waits, so windows still redraw. It only
+asks when there&#x27;s a game to lose.</li>
+<li><strong>Keyboard.</strong> <code>shortcut = Shortcut(&#x27;5&#x27;)</code> presses the button when 5 is typed, so the squares are keys
+1 to 9 in reading order.</li>
+<li><code>align = Align.Left | Align.Inside</code> puts the status text on the left inside its frame instead of
+centred.</li>
+</ul>
+<h2 id="step-6-history-and-going-back-in-time"><a class="anchor" href="#step-6-history-and-going-back-in-time">Step 6: history and going back in time</a></h2>
+<p>Step 3 kept the board in a variable and threw the old ones away. Keep them all instead, and &quot;going
+back&quot; becomes choosing which board to show. A new file, <code>Game.scala</code>, holds the history and the
+number of the board on screen:</p>
+<pre><code class="language-scala"><span class="k">package</span> tictactoe.step6
+
+<span class="c">/** A whole game: every board since the start (`history(0)` is empty) and
+  * which of them is on screen. Going back and playing drops the later moves.
+  */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Game(history: Vector[Board] = Vector(Board.empty), move: Int = 0):
+  <span class="k">def</span> board: Board  = history(move)
+  <span class="k">def</span> next: Player  = <span class="k">if</span> move % 2 == 0 <span class="k">then</span> Player.X <span class="k">else</span> Player.O
+  <span class="k">def</span> over: Boolean = Board.winner(board).isDefined || Board.full(board)
+
+  <span class="c">/** Plays square `i` (0 to 8). An illegal move gives back the same game. */</span>
+  <span class="k">def</span> play(i: Int): Game =
+    <span class="k">if</span> over || board(i).isDefined <span class="k">then</span> this
+    <span class="k">else</span> Game(history.take(move + 1) :+ board.updated(i, Some(next)), move + 1)
+
+  <span class="k">def</span> goTo(m: Int): Game = copy(move = m)
+
+  <span class="k">def</span> status: String = Board.winner(board) <span class="k">match</span>
     <span class="k">case</span> Some(p)                   =&gt; s<span class="s">&quot;Winner: $p&quot;</span>
     <span class="k">case</span> None <span class="k">if</span> Board.full(board) =&gt; <span class="s">&quot;Draw&quot;</span>
-    <span class="k">case</span> None                      =&gt; s<span class="s">&quot;Next: $next&quot;</span>
-
-<span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
-  square.setCallback { _ =&gt;
-    <span class="k">if</span> !over &amp;&amp; board(i).isEmpty <span class="k">then</span>
-      board = board.updated(i, Some(next))
-      next = next.other
-      render()
-  }
-
-newGame.setCallback { _ =&gt;
-  <span class="c">// Dialog.choice waits for an answer (the window stays responsive) and</span>
-  <span class="c">// returns the number of the button pressed.</span>
-  <span class="k">val</span> sure = !inProgress ||
-    Dialog.choice(<span class="s">&quot;This game isn&#x27;t finished. Start a new one?&quot;</span>, <span class="s">&quot;Keep playing&quot;</span>, <span class="s">&quot;New game&quot;</span>) == 1
-  <span class="k">if</span> sure <span class="k">then</span>
-    board = Board.empty
-    next = Player.X
-    render()
-}
-
-render()
-window.show()
-App.run()</code></pre>
+    <span class="k">case</span> None                      =&gt; s<span class="s">&quot;Next: $next&quot;</span></code></pre>
 <p><code>play</code> makes a new <code>Game</code>. If you went back and play a different move, the moves after it are dropped
-(<code>history.take(move + 1)</code>). All the rules are in this class; the GUI below only calls <code>play</code> and
-<code>goTo</code>:</p>
-<pre><code class="language-scala"><span class="k">val</span> window = Window(460, 340, <span class="s">&quot;Tic-tac-toe&quot;</span>)
-<span class="k">val</span> grid   = Grid(0, 0, 300, 300)
-grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
-<span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
-  <span class="k">val</span> square = Button()
-  square.labelSize = 40
-  square.shortcut = Shortcut((&#x27;1&#x27; + i).toChar)
-  grid.setWidget(square, i / 3, i % 3)
-  square
-}
-grid.end()
-<span class="k">val</span> status = Frame(10, 300, 280, 30)
-status.labelSize = 18
-status.align = Align.Left | Align.Inside
-<span class="k">val</span> moves = HoldBrowser(300, 10, 150, 320) <span class="c">// a list where one line is selected</span>
-window.end()
+(<code>history.take(move + 1)</code>). All the rules are in this class; the GUI only calls <code>play</code> and <code>goTo</code>:</p>
+<pre><code class="language-scala"><span class="k">package</span> tictactoe.step6
 
-<span class="k">var</span> game = Game()
+<span class="k">import</span> fltk.*
 
-<span class="k">def</span> render(): Unit =
-  <span class="k">for</span> (square, cell) &lt;- squares.zip(game.board) <span class="k">do</span> square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
-  status.label = game.status
-  <span class="c">// One line per board in the history; lines are numbered from 1.</span>
-  <span class="k">while</span> moves.size &gt; game.history.size <span class="k">do</span> moves.remove(moves.size)
-  <span class="k">while</span> moves.size &lt; game.history.size <span class="k">do</span>
-    moves.add(<span class="k">if</span> moves.size == 0 <span class="k">then</span> <span class="s">&quot;Game start&quot;</span> <span class="k">else</span> s<span class="s">&quot;Move #${moves.size}&quot;</span>)
-  moves.select(game.move + 1)
+<span class="c">/** Step 6: the whole game as one immutable value (Game), a list of moves,
+  * and going back in time by clicking one.
+  */</span>
+<span class="k">object</span> TicTacToe:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(460, 340, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+    <span class="k">val</span> grid   = Grid(0, 0, 300, 300)
+    grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
+    <span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
+      <span class="k">val</span> square = Button()
+      square.labelSize = 40
+      square.shortcut = Shortcut((&#x27;1&#x27; + i).toChar)
+      grid.setWidget(square, i / 3, i % 3)
+      square
+    }
+    grid.end()
+    <span class="k">val</span> status = Frame(10, 300, 280, 30)
+    status.labelSize = 18
+    status.align = Align.Left | Align.Inside
+    <span class="k">val</span> moves = HoldBrowser(300, 10, 150, 320) <span class="c">// a list where one line is selected</span>
+    window.end()
 
-<span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
-  square.setCallback { _ =&gt; game = game.play(i); render() }
+    <span class="k">var</span> game = Game()
 
-moves.setCallback { m =&gt;
-  <span class="k">if</span> m.value &gt; 0 <span class="k">then</span> <span class="c">// 0: a click below the last line selects nothing</span>
-    game = game.goTo(m.value - 1)
-  render()
-}
+    <span class="k">def</span> render(): Unit =
+      <span class="k">for</span> (square, cell) &lt;- squares.zip(game.board) <span class="k">do</span> square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
+      status.label = game.status
+      <span class="c">// One line per board in the history; lines are numbered from 1.</span>
+      <span class="k">while</span> moves.size &gt; game.history.size <span class="k">do</span> moves.remove(moves.size)
+      <span class="k">while</span> moves.size &lt; game.history.size <span class="k">do</span>
+        moves.add(<span class="k">if</span> moves.size == 0 <span class="k">then</span> <span class="s">&quot;Game start&quot;</span> <span class="k">else</span> s<span class="s">&quot;Move #${moves.size}&quot;</span>)
+      moves.select(game.move + 1)
 
-render()
-window.show()
-App.run()</code></pre>
-<pre><code class="language-scala"></code></pre>
+    <span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
+      square.setCallback { _ =&gt; game = game.play(i); render() }
+
+    moves.setCallback { m =&gt;
+      <span class="k">if</span> m.value &gt; 0 <span class="k">then</span> <span class="c">// 0: a click below the last line selects nothing</span>
+        game = game.goTo(m.value - 1)
+      render()
+    }
+
+    render()
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_tictactoe_step6.png" alt="Step 6"></p>
+<ul>
+<li><code>HoldBrowser</code> is a list where one line stays selected. Its lines are numbered from 1; <code>value</code> is the
+selected line, or 0 when none is.</li>
+<li><code>render()</code> makes the list as long as the history, removing or adding lines at the end, and selects
+the line of the board on screen. It doesn&#x27;t clear and refill the list, which would lose the scroll
+position.</li>
+<li>The whole game is in one variable, <code>game</code>. Going back is <code>game = game.goTo(n)</code>; no square needs
+to be &quot;un-played&quot;.</li>
+</ul>
+<h2 id="step-7-highlights-a-scheme-and-a-computer-opponent"><a class="anchor" href="#step-7-highlights-a-scheme-and-a-computer-opponent">Step 7: highlights, a scheme and a computer opponent</a></h2>
+<p><code>Board.scala</code> and <code>Game.scala</code> stay as in step 6. The computer&#x27;s strategy, <code>computerMove</code>, is a plain
+function too, so it can be tested without a window.</p>
+<pre><code class="language-scala"><span class="k">package</span> tictactoe.step7
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** Step 7: the finished game. The winning line turns green, a nicer scheme,
+  * and the computer plays O half a second after you play, using a timer so
+  * the window never freezes.
+  */</span>
+<span class="k">object</span> TicTacToe:
+  <span class="c">/** The computer&#x27;s move: win if it can, else block X, else the centre,
+    * a corner, a side.
+    */</span>
+  <span class="k">def</span> computerMove(board: Board, me: Player): Option[Int] =
+    <span class="k">def</span> winsFor(p: Player) = (0 to 8).find(i =&gt; board(i).isEmpty &amp;&amp; Board.winner(board.updated(i, Some(p))).contains(p))
+    winsFor(me)
+      .orElse(winsFor(me.other))
+      .orElse(List(4, 0, 2, 6, 8, 1, 3, 5, 7).find(board(_).isEmpty))
+
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    App.setScheme(Scheme.Gtk)
+    <span class="k">val</span> window = Window(460, 340, <span class="s">&quot;Tic-tac-toe&quot;</span>)
+    <span class="k">val</span> grid   = Grid(0, 0, 300, 300)
+    grid.setLayout(rows = 3, cols = 3, margin = 10, gap = 5)
+    <span class="k">val</span> squares = Vector.tabulate(9) { i =&gt;
+      <span class="k">val</span> square = Button()
+      square.labelSize = 40
+      square.shortcut = Shortcut((&#x27;1&#x27; + i).toChar)
+      grid.setWidget(square, i / 3, i % 3)
+      square
+    }
+    grid.end()
+    <span class="k">val</span> status = Frame(10, 300, 280, 30)
+    status.labelSize = 18
+    status.align = Align.Left | Align.Inside
+    <span class="k">val</span> moves = HoldBrowser(300, 10, 150, 320)
+    window.end()
+
+    <span class="k">var</span> game = Game()
+    <span class="k">var</span> pending: Option[Timeout] = None <span class="c">// the computer&#x27;s move, while it &quot;thinks&quot;</span>
+
+    <span class="k">def</span> render(): Unit =
+      <span class="k">val</span> winning = Board.winningLine(game.board).getOrElse(Nil)
+      <span class="k">for</span> ((square, cell), i) &lt;- squares.zip(game.board).zipWithIndex <span class="k">do</span>
+        square.label = cell.fold(<span class="s">&quot;&quot;</span>)(_.toString)
+        square.color = <span class="k">if</span> winning.contains(i) <span class="k">then</span> Color.Green <span class="k">else</span> Color.Background
+        square.redraw()
+      status.label = game.status
+      <span class="k">while</span> moves.size &gt; game.history.size <span class="k">do</span> moves.remove(moves.size)
+      <span class="k">while</span> moves.size &lt; game.history.size <span class="k">do</span>
+        moves.add(<span class="k">if</span> moves.size == 0 <span class="k">then</span> <span class="s">&quot;Game start&quot;</span> <span class="k">else</span> s<span class="s">&quot;Move #${moves.size}&quot;</span>)
+      moves.select(game.move + 1)
+
+    <span class="k">def</span> stopThinking(): Unit = { pending.foreach(_.cancel()); pending = None }
+
+    <span class="k">def</span> computerPlays(): Unit =
+      pending = None
+      computerMove(game.board, game.next).foreach(i =&gt; game = game.play(i))
+      render()
+
+    <span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
+      square.setCallback { _ =&gt;
+        <span class="k">if</span> pending.isEmpty &amp;&amp; game.next == Player.X <span class="k">then</span>
+          <span class="k">val</span> before = game
+          game = game.play(i)
+          render()
+          <span class="k">if</span> game != before &amp;&amp; !game.over <span class="k">then</span>
+            <span class="c">// Never sleep in a callback: the window would freeze. Ask for a</span>
+            <span class="c">// call later instead; the event loop keeps running meanwhile.</span>
+            pending = Some(App.addTimeout(0.5)(_ =&gt; computerPlays()))
+      }
+
+    moves.setCallback { m =&gt;
+      stopThinking()
+      <span class="k">if</span> m.value &gt; 0 <span class="k">then</span> game = game.goTo(m.value - 1)
+      render()
+      <span class="k">if</span> !game.over &amp;&amp; game.next == Player.O <span class="k">then</span> computerPlays()
+    }
+
+    render()
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_tictactoe_step7.png" alt="Step 7"></p>
 <ul>
 <li><strong>Never sleep in a callback.</strong> To make the computer &quot;think&quot; for half a second, the tempting code is
 <code>Thread.sleep(500)</code> before its move. That would freeze the window: while a callback runs, the event

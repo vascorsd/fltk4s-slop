@@ -31,6 +31,7 @@ sbt --batch "clean; compile"             # sbt 2: commands separated by ';'
 sbt --batch "reload; compile"            # after editing build.sbt (a running sbt server keeps the old one)
 examples/upstream/smoke.sh [regex]       # core examples, each self-checking (SKIP_LINK=1 reuses the binary)
 examples/fp/smoke.sh [regex]             # fp examples + fltk-effect regression tests
+examples/learn/run.sh recipes.Calculator # one standalone recipe/tutorial program (checks: smoke.sh learn/)
 examples/fp/fp-compare.sh [regex]        # fp vs core: screenshots must be byte-identical
 SCALANATIVE_MAX_HEAP_SIZE=32m sbt stress/run
 sbt soak/run                             # 5 minutes (SOAK_SECONDS to change)

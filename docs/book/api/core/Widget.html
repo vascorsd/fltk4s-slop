@@ -450,8 +450,17 @@ detail.</p>
 </ul>
 <h3 id="show"><a class="anchor" href="#show"><code>show</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> show(): Unit</code></pre>
+<p>Shows the widget (a window: puts it on screen).</p>
+<p>Showing a window for the first time makes FLTK set the current group to
+none (macOS <code>makeWindow</code>, Fl_cocoa.mm:3088), so <code>show()</code> inside
+<code>group.within { ... }</code> left the widgets created after it without a
+parent (FINDINGS 8.8). The current group is put back, unless it was
+this window or inside it (FLTK&#x27;s fix for a missing <code>end()</code>).</p>
 <ul>
 <li><a href="../sys/families.html#WIDGET_DEFINE.show"><code>Fl_*_show</code></a> (one per widget type, e.g. <code>Fl_Widget_show</code>) → C++ <code>T::show</code> — cfltk: <code>self-&gt;show()</code></li>
+<li><a href="../sys/group.html#Fl_Group_current"><code>Fl_Group_current</code></a> → C++ <code>Fl_Group::current</code> — cfltk: <code>Fl_Group::current()</code></li>
+<li><a href="../sys/families.html#WIDGET_DEFINE.inside"><code>Fl_Widget_inside</code></a> → C++ <code>T::inside</code> — cfltk: <code>self-&gt;inside((Fl_Widget *)wid)</code></li>
+<li><a href="../sys/group.html#Fl_Group_set_current"><code>Fl_Group_set_current</code></a> → C++ <code>Fl_Group::current</code> — cfltk: <code>Fl_Group::current(grp)</code></li>
 </ul>
 <h3 id="hide"><a class="anchor" href="#hide"><code>hide</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> hide(): Unit</code></pre>
