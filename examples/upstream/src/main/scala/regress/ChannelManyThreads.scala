@@ -9,9 +9,9 @@ import fltk.*
   */
 object ChannelManyThreads extends harness.Example:
   def source = harness.Source.regression(
-    "channel messages from many threads (thread_msg keeps one value; awake ring 1024)",
+    "channel messages from many threads (thread_msg keeps one value; awake ring 1023)",
     harness.Ref("FLTK POSIX driver: thread_message is a single static slot", harness.Project.Fltk.url("src/drivers/Posix/Fl_Posix_System_Driver.cxx#L377-L393")),
-    harness.Ref("FLTK Fl_lock.cxx: awake ring of 1024", harness.Project.Fltk.url("src/Fl_lock.cxx#L67-L99")),
+    harness.Ref("FLTK Fl_lock.cxx: awake ring of 1024 slots, 1023 usable", harness.Project.Fltk.url("src/Fl_lock.cxx#L67-L99")),
     harness.Ref("zfltk channels example: a message can't be 0", harness.Project.Zfltk.url("examples/channels.zig#L8-L12")),
     harness.Ref("our Channel", "modules/fltk-core/src/main/scala/fltk/AppExtras.scala"),
   )
@@ -50,10 +50,13 @@ object ChannelManyThreads extends harness.Example:
       throw AssertionError("send(null) accepted")
     catch case _: NullPointerException | _: IllegalArgumentException => ()
 
-  // One message per loop turn (as in fltk-rs programs) can fall behind on a
-  // busy machine: what matters is that nothing is lost or reordered, so
-  // take whatever is still queued before checking.
+  // One message per loop turn (as in fltk-rs programs): 3200 turns take
+  // well under a second, so with 2.7 s after selfTest the loop itself must
+  // have taken every message. One left in the queue means the loop slept
+  // with messages waiting: a lost wake-up. Draining here first would hide it.
+  override def minSmokeSeconds = 3.0
   override def finalCheck(): Unit =
-    receiver.recvAll().foreach(take)
+    val left = receiver.recvAll()
+    assert(left.isEmpty, s"${left.size} message(s) still queued: the loop slept with messages waiting")
     assert(received == Threads * PerThread, s"received $received of ${Threads * PerThread}")
     assert(outOfOrder == 0, s"$outOfOrder out of order")

@@ -27,7 +27,7 @@ object UndoFreshEditor extends harness.Example:
     App.run()
 
   override def selfTest(): Unit =
-    assert(!buf.canUndo || buf.text.isEmpty)
+    assert(!buf.canUndo, "a fresh buffer has something to undo")
     assert(!buf.undo(), "nothing to undo")
     ed.undo()
     ed.redo()
@@ -47,8 +47,8 @@ object UndoFreshEditor extends harness.Example:
   def getrusage(who: CInt, r: Ptr[Byte]): CInt = extern
 
 /** `Fl_Text_Buffer::text()` returns a malloc'd copy each call: we copy it
-  * into a String and free it. Without the free, 200 reads of a 1 MB buffer
-  * leak 200 MB, which the max RSS check catches. Also: the String stays
+  * into a String and free it. Without the free, 400 reads (`text` and
+  * `textRange`) of a 1 MB buffer leak 400 MB, which the max RSS check catches. Also: the String stays
   * valid after the buffer changes (it isn't a view).
   */
 object TextBufferTextFreed extends harness.Example:

@@ -321,7 +321,9 @@ final class TreeItem private[fltk] (val tree: Tree, private val ptr0: Ptr[Fl_Tre
 
   // --- label & looks ----------------------------------------------------------------
   def label: String =
-    val c = t.Fl_Tree_Item_label(ip) // a copy (new[]), ours to free
+    // A copy made with new[]; freed with free: a new[]/free mismatch that the
+    // macOS allocator tolerates (FINDINGS 2.7; fltk-rs leaks it instead).
+    val c = t.Fl_Tree_Item_label(ip)
     try fromCString(c) finally fltk.sys.term.Fl_free_str(c)
   def label_=(s: String): Unit = { val q = ip; Zone(t.Fl_Tree_set_Item_label(q, toCString(s))); tree.redraw() }
   def labelFont: Font = Font(t.Fl_Tree_Item_labelfont(ip))

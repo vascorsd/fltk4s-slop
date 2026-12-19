@@ -3,14 +3,14 @@ package regress
 import fltk.*
 import java.util.concurrent.atomic.AtomicInteger
 
-/** Regression: FLTK's `Fl::awake(cb, data)` ring holds 1024 entries; when it
+/** Regression: FLTK's `Fl::awake(cb, data)` ring holds 1023 entries (1024 slots); when it
   * is full the item is dropped. A burst of work from worker threads must all
   * arrive anyway (App.execute queues on our side and coalesces wake-ups).
   */
 object AwakeBurst extends harness.Example:
   def source = harness.Source.regression(
-    "more than 1024 awakes from a worker burst",
-    harness.Ref("FLTK Fl_lock.cxx: awake ring of 1024, full ring drops the item", harness.Project.Fltk.url("src/Fl_lock.cxx#L67-L99")),
+    "more than 1023 awakes from a worker burst",
+    harness.Ref("FLTK Fl_lock.cxx: awake ring of 1024 slots (1023 usable), full ring drops the item", harness.Project.Fltk.url("src/Fl_lock.cxx#L67-L99")),
     harness.Ref("MoonFLTK fl.cc: frees the message when Fl::awake fails", harness.Project.MoonFltk.url("src/fl.cc#L172-L176")),
     harness.Ref("go-fltk Awake: leaks the registry entry when the ring is full", harness.Project.GoFltk.url("fltk.go#L156-L159")),
     harness.Ref("our App.execute: own queue, coalesced Fl_awake", "modules/fltk-core/src/main/scala/fltk/App.scala"),

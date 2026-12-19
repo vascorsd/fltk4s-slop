@@ -48,7 +48,8 @@ object Catalog:
   private def mb(bytes: Long): String = f"${bytes / 1048576.0}%.0f MB"
 
   def markdown(shotsRel: String, shotsDisk: String, resources: Option[String] = None): String =
-    val usage = resources.fold(Map.empty[String, Usage])(readUsage)
+    // Only examples that still exist: the file keeps lines of removed ones.
+    val usage = resources.fold(Map.empty[String, Usage])(readUsage).filter((n, _) => Examples.all.exists(_._1 == n))
     val sb = StringBuilder()
     def shots(name: String) =
       Iterator.from(0).map(i => Screenshots.fileName(name, i))
@@ -102,12 +103,13 @@ object Catalog:
           sb ++= s"`$name`: [program]($learnDir/${s.path}) (standalone), [its check]($portsDir/$file)\n\n"
         case p =>
           sb ++= s"`$name`: [${if p == Project.ThisRepo then "test source" else "port source"}]($portsDir/$file)\n\n"
-      if s.project == Project.ThisRepo then sb ++= s"- **Regression test:** ${s.summary}\n"
-      if s.project == Project.Recipe then sb ++= s"- **Recipe:** ${s.summary}\n"
-      if s.project == Project.Tutorial then sb ++= s"- **Tutorial step:** ${s.summary}\n"
-      else
-        sb ++= s"- **Ported from:** ${link(s)}, ${s.project.copyright}, ${s.project.license}\n"
-        s.derivedFrom.foreach(d => sb ++= s"- **Which is derived from:** ${link(d)}, ${d.project.copyright}, ${d.project.license}\n")
+      s.project match
+        case Project.ThisRepo => sb ++= s"- **Regression test:** ${s.summary}\n"
+        case Project.Recipe   => sb ++= s"- **Recipe:** ${s.summary}\n"
+        case Project.Tutorial => sb ++= s"- **Tutorial step:** ${s.summary}\n"
+        case _ =>
+          sb ++= s"- **Ported from:** ${link(s)}, ${s.project.copyright}, ${s.project.license}\n"
+          s.derivedFrom.foreach(d => sb ++= s"- **Which is derived from:** ${link(d)}, ${d.project.copyright}, ${d.project.license}\n")
       usage.get(name).foreach { u =>
         sb ++= f"- **Resources (smoke run):** memory ${mb(u.footprint)} (peak RSS ${mb(u.maxRss)}), CPU ${u.cpuS}%.2f s over ${u.wallS}%.1f s\n"
       }

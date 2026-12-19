@@ -170,12 +170,13 @@ object RemoveTimeoutWildcard extends harness.Example:
     assert(fl.Fl_has_timeout(cb, d1) == 0 && fl.Fl_has_timeout(cb, d2) == 0, "NULL is no longer a wildcard: update FINDINGS 1.4")
     stdlib.free(d1); stdlib.free(d2)
 
-/** FLTK's awake ring holds 1024 entries; `Fl::awake(cb, data)` returns -1
-  * and drops the call when it is full (FINDINGS 1.3).
+/** FLTK's awake ring has 1024 slots, of which 1023 are usable (one stays
+  * empty to tell full from empty); `Fl::awake(cb, data)` returns -1 and drops
+  * the call when it is full (FINDINGS 1.3).
   */
 object AwakeRingLimit extends harness.Example:
   def source = harness.Source.regression(
-    "FLTK awake ring: 1024 entries, further awakes fail",
+    "FLTK awake ring: 1023 usable entries, further awakes fail",
     harness.Ref("FLTK AWAKE_RING_SIZE", harness.Project.Fltk.url("src/Fl_lock.cxx#L67")),
   )
   private var ran = 0
@@ -187,12 +188,12 @@ object AwakeRingLimit extends harness.Example:
     val results = (1 to 1100).map(_ => fl.Fl_awake_callback(cb, null))
     accepted = results.count(_ == 0)
     assert(results.count(_ != 0) > 0, s"all 1100 awakes accepted: the ring grew, update FINDINGS 1.3")
-    assert(accepted <= 1024, s"$accepted accepted")
+    assert(accepted == 1023, s"$accepted accepted, not 1023: update FINDINGS 1.3")
   override def finalCheck(): Unit =
     assert(ran == accepted, s"$ran of $accepted accepted awakes ran")
 
-/** On macOS, `fl_read_image(..., alpha)` from an image surface returns the
-  * surface's own alpha, not the requested value (FINDINGS 3.7).
+/** On macOS, `fl_read_image(..., alpha)` from an image surface leaves the
+  * alpha bytes at 0 instead of the requested value (FINDINGS 3.7).
   */
 object ReadImageAlpha extends harness.Example:
   def source = harness.Source.regression(

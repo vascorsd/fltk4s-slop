@@ -55,6 +55,7 @@ object OffscreenReadback extends harness.Example:
       case None => throw AssertionError("cannot read back the offscreen")
 
     // --- ImageSurface: image() and readImage while current
+    val screen = fltk.sys.surface.Fl_Surface_Device_surface() // the display, outside drawing
     Using.resource(ImageSurface(40, 20)) { surf =>
       val px = surf.drawing {
         Draw.rectfWithColor(0, 0, 40, 20, Color.Blue)
@@ -72,7 +73,7 @@ object OffscreenReadback extends harness.Example:
       SurfaceDevice.pushCurrent(surf)
     }
     // drawing goes to the screen again
-    Using.resource(ImageSurface(4, 4))(s => assert(!s.isCurrent, "a new surface is current"))
+    assert(fltk.sys.surface.Fl_Surface_Device_surface() == screen, "after close, the closed surface's push is still in effect")
 
     // --- SvgFileSurface: a widget drawn to an SVG file
     val f = java.io.File.createTempFile("fltk-regress", ".svg")

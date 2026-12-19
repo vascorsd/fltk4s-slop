@@ -20,6 +20,7 @@ object Step6 extends harness.Example:
     assert(moves.text(4).contains("3. X 9"), moves.text(4).toString)
     moves.select(2); moves.doCallback() // back to move #1
     assert(labels == "X,,,,,,,,", labels)
+    assert(moves.size == 4 && moves.value == 2, s"looking back changed the list: ${moves.size} lines, line ${moves.value}")
     assert(status.label == "Next: O", status.label)
     squares(1).doCallback() // a different second move: #2 and #3 are dropped
     assert(labels == "X,O,,,,,,,", labels)

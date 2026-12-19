@@ -51,10 +51,15 @@ private object Smoke:
   private var example: Example        = null
   private var name                    = ""
   private var seconds                 = 1.0
+  private var selfTestAt              = 0.3
   private var selfTestDone            = false
   private var failure: Throwable | Null = null
 
   private val selfTestCb: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
+    // The deadline counts from here, not from process start: a slow start
+    // (window server busy) must not eat the time the example's checks get.
+    // Armed before selfTest, which may open a dialog that closeCb closes.
+    fl.Fl_add_timeout(Smoke.seconds - Smoke.selfTestAt, Smoke.closeCb, null)
     try Smoke.example.selfTest()
     catch case e: (Exception | AssertionError) => Smoke.failure = e
     finally Smoke.selfTestDone = true
@@ -84,8 +89,8 @@ private object Smoke:
     example = ex
     name = n
     seconds = math.max(secs, ex.minSmokeSeconds)
-    fl.Fl_add_timeout(math.min(0.3, seconds / 2), selfTestCb, null)
-    fl.Fl_add_timeout(seconds, closeCb, null)
+    selfTestAt = math.min(0.3, seconds / 2)
+    fl.Fl_add_timeout(selfTestAt, selfTestCb, null) // which arms closeCb
     val threw =
       try { ex.run(); None }
       catch case e: (Exception | AssertionError) => Some(e)

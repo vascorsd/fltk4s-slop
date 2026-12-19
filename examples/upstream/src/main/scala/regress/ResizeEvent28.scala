@@ -39,4 +39,8 @@ object ResizeEvent28 extends harness.Example:
     App.handle(Event(28), win)
     App.handle(Event(1234), win)
     assert(seen.map(_.code).reverse == List(28, 1234), s"got ${seen.map(_.code)}")
+    // The window doesn't use them, so FLTK hands them to the global handlers
+    // too (where zfltk crashed converting 28).
+    assert(handlerSeen.map(_.code).contains(28) && handlerSeen.map(_.code).contains(1234),
+      s"global handler got ${handlerSeen.map(_.code)}")
     App.removeHandler(handler)
