@@ -306,9 +306,10 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   free the previous one: a leak per call.
 - **Doc:** tree item icons: "No internal copy is made, caller must manage"
   ([Fl_Tree_Item](https://www.fltk.org/doc-1.4/classFl__Tree__Item.html#a36253e554fa4bd6132851b63bd9be99d)).
-- **Here:** not guarded yet. `Tree.setUserIcon` / `setOpenIcon` / `setCloseIcon`, `TreeItem.setUserIcon`
-  and `Window.shape_=` pass any image. Fix: convert a `SharedImage` to an RGB image first, or reject it.
-  No test yet.
+- **Here:** fixed: `Tree.setUserIcon` / `setOpenIcon` / `setCloseIcon`, `TreeItem.setUserIcon` and
+  `Window.shape_=` pass a `SharedImage` as an RGB copy (`Image.unshared`). `regress/research_fixes`
+  replaces a tree icon and a window shape with the same shared image twice: SIGSEGV without the fix.
+  The open/close icon leak is cfltk's and stays (one copy per call).
 - **Source:** [research/fltk-docs.md](research/fltk-docs.md) N2 (read in the source, not run).
 
 ### 3.16 BMP and GIF loaders overflow on crafted files (FLTK bug, fixed on master only, HIGH)
@@ -408,8 +409,11 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   `picked()` stores `value_ = v` and uses it after the callback returns ([FL]/src/Fl_Menu_.cxx#L385-L410).
 - **Effect:** a reallocation inside the callback leaves `value()`/`mvalue()` and the popup's result
   dangling.
-- **Here:** not guarded. `regress/MenuPitfalls.scala` rebuilds menus outside callbacks only. Defer a
-  rebuild with `App.execute` or a 0 s timeout.
+- **Here:** `add`, `addItem`, `insert`, `addChoice`, `remove`, `clear` and `clearSubmenu` throw
+  `IllegalStateException` when called from an item callback of the same menu; do it after the
+  callback with `App.execute` (`regress/research_fixes`). Relabeling items doesn't move them and is
+  allowed. The `go/choice` port did this and now defers. Not covered: the menu widget's own
+  `setCallback` (used for items without a callback).
 - **Source:** [research/fltk-docs.md](research/fltk-docs.md) N4 (doc text in the source).
 
 ### 5.6 The macOS system menu bar needs `update()` after item setters (FLTK behaviour, MED)
@@ -463,8 +467,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Where:** fixed on FLTK master only: [bfd24d0b](https://github.com/fltk/fltk/commit/bfd24d0b)
   (from [#1624](https://github.com/fltk/fltk/issues/1624)); our pin still has it.
 - **Effect:** copying part of a buffer into the same buffer is undefined behaviour.
-- **Here:** `TextBuffer.copyFrom(source, …)` with `source` the buffer itself reaches it; `copy()` (into
-  a new buffer) doesn't. Not guarded, not tested.
+- **Here:** `TextBuffer.copyFrom` with the buffer itself as source goes through a temporary buffer.
+  `regress/research_fixes` checks the result, but couldn't show the bug: the overlapping copy happened
+  to give the right text on macOS arm64 without the fix.
 - **Source:** [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §4.
 
 ---
@@ -549,7 +554,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   [Fl_Window](https://www.fltk.org/doc-1.4/classFl__Window.html#aa773a3f4d474e4f91d62064c1c829c1b)).
 - **Effect:** calling `show()` (or a modal dialog) inside `group.within { ... }` makes the widgets
   created afterwards parentless, and `end()` then sets the current group to the group's parent.
-- **Here:** not guarded, no regression test yet.
+- **Here:** fixed: `show()` puts the current group back after FLTK clears it, unless it was the window
+  itself or inside it (FLTK's fix for a missing `end()`). `regress/research_fixes`: the widget made
+  after `show()` inside `within` had no parent without the fix.
 - **Source:** [research/fltk-docs.md](research/fltk-docs.md) N6 (read in the source, not run).
 
 ### 8.9 Moving or resizing children by hand needs `init_sizes()` (FLTK behaviour, MED)
@@ -567,6 +574,8 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Effect here:** `Widget.delete()` first removes the widget from its parent. When the parent's
   deferred deletion is pending, the parent's handle is already dead, so `remove` throws
   `WidgetDeletedException`. Safe, but the message is confusing.
+- **Fixed:** `delete()` of a widget whose parent was already deleted (deferred) only kills the
+  handle: the parent's deletion takes the child with it (`regress/research_fixes`).
 - **Source:** [research/fltk-docs.md](research/fltk-docs.md) N13 (reasoned from `Widget.scala`, not run).
 
 ### 8.11 `Fl_watch_widget_pointer` / `Fl_release_widget_pointer` watch a stack slot (cfltk bug, HIGH)
@@ -640,6 +649,7 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
 | A nested event loop (a modal dialog, `gui.modal`) ended by an `App.execute` task could sleep until the next unrelated event: FLTK runs its checks (where tasks drain in nested loops) and then sleeps (`Fl_Darwin_System_Driver::wait`, Fl_cocoa.mm), so the loop looked at its condition again only after something else woke it. The fp `fltktest/message` hung on its last dialog 1 to 4 runs in 5. | The drain check calls `Fl_awake()` when it ran a task. `regress/nested_loop_ended_by_task`: every round took 2.8 s (until a rescue timer) without the fix; fp `fltktest/message` 10/10 with it. |
 | `Window.setCursorImage` passed any image to cfltk, which casts it to `Fl_RGB_Image*` (3.12). | Converts with `toRgb` first. `regress/research_findings` died with SIGILL without it. |
 | `App.runUntilQuit` ignored macOS Quit (FLTK's `program_should_quit` flag) and kept running with no windows (1.12). | The loops check the flag. `regress/program_should_quit`. |
+| `show()` inside `within` made later widgets parentless (8.8); deleting a group then its child threw (8.10); a `SharedImage` as tree icon or window shape was freed while pooled (3.15, SIGSEGV); menus could be changed from their own item callback (5.5); text copied within one buffer used an overlapping memcpy (6.6). | `regress/research_fixes`; `go/choice` now changes its menu after the callback. |
 
 ## 12. Seen while porting FLTK's own `test/` and `examples/` programs
 

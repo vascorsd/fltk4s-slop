@@ -69,7 +69,20 @@ trait MenuExt extends Widget:
     * menu.add("&File/&Open...\t", Shortcut.Ctrl | 'o', MenuFlag.Normal)(m => open())
     * }}}
     */
+  /** FLTK keeps using the picked item after its callback returns, so adding,
+    * inserting or removing items of a menu from that menu's own item callback
+    * can leave it pointing at freed memory (the doc comments of
+    * `Fl_Menu_::add`, `insert`, `clear`; FINDINGS 5.5). Do it after the
+    * callback: `App.execute(() => menu.add(...))`.
+    */
+  private def notFromOwnCallback(what: String): Unit =
+    if MenuCallbacks.running.contains(ptr0.toLong) then
+      throw IllegalStateException(
+        s"can't $what a menu from its own item callback (FLTK still uses the item): " +
+          "do it after the callback, e.g. App.execute(() => ...)")
+
   final def add(name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal)(cb: this.type => Unit): Int =
+    notFromOwnCallback("add to")
     val q    = p
     val sz0  = menuOps.size(q)
     val data = register(cb)
@@ -81,6 +94,7 @@ trait MenuExt extends Widget:
     * tell which one.
     */
   final def addItem(name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal): Int =
+    notFromOwnCallback("add to")
     val q   = p
     val sz0 = menuOps.size(q)
     val idx = Zone(menuOps.add(q, toCString(name), shortcut.code, null, null, flag.code))
@@ -90,6 +104,7 @@ trait MenuExt extends Widget:
     * "/" FLTK ignores the index. Returns the new item's index.
     */
   final def insert(index: Int, name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal)(cb: this.type => Unit): Int =
+    notFromOwnCallback("insert into")
     val q    = p
     val sz   = menuOps.size(q)
     val sz0  = sz
@@ -102,6 +117,7 @@ trait MenuExt extends Widget:
     * Returns the index of the last one.
     */
   final def addChoice(text: String): Int =
+    notFromOwnCallback("add to")
     val q   = p
     val idx = Zone(menuOps.add_choice(q, toCString(text)))
     menuChanged(); idx
@@ -109,6 +125,7 @@ trait MenuExt extends Widget:
   // --- removing ----------------------------------------------------------------
   /** Removes item `index` (a submenu title removes the whole submenu). */
   final def remove(index: Int): Unit =
+    notFromOwnCallback("remove from")
     val q = p
     require(index >= 0 && index < menuOps.size(q), s"menu index $index out of range (size ${menuOps.size(q)})")
     menuOps.remove(q, index)
@@ -116,6 +133,7 @@ trait MenuExt extends Widget:
 
   /** Removes every item. Not allowed while a menu is open (FLTK would crash). */
   final def clear(): Unit =
+    notFromOwnCallback("clear")
     val q = p
     if fl.Fl_grab() != null then throw IllegalStateException("can't clear a menu while a menu is open")
     menuOps.clear(q)
@@ -127,6 +145,7 @@ trait MenuExt extends Widget:
     * `index` isn't a submenu.
     */
   final def clearSubmenu(index: Int): Boolean =
+    notFromOwnCallback("clear a submenu of")
     val q = p
     require(index >= 0 && index < menuOps.size(q), s"menu index $index out of range")
     if fl.Fl_grab() != null then throw IllegalStateException("can't clear a submenu while a menu is open")

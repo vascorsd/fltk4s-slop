@@ -139,6 +139,18 @@ abstract class Image private[fltk] (ptr0: Raw, private[fltk] val ops: ImageOps, 
     s"${getClass.getSimpleName}@${java.lang.Long.toHexString(ptr0.toLong)}" + (if closed then " (closed)" else "")
 
 object Image:
+  /** Calls `f` with a pointer cfltk may `copy()` and later `delete`. For a
+    * `SharedImage` `copy()` is the pooled object itself, and deleting it
+    * leaves the pool pointing at freed memory (FINDINGS 3.15), so a shared
+    * image is passed as an RGB copy (closed after: cfltk keeps its own copy).
+    */
+  private[fltk] def unshared[A](img: Option[Image])(f: Ptr[Byte] => A): A = img match
+    case Some(s: SharedImage) =>
+      val rgb = s.toRgb
+      try f(rgb.raw.asInstanceOf[Ptr[Byte]]) finally rgb.close()
+    case Some(i) => f(i.raw.asInstanceOf[Ptr[Byte]])
+    case None    => f(null)
+
   /** Wraps an image pointer by its real C++ class; None for null. */
   private[fltk] def wrap(r: Raw | Ptr[Byte], owned: Boolean): Option[Image] =
     val q = r.asInstanceOf[Raw]

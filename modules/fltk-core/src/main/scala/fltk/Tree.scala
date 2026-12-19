@@ -259,16 +259,16 @@ trait TreeMethods:
   def userIcon: Option[Image] = Image.wrap(t.Fl_Tree_usericon(tp), owned = true)
   /** FLTK keeps a copy, so `img` can be closed afterwards. */
   def userIcon_=(img: Option[Image]): Unit = setUserIcon(img)
-  def setUserIcon(img: Option[Image]): Unit = t.Fl_Tree_set_usericon(tp, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
+  def setUserIcon(img: Option[Image]): Unit = { val q = tp; Image.unshared(img)(t.Fl_Tree_set_usericon(q, _)) }
   def openIcon: Option[Image] = Image.wrap(t.Fl_Tree_openicon(tp), owned = true)
   /** The "open" ([+]) button image; FLTK keeps a copy. (cfltk can't reset it to
     * the default, and it leaks the previous copy.)
     */
   def openIcon_=(img: Image): Unit = setOpenIcon(img)
-  def setOpenIcon(img: Image): Unit = t.Fl_Tree_set_openicon(tp, img.raw.asInstanceOf[Ptr[Byte]])
+  def setOpenIcon(img: Image): Unit = { val q = tp; Image.unshared(Some(img))(t.Fl_Tree_set_openicon(q, _)) }
   def closeIcon: Option[Image] = Image.wrap(t.Fl_Tree_closeicon(tp), owned = true)
   def closeIcon_=(img: Image): Unit = setCloseIcon(img)
-  def setCloseIcon(img: Image): Unit = t.Fl_Tree_set_closeicon(tp, img.raw.asInstanceOf[Ptr[Byte]])
+  def setCloseIcon(img: Image): Unit = { val q = tp; Image.unshared(Some(img))(t.Fl_Tree_set_closeicon(q, _)) }
 
   // --- geometry & scrolling -----------------------------------------------------------
   def calcDimensions(): Unit = t.Fl_Tree_calc_dimensions(tp)
@@ -339,7 +339,7 @@ final class TreeItem private[fltk] (val tree: Tree, private val ptr0: Ptr[Fl_Tre
   /** FLTK keeps a copy (freed when the item is deleted through this API). */
   def setUserIcon(img: Option[Image]): Unit =
     val q = ip
-    t.Fl_Tree_Item_set_usericon(q, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
+    Image.unshared(img)(t.Fl_Tree_Item_set_usericon(q, _))
     if img.isDefined then tree.itemsWithIcon(q.toLong) = () else tree.itemsWithIcon.remove(q.toLong)
   /** A widget shown on the item (create it inside the tree: `tree.begin()` ... `tree.end()`). */
   def widget: Option[Widget] = Widget.fromRaw(t.Fl_Tree_Item_widget(ip))

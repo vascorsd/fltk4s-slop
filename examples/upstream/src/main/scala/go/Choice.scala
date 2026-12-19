@@ -9,7 +9,13 @@ package go
 import fltk.*
 
 /** go-fltk examples/choice/main.go: a Choice whose items add, insert, remove
-  * and relabel items of the same menu from their own callbacks.
+  * and relabel items of the same menu.
+  *
+  * Changed from the original: adding, inserting and removing run after the
+  * item's callback (`App.execute`), not inside it. FLTK keeps using the picked
+  * item after its callback returns, so changing the menu inside it can leave
+  * FLTK reading freed memory (docs/FINDINGS.md 5.5); the core refuses it.
+  * Relabeling doesn't move items and is fine inside.
   */
 object Choice extends harness.Example:
   def source = harness.Source.goFltk("examples/choice/main.go")
@@ -22,9 +28,10 @@ object Choice extends harness.Example:
     val win = Window(300, 200, "")
     choice = fltk.Choice(5, 5, 100, 20, "Choice")
     choice.add("An item")(_ => println("Item selected"))
-    choice.add("Add item at end")(c => c.add("Added item")(_ => println("Added item selected")))
-    choice.add("Insert item at start")(c => c.insert(0, "Inserted item")(_ => println("Inserted item selected")))
-    choice.add("Remove first item")(c => c.remove(0))
+    choice.add("Add item at end")(c => App.execute(() => c.add("Added item")(_ => println("Added item selected"))))
+    choice.add("Insert item at start")(c =>
+      App.execute(() => c.insert(0, "Inserted item")(_ => println("Inserted item selected"))))
+    choice.add("Remove first item")(c => App.execute(() => c.remove(0)))
     // go-fltk's Replace(i, label): relabel item i
     choice.add("Replace first label")(c => c.at(0).foreach(_.label = "New label"))
     win.end()
@@ -38,18 +45,22 @@ object Choice extends harness.Example:
 
   private def labels = choice.items.flatMap(_.label).toList
 
-  override def selfTest(): Unit =
-    pick("An item")
-    assert(printed.toList == List("Item selected"))
-    pick("Add item at end")
-    assert(labels.last == "Added item", labels)
-    pick("Insert item at start")
-    assert(labels.head == "Inserted item", labels)
-    pick("Inserted item")
-    assert(printed.last == "Inserted item selected")
-    pick("Replace first label")
-    assert(labels.head == "New label", labels)
-    pick("Remove first item")
-    assert(labels.head == "An item" && !labels.contains("New label"), labels)
-    pick("Added item")
-    assert(printed.last == "Added item selected")
+  // Each step runs as a task queued after the previous one, so the menu
+  // changes a step's pick queued have run before the next step checks.
+  private var stepsDone = 0
+  private def inOrder(steps: List[() => Unit]): Unit = steps match
+    case step :: rest => App.execute { () => step(); stepsDone += 1; inOrder(rest) }
+    case Nil          => ()
+
+  override def selfTest(): Unit = inOrder(List(
+    () => pick("An item"),
+    () => { assert(printed.toList == List("Item selected")); pick("Add item at end") },
+    () => { assert(labels.last == "Added item", labels); pick("Insert item at start") },
+    () => { assert(labels.head == "Inserted item", labels); pick("Inserted item") },
+    () => { assert(printed.last == "Inserted item selected"); pick("Replace first label") },
+    () => { assert(labels.head == "New label", labels); pick("Remove first item") },
+    () => { assert(labels.head == "An item" && !labels.contains("New label"), labels); pick("Added item") },
+    () => assert(printed.last == "Added item selected"),
+  ))
+
+  override def finalCheck(): Unit = assert(stepsDone == 8, s"only $stepsDone of 8 steps ran")

@@ -169,7 +169,21 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
   final def deimage_=(img: Option[Image]): Unit = ops.set_deimage(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
 
   // --- state -------------------------------------------------------------------
-  final def show(): Unit = ops.show(p)
+  /** Shows the widget (a window: puts it on screen).
+    *
+    * Showing a window for the first time makes FLTK set the current group to
+    * none (macOS `makeWindow`, Fl_cocoa.mm:3088), so `show()` inside
+    * `group.within { ... }` left the widgets created after it without a
+    * parent (FINDINGS 8.8). The current group is put back, unless it was
+    * this window or inside it (FLTK's fix for a missing `end()`).
+    */
+  final def show(): Unit =
+    val q   = p
+    val cur = fltk.sys.group.Fl_Group_current()
+    ops.show(q)
+    if cur != null && fltk.sys.group.Fl_Group_current() == null &&
+      fltk.sys.widget.Fl_Widget_inside(cur.asInstanceOf[Ptr[Fl_Widget]], q.asInstanceOf[Ptr[Byte]]) == 0
+    then fltk.sys.group.Fl_Group_set_current(cur)
   final def hide(): Unit = { ops.hide(p); App.wakeIfNoWindows() }
   /** Visible itself (its parents may still be hidden, see [[visibleR]]). */
   final def visible: Boolean  = ops.visible(p) != 0
@@ -267,6 +281,10 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
     */
   final def delete(): Unit =
     check()
+    // A parent deleted earlier in this callback (deferred) takes its children
+    // with it: deleting the child too would free it twice (FLTK: delete only
+    // the top group). Its handle just dies now (FINDINGS 8.10).
+    if parent.exists(_.isDeleted) then { markDeleted(); return }
     parent.foreach(_.remove(this))
     val q = ptr0
     if Callbacks.depth > 0 then

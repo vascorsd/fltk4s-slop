@@ -92,7 +92,7 @@ trait WindowExt extends GroupExt:
   final def setIcon(img: Image): Unit = setIcon(Some(img))
   /** Non-rectangular window: the image's transparent parts are cut out. */
   final def shape: Option[Image]         = Image.borrowed(windowOps.shape(p))
-  final def shape_=(img: Option[Image]): Unit = windowOps.set_shape(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]))
+  final def shape_=(img: Option[Image]): Unit = { val q = p; Image.unshared(img)(windowOps.set_shape(q, _)) }
   /** Override-redirect (no decorations, not managed: popups, tooltips). */
   final def setOverride(): Unit          = windowOps.set_override(p)
   final def isOverride: Boolean          = windowOps.`override`(p) != 0

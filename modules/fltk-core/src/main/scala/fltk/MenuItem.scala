@@ -246,9 +246,16 @@ private[fltk] object MenuCallbacks:
 
   private def toData(id: Long): Ptr[Byte] = fromRawPtr[Byte](Intrinsics.castLongToRawPtr(id))
 
+  /** Menus (by address) whose item callback is running, innermost first. */
+  private[fltk] var running: List[Long] = Nil
+
   val trampoline: CFuncPtr2[Ptr[Fl_Widget], Ptr[Byte], Unit] =
     CFuncPtr2.fromScalaFunction { (w: Ptr[Fl_Widget], d: Ptr[Byte]) =>
       Callbacks.guard(()) {
-        if d != null then MenuCallbacks.live.get(d.toLong).foreach(_.f(w))
+        // FLTK uses the picked item after its callback returns (FINDINGS 5.5):
+        // the menus whose item callback is running can't be changed.
+        running = w.toLong :: running
+        try if d != null then MenuCallbacks.live.get(d.toLong).foreach(_.f(w))
+        finally running = running.drop(1)
       }
     }

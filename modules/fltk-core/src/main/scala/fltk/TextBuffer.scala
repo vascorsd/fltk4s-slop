@@ -102,7 +102,16 @@ final class TextBuffer private (ptr0: Ptr[Fl_Text_Buffer], val owned: Boolean) e
   /** Replaces bytes [start, end) with `s`. */
   def replace(start: Int, end: Int, s: String): Unit = { val q = p; Zone(t.Fl_Text_Buffer_replace(q, start, end, toCString(s))) }
   /** Copies bytes [start, end) of `source` to position `to`. */
-  def copyFrom(source: TextBuffer, start: Int, end: Int, to: Int): Unit = t.Fl_Text_Buffer_copy(p, source.raw, start, end, to)
+  def copyFrom(source: TextBuffer, start: Int, end: Int, to: Int): Unit =
+    // FLTK 1.4.5 copies within one buffer with memcpy on overlapping memory
+    // (fixed on master, bfd24d0b; FINDINGS 6.6): go through a temporary.
+    if source eq this then
+      val tmp = TextBuffer()
+      try
+        tmp.copyFrom(this, start, end, 0)
+        t.Fl_Text_Buffer_copy(p, tmp.raw, 0, tmp.length, to)
+      finally tmp.close()
+    else t.Fl_Text_Buffer_copy(p, source.raw, start, end, to)
   /** A new buffer (owned by you) with the same text. */
   def copy(): TextBuffer = { val b = TextBuffer(); b.copyFrom(this, 0, length, 0); b }
 
