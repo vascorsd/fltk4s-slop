@@ -49,6 +49,9 @@ object Main extends FltkApp:
     // Every widget the example made is deleted when its resource is released.
     val leftOver = gui.exec(fltk.Widget.liveCount).flatMap { n =>
       Check(n == 0, s"$n widget(s) still alive after the UI was released")
+    } >> gui.exec(App.shouldProgramQuit).flatMap { set =>
+      // A reported macOS Quit must not stay set: the event loop would spin.
+      Check(!set, "FLTK's program_should_quit flag is still set after the quit was reported")
     }
     val run =
       IO.monotonic.flatMap { start =>

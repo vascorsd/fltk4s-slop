@@ -132,6 +132,19 @@ object EffectDialogCancel extends EffectRegression:
       _    <- Check(!s, "a cancelled dialog was shown")
     yield ()
 
+/** macOS Quit (Cmd-Q) ends an `FltkApp` the same way: FLTK sets
+  * `program_should_quit` once every window accepted closing, and core's
+  * loop stops on it. The flag stays set, so the effect layer's loop, which
+  * restarts to serve the release, returned at once over and over (a spin
+  * on the main thread) until the flag was cleared after reporting the quit.
+  */
+object EffectProgramShouldQuit extends EffectRegression:
+  def name                  = "regress/effect_program_should_quit"
+  override def endsWithQuit = true
+
+  def selfTest(gui: Gui, ui: Basic): IO[Unit] =
+    gui.exec(App.programShouldQuit(true)) >> IO.never
+
 /** `App.quit()` from core code ends an `FltkApp` cleanly: the program is
   * cancelled and its resources are released. It used to end FLTK's loop for
   * good, so every later GUI call, including deleting the windows on release,

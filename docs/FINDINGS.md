@@ -649,6 +649,7 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
 | `Window.setCursorImage` passed any image to cfltk, which casts it to `Fl_RGB_Image*` (3.12). | Converts with `toRgb` first. `regress/research_findings` died with SIGILL without it. |
 | `App.runUntilQuit` ignored macOS Quit (FLTK's `program_should_quit` flag) and kept running with no windows (1.12). | The loops check the flag. `regress/program_should_quit`. |
 | `show()` inside `within` made later widgets parentless (8.8); deleting a group then its child threw (8.10); a `SharedImage` as tree icon or window shape was freed while pooled (3.15, SIGSEGV); menus could be changed from their own item callback (5.5); text copied within one buffer used an overlapping memcpy (6.6). | `regress/research_fixes`; `go/choice` now changes its menu after the callback. |
+| fltk-effect's loop restarts after a reported quit, but after macOS Quit FLTK's `program_should_quit` flag stayed set, so each restart returned at once: a spin on the main thread until the release. | `Gui` clears the flag once the quit is reported; the fp smoke harness checks it after every quit (`regress/effect_program_should_quit`). |
 
 ## 12. Seen while porting FLTK's own `test/` and `examples/` programs
 

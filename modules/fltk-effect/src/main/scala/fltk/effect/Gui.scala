@@ -70,7 +70,7 @@ final class Gui private (loopEnded: Deferred[IO, Either[Throwable, Unit]]):
   def setScheme(scheme: fltk.Scheme): IO[Unit] = exec(App.setScheme(scheme))
 
   /** Completes when FLTK's loop was told to quit (`App.quit()`, from any
-    * code). [[FltkApp]] then cancels the program, so its resources are
+    * code, or the macOS Quit menu). [[FltkApp]] then cancels the program, so its resources are
     * released while the loop still runs.
     */
   def quitRequested: IO[Unit] = loopEnded.get.flatMap(IO.fromEither)
@@ -121,15 +121,22 @@ final class Gui private (loopEnded: Deferred[IO, Either[Throwable, Unit]]):
 object Gui:
   /** Runs the FLTK event loop on `mainThread` while the resource is in use.
     *
-    * The loop outlives `App.quit()`: it reports the quit ([[Gui.quitRequested]])
-    * and starts again, so releasing widgets afterwards still works. It stops
-    * for good when the resource is released.
+    * The loop outlives `App.quit()` and macOS Quit (Cmd-Q): it reports the
+    * quit ([[Gui.quitRequested]]) and starts again, so releasing widgets
+    * afterwards still works. It stops for good when the resource is released.
+    *
+    * Cmd-Q sets FLTK's `program_should_quit` flag, which stays set and makes
+    * `runUntilQuit` return at once. Once the quit is reported the flag is
+    * cleared, or the restarted loop would spin until the release.
     */
   private[effect] def resource(mainThread: ExecutionContext): Resource[IO, Gui] =
     Resource.eval(Deferred[IO, Either[Throwable, Unit]]).flatMap { ended =>
       val gui = new Gui(ended)
       val releasing = java.util.concurrent.atomic.AtomicBoolean(false)
-      val once: IO[Unit] = IO(App.runUntilQuit()).evalOn(mainThread)
+      val once: IO[Unit] = IO {
+        App.runUntilQuit()
+        if App.shouldProgramQuit then App.programShouldQuit(false) // reported below
+      }.evalOn(mainThread)
       lazy val loop: IO[Unit] =
         once.attempt.flatMap {
           case Left(e) =>
