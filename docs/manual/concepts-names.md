@@ -139,7 +139,7 @@ none ([Findings 8.6](../FINDINGS.md#86-fl_flex-defaults-differ-between-fltk-and-
 FLTK's enums are C++ `enum`s and `#define`s (`FL_RED`, `FL_PUSH`, `FL_ALIGN_LEFT`). cfltk renames them
 in `cfl_enums.h` as `Fl_Color_Red`, and fltk-rs as `Color::Red`. In `fltk-core` each one is an opaque
 `Int` with named constants: [`Color.Red`](api:Color.Red), `Event.Push`, `Align.Left | Align.Inside`,
-`Shortcut.Ctrl | 's'`. Any value FLTK returns is accepted, named or not, and `.name` shows the constant's
+`Shortcut.Command | 's'` (Cmd-S on a Mac, Ctrl-S elsewhere). Any value FLTK returns is accepted, named or not, and `.name` shows the constant's
 name or `Event(28)` for an unnamed one. The values were checked against FLTK 1.4's own
 `Enumerations.H`, which fixed cfltk's out-of-date box types
 ([Versions](versions.md)).

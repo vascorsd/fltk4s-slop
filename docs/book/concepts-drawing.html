@@ -88,7 +88,10 @@ there is one, how coordinates work, and how to draw somewhere other than the scr
 an <a href="api/core/SvgFileSurface.html"><code>SvgFileSurface</code></a>, or after a <code>Printer</code>&#x27;s <code>beginPage()</code>.</li>
 <li>After <code>window.makeCurrent()</code> on a shown window, for reading pixels back.</li>
 </ol>
-<p>Outside of those there is no graphics context, and FLTK may crash. Drawing on the screen from a
+<p>Outside of those there is no graphics context, and FLTK may crash. One exception: the text-measuring
+functions (<code>width</code>, <code>measure</code>, <code>height</code>, <code>descent</code>, ...) work at any time on the GUI thread, for layout
+code. The library sets a font first, because FLTK 1.4.5 crashes measuring before any font was set
+(<a href="findings.html">Findings 4.5</a>). Drawing on the screen from a
 callback or a timer doesn&#x27;t work either: change your state and call <code>redraw()</code>, and FLTK calls your
 <code>draw</code> hook when it next draws.</p>
 <h2 id="the-draw-hook"><a class="anchor" href="#the-draw-hook">The <code>draw</code> hook</a></h2>
@@ -117,10 +120,14 @@ shape by <code>w.x</code> and <code>w.y</code>. A subwindow starts its own coord
 <li>Hooks can only be installed on widgets created from Scala, not on ones FLTK made
 (<a href="concepts-ownership.html#how-handles-learn-that-their-widget-is-gone">Ownership</a>).</li>
 <li>A hook that throws doesn&#x27;t crash FLTK. The exception goes to <code>App.onError</code>, and the drawing is cut
-short (<a href="examples.html#regress-draw-hook-throws"><code>regress/draw_hook_throws</code></a>).</li>
+short (<a href="examples.html#regress-draw-hook-throws"><code>regress/draw_hook_throws</code></a>). A clip or matrix
+pushed before the throw stays pushed, for every later draw, unless it was pushed by
+<code>Draw.clipped { }</code> or <code>Draw.withMatrix { }</code>, which pop in <code>finally</code>
+(<a href="findings.html">Findings 4.6</a>).</li>
 <li>Drawing state is global. Restore what you change: the line style
-(<code>Draw.setLineStyle(LineStyle.Solid)</code>), the clip region (<code>pushClip</code> / <code>popClip</code>, or
-<a href="api/core/Draw.html#clipped"><code>Draw.clipped</code></a>), the transformation matrix (<code>pushMatrix</code> / <code>popMatrix</code>).</li>
+(<code>Draw.setLineStyle(LineStyle.Solid)</code>), the clip region (<a href="api/core/Draw.html#clipped"><code>Draw.clipped</code></a>, rather
+than a raw <code>pushClip</code> / <code>popClip</code> pair), the transformation matrix (<code>Draw.withMatrix</code>, rather than
+<code>pushMatrix</code> / <code>popMatrix</code>).</li>
 <li>Dash patterns come in (dash, gap) pairs. <a href="api/core/Draw.html#setLineStyle"><code>Draw.setLineStyle</code></a> rejects an odd
 count (<a href="examples.html#regress-line-style-dashes"><code>regress/line_style_dashes</code></a>).</li>
 </ul>
@@ -148,7 +155,7 @@ draw into it once, then copy it to the window in a <code>draw</code> hook. It ne
 a window is shown, and close it. From
 <a href="../../examples/upstream/src/main/scala/regress/OffscreenReadback.scala">OffscreenReadback.scala</a>:</p>
 <pre><code class="language-scala">win.makeCurrent()
-offs = Offscreen(64, 32)
+<span class="k">val</span> offs = Offscreen(64, 32)
 offs.drawing {
   Draw.rectfWithColor(0, 0, 64, 32, Color.White)
   Draw.rectfWithColor(10, 10, 20, 10, Color.Red)

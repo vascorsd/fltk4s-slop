@@ -29,9 +29,9 @@ w.xclass = "ted"
 locally {
   val col = Flex(0, 0, Width, Height).withType(FlexType.Column.code)
   col.pad = 0
-  menu = SysMenuBar()
+  val menu = SysMenuBar()
   initMenu(menu)
-  ed = TextEditor()
+  val ed = TextEditor()
   ed.setBuffer(buf)
   ed.linenumberWidth = 40
   ed.textFont = Font.Courier
@@ -131,10 +131,10 @@ private val stable = List(
 )
 
 val win = Window(640, 480, "Simple Text Display With Colors")
-disp = TextDisplay(20, 20, 640 - 40, 480 - 40)
+val disp = TextDisplay(20, 20, 640 - 40, 480 - 40)
 
-tbuff = TextBuffer() // text buffer
-sbuff = TextBuffer() // style buffer
+val tbuff = TextBuffer() // text buffer
+val sbuff = TextBuffer() // style buffer
 disp.setBuffer(tbuff)
 disp.setHighlightData(sbuff, stable)
 

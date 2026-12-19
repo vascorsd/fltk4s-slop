@@ -32,7 +32,7 @@ private def drawX(x: Int, y: Int, w: Int, h: Int): CustomWidget =
   d
 
 def run(): Unit =
-  win = DoubleWindow(200, 200, "Draw X")
+  val win = DoubleWindow(200, 200, "Draw X")
   drawx = drawX(10, 10, win.w - 20, win.h - 20) // put our widget 10 pixels within window edges
   drawx.color = Color.White                    // make widget's background white
   win.end()
@@ -70,7 +70,7 @@ FLTK calls the hook whenever the widget needs repainting. To ask for that, call
 | transforms | `pushMatrix`, `translate`, `scale`, `rotate`, `popMatrix` |
 | text | `setFont(font, size)`, `drawText(s, x, y)`, `drawTextBox(s, x, y, w, h, align)`, `width(s)`, `measure(s)` |
 | boxes | `drawBox(boxType, x, y, w, h, color)` draws any FLTK box type |
-| clipping | `pushClip`, `popClip`, `clipped(x, y, w, h) { ... }` |
+| clipping | `clipped(x, y, w, h) { ... }` (pops even if the body throws); a raw `pushClip`/`popClip` pair must stay balanced |
 | images | `drawImage(pixels, x, y, w, h, depth)`; `image.draw(x, y, w, h)` on an image |
 
 fltk-rs's `pong` draws its paddle from a window draw hook
@@ -172,7 +172,7 @@ covers surfaces in depth: offscreen buffers, SVG files, printing, and the cfltk 
 Drawing is synchronous by nature, so a custom widget stays core code that runs on the GUI thread. The fp
 port of `custom_dial`
 ([examples/fp/src/main/scala/rs/CustomDial.scala](../../examples/fp/src/main/scala/rs/CustomDial.scala))
-keeps `MyDial` as a core class. It builds it inside `gui.exec`, and gives the rest of the program a small
+keeps `MyDial` as a core class (its own copy, with `valueFrame` public). It builds it inside `gui.exec`, and gives the rest of the program a small
 `Dial` class whose operations are `IO`s:
 
 ```scala

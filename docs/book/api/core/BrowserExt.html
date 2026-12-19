@@ -165,7 +165,9 @@ the path doesn&#x27;t exist.</p>
 </ul>
 <h3 id="value"><a class="anchor" href="#value"><code>value</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> value: Int</code></pre>
-<p>The selected line (the first one for a MultiBrowser), or 0.</p>
+<p>The selected line, or 0. For a MultiBrowser: the line last selected or
+deselected (FLTK&#x27;s <code>selection_</code>), not necessarily a selected one; use
+<a href="BrowserExt.html#selectedItems"><code>selectedItems</code></a>.</p>
 <ul>
 <li><a href="../sys/families.html#BROWSER_DEFINE.value"><code>Fl_*_value</code></a> (one per browser type, e.g. <code>Fl_Browser_value</code>) → C++ <code>T::value</code> — cfltk: <code>int ret = self-&gt;value()</code></li>
 </ul>
@@ -189,7 +191,6 @@ the path doesn&#x27;t exist.</p>
 <pre><code class="language-scala"><span class="k">def</span> selectedItems: IndexedSeq[Int]</code></pre>
 <p>All selected lines.</p>
 <ul>
-<li><a href="../sys/families.html#BROWSER_DEFINE.value"><code>Fl_*_value</code></a> (one per browser type, e.g. <code>Fl_Browser_value</code>) → C++ <code>T::value</code> — cfltk: <code>int ret = self-&gt;value()</code> <em>(via <code>value</code>)</em></li>
 <li><a href="../sys/families.html#BROWSER_DEFINE.size"><code>Fl_*_size</code></a> (one per browser type, e.g. <code>Fl_Browser_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code> <em>(via <code>size</code>)</em></li>
 <li><a href="../sys/families.html#BROWSER_DEFINE.selected"><code>Fl_*_selected</code></a> (one per browser type, e.g. <code>Fl_Browser_selected</code>) → C++ <code>T::selected</code> — cfltk: <code>self-&gt;selected(line)</code> <em>(via <code>selected</code>)</em></li>
 </ul>

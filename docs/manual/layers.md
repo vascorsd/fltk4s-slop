@@ -48,6 +48,8 @@ def run(): Unit =
   fl.Fl_run()
 ```
 
+`b` and `cb` (the callback, a `CFuncPtr2`) are fields of the example object; see the source.
+
 Nothing is checked at this level: threads, lifetimes and string ownership are your responsibility.
 The seven examples in [examples/upstream/src/main/scala/cfltk](../../examples/upstream/src/main/scala/cfltk)
 and the [upstreambugs](../../examples/upstream/src/main/scala/upstreambugs) tests use it directly.
@@ -96,7 +98,7 @@ object Button extends WidgetCompanion[Button](fltk.ops.Fl_Button, new Button(_, 
 ```
 
 So `Widget`'s methods are written once against `WidgetOps`, and a `Button` calls `Fl_Button_*`
-functions while a `Window` calls `Fl_Window_*`. cfltk declares each function separately for each
+functions while a `Window` (an alias of `DoubleWindow`) calls `Fl_Double_Window_*`. cfltk declares each function separately for each
 type, so every call goes to the type's own symbol. Methods specific to one type live in hand-written
 `<Class>Methods` traits, which the generator mixes in automatically. One example is
 [`CheckButtonMethods`](api:CheckButtonMethods), which calls `Fl_Check_Button_is_checked` directly.

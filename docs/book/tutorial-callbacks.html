@@ -105,7 +105,8 @@ short, and send long work to another thread (see <a href="tutorial-timers-thread
 Since everything runs on one thread, a plain <code>var</code> shared by callbacks is safe. The
 <a href="../../examples/plain/src/main/scala/Plain.scala">plain</a> example relies on that.</li>
 <li><strong>When the callback runs</strong> depends on <a href="api/core/Widget.html#when"><code>when</code></a>, a <a href="api/enums.html#CallbackTrigger"><code>CallbackTrigger</code></a>.
-By default an input calls back only when it loses focus or Enter is pressed. With
+By default an input calls back only when it loses focus after a change; Enter calls back only with
+<code>CallbackTrigger.EnterKey</code> (otherwise Enter goes on to a <code>ReturnButton</code>, if there is one). With
 <code>CallbackTrigger.Changed</code> it calls back on every keystroke, as above. <code>EnterKey</code>, <code>Release</code>
 and <code>NotChanged</code> are the other common values. They are FLTK&#x27;s <code>FL_WHEN_*</code> constants.</li>
 <li><strong><a href="api/core/Widget.html#doCallback"><code>doCallback()</code></a></strong> runs the callback as if the user had acted. Every
@@ -139,7 +140,7 @@ butDec.emit(s, Message.Decrement)
 <li><a href="api/core/App.html#channel"><code>App.channel</code></a> returns a thread-safe <code>(Sender, Receiver)</code> pair. Senders can be
 used from any thread.</li>
 <li><a href="api/core/App.html#waitEvent"><code>App.waitEvent()</code></a> is one turn of the event loop (Rust&#x27;s <code>app.wait()</code>). It
-returns false once no window is shown. <code>wait</code> would clash with <code>Object.wait</code>, hence the name.</li>
+returns false once no window is shown, after <code>App.quit()</code>, or after macOS Quit (Cmd-Q). <code>wait</code> would clash with <code>Object.wait</code>, hence the name.</li>
 <li><code>r.recv()</code> returns an <code>Option</code> and doesn&#x27;t block.</li>
 </ul>
 <p>This style keeps all the logic in one place, and it is how worker threads talk to the GUI.
@@ -179,8 +180,8 @@ numbers. An event without a name (cfltk sends event 28 after a resize, see
 <a href="findings.html#16-synthetic-event-28-on-window-resize-cfltk-quirk">Findings §1.6</a>) passes through
 as a plain <code>Event</code> value. Always end a <code>match</code> with <code>case _ =&gt; false</code>.</p>
 <h3 id="before-or-after-the-widgets-own-handling"><a class="anchor" href="#before-or-after-the-widgets-own-handling">Before or after the widget&#x27;s own handling?</a></h3>
-<p>By default the widget&#x27;s own C++ <code>handle()</code> runs first, then your hook. FLTK ORs the two results
-together. With <a href="api/core/Widget.html#superHandleFirst"><code>superHandleFirst(false)</code></a>, your hook runs first, and the
+<p>By default the widget&#x27;s own C++ <code>handle()</code> runs first, then your hook. cfltk (the C layer, not FLTK)
+ORs the two results together. With <a href="api/core/Widget.html#superHandleFirst"><code>superHandleFirst(false)</code></a>, your hook runs first, and the
 widget&#x27;s own handling runs only if the hook returns <code>false</code>. This is how a C++ subclass that overrides
 <code>handle()</code> behaves. FLTK&#x27;s <code>draggable-group</code> example needs this, because its group must see right-button
 drags before <code>Fl_Group</code> passes them to the children

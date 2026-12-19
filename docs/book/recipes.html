@@ -75,9 +75,11 @@
 <header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
 <main class="content">
 <h1 id="recipes"><a class="anchor" href="#recipes">Recipes</a></h1>
-<p>Short answers to &quot;how do I...?&quot;, each taken from a working example. The snippets are excerpts:
-follow the link for the whole program, which also has a <code>selfTest</code> showing what the code is expected
-to do. Every example is described in the <a href="examples.html">examples catalog</a>, and most have an fp
+<p>Short answers to &quot;how do I...?&quot;, each taken from a working example. The complete small programs
+below are whole files you can copy. The other snippets are excerpts: follow the link for the whole
+program, which also has a <code>selfTest</code> showing what the code is expected to do. In excerpts, a name
+assigned without <code>val</code> (<code>button = Button(...)</code>) is a field of the example object, so its <code>selfTest</code>
+can reach it; in your own code write <code>val button = Button(...)</code>. Every example is described in the <a href="examples.html">examples catalog</a>, and most have an fp
 version in <code>examples/fp</code> (<a href="fp-vs-core.html">fp and core side by side</a>).</p>
 <p>Snippets use <code>import fltk.*</code> unless they say otherwise.</p>
 <h2 id="complete-small-programs"><a class="anchor" href="#complete-small-programs">Complete small programs</a></h2>
@@ -155,22 +157,29 @@ screen without decorations, use <code>fullscreen(true)</code> instead.</p>
 <span class="k">import</span> fltk.*
 
 <span class="c">/** What a pocket calculator remembers: the number shown, the number before the
-  * operator, the operator, and whether the next digit starts a new number.
+  * operator, the operator, whether the next digit starts a new number
+  * (`fresh`), and whether a number was entered since the operator (`typed`).
   * Plain data: the widgets only show it.
   */</span>
 <span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Calc(display: String = <span class="s">&quot;0&quot;</span>, left: Option[BigDecimal] = None, op: Option[Char] = None,
-                      fresh: Boolean = true):
+                      fresh: Boolean = true, typed: Boolean = false):
   <span class="k">def</span> press(key: Char): Calc = key <span class="k">match</span>
-    <span class="k">case</span> d <span class="k">if</span> d.isDigit =&gt; copy(display = <span class="k">if</span> fresh || display == <span class="s">&quot;0&quot;</span> <span class="k">then</span> d.toString <span class="k">else</span> display + d, fresh = false)
-    <span class="k">case</span> &#x27;.&#x27;            =&gt; <span class="k">if</span> fresh <span class="k">then</span> copy(display = <span class="s">&quot;0.&quot;</span>, fresh = false)
-                           <span class="k">else</span> <span class="k">if</span> display.contains(&#x27;.&#x27;) <span class="k">then</span> this <span class="k">else</span> copy(display = display + <span class="s">&quot;.&quot;</span>)
-    <span class="k">case</span> &#x27;c&#x27;            =&gt; Calc()
-    <span class="k">case</span> &#x27;±&#x27;            =&gt; copy(display = Calc.show(-value))
-    <span class="k">case</span> &#x27;%&#x27;            =&gt; copy(display = Calc.show(value / 100))
-    <span class="k">case</span> &#x27;=&#x27;            =&gt; left.zip(op).fold(this) { (l, o) =&gt; Calc(Calc.compute(l, o, value)) }
-    <span class="k">case</span> o              =&gt; <span class="c">// + - × ÷: finish the pending operation first, as pocket calculators do</span>
-      <span class="k">val</span> shown = left.zip(op).filterNot(_ =&gt; fresh).fold(display)((l, p) =&gt; Calc.compute(l, p, value))
-      Calc(shown, Calc.parse(shown), Some(o))
+    <span class="k">case</span> d <span class="k">if</span> d.isDigit =&gt;
+      <span class="k">val</span> shown = <span class="k">if</span> fresh || display == <span class="s">&quot;0&quot;</span> <span class="k">then</span> d.toString <span class="k">else</span> <span class="k">if</span> display == <span class="s">&quot;-0&quot;</span> <span class="k">then</span> s<span class="s">&quot;-$d&quot;</span> <span class="k">else</span> display + d
+      copy(display = shown, fresh = false, typed = true)
+    <span class="k">case</span> &#x27;.&#x27; =&gt; <span class="k">if</span> fresh <span class="k">then</span> copy(display = <span class="s">&quot;0.&quot;</span>, fresh = false, typed = true)
+                <span class="k">else</span> <span class="k">if</span> display.contains(&#x27;.&#x27;) <span class="k">then</span> this <span class="k">else</span> copy(display = display + <span class="s">&quot;.&quot;</span>)
+    <span class="k">case</span> &#x27;c&#x27; =&gt; Calc()
+    <span class="k">case</span> &#x27;±&#x27; =&gt; <span class="c">// before a number is typed: start a negative one; otherwise negate what&#x27;s shown</span>
+      <span class="k">if</span> (op.isDefined &amp;&amp; !typed) || (fresh &amp;&amp; display == <span class="s">&quot;0&quot;</span>) <span class="k">then</span> copy(display = <span class="s">&quot;-0&quot;</span>, fresh = false, typed = true)
+      <span class="k">else</span> copy(display = <span class="k">if</span> display.startsWith(<span class="s">&quot;-&quot;</span>) <span class="k">then</span> display.tail <span class="k">else</span> s<span class="s">&quot;-$display&quot;</span>)
+    <span class="k">case</span> &#x27;%&#x27; =&gt; copy(display = Calc.show(value / 100), fresh = true, typed = true)
+    <span class="k">case</span> &#x27;=&#x27; =&gt; left.zip(op).fold(this) { (l, o) =&gt; Calc(Calc.compute(l, o, value)) }
+    <span class="k">case</span> o   =&gt; <span class="c">// + - × ÷: finish the pending operation first, as pocket calculators do</span>
+      <span class="k">if</span> display == <span class="s">&quot;Error&quot;</span> <span class="k">then</span> Calc().press(o)
+      <span class="k">else</span>
+        <span class="k">val</span> shown = left.zip(op).filter(_ =&gt; typed).fold(display)((l, p) =&gt; Calc.compute(l, p, value))
+        Calc(shown, Calc.parse(shown), Some(o))
 
   <span class="k">private</span> <span class="k">def</span> value: BigDecimal = Calc.parse(display).getOrElse(BigDecimal(0))
 
@@ -185,7 +194,6 @@ screen without decorations, use <code>fullscreen(true)</code> instead.</p>
     <span class="k">case</span> &#x27;×&#x27; =&gt; show(l * r)
     <span class="k">case</span> &#x27;÷&#x27; =&gt; <span class="k">if</span> r == 0 <span class="k">then</span> <span class="s">&quot;Error&quot;</span> <span class="k">else</span> show(l / r)
     <span class="k">case</span> _   =&gt; show(r)
-<span class="c">// ANCHOR_END: model</span>
 
 <span class="c">/** A four-function calculator: a Grid of buttons over a display, each button
   * with a keyboard shortcut, and the arithmetic in a separate, plain model
@@ -193,7 +201,6 @@ screen without decorations, use <code>fullscreen(true)</code> instead.</p>
   */</span>
 <span class="k">object</span> Calculator:
   <span class="k">def</span> main(args: Array[String]): Unit =
-    <span class="c">// ANCHOR: ui</span>
     <span class="k">val</span> layout = List(
       <span class="s">&quot;c±%÷&quot;</span>,
       <span class="s">&quot;789×&quot;</span>,
@@ -235,8 +242,7 @@ screen without decorations, use <code>fullscreen(true)</code> instead.</p>
     window.end()
     window.resizable(grid)
     window.show()
-    App.run()
-    <span class="c">// ANCHOR_END: ui</span></code></pre>
+    App.run()</code></pre>
 <p><img src="../screenshots/learn_recipes_calculator.png" alt="The calculator"></p>
 <ul>
 <li>The arithmetic (<code>Calc</code>) is plain data and a function, so it can be tested without any window.</li>
@@ -360,7 +366,8 @@ only child without a fixed size, so it takes the free space. In the button row, 
 does the same and pushes the last three buttons to the right.</li>
 <li><strong>Widgets and data.</strong> <code>current</code> reads the widgets into a <code>Profile</code>, <code>show</code> writes one into them.
 Comparing <code>current</code> with <code>saved</code> is all the &quot;unsaved changes&quot; logic there is.</li>
-<li><strong>When callbacks run.</strong> An <code>Input</code>&#x27;s callback runs when it loses focus or Enter is pressed;
+<li><strong>When callbacks run.</strong> An <code>Input</code>&#x27;s callback runs when it loses focus after a change (Enter goes
+to the <code>ReturnButton</code>, which is how Enter saves);
 <code>when = CallbackTrigger.Changed</code> makes it run on every keystroke, so Save turns active at once.</li>
 <li><strong>The four buttons.</strong> Save checks first and saves only valid data. Reset shows the saved values,
 Defaults shows the defaults without saving them. Back, the window&#x27;s close button and Esc all go
@@ -370,8 +377,8 @@ presses.</li>
 <h2 id="windows-and-layout"><a class="anchor" href="#windows-and-layout">Windows and layout</a></h2>
 <h3 id="a-window-with-a-button-that-changes-a-label"><a class="anchor" href="#a-window-with-a-button-that-changes-a-label">A window with a button that changes a label</a></h3>
 <pre><code class="language-scala"><span class="k">val</span> wind = Window(100, 100, 400, 300, <span class="s">&quot;Hello from rust&quot;</span>)
-frame = Frame(0, 0, 400, 200, <span class="s">&quot;&quot;</span>)
-button = Button(160, 210, 80, 40, <span class="s">&quot;Click me!&quot;</span>)
+<span class="k">val</span> frame = Frame(0, 0, 400, 200, <span class="s">&quot;&quot;</span>)
+<span class="k">val</span> button = Button(160, 210, 80, 40, <span class="s">&quot;Click me!&quot;</span>)
 wind.end()
 wind.show()
 button.setCallback(_ =&gt; frame.label = <span class="s">&quot;Hello World!&quot;</span>)
@@ -401,10 +408,10 @@ parent.fixed(mp, 200)</code></pre>
 5 px gap, as in fltk-rs. FLTK&#x27;s <code>Fl_Flex</code> is a column with no gap
 (<a href="gotchas.html#flex-defaults-differ-between-fltk-and-fltk-rs">Gotchas</a>).</p>
 <h3 id="a-grid"><a class="anchor" href="#a-grid">A grid</a></h3>
-<pre><code class="language-scala">grid = Grid(5, 5, 470, 190)
+<pre><code class="language-scala"><span class="k">val</span> grid = Grid(5, 5, 470, 190)
 grid.setLayout(6, 6, 2, 2) <span class="c">// 6 rows, 6 columns, margin 2, gap 2</span>
 <span class="c">// ...</span>
-i1 = Input(0, 0, 150, 30, <span class="s">&quot;Username:&quot;</span>)
+<span class="k">val</span> i1 = Input(0, 0, 150, 30, <span class="s">&quot;Username:&quot;</span>)
 grid.setWidget(i1, 2 until 3, 3 until 5, GridAlign.Horizontal)
 grid.setRowGap(2, 10) <span class="c">// gap below username</span></code></pre>
 <p>From <a href="../../examples/upstream/src/main/scala/fltktest/GridLogin.scala">fltktest/GridLogin.scala</a>.
@@ -513,7 +520,7 @@ closed.</p>
 <pre><code class="language-scala"><span class="k">val</span> buf = TextBuffer()
 buf.tabDistance = 4
 <span class="c">// ...</span>
-ed = TextEditor()
+<span class="k">val</span> ed = TextEditor()
 ed.setBuffer(buf)
 ed.linenumberWidth = 40
 ed.textFont = Font.Courier
@@ -529,8 +536,8 @@ second.</p>
   StyleTableEntry(color = Color.Red, font = Font.Helvetica, size = 14),
   StyleTableEntry(color = Color.Blue, font = Font.Helvetica, size = 14)
 )
-buf = TextBuffer()
-sbuf = TextBuffer()
+<span class="k">val</span> buf = TextBuffer()
+<span class="k">val</span> sbuf = TextBuffer()
 <span class="c">// ...</span>
 disp.setBuffer(buf)
 disp.setHighlightData(sbuf, entries)
@@ -546,7 +553,7 @@ styles once per display: cfltk leaks a style table per call
 <p>From <a href="../../examples/upstream/src/main/scala/regress/ManualGotchas.scala">regress/ManualGotchas.scala</a>.</p>
 <h2 id="lists-tables-and-trees"><a class="anchor" href="#lists-tables-and-trees">Lists, tables and trees</a></h2>
 <h3 id="a-list-to-pick-from"><a class="anchor" href="#a-list-to-pick-from">A list to pick from</a></h3>
-<pre><code class="language-scala">hold = HoldBrowser(10, 10, win.w - 20, 80, <span class="s">&quot;Hold&quot;</span>)
+<pre><code class="language-scala"><span class="k">val</span> hold = HoldBrowser(10, 10, win.w - 20, 80, <span class="s">&quot;Hold&quot;</span>)
 hold.setCallback(holdBrowserCallback) <span class="c">// callback for hold browser</span>
 <span class="c">// Add some items</span>
 Seq(<span class="s">&quot;One&quot;</span>, <span class="s">&quot;Two&quot;</span>, <span class="s">&quot;Three&quot;</span>, <span class="s">&quot;Four&quot;</span>).foreach(hold.add)
@@ -611,7 +618,7 @@ first, then scale the widget&#x27;s copy (<a href="concepts-images.html">Images 
 Using.resource(SvgImage.fromData(Image2))(icon =&gt; wind.setIcon(icon)) <span class="c">// converted to RGB, FLTK keeps a copy</span></code></pre>
 <p>From <a href="../../examples/upstream/src/main/scala/rs/HelloSvg.scala">rs/HelloSvg.scala</a>.</p>
 <h3 id="pixels-you-compute-every-frame"><a class="anchor" href="#pixels-you-compute-every-frame">Pixels you compute every frame</a></h3>
-<pre><code class="language-scala">framebuf = PixelBuffer(Width * Height * 4)
+<pre><code class="language-scala"><span class="k">val</span> framebuf = PixelBuffer(Width * Height * 4)
 Draw.drawRgba(frame, framebuf) <span class="c">// shows the live buffer</span>
 frame.onDelete(() =&gt; framebuf.close())
 App.repeat(0.016) { _ =&gt;
@@ -659,7 +666,7 @@ butInc.setCallback(_ =&gt; work(Message.Increment, <span class="s">&quot;Increme
 <a href="concepts-threading.html">Threads and the event loop</a>.</p>
 <h2 id="settings"><a class="anchor" href="#settings">Settings</a></h2>
 <h3 id="save-preferences"><a class="anchor" href="#save-preferences">Save preferences</a></h3>
-<pre><code class="language-scala">prefs = Preferences.fromPath(dir, <span class="s">&quot;myfltk.org&quot;</span>, <span class="s">&quot;tempapp&quot;</span>)
+<pre><code class="language-scala"><span class="k">val</span> prefs = Preferences.fromPath(dir, <span class="s">&quot;myfltk.org&quot;</span>, <span class="s">&quot;tempapp&quot;</span>)
 <span class="k">val</span> opts = prefs.newGroup(<span class="s">&quot;Options&quot;</span>)
 opts.setInt(<span class="s">&quot;winsize&quot;</span>, 400)
 <span class="k">val</span> size = opts.getInt(<span class="s">&quot;winsize&quot;</span>, 300)

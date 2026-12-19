@@ -1,8 +1,10 @@
 # Recipes
 
-Short answers to "how do I...?", each taken from a working example. The snippets are excerpts:
-follow the link for the whole program, which also has a `selfTest` showing what the code is expected
-to do. Every example is described in the [examples catalog](../EXAMPLES.md), and most have an fp
+Short answers to "how do I...?", each taken from a working example. The complete small programs
+below are whole files you can copy. The other snippets are excerpts: follow the link for the whole
+program, which also has a `selfTest` showing what the code is expected to do. In excerpts, a name
+assigned without `val` (`button = Button(...)`) is a field of the example object, so its `selfTest`
+can reach it; in your own code write `val button = Button(...)`. Every example is described in the [examples catalog](../EXAMPLES.md), and most have an fp
 version in `examples/fp` ([fp and core side by side](../FP-VS-CORE.md)).
 
 Snippets use `import fltk.*` unless they say otherwise.
@@ -101,22 +103,29 @@ import java.math.MathContext
 import fltk.*
 
 /** What a pocket calculator remembers: the number shown, the number before the
-  * operator, the operator, and whether the next digit starts a new number.
+  * operator, the operator, whether the next digit starts a new number
+  * (`fresh`), and whether a number was entered since the operator (`typed`).
   * Plain data: the widgets only show it.
   */
 final case class Calc(display: String = "0", left: Option[BigDecimal] = None, op: Option[Char] = None,
-                      fresh: Boolean = true):
+                      fresh: Boolean = true, typed: Boolean = false):
   def press(key: Char): Calc = key match
-    case d if d.isDigit => copy(display = if fresh || display == "0" then d.toString else display + d, fresh = false)
-    case '.'            => if fresh then copy(display = "0.", fresh = false)
-                           else if display.contains('.') then this else copy(display = display + ".")
-    case 'c'            => Calc()
-    case '±'            => copy(display = Calc.show(-value))
-    case '%'            => copy(display = Calc.show(value / 100))
-    case '='            => left.zip(op).fold(this) { (l, o) => Calc(Calc.compute(l, o, value)) }
-    case o              => // + - × ÷: finish the pending operation first, as pocket calculators do
-      val shown = left.zip(op).filterNot(_ => fresh).fold(display)((l, p) => Calc.compute(l, p, value))
-      Calc(shown, Calc.parse(shown), Some(o))
+    case d if d.isDigit =>
+      val shown = if fresh || display == "0" then d.toString else if display == "-0" then s"-$d" else display + d
+      copy(display = shown, fresh = false, typed = true)
+    case '.' => if fresh then copy(display = "0.", fresh = false, typed = true)
+                else if display.contains('.') then this else copy(display = display + ".")
+    case 'c' => Calc()
+    case '±' => // before a number is typed: start a negative one; otherwise negate what's shown
+      if (op.isDefined && !typed) || (fresh && display == "0") then copy(display = "-0", fresh = false, typed = true)
+      else copy(display = if display.startsWith("-") then display.tail else s"-$display")
+    case '%' => copy(display = Calc.show(value / 100), fresh = true, typed = true)
+    case '=' => left.zip(op).fold(this) { (l, o) => Calc(Calc.compute(l, o, value)) }
+    case o   => // + - × ÷: finish the pending operation first, as pocket calculators do
+      if display == "Error" then Calc().press(o)
+      else
+        val shown = left.zip(op).filter(_ => typed).fold(display)((l, p) => Calc.compute(l, p, value))
+        Calc(shown, Calc.parse(shown), Some(o))
 
   private def value: BigDecimal = Calc.parse(display).getOrElse(BigDecimal(0))
 
@@ -131,7 +140,6 @@ object Calc:
     case '×' => show(l * r)
     case '÷' => if r == 0 then "Error" else show(l / r)
     case _   => show(r)
-// ANCHOR_END: model
 
 /** A four-function calculator: a Grid of buttons over a display, each button
   * with a keyboard shortcut, and the arithmetic in a separate, plain model
@@ -139,7 +147,6 @@ object Calc:
   */
 object Calculator:
   def main(args: Array[String]): Unit =
-    // ANCHOR: ui
     val layout = List(
       "c±%÷",
       "789×",
@@ -182,7 +189,6 @@ object Calculator:
     window.resizable(grid)
     window.show()
     App.run()
-    // ANCHOR_END: ui
 ```
 
 ![The calculator](../screenshots/learn_recipes_calculator.png)
@@ -313,7 +319,8 @@ object SettingsForm:
   does the same and pushes the last three buttons to the right.
 - **Widgets and data.** `current` reads the widgets into a `Profile`, `show` writes one into them.
   Comparing `current` with `saved` is all the "unsaved changes" logic there is.
-- **When callbacks run.** An `Input`'s callback runs when it loses focus or Enter is pressed;
+- **When callbacks run.** An `Input`'s callback runs when it loses focus after a change (Enter goes
+  to the `ReturnButton`, which is how Enter saves);
   `when = CallbackTrigger.Changed` makes it run on every keystroke, so Save turns active at once.
 - **The four buttons.** Save checks first and saves only valid data. Reset shows the saved values,
   Defaults shows the defaults without saving them. Back, the window's close button and Esc all go
@@ -326,8 +333,8 @@ object SettingsForm:
 
 ```scala
 val wind = Window(100, 100, 400, 300, "Hello from rust")
-frame = Frame(0, 0, 400, 200, "")
-button = Button(160, 210, 80, 40, "Click me!")
+val frame = Frame(0, 0, 400, 200, "")
+val button = Button(160, 210, 80, 40, "Click me!")
 wind.end()
 wind.show()
 button.setCallback(_ => frame.label = "Hello World!")
@@ -377,10 +384,10 @@ From [rs/Flex.scala](../../examples/upstream/src/main/scala/rs/Flex.scala). `Fle
 ### A grid
 
 ```scala
-grid = Grid(5, 5, 470, 190)
+val grid = Grid(5, 5, 470, 190)
 grid.setLayout(6, 6, 2, 2) // 6 rows, 6 columns, margin 2, gap 2
 // ...
-i1 = Input(0, 0, 150, 30, "Username:")
+val i1 = Input(0, 0, 150, 30, "Username:")
 grid.setWidget(i1, 2 until 3, 3 until 5, GridAlign.Horizontal)
 grid.setRowGap(2, 10) // gap below username
 ```
@@ -552,7 +559,7 @@ closed.
 val buf = TextBuffer()
 buf.tabDistance = 4
 // ...
-ed = TextEditor()
+val ed = TextEditor()
 ed.setBuffer(buf)
 ed.linenumberWidth = 40
 ed.textFont = Font.Courier
@@ -574,8 +581,8 @@ val entries = List(
   StyleTableEntry(color = Color.Red, font = Font.Helvetica, size = 14),
   StyleTableEntry(color = Color.Blue, font = Font.Helvetica, size = 14)
 )
-buf = TextBuffer()
-sbuf = TextBuffer()
+val buf = TextBuffer()
+val sbuf = TextBuffer()
 // ...
 disp.setBuffer(buf)
 disp.setHighlightData(sbuf, entries)
@@ -603,7 +610,7 @@ From [regress/ManualGotchas.scala](../../examples/upstream/src/main/scala/regres
 ### A list to pick from
 
 ```scala
-hold = HoldBrowser(10, 10, win.w - 20, 80, "Hold")
+val hold = HoldBrowser(10, 10, win.w - 20, 80, "Hold")
 hold.setCallback(holdBrowserCallback) // callback for hold browser
 // Add some items
 Seq("One", "Two", "Three", "Four").foreach(hold.add)
@@ -699,7 +706,7 @@ From [rs/HelloSvg.scala](../../examples/upstream/src/main/scala/rs/HelloSvg.scal
 ### Pixels you compute every frame
 
 ```scala
-framebuf = PixelBuffer(Width * Height * 4)
+val framebuf = PixelBuffer(Width * Height * 4)
 Draw.drawRgba(frame, framebuf) // shows the live buffer
 frame.onDelete(() => framebuf.close())
 App.repeat(0.016) { _ =>
@@ -774,7 +781,7 @@ From [rs/ThreadsWindows.scala](../../examples/upstream/src/main/scala/rs/Threads
 ### Save preferences
 
 ```scala
-prefs = Preferences.fromPath(dir, "myfltk.org", "tempapp")
+val prefs = Preferences.fromPath(dir, "myfltk.org", "tempapp")
 val opts = prefs.newGroup("Options")
 opts.setInt("winsize", 400)
 val size = opts.getInt("winsize", 300)

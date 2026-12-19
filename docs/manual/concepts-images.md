@@ -52,14 +52,20 @@ image.close()
 frame.image.get.scale(200, 200, proportional = true, canExpand = true)
 ```
 
-The last line scales the widget's copy, not the original, and the order matters. FLTK's `copy()` of a
+One exception to "a copy": a `SharedImage`'s copy is the same pooled image with its reference count
+raised ([Findings 3.1](../FINDINGS.md#31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design)).
+Here `image.close()` drops your reference and the frame keeps its own, and `scale` changes the pooled
+image, which every widget showing the same file would see. Load a plain image (`JpegImage`,
+`PngImage`, ...) when you want a private one.
+
+The last line scales the widget's image, not your handle, and the order matters. FLTK's `copy()` of a
 scaled image resamples the pixels down to the displayed size, so scaling first and then setting would
 lose the HiDPI detail. Set first, then scale the copy, or use
 [`Widget.setImageScaled`](api:Widget.setImageScaled), which does both
 ([Findings 3.2](../FINDINGS.md#32-copy-of-a-scaled-image-resamples-to-the-drawing-size-fltk-behaviour)).
 
-Window icons are a special case: cfltk casts any image to an RGB image, so `setIcon` converts other
-types with `toRgb` first
+Window icons and cursors are a special case: cfltk casts any image to an RGB image, so `setIcon` and
+`setCursorImage` convert other types with `toRgb` first
 ([Findings 3.12](../FINDINGS.md#312-window-set_icon-casts-any-fl_image-to-fl_rgb_image-cfltk-bug)).
 
 ## Size: displayed and data
@@ -84,7 +90,7 @@ bottom-up data (a negative `lineData`) itself, because cfltk copies it in the wr
 
 **Borrowed.** [`RgbImage.fromBuffer(buf, w, h, depth)`](api:RgbImageStatics.fromBuffer) draws straight
 from a [`PixelBuffer`](api:PixelBuffer), without copying. A `PixelBuffer` is `malloc`'d C memory: the
-garbage collector can move or free a Scala array, but not this. Write pixels with `write`, `update` or
+garbage collector can free a Scala array while C still uses it, but not this. Write pixels with `write`, `update` or
 `fill`, then `uncache()` the image and redraw. Closing the buffer closes every image attached to it,
 so an image can never outlive its pixels
 ([Findings 3.14](../FINDINGS.md#314-pixel-buffers-fl_rgb_image_new-copies-fl_rgb_image_from_data-borrows-cfltk-design),
@@ -95,8 +101,8 @@ shows the live buffer, scaled to the widget. From
 [Fb.scala](../../examples/upstream/src/main/scala/rs/Fb.scala):
 
 ```scala
-framebuf = PixelBuffer(Width * Height * 4)
-world = World()
+val framebuf = PixelBuffer(Width * Height * 4)
+val world = World()
 Draw.drawRgba(frame, framebuf) // shows the live buffer
 frame.onDelete(() => framebuf.close())
 

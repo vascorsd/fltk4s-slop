@@ -91,6 +91,13 @@ again after <code>add</code>/<code>insert</code>/<code>remove</code>/<code>clear
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="add"><a class="anchor" href="#add"><code>add</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> add(name: String, shortcut: Shortcut = Shortcut.None, flag: MenuFlag = MenuFlag.Normal)(cb: this.<span class="k">type</span> =&gt; Unit): Int</code></pre>
+<p>Adds an item (or replaces the one with the same path) and returns its
+index. <code>cb</code> gets this menu when the item is picked. Not from one of this
+menu&#x27;s own callbacks (throws <code>IllegalStateException</code>): use
+<code>App.execute(() =&gt; menu.add(...))</code> there.
+{{{
+menu.add(&quot;&amp;File/&amp;Open...\t&quot;, Shortcut.Command | &#x27;o&#x27;, MenuFlag.Normal)(m =&gt; open())
+}}}</p>
 <ul>
 <li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
 <li><a href="../sys/families.html#MENU_DEFINE.add"><code>Fl_*_add</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_add</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add(name, shortcut, cb, data, flag)</code></li>
@@ -238,8 +245,9 @@ final one (0 for an empty menu).</p>
 </ul>
 <h3 id="setMode"><a class="anchor" href="#setMode"><code>setMode</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> setMode(index: Int, flag: MenuFlag): Unit</code></pre>
-<p>Sets the flags of entry <code>index</code>. (cfltk&#x27;s <code>set_mode</code> ignores the index,
-so this sets the item&#x27;s flags directly.)</p>
+<p>Sets the flags of entry <code>index</code>. (cfltk&#x27;s <code>set_mode</code> calls the getter,
+with the flags as the index (FINDINGS 5.1), so this sets the item&#x27;s
+flags directly.)</p>
 <ul>
 <li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
 <li><a href="../sys/families.html#MENU_DEFINE.at"><code>Fl_*_at</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_at</code>) → C++ <code>T::menu</code> — cfltk: <code>&amp;self-&gt;menu()[idx]</code></li>

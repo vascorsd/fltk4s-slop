@@ -103,7 +103,7 @@ attach hooks to it:</p>
   d
 
 <span class="k">def</span> run(): Unit =
-  win = DoubleWindow(200, 200, <span class="s">&quot;Draw X&quot;</span>)
+  <span class="k">val</span> win = DoubleWindow(200, 200, <span class="s">&quot;Draw X&quot;</span>)
   drawx = drawX(10, 10, win.w - 20, win.h - 20) <span class="c">// put our widget 10 pixels within window edges</span>
   drawx.color = Color.White                    <span class="c">// make widget&#x27;s background white</span>
   win.end()
@@ -137,7 +137,7 @@ surface is current (see below). Anywhere else there is no graphics context, and 
 <tr><td>transforms</td><td><code>pushMatrix</code>, <code>translate</code>, <code>scale</code>, <code>rotate</code>, <code>popMatrix</code></td></tr>
 <tr><td>text</td><td><code>setFont(font, size)</code>, <code>drawText(s, x, y)</code>, <code>drawTextBox(s, x, y, w, h, align)</code>, <code>width(s)</code>, <code>measure(s)</code></td></tr>
 <tr><td>boxes</td><td><code>drawBox(boxType, x, y, w, h, color)</code> draws any FLTK box type</td></tr>
-<tr><td>clipping</td><td><code>pushClip</code>, <code>popClip</code>, <code>clipped(x, y, w, h) { ... }</code></td></tr>
+<tr><td>clipping</td><td><code>clipped(x, y, w, h) { ... }</code> (pops even if the body throws); a raw <code>pushClip</code>/<code>popClip</code> pair must stay balanced</td></tr>
 <tr><td>images</td><td><code>drawImage(pixels, x, y, w, h, depth)</code>; <code>image.draw(x, y, w, h)</code> on an image</td></tr>
 </tbody></table></div>
 <p>fltk-rs&#x27;s <code>pong</code> draws its paddle from a window draw hook
@@ -218,7 +218,7 @@ covers surfaces in depth: offscreen buffers, SVG files, printing, and the cfltk 
 <p>Drawing is synchronous by nature, so a custom widget stays core code that runs on the GUI thread. The fp
 port of <code>custom_dial</code>
 (<a href="../../examples/fp/src/main/scala/rs/CustomDial.scala">examples/fp/src/main/scala/rs/CustomDial.scala</a>)
-keeps <code>MyDial</code> as a core class. It builds it inside <code>gui.exec</code>, and gives the rest of the program a small
+keeps <code>MyDial</code> as a core class (its own copy, with <code>valueFrame</code> public). It builds it inside <code>gui.exec</code>, and gives the rest of the program a small
 <code>Dial</code> class whose operations are <code>IO</code>s:</p>
 <pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Dial(<span class="k">val</span> group: Widget[fltk.Group], d: MyDial):
   <span class="k">def</span> value: IO[Int]             = group.gui.exec(d.value)

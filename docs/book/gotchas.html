@@ -77,7 +77,7 @@
 <h1 id="gotchas"><a class="anchor" href="#gotchas">Gotchas</a></h1>
 <p>The bugs and surprises in FLTK 1.4.5, cfltk 1.5.24 and fltk-rs 1.5.24 that matter when you use this
 library, grouped by topic. Each one says what goes wrong, what this library does about it, where the
-full write-up is in <a href="findings.html">Findings</a>, and which test checks it.</p>
+full write-up is in <a href="findings.html">Findings</a>, and which test checks it, when one can.</p>
 <p>The status labels mean:</p>
 <ul>
 <li><strong>Fixed in code</strong>: the library works around it. You can&#x27;t hit it through <code>fltk-core</code> or <code>fltk-effect</code>.</li>
@@ -86,6 +86,7 @@ you get an error instead of a crash.</li>
 <li><strong>Documented</strong>: nothing in code can prevent it. Read the item and follow its rule.</li>
 <li><strong>Not exposed</strong>: the C function is in <code>fltk-sys</code> only. It&#x27;s a problem only if you call the raw
 layer yourself.</li>
+<li><strong>Checked</strong>: a test shows it is harmless; nothing to do.</li>
 </ul>
 <p>Tests named <code>regress/...</code> are in
 <a href="../../examples/upstream/src/main/scala/regress/WidgetLifecycle.scala">examples/upstream/src/main/scala/regress</a>
@@ -101,10 +102,10 @@ reviewed them. Every claim links to its source, so check it before you rely on i
 </div>
 <h2 id="threads-and-the-event-loop"><a class="anchor" href="#threads-and-the-event-loop">Threads and the event loop</a></h2>
 <h3 id="one-gui-thread"><a class="anchor" href="#one-gui-thread">One GUI thread</a></h3>
-<p>FLTK isn&#x27;t thread-safe, and on macOS only the main thread may touch the UI. Every <code>fltk-core</code> call
-checks which thread it runs on and throws <code>NotOnGuiThreadException</code> on any other thread. From other
-threads, use <a href="api/core/App.html#execute"><code>App.execute</code></a>, <a href="api/core/App.html#awake"><code>App.awake</code></a>, a
-<a href="api/core/Channel.html"><code>Channel</code></a>, or <code>gui.exec</code> in <code>fltk-effect</code>.
+<p>FLTK isn&#x27;t thread-safe, and on macOS only the main thread may touch the UI. Calls on widgets, images,
+buffers and <code>App</code> check which thread they run on and throw <code>NotOnGuiThreadException</code> on any other
+thread. From other threads, use <a href="api/core/App.html#execute"><code>App.execute</code></a>, a <a href="api/core/Channel.html"><code>Channel</code></a>, or
+<code>gui.exec</code> in <code>fltk-effect</code> (<a href="api/core/App.html#awake"><code>App.awake</code></a> only wakes the loop).
 <strong>Guarded</strong> (the internal <code>App.checkThread</code>, in <a href="../../modules/fltk-core/src/main/scala/fltk/App.scala">App.scala</a>).
 See <a href="concepts-threading.html">Threads and the event loop</a>.</p>
 <h3 id="fl_lock-must-not-block-the-garbage-collector"><a class="anchor" href="#fl_lock-must-not-block-the-garbage-collector"><code>Fl_lock</code> must not block the garbage collector</a></h3>
@@ -116,7 +117,7 @@ lock inside almost every function, so this can happen with any raw call from a w
 <a href="findings.html#11-fl_lock-must-be-blocking-for-any-gc-that-stops-the-world-binding-pitfall-high">Findings 1.1</a>.
 Tests: <code>examples/stress</code>, <code>cfltk/cthreads</code>,
 <a href="examples.html#regress-channel-many-threads"><code>regress/channel_many_threads</code></a>.</p>
-<h3 id="never-take-fltks-lock-again-on-the-gui-thread"><a class="anchor" href="#never-take-fltks-lock-again-on-the-gui-thread">Never take FLTK&#x27;s lock again on the GUI thread</a></h3>
+<h3 id="never-leave-an-extra-lock-on-the-gui-thread"><a class="anchor" href="#never-leave-an-extra-lock-on-the-gui-thread">Never leave an extra lock on the GUI thread</a></h3>
 <p><code>App.init</code> takes <code>Fl::lock()</code> once. The lock is recursive, and a nested lock balanced by an unlock
 is harmless, but <code>Fl::wait</code> releases it only once before it sleeps. If the GUI thread takes the lock a
 second time and doesn&#x27;t release it, it still holds it while it sleeps, and every worker that wants the
@@ -151,6 +152,13 @@ Test: <code>examples/soak</code>.</p>
 returns on the GUI thread. <strong>Fixed in code.</strong>
 <a href="findings.html#18-quitting-from-another-thread-binding-pitfall">Findings 1.8</a>.
 Test: <a href="examples.html#regress-quit-from-thread"><code>regress/quit_from_thread</code></a>.</p>
+<h3 id="cmd-q-leaves-a-flag-set"><a class="anchor" href="#cmd-q-leaves-a-flag-set">Cmd-Q leaves a flag set</a></h3>
+<p>macOS Quit closes the windows and sets FLTK&#x27;s <code>program_should_quit</code> flag. <code>run</code>, <code>runUntilQuit</code> and
+<code>waitEvent</code> stop on it, and it stays set, as in FLTK: a later <code>run()</code> returns at once unless you clear
+it with <code>App.programShouldQuit(false)</code>. <code>fltk-effect</code> clears it once the quit is reported.
+<strong>Fixed in code.</strong> <a href="findings.html#112-apprununtilquit-ignored-cmd-q-binding-gap-med-fixed">Findings 1.12</a>.
+Tests: <a href="examples.html#regress-program-should-quit"><code>regress/program_should_quit</code></a>,
+<code>regress/effect_program_should_quit</code> (fp).</p>
 <h3 id="event-numbers-fltk-doesnt-name"><a class="anchor" href="#event-numbers-fltk-doesnt-name">Event numbers FLTK doesn&#x27;t name</a></h3>
 <p>cfltk sends a synthetic event 28 to a window after it resizes, and FLTK&#x27;s event list ends at 27.
 Bindings that convert event numbers to a closed enum crashed on it. Here every enum is an opaque <code>Int</code>
@@ -198,11 +206,23 @@ display uses it. Detach first (<code>editor.setBuffer(None)</code>), then delete
 <a href="findings.html#87-delete-inside-a-callback-is-deferred-so-shared-resources-cant-be-released-right-away-binding-pitfall">Findings 8.7</a>.
 Test: <code>examples/soak</code>.</p>
 <h3 id="deleting-then-running-a-nested-loop-in-the-same-callback"><a class="anchor" href="#deleting-then-running-a-nested-loop-in-the-same-callback">Deleting, then running a nested loop in the same callback</a></h3>
-<p>The deferred deletion happens at the next <code>Fl::wait</code>, <code>Fl::check</code>, <code>Fl::flush</code> or dialog call, even
+<p>The deferred deletion happens at the next <code>Fl::wait</code> or <code>Fl::check</code> (so also a dialog), even
 one made later in the <em>same</em> callback. So delete widgets only after any dialog or <code>App.check()</code> in that
 callback. Handles of deleted widgets throw <code>WidgetDeletedException</code> rather than touch freed memory.
 <strong>Guarded.</strong> <a href="findings.html#13-from-fltks-and-fltk-rss-own-documentation">Findings 13</a>.
 Test: <a href="examples.html#regress-delete-then-nested-loop"><code>regress/delete_then_nested_loop</code></a>.</p>
+<h3 id="deleting-a-group-then-one-of-its-children"><a class="anchor" href="#deleting-a-group-then-one-of-its-children">Deleting a group, then one of its children</a></h3>
+<p>In one callback, <code>group.delete()</code> then <code>child.delete()</code>: the group&#x27;s deletion is deferred and takes the
+child with it, so the second call only kills the child&#x27;s handle. <strong>Fixed in code.</strong>
+<a href="findings.html#810-deleting-a-parent-and-then-its-child-in-the-same-callback-binding-pitfall-med">Findings 8.10</a>. Test: <a href="examples.html#regress-research-fixes"><code>regress/research_fixes</code></a>.</p>
+<h3 id="show-inside-within"><a class="anchor" href="#show-inside-within"><code>show()</code> inside <code>within</code></a></h3>
+<p>Showing a window for the first time makes FLTK forget the current group, so widgets created after
+it inside <code>group.within { }</code> had no parent. <code>show()</code> puts the group back. <strong>Fixed in code.</strong>
+<a href="findings.html#88-show-resets-the-current-group-fltk-behaviour-med">Findings 8.8</a>. Test: <a href="examples.html#regress-research-fixes"><code>regress/research_fixes</code></a>.</p>
+<h3 id="moving-children-by-hand"><a class="anchor" href="#moving-children-by-hand">Moving children by hand</a></h3>
+<p>A group remembers its children&#x27;s positions on its first resize. After moving or resizing children
+from code, call <a href="api/core/GroupExt.html#initSizes"><code>initSizes()</code></a>, or the next window resize puts them back.
+<strong>Documented.</strong> <a href="findings.html#89-moving-or-resizing-children-by-hand-needs-init_sizes-fltk-behaviour-med">Findings 8.9</a>.</p>
 <h3 id="widgets-with-no-parent-are-never-freed"><a class="anchor" href="#widgets-with-no-parent-are-never-freed">Widgets with no parent are never freed</a></h3>
 <p>FLTK frees a widget only together with its parent. A widget created with no current group, or removed
 from its group and then dropped, lives until you call <code>delete()</code>. <strong>Documented.</strong>
@@ -218,7 +238,8 @@ Test: <a href="examples.html#regress-window-in-current-group"><code>regress/wind
 <h3 id="a-scrolls-scrollbars-are-children-too"><a class="anchor" href="#a-scrolls-scrollbars-are-children-too">A scroll&#x27;s scrollbars are children too</a></h3>
 <p><code>Fl_Scroll</code> keeps its two scrollbars as its last children. Removing &quot;every child&quot; by index removes
 them too, and the scroll then crashes or stops scrolling. <a href="api/core/GroupExt.html#clear"><code>GroupExt.clear</code></a> calls
-<code>Fl_Scroll::clear</code>, which keeps them, and <code>Scroll.contents</code> leaves them out. <strong>Fixed in code.</strong>
+<code>Fl_Scroll::clear</code>, which keeps them (inside a callback it deletes the other children, deferred,
+and keeps them too), and <code>Scroll.contents</code> leaves them out. <strong>Fixed in code.</strong>
 <a href="findings.html#83-fl_scroll-keeps-its-two-scrollbars-as-its-last-children-fltk-behaviour">Findings 8.3</a>.
 Test: <a href="examples.html#regress-scroll-clear"><code>regress/scroll_clear</code></a>.</p>
 <h3 id="removing-children-while-iterating-forward"><a class="anchor" href="#removing-children-while-iterating-forward">Removing children while iterating forward</a></h3>
@@ -309,10 +330,19 @@ Tests: <a href="examples.html#regress-image-loaders"><code>regress/image_loaders
 <p><code>Fl_JPEG_Image_from</code> takes no length, so FLTK&#x27;s decoder reads past the end of truncated data.
 <code>JpegImage.fromData</code> writes the bytes to a temporary file and loads that. <strong>Fixed in code.</strong>
 <a href="findings.html#35-fl_jpeg_image_from-takes-no-length-cfltk-api-bug">Findings 3.5</a>.</p>
-<h3 id="window-icons-must-be-rgb-images"><a class="anchor" href="#window-icons-must-be-rgb-images">Window icons must be RGB images</a></h3>
-<p>cfltk&#x27;s window <code>set_icon</code> casts any image to <code>Fl_RGB_Image*</code>. <code>setIcon</code> converts other image types
-with <code>toRgb</code> first, and no icon getter is exposed. <strong>Fixed in code.</strong>
+<h3 id="window-icons-and-cursors-must-be-rgb-images"><a class="anchor" href="#window-icons-and-cursors-must-be-rgb-images">Window icons and cursors must be RGB images</a></h3>
+<p>cfltk&#x27;s window <code>set_icon</code> and <code>set_cursor_image</code> cast any image to <code>Fl_RGB_Image*</code>. <code>setIcon</code> and
+<code>setCursorImage</code> convert other image types with <code>toRgb</code> first, and no icon getter is exposed. Before
+the fix, an XPM cursor killed the process. <strong>Fixed in code.</strong>
 <a href="findings.html#312-window-set_icon-casts-any-fl_image-to-fl_rgb_image-cfltk-bug">Findings 3.12</a>.</p>
+<h3 id="shared-images-as-tree-icons-or-a-window-shape"><a class="anchor" href="#shared-images-as-tree-icons-or-a-window-shape">Shared images as tree icons or a window shape</a></h3>
+<p>cfltk stores a copy and later <code>delete</code>s it, but a <code>SharedImage</code>&#x27;s copy is the pooled image itself.
+Tree icon setters and <code>Window.shape</code> give cfltk an RGB copy of a <code>SharedImage</code> instead. The tree&#x27;s
+open/close icon setters still leak one copy per call (cfltk). <strong>Fixed in code.</strong>
+<a href="findings.html#315-tree-icons-and-window-shapes-are-freed-with-delete-which-breaks-shared-images-tree-openclose-icons-leak-cfltk-bug-high">Findings 3.15</a>. Test: <a href="examples.html#regress-research-fixes"><code>regress/research_fixes</code></a>.</p>
+<h3 id="dont-load-untrusted-bmp-or-gif-files"><a class="anchor" href="#dont-load-untrusted-bmp-or-gif-files">Don&#x27;t load untrusted BMP or GIF files</a></h3>
+<p>FLTK 1.4.5&#x27;s BMP and GIF loaders can overflow on crafted files; the fixes are only on FLTK&#x27;s master
+branch. Load such files only from sources you trust. <strong>Documented.</strong> <a href="findings.html#316-bmp-and-gif-loaders-overflow-on-crafted-files-fltk-bug-fixed-on-master-only-high">Findings 3.16</a>.</p>
 <h3 id="pixel-buffers-copied-or-borrowed"><a class="anchor" href="#pixel-buffers-copied-or-borrowed">Pixel buffers: copied or borrowed</a></h3>
 <p><code>Fl_RGB_Image_new</code> copies the pixels, and <code>Fl_RGB_Image_from_data</code> keeps a pointer to them. A
 borrowed buffer must outlive the image, and in a garbage-collected language that means native
@@ -333,6 +363,8 @@ Test: <a href="examples.html#regress-anim-gif-canvas"><code>regress/anim_gif_can
 <h3 id="small-leaks-and-raw-only-bugs"><a class="anchor" href="#small-leaks-and-raw-only-bugs">Small leaks and raw-only bugs</a></h3>
 <p>These are cfltk bugs you meet only through <code>fltk.sys</code>, or as a small one-off leak:</p>
 <ul>
+<li><code>Fl_watch_widget_pointer</code> / <code>Fl_release_widget_pointer</code> watch their own parameter, a stack slot that
+is gone when they return: never call them. <strong>Not exposed.</strong> <a href="findings.html">Findings 8.11</a>.</li>
 <li><code>Fl_Tiled_Image_new</code> leaks a copy of the image, once per tiled image. <strong>Documented.</strong>
 <a href="findings.html#34-fl_tiled_image_new-copies-the-image-and-the-copy-leaks-cfltk-bug">Findings 3.4</a>.</li>
 <li><code>Fl_capture_window_part</code> returns the wrong pointer and leaks. <code>Draw.captureWindowPart</code> reads the
@@ -350,7 +382,14 @@ window back instead. <strong>Fixed in code.</strong>
 <p><code>Draw</code> functions need a graphics context: call them inside a <code>draw</code> hook, or between <code>begin</code>/<code>end</code>
 of an <a href="api/core/Offscreen.html"><code>Offscreen</code></a> or while an <a href="api/core/ImageSurface.html"><code>ImageSurface</code></a> is current.
 Outside of those FLTK may crash. <strong>Documented</strong> (in <a href="api/core/Draw.html"><code>Draw</code></a>). See
-<a href="concepts-drawing.html">Drawing and surfaces</a>.</p>
+<a href="concepts-drawing.html">Drawing and surfaces</a>. The text-measuring functions are the exception: they
+work at any time (FLTK 1.4.5 crashed measuring before any font was set; the library sets one first).
+<a href="findings.html#45-measuring-text-before-any-font-is-set-crashes-on-macos-fltk-bug-fixed-on-master-high">Findings 4.5</a>. Test: <a href="examples.html#regress-measure-before-font"><code>regress/measure_before_font</code></a>.</p>
+<h3 id="restore-drawing-state-even-when-a-hook-throws"><a class="anchor" href="#restore-drawing-state-even-when-a-hook-throws">Restore drawing state, even when a hook throws</a></h3>
+<p>A clip, matrix or surface pushed and not popped stays in effect for every later draw. A hook that
+throws between a raw <code>pushClip</code> and <code>popClip</code> leaves it pushed. Use <code>Draw.clipped { }</code>,
+<code>Draw.withMatrix { }</code> and <code>surface.drawing { }</code>, which pop in <code>finally</code>. <strong>Documented.</strong>
+<a href="findings.html#46-drawing-state-must-be-balanced-before-returning-to-fltk-also-when-a-hook-throws-fltk-rule-binding-pitfall">Findings 4.6</a>.</p>
 <h3 id="reading-pixels-back-on-macos"><a class="anchor" href="#reading-pixels-back-on-macos">Reading pixels back on macOS</a></h3>
 <p><code>fl_read_image</code> leaves alpha at 0 when it reads RGBA on macOS, although FLTK documents the alpha
 argument as the value to write (an FLTK bug). <a href="api/core/Draw.html#readImage"><code>Draw.readImage</code></a>
@@ -396,6 +435,17 @@ menu sweeps ids that are gone. <strong>Fixed in code</strong> (<a href="../../mo
 <a href="findings.html#52-menu-item-callbacks-leak-on-remove--clear--re-add-binding-pitfall">Findings 5.2</a>.
 Tests: <a href="examples.html#regress-menu-callbacks-freed"><code>regress/menu_callbacks_freed</code></a>,
 <a href="examples.html#regress-rebuild-submenu"><code>regress/rebuild_submenu</code></a>.</p>
+<h3 id="dont-change-a-menu-from-its-own-callback"><a class="anchor" href="#dont-change-a-menu-from-its-own-callback">Don&#x27;t change a menu from its own callback</a></h3>
+<p>FLTK keeps using the picked item after the callback returns. <code>add</code>, <code>insert</code>, <code>remove</code>, <code>clear</code> and
+<code>clearSubmenu</code> throw <code>IllegalStateException</code> when called from one of the same menu&#x27;s callbacks (an
+item&#x27;s or the menu&#x27;s). Do it after the callback: <code>App.execute(() =&gt; menu.add(...))</code>. Relabeling is
+allowed. <strong>Guarded.</strong> <a href="findings.html#55-dont-change-a-menu-from-its-own-callback-fltk-rule-med-high">Findings 5.5</a>. Tests:
+<a href="examples.html#regress-research-fixes"><code>regress/research_fixes</code></a>,
+<a href="examples.html#regress-review-fixes"><code>regress/review_fixes</code></a>.</p>
+<h3 id="the-macos-menu-bar-ignores-item-setters"><a class="anchor" href="#the-macos-menu-bar-ignores-item-setters">The macOS menu bar ignores item setters</a></h3>
+<p>A <code>SysMenuBar</code> item changed through its <code>MenuItem</code> (activate, label, flags) keeps its old state in the
+native menu: FLTK refreshes it only from the menu&#x27;s own <code>add</code>/<code>insert</code>/<code>remove</code>. Rebuild the item
+instead. <strong>Documented.</strong> <a href="findings.html#56-the-macos-system-menu-bar-needs-update-after-item-setters-fltk-behaviour-med">Findings 5.6</a>.</p>
 <h3 id="popup-of-an-empty-menu"><a class="anchor" href="#popup-of-an-empty-menu">Popup of an empty menu</a></h3>
 <p>Returns nothing and doesn&#x27;t crash. <strong>Checked.</strong>
 <a href="findings.html#54-popup-of-an-empty-menu-fltk-behaviour">Findings 5.4</a>.
@@ -414,6 +464,12 @@ Test: <a href="examples.html#regress-close-attached-buffer"><code>regress/close_
 and entries, but each call with new entries still leaks one table. Set the styles once per display.
 <strong>Partly fixed, documented.</strong>
 <a href="findings.html#61-set_highlight_data-leaks-a-style-table-per-call-cfltk-bug">Findings 6.1</a>.</p>
+<h3 id="modify-callbacks-fire-on-selection-too"><a class="anchor" href="#modify-callbacks-fire-on-selection-too">Modify callbacks fire on selection too</a></h3>
+<p>Selecting text calls the buffer&#x27;s modify callbacks with nothing inserted or deleted. Test
+<code>inserted != 0 || deleted != 0</code> to react to edits only. <strong>Documented.</strong> <a href="findings.html#65-modify-callbacks-also-fire-when-the-selection-changes-fltk-behaviour-med">Findings 6.5</a>.</p>
+<h3 id="copying-text-within-one-buffer"><a class="anchor" href="#copying-text-within-one-buffer">Copying text within one buffer</a></h3>
+<p>FLTK&#x27;s <code>copy()</code> uses <code>memcpy</code> on overlapping memory when the source is the buffer itself.
+<code>TextBuffer.copyFrom</code> copies through a temporary buffer then. <strong>Fixed in code.</strong> <a href="findings.html#66-fl_text_buffercopy-uses-memcpy-on-overlapping-memory-fltk-bug-fixed-on-master-only">Findings 6.6</a>.</p>
 <h3 id="style-buffers-need-one-byte-per-text-byte"><a class="anchor" href="#style-buffers-need-one-byte-per-text-byte">Style buffers need one byte per text byte</a></h3>
 <p>A style buffer needs one style byte for every byte of text, newlines and every byte of a multi-byte
 UTF-8 character included. Only the style of a character&#x27;s first byte is read, so the others can hold
@@ -435,6 +491,12 @@ Test: <a href="examples.html#regress-browser-line-range"><code>regress/browser_l
 <p>Per-line data is kept on the Scala side and freed when lines are removed, cleared or loaded.
 <strong>Fixed in code.</strong> <a href="findings.html#72-browser-per-line-data-must-be-freed-on-removeclearload">Findings 7.2</a>.
 Test: <a href="examples.html#regress-browser-data"><code>regress/browser_data</code></a>.</p>
+<h3 id="dont-change-a-browsers-lines-from-its-own-callback"><a class="anchor" href="#dont-change-a-browsers-lines-from-its-own-callback">Don&#x27;t change a browser&#x27;s lines from its own callback</a></h3>
+<p>When the keyboard moves the selection, FLTK calls back and then scrolls to the selected line, so a
+line freed by the callback would be used after free. <code>remove</code>, <code>clear</code>, <code>load</code> and <code>setText</code> throw
+<code>IllegalStateException</code> from the browser&#x27;s own callback; <code>add</code> is allowed. Do the rest after the
+callback: <code>App.execute(() =&gt; ...)</code>. <strong>Guarded.</strong> Test:
+<a href="examples.html#regress-review-fixes"><code>regress/review_fixes</code></a>.</p>
 <h3 id="tree-items-die-with-their-tree-position"><a class="anchor" href="#tree-items-die-with-their-tree-position">Tree items die with their tree position</a></h3>
 <p><code>Fl_Tree_Item*</code> belongs to the tree: <code>remove</code>, <code>clear</code> and <code>replace</code> free it. A
 <a href="api/core/TreeItem.html"><code>TreeItem</code></a> handle reports <code>isDeleted</code> and throws <code>TreeItemDeletedException</code> instead of

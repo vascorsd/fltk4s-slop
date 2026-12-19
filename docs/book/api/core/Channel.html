@@ -91,7 +91,7 @@ r.recv().foreach { case Msg.Clicked =&gt; ... }
 <p>Unlike Rust&#x27;s (one global queue shared by all channels), each channel has
 its own unbounded queue: no message is lost or mixed up, whatever the
 number of senders. FLTK&#x27;s own message mechanisms aren&#x27;t used (its awake
-ring holds 1024 entries, <code>Fl::thread_msg</code> one value); FLTK only gets a
+ring holds 1023 entries, <code>Fl::thread_msg</code> one value); FLTK only gets a
 wake-up, coalesced while one is pending.</p>
 <p>Threads: never call <code>fltk.sys.fl.Fl_lock()</code> on the GUI thread yourself
 (App.init already took FLTK&#x27;s lock once; it&#x27;s recursive but <code>Fl::wait</code>

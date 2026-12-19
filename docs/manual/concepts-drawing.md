@@ -15,7 +15,10 @@ there is one, how coordinates work, and how to draw somewhere other than the scr
    an [`SvgFileSurface`](api:SvgFileSurface), or after a `Printer`'s `beginPage()`.
 4. After `window.makeCurrent()` on a shown window, for reading pixels back.
 
-Outside of those there is no graphics context, and FLTK may crash. Drawing on the screen from a
+Outside of those there is no graphics context, and FLTK may crash. One exception: the text-measuring
+functions (`width`, `measure`, `height`, `descent`, ...) work at any time on the GUI thread, for layout
+code. The library sets a font first, because FLTK 1.4.5 crashes measuring before any font was set
+([Findings 4.5](../FINDINGS.md)). Drawing on the screen from a
 callback or a timer doesn't work either: change your state and call `redraw()`, and FLTK calls your
 `draw` hook when it next draws.
 
@@ -52,10 +55,14 @@ Rules for hooks:
 - Hooks can only be installed on widgets created from Scala, not on ones FLTK made
   ([Ownership](concepts-ownership.md#how-handles-learn-that-their-widget-is-gone)).
 - A hook that throws doesn't crash FLTK. The exception goes to `App.onError`, and the drawing is cut
-  short ([`regress/draw_hook_throws`](../EXAMPLES.md#regress-draw-hook-throws)).
+  short ([`regress/draw_hook_throws`](../EXAMPLES.md#regress-draw-hook-throws)). A clip or matrix
+  pushed before the throw stays pushed, for every later draw, unless it was pushed by
+  `Draw.clipped { }` or `Draw.withMatrix { }`, which pop in `finally`
+  ([Findings 4.6](../FINDINGS.md)).
 - Drawing state is global. Restore what you change: the line style
-  (`Draw.setLineStyle(LineStyle.Solid)`), the clip region (`pushClip` / `popClip`, or
-  [`Draw.clipped`](api:Draw.clipped)), the transformation matrix (`pushMatrix` / `popMatrix`).
+  (`Draw.setLineStyle(LineStyle.Solid)`), the clip region ([`Draw.clipped`](api:Draw.clipped), rather
+  than a raw `pushClip` / `popClip` pair), the transformation matrix (`Draw.withMatrix`, rather than
+  `pushMatrix` / `popMatrix`).
 - Dash patterns come in (dash, gap) pairs. [`Draw.setLineStyle`](api:Draw.setLineStyle) rejects an odd
   count ([`regress/line_style_dashes`](../EXAMPLES.md#regress-line-style-dashes)).
 
@@ -88,7 +95,7 @@ a window is shown, and close it. From
 
 ```scala
 win.makeCurrent()
-offs = Offscreen(64, 32)
+val offs = Offscreen(64, 32)
 offs.drawing {
   Draw.rectfWithColor(0, 0, 64, 32, Color.White)
   Draw.rectfWithColor(10, 10, 20, 10, Color.Red)

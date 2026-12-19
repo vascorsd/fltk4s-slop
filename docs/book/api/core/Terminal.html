@@ -187,7 +187,8 @@
 </ul>
 <h3 id="text"><a class="anchor" href="#text"><code>text</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> text(linesBelowCursor: Boolean = false): String</code></pre>
-<p>The text: up to the cursor&#x27;s line, or the whole screen if <code>linesBelowCursor</code>.</p>
+<p>All the text, scrollback history included: up to the cursor&#x27;s line,
+or to the bottom of the screen if <code>linesBelowCursor</code>.</p>
 <p><em>From <code>TerminalMethods</code>.</em></p>
 <ul>
 <li><a href="../sys/term.html#Fl_Terminal_text"><code>Fl_Terminal_text</code></a> → C++ <code>Fl_Terminal::text</code> — cfltk: <code>self-&gt;text(lines_below_cursor)</code></li>

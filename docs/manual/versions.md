@@ -13,7 +13,7 @@
 | cats-effect / fs2 | 3.7.1 / 3.16.0 | |
 
 The prebuilt libraries are for macOS on arm64 only, and have no OpenGL: `GlWindow` and `GlutWindow`
-are left out. Strictly, the FLTK commit is the head of `branch-1.4`, 9 commits after the
+are left out of `fltk-core` (their `fltk-sys` declarations exist but can't be linked). Strictly, the FLTK commit is the head of `branch-1.4`, 9 commits after the
 `release-1.4.5` tag, with fixes for FLTK #1546, #1569 and #1583; fltk-rs 1.5.24 pins the same
 ("Update FLTK to latest branch 1.4"). cfltk builds FLTK with its `fltk.patch`, which only touches
 `src/Fl_win32.cxx`, so on macOS this is plain FLTK 1.4.5 plus those fixes

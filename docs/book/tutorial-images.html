@@ -97,7 +97,7 @@ so you can close yours right after. fltk-rs&#x27;s <code>image</code> example
 (<a href="../../examples/upstream/src/main/scala/rs/ImageExample.scala">rs/ImageExample.scala</a>):</p>
 <pre><code class="language-scala">App.setScheme(Scheme.Gleam)
 <span class="k">val</span> wind = Window().withSize(400, 300)
-frame = Frame().sizeOfParent()
+<span class="k">val</span> frame = Frame().sizeOfParent()
 
 <span class="k">val</span> image = SharedImage.load(harness.Assets(<span class="s">&quot;calc.jpg&quot;</span>))
 frame.image = Some(image) <span class="c">// a copy: the frame owns it</span>

@@ -2,7 +2,7 @@
 
 The bugs and surprises in FLTK 1.4.5, cfltk 1.5.24 and fltk-rs 1.5.24 that matter when you use this
 library, grouped by topic. Each one says what goes wrong, what this library does about it, where the
-full write-up is in [Findings](../FINDINGS.md), and which test checks it.
+full write-up is in [Findings](../FINDINGS.md), and which test checks it, when one can.
 
 The status labels mean:
 
@@ -12,6 +12,7 @@ The status labels mean:
 - **Documented**: nothing in code can prevent it. Read the item and follow its rule.
 - **Not exposed**: the C function is in `fltk-sys` only. It's a problem only if you call the raw
   layer yourself.
+- **Checked**: a test shows it is harmless; nothing to do.
 
 Tests named `regress/...` are in
 [examples/upstream/src/main/scala/regress](../../examples/upstream/src/main/scala/regress/WidgetLifecycle.scala)
@@ -30,10 +31,10 @@ The [examples catalog](../EXAMPLES.md) describes every test.
 
 ### One GUI thread
 
-FLTK isn't thread-safe, and on macOS only the main thread may touch the UI. Every `fltk-core` call
-checks which thread it runs on and throws `NotOnGuiThreadException` on any other thread. From other
-threads, use [`App.execute`](api:App.execute), [`App.awake`](api:App.awake), a
-[`Channel`](api:Channel), or `gui.exec` in `fltk-effect`.
+FLTK isn't thread-safe, and on macOS only the main thread may touch the UI. Calls on widgets, images,
+buffers and `App` check which thread they run on and throw `NotOnGuiThreadException` on any other
+thread. From other threads, use [`App.execute`](api:App.execute), a [`Channel`](api:Channel), or
+`gui.exec` in `fltk-effect` ([`App.awake`](api:App.awake) only wakes the loop).
 **Guarded** (the internal `App.checkThread`, in [App.scala](../../modules/fltk-core/src/main/scala/fltk/App.scala)).
 See [Threads and the event loop](concepts-threading.md).
 
@@ -48,7 +49,7 @@ lock inside almost every function, so this can happen with any raw call from a w
 Tests: `examples/stress`, `cfltk/cthreads`,
 [`regress/channel_many_threads`](../EXAMPLES.md#regress-channel-many-threads).
 
-### Never take FLTK's lock again on the GUI thread
+### Never leave an extra lock on the GUI thread
 
 `App.init` takes `Fl::lock()` once. The lock is recursive, and a nested lock balanced by an unlock
 is harmless, but `Fl::wait` releases it only once before it sleeps. If the GUI thread takes the lock a
@@ -92,6 +93,15 @@ Hiding windows from a worker thread is a race, and on macOS it is illegal.
 returns on the GUI thread. **Fixed in code.**
 [Findings 1.8](../FINDINGS.md#18-quitting-from-another-thread-binding-pitfall).
 Test: [`regress/quit_from_thread`](../EXAMPLES.md#regress-quit-from-thread).
+
+### Cmd-Q leaves a flag set
+
+macOS Quit closes the windows and sets FLTK's `program_should_quit` flag. `run`, `runUntilQuit` and
+`waitEvent` stop on it, and it stays set, as in FLTK: a later `run()` returns at once unless you clear
+it with `App.programShouldQuit(false)`. `fltk-effect` clears it once the quit is reported.
+**Fixed in code.** [Findings 1.12](../FINDINGS.md#112-apprununtilquit-ignored-cmd-q-binding-gap-med-fixed).
+Tests: [`regress/program_should_quit`](../EXAMPLES.md#regress-program-should-quit),
+`regress/effect_program_should_quit` (fp).
 
 ### Event numbers FLTK doesn't name
 
@@ -156,11 +166,29 @@ Test: `examples/soak`.
 
 ### Deleting, then running a nested loop in the same callback
 
-The deferred deletion happens at the next `Fl::wait`, `Fl::check`, `Fl::flush` or dialog call, even
+The deferred deletion happens at the next `Fl::wait` or `Fl::check` (so also a dialog), even
 one made later in the *same* callback. So delete widgets only after any dialog or `App.check()` in that
 callback. Handles of deleted widgets throw `WidgetDeletedException` rather than touch freed memory.
 **Guarded.** [Findings 13](../FINDINGS.md#13-from-fltks-and-fltk-rss-own-documentation).
 Test: [`regress/delete_then_nested_loop`](../EXAMPLES.md#regress-delete-then-nested-loop).
+
+### Deleting a group, then one of its children
+
+In one callback, `group.delete()` then `child.delete()`: the group's deletion is deferred and takes the
+child with it, so the second call only kills the child's handle. **Fixed in code.**
+[Findings 8.10](../FINDINGS.md#810-deleting-a-parent-and-then-its-child-in-the-same-callback-binding-pitfall-med). Test: [`regress/research_fixes`](../EXAMPLES.md#regress-research-fixes).
+
+### `show()` inside `within`
+
+Showing a window for the first time makes FLTK forget the current group, so widgets created after
+it inside `group.within { }` had no parent. `show()` puts the group back. **Fixed in code.**
+[Findings 8.8](../FINDINGS.md#88-show-resets-the-current-group-fltk-behaviour-med). Test: [`regress/research_fixes`](../EXAMPLES.md#regress-research-fixes).
+
+### Moving children by hand
+
+A group remembers its children's positions on its first resize. After moving or resizing children
+from code, call [`initSizes()`](api:GroupExt.initSizes), or the next window resize puts them back.
+**Documented.** [Findings 8.9](../FINDINGS.md#89-moving-or-resizing-children-by-hand-needs-init_sizes-fltk-behaviour-med).
 
 ### Widgets with no parent are never freed
 
@@ -182,7 +210,8 @@ Test: [`regress/window_in_current_group`](../EXAMPLES.md#regress-window-in-curre
 
 `Fl_Scroll` keeps its two scrollbars as its last children. Removing "every child" by index removes
 them too, and the scroll then crashes or stops scrolling. [`GroupExt.clear`](api:GroupExt.clear) calls
-`Fl_Scroll::clear`, which keeps them, and `Scroll.contents` leaves them out. **Fixed in code.**
+`Fl_Scroll::clear`, which keeps them (inside a callback it deletes the other children, deferred,
+and keeps them too), and `Scroll.contents` leaves them out. **Fixed in code.**
 [Findings 8.3](../FINDINGS.md#83-fl_scroll-keeps-its-two-scrollbars-as-its-last-children-fltk-behaviour).
 Test: [`regress/scroll_clear`](../EXAMPLES.md#regress-scroll-clear).
 
@@ -304,11 +333,24 @@ Tests: [`regress/image_loaders`](../EXAMPLES.md#regress-image-loaders),
 `JpegImage.fromData` writes the bytes to a temporary file and loads that. **Fixed in code.**
 [Findings 3.5](../FINDINGS.md#35-fl_jpeg_image_from-takes-no-length-cfltk-api-bug).
 
-### Window icons must be RGB images
+### Window icons and cursors must be RGB images
 
-cfltk's window `set_icon` casts any image to `Fl_RGB_Image*`. `setIcon` converts other image types
-with `toRgb` first, and no icon getter is exposed. **Fixed in code.**
+cfltk's window `set_icon` and `set_cursor_image` cast any image to `Fl_RGB_Image*`. `setIcon` and
+`setCursorImage` convert other image types with `toRgb` first, and no icon getter is exposed. Before
+the fix, an XPM cursor killed the process. **Fixed in code.**
 [Findings 3.12](../FINDINGS.md#312-window-set_icon-casts-any-fl_image-to-fl_rgb_image-cfltk-bug).
+
+### Shared images as tree icons or a window shape
+
+cfltk stores a copy and later `delete`s it, but a `SharedImage`'s copy is the pooled image itself.
+Tree icon setters and `Window.shape` give cfltk an RGB copy of a `SharedImage` instead. The tree's
+open/close icon setters still leak one copy per call (cfltk). **Fixed in code.**
+[Findings 3.15](../FINDINGS.md#315-tree-icons-and-window-shapes-are-freed-with-delete-which-breaks-shared-images-tree-openclose-icons-leak-cfltk-bug-high). Test: [`regress/research_fixes`](../EXAMPLES.md#regress-research-fixes).
+
+### Don't load untrusted BMP or GIF files
+
+FLTK 1.4.5's BMP and GIF loaders can overflow on crafted files; the fixes are only on FLTK's master
+branch. Load such files only from sources you trust. **Documented.** [Findings 3.16](../FINDINGS.md#316-bmp-and-gif-loaders-overflow-on-crafted-files-fltk-bug-fixed-on-master-only-high).
 
 ### Pixel buffers: copied or borrowed
 
@@ -337,6 +379,8 @@ Test: [`regress/anim_gif_canvas`](../EXAMPLES.md#regress-anim-gif-canvas).
 
 These are cfltk bugs you meet only through `fltk.sys`, or as a small one-off leak:
 
+- `Fl_watch_widget_pointer` / `Fl_release_widget_pointer` watch their own parameter, a stack slot that
+  is gone when they return: never call them. **Not exposed.** [Findings 8.11](../FINDINGS.md).
 - `Fl_Tiled_Image_new` leaks a copy of the image, once per tiled image. **Documented.**
   [Findings 3.4](../FINDINGS.md#34-fl_tiled_image_new-copies-the-image-and-the-copy-leaks-cfltk-bug).
 - `Fl_capture_window_part` returns the wrong pointer and leaks. `Draw.captureWindowPart` reads the
@@ -356,7 +400,16 @@ These are cfltk bugs you meet only through `fltk.sys`, or as a small one-off lea
 `Draw` functions need a graphics context: call them inside a `draw` hook, or between `begin`/`end`
 of an [`Offscreen`](api:Offscreen) or while an [`ImageSurface`](api:ImageSurface) is current.
 Outside of those FLTK may crash. **Documented** (in [`Draw`](api:Draw)). See
-[Drawing and surfaces](concepts-drawing.md).
+[Drawing and surfaces](concepts-drawing.md). The text-measuring functions are the exception: they
+work at any time (FLTK 1.4.5 crashed measuring before any font was set; the library sets one first).
+[Findings 4.5](../FINDINGS.md#45-measuring-text-before-any-font-is-set-crashes-on-macos-fltk-bug-fixed-on-master-high). Test: [`regress/measure_before_font`](../EXAMPLES.md#regress-measure-before-font).
+
+### Restore drawing state, even when a hook throws
+
+A clip, matrix or surface pushed and not popped stays in effect for every later draw. A hook that
+throws between a raw `pushClip` and `popClip` leaves it pushed. Use `Draw.clipped { }`,
+`Draw.withMatrix { }` and `surface.drawing { }`, which pop in `finally`. **Documented.**
+[Findings 4.6](../FINDINGS.md#46-drawing-state-must-be-balanced-before-returning-to-fltk-also-when-a-hook-throws-fltk-rule-binding-pitfall).
 
 ### Reading pixels back on macOS
 
@@ -420,6 +473,21 @@ menu sweeps ids that are gone. **Fixed in code** ([Menu.scala](../../modules/flt
 Tests: [`regress/menu_callbacks_freed`](../EXAMPLES.md#regress-menu-callbacks-freed),
 [`regress/rebuild_submenu`](../EXAMPLES.md#regress-rebuild-submenu).
 
+### Don't change a menu from its own callback
+
+FLTK keeps using the picked item after the callback returns. `add`, `insert`, `remove`, `clear` and
+`clearSubmenu` throw `IllegalStateException` when called from one of the same menu's callbacks (an
+item's or the menu's). Do it after the callback: `App.execute(() => menu.add(...))`. Relabeling is
+allowed. **Guarded.** [Findings 5.5](../FINDINGS.md#55-dont-change-a-menu-from-its-own-callback-fltk-rule-med-high). Tests:
+[`regress/research_fixes`](../EXAMPLES.md#regress-research-fixes),
+[`regress/review_fixes`](../EXAMPLES.md#regress-review-fixes).
+
+### The macOS menu bar ignores item setters
+
+A `SysMenuBar` item changed through its `MenuItem` (activate, label, flags) keeps its old state in the
+native menu: FLTK refreshes it only from the menu's own `add`/`insert`/`remove`. Rebuild the item
+instead. **Documented.** [Findings 5.6](../FINDINGS.md#56-the-macos-system-menu-bar-needs-update-after-item-setters-fltk-behaviour-med).
+
 ### Popup of an empty menu
 
 Returns nothing and doesn't crash. **Checked.**
@@ -445,6 +513,16 @@ cfltk allocates a new style table on every call and never frees the old one.
 and entries, but each call with new entries still leaks one table. Set the styles once per display.
 **Partly fixed, documented.**
 [Findings 6.1](../FINDINGS.md#61-set_highlight_data-leaks-a-style-table-per-call-cfltk-bug).
+
+### Modify callbacks fire on selection too
+
+Selecting text calls the buffer's modify callbacks with nothing inserted or deleted. Test
+`inserted != 0 || deleted != 0` to react to edits only. **Documented.** [Findings 6.5](../FINDINGS.md#65-modify-callbacks-also-fire-when-the-selection-changes-fltk-behaviour-med).
+
+### Copying text within one buffer
+
+FLTK's `copy()` uses `memcpy` on overlapping memory when the source is the buffer itself.
+`TextBuffer.copyFrom` copies through a temporary buffer then. **Fixed in code.** [Findings 6.6](../FINDINGS.md#66-fl_text_buffercopy-uses-memcpy-on-overlapping-memory-fltk-bug-fixed-on-master-only).
 
 ### Style buffers need one byte per text byte
 
@@ -475,6 +553,14 @@ Test: [`regress/browser_line_range`](../EXAMPLES.md#regress-browser-line-range).
 Per-line data is kept on the Scala side and freed when lines are removed, cleared or loaded.
 **Fixed in code.** [Findings 7.2](../FINDINGS.md#72-browser-per-line-data-must-be-freed-on-removeclearload).
 Test: [`regress/browser_data`](../EXAMPLES.md#regress-browser-data).
+
+### Don't change a browser's lines from its own callback
+
+When the keyboard moves the selection, FLTK calls back and then scrolls to the selected line, so a
+line freed by the callback would be used after free. `remove`, `clear`, `load` and `setText` throw
+`IllegalStateException` from the browser's own callback; `add` is allowed. Do the rest after the
+callback: `App.execute(() => ...)`. **Guarded.** Test:
+[`regress/review_fixes`](../EXAMPLES.md#regress-review-fixes).
 
 ### Tree items die with their tree position
 

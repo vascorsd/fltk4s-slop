@@ -302,7 +302,7 @@ object TicTacToe:
       }
 
     newGame.setCallback { _ =>
-      // Dialog.choice waits for an answer (the window stays responsive) and
+      // Dialog.choice waits for an answer (the window keeps redrawing) and
       // returns the number of the button pressed.
       val sure = !inProgress ||
         Dialog.choice("This game isn't finished. Start a new one?", "Keep playing", "New game") == 1
@@ -406,7 +406,9 @@ object TicTacToe:
       // One line per board in the history; lines are numbered from 1.
       while moves.size > game.history.size do moves.remove(moves.size)
       for m <- game.history.indices do
-        if m < moves.size then moves.setText(m + 1, describe(m)) else moves.add(describe(m))
+        val text = describe(m)
+        if m >= moves.size then moves.add(text)
+        else if !moves.text(m + 1).contains(text) then moves.setText(m + 1, text)
       moves.select(game.move + 1)
 
     for (square, i) <- squares.zipWithIndex do
@@ -426,7 +428,12 @@ object TicTacToe:
 ![Step 6](../screenshots/learn_tictactoe_step6.png)
 
 - `HoldBrowser` is a list where one line stays selected. Its lines are numbered from 1; `value` is the
-  selected line, or 0 when none is.
+  selected line, or 0 when none is. Its callback runs when the mouse button is released (FLTK's default for
+  lists), and on each Up or Down key.
+- The callback must not remove lines or rewrite them: FLTK still uses the selected line after the
+  callback returns, and the library throws `IllegalStateException` if you try. `render()` only
+  rewrites a line whose text changed, and going back in the list never changes any, so calling it
+  from the list's callback is fine.
 - `render()` makes the list as long as the history, removing or adding lines at the end, rewrites
   the text of the others (going back and playing a different move changes them), and selects the line
   of the board on screen. It doesn't clear and refill the list, which would lose the scroll position.
@@ -509,7 +516,9 @@ object TicTacToe:
       val lines = shown
       while moves.size > lines.size do moves.remove(moves.size)
       for (m, n) <- lines.zipWithIndex do
-        if n < moves.size then moves.setText(n + 1, describe(m)) else moves.add(describe(m))
+        val text = describe(m)
+        if n >= moves.size then moves.add(text)
+        else if !moves.text(n + 1).contains(text) then moves.setText(n + 1, text)
       moves.select(lines.indexOf(game.move) + 1)
 
     def stopThinking(): Unit = { pending.foreach(_.cancel()); pending = None }

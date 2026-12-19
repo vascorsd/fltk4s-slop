@@ -20,7 +20,7 @@ private def timeoutCb(t: fltk.Timeout): Unit =
 
 def run(): Unit =
   val win = Window(400, 300, "")
-  btn = Button(2, 2, 60, 30, "Test")
+  val btn = Button(2, 2, 60, 30, "Test")
   btn.setCallback(_ => App.addTimeout(period)(timeoutCb))
   win.end()
   win.show()

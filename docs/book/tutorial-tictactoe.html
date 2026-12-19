@@ -333,7 +333,7 @@ how GUIs end up showing stale information.</li>
       }
 
     newGame.setCallback { _ =&gt;
-      <span class="c">// Dialog.choice waits for an answer (the window stays responsive) and</span>
+      <span class="c">// Dialog.choice waits for an answer (the window keeps redrawing) and</span>
       <span class="c">// returns the number of the button pressed.</span>
       <span class="k">val</span> sure = !inProgress ||
         Dialog.choice(<span class="s">&quot;This game isn&#x27;t finished. Start a new one?&quot;</span>, <span class="s">&quot;Keep playing&quot;</span>, <span class="s">&quot;New game&quot;</span>) == 1
@@ -426,7 +426,9 @@ number of the board on screen:</p>
       <span class="c">// One line per board in the history; lines are numbered from 1.</span>
       <span class="k">while</span> moves.size &gt; game.history.size <span class="k">do</span> moves.remove(moves.size)
       <span class="k">for</span> m &lt;- game.history.indices <span class="k">do</span>
-        <span class="k">if</span> m &lt; moves.size <span class="k">then</span> moves.setText(m + 1, describe(m)) <span class="k">else</span> moves.add(describe(m))
+        <span class="k">val</span> text = describe(m)
+        <span class="k">if</span> m &gt;= moves.size <span class="k">then</span> moves.add(text)
+        <span class="k">else</span> <span class="k">if</span> !moves.text(m + 1).contains(text) <span class="k">then</span> moves.setText(m + 1, text)
       moves.select(game.move + 1)
 
     <span class="k">for</span> (square, i) &lt;- squares.zipWithIndex <span class="k">do</span>
@@ -444,7 +446,12 @@ number of the board on screen:</p>
 <p><img src="../screenshots/learn_tictactoe_step6.png" alt="Step 6"></p>
 <ul>
 <li><code>HoldBrowser</code> is a list where one line stays selected. Its lines are numbered from 1; <code>value</code> is the
-selected line, or 0 when none is.</li>
+selected line, or 0 when none is. Its callback runs when the mouse button is released (FLTK&#x27;s default for
+lists), and on each Up or Down key.</li>
+<li>The callback must not remove lines or rewrite them: FLTK still uses the selected line after the
+callback returns, and the library throws <code>IllegalStateException</code> if you try. <code>render()</code> only
+rewrites a line whose text changed, and going back in the list never changes any, so calling it
+from the list&#x27;s callback is fine.</li>
 <li><code>render()</code> makes the list as long as the history, removing or adding lines at the end, rewrites
 the text of the others (going back and playing a different move changes them), and selects the line
 of the board on screen. It doesn&#x27;t clear and refill the list, which would lose the scroll position.</li>
@@ -523,7 +530,9 @@ function too, so it can be tested without a window.</p>
       <span class="k">val</span> lines = shown
       <span class="k">while</span> moves.size &gt; lines.size <span class="k">do</span> moves.remove(moves.size)
       <span class="k">for</span> (m, n) &lt;- lines.zipWithIndex <span class="k">do</span>
-        <span class="k">if</span> n &lt; moves.size <span class="k">then</span> moves.setText(n + 1, describe(m)) <span class="k">else</span> moves.add(describe(m))
+        <span class="k">val</span> text = describe(m)
+        <span class="k">if</span> n &gt;= moves.size <span class="k">then</span> moves.add(text)
+        <span class="k">else</span> <span class="k">if</span> !moves.text(n + 1).contains(text) <span class="k">then</span> moves.setText(n + 1, text)
       moves.select(lines.indexOf(game.move) + 1)
 
     <span class="k">def</span> stopThinking(): Unit = { pending.foreach(_.cancel()); pending = None }

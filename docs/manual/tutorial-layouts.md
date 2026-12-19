@@ -46,8 +46,8 @@ share the free space equally. fltk-rs's `hello_flex`
 val wind = Window().withSize(400, 300)
 val col = Flex.defaultFill().column()
 col.setMargins(120, 80, 120, 80)
-frame = Frame()
-but = Button().withLabel("Click me!")
+val frame = Frame()
+val but = Button().withLabel("Click me!")
 col.fixed(but, 40)
 col.end()
 wind.end()
@@ -75,7 +75,7 @@ nested Flexes, with empty `Frame()`s as flexible spacers
 ```scala
 val urow = fltk.Flex().row()
 Frame().withLabel("Username:").withAlign(Align.Inside | Align.Right)
-username = Input()
+val username = Input()
 urow.fixed(username, 180)
 urow.end()
 ```
@@ -96,7 +96,7 @@ val win = Window(320, 180, "")
 grid = fltk.Grid(0, 0, win.w, win.h)
 grid.setLayout(3, 3, 10, 10)
 grid.color = Color.White
-buttons = Seq("New", "Options", "About", "Help", "Quit").map(l => Button(0, 0, 0, 0, l))
+val buttons = Seq("New", "Options", "About", "Help", "Quit").map(l => Button(0, 0, 0, 0, l))
 val cells = Seq((0, 0), (0, 2), (1, 1), (2, 0), (2, 2))
 buttons.zip(cells).foreach { case (b, (r, c)) => grid.setWidget(b, r, c, GridAlign.Fill) }
 grid.showGrid(false)
@@ -128,7 +128,7 @@ uses only their height, or their width, and fills the other direction. It is oft
 
 ```scala
 val w = DoubleWindow(360, 370, "")
-scrolled = Scroll(10, 10, 340, 285)
+val scrolled = Scroll(10, 10, 340, 285)
 pack = fltk.Pack(10, 10, 340, 285)
 pack.box = BoxType.DownFrame
 for i <- 1 to 24 do Button(25 + i * 10, 25 + i * 10, 25, 25, s"b$i")

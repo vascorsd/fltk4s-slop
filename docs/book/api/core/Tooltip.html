@@ -208,7 +208,9 @@ widget&#x27;s own tooltip text is <code>Widget.tooltip</code>.</p>
 </ul>
 <h3 id="setCurrent"><a class="anchor" href="#setCurrent"><code>setCurrent</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> setCurrent(w: Option[Widget]): Unit</code></pre>
-<p>Shows <code>w</code>&#x27;s tooltip now, as if the mouse entered it (None hides it).</p>
+<p>Makes <code>w</code> the tooltip&#x27;s current widget without showing its tooltip,
+as if the mouse had entered it (stops a tooltip popping up again after
+a modal window closes). None hides the tooltip. FLTK&#x27;s <code>Fl_Tooltip::current</code>.</p>
 <ul>
 <li><a href="../sys/misc.html#Fl_Tooltip_current"><code>Fl_Tooltip_current</code></a> → C++ <code>Fl_Tooltip::current</code> — cfltk: <code>Fl_Tooltip::current(w)</code></li>
 </ul>

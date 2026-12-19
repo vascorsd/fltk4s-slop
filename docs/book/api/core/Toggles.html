@@ -79,8 +79,8 @@
 <p><strong>trait</strong> <code>fltk.Toggles</code> · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/Valuators.scala"><code>Valuators.scala</code></a></p>
 <pre><code class="language-scala"><span class="k">trait</span> Toggles <span class="k">extends</span> ButtonExt</code></pre>
 <p>Rust&#x27;s <code>toggle(on)</code> / <code>is_toggled</code> for two-state buttons (FLTK&#x27;s <code>value</code>).
-Note: on a radio button, <code>toggle(true)</code> doesn&#x27;t turn its siblings off; a
-click (or <code>doCallback</code> after <code>setonly</code>) does.</p>
+Note: on a radio button, <code>toggle(true)</code> doesn&#x27;t turn its siblings off;
+only a user&#x27;s click does (cfltk doesn&#x27;t bind <code>Fl_Button::setonly</code>).</p>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="toggle"><a class="anchor" href="#toggle"><code>toggle</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> toggle(on: Boolean): Unit</code></pre>

@@ -118,7 +118,7 @@ deleted (with its children) on release.</p>
 <h3 id="quitRequested"><a class="anchor" href="#quitRequested"><code>quitRequested</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> quitRequested: IO[Unit]</code></pre>
 <p>Completes when FLTK&#x27;s loop was told to quit (<code>App.quit()</code>, from any
-code). <a href="FltkApp.html"><code>FltkApp</code></a> then cancels the program, so its resources are
+code, or the macOS Quit menu). <a href="FltkApp.html"><code>FltkApp</code></a> then cancels the program, so its resources are
 released while the loop still runs.</p>
 <h3 id="message"><a class="anchor" href="#message"><code>message</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> message(text: String): IO[Unit]</code></pre>

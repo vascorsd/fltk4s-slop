@@ -98,7 +98,7 @@ function is the same for every widget. When FLTK calls it, it receives the widge
 the handle up in the registry and runs `f`.
 
 This shape avoids the most common bug in bindings: handing C a pointer to a closure, which the
-garbage collector then frees or moves while C still has it. The registry is ordinary Scala data, and
+garbage collector may then free while C still has it. The registry is ordinary Scala data, and
 C only ever sees addresses of C++ objects and of a few static functions.
 
 Two more things happen around your closure (`Callbacks.guard`):
@@ -132,8 +132,10 @@ for you. They are `AutoCloseable`, and their handles throw once closed.
 
 Whether a string is safe to free after a call depends on what the C function does with it, and the
 signature doesn't say. The library checked each function in FLTK's and cfltk's sources and picked
-one of these strategies. [Strings and C memory](concepts-strings-memory.md) lists the functions in
-each group.
+one of these strategies: copied by C (a `Zone` string, freed when the call returns), kept by C (memory
+the library allocates and frees with the widget, or keeps for the life of the process), or kept and
+freed by FLTK (a `malloc`'d copy, as for menu labels). [Strings and C memory](concepts-strings-memory.md)
+lists the functions in each group.
 
 ## Threads
 
@@ -166,7 +168,7 @@ Two details matter for any garbage-collected runtime:
 
 - [Ownership and deletion](concepts-ownership.md), [Strings and C memory](concepts-strings-memory.md)
   and [Threads and the event loop](concepts-threading.md) go into the topics above.
-- [Findings](../FINDINGS.md) lists every bug and quirk found in FLTK, cfltk and this library, each
-  with a test.
+- [Findings](../FINDINGS.md) lists every bug and quirk found in FLTK, cfltk and this library, most
+  with a test, the rest with a source reference.
 - To draw or change these diagrams, edit `tools/gen-diagrams.py` and run
   `python3 -I tools/gen-diagrams.py`.

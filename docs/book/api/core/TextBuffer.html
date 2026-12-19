@@ -428,7 +428,7 @@ if a live display still uses it: give that display another buffer (or
 </ul>
 <h3 id="searchBackward"><a class="anchor" href="#searchBackward"><code>searchBackward</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> searchBackward(start: Int, s: String, matchCase: Boolean = true): Option[Int]</code></pre>
-<p>Position of <code>s</code> ending at or before <code>start</code>.</p>
+<p>Start of the last match of <code>s</code> that begins at or before <code>start</code>.</p>
 <ul>
 <li><a href="../sys/text.html#Fl_Text_Buffer_search_backward"><code>Fl_Text_Buffer_search_backward</code></a> → C++ <code>Fl_Text_Buffer::search_backward</code> — cfltk: <code>int ret = self-&gt;search_backward( start_pos, search_string, found_pos, match_case )</code></li>
 </ul>
@@ -445,7 +445,9 @@ if a live display still uses it: give that display another buffer (or
 <h3 id="addModifyCallback"><a class="anchor" href="#addModifyCallback"><code>addModifyCallback</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> addModifyCallback(f: (Int, Int, Int, Int, String) =&gt; Unit): TextBuffer.Registration</code></pre>
 <p>Runs <code>f(pos, inserted, deleted, restyled, deletedText)</code> after every
-change. <code>deletedText</code> is &quot;&quot; when FLTK doesn&#x27;t provide it. Returns a
+change. <code>deletedText</code> is &quot;&quot; when FLTK doesn&#x27;t provide it. Also runs when
+the selection changes (inserted = deleted = 0, FINDINGS 6.5): test
+<code>inserted != 0 || deleted != 0</code> to react to edits only. Returns a
 handle to remove it.</p>
 <ul>
 <li><a href="../sys/text.html#Fl_Text_Buffer_add_modify_callback"><code>Fl_Text_Buffer_add_modify_callback</code></a> → C++ <code>Fl_Text_Buffer::add_modify_callback</code> — cfltk: <code>self-&gt;add_modify_callback(bufModifiedCB, cbArg)</code></li>

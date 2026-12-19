@@ -40,7 +40,8 @@ sbt 2 separates commands with `;`. The build has these projects ([build.sbt](../
 | `effect` | `modules/fltk-effect` | cats-effect + fs2 layer (package `fltk.effect`) |
 | `plain` | `examples/plain` | a small callbacks-and-mutable-state app |
 | `demo` | `examples/demo` | the same kind of app, Elm-style with streams |
-| `upstream` | `examples/upstream` | 146 ported examples and 43 regression tests, one binary |
+| `learn` | `examples/learn` | recipes, tutorial steps and first programs, each a standalone program (`examples/learn/run.sh recipes.Calculator`) |
+| `upstream` | `examples/upstream` | 146 ported examples, 51 regression tests and the checks of the `learn` programs, one binary |
 | `fp` | `examples/fp` | fp-style versions of the ports, plus fltk-effect regression tests |
 | `stress` | `examples/stress` | threading/GC torture test |
 | `soak` | `examples/soak` | 5-minute leak and stability test |
@@ -74,8 +75,9 @@ The [Examples catalog](../EXAMPLES.md) lists each one with its origin, license a
 
 Start a project the way `plain` is set up in [build.sbt](../../build.sbt): enable `ScalaNativePlugin`,
 depend on `core` (or on `effect` for the fp layer), and reuse the `native` settings. Those settings link
-the FLTK libraries and turn on multithreading. A program needs only a `main` that builds widgets and
-calls `App.run()`:
+the FLTK libraries and turn on multithreading. The `learn` project is the smallest such setup, and its
+programs (`examples/learn/src/main/scala`) are complete templates to copy. A program needs only a
+`main` that builds widgets and calls `App.run()`:
 
 ```scala
 import fltk.*

@@ -88,14 +88,14 @@ except where documented as thread-safe.</p>
 <pre><code class="language-scala"><span class="k">def</span> awakeCallback(f: =&gt; Unit): Unit</code></pre>
 <p>Thread-safe. Runs <code>f</code> on the GUI thread soon (Rust&#x27;s <code>awake_callback</code>).
 Same as <a href="App.html#execute"><code>App.execute</code></a>: our own queue, so bursts of any size are fine
-(FLTK&#x27;s <code>Fl::awake(cb, data)</code> ring drops entries past 1024).</p>
+(FLTK&#x27;s <code>Fl::awake(cb, data)</code> ring drops entries past 1023).</p>
 <h3 id="sleep"><a class="anchor" href="#sleep"><code>sleep</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> sleep(seconds: Double): Unit</code></pre>
 <p>Thread-safe. Blocks the calling thread for <code>seconds</code> (Rust&#x27;s <code>app::sleep</code>).</p>
 <h3 id="ready"><a class="anchor" href="#ready"><code>ready</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> ready(): Boolean</code></pre>
-<p>Processes pending events without waiting or calling callbacks that
-could change things (FLTK&#x27;s <code>Fl::ready</code>): true if events are pending.</p>
+<p>True if events are pending, i.e. <a href="App.html#check"><code>App.check</code></a> would do something.
+Handles nothing itself (FLTK&#x27;s <code>Fl::ready</code>).</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_ready"><code>Fl_ready</code></a> → C++ <code>Fl::ready</code> — cfltk: <code>return Fl::ready()</code></li>
 </ul>
@@ -114,6 +114,10 @@ preferences, so they may differ between machines.</p>
 </ul>
 <h3 id="shouldProgramQuit"><a class="anchor" href="#shouldProgramQuit"><code>shouldProgramQuit</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> shouldProgramQuit: Boolean</code></pre>
+<p>Whether the OS asked the program to quit (macOS Cmd-Q, once every window
+accepted closing). The flag stays set, and <code>run</code>, <code>runUntilQuit</code> and
+<code>waitEvent</code> return at once while it is: clear it with
+<code>programShouldQuit(false)</code> to keep going.</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_should_program_quit"><code>Fl_should_program_quit</code></a> → C++ <code>Fl::program_should_quit</code> — cfltk: <code>return Fl::program_should_quit()</code></li>
 </ul>
@@ -140,8 +144,9 @@ sleeps: remove it when done (<code>h.remove()</code>, also from inside <code>f</
 <h3 id="addHandler"><a class="anchor" href="#addHandler"><code>addHandler</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> addHandler(f: Event =&gt; Boolean): Unit</code></pre>
 <p>Sees events no widget used (and shortcuts, custom events sent to no
-window). Return true if you used it. FLTK can&#x27;t remove handlers: this
-one stays until <a href="AppExtras.html#removeHandler"><code>removeHandler</code></a>.</p>
+window). Return true if you used it. cfltk has no <code>Fl_remove_handler</code>,
+so one C handler stays installed for good; <a href="AppExtras.html#removeHandler"><code>removeHandler</code></a> removes
+yours from it.</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_add_handler"><code>Fl_add_handler</code></a> → C++ <code>Fl::add_handler</code> — cfltk: <code>Fl::add_handler(ev_handler)</code></li>
 </ul>
@@ -395,11 +400,15 @@ the text in <code>eventText</code> (inputs insert it themselves). May be async.<
 </ul>
 <h3 id="setFont"><a class="anchor" href="#setFont"><code>setFont</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> setFont(f: Font): Unit</code></pre>
-<p>Makes <code>f</code> the default font (of labels and texts that use font 0), the
-way Rust&#x27;s <code>app::set_font</code> does: font 0 takes <code>f</code>&#x27;s face, <code>f</code>&#x27;s slot
-takes the old one.</p>
+<p>Makes <code>f</code> the default font: font 0 (<code>Font.Helvetica</code>, which labels and
+texts use unless told otherwise) gets <code>f</code>&#x27;s face. Anything that asks for
+<code>Font.Helvetica</code> by name gets it too; <code>setFont(Font.Helvetica)</code> puts the
+original back. No other font changes.</p>
+<p>(Rust&#x27;s <code>app::set_font</code>, which this used to copy, also overwrote font 15
+and gave <code>f</code>&#x27;s slot a wrong face from the second call on: FINDINGS §11.)</p>
 <ul>
-<li><a href="../sys/fl.html#Fl_set_font"><code>Fl_set_font</code></a> → C++ <code>Fl::set_font</code> — cfltk: <code>Fl::set_font(o, n)</code></li>
+<li><a href="../sys/fl.html#Fl_get_font"><code>Fl_get_font</code></a> → C++ <code>Fl::get_font</code> — cfltk: <code>return Fl::get_font(idx)</code></li>
+<li><a href="../sys/fl.html#Fl_set_font2"><code>Fl_set_font2</code></a> → C++ <code>Fl::set_font</code> — cfltk: <code>Fl::set_font(o, n)</code></li>
 </ul>
 <h3 id="fontSize"><a class="anchor" href="#fontSize"><code>fontSize</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> fontSize: Int</code></pre>

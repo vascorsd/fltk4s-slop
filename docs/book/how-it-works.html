@@ -420,7 +420,7 @@ of one C function, <code>Callbacks.onCallback</code>, with a null user-data poin
 function is the same for every widget. When FLTK calls it, it receives the widget&#x27;s address, looks
 the handle up in the registry and runs <code>f</code>.</p>
 <p>This shape avoids the most common bug in bindings: handing C a pointer to a closure, which the
-garbage collector then frees or moves while C still has it. The registry is ordinary Scala data, and
+garbage collector may then free while C still has it. The registry is ordinary Scala data, and
 C only ever sees addresses of C++ objects and of a few static functions.</p>
 <p>Two more things happen around your closure (<code>Callbacks.guard</code>):</p>
 <ul>
@@ -570,8 +570,10 @@ svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
 </svg></span></p>
 <p>Whether a string is safe to free after a call depends on what the C function does with it, and the
 signature doesn&#x27;t say. The library checked each function in FLTK&#x27;s and cfltk&#x27;s sources and picked
-one of these strategies. <a href="concepts-strings-memory.html">Strings and C memory</a> lists the functions in
-each group.</p>
+one of these strategies: copied by C (a <code>Zone</code> string, freed when the call returns), kept by C (memory
+the library allocates and frees with the widget, or keeps for the life of the process), or kept and
+freed by FLTK (a <code>malloc</code>&#x27;d copy, as for menu labels). <a href="concepts-strings-memory.html">Strings and C memory</a>
+lists the functions in each group.</p>
 <h2 id="threads"><a class="anchor" href="#threads">Threads</a></h2>
 <p><span class="diagram"><svg xmlns="http://www.w3.org/2000/svg" class="dg" viewBox="0 0 900 540" width="900" height="540" role="img" aria-labelledby="t-threads">
 <title id="t-threads">How the cats-effect pool and the GUI thread talk</title>
@@ -660,8 +662,8 @@ support. Taking it again on the GUI thread without releasing it starves every ot
 <ul>
 <li><a href="concepts-ownership.html">Ownership and deletion</a>, <a href="concepts-strings-memory.html">Strings and C memory</a>
 and <a href="concepts-threading.html">Threads and the event loop</a> go into the topics above.</li>
-<li><a href="findings.html">Findings</a> lists every bug and quirk found in FLTK, cfltk and this library, each
-with a test.</li>
+<li><a href="findings.html">Findings</a> lists every bug and quirk found in FLTK, cfltk and this library, most
+with a test, the rest with a source reference.</li>
 <li>To draw or change these diagrams, edit <code>tools/gen-diagrams.py</code> and run
 <code>python3 -I tools/gen-diagrams.py</code>.</li>
 </ul>

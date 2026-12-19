@@ -200,7 +200,7 @@ none (<a href="findings.html#86-fl_flex-defaults-differ-between-fltk-and-fltk-rs
 <p>FLTK&#x27;s enums are C++ <code>enum</code>s and <code>#define</code>s (<code>FL_RED</code>, <code>FL_PUSH</code>, <code>FL_ALIGN_LEFT</code>). cfltk renames them
 in <code>cfl_enums.h</code> as <code>Fl_Color_Red</code>, and fltk-rs as <code>Color::Red</code>. In <code>fltk-core</code> each one is an opaque
 <code>Int</code> with named constants: <a href="api/enums.html#Color.Red"><code>Color.Red</code></a>, <code>Event.Push</code>, <code>Align.Left | Align.Inside</code>,
-<code>Shortcut.Ctrl | &#x27;s&#x27;</code>. Any value FLTK returns is accepted, named or not, and <code>.name</code> shows the constant&#x27;s
+<code>Shortcut.Command | &#x27;s&#x27;</code> (Cmd-S on a Mac, Ctrl-S elsewhere). Any value FLTK returns is accepted, named or not, and <code>.name</code> shows the constant&#x27;s
 name or <code>Event(28)</code> for an unnamed one. The values were checked against FLTK 1.4&#x27;s own
 <code>Enumerations.H</code>, which fixed cfltk&#x27;s out-of-date box types
 (<a href="versions.html">Versions</a>).</p>

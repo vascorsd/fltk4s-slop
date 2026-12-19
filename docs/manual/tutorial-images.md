@@ -26,7 +26,7 @@ so you can close yours right after. fltk-rs's `image` example
 ```scala
 App.setScheme(Scheme.Gleam)
 val wind = Window().withSize(400, 300)
-frame = Frame().sizeOfParent()
+val frame = Frame().sizeOfParent()
 
 val image = SharedImage.load(harness.Assets("calc.jpg"))
 frame.image = Some(image) // a copy: the frame owns it

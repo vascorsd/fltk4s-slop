@@ -113,6 +113,7 @@ explains why that matters.</p>
   window.Fl_Window_show(w)
   button.Fl_Button_set_callback(b, cb, null)
   fl.Fl_run()</code></pre>
+<p><code>b</code> and <code>cb</code> (the callback, a <code>CFuncPtr2</code>) are fields of the example object; see the source.</p>
 <p>Nothing is checked at this level: threads, lifetimes and string ownership are your responsibility.
 The seven examples in <a href="../../examples/upstream/src/main/scala/cfltk">examples/upstream/src/main/scala/cfltk</a>
 and the <a href="../../examples/upstream/src/main/scala/upstreambugs">upstreambugs</a> tests use it directly.</p>
@@ -149,7 +150,7 @@ method forwards to that type&#x27;s own C symbol:</p>
   <span class="k">private</span>[fltk] <span class="k">def</span> buttonOps = fltk.ops.Fl_Button
 <span class="k">object</span> Button <span class="k">extends</span> WidgetCompanion[Button](fltk.ops.Fl_Button, <span class="k">new</span> Button(_, true))</code></pre>
 <p>So <code>Widget</code>&#x27;s methods are written once against <code>WidgetOps</code>, and a <code>Button</code> calls <code>Fl_Button_*</code>
-functions while a <code>Window</code> calls <code>Fl_Window_*</code>. cfltk declares each function separately for each
+functions while a <code>Window</code> (an alias of <code>DoubleWindow</code>) calls <code>Fl_Double_Window_*</code>. cfltk declares each function separately for each
 type, so every call goes to the type&#x27;s own symbol. Methods specific to one type live in hand-written
 <code>&lt;Class&gt;Methods</code> traits, which the generator mixes in automatically. One example is
 <a href="api/core/CheckButton.html"><code>CheckButtonMethods</code></a>, which calls <code>Fl_Check_Button_is_checked</code> directly.</p>

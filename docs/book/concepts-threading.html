@@ -82,19 +82,21 @@ together and what that means for your code.</p>
 <p>The first thread that uses FLTK becomes the <strong>GUI thread</strong>. That happens when you create the first
 widget or call <a href="api/core/App.html#init"><code>App.init</code></a> or <a href="api/core/App.html#run"><code>App.run</code></a>. On macOS it must be the
 process&#x27;s main thread, which it is when you start from a plain <code>@main</code>.</p>
-<p>Every <code>fltk-core</code> call checks that it runs on the GUI thread and throws <code>NotOnGuiThreadException</code>
-otherwise. <a href="api/core/App.html#isGuiThread"><code>App.isGuiThread</code></a> tells you where you are. The check is cheap, and
+<p>Every call on a widget, image, text buffer or <code>App</code> checks that it runs on the GUI thread and throws
+<code>NotOnGuiThreadException</code> otherwise. Most <code>Draw</code> functions don&#x27;t check: they are only valid while FLTK
+draws, which is on the GUI thread anyway. <a href="api/core/App.html#isGuiThread"><code>App.isGuiThread</code></a> tells you where you are. The check is cheap, and
 it turns a crash, or a race that shows up once a week, into an exception at the line that caused it.</p>
-<p><code>App.init</code> does four things once: it initialises FLTK, registers the image formats, takes FLTK&#x27;s lock
-(which turns on FLTK&#x27;s thread support), and opens the display
+<p><code>App.init</code> does five things once: it initialises FLTK, registers the image formats, takes FLTK&#x27;s lock
+(which turns on FLTK&#x27;s thread support), opens the display, and installs a check callback that runs
+queued tasks inside nested event loops (dialogs, popup menus)
 (<a href="../../modules/fltk-core/src/main/scala/fltk/App.scala">App.scala</a>).</p>
 <h2 id="the-event-loop"><a class="anchor" href="#the-event-loop">The event loop</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Call</th><th>What it does</th></tr></thead>
 <tbody>
-<tr><td><a href="api/core/App.html#run"><code>App.run()</code></a></td><td>Runs the loop until the last window is closed or <code>App.quit()</code> is called.</td></tr>
+<tr><td><a href="api/core/App.html#run"><code>App.run()</code></a></td><td>Runs the loop until the last window is closed, <code>App.quit()</code> is called, or macOS Quit (Cmd-Q).</td></tr>
 <tr><td><a href="api/core/App.html#runUntilQuit"><code>App.runUntilQuit()</code></a></td><td>Runs until <code>App.quit()</code> or macOS Quit (Cmd-Q), even with no window shown.</td></tr>
-<tr><td><a href="api/core/App.html#waitEvent"><code>App.waitEvent()</code></a></td><td>One step, for hand-written loops (fltk-rs&#x27;s <code>app::wait()</code>). False once no window is shown or after <code>quit()</code>.</td></tr>
+<tr><td><a href="api/core/App.html#waitEvent"><code>App.waitEvent()</code></a></td><td>One step, for hand-written loops (fltk-rs&#x27;s <code>app::wait()</code>). False once no window is shown, after <code>quit()</code> or after macOS Quit.</td></tr>
 <tr><td><a href="api/core/App.html#check"><code>App.check()</code></a></td><td>Handles pending events without waiting.</td></tr>
 <tr><td><a href="api/core/App.html#waitFor"><code>App.waitFor(seconds)</code></a></td><td>Waits up to <code>seconds</code> for an event.</td></tr>
 <tr><td><a href="api/core/App.html#quit"><code>App.quit()</code></a></td><td>Thread-safe. Makes <code>run</code> / <code>runUntilQuit</code> return.</td></tr>
@@ -206,6 +208,9 @@ don&#x27;t need FLTK&#x27;s lock.</p>
 <p><a href="api/core/App.html#quit"><code>App.quit()</code></a> can be called from any thread. It sets a flag and wakes the loop, and
 <code>run()</code> returns on the GUI thread. Hiding windows from a worker would be a race, and on macOS it is
 illegal (<a href="examples.html#regress-quit-from-thread"><code>regress/quit_from_thread</code></a>).</p>
+<p>macOS Quit (Cmd-Q) closes the windows and sets FLTK&#x27;s <code>program_should_quit</code> flag, and the loops stop
+on it (<a href="examples.html#regress-program-should-quit"><code>regress/program_should_quit</code></a>). The flag stays set,
+as in FLTK, so a later <code>run()</code> returns at once unless you clear it with <code>App.programShouldQuit(false)</code>.</p>
 <p>On macOS, a timer that hides the last window used to leave <code>run()</code> asleep forever, because a window
 going away is not an event. <code>hide()</code> and <code>delete()</code> now wake the loop when no window is left
 (<a href="findings.html#110-on-macos-hiding-the-last-window-from-a-timer-leaves-flwait-asleep-fltk-behaviour-macos">Findings 1.10</a>).</p>

@@ -100,9 +100,9 @@ w.xclass = <span class="s">&quot;ted&quot;</span>
 locally {
   <span class="k">val</span> col = Flex(0, 0, Width, Height).withType(FlexType.Column.code)
   col.pad = 0
-  menu = SysMenuBar()
+  <span class="k">val</span> menu = SysMenuBar()
   initMenu(menu)
-  ed = TextEditor()
+  <span class="k">val</span> ed = TextEditor()
   ed.setBuffer(buf)
   ed.linenumberWidth = 40
   ed.textFont = Font.Courier
@@ -182,10 +182,10 @@ the first entry of a style table, <code>&#x27;B&#x27;</code> the second, and so 
 )
 
 <span class="k">val</span> win = Window(640, 480, <span class="s">&quot;Simple Text Display With Colors&quot;</span>)
-disp = TextDisplay(20, 20, 640 - 40, 480 - 40)
+<span class="k">val</span> disp = TextDisplay(20, 20, 640 - 40, 480 - 40)
 
-tbuff = TextBuffer() <span class="c">// text buffer</span>
-sbuff = TextBuffer() <span class="c">// style buffer</span>
+<span class="k">val</span> tbuff = TextBuffer() <span class="c">// text buffer</span>
+<span class="k">val</span> sbuff = TextBuffer() <span class="c">// style buffer</span>
 disp.setBuffer(tbuff)
 disp.setHighlightData(sbuff, stable)
 

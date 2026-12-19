@@ -148,7 +148,7 @@ tell the two apart.</li>
 It returns <code>Some((r, g, b))</code>, or <code>None</code> if cancelled. <a href="api/core/Dialog.html#showColormap"><code>Dialog.showColormap(old)</code></a>
 shows the 256-colour palette. From FLTK&#x27;s <code>test/color_chooser.cxx</code>
 (<a href="../../examples/upstream/src/main/scala/fltktest/ColorChooser.scala">fltktest/ColorChooser.scala</a>):</p>
-<pre><code class="language-scala">c = Dialog.showColormap(c)
+<pre><code class="language-scala">c = Dialog.showColormap(c) <span class="c">// c: a var holding the current colour</span>
 <span class="c">// ...</span>
 Dialog.colorChooser(<span class="s">&quot;New color:&quot;</span>, ColorMode.Hsv, c.toRgb) <span class="k">match</span></code></pre>
 <h2 id="choosing-files"><a class="anchor" href="#choosing-files">Choosing files</a></h2>

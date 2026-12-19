@@ -80,8 +80,11 @@
 <pre><code class="language-scala"><span class="k">object</span> Draw</code></pre>
 <p>FLTK&#x27;s drawing functions (<code>fl_draw.H</code>, Rust&#x27;s <code>fltk::draw</code>).</p>
 <p>Only valid while FLTK is drawing: inside a <code>draw</code> hook (<code>widget.draw(w =&gt;
-...)</code>), or between <code>begin</code>/<code>end</code> of an offscreen or image surface. Outside
-of those there&#x27;s no graphics context and FLTK may crash. Coordinates are
+...)</code>), between <code>begin</code>/<code>end</code> of an offscreen or image surface, or after
+<code>window.makeCurrent()</code>. Outside of those there&#x27;s no graphics context and
+FLTK may crash. Exception: the text-measuring functions (<code>width</code>,
+<code>measure</code>, <code>height</code>, <code>descent</code>, ...) work at any time on the GUI thread
+(FINDINGS 4.5). Coordinates are
 window-relative (a widget&#x27;s own area is <code>w.x, w.y, w.w, w.h</code>).</p>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="drawColor_-eq"><a class="anchor" href="#drawColor_-eq"><code>drawColor_=</code></a></h3>

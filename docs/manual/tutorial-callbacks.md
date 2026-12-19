@@ -36,7 +36,8 @@ Some things to know:
   Since everything runs on one thread, a plain `var` shared by callbacks is safe. The
   [plain](../../examples/plain/src/main/scala/Plain.scala) example relies on that.
 - **When the callback runs** depends on [`when`](api:Widget.when), a [`CallbackTrigger`](api:CallbackTrigger).
-  By default an input calls back only when it loses focus or Enter is pressed. With
+  By default an input calls back only when it loses focus after a change; Enter calls back only with
+  `CallbackTrigger.EnterKey` (otherwise Enter goes on to a `ReturnButton`, if there is one). With
   `CallbackTrigger.Changed` it calls back on every keystroke, as above. `EnterKey`, `Release`
   and `NotChanged` are the other common values. They are FLTK's `FL_WHEN_*` constants.
 - **[`doCallback()`](api:Widget.doCallback)** runs the callback as if the user had acted. Every
@@ -79,7 +80,7 @@ while App.waitEvent() do
 - [`App.channel`](api:App.channel) returns a thread-safe `(Sender, Receiver)` pair. Senders can be
   used from any thread.
 - [`App.waitEvent()`](api:App.waitEvent) is one turn of the event loop (Rust's `app.wait()`). It
-  returns false once no window is shown. `wait` would clash with `Object.wait`, hence the name.
+  returns false once no window is shown, after `App.quit()`, or after macOS Quit (Cmd-Q). `wait` would clash with `Object.wait`, hence the name.
 - `r.recv()` returns an `Option` and doesn't block.
 
 This style keeps all the logic in one place, and it is how worker threads talk to the GUI.
@@ -127,8 +128,8 @@ as a plain `Event` value. Always end a `match` with `case _ => false`.
 
 ### Before or after the widget's own handling?
 
-By default the widget's own C++ `handle()` runs first, then your hook. FLTK ORs the two results
-together. With [`superHandleFirst(false)`](api:Widget.superHandleFirst), your hook runs first, and the
+By default the widget's own C++ `handle()` runs first, then your hook. cfltk (the C layer, not FLTK)
+ORs the two results together. With [`superHandleFirst(false)`](api:Widget.superHandleFirst), your hook runs first, and the
 widget's own handling runs only if the hook returns `false`. This is how a C++ subclass that overrides
 `handle()` behaves. FLTK's `draggable-group` example needs this, because its group must see right-button
 drags before `Fl_Group` passes them to the children

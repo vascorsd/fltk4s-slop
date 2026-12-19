@@ -10,21 +10,23 @@ The first thread that uses FLTK becomes the **GUI thread**. That happens when yo
 widget or call [`App.init`](api:App.init) or [`App.run`](api:App.run). On macOS it must be the
 process's main thread, which it is when you start from a plain `@main`.
 
-Every `fltk-core` call checks that it runs on the GUI thread and throws `NotOnGuiThreadException`
-otherwise. [`App.isGuiThread`](api:App.isGuiThread) tells you where you are. The check is cheap, and
+Every call on a widget, image, text buffer or `App` checks that it runs on the GUI thread and throws
+`NotOnGuiThreadException` otherwise. Most `Draw` functions don't check: they are only valid while FLTK
+draws, which is on the GUI thread anyway. [`App.isGuiThread`](api:App.isGuiThread) tells you where you are. The check is cheap, and
 it turns a crash, or a race that shows up once a week, into an exception at the line that caused it.
 
-`App.init` does four things once: it initialises FLTK, registers the image formats, takes FLTK's lock
-(which turns on FLTK's thread support), and opens the display
+`App.init` does five things once: it initialises FLTK, registers the image formats, takes FLTK's lock
+(which turns on FLTK's thread support), opens the display, and installs a check callback that runs
+queued tasks inside nested event loops (dialogs, popup menus)
 ([App.scala](../../modules/fltk-core/src/main/scala/fltk/App.scala)).
 
 ## The event loop
 
 | Call | What it does |
 |---|---|
-| [`App.run()`](api:App.run) | Runs the loop until the last window is closed or `App.quit()` is called. |
+| [`App.run()`](api:App.run) | Runs the loop until the last window is closed, `App.quit()` is called, or macOS Quit (Cmd-Q). |
 | [`App.runUntilQuit()`](api:App.runUntilQuit) | Runs until `App.quit()` or macOS Quit (Cmd-Q), even with no window shown. |
-| [`App.waitEvent()`](api:App.waitEvent) | One step, for hand-written loops (fltk-rs's `app::wait()`). False once no window is shown or after `quit()`. |
+| [`App.waitEvent()`](api:App.waitEvent) | One step, for hand-written loops (fltk-rs's `app::wait()`). False once no window is shown, after `quit()` or after macOS Quit. |
 | [`App.check()`](api:App.check) | Handles pending events without waiting. |
 | [`App.waitFor(seconds)`](api:App.waitFor) | Waits up to `seconds` for an event. |
 | [`App.quit()`](api:App.quit) | Thread-safe. Makes `run` / `runUntilQuit` return. |
@@ -164,6 +166,10 @@ don't need FLTK's lock.
 [`App.quit()`](api:App.quit) can be called from any thread. It sets a flag and wakes the loop, and
 `run()` returns on the GUI thread. Hiding windows from a worker would be a race, and on macOS it is
 illegal ([`regress/quit_from_thread`](../EXAMPLES.md#regress-quit-from-thread)).
+
+macOS Quit (Cmd-Q) closes the windows and sets FLTK's `program_should_quit` flag, and the loops stop
+on it ([`regress/program_should_quit`](../EXAMPLES.md#regress-program-should-quit)). The flag stays set,
+as in FLTK, so a later `run()` returns at once unless you clear it with `App.programShouldQuit(false)`.
 
 On macOS, a timer that hides the last window used to leave `run()` asleep forever, because a window
 going away is not an event. `hide()` and `delete()` now wake the loop when no window is left

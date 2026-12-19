@@ -88,7 +88,9 @@
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="soft"><a class="anchor" href="#soft"><code>soft</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> soft: Boolean</code></pre>
-<p>&quot;Soft&quot; bounds: typed values may go past min/max (dragging doesn&#x27;t).</p>
+<p>&quot;Soft&quot; bounds: dragging may go past min/max (off by default; FLTK&#x27;s
+header says otherwise, its constructor sets 0). Typed values are never
+clamped (<code>Fl_Value_Input::input_cb</code>).</p>
 <p><em>From <code>ValueInputMethods</code>.</em></p>
 <ul>
 <li><a href="../sys/valuator.html#Fl_Value_Input_soft"><code>Fl_Value_Input_soft</code></a> → C++ <code>Fl_Value_Input::soft</code> — cfltk: <code>self-&gt;soft()</code></li>

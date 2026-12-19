@@ -21,8 +21,8 @@ cats-effect's usual threads and gets a [`Gui`](api:effect.Gui) capability.
 - [`widget.core`](api:effect.Widget.core) is the core widget. Every core call checks its thread, so
   use it only inside an `exec`.
 - When `run` finishes or is cancelled (Ctrl+C), its resources are released, the loop stops and the
-  process exits. [`App.quit()`](api:App.quit), from anywhere, cancels `run` the same way, and the app
-  exits with success. If the event loop itself fails, `gui.exec` fails with `GuiStoppedException`
+  process exits. [`App.quit()`](api:App.quit), from anywhere, and macOS Quit (Cmd-Q, once every window
+  accepted closing) cancel `run` the same way, and the app exits with success. If the event loop itself fails, `gui.exec` fails with `GuiStoppedException`
   instead of hanging ([`regress/effect_app_quit`](../FP-VS-CORE.md#changes-to-fltk-effect)).
 
 ## Widgets are resources

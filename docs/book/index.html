@@ -127,28 +127,54 @@ the matching <code>fltk-sys</code> binding, and the C++ that cfltk runs.</li>
 <code>fltk-core</code>. Some use <code>fltk-effect</code> on top of it. You drop down to <code>fltk-sys</code> only for something
 core doesn&#x27;t wrap. <a href="layers.html">The three layers</a> explains each layer and follows one call from top to bottom.</p>
 <h2 id="a-taste"><a class="anchor" href="#a-taste">A taste</a></h2>
-<p>This is fltk-rs&#x27;s <code>hello_button</code> example, ported to <code>fltk-core</code>
-(<a href="../../examples/upstream/src/main/scala/rs/HelloButton.scala">source</a>):</p>
-<pre><code class="language-scala"><span class="k">import</span> fltk.*
+<p>A complete program, based on fltk-rs&#x27;s <code>hello_button</code> example: a window with a text and a button that
+changes it. Copy it into a project that depends on <code>fltk-core</code>, or run it from this repository with
+<code>examples/learn/run.sh hello.HelloButton</code>.</p>
+<pre><code class="language-scala"><span class="k">package</span> hello
 
-<span class="k">val</span> wind = Window(100, 100, 400, 300, <span class="s">&quot;Hello from rust&quot;</span>)
-frame = Frame(0, 0, 400, 200, <span class="s">&quot;&quot;</span>)
-button = Button(160, 210, 80, 40, <span class="s">&quot;Click me!&quot;</span>)
-wind.end()
-wind.show()
-button.setCallback(_ =&gt; frame.label = <span class="s">&quot;Hello World!&quot;</span>)
-App.run()</code></pre>
-<p><code>frame</code> and <code>button</code> are fields of the example object, so its self-test can reach them.</p>
-<p>Here is the same program in the fp layer, where widgets are <code>Resource</code>s and clicks are a <code>Stream</code>
-(<a href="../../examples/fp/src/main/scala/rs/HelloButton.scala">source</a>). The
-<a href="tutorial-fp.html">fp tutorial</a> covers it.</p>
+<span class="k">import</span> fltk.*
+
+<span class="c">/** A window with a text area and a button; clicking the button changes the text. */</span>
+<span class="k">object</span> HelloButton:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(100, 100, 400, 300, <span class="s">&quot;Hello&quot;</span>)
+    <span class="k">val</span> frame  = Frame(0, 0, 400, 200, <span class="s">&quot;&quot;</span>)
+    <span class="k">val</span> button = Button(160, 210, 80, 40, <span class="s">&quot;Click me!&quot;</span>)
+    window.end()
+    window.show()
+    button.setCallback(_ =&gt; frame.label = <span class="s">&quot;Hello World!&quot;</span>)
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_hello_hello_button.png" alt="The first program after a click"></p>
+<p>The same program in the fp layer, where widgets are <code>Resource</code>s and clicks are a <code>Stream</code>
+(<code>examples/learn/run.sh hello.HelloButtonFp</code>). The <a href="tutorial-fp.html">fp tutorial</a> covers it.</p>
+<pre><code class="language-scala"><span class="k">package</span> hello
+
+<span class="k">import</span> cats.effect.{IO, Resource}
+<span class="k">import</span> fltk.effect.*
+
+<span class="c">/** The same program with the fp layer: the widgets are Resources (deleted
+  * when `use` ends) and the button&#x27;s clicks are a Stream that sets the label.
+  */</span>
+<span class="k">object</span> HelloButtonFp <span class="k">extends</span> FltkApp.Simple:
+  <span class="k">def</span> run(gui: Gui): IO[Unit] =
+    <span class="k">val</span> ui = <span class="k">for</span>
+      window &lt;- gui.window(fltk.Window(100, 100, 400, 300, <span class="s">&quot;Hello&quot;</span>))
+      frame  &lt;- window.frame(0, 0, 400, 200)
+      button &lt;- window.button(160, 210, 80, 40, <span class="s">&quot;Click me!&quot;</span>)
+      _      &lt;- Resource.eval(window.show)
+      clicks &lt;- button.subscribeCallbacks(_ =&gt; <span class="s">&quot;Hello World!&quot;</span>)
+    <span class="k">yield</span> (window, frame, clicks)
+    ui.use { (window, frame, clicks) =&gt;
+      <span class="c">// Until the window is closed, every click sets the frame&#x27;s label.</span>
+      IO.race(window.closeRequested, clicks.through(frame.labels).compile.drain).void
+    }</code></pre>
 <h2 id="where-to-go-next"><a class="anchor" href="#where-to-go-next">Where to go next</a></h2>
 <ul>
 <li>New here: <a href="getting-started.html">Building and running</a>, then the tutorial, starting at
 <a href="tutorial-first-window.html">A first window</a>.</li>
 <li>Coming from fltk-rs or FLTK C++: <a href="concepts-names.html">Names</a> and
 <a href="api-guide.html">How to read the reference</a>.</li>
-<li>Looking for something that works already: the <a href="examples.html">Examples catalog</a> has 188 runnable,
+<li>Looking for something that works already: the <a href="examples.html">Examples catalog</a> has about 210 runnable,
 self-checking programs. <a href="recipes.html">Recipes</a> points to the right one for common tasks.</li>
 <li>Hit something strange: <a href="gotchas.html">Gotchas</a> and <a href="findings.html">Findings</a>.</li>
 </ul>

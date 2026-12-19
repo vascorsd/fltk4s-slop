@@ -583,7 +583,7 @@ this window or inside it (FLTK&#x27;s fix for a missing <code>end()</code>).</p>
 </ul>
 <h3 id="inside"><a class="anchor" href="#inside"><code>inside</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> inside(o: Widget): Boolean</code></pre>
-<p>True if <code>o</code> is this widget or one of its descendants.</p>
+<p>True if this widget is <code>o</code> or inside it (a descendant of <code>o</code>).</p>
 <ul>
 <li><a href="../sys/families.html#WIDGET_DEFINE.inside"><code>Fl_*_inside</code></a> (one per widget type, e.g. <code>Fl_Widget_inside</code>) → C++ <code>T::inside</code> — cfltk: <code>self-&gt;inside((Fl_Widget *)wid)</code></li>
 </ul>
@@ -663,8 +663,9 @@ FLTK). The widget can no longer be used at that point.</p>
 <h3 id="delete"><a class="anchor" href="#delete"><code>delete</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> delete(): Unit</code></pre>
 <p>Deletes the C++ widget and its children. Using it afterwards throws.
-Inside a callback FLTK deletes it once the callback returns (its rule
-for deleting widgets in callbacks), but this handle is dead right away.</p>
+Inside a callback FLTK deletes it at the next event-loop turn (its rule
+for deleting widgets in callbacks; a dialog or <code>App.check()</code> later in the
+same callback is one, FINDINGS 13), but this handle is dead right away.</p>
 <ul>
 <li><a href="../sys/families.html#WIDGET_DEFINE.delete"><code>Fl_*_delete</code></a> (one per widget type, e.g. <code>Fl_Widget_delete</code>) → C++ cfltk: <code>delete ((T_Derived *)self)</code></li>
 <li><a href="../sys/fl.html#Fl_delete_widget"><code>Fl_delete_widget</code></a> → C++ <code>Fl::delete_widget</code> — cfltk: <code>Fl::delete_widget(w)</code></li>

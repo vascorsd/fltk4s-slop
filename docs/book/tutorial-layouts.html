@@ -111,8 +111,8 @@ share the free space equally. fltk-rs&#x27;s <code>hello_flex</code>
 <pre><code class="language-scala"><span class="k">val</span> wind = Window().withSize(400, 300)
 <span class="k">val</span> col = Flex.defaultFill().column()
 col.setMargins(120, 80, 120, 80)
-frame = Frame()
-but = Button().withLabel(<span class="s">&quot;Click me!&quot;</span>)
+<span class="k">val</span> frame = Frame()
+<span class="k">val</span> but = Button().withLabel(<span class="s">&quot;Click me!&quot;</span>)
 col.fixed(but, 40)
 col.end()
 wind.end()
@@ -137,7 +137,7 @@ nested Flexes, with empty <code>Frame()</code>s as flexible spacers
 (<a href="../../examples/upstream/src/main/scala/rs/Flex.scala">rs/Flex.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> urow = fltk.Flex().row()
 Frame().withLabel(<span class="s">&quot;Username:&quot;</span>).withAlign(Align.Inside | Align.Right)
-username = Input()
+<span class="k">val</span> username = Input()
 urow.fixed(username, 180)
 urow.end()</code></pre>
 <p><img src="../screenshots/rs_flex.png" alt="rs/flex"></p>
@@ -151,7 +151,7 @@ hide children, change a <code>fixed</code> size), call <a href="api/core/Flex.ht
 grid = fltk.Grid(0, 0, win.w, win.h)
 grid.setLayout(3, 3, 10, 10)
 grid.color = Color.White
-buttons = Seq(<span class="s">&quot;New&quot;</span>, <span class="s">&quot;Options&quot;</span>, <span class="s">&quot;About&quot;</span>, <span class="s">&quot;Help&quot;</span>, <span class="s">&quot;Quit&quot;</span>).map(l =&gt; Button(0, 0, 0, 0, l))
+<span class="k">val</span> buttons = Seq(<span class="s">&quot;New&quot;</span>, <span class="s">&quot;Options&quot;</span>, <span class="s">&quot;About&quot;</span>, <span class="s">&quot;Help&quot;</span>, <span class="s">&quot;Quit&quot;</span>).map(l =&gt; Button(0, 0, 0, 0, l))
 <span class="k">val</span> cells = Seq((0, 0), (0, 2), (1, 1), (2, 0), (2, 2))
 buttons.zip(cells).foreach { <span class="k">case</span> (b, (r, c)) =&gt; grid.setWidget(b, r, c, GridAlign.Fill) }
 grid.showGrid(false)
@@ -178,7 +178,7 @@ uses only their height, or their width, and fills the other direction. It is oft
 <a href="api/core/Scroll.html"><code>Scroll</code></a>. From FLTK&#x27;s <code>test/pack.cxx</code>, through fltkhs
 (<a href="../../examples/upstream/src/main/scala/fltkhs/Pack.scala">fltkhs/Pack.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> w = DoubleWindow(360, 370, <span class="s">&quot;&quot;</span>)
-scrolled = Scroll(10, 10, 340, 285)
+<span class="k">val</span> scrolled = Scroll(10, 10, 340, 285)
 pack = fltk.Pack(10, 10, 340, 285)
 pack.box = BoxType.DownFrame
 <span class="k">for</span> i &lt;- 1 to 24 <span class="k">do</span> Button(25 + i * 10, 25 + i * 10, 25, 25, s<span class="s">&quot;b$i&quot;</span>)

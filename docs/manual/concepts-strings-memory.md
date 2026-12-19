@@ -114,7 +114,8 @@ implementation in cfltk (the API reference shows the body of each one) and decid
    the widget, not a zone string.
 2. Does it return memory you must free? If it's a cfltk-allocated string, free it with
    `fltk.sys.term.Fl_free_str`.
-3. Can it block? If so, it is declared `@blocking`, and you must not hold FLTK's lock on the GUI thread
+3. Can it block? Then it is declared `@blocking`. Never leave an extra, unbalanced `Fl_lock()` on the
+   GUI thread; on a worker, take the lock explicitly around raw calls
    ([Threads and the event loop](concepts-threading.md#fltks-lock-and-the-garbage-collector)).
 
 `Zone` memory is the right choice for strings and arrays that C copies or reads only during the call,

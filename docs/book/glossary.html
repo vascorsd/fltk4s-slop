@@ -118,7 +118,7 @@
 <li><strong>Registry</strong>: The library&#x27;s maps from C++ pointers and integer ids to Scala objects, so that C never holds a pointer into the Scala heap.</li>
 <li><strong><code>Resource</code></strong>: cats-effect&#x27;s acquire/release value. <code>fltk-effect</code> widgets are resources that delete the widget on release.</li>
 <li><strong>Scheme</strong>: FLTK&#x27;s overall look: <code>Scheme.Base</code> (classic), <code>Gtk</code>, <code>Gleam</code>, <code>Plastic</code>, <code>Oxy</code>. <a href="api/enums.html#Scheme"><code>Scheme</code></a>, set with <a href="api/core/App.html#setScheme"><code>App.setScheme</code></a>.</li>
-<li><strong>Shortcut</strong>: A key combination that triggers a button or menu item: <a href="api/enums.html#Shortcut"><code>Shortcut</code></a>, e.g. <code>Shortcut.Ctrl | &#x27;s&#x27;</code>.</li>
+<li><strong>Shortcut</strong>: A key combination that triggers a button or menu item: <a href="api/enums.html#Shortcut"><code>Shortcut</code></a>, e.g. <code>Shortcut.Command | &#x27;s&#x27;</code> (Cmd-S on a Mac, Ctrl-S elsewhere).</li>
 <li><strong>Snapshot</strong>: In <code>fltk-effect</code>, the function a callback stream runs on the GUI thread when the callback starts, to read widget or event state at that moment.</li>
 <li><strong>Surface</strong>: Something FLTK can draw to: the screen, an image, an SVG file, a printer. <a href="api/core/SurfaceDevice.html"><code>SurfaceDevice</code></a>.</li>
 <li><strong>Trampoline</strong>: A C-callable function pointer made from Scala (<code>CFuncPtr</code>) that cfltk calls back, looks up the right Scala object and runs it, catching every exception.</li>

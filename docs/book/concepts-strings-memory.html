@@ -166,7 +166,8 @@ implementation in cfltk (the API reference shows the body of each one) and decid
 the widget, not a zone string.</li>
 <li>Does it return memory you must free? If it&#x27;s a cfltk-allocated string, free it with
 <code>fltk.sys.term.Fl_free_str</code>.</li>
-<li>Can it block? If so, it is declared <code>@blocking</code>, and you must not hold FLTK&#x27;s lock on the GUI thread
+<li>Can it block? Then it is declared <code>@blocking</code>. Never leave an extra, unbalanced <code>Fl_lock()</code> on the
+GUI thread; on a worker, take the lock explicitly around raw calls
 (<a href="concepts-threading.html#fltks-lock-and-the-garbage-collector">Threads and the event loop</a>).</li>
 </ol>
 <p><code>Zone</code> memory is the right choice for strings and arrays that C copies or reads only during the call,

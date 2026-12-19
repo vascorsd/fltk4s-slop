@@ -15,8 +15,8 @@ and FLTK's `Fl_Menu_`:
 ## Adding items with callbacks
 
 [`add(path, shortcut, flag)(callback)`](api:MenuExt.add) adds an item and returns its index. The path
-uses `/` for submenus and `&` for the underlined accelerator letter. Text after a tab (`\t`) is not
-part of the label. From fltk-rs's `editor`
+uses `/` for submenus and `&` for the underlined accelerator letter. (With `addChoice`, text after a
+tab is read as a shortcut; with `add`, a tab stays in the label.) From fltk-rs's `editor`
 ([rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala)):
 
 ```scala
@@ -33,7 +33,8 @@ m.add("&Help/&About\t")(menuCb)
 
 - **Shortcuts** are [`Shortcut`](api:Shortcut) values: a modifier plus a key. `Shortcut.Ctrl + Key.fromChar('n')`
   and `Shortcut.Ctrl | 'n'` both work. The modifiers are `Shift`, `Ctrl`, `Alt` and `Meta` (⌘ on
-  macOS). FLTK's `FL_COMMAND` (⌘ on macOS, Ctrl elsewhere) has no named constant here.
+  macOS), plus `Shortcut.Command` (⌘ on macOS, Ctrl elsewhere; FLTK's `FL_COMMAND`), the one to
+  prefer for the usual shortcuts like Cmd-S.
   `Shortcut.None` means no shortcut.
 - **Flags** are [`MenuFlag`](api:MenuFlag) values, combined with `|`: `Toggle`, `Radio`, `Inactive`,
   `Invisible`, `MenuDivider` (a line after the item), `Submenu`.
@@ -99,7 +100,7 @@ For a menu that doesn't belong to any widget, build a standalone item array with
 `popup_browser` ([rs/PopupBrowser.scala](../../examples/upstream/src/main/scala/rs/PopupBrowser.scala)):
 
 ```scala
-menu = MenuItem("1st menu item\t", "2nd menu item\t", "3rd menu item\t")
+val menu = MenuItem("1st menu item\t", "2nd menu item\t", "3rd menu item\t")
 
 b.setCallback { _ =>
   if App.eventButton == 3 then // right button
@@ -128,6 +129,13 @@ you're done with it. Closing throws if a menu widget still uses the array.
 > changes. Once you `add`, `insert`, `remove` or `clear`, any `MenuItem` you got earlier throws
 > `StaleMenuItemException` if you use it. Look it up again after the change. Without this check the
 > handle would point into freed or shifted memory.
+
+> [!WARNING]
+> **Not from the menu's own callbacks.** FLTK keeps using the picked item after its callback returns,
+> so `add`, `insert`, `remove`, `clear` and `clearSubmenu` throw `IllegalStateException` when called
+> from a callback of the same menu (an item's or the menu's). Do it after the callback:
+> `App.execute(() => menu.add(...))`. Relabeling an item is allowed
+> ([Gotchas](gotchas.md#dont-change-a-menu-from-its-own-callback)).
 
 Two more things this binding takes care of:
 

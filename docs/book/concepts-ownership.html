@@ -113,14 +113,18 @@ so nobody frees it but you.</li>
 current. <code>Window(x, y, w, h, title)</code> joins the current group, which is how subwindows are made
 (see <a href="gotchas.html#a-window-created-inside-another-windows-group">Gotchas</a>).</li>
 </ul>
-<p><a href="api/core/GroupExt.html#clear"><code>GroupExt.clear</code></a> deletes all children.</p>
+<p><a href="api/core/GroupExt.html#clear"><code>GroupExt.clear</code></a> deletes all children. Inside a callback it is deferred like
+<code>delete()</code> below (<code>Terminal</code> and <code>Table</code> keep FLTK&#x27;s own meaning of <code>clear()</code>).</p>
 <h2 id="deleting-widgets"><a class="anchor" href="#deleting-widgets">Deleting widgets</a></h2>
 <p><a href="api/core/Widget.html#delete"><code>Widget.delete</code></a> removes the widget from its parent and deletes the C++ object
 and its children. The handle is dead at once: <code>isDeleted</code> is true and every later call throws
 <code>WidgetDeletedException</code> instead of touching freed memory.</p>
 <p>Inside a callback (any FLTK callback, including timers and <code>handle</code>/<code>draw</code> hooks), the C++ deletion is
 <em>deferred</em>: it goes through FLTK&#x27;s <code>Fl::delete_widget</code>, which deletes the widget the next time the event
-loop runs. Deleting it immediately would free the widget whose callback is running. Two consequences:</p>
+loop runs. Deleting it immediately would free the widget whose callback is running. Widgets FLTK
+created itself (a dialog&#x27;s buttons, a scroll&#x27;s scrollbars) always go through <code>Fl::delete_widget</code>, even
+outside callbacks. Deleting a child whose parent was already deleted this way only kills the child&#x27;s
+handle: the parent&#x27;s deletion takes the child with it. Two consequences:</p>
 <ul>
 <li><p>A widget can delete itself from its own callback. The regression test does exactly that:</p>
 <pre><code class="language-scala"><span class="k">val</span> self = Button(10, 160, 80, 30, <span class="s">&quot;bye&quot;</span>)
@@ -134,7 +138,7 @@ shown by an editor inside a window you just deleted can&#x27;t be closed yet. De
 (<code>editor.setBuffer(None)</code>), then delete, then close
 (<a href="findings.html#87-delete-inside-a-callback-is-deferred-so-shared-resources-cant-be-released-right-away-binding-pitfall">Findings 8.7</a>).</p></li>
 </ul>
-<p>The deferred deletion runs at the next <code>Fl::wait</code>, <code>Fl::check</code>, <code>Fl::flush</code> or modal dialog, even one
+<p>The deferred deletion runs at the next <code>Fl::wait</code> or <code>Fl::check</code> (so also a modal dialog or a popup menu), even one
 later in the same callback. Delete after any dialog in that callback, not before
 (<a href="examples.html#regress-delete-then-nested-loop"><code>regress/delete_then_nested_loop</code></a>).</p>
 <h2 id="how-handles-learn-that-their-widget-is-gone"><a class="anchor" href="#how-handles-learn-that-their-widget-is-gone">How handles learn that their widget is gone</a></h2>
@@ -153,7 +157,9 @@ anyone when they go. Their deletion is noticed the next time the handle is used.
 one throws <code>UnsupportedOperationException</code>: cfltk&#x27;s hook setters assume their own subclass and would
 corrupt memory (<a href="findings.html#82-cfltk-hooks-on-fltk-created-widgets-corrupt-memory-cfltk-design">Findings 8.2</a>).</p>
 <p>Handles are canonical: there is one Scala object per C++ widget, so <code>child(0)</code>, <code>parent</code> and a
-callback&#x27;s argument are the same object you created (<code>eq</code>), and <code>==</code> compares the C++ pointer.</p>
+callback&#x27;s argument are the same object you created (<code>eq</code>), and <code>==</code> is that identity too: a dead
+widget&#x27;s handle never equals a new widget that later gets the same address
+(<a href="examples.html#regress-handle-address-reuse"><code>regress/handle_address_reuse</code></a>).</p>
 <p><code>onDelete</code> is the place to free things tied to a widget&#x27;s life. From
 <a href="../../examples/upstream/src/main/scala/rs/RoundedImages.scala">RoundedImages.scala</a>:</p>
 <pre><code class="language-scala"><span class="k">val</span> widget: Frame = Frame(0, 0, radius * 2, radius * 2)
@@ -172,8 +178,9 @@ widget.onDelete(() =&gt; image.close())</code></pre>
 is a <a href="api/core/SharedImage.html"><code>SharedImage</code></a>: its &quot;copy&quot; is the same pooled image with its reference count
 raised, so the widget shares it, and a change to it shows in every widget that uses it
 (<a href="findings.html#31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design">Findings 3.1</a>).
-For the same reason, don&#x27;t give a <code>SharedImage</code> to a tree&#x27;s icon setters or a window&#x27;s <code>shape</code>: cfltk
-frees those with <code>delete</code>, which breaks the pool
+cfltk frees tree icons and window shapes with <code>delete</code>, which would break a <code>SharedImage</code>&#x27;s pool, so
+those setters give it an RGB copy of a <code>SharedImage</code> instead (the tree&#x27;s open/close icon setters still
+leak one copy per call, a cfltk bug)
 (<a href="findings.html#315-tree-icons-and-window-shapes-are-freed-with-delete-which-breaks-shared-images-tree-openclose-icons-leak-cfltk-bug-high">Findings 3.15</a>).
 An image read
 back from a widget (<code>widget.image</code>) is <em>borrowed</em>: the widget owns it and closing it does nothing. See
@@ -185,7 +192,7 @@ destructors, so <code>close()</code> throws while any display still uses it
 thread. See <a href="concepts-fp-rules.html">Rules of the fp layer</a>.</p>
 <h2 id="finding-leaks"><a class="anchor" href="#finding-leaks">Finding leaks</a></h2>
 <p>The library keeps every callback in Scala-side registries keyed by integers or C++ pointers, never by
-pointers into the Scala heap. Two counters let tests check that the registries shrink back:</p>
+pointers into the Scala heap. Three counters let tests check that the registries shrink back:</p>
 <ul>
 <li><a href="api/core/Widget.html#liveCount"><code>Widget.liveCount</code></a>: widgets created from Scala whose C++ object still
 exists.</li>
@@ -200,8 +207,9 @@ does the same for five minutes, with every registry.</p>
 <h2 id="why-it-works-this-way"><a class="anchor" href="#why-it-works-this-way">Why it works this way</a></h2>
 <ul>
 <li>C never holds a reference into the Scala heap. Each callback receives the C++ widget pointer, and
-the library looks the handle up in a registry. Timers, menu items, browser lines, awake callbacks
-and symbols use integer ids, so an unknown id does nothing.</li>
+the library looks the handle up in a registry. Timers, menu items, browser lines, idle/check
+callbacks and symbols use integer ids, so an unknown id does nothing. Tasks for the GUI thread
+(<code>App.execute</code>) wait in a Scala queue, and FLTK only gets a wake-up, so C holds nothing.</li>
 <li>The deletion callback frees a widget&#x27;s registrations whoever deletes it. Without it, widgets
 deleted by their parent would leak their closures, which happened in go-fltk and fltk-rs
 (<a href="findings.html#81-widgets-deleted-by-their-parent-binding-pitfall-high">Findings 8.1</a>).</li>

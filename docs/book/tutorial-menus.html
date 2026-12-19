@@ -88,8 +88,8 @@ and FLTK&#x27;s <code>Fl_Menu_</code>:</p>
 <p><a href="api/core/MenuItem.html"><code>MenuItem</code></a> is a handle to one item.</p>
 <h2 id="adding-items-with-callbacks"><a class="anchor" href="#adding-items-with-callbacks">Adding items with callbacks</a></h2>
 <p><a href="api/core/MenuExt.html#add"><code>add(path, shortcut, flag)(callback)</code></a> adds an item and returns its index. The path
-uses <code>/</code> for submenus and <code>&amp;</code> for the underlined accelerator letter. Text after a tab (<code>\t</code>) is not
-part of the label. From fltk-rs&#x27;s <code>editor</code>
+uses <code>/</code> for submenus and <code>&amp;</code> for the underlined accelerator letter. (With <code>addChoice</code>, text after a
+tab is read as a shortcut; with <code>add</code>, a tab stays in the label.) From fltk-rs&#x27;s <code>editor</code>
 (<a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>):</p>
 <pre><code class="language-scala">m.add(<span class="s">&quot;&amp;File/&amp;New...\t&quot;</span>, Shortcut.Ctrl + Key.fromChar(&#x27;n&#x27;))(menuCb)
 m.add(<span class="s">&quot;&amp;File/&amp;Open...\t&quot;</span>, Shortcut.Ctrl + Key.fromChar(&#x27;o&#x27;))(menuCb)
@@ -103,7 +103,8 @@ m.add(<span class="s">&quot;&amp;Help/&amp;About\t&quot;</span>)(menuCb)</code><
 <ul>
 <li><strong>Shortcuts</strong> are <a href="api/enums.html#Shortcut"><code>Shortcut</code></a> values: a modifier plus a key. <code>Shortcut.Ctrl + Key.fromChar(&#x27;n&#x27;)</code>
 and <code>Shortcut.Ctrl | &#x27;n&#x27;</code> both work. The modifiers are <code>Shift</code>, <code>Ctrl</code>, <code>Alt</code> and <code>Meta</code> (⌘ on
-macOS). FLTK&#x27;s <code>FL_COMMAND</code> (⌘ on macOS, Ctrl elsewhere) has no named constant here.
+macOS), plus <code>Shortcut.Command</code> (⌘ on macOS, Ctrl elsewhere; FLTK&#x27;s <code>FL_COMMAND</code>), the one to
+prefer for the usual shortcuts like Cmd-S.
 <code>Shortcut.None</code> means no shortcut.</li>
 <li><strong>Flags</strong> are <a href="api/enums.html#MenuFlag"><code>MenuFlag</code></a> values, combined with <code>|</code>: <code>Toggle</code>, <code>Radio</code>, <code>Inactive</code>,
 <code>Invisible</code>, <code>MenuDivider</code> (a line after the item), <code>Submenu</code>.</li>
@@ -153,7 +154,7 @@ the user dismissed the menu. An empty menu returns <code>None</code> at once, wh
 <p>For a menu that doesn&#x27;t belong to any widget, build a standalone item array with
 <a href="api/core/MenuItem.html"><code>MenuItem(labels*)</code></a> and call <a href="api/core/MenuItem.html#popup"><code>popup(x, y)</code></a> on it. From fltk-rs&#x27;s
 <code>popup_browser</code> (<a href="../../examples/upstream/src/main/scala/rs/PopupBrowser.scala">rs/PopupBrowser.scala</a>):</p>
-<pre><code class="language-scala">menu = MenuItem(<span class="s">&quot;1st menu item\t&quot;</span>, <span class="s">&quot;2nd menu item\t&quot;</span>, <span class="s">&quot;3rd menu item\t&quot;</span>)
+<pre><code class="language-scala"><span class="k">val</span> menu = MenuItem(<span class="s">&quot;1st menu item\t&quot;</span>, <span class="s">&quot;2nd menu item\t&quot;</span>, <span class="s">&quot;3rd menu item\t&quot;</span>)
 
 b.setCallback { _ =&gt;
   <span class="k">if</span> App.eventButton == 3 <span class="k">then</span> <span class="c">// right button</span>
@@ -179,6 +180,13 @@ you&#x27;re done with it. Closing throws if a menu widget still uses the array.<
 changes. Once you <code>add</code>, <code>insert</code>, <code>remove</code> or <code>clear</code>, any <code>MenuItem</code> you got earlier throws
 <code>StaleMenuItemException</code> if you use it. Look it up again after the change. Without this check the
 handle would point into freed or shifted memory.</p>
+</div>
+<div class="admonition warning"><p class="admonition-title">Warning</p>
+<p><strong>Not from the menu&#x27;s own callbacks.</strong> FLTK keeps using the picked item after its callback returns,
+so <code>add</code>, <code>insert</code>, <code>remove</code>, <code>clear</code> and <code>clearSubmenu</code> throw <code>IllegalStateException</code> when called
+from a callback of the same menu (an item&#x27;s or the menu&#x27;s). Do it after the callback:
+<code>App.execute(() =&gt; menu.add(...))</code>. Relabeling an item is allowed
+(<a href="gotchas.html#dont-change-a-menu-from-its-own-callback">Gotchas</a>).</p>
 </div>
 <p>Two more things this binding takes care of:</p>
 <ul>

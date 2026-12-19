@@ -42,7 +42,7 @@
 - **Registry**: The library's maps from C++ pointers and integer ids to Scala objects, so that C never holds a pointer into the Scala heap.
 - **`Resource`**: cats-effect's acquire/release value. `fltk-effect` widgets are resources that delete the widget on release.
 - **Scheme**: FLTK's overall look: `Scheme.Base` (classic), `Gtk`, `Gleam`, `Plastic`, `Oxy`. [`Scheme`](api:Scheme), set with [`App.setScheme`](api:App.setScheme).
-- **Shortcut**: A key combination that triggers a button or menu item: [`Shortcut`](api:Shortcut), e.g. `Shortcut.Ctrl | 's'`.
+- **Shortcut**: A key combination that triggers a button or menu item: [`Shortcut`](api:Shortcut), e.g. `Shortcut.Command | 's'` (Cmd-S on a Mac, Ctrl-S elsewhere).
 - **Snapshot**: In `fltk-effect`, the function a callback stream runs on the GUI thread when the callback starts, to read widget or event state at that moment.
 - **Surface**: Something FLTK can draw to: the screen, an image, an SVG file, a printer. [`SurfaceDevice`](api:SurfaceDevice).
 - **Trampoline**: A C-callable function pointer made from Scala (`CFuncPtr`) that cfltk calls back, looks up the right Scala object and runs it, catching every exception.

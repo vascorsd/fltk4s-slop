@@ -45,7 +45,8 @@ This is the example from [`GroupExt`](api:GroupExt)'s documentation in
   current. `Window(x, y, w, h, title)` joins the current group, which is how subwindows are made
   (see [Gotchas](gotchas.md#a-window-created-inside-another-windows-group)).
 
-[`GroupExt.clear`](api:GroupExt.clear) deletes all children.
+[`GroupExt.clear`](api:GroupExt.clear) deletes all children. Inside a callback it is deferred like
+`delete()` below (`Terminal` and `Table` keep FLTK's own meaning of `clear()`).
 
 ## Deleting widgets
 
@@ -55,7 +56,10 @@ and its children. The handle is dead at once: `isDeleted` is true and every late
 
 Inside a callback (any FLTK callback, including timers and `handle`/`draw` hooks), the C++ deletion is
 *deferred*: it goes through FLTK's `Fl::delete_widget`, which deletes the widget the next time the event
-loop runs. Deleting it immediately would free the widget whose callback is running. Two consequences:
+loop runs. Deleting it immediately would free the widget whose callback is running. Widgets FLTK
+created itself (a dialog's buttons, a scroll's scrollbars) always go through `Fl::delete_widget`, even
+outside callbacks. Deleting a child whose parent was already deleted this way only kills the child's
+handle: the parent's deletion takes the child with it. Two consequences:
 
 - A widget can delete itself from its own callback. The regression test does exactly that:
 
@@ -73,7 +77,7 @@ loop runs. Deleting it immediately would free the widget whose callback is runni
   (`editor.setBuffer(None)`), then delete, then close
   ([Findings 8.7](../FINDINGS.md#87-delete-inside-a-callback-is-deferred-so-shared-resources-cant-be-released-right-away-binding-pitfall)).
 
-The deferred deletion runs at the next `Fl::wait`, `Fl::check`, `Fl::flush` or modal dialog, even one
+The deferred deletion runs at the next `Fl::wait` or `Fl::check` (so also a modal dialog or a popup menu), even one
 later in the same callback. Delete after any dialog in that callback, not before
 ([`regress/delete_then_nested_loop`](../EXAMPLES.md#regress-delete-then-nested-loop)).
 
@@ -97,7 +101,9 @@ one throws `UnsupportedOperationException`: cfltk's hook setters assume their ow
 corrupt memory ([Findings 8.2](../FINDINGS.md#82-cfltk-hooks-on-fltk-created-widgets-corrupt-memory-cfltk-design)).
 
 Handles are canonical: there is one Scala object per C++ widget, so `child(0)`, `parent` and a
-callback's argument are the same object you created (`eq`), and `==` compares the C++ pointer.
+callback's argument are the same object you created (`eq`), and `==` is that identity too: a dead
+widget's handle never equals a new widget that later gets the same address
+([`regress/handle_address_reuse`](../EXAMPLES.md#regress-handle-address-reuse)).
 
 `onDelete` is the place to free things tied to a widget's life. From
 [RoundedImages.scala](../../examples/upstream/src/main/scala/rs/RoundedImages.scala):
@@ -126,8 +132,9 @@ Setting an image on a widget gives FLTK a *copy*, so closing yours afterwards is
 is a [`SharedImage`](api:SharedImage): its "copy" is the same pooled image with its reference count
 raised, so the widget shares it, and a change to it shows in every widget that uses it
 ([Findings 3.1](../FINDINGS.md#31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design)).
-For the same reason, don't give a `SharedImage` to a tree's icon setters or a window's `shape`: cfltk
-frees those with `delete`, which breaks the pool
+cfltk frees tree icons and window shapes with `delete`, which would break a `SharedImage`'s pool, so
+those setters give it an RGB copy of a `SharedImage` instead (the tree's open/close icon setters still
+leak one copy per call, a cfltk bug)
 ([Findings 3.15](../FINDINGS.md#315-tree-icons-and-window-shapes-are-freed-with-delete-which-breaks-shared-images-tree-openclose-icons-leak-cfltk-bug-high)).
 An image read
 back from a widget (`widget.image`) is *borrowed*: the widget owns it and closing it does nothing. See
@@ -143,7 +150,7 @@ thread. See [Rules of the fp layer](concepts-fp-rules.md).
 ## Finding leaks
 
 The library keeps every callback in Scala-side registries keyed by integers or C++ pointers, never by
-pointers into the Scala heap. Two counters let tests check that the registries shrink back:
+pointers into the Scala heap. Three counters let tests check that the registries shrink back:
 
 - [`Widget.liveCount`](api:Widget.liveCount): widgets created from Scala whose C++ object still
   exists.
@@ -159,8 +166,9 @@ does the same for five minutes, with every registry.
 ## Why it works this way
 
 - C never holds a reference into the Scala heap. Each callback receives the C++ widget pointer, and
-  the library looks the handle up in a registry. Timers, menu items, browser lines, awake callbacks
-  and symbols use integer ids, so an unknown id does nothing.
+  the library looks the handle up in a registry. Timers, menu items, browser lines, idle/check
+  callbacks and symbols use integer ids, so an unknown id does nothing. Tasks for the GUI thread
+  (`App.execute`) wait in a Scala queue, and FLTK only gets a wake-up, so C holds nothing.
 - The deletion callback frees a widget's registrations whoever deletes it. Without it, widgets
   deleted by their parent would leak their closures, which happened in go-fltk and fltk-rs
   ([Findings 8.1](../FINDINGS.md#81-widgets-deleted-by-their-parent-binding-pitfall-high)).

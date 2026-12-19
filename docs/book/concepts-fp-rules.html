@@ -94,8 +94,8 @@ can&#x27;t be cancelled once it has started.</li>
 <li><a href="api/effect/Widget.html#core"><code>widget.core</code></a> is the core widget. Every core call checks its thread, so
 use it only inside an <code>exec</code>.</li>
 <li>When <code>run</code> finishes or is cancelled (Ctrl+C), its resources are released, the loop stops and the
-process exits. <a href="api/core/App.html#quit"><code>App.quit()</code></a>, from anywhere, cancels <code>run</code> the same way, and the app
-exits with success. If the event loop itself fails, <code>gui.exec</code> fails with <code>GuiStoppedException</code>
+process exits. <a href="api/core/App.html#quit"><code>App.quit()</code></a>, from anywhere, and macOS Quit (Cmd-Q, once every window
+accepted closing) cancel <code>run</code> the same way, and the app exits with success. If the event loop itself fails, <code>gui.exec</code> fails with <code>GuiStoppedException</code>
 instead of hanging (<a href="fp-vs-core.html#changes-to-fltk-effect"><code>regress/effect_app_quit</code></a>).</li>
 </ul>
 <h2 id="widgets-are-resources"><a class="anchor" href="#widgets-are-resources">Widgets are resources</a></h2>

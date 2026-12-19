@@ -82,7 +82,7 @@
 <pre><code class="language-scala"><span class="k">import</span> fltk.*
 
 <span class="k">val</span> window = Window(340, 180, <span class="s">&quot;hello&quot;</span>)
-box = Frame(20, 40, 300, 100, <span class="s">&quot;Hello, World!&quot;</span>)
+<span class="k">val</span> box = Frame(20, 40, 300, 100, <span class="s">&quot;Hello, World!&quot;</span>)
 box.box = BoxType.UpBox
 box.labelFont = Font.HelveticaBoldItalic <span class="c">// FL_BOLD + FL_ITALIC</span>
 box.labelSize = 36
@@ -106,7 +106,8 @@ getter has a setter <code>xxx_=</code>. They match FLTK&#x27;s <code>box()</code
 and every widget created while it is current is added to it, until <code>end()</code>. FLTK C++ and fltk-rs
 work the same way.</li>
 <li><strong><code>window.show()</code></strong> then <strong><code>App.run()</code></strong>: show the window and run the event loop.
-<a href="api/core/App.html#run"><code>App.run</code></a> returns when the last window is closed or hidden.</li>
+<a href="api/core/App.html#run"><code>App.run</code></a> returns when the last window is closed or hidden, after <code>App.quit()</code>, or
+after macOS Quit (Cmd-Q).</li>
 </ol>
 <p>There is no explicit initialisation. The first fltk call, here the <code>Window</code> constructor, runs
 <a href="api/core/App.html#init"><code>App.init</code></a>. It initialises FLTK, and the calling thread becomes the <em>GUI thread</em>.
@@ -134,9 +135,9 @@ App.setVisibleFocus(false)
 <span class="k">val</span> flex = Flex.defaultFill().column()
 flex.setMargins(30, 40, 30, 40)
 flex.setPad(10)
-butInc = Button().withLabel(<span class="s">&quot;+&quot;</span>)
-frame = Frame().withLabel(count.toString)
-butDec = Button().withLabel(<span class="s">&quot;-&quot;</span>)
+<span class="k">val</span> butInc = Button().withLabel(<span class="s">&quot;+&quot;</span>)
+<span class="k">val</span> frame = Frame().withLabel(count.toString)
+<span class="k">val</span> butDec = Button().withLabel(<span class="s">&quot;-&quot;</span>)
 flex.end()
 wind.end()
 wind.show()</code></pre>

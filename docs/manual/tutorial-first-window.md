@@ -11,7 +11,7 @@ FLTK's own `test/hello.cxx`, ported
 import fltk.*
 
 val window = Window(340, 180, "hello")
-box = Frame(20, 40, 300, 100, "Hello, World!")
+val box = Frame(20, 40, 300, 100, "Hello, World!")
 box.box = BoxType.UpBox
 box.labelFont = Font.HelveticaBoldItalic // FL_BOLD + FL_ITALIC
 box.labelSize = 36
@@ -39,7 +39,8 @@ The program does five things:
    and every widget created while it is current is added to it, until `end()`. FLTK C++ and fltk-rs
    work the same way.
 5. **`window.show()`** then **`App.run()`**: show the window and run the event loop.
-   [`App.run`](api:App.run) returns when the last window is closed or hidden.
+   [`App.run`](api:App.run) returns when the last window is closed or hidden, after `App.quit()`, or
+   after macOS Quit (Cmd-Q).
 
 There is no explicit initialisation. The first fltk call, here the `Window` constructor, runs
 [`App.init`](api:App.init). It initialises FLTK, and the calling thread becomes the *GUI thread*.
@@ -74,9 +75,9 @@ val wind = Window().withSize(160, 200).withLabel("Counter")
 val flex = Flex.defaultFill().column()
 flex.setMargins(30, 40, 30, 40)
 flex.setPad(10)
-butInc = Button().withLabel("+")
-frame = Frame().withLabel(count.toString)
-butDec = Button().withLabel("-")
+val butInc = Button().withLabel("+")
+val frame = Frame().withLabel(count.toString)
+val butDec = Button().withLabel("-")
 flex.end()
 wind.end()
 wind.show()

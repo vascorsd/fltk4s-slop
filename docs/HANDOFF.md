@@ -133,7 +133,7 @@ Smaller and provable first.
    copies whole files (`<!-- snippet: path -->`). Done: 4 recipes, T1 tic-tac-toe. Next: T2
    calculator, T3 7GUIs, then the larger ones; more recipes from the catalog.
 6. **Open items from the research notes**: 4.6 (drawing stacks unbalanced when a draw hook throws
-   between a raw push and pop), 5.5's remaining case (a menu's own `setCallback`), cfltk's tree
+   between a raw push and pop; the examples use `Draw.clipped`/`withMatrix`, which pop in `finally`), cfltk's tree
    open/close icon leak (3.15, upstream; not fixable here). Ideas for fltk-effect in
    [research/fp-architectures.md](research/fp-architectures.md).
 7. **An intermittent failure to look at:** `go/timeout` (a repeating 0.1 s timer) once ended

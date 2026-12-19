@@ -88,7 +88,7 @@ shows the 256-colour palette. From FLTK's `test/color_chooser.cxx`
 ([fltktest/ColorChooser.scala](../../examples/upstream/src/main/scala/fltktest/ColorChooser.scala)):
 
 ```scala
-c = Dialog.showColormap(c)
+c = Dialog.showColormap(c) // c: a var holding the current colour
 // ...
 Dialog.colorChooser("New color:", ColorMode.Hsv, c.toRgb) match
 ```

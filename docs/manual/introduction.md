@@ -61,26 +61,57 @@ core doesn't wrap. [The three layers](layers.md) explains each layer and follows
 
 ## A taste
 
-This is fltk-rs's `hello_button` example, ported to `fltk-core`
-([source](../../examples/upstream/src/main/scala/rs/HelloButton.scala)):
+A complete program, based on fltk-rs's `hello_button` example: a window with a text and a button that
+changes it. Copy it into a project that depends on `fltk-core`, or run it from this repository with
+`examples/learn/run.sh hello.HelloButton`.
 
+<!-- snippet: ../../examples/learn/src/main/scala/hello/HelloButton.scala -->
 ```scala
+package hello
+
 import fltk.*
 
-val wind = Window(100, 100, 400, 300, "Hello from rust")
-frame = Frame(0, 0, 400, 200, "")
-button = Button(160, 210, 80, 40, "Click me!")
-wind.end()
-wind.show()
-button.setCallback(_ => frame.label = "Hello World!")
-App.run()
+/** A window with a text area and a button; clicking the button changes the text. */
+object HelloButton:
+  def main(args: Array[String]): Unit =
+    val window = Window(100, 100, 400, 300, "Hello")
+    val frame  = Frame(0, 0, 400, 200, "")
+    val button = Button(160, 210, 80, 40, "Click me!")
+    window.end()
+    window.show()
+    button.setCallback(_ => frame.label = "Hello World!")
+    App.run()
 ```
 
-`frame` and `button` are fields of the example object, so its self-test can reach them.
+![The first program after a click](../screenshots/learn_hello_hello_button.png)
 
-Here is the same program in the fp layer, where widgets are `Resource`s and clicks are a `Stream`
-([source](../../examples/fp/src/main/scala/rs/HelloButton.scala)). The
-[fp tutorial](tutorial-fp.md) covers it.
+The same program in the fp layer, where widgets are `Resource`s and clicks are a `Stream`
+(`examples/learn/run.sh hello.HelloButtonFp`). The [fp tutorial](tutorial-fp.md) covers it.
+
+<!-- snippet: ../../examples/learn/src/main/scala/hello/HelloButtonFp.scala -->
+```scala
+package hello
+
+import cats.effect.{IO, Resource}
+import fltk.effect.*
+
+/** The same program with the fp layer: the widgets are Resources (deleted
+  * when `use` ends) and the button's clicks are a Stream that sets the label.
+  */
+object HelloButtonFp extends FltkApp.Simple:
+  def run(gui: Gui): IO[Unit] =
+    val ui = for
+      window <- gui.window(fltk.Window(100, 100, 400, 300, "Hello"))
+      frame  <- window.frame(0, 0, 400, 200)
+      button <- window.button(160, 210, 80, 40, "Click me!")
+      _      <- Resource.eval(window.show)
+      clicks <- button.subscribeCallbacks(_ => "Hello World!")
+    yield (window, frame, clicks)
+    ui.use { (window, frame, clicks) =>
+      // Until the window is closed, every click sets the frame's label.
+      IO.race(window.closeRequested, clicks.through(frame.labels).compile.drain).void
+    }
+```
 
 ## Where to go next
 
@@ -88,6 +119,6 @@ Here is the same program in the fp layer, where widgets are `Resource`s and clic
   [A first window](tutorial-first-window.md).
 - Coming from fltk-rs or FLTK C++: [Names](concepts-names.md) and
   [How to read the reference](api-guide.md).
-- Looking for something that works already: the [Examples catalog](../EXAMPLES.md) has 188 runnable,
+- Looking for something that works already: the [Examples catalog](../EXAMPLES.md) has about 210 runnable,
   self-checking programs. [Recipes](recipes.md) points to the right one for common tasks.
 - Hit something strange: [Gotchas](gotchas.md) and [Findings](../FINDINGS.md).

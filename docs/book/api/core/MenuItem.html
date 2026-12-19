@@ -330,8 +330,8 @@ Idempotent. Throws if a menu still uses the array (<code>setMenu</code>).</p>
 <h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
 <h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> apply(labels: String*): MenuItem</code></pre>
-<p>A standalone menu (for <code>popup</code>/<code>pulldown</code>): one item per label; use
-&quot;/&quot; in labels for submenus is NOT supported here (FLTK&#x27;s flat array).
+<p>A standalone menu (for <code>popup</code>/<code>pulldown</code>): one item per label;
+&quot;/&quot; in a label doesn&#x27;t make a submenu here (a flat array).
 The returned handle is the first item and owns the array: <code>close()</code> it.</p>
 <ul>
 <li><a href="../sys/menu.html#Fl_Menu_Item_new"><code>Fl_Menu_Item_new</code></a> → C++ cfltk: 7-line body in <code>cfl_menu.cpp</code></li>
