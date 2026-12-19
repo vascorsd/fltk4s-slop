@@ -92,25 +92,25 @@ object TableSpreadsheet extends harness.Example:
 
         case TableContext.ColHeader =>               // table wants us to draw a column heading (C is column)
           Draw.setFont(Font.HelveticaBold, 14)       // set font for heading to bold
-          Draw.pushClip(x, y, ww, hh)                // clip region for text
-          Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh, table.colHeaderColor)
-          Draw.setDrawColor(Color.Black)
-          if c == table.cols - 1 then                // Last column? show 'TOTAL'
-            Draw.drawTextBox("TOTAL", x, y, ww, hh, Align.Center)
-          else                                       // Not last column? show column letter
-            Draw.drawTextBox(s"${('A' + c).toChar}", x, y, ww, hh, Align.Center)
-          Draw.popClip()
+          Draw.clipped(x, y, ww, hh) {               // clip region for text
+            Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh, table.colHeaderColor)
+            Draw.setDrawColor(Color.Black)
+            if c == table.cols - 1 then              // Last column? show 'TOTAL'
+              Draw.drawTextBox("TOTAL", x, y, ww, hh, Align.Center)
+            else                                     // Not last column? show column letter
+              Draw.drawTextBox(s"${('A' + c).toChar}", x, y, ww, hh, Align.Center)
+          }
 
         case TableContext.RowHeader =>               // table wants us to draw a row heading (R is row)
           Draw.setFont(Font.HelveticaBold, 14)       // set font for row heading to bold
-          Draw.pushClip(x, y, ww, hh)
-          Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh, table.rowHeaderColor)
-          Draw.setDrawColor(Color.Black)
-          if r == table.rows - 1 then                // Last row? Show 'Total'
-            Draw.drawTextBox("TOTAL", x, y, ww, hh, Align.Center)
-          else                                       // Not last row? show row#
-            Draw.drawTextBox(s"${r + 1}", x, y, ww, hh, Align.Center)
-          Draw.popClip()
+          Draw.clipped(x, y, ww, hh) {
+            Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh, table.rowHeaderColor)
+            Draw.setDrawColor(Color.Black)
+            if r == table.rows - 1 then              // Last row? Show 'Total'
+              Draw.drawTextBox("TOTAL", x, y, ww, hh, Align.Center)
+            else                                     // Not last row? show row#
+              Draw.drawTextBox(s"${r + 1}", x, y, ww, hh, Align.Center)
+          }
 
         case TableContext.Cell =>                    // table wants us to draw a cell
           if r == rowEdit && c == colEdit && input.visible then
@@ -123,19 +123,19 @@ object TableSpreadsheet extends harness.Example:
               Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh,
                 if table.isSelected(r, c) then Color(0xddffdd00) else Color(0xbbddbb00)) // money green
             // Text
-            Draw.pushClip(x + 3, y + 3, ww - 6, hh - 6)
-            Draw.setDrawColor(Color.Black)
-            if c == table.cols - 1 || r == table.rows - 1 then // Last row or col? Show total
-              Draw.setFont(Font.HelveticaBold, 14)   // ..in bold font
-              val s =
-                if c == table.cols - 1 && r == table.rows - 1 then sumAll() // Last row+col? Total all cells
-                else if c == table.cols - 1 then sumCols(r)                 // Row subtotal
-                else sumRows(c)                                             // Col subtotal
-              Draw.drawTextBox(s.toString, x + 3, y + 3, ww - 6, hh - 6, Align.Right)
-            else                                     // Not last row or col? Show cell contents
-              Draw.setFont(Font.Helvetica, 14)       // ..in regular font
-              Draw.drawTextBox(values(r)(c).toString, x + 3, y + 3, ww - 6, hh - 6, Align.Right)
-            Draw.popClip()
+            Draw.clipped(x + 3, y + 3, ww - 6, hh - 6) {
+              Draw.setDrawColor(Color.Black)
+              if c == table.cols - 1 || r == table.rows - 1 then // Last row or col? Show total
+                Draw.setFont(Font.HelveticaBold, 14) // ..in bold font
+                val s =
+                  if c == table.cols - 1 && r == table.rows - 1 then sumAll() // Last row+col? Total all cells
+                  else if c == table.cols - 1 then sumCols(r)                 // Row subtotal
+                  else sumRows(c)                                             // Col subtotal
+                Draw.drawTextBox(s.toString, x + 3, y + 3, ww - 6, hh - 6, Align.Right)
+              else                                   // Not last row or col? Show cell contents
+                Draw.setFont(Font.Helvetica, 14)     // ..in regular font
+                Draw.drawTextBox(values(r)(c).toString, x + 3, y + 3, ww - 6, hh - 6, Align.Right)
+            }
 
         case TableContext.RcResize =>                // table resizing rows or columns
           if input.visible then

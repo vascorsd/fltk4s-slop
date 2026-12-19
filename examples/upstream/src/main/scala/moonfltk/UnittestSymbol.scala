@@ -37,22 +37,22 @@ object UnittestSymbol extends harness.Example:
     self = CustomWidget(0, 0, 400, 600)
     self.draw({ w =>
       val (x0, y0, w0, h0) = (w.x, w.y, w.w, w.h)
-      Draw.pushClip(x0, y0, w0, h0) // reset local clipping
-      // slightly off-white background
-      Draw.setDrawColor(Color.grayRamp(24 - 3))
-      Draw.rectf(x0, y0, w0, h0)
-      val fsize = 25
-      Draw.setFont(Font.Helvetica, fsize)
-      var (xx, yy) = (x0 + 10, y0 + 10)
-      for t <- Seq("Text", "@->", "@-> ", "@-> Rt Arrow", "Lt Arrow @<-", "@-> Rt/Lt @<-", "@@ At/Lt @<-", "@-> Lt/At @@", "@@ At/At @@") do
-        drawTextAndBoxes(t, xx, yy); yy += fsize + 10
-      xx = x0 + 200; yy = y0 + 10
-      for (t, lines) <- Seq("Line1\nLine2" -> 2, "@-> Line1\nLine2 @<-" -> 2, "@-> Line1\nLine2\nLine3 @<-" -> 3, "@@@@" -> 1, "@@ @@" -> 1) do
-        drawTextAndBoxes(t, xx, yy); yy += (fsize + 10) * lines
-      Draw.setFont(Font.Helvetica, 14)
-      Draw.setDrawColor(Color.Red)
-      Draw.drawText("fl.measure bounding box in RED", x0 + 10, y0 + h0 - 20)
-      Draw.popClip() // remove the local clip
+      Draw.clipped(x0, y0, w0, h0) { // reset local clipping
+        // slightly off-white background
+        Draw.setDrawColor(Color.grayRamp(24 - 3))
+        Draw.rectf(x0, y0, w0, h0)
+        val fsize = 25
+        Draw.setFont(Font.Helvetica, fsize)
+        var (xx, yy) = (x0 + 10, y0 + 10)
+        for t <- Seq("Text", "@->", "@-> ", "@-> Rt Arrow", "Lt Arrow @<-", "@-> Rt/Lt @<-", "@@ At/Lt @<-", "@-> Lt/At @@", "@@ At/At @@") do
+          drawTextAndBoxes(t, xx, yy); yy += fsize + 10
+        xx = x0 + 200; yy = y0 + 10
+        for (t, lines) <- Seq("Line1\nLine2" -> 2, "@-> Line1\nLine2 @<-" -> 2, "@-> Line1\nLine2\nLine3 @<-" -> 3, "@@@@" -> 1, "@@ @@" -> 1) do
+          drawTextAndBoxes(t, xx, yy); yy += (fsize + 10) * lines
+        Draw.setFont(Font.Helvetica, 14)
+        Draw.setDrawColor(Color.Red)
+        Draw.drawText("fl.measure bounding box in RED", x0 + 10, y0 + h0 - 20)
+      } // remove the local clip
     }, superDraw = false)
     win.end()
     win.show()

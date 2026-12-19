@@ -21,15 +21,12 @@ object Navigation extends harness.Example:
   val HEIGHT = 300
   val GRID   = 25
 
-  private val OPTION_ARROW_FOCUS = 0 // Fl::OPTION_ARROW_FOCUS (no Fl::option in core)
-  private def option(o: Int): Boolean = fltk.sys.fl.Fl_option(o) != 0
-  private def option(o: Int, on: Boolean): Unit = fltk.sys.fl.Fl_set_option(o, if on then 1 else 0)
 
   private var window: Window             = null
   private var arrowfocusButt: LightButton = null
 
   def toggleArrowFocusCb(b: LightButton): Unit =
-    option(OPTION_ARROW_FOCUS, b.value)
+    App.setOption(AppOption.ArrowFocus, b.value)
 
   def run(): Unit =
     // (argv[1] would seed rand(); without it, rand() starts from C's default seed)
@@ -37,7 +34,7 @@ object Navigation extends harness.Example:
     // Include a toggle button to control arrow focus
     arrowfocusButt = LightButton(10, HEIGHT + 10, 130, 20, " Arrow Focus")
     arrowfocusButt.setCallback(toggleArrowFocusCb)
-    arrowfocusButt.value = option(OPTION_ARROW_FOCUS) // use default
+    arrowfocusButt.value = App.option(AppOption.ArrowFocus) // use default
     arrowfocusButt.tooltip = "Control horizontal arrow key focus navigation behavior.\n" +
       "e.g. Fl::OPTION_ARROW_FOCUS"
     window.end() // don't auto-add children
@@ -77,10 +74,10 @@ object Navigation extends harness.Example:
     assert(order == order.sorted, "children aren't in reading order")
     assert(inputs.forall(i => i.w >= GRID && i.h >= GRID && i.w >= i.h))
     // the light button toggles the option
-    val before = option(OPTION_ARROW_FOCUS)
+    val before = App.option(AppOption.ArrowFocus)
     arrowfocusButt.value = !before
     arrowfocusButt.doCallback()
-    assert(option(OPTION_ARROW_FOCUS) == !before)
+    assert(App.option(AppOption.ArrowFocus) == !before)
     arrowfocusButt.value = before
     arrowfocusButt.doCallback()
-    assert(option(OPTION_ARROW_FOCUS) == before)
+    assert(App.option(AppOption.ArrowFocus) == before)

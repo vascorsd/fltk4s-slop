@@ -99,9 +99,21 @@ could change things (FLTK&#x27;s <code>Fl::ready</code>): true if events are pen
 <ul>
 <li><a href="../sys/fl.html#Fl_ready"><code>Fl_ready</code></a> → C++ <code>Fl::ready</code> — cfltk: <code>return Fl::ready()</code></li>
 </ul>
+<h3 id="option"><a class="anchor" href="#option"><code>option</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> option(o: AppOption): Boolean</code></pre>
+<p>One of FLTK&#x27;s global options (<code>Fl::option</code>). Defaults come from FLTK&#x27;s
+preferences, so they may differ between machines.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_option"><code>Fl_option</code></a> → C++ <code>Fl::option</code> — cfltk: <code>return Fl::option((Fl::Fl_Option)opt)</code></li>
+</ul>
+<h3 id="setOption"><a class="anchor" href="#setOption"><code>setOption</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setOption(o: AppOption, on: Boolean): Unit</code></pre>
+<p>Sets one of FLTK&#x27;s global options for this program (<code>Fl::option(o, b)</code>).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_option"><code>Fl_set_option</code></a> → C++ <code>Fl::option</code> — cfltk: <code>Fl::option((Fl::Fl_Option)opt, val)</code></li>
+</ul>
 <h3 id="shouldProgramQuit"><a class="anchor" href="#shouldProgramQuit"><code>shouldProgramQuit</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> shouldProgramQuit: Boolean</code></pre>
-<p>Whether the OS asked the program to quit (macOS Cmd-Q, ...).</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_should_program_quit"><code>Fl_should_program_quit</code></a> → C++ <code>Fl::program_should_quit</code> — cfltk: <code>return Fl::program_should_quit()</code></li>
 </ul>

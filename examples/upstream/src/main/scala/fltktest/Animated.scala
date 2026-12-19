@@ -80,9 +80,9 @@ object Animated extends harness.Example:
     // Test both cx/cy offset and clipping. Both borders should have a 5-pixel edge,
     // and the upper-left black box should not be visible.
     win.draw { w =>
-      Draw.pushClip(5, 5, w.w - 5, w.h - 5)
-      img(curframe).drawExt(0, 0, dim, dim, 5, 5)
-      Draw.popClip()
+      Draw.clipped(5, 5, w.w - 5, w.h - 5) {
+        img(curframe).drawExt(0, 0, dim, dim, 5, 5)
+      }
     }
     win.color = Color.rgb(142, 0, 0)
     makeImages()

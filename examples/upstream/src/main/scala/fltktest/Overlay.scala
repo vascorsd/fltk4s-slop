@@ -6,11 +6,8 @@
 
 package fltktest
 
-import scala.scalanative.unsafe.*
-import scala.util.control.NonFatal
 
 import fltk.*
-import fltk.sys.{custom_draw_callback, Fl_Overlay_Window, Fl_Widget}
 
 /** FLTK test/overlay.cxx: an Fl_Overlay_Window drawing a red rectangle in
   * its overlay plane, and four buttons (shortcuts a to d) that make it
@@ -35,18 +32,11 @@ object Overlay extends harness.Example:
     Draw.rect(drawn._1, drawn._2, drawn._3, drawn._4)
     draws += 1
 
-  // fltk-core has no overlay hook: install cfltk's draw_overlay callback
-  // directly. Exceptions must not cross into C.
-  private val drawOverlayCb: custom_draw_callback = CFuncPtr2.fromScalaFunction { (_: Ptr[Fl_Widget], _: Ptr[Byte]) =>
-    try Overlay.drawOverlay()
-    catch case NonFatal(e) => { App.errorCount += 1; App.onError(e) }
-  }
-  private def raw = ovl.raw.asInstanceOf[Ptr[Fl_Overlay_Window]]
-  def redrawOverlay(): Unit = fltk.sys.window.Fl_Overlay_Window_redraw_overlay(raw)
+  def redrawOverlay(): Unit = ovl.redrawOverlay()
 
   def run(): Unit =
     ovl = OverlayWindow(400, 400, "")
-    fltk.sys.window.Fl_Overlay_Window_draw_overlay(raw, drawOverlayCb, null)
+    ovl.drawOverlay(drawOverlay())
     def button(x: Int, y: Int, label: String, key: Char)(cb: => Unit): Button =
       val b = Button(x, y, 100, 100, label)
       b.setCallback(_ => cb)

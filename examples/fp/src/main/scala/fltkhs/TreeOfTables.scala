@@ -68,21 +68,21 @@ object TreeOfTables extends harness.FpExample:
         case TableContext.ColHeader | TableContext.RowHeader => // Drawing column/row headers
           val v = if context == TableContext.ColHeader then col else row
           val c = if context == TableContext.ColHeader then t.colHeaderColor else t.rowHeaderColor
-          Draw.pushClip(x, y, w, h)
-          val s = if mode == "SinCos" then f"${(v / 10.0) * 3.14159}%.2f" else s"$v"
-          Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, c)
-          Draw.setDrawColor(Color.Black)
-          Draw.drawTextBox(s, x, y, w, h, Align.Center)
-          Draw.popClip()
+          Draw.clipped(x, y, w, h) {
+            val s = if mode == "SinCos" then f"${(v / 10.0) * 3.14159}%.2f" else s"$v"
+            Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, c)
+            Draw.setDrawColor(Color.Black)
+            Draw.drawTextBox(s, x, y, w, h, Align.Center)
+          }
         case TableContext.Cell => // Draw data in cells
           val c = if t.isSelected(row, col) then Color.Yellow else Color.White
-          Draw.pushClip(x, y, w, h)
-          val s = cellText(mode, row, col)
-          lastText((mode, row, col)) = s
-          Draw.setDrawColor(c); Draw.rectf(x, y, w, h)                                  // bg
-          Draw.setDrawColor(Color.Gray0); Draw.drawTextBox(s, x, y, w, h, Align.Center) // text
-          Draw.setDrawColor(t.color); Draw.rect(x, y, w, h)                             // box
-          Draw.popClip()
+          Draw.clipped(x, y, w, h) {
+            val s = cellText(mode, row, col)
+            lastText((mode, row, col)) = s
+            Draw.setDrawColor(c); Draw.rectf(x, y, w, h)                                  // bg
+            Draw.setDrawColor(Color.Gray0); Draw.drawTextBox(s, x, y, w, h, Align.Center) // text
+            Draw.setDrawColor(t.color); Draw.rect(x, y, w, h)                             // box
+          }
         case _ => ()
     }
     table

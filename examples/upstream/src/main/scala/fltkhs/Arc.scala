@@ -27,27 +27,27 @@ object Arc extends harness.Example:
   private var sliders: Seq[HorValueSlider] = Nil
 
   def draw(w: Widget): Unit =
-    Draw.pushClip(w.x, w.y, w.w, w.h)
-    Draw.setDrawColor(Color.Dark3)
-    Draw.rectf(w.x, w.y, w.w, w.h)
-    Draw.pushMatrix()
-    if args(5) != 0 then
-      Draw.translate(w.x + w.w / 2.0, w.y + w.h / 2.0)
-      Draw.rotate(args(5))
-      Draw.translate(-(w.x + w.w / 2.0), -(w.y + w.h / 2.0))
-    Draw.setDrawColor(Color.White)
-    Draw.translate(w.x, w.y)
-    Draw.beginComplexPolygon()
-    Draw.arc2(args(0), args(1), args(2), args(3), args(4))
-    Draw.gap()
-    Draw.arc2(140, 140, 20, 0, -360)
-    Draw.endComplexPolygon()
-    Draw.setDrawColor(Color.Red)
-    Draw.beginLine()
-    Draw.arc2(args(0), args(1), args(2), args(3), args(4))
-    Draw.endLine()
-    Draw.popMatrix()
-    Draw.popClip()
+    Draw.clipped(w.x, w.y, w.w, w.h) {
+      Draw.setDrawColor(Color.Dark3)
+      Draw.rectf(w.x, w.y, w.w, w.h)
+      Draw.pushMatrix()
+      if args(5) != 0 then
+        Draw.translate(w.x + w.w / 2.0, w.y + w.h / 2.0)
+        Draw.rotate(args(5))
+        Draw.translate(-(w.x + w.w / 2.0), -(w.y + w.h / 2.0))
+      Draw.setDrawColor(Color.White)
+      Draw.translate(w.x, w.y)
+      Draw.beginComplexPolygon()
+      Draw.arc2(args(0), args(1), args(2), args(3), args(4))
+      Draw.gap()
+      Draw.arc2(140, 140, 20, 0, -360)
+      Draw.endComplexPolygon()
+      Draw.setDrawColor(Color.Red)
+      Draw.beginLine()
+      Draw.arc2(args(0), args(1), args(2), args(3), args(4))
+      Draw.endLine()
+      Draw.popMatrix()
+    }
 
   def run(): Unit =
     val window = DoubleWindow(300, 500, "")

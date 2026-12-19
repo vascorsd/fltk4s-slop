@@ -96,9 +96,9 @@ object DraggableGroup extends harness.Example:
               var nX = eventX - xoff // new x coordinate
               var nY = eventY - yoff // new y coordinate
 
-              // left/right and top/bottom border width (Fl::box_dx/box_dy: not in fltk-core)
-              val bbx = fltk.sys.fl.Fl_box_dx(g.box.code)
-              val bby = fltk.sys.fl.Fl_box_dy(g.box.code)
+              // left/right and top/bottom border width (Fl::box_dx/box_dy)
+              val bbx = g.box.dx
+              val bby = g.box.dy
 
               // keep the widget inside its parent's borders
 
@@ -236,8 +236,8 @@ object DraggableGroup extends harness.Example:
   override def selfTest(): Unit =
     def pos(w: Widget) = (w.x, w.y)
     val d   = dobj.widget
-    val bbx = fltk.sys.fl.Fl_box_dx(BoxType.UpBox.code)
-    val bby = fltk.sys.fl.Fl_box_dy(BoxType.UpBox.code)
+    val bbx = BoxType.UpBox.dx
+    val bby = BoxType.UpBox.dy
     assert(d.find(b1) == 0 && d.childCount == 2)
     // right-press on the red square in dobj (offset 5,5): it's raised to the top
     assert(dobj.handle(Event.Push, 30, 30, 3, Some(b1)))

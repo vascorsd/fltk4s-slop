@@ -82,6 +82,7 @@
 <tbody>
 <tr><td><a href="enums.html#Align"><code>Align</code></a></td><td style="text-align:right">24</td><td>FLTK&#x27;s <code>Fl_Align</code>.</td></tr>
 <tr><td><a href="enums.html#AnimGifFlags"><code>AnimGifFlags</code></a></td><td style="text-align:right">7</td><td>Options for <a href="core/AnimGifImage.html"><code>AnimGifImage</code></a> (FLTK&#x27;s <code>Fl_Anim_GIF_Image</code> flags).</td></tr>
+<tr><td><a href="enums.html#AppOption"><code>AppOption</code></a></td><td style="text-align:right">10</td><td>FLTK&#x27;s global options (<code>Fl::Fl_Option</code>, in FLTK&#x27;s order: the ordinal is FLTK&#x27;s value).</td></tr>
 <tr><td><a href="enums.html#Attrib"><code>Attrib</code></a></td><td style="text-align:right">7</td><td>Text attributes of terminal cells (<code>Fl_Terminal::Attrib</code>).</td></tr>
 <tr><td><a href="enums.html#BeepType"><code>BeepType</code></a></td><td style="text-align:right">6</td><td>FLTK&#x27;s <code>Fl_BeepType</code>.</td></tr>
 <tr><td><a href="enums.html#BoxType"><code>BoxType</code></a></td><td style="text-align:right">71</td><td>FLTK&#x27;s <code>Fl_BoxType</code>.</td></tr>
@@ -208,6 +209,24 @@
 <li><span class="target" id="AnimGifFlags.bar"></span><code>def |(o: AnimGifFlags): AnimGifFlags</code></li>
 <li><span class="target" id="AnimGifFlags.code"></span><code>def code: Int</code></li>
 </ul>
+<h2 id="AppOption"><a class="anchor" href="#AppOption"><code>AppOption</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/AppExtras.scala"><code>AppExtras.scala</code></a></p>
+<p>FLTK&#x27;s global options (<code>Fl::Fl_Option</code>, in FLTK&#x27;s order: the ordinal is
+FLTK&#x27;s value).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="AppOption.ArrowFocus"></span><code>ArrowFocus</code></td><td></td><td>Moving the text cursor past the end of a text widget moves the focus to the next one (FLTK&#x27;s old behaviour; off by default).</td></tr>
+<tr><td><span class="target" id="AppOption.VisibleFocus"></span><code>VisibleFocus</code></td><td></td><td>Draw a dotted focus box (on by default).</td></tr>
+<tr><td><span class="target" id="AppOption.DndText"></span><code>DndText</code></td><td></td><td>Drag and drop of text from text widgets (on by default).</td></tr>
+<tr><td><span class="target" id="AppOption.ShowTooltips"></span><code>ShowTooltips</code></td><td></td><td>Show tooltips (on by default).</td></tr>
+<tr><td><span class="target" id="AppOption.FnfcUsesGtk"></span><code>FnfcUsesGtk</code></td><td></td><td>Linux/Unix only: GTK file dialogs.</td></tr>
+<tr><td><span class="target" id="AppOption.FnfcUsesZenity"></span><code>FnfcUsesZenity</code></td><td></td><td>Wayland/X11 only: Zenity file dialogs.</td></tr>
+<tr><td><span class="target" id="AppOption.FnfcUsesKdialog"></span><code>FnfcUsesKdialog</code></td><td></td><td>Wayland/X11 only: kdialog file dialogs.</td></tr>
+<tr><td><span class="target" id="AppOption.PrinterUsesGtk"></span><code>PrinterUsesGtk</code></td><td></td><td>Linux/Unix only: the GTK printer dialog.</td></tr>
+<tr><td><span class="target" id="AppOption.ShowScaling"></span><code>ShowScaling</code></td><td></td><td>Show the zoom factor in a transient window when it changes (on by default).</td></tr>
+<tr><td><span class="target" id="AppOption.SimpleZoomShortcut"></span><code>SimpleZoomShortcut</code></td><td></td><td>Ctrl and the &#x27;+&#x27; key zoom in without Shift (no effect on macOS).</td></tr>
+</tbody></table></div>
 <h2 id="Attrib"><a class="anchor" href="#Attrib"><code>Attrib</code></a></h2>
 <p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/Terminal.scala"><code>Terminal.scala</code></a></p>
 <p>Text attributes of terminal cells (<code>Fl_Terminal::Attrib</code>).</p>
@@ -332,6 +351,10 @@
 <p>Other members:</p>
 <ul>
 <li><span class="target" id="BoxType.apply"></span><code>def apply(code: Int): BoxType</code></li>
+<li><span class="target" id="BoxType.dx"></span><code>def dx: Int</code>: Width of the box&#x27;s left border: where the inside starts (<code>Fl::box_dx</code>).</li>
+<li><span class="target" id="BoxType.dy"></span><code>def dy: Int</code>: Height of the box&#x27;s top border (<code>Fl::box_dy</code>).</li>
+<li><span class="target" id="BoxType.dw"></span><code>def dw: Int</code>: Left plus right border: the inside is <code>w - dw</code> wide (<code>Fl::box_dw</code>).</li>
+<li><span class="target" id="BoxType.dh"></span><code>def dh: Int</code>: Top plus bottom border: the inside is <code>h - dh</code> high (<code>Fl::box_dh</code>).</li>
 <li><span class="target" id="BoxType.code"></span><code>def code: Int</code></li>
 <li><span class="target" id="BoxType.bar"></span><code>def |(o: BoxType): BoxType</code></li>
 <li><span class="target" id="BoxType.amp"></span><code>def &amp;(o: BoxType): BoxType</code></li>

@@ -126,8 +126,8 @@ Smaller and provable first.
    one owner per handle hook in fltk-effect, streams that end on release, and the fp soak test.
 4. **Done:** duplication between core and fp examples: `examples/shared` (screenshots, PNG writing,
    `FlSchemeChoice`, `ResizeArrows`, `ResizeRule`, the terminal port's checks) is compiled into both.
-5. **Typed wrappers for core gaps** (FINDINGS §12): `Fl::option`, overlay drawing, settable event
-   data, animated GIF loading, `box_dx`/`box_dy`. Examples reach some of these through FLTK's
+5. **Typed wrappers for core gaps** (FINDINGS §12): settable event data, animated GIF loading,
+   `box_dx`/`box_dy` (`Fl::option` and overlay drawing are done). Examples reach some of these through FLTK's
    mangled C++ names, which is not acceptable in the library.
 6. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one
    checked conversion used by all ~128 call sites.
@@ -144,5 +144,8 @@ Smaller and provable first.
    between a raw push and pop), 5.5's remaining case (a menu's own `setCallback`), cfltk's tree
    open/close icon leak (3.15). Ideas for fltk-effect in
    [research/fp-architectures.md](research/fp-architectures.md).
-10. **More FLTK programs** (49 pending, all large or FLUID-based), each after a safety read.
-11. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.
+10. **An intermittent failure to look at:** `go/timeout` (a repeating 0.1 s timer) once ended
+    abnormally in a full core smoke run (2026-12-19, after the research-round fixes); 86 reruns
+    under the same conditions all passed. Cause unknown: watch for it in full runs.
+11. **More FLTK programs** (49 pending, all large or FLUID-based), each after a safety read.
+12. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.

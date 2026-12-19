@@ -69,20 +69,20 @@ object TableSpreadsheet extends harness.FpExample:
       context match
         case TableContext.ColHeader => // table wants us to draw a column heading (C is column)
           Draw.setFont(Font.HelveticaBold, 14) // set font for heading to bold
-          Draw.pushClip(x, y, ww, hh)          // clip region for text
-          Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh, table.colHeaderColor)
-          Draw.setDrawColor(Color.Black)
-          // Last column? show 'TOTAL', else the column letter
-          Draw.drawTextBox(if c == table.cols - 1 then "TOTAL" else s"${('A' + c).toChar}", x, y, ww, hh, Align.Center)
-          Draw.popClip()
+          Draw.clipped(x, y, ww, hh) {         // clip region for text
+            Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh, table.colHeaderColor)
+            Draw.setDrawColor(Color.Black)
+            // Last column? show 'TOTAL', else the column letter
+            Draw.drawTextBox(if c == table.cols - 1 then "TOTAL" else s"${('A' + c).toChar}", x, y, ww, hh, Align.Center)
+          }
         case TableContext.RowHeader => // table wants us to draw a row heading (R is row)
           Draw.setFont(Font.HelveticaBold, 14)
-          Draw.pushClip(x, y, ww, hh)
-          Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh, table.rowHeaderColor)
-          Draw.setDrawColor(Color.Black)
-          // Last row? Show 'Total', else the row number
-          Draw.drawTextBox(if r == table.rows - 1 then "TOTAL" else s"${r + 1}", x, y, ww, hh, Align.Center)
-          Draw.popClip()
+          Draw.clipped(x, y, ww, hh) {
+            Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh, table.rowHeaderColor)
+            Draw.setDrawColor(Color.Black)
+            // Last row? Show 'Total', else the row number
+            Draw.drawTextBox(if r == table.rows - 1 then "TOTAL" else s"${r + 1}", x, y, ww, hh, Align.Center)
+          }
         case TableContext.Cell => // table wants us to draw a cell
           if r == s.rowEdit && c == s.colEdit && input.visible then () // dont draw for cell with input widget over it
           else
@@ -93,19 +93,19 @@ object TableSpreadsheet extends harness.FpExample:
               Draw.drawBox(BoxType.ThinUpBox, x, y, ww, hh,
                 if table.isSelected(r, c) then Color(0xddffdd00) else Color(0xbbddbb00)) // money green
             // Text
-            Draw.pushClip(x + 3, y + 3, ww - 6, hh - 6)
-            Draw.setDrawColor(Color.Black)
-            if c == table.cols - 1 || r == table.rows - 1 then // Last row or col? Show total
-              Draw.setFont(Font.HelveticaBold, 14)             // ..in bold font
-              val t =
-                if c == table.cols - 1 && r == table.rows - 1 then s.sumAll // Last row+col? Total all cells
-                else if c == table.cols - 1 then s.sumCols(r)               // Row subtotal
-                else s.sumRows(c)                                           // Col subtotal
-              Draw.drawTextBox(t.toString, x + 3, y + 3, ww - 6, hh - 6, Align.Right)
-            else // Not last row or col? Show cell contents
-              Draw.setFont(Font.Helvetica, 14) // ..in regular font
-              Draw.drawTextBox(s.values(r)(c).toString, x + 3, y + 3, ww - 6, hh - 6, Align.Right)
-            Draw.popClip()
+            Draw.clipped(x + 3, y + 3, ww - 6, hh - 6) {
+              Draw.setDrawColor(Color.Black)
+              if c == table.cols - 1 || r == table.rows - 1 then // Last row or col? Show total
+                Draw.setFont(Font.HelveticaBold, 14)             // ..in bold font
+                val t =
+                  if c == table.cols - 1 && r == table.rows - 1 then s.sumAll // Last row+col? Total all cells
+                  else if c == table.cols - 1 then s.sumCols(r)               // Row subtotal
+                  else s.sumRows(c)                                           // Col subtotal
+                Draw.drawTextBox(t.toString, x + 3, y + 3, ww - 6, hh - 6, Align.Right)
+              else // Not last row or col? Show cell contents
+                Draw.setFont(Font.Helvetica, 14) // ..in regular font
+                Draw.drawTextBox(s.values(r)(c).toString, x + 3, y + 3, ww - 6, hh - 6, Align.Right)
+            }
         case TableContext.RcResize => // table resizing rows or columns
           if input.visible then
             val (cx, cy, cw, ch) = table.findCell(TableContext.Table, s.rowEdit, s.colEdit).getOrElse((0, 0, 0, 0))

@@ -77,13 +77,30 @@
 <main class="content">
 <h1 id="overlaywindow"><a class="anchor" href="#overlaywindow"><code>OverlayWindow</code></a></h1>
 <p><strong>widget class</strong> <code>fltk.OverlayWindow</code> · FLTK C++ class <code>Fl_Overlay_Window</code> · cfltk <code>Fl_Overlay_Window_*</code> in <code>fltk.sys.window</code> (from <code>cfltk/cfl_window.h</code>) · source: <a href="../../../../modules/fltk-core/src/main/scala/fltk/widgets.scala"><code>widgets.scala</code></a></p>
-<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> OverlayWindow <span class="k">private</span>[fltk] (r: Raw, created: Boolean) <span class="k">extends</span> Widget(r, fltk.ops.Fl_Overlay_Window, created), GroupExt, WindowExt</code></pre>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> OverlayWindow <span class="k">private</span>[fltk] (r: Raw, created: Boolean) <span class="k">extends</span> Widget(r, fltk.ops.Fl_Overlay_Window, created), GroupExt, WindowExt, OverlayWindowMethods</code></pre>
 <pre><code class="language-scala"><span class="k">object</span> OverlayWindow <span class="k">extends</span> WindowCompanion[OverlayWindow](fltk.ops.Fl_Overlay_Window, <span class="k">new</span> OverlayWindow(_, true))</code></pre>
 <p>FLTK&#x27;s <code>Fl_Overlay_Window</code>.</p>
 <h2 id="constructors"><a class="anchor" href="#constructors">Constructors</a></h2>
 <p>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <code>OverlayWindow(x, y, w, h, label = &quot;&quot;)</code> and <code>OverlayWindow()</code> (all zero; size it later or put it in a layout). The new widget is added to the current group.</p>
 <ul>
 <li><a href="../sys/families.html#WIDGET_DEFINE.new"><code>Fl_Overlay_Window_new</code></a> → C++ <code>new Fl_Overlay_Window</code> — cfltk: <code>new T_Derived(x, y, width, height, title)</code></li>
+</ul>
+<h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="drawOverlay"><a class="anchor" href="#drawOverlay"><code>drawOverlay</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> drawOverlay(f: =&gt; Unit): Unit</code></pre>
+<p>Draws the overlay: FLTK calls <code>f</code> (with the drawing functions of
+<a href="Draw.html"><code>Draw</code></a>) on top of the window&#x27;s normal drawing, after <a href="OverlayWindow.html#redrawOverlay"><code>redrawOverlay</code></a>.
+Replaces any earlier overlay drawing. Like the Rust <code>draw_overlay</code>.</p>
+<p><em>From <code>OverlayWindowMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/window.html#Fl_Overlay_Window_draw_overlay"><code>Fl_Overlay_Window_draw_overlay</code></a> → C++ cfltk: 2-line body in <code>cfl_window.cpp</code></li>
+</ul>
+<h3 id="redrawOverlay"><a class="anchor" href="#redrawOverlay"><code>redrawOverlay</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> redrawOverlay(): Unit</code></pre>
+<p>Asks FLTK to draw the overlay again (cheap: the window isn&#x27;t redrawn).</p>
+<p><em>From <code>OverlayWindowMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/window.html#Fl_Overlay_Window_redraw_overlay"><code>Fl_Overlay_Window_redraw_overlay</code></a> → C++ <code>Fl_Overlay_Window::redraw_overlay</code> — cfltk: <code>self-&gt;redraw_overlay()</code></li>
 </ul>
 <h2 id="inherited"><a class="anchor" href="#inherited">Inherited</a></h2>
 <ul>
@@ -94,7 +111,7 @@
 <li>From <a href="WidgetCompanion.html"><code>WidgetCompanion</code></a>: <a href="WidgetCompanion.html#apply"><code>apply</code></a>, <a href="WidgetCompanion.html#unsafeFromRaw"><code>unsafeFromRaw</code></a></li>
 </ul>
 
-<nav class="pager"><a class="prev" href="OverlayGroup.html" title="OverlayGroup">&larr; OverlayGroup</a><a class="next" href="Pack.html" title="Pack">Pack &rarr;</a></nav>
+<nav class="pager"><a class="prev" href="OverlayGroup.html" title="OverlayGroup">&larr; OverlayGroup</a><a class="next" href="OverlayWindowMethods.html" title="OverlayWindowMethods">OverlayWindowMethods &rarr;</a></nav>
 </main>
 </div>
 <script src="../../search-index.js"></script>

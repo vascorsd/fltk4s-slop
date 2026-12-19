@@ -47,7 +47,7 @@ object ResearchFixes extends harness.Example:
     deleter = Button(170, 110, 140, 30, "delete both")
     deleter.setCallback { _ =>
       try { doomed.delete(); child.delete() }
-      catch case t: Throwable => deleteError = Some(t)
+      catch case scala.util.control.NonFatal(t) => deleteError = Some(t)
     }
 
     menu = MenuButton(10, 170, 140, 30, "menu")

@@ -39,19 +39,19 @@ object TableWithRightClickMenu extends harness.FpExample:
 
   // Draw the row/col headings: a dark thin upbox with the text inside.
   private def drawHeader(t: fltk.Table, s: String, x: Int, y: Int, w: Int, h: Int): Unit =
-    Draw.pushClip(x, y, w, h)
-    Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, t.rowHeaderColor)
-    Draw.setDrawColor(Color.Black)
-    Draw.drawTextBox(s, x, y, w, h, Align.Center)
-    Draw.popClip()
+    Draw.clipped(x, y, w, h) {
+      Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, t.rowHeaderColor)
+      Draw.setDrawColor(Color.Black)
+      Draw.drawTextBox(s, x, y, w, h, Align.Center)
+    }
 
   // Draw the cells
   private def drawCell(t: fltk.Table, s: String, x: Int, y: Int, w: Int, h: Int): Unit =
-    Draw.pushClip(x, y, w, h)
-    Draw.setDrawColor(Color.White); Draw.rectf(x, y, w, h)                         // Draw cell bg
-    Draw.setDrawColor(Color.Gray0); Draw.drawTextBox(s, x, y, w, h, Align.Center) // Draw cell text
-    Draw.setDrawColor(t.color); Draw.rect(x, y, w, h)                              // Draw box border
-    Draw.popClip()
+    Draw.clipped(x, y, w, h) {
+      Draw.setDrawColor(Color.White); Draw.rectf(x, y, w, h)                         // Draw cell bg
+      Draw.setDrawColor(Color.Gray0); Draw.drawTextBox(s, x, y, w, h, Align.Center) // Draw cell text
+      Draw.setDrawColor(t.color); Draw.rect(x, y, w, h)                              // Draw box border
+    }
 
   /** MyTable: the table, its options and its cell drawing. */
   private def myTable(x: Int, y: Int, w: Int, h: Int): fltk.Table =

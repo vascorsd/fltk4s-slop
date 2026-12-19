@@ -96,9 +96,9 @@ object DraggableGroup extends harness.FpExample:
     var drag: Option[Drag] = None // GUI thread
 
     def handle(e: Event, x: Int, y: Int, button: Int, below: Option[fltk.Widget]): Boolean =
-      // left/right and top/bottom border width (Fl::box_dx/box_dy: not in fltk-core)
-      val bbx  = fltk.sys.fl.Fl_box_dx(g.box.code)
-      val bby  = fltk.sys.fl.Fl_box_dy(g.box.code)
+      // left/right and top/bottom border width (Fl::box_dx/box_dy)
+      val bbx  = g.box.dx
+      val bby  = g.box.dy
       val area = Area(g.x + bbx, g.y + bby, g.x + g.w - bbx, g.y + g.h - bby, g.children)
       val (next, used, acts) = decide(drag, Mouse(e, x, y, button, below), area, w => (w.x, w.y, w.w, w.h))
       drag = next
@@ -192,8 +192,8 @@ object DraggableGroup extends harness.FpExample:
     for
       _ <- gui.exec {
              val (d, b1c, b3c, b5c, d2) = (dobj.g, b1.core, b3.core, b5.core, dobj2.core)
-             val bbx = fltk.sys.fl.Fl_box_dx(BoxType.UpBox.code)
-             val bby = fltk.sys.fl.Fl_box_dy(BoxType.UpBox.code)
+             val bbx = BoxType.UpBox.dx
+             val bby = BoxType.UpBox.dy
              assert(d.find(b1c) == 0 && d.childCount == 2)
              // right-press on the red square in dobj (offset 5,5): it's raised to the top
              assert(dobj.handle(Event.Push, 30, 30, 3, Some(b1c)))

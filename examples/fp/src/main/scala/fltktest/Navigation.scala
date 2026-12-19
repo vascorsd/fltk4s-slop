@@ -28,9 +28,6 @@ object Navigation extends harness.FpExample:
   val HEIGHT = 300
   val GRID   = 25
 
-  private val OPTION_ARROW_FOCUS = 0 // Fl::OPTION_ARROW_FOCUS (no Fl::option in core)
-  private def option(o: Int): Boolean = fltk.sys.fl.Fl_option(o) != 0
-  private def option(o: Int, on: Boolean): Unit = fltk.sys.fl.Fl_set_option(o, if on then 1 else 0)
 
   final case class Ui(window: Window, arrowfocusButt: Widget[fltk.LightButton], toggled: fs2.concurrent.SignallingRef[IO, Int], logic: IO[Nothing])
 
@@ -66,7 +63,7 @@ object Navigation extends harness.FpExample:
       // Include a toggle button to control arrow focus
       butt   <- window.child {
                   val b = fltk.LightButton(10, HEIGHT + 10, 130, 20, " Arrow Focus")
-                  b.value = option(OPTION_ARROW_FOCUS) // use default
+                  b.value = fltk.App.option(fltk.AppOption.ArrowFocus) // use default
                   b.tooltip = "Control horizontal arrow key focus navigation behavior.\n" +
                     "e.g. Fl::OPTION_ARROW_FOCUS"
                   b
@@ -74,7 +71,7 @@ object Navigation extends harness.FpExample:
       _      <- Resource.eval(window.exec(addInputs) >> window.show)
       values <- butt.subscribeCallbacks(_.value)
       toggled <- Resource.eval(fs2.concurrent.SignallingRef[IO].of(0))
-      logic  <- Logic(values.foreach(on => gui.exec(option(OPTION_ARROW_FOCUS, on)) >> toggled.update(_ + 1)).compile.drain)
+      logic  <- Logic(values.foreach(on => gui.exec(fltk.App.setOption(fltk.AppOption.ArrowFocus, on)) >> toggled.update(_ + 1)).compile.drain)
     yield Ui(window, butt, toggled, logic)
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.window.closeRequested, ui.logic).void
@@ -98,11 +95,11 @@ object Navigation extends harness.FpExample:
              }
       _ <- Check(bad.isEmpty, bad.mkString("; "))
       // the light button toggles the option
-      before <- gui.exec(option(OPTION_ARROW_FOCUS))
+      before <- gui.exec(fltk.App.option(fltk.AppOption.ArrowFocus))
       _ <- set(!before)
-      o <- gui.exec(option(OPTION_ARROW_FOCUS))
+      o <- gui.exec(fltk.App.option(fltk.AppOption.ArrowFocus))
       _ <- Check(o == !before)
       _ <- set(before)
-      o <- gui.exec(option(OPTION_ARROW_FOCUS))
+      o <- gui.exec(fltk.App.option(fltk.AppOption.ArrowFocus))
       _ <- Check(o == before)
     yield ()

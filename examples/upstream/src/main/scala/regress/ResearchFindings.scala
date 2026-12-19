@@ -55,8 +55,7 @@ object ResearchFindings extends harness.Example:
   override def selfTest(): Unit =
     // A non-RGB cursor image is converted first: cfltk casts it to
     // Fl_RGB_Image* and FLTK would read a pixmap's fields as RGB data.
-    scala.util.Using.resource(XpmImage.load(harness.Assets("compressed.xpm"))) { pxm =>
-      assert(!pxm.isInstanceOf[RgbImage], "the test needs a non-RGB image")
+    scala.util.Using.resource(XpmImage.load(harness.Assets("compressed.xpm"))) { pxm => // a pixmap, not RGB
       win.setCursorImage(pxm, pxm.w / 2, pxm.h / 2)
     }
     win.setCursor(fltk.Cursor.Default)

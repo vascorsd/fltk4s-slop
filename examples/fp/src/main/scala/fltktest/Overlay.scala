@@ -10,12 +10,9 @@ package fltktest
 
 import cats.effect.{IO, Resource}
 import cats.syntax.all.*
-import scala.scalanative.unsafe.*
-import scala.util.control.NonFatal
 
 import fltk.effect.*
 import fltk.{App, Draw}
-import fltk.sys.{custom_draw_callback, Fl_Overlay_Window, Fl_Widget}
 import harness.{Check, Mvu}
 
 /** FLTK test/overlay.cxx: an Fl_Overlay_Window drawing a red rectangle in
@@ -41,7 +38,7 @@ object Overlay extends harness.FpExample:
     case Msg.Taller   => (m._1, m._2 + 20)
     case Msg.Shorter  => (m._1, m._2 - 20)
 
-  // State of the C draw_overlay() callback (a static function): GUI thread only.
+  // State of the overlay drawing: GUI thread only.
   private var ovl: fltk.OverlayWindow = null
   private var size: Model             = (10, 10)
   /** What the last draw_overlay() drew, and how many times it ran. */
@@ -54,15 +51,6 @@ object Overlay extends harness.FpExample:
     Draw.rect(drawn._1, drawn._2, drawn._3, drawn._4)
     draws += 1
 
-  // fltk-core has no overlay hook: install cfltk's draw_overlay callback
-  // directly. Exceptions must not cross into C.
-  private val drawOverlayCb: custom_draw_callback = CFuncPtr2.fromScalaFunction { (_: Ptr[Fl_Widget], _: Ptr[Byte]) =>
-    try Overlay.drawOverlay()
-    catch case NonFatal(e) => { App.errorCount += 1; App.onError(e) }
-  }
-  private def raw = ovl.raw.asInstanceOf[Ptr[Fl_Overlay_Window]]
-  private def redrawOverlay(): Unit = fltk.sys.window.Fl_Overlay_Window_redraw_overlay(raw)
-
   final case class Ui(ovl: Widget[fltk.OverlayWindow], buttons: Seq[Button], mvu: Mvu[Model])
 
   def ui(gui: Gui): Resource[IO, Ui] =
@@ -72,14 +60,14 @@ object Overlay extends harness.FpExample:
       w <- gui.window(fltk.OverlayWindow(400, 400, ""))
       _ <- Resource.make(gui.exec {
              ovl = w.core; size = (10, 10); drawn = null; draws = 0
-             fltk.sys.window.Fl_Overlay_Window_draw_overlay(raw, drawOverlayCb, null)
+             ovl.drawOverlay(drawOverlay())
            })(_ => gui.exec { ovl = null })
       buttons <- specs.traverse { (x, y, label, key, _) =>
                    w.child { val b = fltk.Button(x, y, 100, 100, label); b.shortcut = fltk.Shortcut(key.toInt); b }
                  }
       _    <- Resource.eval(w.exec(_.makeResizable(true)) >> w.show)
       msgs <- buttons.zip(specs).traverse((b, s) => b.subscribeCallbacks(_ => s._5)).map(_.reduce(_ merge _))
-      mvu  <- Mvu[Model, Msg]((10, 10), msgs)(update)((_, m) => gui.exec { size = m; redrawOverlay() })
+      mvu  <- Mvu[Model, Msg]((10, 10), msgs)(update)((_, m) => gui.exec { size = m; ovl.redrawOverlay() })
     yield Ui(w, buttons, mvu)
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.ovl.closeRequested, ui.mvu.failed).void

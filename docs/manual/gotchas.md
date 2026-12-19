@@ -576,10 +576,10 @@ cfltk 1.5.24 has no C function for these, so neither this library nor fltk-rs ha
 `Fl_Counter::lstep`, `Fl_Flex`'s `fixed(w)` getter and `need_layout`, `FL_WHEN_CLOSED`,
 `Fl_Preferences::flush()` and `Fl_Sys_Menu_Bar::update()`. [Findings 9](../FINDINGS.md#9-missing-from-cfltk-1524-no-c-function).
 
-Some ports reach a few more FLTK features through raw calls or mangled C++ symbols. `Fl::option` and
-the overlay hook are in cfltk (`Fl_option`, `Fl_Overlay_Window_draw_overlay`) and only lack a typed
-wrapper in `fltk-core`, so the ports call `fltk.sys`. Setting event data and animated `Fl_GIF_Image`
-need mangled C++ symbols: fine for examples, not for the library.
+`Fl::option` is `App.option(AppOption.X)` / `App.setOption`, and an `OverlayWindow` draws its overlay
+with `drawOverlay { ... }` and `redrawOverlay()`. Two ports still reach FLTK through mangled C++
+symbols, because cfltk has no function for them: setting event data and animated `Fl_GIF_Image`.
+That is fine for an example, not for the library.
 [Findings 12](../FINDINGS.md#12-seen-while-porting-fltks-own-test-and-examples-programs).
 
 ## Preferences

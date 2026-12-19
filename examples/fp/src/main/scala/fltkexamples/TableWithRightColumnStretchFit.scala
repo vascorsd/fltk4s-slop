@@ -13,7 +13,6 @@ import cats.syntax.all.*
 
 import fltk.effect.*
 import fltk.{App, Draw, TableContext}
-import fltk.sys.fl
 import harness.{Check, Mvu}
 
 /** FLTK examples/table-with-right-column-stretch-fit.cxx: a two-column table
@@ -34,30 +33,30 @@ object TableWithRightColumnStretchFit extends harness.FpExample:
   // Draw the row/col headings
   //    Make this a dark thin upbox with the text inside.
   private def drawHeader(t: fltk.Table, s: String, x: Int, y: Int, w: Int, h: Int): Unit =
-    Draw.pushClip(x, y, w, h)
-    Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, t.rowHeaderColor)
-    Draw.setDrawColor(Color.Black)
-    Draw.drawTextBox(s, x, y, w, h, Align.Left)
-    Draw.popClip()
+    Draw.clipped(x, y, w, h) {
+      Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, t.rowHeaderColor)
+      Draw.setDrawColor(Color.Black)
+      Draw.drawTextBox(s, x, y, w, h, Align.Left)
+    }
 
   // Draw the cell data
   //    Dark gray text on white background with subtle border
   private def drawData(t: fltk.Table, s: String, x: Int, y: Int, w: Int, h: Int): Unit =
-    Draw.pushClip(x, y, w, h)
-    // Draw cell bg
-    Draw.setDrawColor(Color.White); Draw.rectf(x, y, w, h)
-    // Draw cell data
-    Draw.setDrawColor(Color.Gray0); Draw.drawTextBox(s, x, y, w, h, Align.Left)
-    // Draw box border
-    Draw.setDrawColor(t.color); Draw.rect(x, y, w, h)
-    Draw.popClip()
+    Draw.clipped(x, y, w, h) {
+      // Draw cell bg
+      Draw.setDrawColor(Color.White); Draw.rectf(x, y, w, h)
+      // Draw cell data
+      Draw.setDrawColor(Color.Gray0); Draw.drawTextBox(s, x, y, w, h, Align.Left)
+      // Draw box border
+      Draw.setDrawColor(t.color); Draw.rect(x, y, w, h)
+    }
 
   /** Fl_Table's `tox + tow`: the right edge of the data area, inside the
     * box and left of the vertical scrollbar when it shows.
     */
   private def dataRight(t: fltk.Table): Int =
-    val b      = t.box.code
-    val inner  = t.x + fl.Fl_box_dx(b) + t.w - fl.Fl_box_dw(b)
+    val b      = t.box
+    val inner  = t.x + b.dx + t.w - b.dw
     val scroll = if t.scrollbarSize != 0 then t.scrollbarSize else App.scrollbarSize
     if t.scrollbar.visible then inner - scroll else inner
 

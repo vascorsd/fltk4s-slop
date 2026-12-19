@@ -32,27 +32,27 @@ object Arc extends harness.FpExample:
   val names = Seq("X", "Y", "R", "start", "end", "rotate")
 
   def draw(args: Vector[Double])(w: fltk.Widget): Unit =
-    Draw.pushClip(w.x, w.y, w.w, w.h)
-    Draw.setDrawColor(Color.Dark3)
-    Draw.rectf(w.x, w.y, w.w, w.h)
-    Draw.pushMatrix()
-    if args(5) != 0 then
-      Draw.translate(w.x + w.w / 2.0, w.y + w.h / 2.0)
-      Draw.rotate(args(5))
-      Draw.translate(-(w.x + w.w / 2.0), -(w.y + w.h / 2.0))
-    Draw.setDrawColor(Color.White)
-    Draw.translate(w.x, w.y)
-    Draw.beginComplexPolygon()
-    Draw.arc2(args(0), args(1), args(2), args(3), args(4))
-    Draw.gap()
-    Draw.arc2(140, 140, 20, 0, -360)
-    Draw.endComplexPolygon()
-    Draw.setDrawColor(Color.Red)
-    Draw.beginLine()
-    Draw.arc2(args(0), args(1), args(2), args(3), args(4))
-    Draw.endLine()
-    Draw.popMatrix()
-    Draw.popClip()
+    Draw.clipped(w.x, w.y, w.w, w.h) {
+      Draw.setDrawColor(Color.Dark3)
+      Draw.rectf(w.x, w.y, w.w, w.h)
+      Draw.pushMatrix()
+      if args(5) != 0 then
+        Draw.translate(w.x + w.w / 2.0, w.y + w.h / 2.0)
+        Draw.rotate(args(5))
+        Draw.translate(-(w.x + w.w / 2.0), -(w.y + w.h / 2.0))
+      Draw.setDrawColor(Color.White)
+      Draw.translate(w.x, w.y)
+      Draw.beginComplexPolygon()
+      Draw.arc2(args(0), args(1), args(2), args(3), args(4))
+      Draw.gap()
+      Draw.arc2(140, 140, 20, 0, -360)
+      Draw.endComplexPolygon()
+      Draw.setDrawColor(Color.Red)
+      Draw.beginLine()
+      Draw.arc2(args(0), args(1), args(2), args(3), args(4))
+      Draw.endLine()
+      Draw.popMatrix()
+    }
 
   final case class Ui(win: Widget[fltk.DoubleWindow], d: Widget[fltk.CustomWidget], sliders: Seq[Widget[fltk.HorValueSlider]], mvu: Mvu[Vector[Double]])
 

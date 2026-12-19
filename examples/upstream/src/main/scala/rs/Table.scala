@@ -47,23 +47,23 @@ object Table extends harness.Example:
     App.run()
 
   private def drawHeader(txt: String, x: Int, y: Int, w: Int, h: Int): Unit =
-    Draw.pushClip(x, y, w, h)
-    Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, Color.FrameDefault)
-    Draw.setDrawColor(Color.Black)
-    Draw.setFont(Font.Helvetica, 14)
-    Draw.drawTextBox(txt, x, y, w, h, Align.Center)
-    Draw.popClip()
+    Draw.clipped(x, y, w, h) {
+      Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, Color.FrameDefault)
+      Draw.setDrawColor(Color.Black)
+      Draw.setFont(Font.Helvetica, 14)
+      Draw.drawTextBox(txt, x, y, w, h, Align.Center)
+    }
 
   // The selected flag sets the color of the cell to a grayish color, otherwise white
   private def drawData(txt: String, x: Int, y: Int, w: Int, h: Int, selected: Boolean): Unit =
-    Draw.pushClip(x, y, w, h)
-    Draw.setDrawColor(if selected then Color.fromHex(0xd3d3d3) else Color.White)
-    Draw.rectf(x, y, w, h)
-    Draw.setDrawColor(Color.Gray0)
-    Draw.setFont(Font.Helvetica, 14)
-    Draw.drawTextBox(txt, x, y, w, h, Align.Center)
-    Draw.rect(x, y, w, h)
-    Draw.popClip()
+    Draw.clipped(x, y, w, h) {
+      Draw.setDrawColor(if selected then Color.fromHex(0xd3d3d3) else Color.White)
+      Draw.rectf(x, y, w, h)
+      Draw.setDrawColor(Color.Gray0)
+      Draw.setFont(Font.Helvetica, 14)
+      Draw.drawTextBox(txt, x, y, w, h, Align.Center)
+      Draw.rect(x, y, w, h)
+    }
 
   override def selfTest(): Unit =
     assert(table.rows == 30 && table.cols == 26, s"${table.rows}x${table.cols}")

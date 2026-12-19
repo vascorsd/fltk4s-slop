@@ -76,7 +76,7 @@
 <main class="content">
 <h1 id="fltk-core-api"><a class="anchor" href="#fltk-core-api">fltk-core API</a></h1>
 <p>Package <code>fltk</code> (<a href="../../../../modules/fltk-core"><code>modules/fltk-core</code></a>): typed, synchronous, GUI-thread-confined. Generated from the Scala sources; each member lists the cfltk C function(s) it calls and the FLTK C++ those call, taken from cfltk&#x27;s sources. See <a href="../../api-guide.html">how to read the reference</a>. Enums are on <a href="../enums.html#Color">their own page</a>.</p>
-<p>Coverage: 2046 public members; 1620 call cfltk directly, 200 through another member of their type, 226 are pure Scala (no C call found by the parser).</p>
+<p>Coverage: 2052 public members; 1626 call cfltk directly, 200 through another member of their type, 226 are pure Scala (no C call found by the parser).</p>
 <h2 id="widgets"><a class="anchor" href="#widgets">Widgets</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Type</th><th>FLTK class</th><th>Families</th><th>Summary</th></tr></thead>
@@ -164,6 +164,7 @@
 <thead><tr><th>Type</th><th>Summary</th></tr></thead>
 <tbody>
 <tr><td><a href="AppExtras.html"><code>AppExtras</code></a></td><td>Mixed into <code>object App</code>: everything here is <code>App.xxx</code>.</td></tr>
+<tr><td><a href="BoxTypeExtras.html"><code>BoxTypeExtras</code></a></td><td></td></tr>
 <tr><td><a href="BrowserExt.html"><code>BrowserExt</code></a></td><td>Line lists (Rust&#x27;s <code>BrowserExt</code>): Browser, HoldBrowser, SelectBrowser, MultiBrowser, FileBrowser.</td></tr>
 <tr><td><a href="ButtonExt.html"><code>ButtonExt</code></a></td><td>Buttons (Rust&#x27;s <code>ButtonExt</code>): Button, CheckButton, RadioButton, ToggleButton, LightButton, RoundButton, ReturnButton, RepeatButton...</td></tr>
 <tr><td><a href="ColorExtras.html"><code>ColorExtras</code></a></td><td></td></tr>
@@ -253,6 +254,7 @@
 <tr><td><a href="FileDialogs.html"><code>FileDialogs</code></a></td><td>FLTK&#x27;s one-call file dialogs (<code>fl_file_chooser</code>, <code>fl_dir_chooser</code>): modal, nested event loop.</td></tr>
 <tr><td><a href="Labels.html"><code>Labels</code></a></td><td>Label text helpers.</td></tr>
 <tr><td><a href="MacAppMenu.html"><code>MacAppMenu</code></a></td><td>The macOS application menu (FLTK&#x27;s <code>Fl_Mac_App_Menu</code>); no-ops elsewhere.</td></tr>
+<tr><td><a href="OverlayWindowMethods.html"><code>OverlayWindowMethods</code></a></td><td></td></tr>
 <tr><td><a href="Screen.html"><code>Screen</code></a></td><td>Monitors.</td></tr>
 <tr><td><a href="Tooltip.html"><code>Tooltip</code></a></td><td>FLTK&#x27;s global tooltip settings (<code>Fl_Tooltip</code>).</td></tr>
 <tr><td><a href="Utils.html"><code>Utils</code></a></td><td>Small helpers from Rust&#x27;s <code>fltk::utils</code> (pure functions, any thread).</td></tr>

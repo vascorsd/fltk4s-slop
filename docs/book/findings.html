@@ -439,8 +439,9 @@ must be balanced when a draw returns. The current font is not kept between draws
 <li><strong>Effect:</strong> a draw hook that throws between a push and its pop leaves the stack unbalanced for
 every later draw.</li>
 <li><strong>Here:</strong> 8.5 catches exceptions in hooks but doesn&#x27;t restore these stacks. <code>Draw.clipped</code> and
-<code>Surface.drawing</code> use <code>try</code>/<code>finally</code> and are fine; raw <code>pushClip</code>/<code>popClip</code> pairs are not.
-Documentation only; no test.</li>
+<code>Surface.drawing</code> use <code>try</code>/<code>finally</code> and are fine; raw <code>pushClip</code>/<code>popClip</code> pairs are not. The
+examples now all use <code>Draw.clipped</code> (34 pairs in 20 files; their screenshots are byte-identical to
+the baselines). The library doesn&#x27;t restore the stacks after a throwing hook; no test.</li>
 <li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N11 (manual only).</li>
 </ul>
 <hr>
@@ -720,15 +721,13 @@ shows it.</li>
 <li><strong>Gaps in <code>fltk-core</code> that the ports work around with raw calls.</strong> Each is a candidate for a
 typed wrapper:
 <ul>
-<li>No <code>Fl::option</code> wrapper (<code>fltktest/navigation</code> calls <code>Fl_option</code>). A gap in <code>fltk-core</code> only:
-cfltk has <code>Fl_option</code> and <code>Fl_set_option</code> ([CF]/include/cfltk/cfl.h#L389-L391).</li>
-<li>No overlay hook on <code>OverlayWindow</code> (<code>fltktest/overlay</code> installs cfltk&#x27;s <code>draw_overlay</code> callback).
-Also a gap in <code>fltk-core</code> only: cfltk has <code>Fl_Overlay_Window_draw_overlay</code> and
-<code>overlay_draw_data</code> ([CF]/include/cfltk/cfl_window.h#L109-L113). When it is added, free its
-closure on replace and on deletion: cfltk&#x27;s overlay destructor frees nothing
-([CF]/src/cfl_window.cpp#L436-L441), and fltk-rs leaked these closures until 1.5.24.
-Sources: <a href="fltk-upstream-status.html">research/fltk-upstream-status.md</a> §1,
-<a href="moalyousef-ecosystem.html">research/moalyousef-ecosystem.md</a> §5 item 15.</li>
+<li><strong>Fixed:</strong> <code>Fl::option</code> is <code>App.option</code> / <code>App.setOption</code> with <code>AppOption</code> (cfltk has <code>Fl_option</code>
+and <code>Fl_set_option</code>, [CF]/include/cfltk/cfl.h#L389-L391). <code>fltktest/navigation</code> uses it.</li>
+<li><strong>Fixed:</strong> <code>OverlayWindow.drawOverlay { ... }</code> and <code>redrawOverlay()</code> wrap cfltk&#x27;s
+<code>Fl_Overlay_Window_draw_overlay</code> ([CF]/include/cfltk/cfl_window.h#L109-L113). The closure lives
+on the window&#x27;s handle and cfltk gets one static callback with no data, so its overlay
+destructor, which frees nothing ([CF]/src/cfl_window.cpp#L436-L441), has nothing to leak; fltk-rs
+leaked these closures until 1.5.24. <code>fltktest/overlay</code> (core and fp) uses it.</li>
 <li>Event data (<code>Fl::e_text</code>, <code>e_keysym</code>, <code>e_state</code>, …) can be read but not set.
 <code>fltkexamples/howto_remap_numpad_keyboard_keys</code> writes FLTK&#x27;s static members through their
 mangled C++ symbol names.</li>
