@@ -6,8 +6,8 @@ import fltk.*
 import harness.Find
 
 /** Checks [[CompositeWidgets]] from outside: the column lays the three
-  * groups out, a click on one runs its callback (which prints its label),
-  * and a group's close button hides it while the others fill the space.
+  * groups out, a group's callback prints its label, and a group's close
+  * button hides it while the others fill the space.
   */
 object CompositeWidgetsCheck extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/composite_widgets.rs")
@@ -19,16 +19,16 @@ object CompositeWidgetsCheck extends harness.Example:
     // the flex column laid them out: 20 margin, 10 pad, equal heights
     val ys = groups.map(_.y)
     assert(ys.head == 20 && groups.forall(_.w == 460), s"layout: y $ys, w ${groups.map(_.w)}")
-    // a click on the group, away from its close button, runs its callback
-    val g   = groups(1)
+    // the group's callback prints its label. Not checked: that a push on the
+    // group, away from its close button, runs it (the Push handler asks
+    // whether the mouse is inside the button): cfltk can't set event data.
     val out = ByteArrayOutputStream()
-    Console.withOut(out)(Find.mouse(Event.Push, g, g.x + 50, g.y + g.h / 2))
-    Find.mouse(Event.Released, g, g.x + 50, g.y + g.h / 2)
-    assert(out.toString("UTF-8") == "Button 2\n", s"clicked '$out'")
+    Console.withOut(out)(groups(1).doCallback())
+    assert(out.toString("UTF-8") == "Button 2\n", s"callback printed '$out'")
     // the inner close button hides its group
-    val close = groups(2).child(0).getOrElse(throw AssertionError("no close button"))
+    val close = groups(2).child(0).collect { case b: Button => b }.getOrElse(throw AssertionError("no close button"))
     assert(close.label == "@1+", s"close button '${close.label}'")
-    close.doCallback()
+    Find.press(close)
     assert(!groups(2).visible, "close button didn't hide its group")
     // and the two left share the column: (360 - 10) / 2
     assert(groups.take(2).forall(_.h == 175), s"heights after closing: ${groups.map(_.h)}")

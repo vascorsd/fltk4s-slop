@@ -1,13 +1,14 @@
 package regress
 
 import fltk.*
-import harness.Find
 
 /** `App.setEventDispatch`, FLTK's `Fl::event_dispatch`: the function sees
   * every event with its window before the widgets do, delivers it with
   * `App.deliver` (`Fl::handle_`) or drops it, and an exception in it is
   * reported while the event is still delivered. `resetEventDispatch` gives
-  * FLTK its own delivery back.
+  * FLTK its own delivery back. The events are custom ones (numbers above
+  * 30), sent with `App.handle` (`Fl::handle`, which calls the dispatcher):
+  * they carry no event data, which cfltk can't set.
   */
 object EventDispatch extends harness.Example:
   def source = harness.Source.regression(
@@ -15,44 +16,46 @@ object EventDispatch extends harness.Example:
     harness.Ref("Fl::handle and Fl::handle_", harness.Project.Fltk.url("src/Fl.cxx#L1359-L1366")),
   )
 
-  private var input: Input = null
+  private val Keep = Event(1000) // delivered by the dispatcher
+  private val Drop = Event(1001) // dropped by the dispatcher
+
+  private var win: Window = null
+  private var received    = Vector.empty[Event] // what reached the window
 
   def run(): Unit =
-    val win = Window(320, 80, "event dispatch")
-    input = Input(80, 20, 200, 30, "Input:")
+    win = Window(320, 80, "event dispatch")
     win.end()
+    win.handle { (_, e) =>
+      if e == Keep || e == Drop then { received :+= e; true } else false
+    }
     win.show()
     App.run()
 
   override def selfTest(): Unit =
-    val win = Find.window
-    input.takeFocus()
     var seen = Vector.empty[(Event, Boolean)]
-    // a dispatcher that drops the key 'x' and delivers everything else
     App.setEventDispatch { (e, w) =>
       seen :+= (e, w.exists(_.raw == win.raw))
-      if e == Event.KeyDown && App.eventText == "x" then false
-      else App.deliver(e, w)
+      if e == Drop then false else App.deliver(e, w)
     }
     try
-      Find.typeText("axb")
-      assert(input.value == "ab", s"'x' should have been dropped: '${input.value}'")
-      val keys = seen.filter(_._1 == Event.KeyDown)
-      assert(keys.size == 3 && keys.forall(_._2), s"key events seen: $keys")
+      assert(App.handle(Keep, win), "a delivered event the window used should return true")
+      assert(!App.handle(Drop, win), "a dropped event should return false")
+      assert(received == Vector(Keep), s"the window got $received")
+      assert(seen.filter(p => p._1 == Keep || p._1 == Drop) == Vector((Keep, true), (Drop, true)), s"the dispatcher saw $seen")
 
       // an exception in the dispatcher: reported, and the event still delivered
       val errorsBefore = App.errorCount
       val onError0     = App.onError
       App.onError = _ => ()
       App.setEventDispatch((_, _) => throw IllegalStateException("from the dispatcher"))
-      try Find.typeText("c")
+      try App.handle(Drop, win)
       finally App.onError = onError0
       assert(App.errorCount == errorsBefore + 1, s"errors ${App.errorCount - errorsBefore}")
       App.errorCount = errorsBefore
-      assert(input.value == "abc", s"event lost after an exception: '${input.value}'")
+      assert(received == Vector(Keep, Drop), s"event lost after an exception: $received")
     finally App.resetEventDispatch()
 
-    // FLTK's own delivery again: 'x' goes through, and the dispatcher sees nothing
+    // FLTK's own delivery again: nothing is dropped, and the dispatcher sees nothing
     val before = seen.size
-    Find.typeText("x")
-    assert(input.value == "abcx" && seen.size == before, s"'${input.value}', ${seen.size - before} events seen")
+    App.handle(Drop, win)
+    assert(received == Vector(Keep, Drop, Drop) && seen.size == before, s"got $received, ${seen.size - before} seen")

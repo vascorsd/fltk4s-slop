@@ -4,7 +4,10 @@ import fltk.*
 import harness.Find
 
 /** A form where Enter presses OK (a [[ReturnButton]]) and Esc presses Cancel
-  * (a button with Esc as its shortcut) instead of closing the window.
+  * (a button with Esc as its shortcut) instead of closing the window. The
+  * check sees the wiring (OK is a ReturnButton, Cancel's shortcut is Esc, the
+  * input leaves Enter alone) and presses the buttons through their API:
+  * cfltk can't set event data, so the keys themselves aren't sent.
   */
 object DefaultCancelButtons extends harness.Example:
   def source = harness.Source.recipe(
@@ -20,33 +23,30 @@ object DefaultCancelButtons extends harness.Example:
     val window = Find.window
     val name   = Find.all[Input].head
     val status = Find.labelled[Frame]("Type a name, then Enter or Esc.")
+    val cancel = Find.labelled[Button]("Cancel")
     val ok     = Find.labelled[ReturnButton]("OK")
 
-    // Esc while typing: the input ignores the key, FLTK offers it as a
-    // shortcut, Cancel takes it, and FLTK's fallback (closing the window,
-    // Fl::handle_ in src/Fl.cxx) never runs.
-    name.takeFocus()
-    Find.typeText("Old")
-    assert(name.value == "Old", s"typed '${name.value}'")
-    assert(Find.key(Key.Escape), "Esc was not used")
-    assert(status.label == "Cancelled." && name.value == "", s"after Esc: '${status.label}', '${name.value}'")
-    assert(window.shown && window.visible, "Esc closed the window")
+    // Esc: an input ignores the key, FLTK offers it as a shortcut and Cancel
+    // takes it, so FLTK's fallback (closing the window, Fl::handle_ in
+    // src/Fl.cxx) never runs.
+    assert(cancel.shortcut == Shortcut.key(Key.Escape), s"Cancel's shortcut ${cancel.shortcut.code}")
+    // Enter: an input calls back on Enter only if its `when` says so
+    // (Fl_Input::handle_key in src/Fl_Input.cxx); this one doesn't, so Enter
+    // goes on to the ReturnButton (Fl_Return_Button::handle).
+    assert(!name.when.has(CallbackTrigger.EnterKey), s"the input takes Enter: when ${name.when.name}")
+    // Not checked: the Esc and Enter keys themselves, nor that a deactivated
+    // OK ignores Enter, as cfltk can't set event data (the key).
 
-    // Enter while typing: an input calls back on Enter only if its `when`
-    // says so (Fl_Input::handle_key in src/Fl_Input.cxx); this one doesn't,
-    // so Enter goes on to the ReturnButton (Fl_Return_Button::handle).
-    name.takeFocus() // pressing Cancel moved the focus to it
-    Find.typeText("Draft 2")
-    assert(Find.key(Key.Enter), "Enter was not used")
+    name.value = "Old"
+    Find.press(cancel)
+    assert(status.label == "Cancelled." && name.value == "", s"after Cancel: '${status.label}', '${name.value}'")
+    assert(window.shown && window.visible, "Cancel closed the window")
+
+    name.value = "Draft 2"
+    Find.press(ok)
     assert(status.label == "Renamed to Draft 2.", status.label)
     assert(name.value == "Draft 2", name.value)
 
-    // A deactivated OK no longer takes Enter (FLTK sends shortcuts only to
-    // widgets that take events, Fl_Group::handle in src/Fl_Group.cxx).
     name.value = "Draft 3"
-    ok.deactivate()
-    Find.key(Key.Enter)
-    assert(status.label == "Renamed to Draft 2.", s"an inactive OK was pressed: ${status.label}")
-    ok.activate()
-    name.takeFocus()
-    assert(Find.key(Key.Enter) && status.label == "Renamed to Draft 3.", status.label)
+    Find.press(ok)
+    assert(status.label == "Renamed to Draft 3.", status.label)

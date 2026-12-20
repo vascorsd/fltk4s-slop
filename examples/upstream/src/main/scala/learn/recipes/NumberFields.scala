@@ -3,8 +3,10 @@ package learn.recipes
 import fltk.*
 import harness.Find
 
-/** Number fields: a [[Spinner]], [[IntInput]] and [[FloatInput]] (which
-  * refuse other characters), and a [[HorValueSlider]] with a step.
+/** Number fields: a [[Spinner]], [[IntInput]] and [[FloatInput]], and a
+  * [[HorValueSlider]] with a step, all followed by a summary. The fields are
+  * set through their API: cfltk can't set event data, so no keys are typed,
+  * and the inputs refusing other characters isn't checked.
   */
 object NumberFields extends harness.Example:
   def source = harness.Source.recipe(
@@ -22,19 +24,14 @@ object NumberFields extends harness.Example:
     val margin         = Find.all[FloatInput].head
     val scale          = Find.all[HorValueSlider].head
     val summary        = Find.all[Frame].head
-    def typeInto(w: InputExt, text: String): Unit =
-      w.value = "" // setting a value from code calls no callback
-      assert(w.takeFocus(), s"$w takes no focus")
-      Find.typeText(text)
 
     assert(summary.label == "10 sheets at 100%, with 2.5 cm margins", summary.label)
-    // Keys that can't be part of the number are refused (Fl_Input::handle_key,
-    // src/Fl_Input.cxx): letters in both, the point in an IntInput.
-    typeInto(to, "4.x")
-    assert(to.value == "4", s"IntInput took '${to.value}'")
-    typeInto(margin, "1.5cm")
-    assert(margin.value == "1.5", s"FloatInput took '${margin.value}'")
-    // Each accepted key called back (when = Changed).
+    assert(List(from, to, margin).forall(_.when == CallbackTrigger.Changed), "a field doesn't call back on every key")
+    // Not checked: keys that can't be part of the number refused (letters in
+    // both, the point in an IntInput: Fl_Input::handle_key, src/Fl_Input.cxx),
+    // as cfltk can't set event data (the keys).
+    Find.enter(to, "4")
+    Find.enter(margin, "1.5")
     assert(summary.label == "4 sheets at 100%, with 1.5 cm margins", summary.label)
 
     copies.value = 3; copies.doCallback()

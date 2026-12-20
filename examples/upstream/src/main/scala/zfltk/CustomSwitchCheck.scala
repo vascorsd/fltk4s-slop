@@ -3,10 +3,10 @@ package zfltk
 import fltk.*
 import harness.Find
 
-/** Checks [[CustomSwitch]] from outside, with real clicks: switch 1 flips
-  * the label at once and slides its knob on a timer; switch 2 recolours
-  * switch 1 and turns its animation off, so its knob then jumps; the custom
-  * box type draws through its C callback.
+/** Checks [[CustomSwitch]] from outside, with pushes: switch 1 flips the
+  * label at once and slides its knob on a timer; switch 2 recolours switch 1
+  * and turns its animation off, so its knob then jumps; the custom box type
+  * draws through its C callback.
   */
 object CustomSwitchCheck extends harness.Example:
   def source = harness.Source.zfltk("examples/customwidget.zig")
@@ -14,7 +14,10 @@ object CustomSwitchCheck extends harness.Example:
 
   /** A switch's frames, created in this order: track, knob, label. */
   private final case class Parts(track: Frame, knob: Frame, label: Frame):
-    def click(): Unit = Find.click(label, label.x + label.w / 2, label.y + label.h / 2)
+    /** A push on the label part: its Push handler reads no event data (not
+      * the mouse position or button), so the event can be sent as is.
+      */
+    def click(): Unit = { val _ = label.handleEvent(Event.Push) }
 
   private def switch(label: String): Parts =
     val frames = Find.all[Frame]

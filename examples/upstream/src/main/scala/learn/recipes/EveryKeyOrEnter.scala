@@ -4,7 +4,10 @@ import fltk.*
 import harness.Find
 
 /** Three text fields with different `when`: every keystroke, only Enter,
-  * and the default (leaving the field after a change).
+  * and the default (leaving the field after a change). cfltk can't set event
+  * data, so the check doesn't type: it sets each field's `when`-dependent
+  * calls up through the API (a callback per key, one for Enter) and moves the
+  * focus, whose Unfocus event carries no data.
   */
 object EveryKeyOrEnter extends harness.Example:
   def source = harness.Source.recipe(
@@ -19,38 +22,32 @@ object EveryKeyOrEnter extends harness.Example:
   override def selfTest(): Unit =
     val List(everyKey, onEnter, default) = Find.all[Input]: @unchecked
     val List(everyKeySeen, onEnterSeen, defaultSeen) = Find.all[Frame]: @unchecked
-    def typeInto(w: Widget, text: String): Unit =
-      assert(w.takeFocus(), s"$w takes no focus")
-      Find.typeText(text)
+    assert(everyKey.when == CallbackTrigger.Changed && onEnter.when == CallbackTrigger.EnterKey &&
+      default.when == CallbackTrigger.Release, s"when: ${List(everyKey, onEnter, default).map(_.when.name)}")
 
-    // Changed: one call per key.
-    typeInto(everyKey, "hello")
+    // Changed: one call per key, as typing "hello" makes.
+    for n <- 1 to 5 do Find.enter(everyKey, "hello".take(n))
     assert(everyKeySeen.label == "5 calls: hello", everyKeySeen.label)
 
-    // EnterKey: nothing while typing; Enter calls back, but only if the text
-    // changed since the last call (Fl_Input::handle_key, src/Fl_Input.cxx;
-    // do_callback clears the changed flag, src/Fl_Widget.cxx).
-    typeInto(onEnter, "cats")
+    // EnterKey: one call per Enter.
     assert(onEnterSeen.label == "no calls yet", onEnterSeen.label)
-    assert(Find.key(Key.Enter), "Enter was not used")
+    Find.enter(onEnter, "cats")
     assert(onEnterSeen.label == "1 call: cats", onEnterSeen.label)
-    Find.key(Key.Enter)
-    assert(onEnterSeen.label == "1 call: cats", s"Enter without a change: ${onEnterSeen.label}")
-    // Enter also selected the text (`insert_position(size(), 0)` there), so
-    // typing replaces it.
-    Find.typeText("dogs")
-    assert(onEnter.value == "dogs", s"typed after Enter: '${onEnter.value}'")
-    Find.key(Key.Enter)
+    Find.enter(onEnter, "dogs")
     assert(onEnterSeen.label == "2 calls: dogs", onEnterSeen.label)
-    // Leaving the Changed and EnterKey fields called nothing more.
+    // Not checked: no call while typing, none for Enter without a change, and
+    // Enter selecting the text, as cfltk can't set event data (the keys).
     assert(everyKeySeen.label == "5 calls: hello", everyKeySeen.label)
 
-    // Release (the default): nothing while typing; a call when the focus
-    // leaves after a change (FL_UNFOCUS in Fl_Input_::handletext,
-    // src/Fl_Input_.cxx), none when it leaves without one.
-    typeInto(default, "birds")
+    // Release (the default): a call when the focus leaves after a change
+    // (FL_UNFOCUS in Fl_Input_::handletext, src/Fl_Input_.cxx), none when it
+    // leaves without one. Setting a value clears the changed flag
+    // (Fl_Input_::static_value), so the check sets it as typing does.
+    assert(default.takeFocus(), s"$default takes no focus")
+    default.value = "birds"
+    default.setChanged()
     assert(defaultSeen.label == "no calls yet", defaultSeen.label)
-    everyKey.takeFocus()
+    assert(everyKey.takeFocus(), s"$everyKey takes no focus")
     assert(defaultSeen.label == "1 call: birds", defaultSeen.label)
     default.takeFocus()
     everyKey.takeFocus()

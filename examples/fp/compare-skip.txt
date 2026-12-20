@@ -1,4 +1,4 @@
-# fp examples whose screenshot depends on time; one regex per line
+# fp examples whose screenshot can't match the core one (timing, the working directory, or a self-test only fp can run); one regex per line, each with its reason
 sevenguis/timer
 regress/.*
 # animated by timers: the picture depends on when the screenshot is taken
@@ -27,3 +27,9 @@ fltkexamples/simple_terminal
 fltkexamples/tree_custom_sort
 # worker threads report back after a delay: the window shows however many results have arrived
 rs/threads_windows
+# the fp self-test edits a cell, paints or closes a tab through the program's own state; the core
+# check can't (cfltk can't set event data, so no click, key or drag reaches the program)
+rs/spreadsheet
+rs/paint
+rs/closable_tab
+fltkexamples/table_spreadsheet

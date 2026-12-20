@@ -11,34 +11,27 @@ package fltktest
 import cats.effect.{IO, Ref, Resource}
 import fs2.Stream
 import scala.concurrent.duration.*
-import scala.scalanative.unsafe.*
-
 import fltk.effect.*
 import fltk.{App, HelpView}
 import harness.{Check, Logic}
 
 /** FLTK test/help_dialog.cxx: `Fl_Help_Dialog` showing FLTK's HTML test page
-  * (text, entities, lists, tables, images, an animated GIF), redrawn 10
-  * times a second so the GIF animates. The dialog is a resource; the
-  * refresh is a fixed-rate stream.
+  * (text, entities, lists, tables, images, a GIF), redrawn 10 times a
+  * second as in the C++, which does that so the GIF animates. The dialog is
+  * a resource; the refresh is a fixed-rate stream.
+  *
+  * Not ported: `Fl_GIF_Image::animate = true` (a C++ static member cfltk
+  * doesn't wrap), so the GIF shows its first frame.
   */
 object HelpDialog extends harness.FpExample:
   def name    = "fltktest/help_dialog"
   def mirrors = Some("examples/ports/src/main/scala/fltktest/HelpDialog.scala")
-
-  /** `Fl_GIF_Image::animate`, a static data member that neither cfltk nor
-    * fltk-core exposes. A deliberate raw workaround: it binds the C++ symbol
-    * by its C++ (Itanium ABI) mangled name.
-    */
-  @extern private object GifImageStatics:
-    @name("_ZN12Fl_GIF_Image7animateE") var animate: CBool = extern
 
   final case class Ui(gui: Gui, help: fltk.HelpDialog, refreshes: Ref[IO, Int], logic: IO[Nothing])
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
       help <- Resource.make(gui.exec {
-                GifImageStatics.animate = true // create animated shared .GIF images
                 val help = fltk.HelpDialog()
                 // (Fl::args(argc, argv): no command line, so the default file)
                 val fname = Support.Assets("help_dialog/help_dialog.html")
@@ -65,8 +58,6 @@ object HelpDialog extends harness.FpExample:
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     import ui.{help, refreshes}
     for
-      a <- gui.exec(GifImageStatics.animate)
-      _ <- Check(a, "Fl_GIF_Image::animate not set")
       v <- gui.exec(help.visible)
       _ <- Check(v, "the dialog isn't shown")
       html <- gui.exec(help.value)

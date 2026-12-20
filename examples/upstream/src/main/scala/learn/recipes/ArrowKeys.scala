@@ -5,10 +5,12 @@ import scala.util.Using
 import fltk.*
 import harness.Find
 
-/** The arrow keys move a box: key presses go through FLTK's dispatch to the
-  * focused widget. A click on the button runs it without taking the focus:
-  * `Fl::focus` ignores widgets whose visible focus is off (src/Fl.cxx), so
-  * the keys still reach the board afterwards.
+/** The arrow keys move a box. The board's `handle` hook reads the key
+  * (`App.eventKey`), which cfltk can't set, so the check sees the wiring:
+  * the board has the focus (and draws the box red for it), and the Center
+  * button can't take it away: `Fl::focus` ignores widgets whose visible
+  * focus is off (src/Fl.cxx), so the keys still reach the board after a
+  * click on it.
   */
 object ArrowKeys extends harness.Example:
   def source = harness.Source.recipe("recipes/ArrowKeys.scala", "I want to move something with the arrow keys")
@@ -22,17 +24,14 @@ object ArrowKeys extends harness.Example:
 
     assert(board.hasFocus, "the board doesn't have the keyboard focus (another program in front?)")
     assert(at == "The box is at (150, 100).", at)
-    assert(Find.key(Key.Right) && Find.key(Key.Right) && Find.key(Key.Down), "an arrow key wasn't used")
-    assert(at == "The box is at (190, 120).", at)
-    for _ <- 1 to 10 do Find.key(Key.Left)
-    assert(at == "The box is at (0, 120).", s"past the left edge: $at")
-    assert(!Find.key(Key.F1), "F1 was used: other keys must be left to FLTK")
+    // Not checked: the arrow keys moving the box, stopping at the edges, and
+    // other keys left to FLTK, as cfltk can't set event data (the key).
 
-    Find.click(center, center.x + 10, center.y + 10)
+    assert(!center.visibleFocus, "Center would take the focus")
+    assert(!center.takeFocus() && board.hasFocus, "Center took the focus")
+    Find.press(center)
     assert(at == "The box is at (150, 100).", s"after Center: $at")
-    assert(board.hasFocus, "the button took the focus")
-    assert(Find.key(Key.Up), "Up not used after the click")
-    assert(at == "The box is at (150, 80).", at)
+    assert(board.hasFocus, "the board lost the focus")
 
     // The box is drawn where the label says.
     Using.resource(ImageSurface(board.w, board.h)) { surf =>
@@ -40,6 +39,6 @@ object ArrowKeys extends harness.Example:
       Using.resource(surf.image()) { img =>
         val px = img.toRgbData
         def red(x: Int, y: Int) = { val i = (y * img.dataW + x) * img.depth; (px(i) & 0xff) > 100 && (px(i + 1) & 0xff) < 60 }
-        assert(red(150 + 20, 80 + 20) && !red(150 + 20, 80 - 5) && !red(10, 10), "the box isn't drawn at (150, 80)")
+        assert(red(150 + 20, 100 + 20) && !red(150 + 20, 100 - 5) && !red(10, 10), "the box isn't drawn at (150, 100)")
       }
     }

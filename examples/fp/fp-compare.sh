@@ -38,5 +38,5 @@ for b in $({ ls "$shots"; ls "$core"; } | grep '\.png$' | sort -u); do
   if [[ ! -e "$f" ]]; then unpaired=$((unpaired+1)); echo "NO FP SCREENSHOT: $b"; continue; fi
   if cmp -s "$f" "$base"; then same=$((same+1)); else diff=$((diff+1)); echo "DIFFERS: $b"; fi
 done
-echo "identical: $same, different: $diff, without a partner: $unpaired, skipped (time-dependent): $skipped"
+echo "identical: $same, different: $diff, without a partner: $unpaired, skipped (compare-skip.txt): $skipped"
 [[ $diff -eq 0 && $unpaired -eq 0 ]] || { echo "compare target/fp-shots/<file> with target/fp-core-shots/<file>"; exit 1; }

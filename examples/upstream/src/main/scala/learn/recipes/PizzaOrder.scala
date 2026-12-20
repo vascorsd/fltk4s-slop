@@ -4,7 +4,9 @@ import fltk.*
 import harness.Find
 
 /** Radio buttons (one size) and check boxes (any toppings), and a summary
-  * that follows them.
+  * that follows them. The buttons are pressed through their API
+  * (harness.Find.press does what a click does): cfltk can't set event data,
+  * so no clicks or keys are sent.
   */
 object PizzaOrder extends harness.Example:
   def source = harness.Source.recipe(
@@ -19,28 +21,26 @@ object PizzaOrder extends harness.Example:
     val cheese  = Find.labelled[CheckButton]("Cheese")
     val olives  = Find.labelled[CheckButton]("Olives")
     val summary = Find.all[Frame].find(_.label.contains("pizza")).get
-    // The space bar on the focused button, as a user would press it.
-    // (`value = true` from code would not turn the other radio buttons off.)
-    def press(b: Widget): Unit =
-      assert(b.takeFocus(), s"$b takes no focus")
-      assert(Find.key(Key.fromChar(' '), " "), s"space not used by ${b.label}")
+    // Not checked: the space bar pressing the focused button, as cfltk can't
+    // set event data (the key).
 
     assert(medium.value && !small.value && !large.value, "Medium is not the only size on")
     assert(summary.label == "Medium pizza with no toppings", summary.label)
-    // Large turns Medium off: FLTK turns off the other radio buttons of the
-    // same group (Fl_Button::setonly, src/Fl_Button.cxx).
-    press(large)
+    // Large turns Medium off: a press turns off the other radio buttons of the
+    // same group (Fl_Button::setonly, src/Fl_Button.cxx), so the sizes need a
+    // group of their own.
+    Find.press(large)
     assert(large.value && !medium.value && !small.value, s"sizes ${List(small, medium, large).map(_.value)}")
     assert(summary.label == "Large pizza with no toppings", summary.label)
     // Check boxes don't affect each other, nor the radio buttons.
-    press(olives)
-    press(cheese)
+    Find.press(olives)
+    Find.press(cheese)
     assert(summary.label == "Large pizza with cheese and olives", summary.label)
-    press(olives) // unticks it
+    Find.press(olives) // unticks it
     assert(!olives.value && cheese.value && large.value, "pressing Olives again")
     assert(summary.label == "Large pizza with cheese", summary.label)
-    press(olives)
+    Find.press(olives)
     // Pressing the size that is on keeps it on.
-    press(large)
+    Find.press(large)
     assert(large.value && !medium.value, "Large turned off by pressing it again")
     assert(summary.label == "Large pizza with cheese and olives", summary.label)

@@ -7,29 +7,23 @@
 
 package fltktest
 
-import scala.scalanative.unsafe.*
-
 import fltk.*
 
 /** FLTK test/help_dialog.cxx: `Fl_Help_Dialog` showing FLTK's HTML test page
-  * (text, entities, lists, tables, images, an animated GIF), redrawn 10
-  * times a second so the GIF animates.
+  * (text, entities, lists, tables, images, a GIF), redrawn 10 times a
+  * second as in the C++, which does that so the GIF animates.
+  *
+  * Not ported: `Fl_GIF_Image::animate = true`, which makes FLTK load GIFs
+  * as animated images. It is a C++ static member that cfltk doesn't wrap, so
+  * the GIF shows its first frame.
   */
 object HelpDialog:
-  /** `Fl_GIF_Image::animate`, a static data member that neither cfltk nor
-    * fltk-core exposes. A deliberate raw workaround: it binds the C++ symbol
-    * by its C++ (Itanium ABI) mangled name.
-    */
-  @extern private object GifImageStatics:
-    @name("_ZN12Fl_GIF_Image7animateE") var animate: CBool = extern
-
   private def cbRefresh(t: Timeout): Unit =
     // trigger a redraw of the window to see animated GIF's
     App.firstWindow.foreach(_.redraw())
     t.repeat(1.0 / 10)
 
   def main(args: Array[String]): Unit =
-    GifImageStatics.animate = true // create animated shared .GIF images
     val help = fltk.HelpDialog()
     // (Fl::args(argc, argv): no command line, so the default file)
     val fname = "assets/help_dialog/help_dialog.html"

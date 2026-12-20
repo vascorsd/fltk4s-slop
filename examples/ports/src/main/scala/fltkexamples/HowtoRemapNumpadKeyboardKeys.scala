@@ -6,39 +6,24 @@
 
 package fltkexamples
 
-import scala.scalanative.libc.stdlib
-import scala.scalanative.unsafe.*
-
 import fltk.*
 
 /** FLTK examples/howto-remap-numpad-keyboard-keys.cxx: a global event
-  * dispatcher (`Fl::event_dispatch`) that rewrites key events so the
-  * numeric keypad types digits even with NumLock off (keypad 7 gives '7',
-  * not Home), while the dedicated Home/End keys keep working. A check
-  * button turns the remapping off.
+  * dispatcher (`App.setEventDispatch`, FLTK's `Fl::event_dispatch`) that
+  * makes the numeric keypad type digits even with NumLock off (keypad 7
+  * gives '7', not Home), while the dedicated Home/End keys keep working. A
+  * check button turns the remapping off.
   *
-  * `App.setEventDispatch` is `Fl::event_dispatch`, and `App.deliver` is
-  * `Fl::handle_`. Neither cfltk nor core can *set* the event data the
-  * dispatcher rewrites (`Fl::e_text`, `e_length`, `e_keysym`), so they are
-  * reached as the C++ static members they are, through their mangled
-  * symbol names in libfltk (the FLTK ABI of the pinned build, Itanium C++
-  * mangling).
+  * The C++ rewrites the event (`Fl::e_text`, `e_keysym`) and lets FLTK
+  * deliver it. cfltk can read that data but not set it, so here the
+  * dispatcher types the digit into the focused input itself and drops the
+  * key event; keys that don't type a character (keypad Enter) go through.
   */
 object HowtoRemapNumpadKeyboardKeys:
-
-  /** FLTK's event data: `Fl::e_text`, `Fl::e_length`, ... (static members). */
-  @extern
-  private object FlEvent:
-    @name("_ZN2Fl6e_textE") var eText: CString = extern
-    @name("_ZN2Fl8e_lengthE") var eLength: CInt = extern
-    @name("_ZN2Fl8e_keysymE") var eKeysym: CInt = extern
 
   private val FlKp     = 0xff80 // FL_KP
   private val FlKpLast = 0xffbd // FL_KP_Last
   private var gCheckbut: CheckButton = null
-
-  // static: we don't want buffer to go out of scope
-  private val buf: CString = stdlib.malloc(2).asInstanceOf[CString]
 
   // Global event handler: FLTK calls this after event translation. It's up to us
   // to call App.deliver(e, w) to actually deliver the event to the widgets. If we
@@ -50,12 +35,13 @@ object HowtoRemapNumpadKeyboardKeys:
     if e == Event.KeyDown || e == Event.KeyUp then
       // Get FLTK keycode /before/ NumLock state is applied (see above DESCRIPTION)
       val keycode = App.eventOriginalKey.code        // get keycode before FLTK applies NumLock
-      if keycode >= FlKp && keycode <= FlKpLast then // keypad key pressed?
-        buf(0) = (keycode - FlKp).toByte             // convert keypad keycode -> ascii
-        buf(1) = 0.toByte                            // terminate string (for safety)
-        FlEvent.eText = buf                          // point to our static buffer
-        FlEvent.eLength = 1                          // only first char relevant
-        FlEvent.eKeysym = keycode                    // note: some input widgets require this too
+      val c       = (keycode - FlKp).toChar          // convert keypad keycode -> ascii
+      if keycode >= FlKp && keycode <= FlKpLast && c >= ' ' && c <= '~' then // a keypad key that types
+        App.focus match
+          case Some(input: InputExt) =>
+            if e == Event.KeyDown then input.insert(c.toString) // type it ourselves
+            return true                              // and drop the key event
+          case _ => ()
     App.deliver(e, w)                                // let FLTK deliver event to widgets
 
   def main(args: Array[String]): Unit =

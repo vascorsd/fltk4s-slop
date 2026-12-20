@@ -4,7 +4,9 @@ import fltk.*
 import harness.Find
 
 /** A form whose button is active only while every field is valid, checked on
-  * every keystroke, with wrong fields shown red.
+  * every change, with wrong fields shown red. The fields are filled in and
+  * the button pressed through their API: cfltk can't set event data, so no
+  * keys are typed.
   */
 object ValidatedForm extends harness.Example:
   def source = harness.Source.recipe(
@@ -21,31 +23,24 @@ object ValidatedForm extends harness.Example:
     val signUp = Find.labelled[ReturnButton]("Sign up")
     val hint   = Find.all[Frame].head
     def red(w: Widget) = w.color != Color.Background2
-    def typeInto(w: Widget, text: String): Unit =
-      assert(w.takeFocus(), s"$w takes no focus")
-      Find.typeText(text)
 
     assert(!signUp.active, "Sign up active on an empty form")
     assert(!red(name) && !red(email) && !red(age) && hint.label == "", "empty fields shown as wrong")
+    assert(List(name, email, age).forall(_.when == CallbackTrigger.Changed), "a field doesn't call back on every key")
 
-    // Typing calls back on every key: the email is wrong until it has a dot.
-    typeInto(name, "Ada")
-    typeInto(email, "ada@example")
+    // The email is wrong until it has a dot.
+    Find.enter(name, "Ada")
+    Find.enter(email, "ada@example")
     assert(red(email) && !red(name), "only the email should be red")
     assert(hint.label == "That email doesn't look right.", hint.label)
-    // An IntInput refuses the letter (Fl_Input::handle_key, src/Fl_Input.cxx).
-    typeInto(age, "3x6")
-    assert(age.value == "36", s"age '${age.value}'")
+    Find.enter(age, "36")
     assert(!signUp.active, "Sign up active with a wrong email")
-    // Enter doesn't press an inactive button (Fl_Group::handle sends shortcuts
-    // only to widgets that take events, src/Fl_Group.cxx).
-    Find.key(Key.Enter)
-    assert(!hint.label.startsWith("Welcome"), "an inactive Sign up was pressed")
+    // Not checked: the IntInput refusing a letter, and Enter not pressing an
+    // inactive Sign up, as cfltk can't set event data (the keys).
 
-    typeInto(email, ".org")
-    assert(email.value == "ada@example.org", email.value)
+    Find.enter(email, "ada@example.org")
     assert(signUp.active && !red(email) && hint.label == "", s"valid form: active ${signUp.active}, '${hint.label}'")
-    assert(Find.key(Key.Enter), "Enter was not used")
+    Find.press(signUp)
     assert(hint.label == "Welcome, Ada!", hint.label)
 
     // Out of range is wrong too.

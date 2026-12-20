@@ -4,7 +4,8 @@ import fltk.*
 import harness.Find
 
 /** Buttons with keyboard shortcuts: `&` in the label, or `shortcut` with a
-  * modifier. The check presses the keys.
+  * modifier. cfltk can't set event data (the keys), so the check sees the
+  * shortcuts are set and presses the buttons through their API.
   */
 object ButtonShortcuts extends harness.Example:
   def source = harness.Source.recipe(
@@ -18,26 +19,26 @@ object ButtonShortcuts extends harness.Example:
 
   override def selfTest(): Unit =
     val shown = Find.all[Frame].head
-    def press(c: Char, text: String, state: Shortcut = Shortcut.None): Boolean =
-      Find.key(Key.fromChar(c), text, state)
+    val prev  = Find.labelled[Button]("&Previous")
+    val next  = Find.labelled[Button]("&Next")
+    val reset = Find.labelled[Button]("Reset")
+
+    // The letter after the & is the shortcut (Fl_Widget::test_shortcut,
+    // src/fl_shortcut.cxx), alone or with Alt; Reset's needs the modifier
+    // (Fl::test_shortcut).
+    assert(reset.shortcut == (Shortcut.Command | 'r'), s"Reset's shortcut ${reset.shortcut.code}")
+    // Not checked: the keys pressing the buttons (N, Alt-P, Cmd-R) and R alone
+    // not pressing Reset, as cfltk can't set event data (the keys).
 
     assert(shown.label == "1. Ada", shown.label)
-    // The letter alone presses "&Next": no text field takes it first, and
-    // FLTK tries the key as typed, then with its case swapped (Fl::handle_,
-    // src/Fl.cxx), so 'n' matches the 'N' after the &.
-    assert(press('n', "n"), "N was not used")
+    Find.press(next)
     assert(shown.label == "2. Grace", shown.label)
-    // Alt (Option) with the letter. On macOS Option-P types "π"; FLTK then
-    // compares the key itself (Fl_Widget::test_shortcut, src/fl_shortcut.cxx).
-    assert(press('p', "π", Shortcut.Alt), "Alt-P was not used")
+    Find.press(prev)
     assert(shown.label == "1. Ada", shown.label)
-    press('p', "p")
+    Find.press(prev)
     assert(shown.label == "5. Dennis", s"wrapping back: ${shown.label}")
-    // A shortcut with a modifier needs the modifier (Fl::test_shortcut).
-    assert(!press('r', "r"), "R alone was used")
-    assert(shown.label == "5. Dennis", s"R alone pressed Reset: ${shown.label}")
-    assert(press('r', "r", Shortcut.Command), "Cmd/Ctrl-R was not used")
+    Find.press(reset)
     assert(shown.label == "1. Ada", shown.label)
 
-    press('n', "n")
+    Find.press(next)
     assert(shown.label == "2. Grace", shown.label)
