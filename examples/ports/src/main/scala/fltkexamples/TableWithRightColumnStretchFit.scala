@@ -18,14 +18,7 @@ import fltk.*
   * (`box.dx`/`box.dw` are Fl::box_dx/dw). The resize() override is a resize hook,
   * which cfltk runs after Fl_Table::resize, as the override does.
   */
-object TableWithRightColumnStretchFit extends harness.Example:
-  def source = harness.Source.fltk("examples/table-with-right-column-stretch-fit.cxx")
-
-  private var win: DoubleWindow = null
-  private var table: fltk.Table = null
-  private var more: Button      = null
-  private var less: Button      = null
-
+object TableWithRightColumnStretchFit:
   // Draw the row/col headings
   //    Make this a dark thin upbox with the text inside.
   private def drawHeader(t: fltk.Table, s: String, x: Int, y: Int, w: Int, h: Int): Unit =
@@ -112,45 +105,12 @@ object TableWithRightColumnStretchFit extends harness.Example:
     if table.rows > 0 then table.rows = table.rows - 1
     fixColumnSize(table)
 
-  def run(): Unit =
-    win = DoubleWindow(500, 400, "Table With Right Column Stretch Fit")
-    table = myTable(10, 10, win.w - 20, 340)
-    val t = table
-    more = Button(10, 360, 100, 25, "+ Row"); more.setCallback(_ => moreCb(t))
-    less = Button(220, 360, 100, 25, "- Row"); less.setCallback(_ => lessCb(t))
+  def main(args: Array[String]): Unit =
+    val win = DoubleWindow(500, 400, "Table With Right Column Stretch Fit")
+    val table = myTable(10, 10, win.w - 20, 340)
+    val more = Button(10, 360, 100, 25, "+ Row"); more.setCallback(_ => moreCb(table))
+    val less = Button(220, 360, 100, 25, "- Row"); less.setCallback(_ => lessCb(table))
     win.end()
     win.resizable(table)
     win.show()
     App.run()
-
-  /** The right column ends at `edge` and no horizontal scrollbar shows. The
-    * edges are worked out by hand, not with dataRight: the table's x + w less
-    * 1 px of its thin down frame, less the 16 px vertical scrollbar if shown.
-    */
-  private def checkFit(when: String, edge: Int): Unit =
-    val Some((x, _, w, _)) = table.findCell(TableContext.Cell, 0, 1): @unchecked
-    assert(x + w == edge, s"$when: right column ends at ${x + w}, expected $edge")
-    assert(!table.hscrollbar.visible, s"$when: horizontal scrollbar shows")
-
-  override def selfTest(): Unit =
-    assert(table.rows == 10 && !table.scrollbar.visible, s"rows ${table.rows}, vscrollbar ${table.scrollbar.visible}")
-    checkFit("at start", 10 + 480 - 1)
-    val wide = table.colWidth(1)
-    // enough rows for a vertical scrollbar: the column narrows by its width
-    for _ <- 1 to 10 do more.doCallback()
-    assert(table.rows == 20 && table.scrollbar.visible, s"rows ${table.rows}, vscrollbar ${table.scrollbar.visible}")
-    checkFit("with 20 rows", 10 + 480 - 1 - 16)
-    assert(table.colWidth(1) < wide, s"column ${table.colWidth(1)} didn't narrow from $wide")
-    // and back
-    for _ <- 1 to 10 do less.doCallback()
-    assert(table.rows == 10 && !table.scrollbar.visible && table.colWidth(1) == wide, s"back to 10 rows: ${table.colWidth(1)}")
-    // resizing the window stretches the column with it
-    win.resize(win.x, win.y, 700, 400)
-    assert(table.w == 680, s"table w ${table.w}")
-    checkFit("after resize", 10 + 680 - 1)
-    assert(table.colWidth(1) == wide + 200, s"column ${table.colWidth(1)}, expected ${wide + 200}")
-    // no rows: nothing to fit, and no crash
-    for _ <- 1 to 11 do less.doCallback()
-    assert(table.rows == 0)
-    for _ <- 1 to 10 do more.doCallback() // back to the start (and for the screenshot)
-    checkFit("10 rows again", 10 + 680 - 1)

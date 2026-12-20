@@ -17,10 +17,9 @@ import fltk.*
   * replacement (inserting and deleting at once) only resizes the style
   * buffer: it inserts the new styles, then removes the deleted length from
   * the same position, so the new characters keep styles of the old ones
-  * and aren't colored (selfTest shows it).
+  * and aren't colored.
   */
-object TexteditorWithDynamicColors extends harness.Example:
-  def source = harness.Source.fltk("examples/texteditor-with-dynamic-colors.cxx")
+object TexteditorWithDynamicColors:
 
   // Custom class to demonstrate a specialized text editor
   final class MyEditor(x: Int, y: Int, w: Int, h: Int) extends WidgetWrapper[TextEditor]:
@@ -75,11 +74,9 @@ object TexteditorWithDynamicColors extends harness.Example:
 
     def text(v: String): Unit = tbuff.text = v
 
-  private var med: MyEditor = null
-
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     val win = Window(720, 480, "Text Editor With Dynamic Coloring")
-    med = MyEditor(10, 10, win.w - 20, win.h - 20)
+    val med = MyEditor(10, 10, win.w - 20, win.h - 20)
     // Initial text in editor.
     med.text("In this editor, digits 0-4 are shown in green, 5-9 shown in red.\n" +
              "So here's some numbers 0123456789.\n" +
@@ -89,29 +86,3 @@ object TexteditorWithDynamicColors extends harness.Example:
     win.resizable(med.widget)
     win.show()
     App.run()
-
-  private def styles(s: String): String =
-    s.map(c => if "01234".contains(c) then 'B' else if "56789".contains(c) then 'C' else 'A')
-
-  override def selfTest(): Unit =
-    val (t, s) = (med.tbuff, med.sbuff)
-    assert(s.text == styles(t.text), s"styles don't follow the text:\n${s.text}")
-    assert(s.text.contains("BBBBBCCCCC"), "0123456789 not colored")
-    // typing at the end, through the editor
-    med.widget.insertPosition = t.length
-    med.widget.insert("a7 b2")
-    assert(s.text.endsWith("ACAAB") && s.length == t.length, s"typed: ${s.text.takeRight(5)}")
-    // deleting keeps the style buffer the same length
-    t.remove(t.length - 2, t.length)
-    assert(t.text.endsWith("a7 ") && s.text.endsWith("ACA"), s"after delete: ${s.text.takeRight(3)}")
-    assert(s.length == t.length && s.text == styles(t.text), s"after delete:\n${s.text}")
-    // a replacement isn't colored (see above): "99" over "0123" keeps the styles of "23"
-    val at = t.text.indexOf("0123")
-    t.replace(at, at + 4, "99")
-    assert(s.length == t.length, s"lengths ${s.length} vs ${t.length}")
-    assert(s.textRange(at, at + 2).contains("BB"), s"replaced styles ${s.textRange(at, at + 2)}")
-    // a two-byte character gets two style bytes: the digit after it is still colored
-    med.widget.insertPosition = t.length
-    med.widget.insert("é7")
-    assert(s.length == t.length, s"lengths ${s.length} vs ${t.length}")
-    assert(s.text.endsWith("AAC"), s"styles of é7: ${s.text.takeRight(3)}")

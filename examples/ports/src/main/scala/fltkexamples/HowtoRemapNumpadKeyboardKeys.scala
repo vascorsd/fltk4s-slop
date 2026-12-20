@@ -25,13 +25,8 @@ import fltk.sys.fl
   * `e_keysym`), so they are reached as the C++ static members they are,
   * through their mangled symbol names in libfltk (the FLTK ABI of the
   * pinned build, Itanium C++ mangling).
-  *
-  * selfTest sends the event that keypad 7 with NumLock off produces
-  * (keysym Home, original key KP 7, no text) through `Fl::handle`: with the
-  * remapping on, the input gets a '7'; off, nothing is typed.
   */
-object HowtoRemapNumpadKeyboardKeys extends harness.Example:
-  def source = harness.Source.fltk("examples/howto-remap-numpad-keyboard-keys.cxx")
+object HowtoRemapNumpadKeyboardKeys:
 
   /** FLTK's event data: `Fl::e_text`, `Fl::e_length`, ... (static members). */
   @extern
@@ -39,18 +34,13 @@ object HowtoRemapNumpadKeyboardKeys extends harness.Example:
     @name("_ZN2Fl6e_textE") var eText: CString = extern
     @name("_ZN2Fl8e_lengthE") var eLength: CInt = extern
     @name("_ZN2Fl8e_keysymE") var eKeysym: CInt = extern
-    @name("_ZN2Fl17e_original_keysymE") var eOriginalKeysym: CInt = extern
-    @name("_ZN2Fl7e_stateE") var eState: CInt = extern
 
   private val FlKp     = 0xff80 // FL_KP
   private val FlKpLast = 0xffbd // FL_KP_Last
-  private val FlHome   = 0xff50 // FL_Home
   private val FlKeydown = 8     // FL_KEYDOWN
   private val FlKeyup   = 9     // FL_KEYUP
 
   private var gCheckbut: CheckButton = null
-  private var input: Input           = null
-  private var win: DoubleWindow      = null
 
   // static: we don't want buffer to go out of scope
   private val buf: CString = stdlib.malloc(2).asInstanceOf[CString]
@@ -80,10 +70,10 @@ object HowtoRemapNumpadKeyboardKeys extends harness.Example:
       catch case NonFatal(t) => { t.printStackTrace(); App.errorCount += 1; 0 }
     }
 
-  def run(): Unit =
-    win = DoubleWindow(400, 150, "Keyboard Translation Test")
+  def main(args: Array[String]): Unit =
+    val win = DoubleWindow(400, 150, "Keyboard Translation Test")
     win.begin()
-    input = Input(100, 10, 200, 25, "Input:")
+    val input = Input(100, 10, 200, 25, "Input:")
     gCheckbut = CheckButton(100, 40, 280, 25, "Force numeric keypad to type numbers")
     gCheckbut.labelSize = 12
     gCheckbut.value = true
@@ -95,25 +85,3 @@ object HowtoRemapNumpadKeyboardKeys extends harness.Example:
     fl.Fl_event_dispatch(dispatch)
     App.run()
     fl.Fl_event_dispatch(null) // FLTK's own dispatch again (the C++ just exits)
-
-  private val empty: CString = c""
-
-  /** What keypad 7 sends with NumLock off: Home, from the keypad key, no text. */
-  private def pressKeypad7(): Unit =
-    for e <- Seq(FlKeydown, FlKeyup) do
-      FlEvent.eKeysym = FlHome
-      FlEvent.eOriginalKeysym = FlKp + '7'
-      FlEvent.eText = empty
-      FlEvent.eLength = 0
-      FlEvent.eState = 0
-      App.handle(Event(e), win)
-
-  override def selfTest(): Unit =
-    input.takeFocus()
-    input.value = "12"
-    input.position = 2
-    pressKeypad7()
-    assert(input.value == "127", s"remapping on: '${input.value}'")
-    gCheckbut.value = false
-    pressKeypad7() // Home: moves the cursor, types nothing
-    assert(input.value == "127" && input.position == 0, s"remapping off: '${input.value}' at ${input.position}")

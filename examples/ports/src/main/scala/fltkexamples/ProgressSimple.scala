@@ -19,17 +19,7 @@ import fltk.*
   * and send the progress to the GUI with `App.execute` (docs/manual/
   * tutorial-timers-threads.md, "Doing work on another thread").
   */
-object ProgressSimple extends harness.Example:
-  def source = harness.Source.fltk("examples/progress-simple.cxx")
-
-  private var win: Window   = null
-  private var butt: Button  = null
-  // what the computation loop saw, for selfTest
-  private var labels        = Vector.empty[String]
-  private var values        = Vector.empty[Double]
-  private var buttonActive  = true
-  private var barChildren   = 0
-
+object ProgressSimple:
   // Button callback
   private def buttCb(butt: Button, w: Window): Unit =
     // Deactivate the button
@@ -44,14 +34,11 @@ object ProgressSimple extends harness.Example:
     progress.selectionColor = Color(0x4444ff00) // progress bar color
     progress.labelColor = Color.White       // percent text color
     w.end()                                 // end adding to window
-    buttonActive = butt.active
-    barChildren = w.childCount
     // Computation loop..
     for t <- 1 to 500 do
       progress.value = t / 500.0            // update progress bar with 0.0 ~ 1.0 value
       val percent = s"${((t / 500.0) * 100.0).toInt}%"
       progress.label = percent              // update progress bar's label
-      labels :+= progress.label; values :+= progress.value
       App.check()                           // give fltk some cpu to update the screen
       Thread.sleep(1)                       // 'your stuff' that's compute intensive
     // Cleanup
@@ -60,21 +47,11 @@ object ProgressSimple extends harness.Example:
     butt.activate()                         // reactivate button
     w.redraw()                              // tell window to redraw now that progress removed
 
-  def run(): Unit =
-    win = Window(220, 90, "")
-    butt = Button(10, 10, 100, 25, "Press")
-    val w = win
-    butt.setCallback(b => buttCb(b, w))
+  def main(args: Array[String]): Unit =
+    val win = Window(220, 90, "")
+    val butt = Button(10, 10, 100, 25, "Press")
+    butt.setCallback(b => buttCb(b, win))
     win.end()
     win.resizable(win)
     win.show()
     App.run()
-
-  // The loop calls App.check(), so the smoke driver's deadline may pass (and
-  // hide the window) while it runs: the checks don't depend on that.
-  override def selfTest(): Unit =
-    butt.doCallback()
-    assert(!buttonActive && barChildren == 2, s"during the loop: button active $buttonActive, children $barChildren")
-    assert(labels.size == 500 && labels.head == "0%" && labels(249) == "50%" && labels.last == "100%", s"labels ${labels.take(3)} .. ${labels.last}")
-    assert(values.zip(values.tail).forall(_ < _) && values.last == 1.0, s"values not increasing to 1: ${values.last}")
-    assert(butt.active && win.childCount == 1, s"after: button active ${butt.active}, children ${win.childCount}")

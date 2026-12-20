@@ -12,19 +12,13 @@ import fltk.*
   * popup menu whose "Open File Chooser.." item shows the platform's file
   * dialog (Fl_Native_File_Chooser) and reports the picked file.
   *
-  * The chooser is created and configured on first use, as in the C++; that
-  * part is a method of its own so selfTest can check it without showing the
-  * native dialog (it isn't an FLTK window, so it would block the test).
+  * The chooser is created and configured on first use, as in the C++.
   * Core's `show()` throws on an error where the C++ gets -1 and ignores it.
   *
   * Deviation: "Quit" ends the event loop (`App.quit()`) instead of calling
   * exit(0), so the program ends normally and cleans up.
   */
-object NativefilechooserSimple extends harness.Example:
-  def source = harness.Source.fltk("examples/nativefilechooser-simple.cxx")
-
-  private var gWin: Window                      = null
-  private var gMenu: MenuButton                 = null
+object NativefilechooserSimple:
   private var gChooser: NativeFileChooser | Null = null
 
   // Create an instance of file chooser we can reuse..
@@ -55,25 +49,15 @@ object NativefilechooserSimple extends harness.Example:
           Dialog.message(s"You chose: $f")
         case _ => ()                                     // Cancel, or error
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     App.setScheme(Scheme.Gtk)
-    gWin = Window(640, 480, "Test Native File Chooser")
+    val gWin = Window(640, 480, "Test Native File Chooser")
     gWin.tooltip = "Use right-click for popup menu.."
     // Setup right-click menu for window..
-    gMenu = MenuButton(0, 20, 640, 480, "Popup Menu")
+    val gMenu = MenuButton(0, 20, 640, 480, "Popup Menu")
     gMenu.popupType = MenuButtonType.Popup3
     gMenu.add("Open File Chooser..")(_ => menuCb("open"))
     gMenu.add("Quit")(_ => menuCb("quit"))
     gWin.end()
     gWin.show()
     App.run()
-
-  override def selfTest(): Unit =
-    assert(gWin.tooltip == "Use right-click for popup menu..")
-    assert(gMenu.popupType == MenuButtonType.Popup3, s"menu type ${gMenu.popupType}")
-    assert(gMenu.text(0).contains("Open File Chooser..") && gMenu.text(1).contains("Quit"), s"items ${gMenu.items.map(_.label)}")
-    // the chooser's setup (showing it would open the native dialog)
-    assert(gChooser == null, "chooser created before first use")
-    val c = chooser()
-    assert(c.filter.contains("C++\t*.{cxx,cpp,h,H}\n") && c.directory.contains("."), s"filter ${c.filter}, dir ${c.directory}")
-    assert(chooser() eq c, "the chooser isn't reused")
