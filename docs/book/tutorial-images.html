@@ -94,7 +94,7 @@ extends <a href="api/core/Image.html"><code>Image</code></a>, which corresponds 
 <code>scala.util.Using</code>. Giving an image to a widget hands FLTK a <strong>copy</strong>
 (<a href="findings.html#31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design">Findings §3.1</a>),
 so you can close yours right after. fltk-rs&#x27;s <code>image</code> example
-(<a href="../../examples/upstream/src/main/scala/rs/ImageExample.scala">rs/ImageExample.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/ImageExample.scala">rs/ImageExample.scala</a>):</p>
 <pre><code class="language-scala">App.setScheme(Scheme.Gleam)
 <span class="k">val</span> wind = Window().withSize(400, 300)
 <span class="k">val</span> frame = Frame().sizeOfParent()
@@ -126,7 +126,7 @@ resamples the pixels down to the drawing size, and you lose detail on HiDPI scre
 widget.</p>
 <h2 id="svg-and-images-from-memory"><a class="anchor" href="#svg-and-images-from-memory">SVG, and images from memory</a></h2>
 <p>fltk-rs&#x27;s <code>hello_svg</code> loads an SVG file as a label image and parses another one from a string as the
-window icon (<a href="../../examples/upstream/src/main/scala/rs/HelloSvg.scala">rs/HelloSvg.scala</a>):</p>
+window icon (<a href="../../examples/ports/src/main/scala/rs/HelloSvg.scala">rs/HelloSvg.scala</a>):</p>
 <pre><code class="language-scala">Using.resource(SvgImage.load(harness.Assets(<span class="s">&quot;RustLogo.svg&quot;</span>))) { image1 =&gt;
   image1.scale(200, 200, proportional = true, canExpand = true)
   frame.image = Some(image1) <span class="c">// the frame keeps a copy</span>
@@ -145,7 +145,7 @@ past the end of a truncated buffer
 <p><a href="api/core/RgbImage.html"><code>RgbImage(bytes, w, h, depth)</code></a> makes an image from raw pixels, and <strong>copies</strong> them.
 <a href="api/enums.html#ColorDepth"><code>ColorDepth</code></a> says the layout: <code>L8</code> (gray), <code>La8</code>, <code>Rgb8</code> or <code>Rgba8</code>. fltk-rs&#x27;s <code>rgb</code>
 computes a pattern on each draw and passes it through some conversions
-(<a href="../../examples/upstream/src/main/scala/rs/Rgb.scala">rs/Rgb.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Rgb.scala">rs/Rgb.scala</a>):</p>
 <pre><code class="language-scala">frame.draw { f =&gt;
   draws += 1
   <span class="c">// every intermediate image is closed (Rust drops them)</span>
@@ -170,12 +170,12 @@ buffer, so closing the buffer closes its images
 <ul>
 <li>Window icon: <a href="api/core/WindowExt.html#setIcon"><code>setIcon(img)</code></a>. FLTK keeps a copy, converted to RGB.</li>
 <li>Window shape (non-rectangular windows): <a href="api/core/WindowExt.html#shape_-eq"><code>shape</code></a>. See
-<a href="../../examples/upstream/src/main/scala/fltkexamples/Shapedwindow.scala">fltkexamples/Shapedwindow.scala</a>.</li>
+<a href="../../examples/ports/src/main/scala/fltkexamples/Shapedwindow.scala">fltkexamples/Shapedwindow.scala</a>.</li>
 <li>Reading the screen: <code>Draw.captureWindowPart(win, x, y, w, h)</code> returns <code>Option[RgbImage]</code>.</li>
 <li>Rendering a widget to an image: <a href="api/core/ImageSurface.html"><code>ImageSurface</code></a>, described in
 <a href="tutorial-drawing.html#drawing-into-an-image-surfaces">Drawing and custom widgets</a>.</li>
 <li>Animated GIFs: <a href="api/core/AnimGifImage.html"><code>AnimGifImage</code></a>. See FLTK&#x27;s <code>animgifimage-simple</code>
-(<a href="../../examples/upstream/src/main/scala/fltkexamples/AnimgifimageSimple.scala">fltkexamples/AnimgifimageSimple.scala</a>).
+(<a href="../../examples/ports/src/main/scala/fltkexamples/AnimgifimageSimple.scala">fltkexamples/AnimgifimageSimple.scala</a>).
 The animation draws on a canvas widget that must outlive it
 (<a href="findings.html#313-animated-gif-canvas-lifetime-binding-pitfall">Findings §3.13</a>).</li>
 </ul>

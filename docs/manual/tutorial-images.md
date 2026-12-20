@@ -21,7 +21,7 @@ All image formats are registered at start-up (`App.init` calls `Fl_register_imag
 `scala.util.Using`. Giving an image to a widget hands FLTK a **copy**
 ([Findings §3.1](../FINDINGS.md#31-set_image--set_deimage--browser-set_icon-copy-the-image-cfltk-design)),
 so you can close yours right after. fltk-rs's `image` example
-([rs/ImageExample.scala](../../examples/upstream/src/main/scala/rs/ImageExample.scala)):
+([rs/ImageExample.scala](../../examples/ports/src/main/scala/rs/ImageExample.scala)):
 
 ```scala
 App.setScheme(Scheme.Gleam)
@@ -60,7 +60,7 @@ widget.
 ## SVG, and images from memory
 
 fltk-rs's `hello_svg` loads an SVG file as a label image and parses another one from a string as the
-window icon ([rs/HelloSvg.scala](../../examples/upstream/src/main/scala/rs/HelloSvg.scala)):
+window icon ([rs/HelloSvg.scala](../../examples/ports/src/main/scala/rs/HelloSvg.scala)):
 
 ```scala
 Using.resource(SvgImage.load(harness.Assets("RustLogo.svg"))) { image1 =>
@@ -85,7 +85,7 @@ past the end of a truncated buffer
 [`RgbImage(bytes, w, h, depth)`](api:RgbImage) makes an image from raw pixels, and **copies** them.
 [`ColorDepth`](api:ColorDepth) says the layout: `L8` (gray), `La8`, `Rgb8` or `Rgba8`. fltk-rs's `rgb`
 computes a pattern on each draw and passes it through some conversions
-([rs/Rgb.scala](../../examples/upstream/src/main/scala/rs/Rgb.scala)):
+([rs/Rgb.scala](../../examples/ports/src/main/scala/rs/Rgb.scala)):
 
 ```scala
 frame.draw { f =>
@@ -117,12 +117,12 @@ buffer, so closing the buffer closes its images
 
 - Window icon: [`setIcon(img)`](api:WindowExt.setIcon). FLTK keeps a copy, converted to RGB.
 - Window shape (non-rectangular windows): [`shape`](api:WindowExt.shape_=). See
-  [fltkexamples/Shapedwindow.scala](../../examples/upstream/src/main/scala/fltkexamples/Shapedwindow.scala).
+  [fltkexamples/Shapedwindow.scala](../../examples/ports/src/main/scala/fltkexamples/Shapedwindow.scala).
 - Reading the screen: `Draw.captureWindowPart(win, x, y, w, h)` returns `Option[RgbImage]`.
 - Rendering a widget to an image: [`ImageSurface`](api:ImageSurface), described in
   [Drawing and custom widgets](tutorial-drawing.md#drawing-into-an-image-surfaces).
 - Animated GIFs: [`AnimGifImage`](api:AnimGifImage). See FLTK's `animgifimage-simple`
-  ([fltkexamples/AnimgifimageSimple.scala](../../examples/upstream/src/main/scala/fltkexamples/AnimgifimageSimple.scala)).
+  ([fltkexamples/AnimgifimageSimple.scala](../../examples/ports/src/main/scala/fltkexamples/AnimgifimageSimple.scala)).
   The animation draws on a canvas widget that must outlive it
   ([Findings §3.13](../FINDINGS.md#313-animated-gif-canvas-lifetime-binding-pitfall)).
 

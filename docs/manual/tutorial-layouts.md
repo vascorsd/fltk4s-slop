@@ -40,7 +40,7 @@ The builder helpers position widgets relative to each other: [`belowOf`](api:Wid
 
 A [`Flex`](api:Flex) lays out its children in one row or one column. Children without a fixed size
 share the free space equally. fltk-rs's `hello_flex`
-([rs/HelloFlex.scala](../../examples/upstream/src/main/scala/rs/HelloFlex.scala)):
+([rs/HelloFlex.scala](../../examples/ports/src/main/scala/rs/HelloFlex.scala)):
 
 ```scala
 val wind = Window().withSize(400, 300)
@@ -70,7 +70,7 @@ wind.show()
 
 Nesting rows inside columns builds whole forms. fltk-rs's `flex` example builds a login panel from
 nested Flexes, with empty `Frame()`s as flexible spacers
-([rs/Flex.scala](../../examples/upstream/src/main/scala/rs/Flex.scala)):
+([rs/Flex.scala](../../examples/ports/src/main/scala/rs/Flex.scala)):
 
 ```scala
 val urow = fltk.Flex().row()
@@ -89,7 +89,7 @@ hide children, change a `fixed` size), call [`layout()`](api:Flex.layout).
 
 A [`Grid`](api:Grid) has rows and columns. You place each child in a cell with
 [`setWidget`](api:Grid.setWidget). go-fltk's grid example puts five buttons in a 3×3 grid
-([go/Grid.scala](../../examples/upstream/src/main/scala/go/Grid.scala)):
+([go/Grid.scala](../../examples/ports/src/main/scala/go/Grid.scala)):
 
 ```scala
 val win = Window(320, 180, "")
@@ -109,7 +109,7 @@ win.resizable(grid)
 - `setWidget(w, row, col, align)` places a child. A [`GridAlign`](api:GridAlign) says how it sits in
   the cell (`Fill`, `Center`, `Left`, ...). Ranges make a child span cells:
   `grid.setWidget(title, 1 until 2, 3 until 5, GridAlign.Horizontal | GridAlign.Center)` (from
-  [fltktest/GridLogin.scala](../../examples/upstream/src/main/scala/fltktest/GridLogin.scala)).
+  [fltktest/GridLogin.scala](../../examples/ports/src/main/scala/fltktest/GridLogin.scala)).
 - `setWidget` **throws** `IllegalArgumentException` if the widget isn't a child of the grid, or if the
   cell is outside the layout. cfltk only returns null in that case, which is easy to miss.
 - Column widths, row heights, weights and gaps: [`setColWidth`](api:Grid.setColWidth),
@@ -124,7 +124,7 @@ win.resizable(grid)
 A [`Pack`](api:Pack) stacks its children vertically or horizontally (a [`PackType`](api:PackType)). It
 uses only their height, or their width, and fills the other direction. It is often put in a
 [`Scroll`](api:Scroll). From FLTK's `test/pack.cxx`, through fltkhs
-([fltkhs/Pack.scala](../../examples/upstream/src/main/scala/fltkhs/Pack.scala)):
+([fltkhs/Pack.scala](../../examples/ports/src/main/scala/fltkhs/Pack.scala)):
 
 ```scala
 val w = DoubleWindow(360, 370, "")
@@ -150,10 +150,10 @@ These groups are not layouts, but you will meet them in the same place:
 
 | Class | FLTK | What it does | Example |
 |---|---|---|---|
-| [`Scroll`](api:Scroll) | `Fl_Scroll` | scrollable area bigger than its size | [fltktest/Scroll.scala](../../examples/upstream/src/main/scala/fltktest/Scroll.scala) |
-| [`Tabs`](api:Tabs) | `Fl_Tabs` | one child group visible at a time, chosen by tabs | [rs/Tabs.scala](../../examples/upstream/src/main/scala/rs/Tabs.scala) |
-| [`Tile`](api:Tile) | `Fl_Tile` | children the user resizes by dragging the borders | [rs/Tile.scala](../../examples/upstream/src/main/scala/rs/Tile.scala) |
-| [`Wizard`](api:Wizard) | `Fl_Wizard` | one child at a time, with next/prev | [rs/Wizard.scala](../../examples/upstream/src/main/scala/rs/Wizard.scala) |
+| [`Scroll`](api:Scroll) | `Fl_Scroll` | scrollable area bigger than its size | [fltktest/Scroll.scala](../../examples/ports/src/main/scala/fltktest/Scroll.scala) |
+| [`Tabs`](api:Tabs) | `Fl_Tabs` | one child group visible at a time, chosen by tabs | [rs/Tabs.scala](../../examples/ports/src/main/scala/rs/Tabs.scala) |
+| [`Tile`](api:Tile) | `Fl_Tile` | children the user resizes by dragging the borders | [rs/Tile.scala](../../examples/ports/src/main/scala/rs/Tile.scala) |
+| [`Wizard`](api:Wizard) | `Fl_Wizard` | one child at a time, with next/prev | [rs/Wizard.scala](../../examples/ports/src/main/scala/rs/Wizard.scala) |
 | [`Group`](api:Group) | `Fl_Group` | plain container | most examples |
 
 A `Scroll` keeps its two scrollbars as its last two children

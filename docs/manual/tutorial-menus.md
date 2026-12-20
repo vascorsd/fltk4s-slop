@@ -17,7 +17,7 @@ and FLTK's `Fl_Menu_`:
 [`add(path, shortcut, flag)(callback)`](api:MenuExt.add) adds an item and returns its index. The path
 uses `/` for submenus and `&` for the underlined accelerator letter. (With `addChoice`, text after a
 tab is read as a shortcut; with `add`, a tab stays in the label.) From fltk-rs's `editor`
-([rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala)):
+([rs/Editor.scala](../../examples/ports/src/main/scala/rs/Editor.scala)):
 
 ```scala
 m.add("&File/&New...\t", Shortcut.Ctrl + Key.fromChar('n'))(menuCb)
@@ -69,7 +69,7 @@ first window is shown. The macOS application menu ("About", "Quit", ...) is conf
 [`addItem`](api:MenuExt.addItem) adds one. Picking such an item runs the *menu widget's* callback. In
 that callback, [`value`](api:MenuExt.value) is the index of the item and [`choice`](api:MenuExt.choice)
 is its label. fltk-rs's `menubutton` example opens a popup with the right mouse button
-([rs/MenuButton.scala](../../examples/upstream/src/main/scala/rs/MenuButton.scala)):
+([rs/MenuButton.scala](../../examples/ports/src/main/scala/rs/MenuButton.scala)):
 
 ```scala
 val win = Window().withSize(400, 300)
@@ -86,7 +86,7 @@ menu.setCallback { m => picked += m.choice; println(m.choice) }
 
 `MenuButtonType.Popup3` makes the button invisible. It pops the menu up on a right click anywhere in
 its area. A [`Choice`](api:Choice) works the same way: fill it with `addChoice`, read `value` or
-`choice` in its callback. See [rs/Charts.scala](../../examples/upstream/src/main/scala/rs/Charts.scala).
+`choice` in its callback. See [rs/Charts.scala](../../examples/ports/src/main/scala/rs/Charts.scala).
 
 ## Popup menus from code
 
@@ -97,7 +97,7 @@ the user dismissed the menu. An empty menu returns `None` at once, where FLTK it
 
 For a menu that doesn't belong to any widget, build a standalone item array with
 [`MenuItem(labels*)`](api:MenuItem) and call [`popup(x, y)`](api:MenuItem.popup) on it. From fltk-rs's
-`popup_browser` ([rs/PopupBrowser.scala](../../examples/upstream/src/main/scala/rs/PopupBrowser.scala)):
+`popup_browser` ([rs/PopupBrowser.scala](../../examples/ports/src/main/scala/rs/PopupBrowser.scala)):
 
 ```scala
 val menu = MenuItem("1st menu item\t", "2nd menu item\t", "3rd menu item\t")

@@ -3,7 +3,7 @@
 //   Copyright 1998-2022 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltktest/Animated.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltktest/Animated.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 package fltktest
 
@@ -22,7 +22,7 @@ import harness.{Check, Logic}
   */
 object Animated extends harness.FpExample:
   def name    = "fltktest/animated"
-  def mirrors = Some("examples/upstream/src/main/scala/fltktest/Animated.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltktest/Animated.scala")
 
   // These constants define the image dimensions and
   // the number of frames of the animation

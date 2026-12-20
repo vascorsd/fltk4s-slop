@@ -9,7 +9,7 @@ FLTK's text widgets separate the text from the widget that shows it:
 
 Both widgets share the [`DisplayExt`](api:DisplayExt) API, which is fltk-rs's `DisplayExt`. This
 chapter follows fltk-rs's `editor` example, ported in
-[rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala). Run it with
+[rs/Editor.scala](../../examples/ports/src/main/scala/rs/Editor.scala). Run it with
 `sbt "upstream/run rs/editor"`.
 
 ![rs/editor](../screenshots/rs_editor.png)
@@ -99,7 +99,7 @@ case "&File/&Open...\t" =>
 `(pos, inserted, deleted, restyled, deletedText)`. It returns a
 [`Registration`](api:TextBuffer.Registration) with a `remove()`. fltk-rs's `format_text` keeps a style
 buffer in step with the text this way
-([rs/FormatText.scala](../../examples/upstream/src/main/scala/rs/FormatText.scala)):
+([rs/FormatText.scala](../../examples/ports/src/main/scala/rs/FormatText.scala)):
 
 ```scala
 textEditor.buffer.get.addModifyCallback { (pos, insItems, delItems, _, _) =>
@@ -119,7 +119,7 @@ tutorial does
 To colour text, use a second buffer, the *style buffer*, with one byte per byte of text. `'A'` selects
 the first entry of a style table, `'B'` the second, and so on. From FLTK's
 `textdisplay-with-colors`, through MoonFLTK
-([moonfltk/TextdisplayWithColors.scala](../../examples/upstream/src/main/scala/moonfltk/TextdisplayWithColors.scala)):
+([moonfltk/TextdisplayWithColors.scala](../../examples/ports/src/main/scala/moonfltk/TextdisplayWithColors.scala)):
 
 ```scala
 private val stable = List(
@@ -156,7 +156,7 @@ one ([Findings §6.1](../FINDINGS.md#61-set_highlight_data-leaks-a-style-table-p
 entries haven't changed. Still, don't call it on every keystroke with new entries.
 
 For colours that follow the edits, see FLTK's `texteditor-with-dynamic-colors`
-([fltkexamples/TexteditorWithDynamicColors.scala](../../examples/upstream/src/main/scala/fltkexamples/TexteditorWithDynamicColors.scala)).
+([fltkexamples/TexteditorWithDynamicColors.scala](../../examples/ports/src/main/scala/fltkexamples/TexteditorWithDynamicColors.scala)).
 It restyles in a modify callback.
 
 ## Wrapping, cursor and scrolling

@@ -83,7 +83,7 @@ to do work elsewhere (threads) and bring the result back.</p>
 <p><a href="api/core/App.html#addTimeout"><code>App.addTimeout(seconds)(f)</code></a> runs <code>f</code> once on the GUI thread after <code>seconds</code>.
 <a href="api/core/App.html#repeat"><code>App.repeat(seconds)(f)</code></a> runs it again and again. Both return a
 <a href="api/core/Timeout.html"><code>Timeout</code></a> handle. go-fltk&#x27;s <code>timeout</code> example starts a timer that re-arms itself
-(<a href="../../examples/upstream/src/main/scala/go/Timeout.scala">go/Timeout.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/go/Timeout.scala">go/Timeout.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">private</span> <span class="k">def</span> timeoutCb(t: fltk.Timeout): Unit =
   println(<span class="s">&quot;test&quot;</span>)
   ticks += 1
@@ -110,7 +110,7 @@ all timers at once. Here <code>cancel()</code> removes exactly one
 </ul>
 <p>An animation is a repeating timer that updates state and calls <code>redraw()</code>. fltk-rs&#x27;s <code>pong</code> uses a
 16 ms timer in place of Rust&#x27;s idle callback with <code>app::sleep(0.016)</code>
-(<a href="../../examples/upstream/src/main/scala/rs/Pong.scala">rs/Pong.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Pong.scala">rs/Pong.scala</a>):</p>
 <pre><code class="language-scala">App.repeat(0.016) { _ =&gt;</code></pre>
 <p>There are also <a href="api/core/App.html#addIdle"><code>App.addIdle</code></a>, which runs whenever the loop is idle, and
 <a href="api/core/App.html#addCheck"><code>App.addCheck</code></a>, which runs before each wait. Both return an <code>IdleHandle</code> with
@@ -121,7 +121,7 @@ thread. <strong>Never touch widgets from the worker.</strong> There are three wa
 <h3 id="1-appexecute-run-this-on-the-gui-thread"><a class="anchor" href="#1-appexecute-run-this-on-the-gui-thread">1. <code>App.execute</code>: run this on the GUI thread</a></h3>
 <p><a href="api/core/App.html#execute"><code>App.execute(task)</code></a> is thread-safe. It queues <code>task</code> and wakes the event loop, which
 runs it on the GUI thread soon. fltk-rs&#x27;s <code>terminal</code> example moves its start-up work to the GUI thread
-this way (<a href="../../examples/upstream/src/main/scala/rs/Terminal.scala">rs/Terminal.scala</a>):</p>
+this way (<a href="../../examples/ports/src/main/scala/rs/Terminal.scala">rs/Terminal.scala</a>):</p>
 <pre><code class="language-scala">Thread(() =&gt; App.execute(() =&gt; startupTests(term)), <span class="s">&quot;startup-tests&quot;</span>).start()</code></pre>
 <p>Queued tasks keep running while a modal dialog or a menu popup runs its nested event loop. The queue
 belongs to this library, and FLTK only receives a wake-up. FLTK&#x27;s own awake ring holds 1023 entries
@@ -133,7 +133,7 @@ so the ring isn&#x27;t used for tasks.
 <p><a href="api/core/App.html#channel"><code>App.channel[T]()</code></a> returns a <code>(Sender, Receiver)</code> pair. <code>send</code> is thread-safe and
 wakes the loop. The GUI side calls <code>recv()</code>, which doesn&#x27;t block, typically in an
 <a href="api/core/App.html#waitEvent"><code>App.waitEvent()</code></a> loop. fltk-rs&#x27;s <code>threads_windows</code>
-(<a href="../../examples/upstream/src/main/scala/rs/ThreadsWindows.scala">rs/ThreadsWindows.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/ThreadsWindows.scala">rs/ThreadsWindows.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> (s, r) = App.channel[Message]()
 <span class="k">def</span> work(result: Message, text: String): Unit =
   s.send(Message.Deactivate)
@@ -167,7 +167,7 @@ worker changed some shared state that a timer or the loop polls. <code>App.awake
 <h2 id="fltks-lock-and-why-you-mostly-dont-need-it"><a class="anchor" href="#fltks-lock-and-why-you-mostly-dont-need-it">FLTK&#x27;s lock, and why you mostly don&#x27;t need it</a></h2>
 <p>FLTK&#x27;s own threading model is a global lock: <code>Fl::lock()</code> / <code>Fl::unlock()</code> around any FLTK call made
 off the GUI thread, then <code>Fl::awake()</code>. cfltk&#x27;s <code>cthreads</code> example does exactly that, at the raw
-<code>fltk.sys</code> level (<a href="../../examples/upstream/src/main/scala/cfltk/CThreads.scala">cfltk/CThreads.scala</a>):</p>
+<code>fltk.sys</code> level (<a href="../../examples/ports/src/main/scala/cfltk/CThreads.scala">cfltk/CThreads.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> writer = Thread(() =&gt;
   <span class="k">for</span> i &lt;- 0 until 1000 <span class="k">do</span>
     Thread.sleep(10)

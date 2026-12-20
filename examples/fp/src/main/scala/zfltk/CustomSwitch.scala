@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 Mohammed Alyousef. MIT: examples/ports/licenses/zfltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/zfltk/CustomSwitch.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/zfltk/CustomSwitch.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package zfltk
@@ -30,7 +30,7 @@ import harness.{Check, Mvu}
   */
 object CustomSwitch extends harness.FpExample:
   def name    = "zfltk/custom_switch"
-  def mirrors = Some("examples/upstream/src/main/scala/zfltk/CustomSwitch.scala")
+  def mirrors = Some("examples/ports/src/main/scala/zfltk/CustomSwitch.scala")
 
   // the custom box type: a down box inset into the free box area
   private val drawBox: CFuncPtr5[CInt, CInt, CInt, CInt, CUnsignedInt, Unit] =

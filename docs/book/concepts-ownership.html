@@ -161,7 +161,7 @@ callback&#x27;s argument are the same object you created (<code>eq</code>), and 
 widget&#x27;s handle never equals a new widget that later gets the same address
 (<a href="examples.html#regress-handle-address-reuse"><code>regress/handle_address_reuse</code></a>).</p>
 <p><code>onDelete</code> is the place to free things tied to a widget&#x27;s life. From
-<a href="../../examples/upstream/src/main/scala/rs/RoundedImages.scala">RoundedImages.scala</a>:</p>
+<a href="../../examples/ports/src/main/scala/rs/RoundedImages.scala">RoundedImages.scala</a>:</p>
 <pre><code class="language-scala"><span class="k">val</span> widget: Frame = Frame(0, 0, radius * 2, radius * 2)
 widget.box = BoxType.FlatBox
 widget.onDelete(() =&gt; image.close())</code></pre>
@@ -169,7 +169,7 @@ widget.onDelete(() =&gt; image.close())</code></pre>
 <p>Objects that aren&#x27;t widgets have no parent, so nothing frees them for you. Call <code>close()</code>. Images,
 <code>TextBuffer</code>, <code>PixelBuffer</code>, <code>Offscreen</code>, surfaces, <code>Printer</code> and the file choosers are
 <code>AutoCloseable</code>, so <code>scala.util.Using</code> works with them (<code>Preferences</code> has <code>close()</code> but isn&#x27;t). From
-<a href="../../examples/upstream/src/main/scala/rs/Animations.scala">Animations.scala</a>:</p>
+<a href="../../examples/ports/src/main/scala/rs/Animations.scala">Animations.scala</a>:</p>
 <pre><code class="language-scala">Using.resource(Pixmap(Pxm)) { pxm =&gt;
   pxm.scale(200, 200, proportional = true, canExpand = true)
   frame.image = Some(pxm) <span class="c">// a copy</span>

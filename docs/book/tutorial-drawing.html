@@ -87,7 +87,7 @@ attach hooks to it:</p>
 <code>widget_extends!</code> pattern, and here it is <a href="api/core/WidgetWrapper.html"><code>WidgetWrapper</code></a>.</p>
 <h2 id="the-draw-hook"><a class="anchor" href="#the-draw-hook">The draw hook</a></h2>
 <p>FLTK&#x27;s <code>howto-draw-an-x</code> draws an X from corner to corner, and keeps doing so when the window is resized
-(<a href="../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala">fltkexamples/HowtoDrawAnX.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/fltkexamples/HowtoDrawAnX.scala">fltkexamples/HowtoDrawAnX.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">private</span> <span class="k">def</span> drawX(x: Int, y: Int, w: Int, h: Int): CustomWidget =
   <span class="k">val</span> d = CustomWidget(x, y, w, h)
   d.draw({ d =&gt;
@@ -141,7 +141,7 @@ surface is current (see below). Anywhere else there is no graphics context, and 
 <tr><td>images</td><td><code>drawImage(pixels, x, y, w, h, depth)</code>; <code>image.draw(x, y, w, h)</code> on an image</td></tr>
 </tbody></table></div>
 <p>fltk-rs&#x27;s <code>pong</code> draws its paddle from a window draw hook
-(<a href="../../examples/upstream/src/main/scala/rs/Pong.scala">rs/Pong.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Pong.scala">rs/Pong.scala</a>):</p>
 <pre><code class="language-scala">wind.draw { _ =&gt;
   paddleDraws += 1
   Draw.setDrawColor(Color.White)
@@ -150,7 +150,7 @@ surface is current (see below). Anywhere else there is no graphics context, and 
 <p>A timer moves the ball and calls <code>wind.redraw()</code> (<a href="tutorial-timers-threads.html">Timers and threads</a>).</p>
 <h2 id="a-custom-widget-class"><a class="anchor" href="#a-custom-widget-class">A custom widget class</a></h2>
 <p>Combine a group, some children, a draw hook and some state, and you have a widget. fltk-rs&#x27;s
-<code>custom_dial</code> (<a href="../../examples/upstream/src/main/scala/rs/CustomDial.scala">rs/CustomDial.scala</a>):</p>
+<code>custom_dial</code> (<a href="../../examples/ports/src/main/scala/rs/CustomDial.scala">rs/CustomDial.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> MyDial(x: Int, y: Int, w: Int, h: Int, label: String) <span class="k">extends</span> WidgetWrapper[Group]:
   <span class="k">private</span> <span class="k">var</span> value0 = 0
   <span class="k">val</span> widget: Group  = Group(x, y, w, h).withLabel(label).withAlign(Align.Top)
@@ -185,7 +185,7 @@ hooks can reach.</li>
 </ul>
 <p>For a widget that reacts to the mouse, add a <code>handle</code> hook. fltk-rs&#x27;s <code>paint</code> turns a <code>Frame</code> into a
 canvas: <code>Push</code> puts a dot and <code>Drag</code> draws a line
-(<a href="../../examples/upstream/src/main/scala/rs/Paint.scala">rs/Paint.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Paint.scala">rs/Paint.scala</a>):</p>
 <pre><code class="language-scala">widget.handle { (f, ev) =&gt;
   ev <span class="k">match</span>
     <span class="k">case</span> Event.Push =&gt; dot(App.eventX - f.x, App.eventY - f.y); true

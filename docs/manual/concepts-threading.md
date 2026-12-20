@@ -35,7 +35,7 @@ Callbacks, `handle` and `draw` hooks, timers and queued tasks all run on the GUI
 loop. While one runs, the UI is frozen, so keep them short and move slow work to another thread.
 
 A hand-written loop is how fltk-rs programs read messages. From
-[Messages.scala](../../examples/upstream/src/main/scala/rs/Messages.scala):
+[Messages.scala](../../examples/ports/src/main/scala/rs/Messages.scala):
 
 ```scala
 val (s, r) = App.channel[Message]()
@@ -64,7 +64,7 @@ Three thread-safe tools, all built on one queue per purpose and a single pending
 - [`App.awake()`](api:App.awake) only wakes the loop.
 
 A worker handing each update to the GUI thread, from
-[ThreadAwake.scala](../../examples/upstream/src/main/scala/zfltk/ThreadAwake.scala):
+[ThreadAwake.scala](../../examples/ports/src/main/scala/zfltk/ThreadAwake.scala):
 
 ```scala
 while true do
@@ -143,7 +143,7 @@ thread inside them as being in native code, and the GC doesn't wait for it
 ([Findings 1.1](../FINDINGS.md#11-fl_lock-must-be-blocking-for-any-gc-that-stops-the-world-binding-pitfall-high)).
 
 On a worker, take the lock explicitly around raw FLTK calls, as cfltk's own C example does. From
-[CThreads.scala](../../examples/upstream/src/main/scala/cfltk/CThreads.scala):
+[CThreads.scala](../../examples/ports/src/main/scala/cfltk/CThreads.scala):
 
 ```scala
 for i <- 0 until 1000 do

@@ -6,7 +6,7 @@
 //   Copyright 1998-2025 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltkhs/TreeOfTables.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltkhs/TreeOfTables.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltkhs
@@ -27,7 +27,7 @@ import fltk.{Draw, TableContext, TreeConnectorStyle, TreeItemDrawMode, TreeSelec
   */
 object TreeOfTables extends harness.FpExample:
   def name    = "fltkhs/tree_of_tables"
-  def mirrors = Some("examples/upstream/src/main/scala/fltkhs/TreeOfTables.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltkhs/TreeOfTables.scala")
 
   /** C's printf("%g"): 6 significant digits, no trailing zeros. */
   def cG(d: Double): String =

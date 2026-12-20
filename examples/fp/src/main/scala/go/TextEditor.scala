@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/ports/licenses/go-fltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/go/TextEditor.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/go/TextEditor.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package go
@@ -31,7 +31,7 @@ import harness.{Check, Loop}
   */
 object TextEditor extends harness.FpExample:
   def name    = "go/text_editor"
-  def mirrors = Some("examples/upstream/src/main/scala/go/TextEditor.scala")
+  def mirrors = Some("examples/ports/src/main/scala/go/TextEditor.scala")
 
   private val WidgetHeight  = 400
   private val WidgetPadding = 0

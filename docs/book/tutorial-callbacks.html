@@ -87,7 +87,7 @@ focus and enter/leave.</li>
 <p><a href="api/core/Widget.html#setCallback"><code>setCallback</code></a> takes a function of the widget itself, typed as its exact
 class, so <code>_</code> in <code>button.setCallback(_ =&gt; ...)</code> is a <code>Button</code> and <code>i</code> below is a <code>FloatInput</code>. From
 fltk-rs&#x27;s <code>temp_converter</code>
-(<a href="../../examples/upstream/src/main/scala/rs/TempConverter.scala">rs/TempConverter.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/TempConverter.scala">rs/TempConverter.scala</a>):</p>
 <pre><code class="language-scala">inp1.value = 0.0.toString
 inp2.value = 32.0.toString
 inp1.when = CallbackTrigger.Changed
@@ -117,11 +117,11 @@ them to <code>App.onError</code>. The smoke tests fail when that happens.</li>
 <h3 id="what-triggered-it"><a class="anchor" href="#what-triggered-it">What triggered it?</a></h3>
 <p>Inside a callback, <a href="api/core/App.html#event"><code>App.event</code></a> is the event FLTK is handling. A window&#x27;s callback runs
 on the close button and on Escape. To react only to the close button, check for <code>Event.Close</code>
-(<a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>):</p>
 <pre><code class="language-scala">w.setCallback(_ =&gt; <span class="k">if</span> App.event == Event.Close <span class="k">then</span> quitCb())</code></pre>
 <h2 id="messages-instead-of-closures"><a class="anchor" href="#messages-instead-of-closures">Messages instead of closures</a></h2>
 <p>fltk-rs also has a message-passing style. A widget <em>emits</em> a value on a channel, and a loop in
-<code>main</code> receives it. From <a href="../../examples/upstream/src/main/scala/rs/Counter2.scala">rs/Counter2.scala</a>:</p>
+<code>main</code> receives it. From <a href="../../examples/ports/src/main/scala/rs/Counter2.scala">rs/Counter2.scala</a>:</p>
 <pre><code class="language-scala"><span class="k">enum</span> Message:
   <span class="k">case</span> Increment, Decrement
 
@@ -148,7 +148,7 @@ returns false once no window is shown, after <code>App.quit()</code>, or after m
 <h2 id="low-level-events-handle"><a class="anchor" href="#low-level-events-handle">Low-level events: <code>handle</code></a></h2>
 <p><a href="api/core/Widget.html#handle"><code>handle</code></a> installs a function <code>(widget, event) =&gt; Boolean</code>. It sees every event the
 widget receives. Return <code>true</code> if you used the event. From fltk-rs&#x27;s <code>pong</code>
-(<a href="../../examples/upstream/src/main/scala/rs/Pong.scala">rs/Pong.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Pong.scala">rs/Pong.scala</a>):</p>
 <pre><code class="language-scala">wind.handle { (_, ev) =&gt;
   ev <span class="k">match</span>
     <span class="k">case</span> Event.Focus =&gt; true <span class="c">// to get KeyDown events</span>
@@ -185,7 +185,7 @@ ORs the two results together. With <a href="api/core/Widget.html#superHandleFirs
 widget&#x27;s own handling runs only if the hook returns <code>false</code>. This is how a C++ subclass that overrides
 <code>handle()</code> behaves. FLTK&#x27;s <code>draggable-group</code> example needs this, because its group must see right-button
 drags before <code>Fl_Group</code> passes them to the children
-(<a href="../../examples/upstream/src/main/scala/fltkexamples/DraggableGroup.scala">fltkexamples/DraggableGroup.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/fltkexamples/DraggableGroup.scala">fltkexamples/DraggableGroup.scala</a>):</p>
 <pre><code class="language-scala">g.superHandleFirst(false) <span class="c">// the hook first; Fl_Group::handle only if it returns false</span>
 g.handle((_, e) =&gt; handle(e, App.eventX, App.eventY, App.eventButton, App.belowMouse))</code></pre>
 <p><a href="api/core/Widget.html#clearHandle"><code>clearHandle()</code></a> removes the hook. <a href="api/core/Widget.html#handleEvent"><code>handleEvent(e)</code></a>

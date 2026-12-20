@@ -3,7 +3,7 @@
 //   Copyright 2019 Greg Ercolano. Copyright 1998-2016 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltkexamples/BrowserSimple.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltkexamples/BrowserSimple.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltkexamples
@@ -20,7 +20,7 @@ import harness.{Check, Mvu}
   */
 object BrowserSimple extends harness.FpExample:
   def name    = "fltkexamples/browser_simple"
-  def mirrors = Some("examples/upstream/src/main/scala/fltkexamples/BrowserSimple.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltkexamples/BrowserSimple.scala")
 
   // Hold Browser's callback: invoked whenever an item clicked
   private def holdLines(brow: fltk.HoldBrowser): Vector[String] =

@@ -3,7 +3,7 @@
 //   Copyright 1999-2010 by Easy Software Products
 //   Copyright 2011-2017 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltktest/HelpDialog.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltktest/HelpDialog.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltktest
@@ -24,7 +24,7 @@ import harness.{Check, Logic}
   */
 object HelpDialog extends harness.FpExample:
   def name    = "fltktest/help_dialog"
-  def mirrors = Some("examples/upstream/src/main/scala/fltktest/HelpDialog.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltktest/HelpDialog.scala")
 
   /** `Fl_GIF_Image::animate`, a static data member that neither cfltk nor
     * fltk-core exposes. A deliberate raw workaround: it binds the C++ symbol

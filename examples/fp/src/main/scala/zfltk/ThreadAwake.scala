@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 Mohammed Alyousef. MIT: examples/ports/licenses/zfltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/zfltk/ThreadAwake.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/zfltk/ThreadAwake.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package zfltk
@@ -24,7 +24,7 @@ import harness.{Check, Mvu}
   */
 object ThreadAwake extends harness.FpExample:
   def name    = "zfltk/thread_awake"
-  def mirrors = Some("examples/upstream/src/main/scala/zfltk/ThreadAwake.scala")
+  def mirrors = Some("examples/ports/src/main/scala/zfltk/ThreadAwake.scala")
 
   /** @param count ticks so far; `rgb` the label colour; `lighten` its direction */
   final case class Model(count: Int, rgb: (Int, Int, Int), lighten: Boolean)

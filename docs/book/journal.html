@@ -275,6 +275,24 @@ both push and release, a timer left running).</li>
 not the callbacks directly. recipes.md gained an index, and FINDINGS §14 what writing them
 taught (<code>@</code> in labels, Scroll&#x27;s origin, a table&#x27;s two callbacks per click).</li>
 </ul></li>
+<li><p><strong>The ports as standalone programs</strong> (2026-12-20)</p>
+<ul>
+<li>Each of the 146 ports was one file holding both the program and its test. Now the program is
+a plain <code>object X: def main</code> in <code>examples/ports</code> that uses only fltk-core, and its check
+(<code>XCheck</code> in <code>examples/upstream</code>) runs it and drives it from outside through <code>harness.Find</code>,
+the way the recipes&#x27; checks do. Someone copying an example gets no test code with it.</li>
+<li>Done by six agents in parallel, one per group of packages, in separate worktrees, without
+running GUI programs; merged and run here. Git&#x27;s directory-rename detection moved some files
+to the wrong project during the merges, so they were merged with it off.</li>
+<li>Checks that used to call a program&#x27;s private state now look at what the user sees, which
+found a few things: a system menu bar isn&#x27;t in any window&#x27;s tree (<code>Find.sysMenuBar</code>), an
+<code>Fl_Table</code>&#x27;s child widgets live in its internal scroll, and <code>Fl_Tree::item_pathname</code> includes
+the root while it is shown. Some checks lost coverage they had from inside (listed in the
+commit messages of the merges).</li>
+<li>Two screenshots already published showed machine paths (the tree example showed the current
+directory, the preferences example its temp file); both programs now hide them, and the
+screenshots were retaken. <code>Window.shape</code> turned out to return a copy that was never freed.</li>
+</ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
 <div class="table-wrap"><table>

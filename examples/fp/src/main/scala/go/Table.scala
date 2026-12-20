@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/ports/licenses/go-fltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/go/Table.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/go/Table.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package go
@@ -20,7 +20,7 @@ import fltk.effect.*
   */
 object Table extends harness.FpExample:
   def name    = "go/table"
-  def mirrors = Some("examples/upstream/src/main/scala/go/Table.scala")
+  def mirrors = Some("examples/ports/src/main/scala/go/Table.scala")
 
   import fltk.{Draw, TableContext}
 

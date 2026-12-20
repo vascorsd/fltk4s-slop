@@ -3,7 +3,7 @@
 //   Copyright (c) 2025 LukyGuyLucky. MIT: examples/ports/licenses/c3-cfltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/c3cfltk/FlImageSurface01.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/c3cfltk/FlImageSurface01.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package c3cfltk
@@ -20,7 +20,7 @@ import fltk.{ColorDepth, Draw, Image, ImageSurface, RgbImage}
   */
 object FlImageSurface01 extends harness.FpExample:
   def name    = "c3cfltk/fl_image_surface01"
-  def mirrors = Some("examples/upstream/src/main/scala/c3cfltk/FlImageSurface01.scala")
+  def mirrors = Some("examples/ports/src/main/scala/c3cfltk/FlImageSurface01.scala")
 
   def getImage(w: Int, h: Int): RgbImage =
     Using.resource(ImageSurface(w, h)) { imgSurf =>

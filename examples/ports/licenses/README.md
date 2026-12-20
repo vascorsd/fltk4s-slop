@@ -3,8 +3,7 @@
 The programs in `src/main/scala/<origin>/` (of `examples/ports`) are ports of example programs from
 other projects; each starts with its upstream file's URL, copyright line and license. `assets/` holds
 files copied from those projects. A ported program's check is `examples/upstream/src/main/scala/<origin>/<Name>Check.scala`,
-which names the upstream file again in `def source`; programs not moved yet still live in
-`examples/upstream/src/main/scala/<origin>/`, program and check in one file. The fp versions are in
+which names the upstream file again in `def source`. The fp versions are in
 `examples/fp/src/main/scala/<origin>/`. `examples/upstream/src/main/scala/regress/` holds regression
 tests written for this repo, based on bug reports and notes about those projects, and `upstreambugs/`
 holds tests showing that upstream bugs listed in `docs/FINDINGS.md` are still present. Both are

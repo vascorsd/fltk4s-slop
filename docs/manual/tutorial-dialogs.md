@@ -18,7 +18,7 @@ Like everything in core, dialogs must be called on the GUI thread. A callback is
 ## Messages and questions
 
 FLTK's `test/message.cxx` shows them one after another
-([fltktest/Message.scala](../../examples/upstream/src/main/scala/fltktest/Message.scala)):
+([fltktest/Message.scala](../../examples/ports/src/main/scala/fltktest/Message.scala)):
 
 ```scala
 Dialog.message(s"Spelling check sucessful, ${1002} errors found with ${g(100 * (15 / 77.0))}% confidence")
@@ -85,7 +85,7 @@ quit.setCallback { _ =>
 [`Dialog.colorChooser(title, mode, (r, g, b))`](api:Dialog.colorChooser) opens FLTK's colour chooser.
 It returns `Some((r, g, b))`, or `None` if cancelled. [`Dialog.showColormap(old)`](api:Dialog.showColormap)
 shows the 256-colour palette. From FLTK's `test/color_chooser.cxx`
-([fltktest/ColorChooser.scala](../../examples/upstream/src/main/scala/fltktest/ColorChooser.scala)):
+([fltktest/ColorChooser.scala](../../examples/ports/src/main/scala/fltktest/ColorChooser.scala)):
 
 ```scala
 c = Dialog.showColormap(c) // c: a var holding the current colour
@@ -98,7 +98,7 @@ Dialog.colorChooser("New color:", ColorMode.Hsv, c.toRgb) match
 [`NativeFileChooser`](api:NativeFileChooser) uses the operating system's dialog (an `NSOpenPanel` on
 macOS). It is `AutoCloseable`. Create it, set it up, call `show()` (a nested loop), read the result,
 and close it. From fltk-rs's `editor`
-([rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala)):
+([rs/Editor.scala](../../examples/ports/src/main/scala/rs/Editor.scala)):
 
 ```scala
 private def nfcGetFile(mode: FileDialogType): Option[Path] =
@@ -141,7 +141,7 @@ pointers to some of its strings (title, labels), so the class copies them and fr
 A dialog is just a window. To make it modal, call [`makeModal(true)`](api:WindowExt.makeModal), then run a
 nested event loop until it is hidden. fltk-rs's `custom_popup` builds a popup menu this way, from a
 borderless modal window full of buttons. Each button stores its label and hides the window
-([rs/CustomPopup.scala](../../examples/upstream/src/main/scala/rs/CustomPopup.scala)):
+([rs/CustomPopup.scala](../../examples/ports/src/main/scala/rs/CustomPopup.scala)):
 
 ```scala
 val win: Window   = Window().withSize(120, choices.length * 25)

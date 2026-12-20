@@ -282,7 +282,8 @@ data, not an image.</p>
 </ul>
 <h3 id="shape"><a class="anchor" href="#shape"><code>shape</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> shape: Option[Image]</code></pre>
-<p>Non-rectangular window: the image&#x27;s transparent parts are cut out.</p>
+<p>A copy of the window&#x27;s shape image (yours to close): cfltk returns
+<code>shape()-&gt;copy()</code> (cfl_window.cpp).</p>
 <ul>
 <li><a href="../sys/families.html#WINDOW_DEFINE.shape"><code>Fl_*_shape</code></a> (one per window type, e.g. <code>Fl_Window_shape</code>) → C++ <code>T::shape</code>, <code>T::copy</code> — cfltk: <code>(self-&gt;shape()); if (!temp) return nullptr; (((Fl_Image *)temp)-&gt;copy())</code></li>
 </ul>

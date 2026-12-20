@@ -25,10 +25,11 @@ claim proved by a test or a source reference.
 | Raw bindings and their generator | `modules/fltk-sys`, `tools/bindgen` |
 | Typed API | `modules/fltk-core/src/main/scala/fltk/` (`ops/ops.scala` is generated: the Scala name → cfltk function table) |
 | Functional layer | `modules/fltk-effect/src/main/scala/fltk/effect/` |
-| Core examples and tests | `examples/upstream/src/main/scala/<origin>/` with the harness in `harness/`; `regress/` (bugs, gotchas), `upstreambugs/` (proof that upstream bugs still exist), `learn/` (checks for the programs in `examples/learn`) |
+| Ported programs (standalone, only fltk-core) | `examples/ports/src/main/scala/<origin>/`, with `assets/` and `licenses/`; run one with `examples/ports/run.sh rs.Editor` |
+| Core checks and tests | `examples/upstream/src/main/scala/<origin>/<Name>Check.scala` (each runs its program and drives it from outside through `harness.Find`), the harness in `harness/`; `regress/` (bugs, gotchas), `upstreambugs/` (proof that upstream bugs still exist), `learn/` (checks for the programs in `examples/learn`) |
 | Standalone recipes and tutorial steps | `examples/learn` (only fltk-core; run with `examples/learn/run.sh`) |
 | fp versions | `examples/fp/src/main/scala/<origin>/`, same names as the core ones |
-| Code both example binaries use | `examples/shared/src/main/scala/` (added to both by `build.sbt`'s `sharedExamples`) |
+| Code both example binaries use | `examples/shared/src/main/scala/` (the screenshot harness, `sharedExamples` in `build.sbt`); FLTK helpers the ports and fp both use are in `examples/common/src/main/scala/` (`commonExamples`). fp doesn't depend on the ports: both define objects with the same names |
 | Long-running tests | `examples/stress`, `examples/soak` |
 | Every known bug and quirk | [FINDINGS.md](FINDINGS.md) |
 | Catalog of examples, screenshots, memory/CPU | [EXAMPLES.md](EXAMPLES.md), `docs/screenshots/`, `docs/example-resources.tsv` |
@@ -55,9 +56,9 @@ target/out/native0.5/scala-3.10.1/fp/fp --soak     # 5 minutes, the same through
 git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"   # must print nothing
 ```
 
-Latest results (2026-12-20, after the review round): core smoke 210/210, fp smoke 151/151,
-fp-compare 133 identical, 0 different, 27 skipped (time-dependent), stress passed, fp soak passed
-(60 s). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
+Latest results (2026-12-20, after moving the programs to `examples/ports`): core smoke 235/235
+(all screenshots retaken), fp smoke 151/151, fp-compare 134 identical, 0 different, 26 skipped
+(time-dependent). Before the move: stress passed, fp soak passed (60 s). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
 included a clean build is in the message of commit `6edb57a`.
 
 ## How the tests work, and how to add one

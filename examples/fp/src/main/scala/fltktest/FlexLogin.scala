@@ -3,7 +3,7 @@
 //   Copyright 2020 by Karsten Pedersen
 //   Copyright 2022-2023 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltktest/FlexLogin.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltktest/FlexLogin.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltktest
@@ -24,7 +24,7 @@ import harness.Check
   */
 object FlexLogin extends harness.FpExample:
   def name    = "fltktest/flex_login"
-  def mirrors = Some("examples/upstream/src/main/scala/fltktest/FlexLogin.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltktest/FlexLogin.scala")
 
   /** `new Fl_Flex(x, y, w, h, direction)` with FLTK's defaults: no gap, no
     * margin (core's `Flex(...)` follows fltk-rs: a row with a 5 px gap).

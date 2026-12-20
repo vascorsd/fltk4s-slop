@@ -106,7 +106,7 @@ differences.
 
 ### 7GUIs CRUD: `go/crud`
 
-[core](../examples/upstream/src/main/scala/go/Crud.scala) 201 (196) ·
+[core](../examples/ports/src/main/scala/go/Crud.scala) 201 (196) ·
 [fp](../examples/fp/src/main/scala/go/Crud.scala) 200 (193)
 
 - **Layout is harder in fp.** The nested Flex rows and columns are a for-comprehension of child
@@ -127,7 +127,7 @@ differences.
 
 ### fltk-rs counter: `rs/counter`
 
-[core](../examples/upstream/src/main/scala/rs/Counter.scala) 60 (55) ·
+[core](../examples/ports/src/main/scala/rs/Counter.scala) 60 (55) ·
 [fp](../examples/fp/src/main/scala/rs/Counter.scala) 78 (71)
 
 - Global theming and per-widget styling are one `gui.exec` block each, which is core code inside
@@ -139,7 +139,7 @@ differences.
 
 ### fltk-rs hello_button: `rs/hello_button`
 
-[core](../examples/upstream/src/main/scala/rs/HelloButton.scala) 29 (24) ·
+[core](../examples/ports/src/main/scala/rs/HelloButton.scala) 29 (24) ·
 [fp](../examples/fp/src/main/scala/rs/HelloButton.scala) 39 (32)
 
 `button.subscribeCallbacks(_ => "Hello World!").through(frame.labels)`. Identical behaviour.

@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 Mohammed Alyousef. MIT: examples/ports/licenses/zfltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/zfltk/Editor.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/zfltk/Editor.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package zfltk
@@ -25,7 +25,7 @@ import harness.{Check, Loop}
   */
 object Editor extends harness.FpExample:
   def name    = "zfltk/editor"
-  def mirrors = Some("examples/upstream/src/main/scala/zfltk/Editor.scala")
+  def mirrors = Some("examples/ports/src/main/scala/zfltk/Editor.scala")
 
   enum Msg:
     case New, Open, Save, Quit, Cut, Copy, Paste, Help

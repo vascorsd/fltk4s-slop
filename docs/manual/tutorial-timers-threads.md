@@ -10,7 +10,7 @@ to do work elsewhere (threads) and bring the result back.
 [`App.addTimeout(seconds)(f)`](api:App.addTimeout) runs `f` once on the GUI thread after `seconds`.
 [`App.repeat(seconds)(f)`](api:App.repeat) runs it again and again. Both return a
 [`Timeout`](api:Timeout) handle. go-fltk's `timeout` example starts a timer that re-arms itself
-([go/Timeout.scala](../../examples/upstream/src/main/scala/go/Timeout.scala)):
+([go/Timeout.scala](../../examples/ports/src/main/scala/go/Timeout.scala)):
 
 ```scala
 private def timeoutCb(t: fltk.Timeout): Unit =
@@ -40,7 +40,7 @@ def run(): Unit =
 
 An animation is a repeating timer that updates state and calls `redraw()`. fltk-rs's `pong` uses a
 16 ms timer in place of Rust's idle callback with `app::sleep(0.016)`
-([rs/Pong.scala](../../examples/upstream/src/main/scala/rs/Pong.scala)):
+([rs/Pong.scala](../../examples/ports/src/main/scala/rs/Pong.scala)):
 
 ```scala
 App.repeat(0.016) { _ =>
@@ -59,7 +59,7 @@ thread. **Never touch widgets from the worker.** There are three ways back.
 
 [`App.execute(task)`](api:App.execute) is thread-safe. It queues `task` and wakes the event loop, which
 runs it on the GUI thread soon. fltk-rs's `terminal` example moves its start-up work to the GUI thread
-this way ([rs/Terminal.scala](../../examples/upstream/src/main/scala/rs/Terminal.scala)):
+this way ([rs/Terminal.scala](../../examples/ports/src/main/scala/rs/Terminal.scala)):
 
 ```scala
 Thread(() => App.execute(() => startupTests(term)), "startup-tests").start()
@@ -77,7 +77,7 @@ so the ring isn't used for tasks.
 [`App.channel[T]()`](api:App.channel) returns a `(Sender, Receiver)` pair. `send` is thread-safe and
 wakes the loop. The GUI side calls `recv()`, which doesn't block, typically in an
 [`App.waitEvent()`](api:App.waitEvent) loop. fltk-rs's `threads_windows`
-([rs/ThreadsWindows.scala](../../examples/upstream/src/main/scala/rs/ThreadsWindows.scala)):
+([rs/ThreadsWindows.scala](../../examples/ports/src/main/scala/rs/ThreadsWindows.scala)):
 
 ```scala
 val (s, r) = App.channel[Message]()
@@ -121,7 +121,7 @@ worker changed some shared state that a timer or the loop polls. `App.awakeCallb
 
 FLTK's own threading model is a global lock: `Fl::lock()` / `Fl::unlock()` around any FLTK call made
 off the GUI thread, then `Fl::awake()`. cfltk's `cthreads` example does exactly that, at the raw
-`fltk.sys` level ([cfltk/CThreads.scala](../../examples/upstream/src/main/scala/cfltk/CThreads.scala)):
+`fltk.sys` level ([cfltk/CThreads.scala](../../examples/ports/src/main/scala/cfltk/CThreads.scala)):
 
 ```scala
 val writer = Thread(() =>

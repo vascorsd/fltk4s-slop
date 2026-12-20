@@ -362,7 +362,7 @@ button.setCallback(_ => frame.label = "Hello World!")
 App.run()
 ```
 
-From [rs/HelloButton.scala](../../examples/upstream/src/main/scala/rs/HelloButton.scala).
+From [rs/HelloButton.scala](../../examples/ports/src/main/scala/rs/HelloButton.scala).
 See [A first window](tutorial-first-window.md).
 
 ### Size and place widgets relative to each other
@@ -375,7 +375,7 @@ val wind = Window().withSize(400, 300)
 val frame = Frame().withSize(200, 100).withLabel("Right click me!").centerOfParent()
 ```
 
-From [rs/MenuButton.scala](../../examples/upstream/src/main/scala/rs/MenuButton.scala).
+From [rs/MenuButton.scala](../../examples/ports/src/main/scala/rs/MenuButton.scala).
 
 ### A column that fills the window, with a fixed-size row
 
@@ -398,7 +398,7 @@ Frame()
 parent.fixed(mp, 200)
 ```
 
-From [rs/Flex.scala](../../examples/upstream/src/main/scala/rs/Flex.scala). `Flex(...)` is a row with a
+From [rs/Flex.scala](../../examples/ports/src/main/scala/rs/Flex.scala). `Flex(...)` is a row with a
 5 px gap, as in fltk-rs. FLTK's `Fl_Flex` is a column with no gap
 ([Gotchas](gotchas.md#flex-defaults-differ-between-fltk-and-fltk-rs)).
 
@@ -413,7 +413,7 @@ grid.setWidget(i1, 2 until 3, 3 until 5, GridAlign.Horizontal)
 grid.setRowGap(2, 10) // gap below username
 ```
 
-From [fltktest/GridLogin.scala](../../examples/upstream/src/main/scala/fltktest/GridLogin.scala).
+From [fltktest/GridLogin.scala](../../examples/ports/src/main/scala/fltktest/GridLogin.scala).
 See [Layouts](tutorial-layouts.md).
 
 ### Tabs
@@ -429,7 +429,7 @@ tab.end()
 tab.autoLayout()
 ```
 
-From [rs/Tabs.scala](../../examples/upstream/src/main/scala/rs/Tabs.scala). Each child group of a
+From [rs/Tabs.scala](../../examples/ports/src/main/scala/rs/Tabs.scala). Each child group of a
 `Tabs` is one tab, and its label is the tab's title.
 
 ### A toolbar and a status bar around the main area
@@ -1118,7 +1118,7 @@ Use `choice2`, not `choice`, when button 0 does something you can't undo: Esc or
 question counts as button 0 with `choice` (here "Yes", quitting without saving), while `choice2`
 gives `None`.
 
-From [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala).
+From [rs/Editor.scala](../../examples/ports/src/main/scala/rs/Editor.scala).
 Test: [`regress/window_callback_close`](../EXAMPLES.md#regress-window-callback-close).
 
 ### Handle keys in a window
@@ -1136,7 +1136,7 @@ wind.handle { (_, ev) =>
         case _                  => false
 ```
 
-From [rs/Pong.scala](../../examples/upstream/src/main/scala/rs/Pong.scala) (`KeyA` and `KeyD` are
+From [rs/Pong.scala](../../examples/ports/src/main/scala/rs/Pong.scala) (`KeyA` and `KeyD` are
 constants defined there). See [Callbacks and events](tutorial-callbacks.md).
 
 ### Move something with the arrow keys
@@ -1269,7 +1269,7 @@ moves.
 The line style is global drawing state: set it back to the default at the end of the hook, or every
 widget drawn afterwards uses thick lines too.
 
-A larger example, [rs/Paint.scala](../../examples/upstream/src/main/scala/rs/Paint.scala), draws into an
+A larger example, [rs/Paint.scala](../../examples/ports/src/main/scala/rs/Paint.scala), draws into an
 image surface instead of keeping the strokes; its fp version claims the events with
 `subscribeClaimedEvents` ([fp rs/Paint.scala](../../examples/fp/src/main/scala/rs/Paint.scala)).
 
@@ -1281,7 +1281,7 @@ Frame().withLabel("0").withId("my_frame")
 val frame = App.widgetFromId[Frame]("my_frame").get
 ```
 
-From [rs/WidgetId.scala](../../examples/upstream/src/main/scala/rs/WidgetId.scala). The lookup checks
+From [rs/WidgetId.scala](../../examples/ports/src/main/scala/rs/WidgetId.scala). The lookup checks
 the type: asking for a `Button` with a frame's id gives `None`.
 
 ## Menus
@@ -1358,7 +1358,7 @@ Hiding the status bar needs `column.layout()`: a `Flex` doesn't notice a child b
 
 [`Shortcut.Command`](api:ShortcutExtras.Command) is FLTK's `FL_COMMAND`: Cmd on macOS, Ctrl
 elsewhere ([`regress/shortcut_command`](../EXAMPLES.md) checks it against FLTK's own value). A larger
-example with a `SysMenuBar`: [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala).
+example with a `SysMenuBar`: [rs/Editor.scala](../../examples/ports/src/main/scala/rs/Editor.scala).
 See [Menus](tutorial-menus.md).
 
 ### A menu that opens on a right click
@@ -1407,7 +1407,7 @@ Mac, FLTK doesn't treat Ctrl-click as a right click
 
 Setting a widget's `color` doesn't redraw it, hence `card.redraw()`. Setting a `label` does.
 
-The same with fltk-rs's builder methods: [rs/MenuButton.scala](../../examples/upstream/src/main/scala/rs/MenuButton.scala).
+The same with fltk-rs's builder methods: [rs/MenuButton.scala](../../examples/ports/src/main/scala/rs/MenuButton.scala).
 
 ## Dialogs
 
@@ -1423,7 +1423,7 @@ if Dialog.choice2("Are you sure you want to clear the buffer?", "&Yes", "&No").c
 
 `choice2` here because button 0 is the destructive answer: with `choice`, Esc would clear the buffer.
 
-From [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala). See
+From [rs/Editor.scala](../../examples/ports/src/main/scala/rs/Editor.scala). See
 [Dialogs](tutorial-dialogs.md).
 
 ### A dialog of your own, with OK and Cancel
@@ -1512,7 +1512,7 @@ try
 finally nfc.close()
 ```
 
-From [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala). The chooser must be
+From [rs/Editor.scala](../../examples/ports/src/main/scala/rs/Editor.scala). The chooser must be
 closed.
 
 ## Text
@@ -1531,7 +1531,7 @@ ed.when = CallbackTrigger.Changed
 ed.setCallback(_ => State.saved = false)
 ```
 
-From [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala). The buffer outlives
+From [rs/Editor.scala](../../examples/ports/src/main/scala/rs/Editor.scala). The buffer outlives
 the editor: close it only after the editor is gone or detached
 ([Gotchas](gotchas.md#a-buffer-must-outlive-its-displays)). See [A text editor](tutorial-text-editor.md).
 
@@ -1555,7 +1555,7 @@ buf.append("Hello\n")
 sbuf.append("A" * "Hello\n".length)
 ```
 
-From [go/StyledText.scala](../../examples/upstream/src/main/scala/go/StyledText.scala). Set the
+From [go/StyledText.scala](../../examples/ports/src/main/scala/go/StyledText.scala). Set the
 styles once per display: cfltk leaks a style table per call
 ([Findings 6.1](../FINDINGS.md#61-set_highlight_data-leaks-a-style-table-per-call-cfltk-bug)).
 
@@ -1583,7 +1583,7 @@ hold.select(1)
 ```
 
 and in the callback, `brow.value` is the picked line and `brow.text(line)` its text. Lines start at 1.
-From [fltkexamples/BrowserSimple.scala](../../examples/upstream/src/main/scala/fltkexamples/BrowserSimple.scala).
+From [fltkexamples/BrowserSimple.scala](../../examples/ports/src/main/scala/fltkexamples/BrowserSimple.scala).
 
 ### A list with columns: click for details, double-click to open
 
@@ -1670,7 +1670,7 @@ table.drawCell { (t, ctx, row, col, x, y, w, h) =>
 }
 ```
 
-From [rs/Table.scala](../../examples/upstream/src/main/scala/rs/Table.scala) (one line that counts
+From [rs/Table.scala](../../examples/ports/src/main/scala/rs/Table.scala) (one line that counts
 draws is left out).
 
 ### A table that sorts when a header is clicked
@@ -1775,7 +1775,7 @@ tree2.add("Second")
 ```
 
 and later `tree2.selectedItems` and `tree2.itemPathname(item)`. From
-[rs/Tree.scala](../../examples/upstream/src/main/scala/rs/Tree.scala). Item handles die with their
+[rs/Tree.scala](../../examples/ports/src/main/scala/rs/Tree.scala). Item handles die with their
 item ([Gotchas](gotchas.md#tree-items-die-with-their-tree-position)).
 
 ### A tree of folders
@@ -1850,7 +1850,7 @@ d.draw({ d =>
 }, superDraw = false)
 ```
 
-From [fltkexamples/HowtoDrawAnX.scala](../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala).
+From [fltkexamples/HowtoDrawAnX.scala](../../examples/ports/src/main/scala/fltkexamples/HowtoDrawAnX.scala).
 See [Drawing and custom widgets](tutorial-drawing.md) and [Drawing and surfaces](concepts-drawing.md).
 
 ### A widget that draws a chart
@@ -1932,7 +1932,7 @@ image.close()
 frame.image.get.scale(200, 200, proportional = true, canExpand = true)
 ```
 
-From [rs/ImageExample.scala](../../examples/upstream/src/main/scala/rs/ImageExample.scala). Set
+From [rs/ImageExample.scala](../../examples/ports/src/main/scala/rs/ImageExample.scala). Set
 first, then scale the widget's copy ([Images and pixel buffers](concepts-images.md)).
 
 ### An SVG as an image or a window icon
@@ -1946,7 +1946,7 @@ Using.resource(SvgImage.load(harness.Assets("RustLogo.svg"))) { image1 =>
 Using.resource(SvgImage.fromData(Image2))(icon => wind.setIcon(icon)) // converted to RGB, FLTK keeps a copy
 ```
 
-From [rs/HelloSvg.scala](../../examples/upstream/src/main/scala/rs/HelloSvg.scala).
+From [rs/HelloSvg.scala](../../examples/ports/src/main/scala/rs/HelloSvg.scala).
 
 ### Pixels you compute every frame
 
@@ -1961,7 +1961,7 @@ App.repeat(0.016) { _ =>
 }
 ```
 
-From [rs/Fb.scala](../../examples/upstream/src/main/scala/rs/Fb.scala) (a frame counter is left out).
+From [rs/Fb.scala](../../examples/ports/src/main/scala/rs/Fb.scala) (a frame counter is left out).
 
 ### Render a widget to an image
 
@@ -1972,7 +1972,7 @@ Using.resource(ImageSurface(w, h)) { surf =>
     val px = img.toRgbData
 ```
 
-From [fltkexamples/HowtoDrawAnX.scala](../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala),
+From [fltkexamples/HowtoDrawAnX.scala](../../examples/ports/src/main/scala/fltkexamples/HowtoDrawAnX.scala),
 which checks the pixels of its own widget this way. The widget doesn't have to be shown.
 
 ## Time and threads
@@ -2060,7 +2060,7 @@ App.awakeCallback {
 ```
 
 `App.awakeCallback` (and `App.execute`) run the block on the GUI thread; any thread may call them.
-From [zfltk/ThreadAwake.scala](../../examples/upstream/src/main/scala/zfltk/ThreadAwake.scala).
+From [zfltk/ThreadAwake.scala](../../examples/ports/src/main/scala/zfltk/ThreadAwake.scala).
 
 ### A long task with a progress bar and Cancel
 
@@ -2146,7 +2146,7 @@ while App.waitEvent() do
   r.recv().foreach { msg =>
 ```
 
-From [rs/ThreadsWindows.scala](../../examples/upstream/src/main/scala/rs/ThreadsWindows.scala). See
+From [rs/ThreadsWindows.scala](../../examples/ports/src/main/scala/rs/ThreadsWindows.scala). See
 [Threads and the event loop](concepts-threading.md).
 
 ## Look and feel
@@ -2236,7 +2236,7 @@ opts.setString("wintitle", "Hello")
 val title = opts.getString("wintitle", "My Window")
 ```
 
-From [rs/Prefs.scala](../../examples/upstream/src/main/scala/rs/Prefs.scala). The file is written when
+From [rs/Prefs.scala](../../examples/ports/src/main/scala/rs/Prefs.scala). The file is written when
 the root is closed ([Findings 10](../FINDINGS.md#10-preferences)).
 
 ## The fp layer

@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/ports/licenses/fltk-rs-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/rs/CustomPopup.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/rs/CustomPopup.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package rs
@@ -28,7 +28,7 @@ import harness.Check
   */
 object CustomPopup extends harness.FpExample:
   def name    = "rs/custom_popup"
-  def mirrors = Some("examples/upstream/src/main/scala/rs/CustomPopup.scala")
+  def mirrors = Some("examples/ports/src/main/scala/rs/CustomPopup.scala")
 
   /** Rust's `PopupButton`: hover colours are the button's own look. */
   private def popupButton(label: String): fltk.Button =

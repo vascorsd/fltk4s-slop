@@ -106,7 +106,7 @@ widget's handle never equals a new widget that later gets the same address
 ([`regress/handle_address_reuse`](../EXAMPLES.md#regress-handle-address-reuse)).
 
 `onDelete` is the place to free things tied to a widget's life. From
-[RoundedImages.scala](../../examples/upstream/src/main/scala/rs/RoundedImages.scala):
+[RoundedImages.scala](../../examples/ports/src/main/scala/rs/RoundedImages.scala):
 
 ```scala
 val widget: Frame = Frame(0, 0, radius * 2, radius * 2)
@@ -119,7 +119,7 @@ widget.onDelete(() => image.close())
 Objects that aren't widgets have no parent, so nothing frees them for you. Call `close()`. Images,
 `TextBuffer`, `PixelBuffer`, `Offscreen`, surfaces, `Printer` and the file choosers are
 `AutoCloseable`, so `scala.util.Using` works with them (`Preferences` has `close()` but isn't). From
-[Animations.scala](../../examples/upstream/src/main/scala/rs/Animations.scala):
+[Animations.scala](../../examples/ports/src/main/scala/rs/Animations.scala):
 
 ```scala
 Using.resource(Pixmap(Pxm)) { pxm =>

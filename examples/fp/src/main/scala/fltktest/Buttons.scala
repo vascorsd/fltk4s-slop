@@ -3,7 +3,7 @@
 //   Copyright 1998-2022 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltktest/Buttons.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltktest/Buttons.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltktest
@@ -21,7 +21,7 @@ import harness.Check
   */
 object Buttons extends harness.FpExample:
   def name    = "fltktest/buttons"
-  def mirrors = Some("examples/upstream/src/main/scala/fltktest/Buttons.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltktest/Buttons.scala")
 
   final case class Ui(window: Window, all: Seq[Widget[fltk.ButtonExt]], kp: Seq[Button], schemeChoice: Widget[fltk.Choice])
 

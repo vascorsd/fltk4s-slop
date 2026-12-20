@@ -31,7 +31,7 @@ garbage collector can then run while a thread waits inside C. [Threads and the e
 explains why that matters.
 
 Using this layer looks like C. Here is cfltk's `hello.c`, ported statement by statement
-([source](../../examples/upstream/src/main/scala/cfltk/Hello.scala)):
+([source](../../examples/ports/src/main/scala/cfltk/Hello.scala)):
 
 ```scala
 import fltk.sys.*

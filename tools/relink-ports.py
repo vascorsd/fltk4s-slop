@@ -1,8 +1,8 @@
 """Points links at ported programs moved to examples/ports.
 
 A link to examples/upstream/src/main/scala/<pkg>/<X>.scala whose file is now
-examples/ports/src/main/scala/<pkg>/<X>.scala is rewritten, in docs/ and the
-README. Run with python3 -I from the repository root; then gen-book.py.
+examples/ports/src/main/scala/<pkg>/<X>.scala is rewritten, in docs/, the
+README, and the example sources (fp's `mirrors`, header comments). Run with python3 -I from the repository root; then gen-book.py.
 """
 import pathlib, re
 
@@ -15,7 +15,8 @@ def fix(m):
     old = root / 'examples/upstream/src/main/scala' / rel
     return f'examples/ports/src/main/scala/{rel}' if (ports / rel).is_file() and not old.is_file() else m.group(0)
 
-files = [root / 'README.md', *root.glob('docs/*.md'), *root.glob('docs/manual/*.md'), *root.glob('docs/research/*.md')]
+files = [root / 'README.md', root / 'NOTICE.md', *root.glob('docs/*.md'), *root.glob('docs/manual/*.md'), *root.glob('docs/research/*.md'),
+         *root.glob('examples/*/src/main/scala/**/*.scala'), *root.glob('examples/*/*.md')]
 for f in files:
     s = f.read_text()
     t = pat.sub(fix, s)

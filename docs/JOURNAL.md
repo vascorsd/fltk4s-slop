@@ -175,6 +175,23 @@ The tags and commits are listed in the README's "History" section.
       not the callbacks directly. recipes.md gained an index, and FINDINGS §14 what writing them
       taught (`@` in labels, Scroll's origin, a table's two callbacks per click).
 
+18. **The ports as standalone programs** (2026-12-20)
+    - Each of the 146 ports was one file holding both the program and its test. Now the program is
+      a plain `object X: def main` in `examples/ports` that uses only fltk-core, and its check
+      (`XCheck` in `examples/upstream`) runs it and drives it from outside through `harness.Find`,
+      the way the recipes' checks do. Someone copying an example gets no test code with it.
+    - Done by six agents in parallel, one per group of packages, in separate worktrees, without
+      running GUI programs; merged and run here. Git's directory-rename detection moved some files
+      to the wrong project during the merges, so they were merged with it off.
+    - Checks that used to call a program's private state now look at what the user sees, which
+      found a few things: a system menu bar isn't in any window's tree (`Find.sysMenuBar`), an
+      `Fl_Table`'s child widgets live in its internal scroll, and `Fl_Tree::item_pathname` includes
+      the root while it is shown. Some checks lost coverage they had from inside (listed in the
+      commit messages of the merges).
+    - Two screenshots already published showed machine paths (the tree example showed the current
+      directory, the preferences example its temp file); both programs now hide them, and the
+      screenshots were retaken. `Window.shape` turned out to return a copy that was never freed.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |

@@ -28,7 +28,7 @@ callback or a timer doesn't work either: change your state and call `redraw()`, 
 widget is drawn. By default FLTK draws the widget first and your hook draws on top. With
 `superDraw = false`, your hook replaces FLTK's drawing. A blank [`CustomWidget`](api:CustomWidget)
 (FLTK's `Fl_Widget`) with a replacing hook is how you write a widget of your own. From
-[HowtoDrawAnX.scala](../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala):
+[HowtoDrawAnX.scala](../../examples/ports/src/main/scala/fltkexamples/HowtoDrawAnX.scala):
 
 ```scala
 val d = CustomWidget(x, y, w, h)
@@ -126,7 +126,7 @@ surface closed while still current is popped first, so FLTK never draws to a del
   `beginPage()`, draw, `endPage()`, `endJob()`.
 
 An `ImageSurface` as a canvas that keeps what was painted, from
-[Paint.scala](../../examples/upstream/src/main/scala/rs/Paint.scala):
+[Paint.scala](../../examples/ports/src/main/scala/rs/Paint.scala):
 
 ```scala
 val surf = ImageSurface(widget.w, widget.h)

@@ -43,7 +43,7 @@ FLTK a **copy** of the image (cfltk calls `image->copy()`). So:
 - Replacing a widget's image frees the old copy. An image replaced every frame keeps memory flat
   ([`regress/image_replace_loop`](../EXAMPLES.md#regress-image-replace-loop)).
 
-From [ImageExample.scala](../../examples/upstream/src/main/scala/rs/ImageExample.scala):
+From [ImageExample.scala](../../examples/ports/src/main/scala/rs/ImageExample.scala):
 
 ```scala
 val image = SharedImage.load(harness.Assets("calc.jpg"))
@@ -98,7 +98,7 @@ so an image can never outlive its pixels
 
 For a framebuffer, [`Draw.drawRgba(widget, buf)`](api:Draw.drawRgba) installs a `draw` hook that
 shows the live buffer, scaled to the widget. From
-[Fb.scala](../../examples/upstream/src/main/scala/rs/Fb.scala):
+[Fb.scala](../../examples/ports/src/main/scala/rs/Fb.scala):
 
 ```scala
 val framebuf = PixelBuffer(Width * Height * 4)

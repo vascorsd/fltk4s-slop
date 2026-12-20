@@ -3,7 +3,7 @@
 //   Copyright 2010, 2019 Greg Ercolano. Copyright 1998-2010 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltkexamples/TableWithRightColumnStretchFit.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltkexamples/TableWithRightColumnStretchFit.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltkexamples
@@ -28,7 +28,7 @@ import harness.{Check, Mvu}
   */
 object TableWithRightColumnStretchFit extends harness.FpExample:
   def name    = "fltkexamples/table_with_right_column_stretch_fit"
-  def mirrors = Some("examples/upstream/src/main/scala/fltkexamples/TableWithRightColumnStretchFit.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltkexamples/TableWithRightColumnStretchFit.scala")
 
   // Draw the row/col headings
   //    Make this a dark thin upbox with the text inside.

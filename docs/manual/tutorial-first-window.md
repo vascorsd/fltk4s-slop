@@ -5,7 +5,7 @@ This chapter builds a window with a few widgets and runs it. It uses `fltk-core`
 ## The smallest program
 
 FLTK's own `test/hello.cxx`, ported
-([fltktest/Hello.scala](../../examples/upstream/src/main/scala/fltktest/Hello.scala)):
+([fltktest/Hello.scala](../../examples/ports/src/main/scala/fltktest/Hello.scala)):
 
 ```scala
 import fltk.*
@@ -63,7 +63,7 @@ then calls `end()`.
 fltk-rs has a builder style: `Frame::default().with_size(...).with_label(...)`. The same exists here.
 `X()` with no arguments creates a zero-sized widget, and the `withXxx` methods set it up and return it.
 This is the start of fltk-rs's `counter` example
-([rs/Counter.scala](../../examples/upstream/src/main/scala/rs/Counter.scala)):
+([rs/Counter.scala](../../examples/ports/src/main/scala/rs/Counter.scala)):
 
 ```scala
 App.setScheme(Scheme.Gtk)
@@ -118,7 +118,7 @@ butInc.labelColor = Color.White
 By default the user can't resize a window. To allow it, give the window a *resizable* child:
 [`resizable(w)`](api:GroupExt.resizable). When the window grows, that child grows with it, and the
 others move or stay as FLTK's resize rules say. From go-fltk's grid example
-([go/Grid.scala](../../examples/upstream/src/main/scala/go/Grid.scala)):
+([go/Grid.scala](../../examples/ports/src/main/scala/go/Grid.scala)):
 
 ```scala
 val win = Window(320, 180, "")
@@ -140,7 +140,7 @@ own ported tests in [fltktest](../../examples/upstream/src/main/scala/fltktest):
 When the user clicks the close button, FLTK runs the window's *callback*. The default callback hides
 the window, and `App.run()` returns once no window is shown. To ask first, or to quit the whole
 program, set your own callback. FLTK also runs a window's callback when Escape is pressed, so check
-which event triggered it. From [rs/Spreadsheet.scala](../../examples/upstream/src/main/scala/rs/Spreadsheet.scala):
+which event triggered it. From [rs/Spreadsheet.scala](../../examples/ports/src/main/scala/rs/Spreadsheet.scala):
 
 ```scala
 wind.setCallback { _ =>

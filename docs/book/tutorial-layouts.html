@@ -107,7 +107,7 @@ They come from the C++ docs (&quot;How does resizing work?&quot;), and the ports
 <h2 id="flex-rows-and-columns"><a class="anchor" href="#flex-rows-and-columns">Flex: rows and columns</a></h2>
 <p>A <a href="api/core/Flex.html"><code>Flex</code></a> lays out its children in one row or one column. Children without a fixed size
 share the free space equally. fltk-rs&#x27;s <code>hello_flex</code>
-(<a href="../../examples/upstream/src/main/scala/rs/HelloFlex.scala">rs/HelloFlex.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/HelloFlex.scala">rs/HelloFlex.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> wind = Window().withSize(400, 300)
 <span class="k">val</span> col = Flex.defaultFill().column()
 col.setMargins(120, 80, 120, 80)
@@ -134,7 +134,7 @@ sideways unless you call <code>.column()</code> and <code>setPad(0)</code>. See
 </div>
 <p>Nesting rows inside columns builds whole forms. fltk-rs&#x27;s <code>flex</code> example builds a login panel from
 nested Flexes, with empty <code>Frame()</code>s as flexible spacers
-(<a href="../../examples/upstream/src/main/scala/rs/Flex.scala">rs/Flex.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Flex.scala">rs/Flex.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> urow = fltk.Flex().row()
 Frame().withLabel(<span class="s">&quot;Username:&quot;</span>).withAlign(Align.Inside | Align.Right)
 <span class="k">val</span> username = Input()
@@ -146,7 +146,7 @@ hide children, change a <code>fixed</code> size), call <a href="api/core/Flex.ht
 <h2 id="grid"><a class="anchor" href="#grid">Grid</a></h2>
 <p>A <a href="api/core/Grid.html"><code>Grid</code></a> has rows and columns. You place each child in a cell with
 <a href="api/core/Grid.html#setWidget"><code>setWidget</code></a>. go-fltk&#x27;s grid example puts five buttons in a 3×3 grid
-(<a href="../../examples/upstream/src/main/scala/go/Grid.scala">go/Grid.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/go/Grid.scala">go/Grid.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> win = Window(320, 180, <span class="s">&quot;&quot;</span>)
 grid = fltk.Grid(0, 0, win.w, win.h)
 grid.setLayout(3, 3, 10, 10)
@@ -163,7 +163,7 @@ win.resizable(grid)</code></pre>
 <li><code>setWidget(w, row, col, align)</code> places a child. A <a href="api/enums.html#GridAlign"><code>GridAlign</code></a> says how it sits in
 the cell (<code>Fill</code>, <code>Center</code>, <code>Left</code>, ...). Ranges make a child span cells:
 <code>grid.setWidget(title, 1 until 2, 3 until 5, GridAlign.Horizontal | GridAlign.Center)</code> (from
-<a href="../../examples/upstream/src/main/scala/fltktest/GridLogin.scala">fltktest/GridLogin.scala</a>).</li>
+<a href="../../examples/ports/src/main/scala/fltktest/GridLogin.scala">fltktest/GridLogin.scala</a>).</li>
 <li><code>setWidget</code> <strong>throws</strong> <code>IllegalArgumentException</code> if the widget isn&#x27;t a child of the grid, or if the
 cell is outside the layout. cfltk only returns null in that case, which is easy to miss.</li>
 <li>Column widths, row heights, weights and gaps: <a href="api/core/Grid.html#setColWidth"><code>setColWidth</code></a>,
@@ -176,7 +176,7 @@ cell is outside the layout. cfltk only returns null in that case, which is easy 
 <p>A <a href="api/core/Pack.html"><code>Pack</code></a> stacks its children vertically or horizontally (a <a href="api/enums.html#PackType"><code>PackType</code></a>). It
 uses only their height, or their width, and fills the other direction. It is often put in a
 <a href="api/core/Scroll.html"><code>Scroll</code></a>. From FLTK&#x27;s <code>test/pack.cxx</code>, through fltkhs
-(<a href="../../examples/upstream/src/main/scala/fltkhs/Pack.scala">fltkhs/Pack.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/fltkhs/Pack.scala">fltkhs/Pack.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> w = DoubleWindow(360, 370, <span class="s">&quot;&quot;</span>)
 <span class="k">val</span> scrolled = Scroll(10, 10, 340, 285)
 pack = fltk.Pack(10, 10, 340, 285)
@@ -196,10 +196,10 @@ example&#x27;s self-test calls <code>App.flush()</code> before it checks the pos
 <div class="table-wrap"><table>
 <thead><tr><th>Class</th><th>FLTK</th><th>What it does</th><th>Example</th></tr></thead>
 <tbody>
-<tr><td><a href="api/core/Scroll.html"><code>Scroll</code></a></td><td><code>Fl_Scroll</code></td><td>scrollable area bigger than its size</td><td><a href="../../examples/upstream/src/main/scala/fltktest/Scroll.scala">fltktest/Scroll.scala</a></td></tr>
-<tr><td><a href="api/core/Tabs.html"><code>Tabs</code></a></td><td><code>Fl_Tabs</code></td><td>one child group visible at a time, chosen by tabs</td><td><a href="../../examples/upstream/src/main/scala/rs/Tabs.scala">rs/Tabs.scala</a></td></tr>
-<tr><td><a href="api/core/Tile.html"><code>Tile</code></a></td><td><code>Fl_Tile</code></td><td>children the user resizes by dragging the borders</td><td><a href="../../examples/upstream/src/main/scala/rs/Tile.scala">rs/Tile.scala</a></td></tr>
-<tr><td><a href="api/core/Wizard.html"><code>Wizard</code></a></td><td><code>Fl_Wizard</code></td><td>one child at a time, with next/prev</td><td><a href="../../examples/upstream/src/main/scala/rs/Wizard.scala">rs/Wizard.scala</a></td></tr>
+<tr><td><a href="api/core/Scroll.html"><code>Scroll</code></a></td><td><code>Fl_Scroll</code></td><td>scrollable area bigger than its size</td><td><a href="../../examples/ports/src/main/scala/fltktest/Scroll.scala">fltktest/Scroll.scala</a></td></tr>
+<tr><td><a href="api/core/Tabs.html"><code>Tabs</code></a></td><td><code>Fl_Tabs</code></td><td>one child group visible at a time, chosen by tabs</td><td><a href="../../examples/ports/src/main/scala/rs/Tabs.scala">rs/Tabs.scala</a></td></tr>
+<tr><td><a href="api/core/Tile.html"><code>Tile</code></a></td><td><code>Fl_Tile</code></td><td>children the user resizes by dragging the borders</td><td><a href="../../examples/ports/src/main/scala/rs/Tile.scala">rs/Tile.scala</a></td></tr>
+<tr><td><a href="api/core/Wizard.html"><code>Wizard</code></a></td><td><code>Fl_Wizard</code></td><td>one child at a time, with next/prev</td><td><a href="../../examples/ports/src/main/scala/rs/Wizard.scala">rs/Wizard.scala</a></td></tr>
 <tr><td><a href="api/core/Group.html"><code>Group</code></a></td><td><code>Fl_Group</code></td><td>plain container</td><td>most examples</td></tr>
 </tbody></table></div>
 <p>A <code>Scroll</code> keeps its two scrollbars as its last two children

@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/ports/licenses/go-fltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/go/HelpView.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/go/HelpView.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package go
@@ -19,7 +19,7 @@ import harness.Check
   */
 object HelpView extends harness.FpExample:
   def name    = "go/help_view"
-  def mirrors = Some("examples/upstream/src/main/scala/go/HelpView.scala")
+  def mirrors = Some("examples/ports/src/main/scala/go/HelpView.scala")
 
   final case class Ui(win: Window, helpView: Widget[fltk.HelpView], top: Button, bottom: Button, logic: IO[Nothing], scrolls: fs2.concurrent.SignallingRef[IO, Int])
 

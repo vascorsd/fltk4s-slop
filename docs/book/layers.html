@@ -100,7 +100,7 @@ marked <code>@blocking</code>: event loops, modal dialogs, menu popups, drag and
 garbage collector can then run while a thread waits inside C. <a href="concepts-threading.html">Threads and the event loop</a>
 explains why that matters.</p>
 <p>Using this layer looks like C. Here is cfltk&#x27;s <code>hello.c</code>, ported statement by statement
-(<a href="../../examples/upstream/src/main/scala/cfltk/Hello.scala">source</a>):</p>
+(<a href="../../examples/ports/src/main/scala/cfltk/Hello.scala">source</a>):</p>
 <pre><code class="language-scala"><span class="k">import</span> fltk.sys.*
 
 <span class="k">def</span> run(): Unit =

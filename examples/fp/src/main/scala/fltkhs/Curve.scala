@@ -6,7 +6,7 @@
 //   Copyright 1998-2025 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltkhs/Curve.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltkhs/Curve.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltkhs
@@ -26,7 +26,7 @@ import harness.{Check, Mvu}
   */
 object Curve extends harness.FpExample:
   def name    = "fltkhs/curve"
-  def mirrors = Some("examples/upstream/src/main/scala/fltkhs/Curve.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltkhs/Curve.scala")
 
   final case class Model(args: Vector[Double], points: Boolean)
   val init  = Model(Vector[Double](20, 20, 50, 200, 100, 20, 200, 200, 0), points = false)

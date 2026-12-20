@@ -3,7 +3,7 @@
 //   Copyright 2021 by Albrecht Schlosser
 //   Copyright 2022-2023 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltktest/GridButtons.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltktest/GridButtons.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltktest
@@ -21,7 +21,7 @@ import harness.Check
   */
 object GridButtons extends harness.FpExample:
   def name    = "fltktest/grid_buttons"
-  def mirrors = Some("examples/upstream/src/main/scala/fltktest/GridButtons.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltktest/GridButtons.scala")
 
   // Q: How to achieve a spaced out layout?
   // https://groups.google.com/g/fltkgeneral/c/haet7hOQR0g

@@ -14,7 +14,7 @@ Most programs need only callbacks. `handle` is for custom widgets and special in
 [`setCallback`](api:Widget.setCallback) takes a function of the widget itself, typed as its exact
 class, so `_` in `button.setCallback(_ => ...)` is a `Button` and `i` below is a `FloatInput`. From
 fltk-rs's `temp_converter`
-([rs/TempConverter.scala](../../examples/upstream/src/main/scala/rs/TempConverter.scala)):
+([rs/TempConverter.scala](../../examples/ports/src/main/scala/rs/TempConverter.scala)):
 
 ```scala
 inp1.value = 0.0.toString
@@ -49,7 +49,7 @@ Some things to know:
 
 Inside a callback, [`App.event`](api:App.event) is the event FLTK is handling. A window's callback runs
 on the close button and on Escape. To react only to the close button, check for `Event.Close`
-([rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala)):
+([rs/Editor.scala](../../examples/ports/src/main/scala/rs/Editor.scala)):
 
 ```scala
 w.setCallback(_ => if App.event == Event.Close then quitCb())
@@ -58,7 +58,7 @@ w.setCallback(_ => if App.event == Event.Close then quitCb())
 ## Messages instead of closures
 
 fltk-rs also has a message-passing style. A widget *emits* a value on a channel, and a loop in
-`main` receives it. From [rs/Counter2.scala](../../examples/upstream/src/main/scala/rs/Counter2.scala):
+`main` receives it. From [rs/Counter2.scala](../../examples/ports/src/main/scala/rs/Counter2.scala):
 
 ```scala
 enum Message:
@@ -90,7 +90,7 @@ This style keeps all the logic in one place, and it is how worker threads talk t
 
 [`handle`](api:Widget.handle) installs a function `(widget, event) => Boolean`. It sees every event the
 widget receives. Return `true` if you used the event. From fltk-rs's `pong`
-([rs/Pong.scala](../../examples/upstream/src/main/scala/rs/Pong.scala)):
+([rs/Pong.scala](../../examples/ports/src/main/scala/rs/Pong.scala)):
 
 ```scala
 wind.handle { (_, ev) =>
@@ -133,7 +133,7 @@ ORs the two results together. With [`superHandleFirst(false)`](api:Widget.superH
 widget's own handling runs only if the hook returns `false`. This is how a C++ subclass that overrides
 `handle()` behaves. FLTK's `draggable-group` example needs this, because its group must see right-button
 drags before `Fl_Group` passes them to the children
-([fltkexamples/DraggableGroup.scala](../../examples/upstream/src/main/scala/fltkexamples/DraggableGroup.scala)):
+([fltkexamples/DraggableGroup.scala](../../examples/ports/src/main/scala/fltkexamples/DraggableGroup.scala)):
 
 ```scala
 g.superHandleFirst(false) // the hook first; Fl_Group::handle only if it returns false

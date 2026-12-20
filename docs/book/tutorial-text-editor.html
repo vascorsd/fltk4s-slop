@@ -84,7 +84,7 @@ change callbacks;</li>
 </ul>
 <p>Both widgets share the <a href="api/core/DisplayExt.html"><code>DisplayExt</code></a> API, which is fltk-rs&#x27;s <code>DisplayExt</code>. This
 chapter follows fltk-rs&#x27;s <code>editor</code> example, ported in
-<a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. Run it with
+<a href="../../examples/ports/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. Run it with
 <code>sbt &quot;upstream/run rs/editor&quot;</code>.</p>
 <p><img src="../screenshots/rs_editor.png" alt="rs/editor"></p>
 <h2 id="buffer-and-editor"><a class="anchor" href="#buffer-and-editor">Buffer and editor</a></h2>
@@ -159,7 +159,7 @@ puts it in the buffer:</p>
 <code>(pos, inserted, deleted, restyled, deletedText)</code>. It returns a
 <a href="api/core/TextBuffer.Registration.html"><code>Registration</code></a> with a <code>remove()</code>. fltk-rs&#x27;s <code>format_text</code> keeps a style
 buffer in step with the text this way
-(<a href="../../examples/upstream/src/main/scala/rs/FormatText.scala">rs/FormatText.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/FormatText.scala">rs/FormatText.scala</a>):</p>
 <pre><code class="language-scala">textEditor.buffer.get.addModifyCallback { (pos, insItems, delItems, _, _) =&gt;</code></pre>
 <p>fltk-rs&#x27;s own <code>remove_modify_callback</code> can never remove anything
 (<a href="findings.html#62-rusts-remove_modify_callback-can-never-remove-anything-fltk-rs-bug">Findings §6.2</a>).
@@ -172,7 +172,7 @@ tutorial does
 <p>To colour text, use a second buffer, the <em>style buffer</em>, with one byte per byte of text. <code>&#x27;A&#x27;</code> selects
 the first entry of a style table, <code>&#x27;B&#x27;</code> the second, and so on. From FLTK&#x27;s
 <code>textdisplay-with-colors</code>, through MoonFLTK
-(<a href="../../examples/upstream/src/main/scala/moonfltk/TextdisplayWithColors.scala">moonfltk/TextdisplayWithColors.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/moonfltk/TextdisplayWithColors.scala">moonfltk/TextdisplayWithColors.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">private</span> <span class="k">val</span> stable = List(
   <span class="c">// FONT COLOR      FONT FACE     FONT SIZE</span>
   StyleTableEntry(Color.Red, Font.Courier, 18),        <span class="c">// A - Red</span>
@@ -203,7 +203,7 @@ one (<a href="findings.html#61-set_highlight_data-leaks-a-style-table-per-call-c
 <a href="api/core/DisplayExt.html#setHighlightData"><code>setHighlightData</code></a> therefore skips the call when the buffer and
 entries haven&#x27;t changed. Still, don&#x27;t call it on every keystroke with new entries.</p>
 <p>For colours that follow the edits, see FLTK&#x27;s <code>texteditor-with-dynamic-colors</code>
-(<a href="../../examples/upstream/src/main/scala/fltkexamples/TexteditorWithDynamicColors.scala">fltkexamples/TexteditorWithDynamicColors.scala</a>).
+(<a href="../../examples/ports/src/main/scala/fltkexamples/TexteditorWithDynamicColors.scala">fltkexamples/TexteditorWithDynamicColors.scala</a>).
 It restyles in a modify callback.</p>
 <h2 id="wrapping-cursor-and-scrolling"><a class="anchor" href="#wrapping-cursor-and-scrolling">Wrapping, cursor and scrolling</a></h2>
 <ul>

@@ -99,7 +99,7 @@ callback or a timer doesn&#x27;t work either: change your state and call <code>r
 widget is drawn. By default FLTK draws the widget first and your hook draws on top. With
 <code>superDraw = false</code>, your hook replaces FLTK&#x27;s drawing. A blank <a href="api/core/CustomWidget.html"><code>CustomWidget</code></a>
 (FLTK&#x27;s <code>Fl_Widget</code>) with a replacing hook is how you write a widget of your own. From
-<a href="../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala">HowtoDrawAnX.scala</a>:</p>
+<a href="../../examples/ports/src/main/scala/fltkexamples/HowtoDrawAnX.scala">HowtoDrawAnX.scala</a>:</p>
 <pre><code class="language-scala"><span class="k">val</span> d = CustomWidget(x, y, w, h)
 d.draw({ d =&gt;
   <span class="c">// Draw background - a white filled rectangle</span>
@@ -182,7 +182,7 @@ itself first and throws <code>IOException</code> if it can&#x27;t be written; cf
 <code>beginPage()</code>, draw, <code>endPage()</code>, <code>endJob()</code>.</li>
 </ul>
 <p>An <code>ImageSurface</code> as a canvas that keeps what was painted, from
-<a href="../../examples/upstream/src/main/scala/rs/Paint.scala">Paint.scala</a>:</p>
+<a href="../../examples/ports/src/main/scala/rs/Paint.scala">Paint.scala</a>:</p>
 <pre><code class="language-scala"><span class="k">val</span> surf = ImageSurface(widget.w, widget.h)
 surf.drawing(Draw.rectfWithColor(0, 0, w, h, Color.White))
 widget.onDelete(() =&gt; surf.close())

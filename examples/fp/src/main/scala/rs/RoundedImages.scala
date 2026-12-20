@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/ports/licenses/fltk-rs-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/rs/RoundedImages.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/rs/RoundedImages.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package rs
@@ -23,7 +23,7 @@ import harness.Check
   */
 object RoundedImages extends harness.FpExample:
   def name    = "rs/rounded_images"
-  def mirrors = Some("examples/upstream/src/main/scala/rs/RoundedImages.scala")
+  def mirrors = Some("examples/ports/src/main/scala/rs/RoundedImages.scala")
 
   /** A frame drawing `image` with its corners rounded. GUI thread. */
   private def roundImageBox(radius: Int, image: RgbImage): fltk.Frame =

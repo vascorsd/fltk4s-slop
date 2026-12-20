@@ -14,7 +14,7 @@ A custom widget is then a plain Scala class that wraps the widget and keeps the 
 ## The draw hook
 
 FLTK's `howto-draw-an-x` draws an X from corner to corner, and keeps doing so when the window is resized
-([fltkexamples/HowtoDrawAnX.scala](../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala)):
+([fltkexamples/HowtoDrawAnX.scala](../../examples/ports/src/main/scala/fltkexamples/HowtoDrawAnX.scala)):
 
 ```scala
 private def drawX(x: Int, y: Int, w: Int, h: Int): CustomWidget =
@@ -74,7 +74,7 @@ FLTK calls the hook whenever the widget needs repainting. To ask for that, call
 | images | `drawImage(pixels, x, y, w, h, depth)`; `image.draw(x, y, w, h)` on an image |
 
 fltk-rs's `pong` draws its paddle from a window draw hook
-([rs/Pong.scala](../../examples/upstream/src/main/scala/rs/Pong.scala)):
+([rs/Pong.scala](../../examples/ports/src/main/scala/rs/Pong.scala)):
 
 ```scala
 wind.draw { _ =>
@@ -89,7 +89,7 @@ A timer moves the ball and calls `wind.redraw()` ([Timers and threads](tutorial-
 ## A custom widget class
 
 Combine a group, some children, a draw hook and some state, and you have a widget. fltk-rs's
-`custom_dial` ([rs/CustomDial.scala](../../examples/upstream/src/main/scala/rs/CustomDial.scala)):
+`custom_dial` ([rs/CustomDial.scala](../../examples/ports/src/main/scala/rs/CustomDial.scala)):
 
 ```scala
 final class MyDial(x: Int, y: Int, w: Int, h: Int, label: String) extends WidgetWrapper[Group]:
@@ -128,7 +128,7 @@ final class MyDial(x: Int, y: Int, w: Int, h: Int, label: String) extends Widget
 
 For a widget that reacts to the mouse, add a `handle` hook. fltk-rs's `paint` turns a `Frame` into a
 canvas: `Push` puts a dot and `Drag` draws a line
-([rs/Paint.scala](../../examples/upstream/src/main/scala/rs/Paint.scala)):
+([rs/Paint.scala](../../examples/ports/src/main/scala/rs/Paint.scala)):
 
 ```scala
 widget.handle { (f, ev) =>

@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/ports/licenses/go-fltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/sevenguis/Temperature.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/sevenguis/Temperature.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package sevenguis
@@ -22,7 +22,7 @@ import harness.Check
   */
 object Temperature extends harness.FpExample:
   def name    = "sevenguis/temperature"
-  def mirrors = Some("examples/upstream/src/main/scala/sevenguis/Temperature.scala")
+  def mirrors = Some("examples/ports/src/main/scala/sevenguis/Temperature.scala")
 
   val Height = 25; val Padding = 5; val Width = 70
 

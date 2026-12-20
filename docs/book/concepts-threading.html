@@ -104,7 +104,7 @@ queued tasks inside nested event loops (dialogs, popup menus)
 <p>Callbacks, <code>handle</code> and <code>draw</code> hooks, timers and queued tasks all run on the GUI thread, inside the
 loop. While one runs, the UI is frozen, so keep them short and move slow work to another thread.</p>
 <p>A hand-written loop is how fltk-rs programs read messages. From
-<a href="../../examples/upstream/src/main/scala/rs/Messages.scala">Messages.scala</a>:</p>
+<a href="../../examples/ports/src/main/scala/rs/Messages.scala">Messages.scala</a>:</p>
 <pre><code class="language-scala"><span class="k">val</span> (s, r) = App.channel[Message]()
 sender = s
 <span class="k">val</span> worker = Thread(() =&gt; <span class="k">while</span> true <span class="k">do</span> { App.sleep(1.0); s.send(Message.Increment(2)) })
@@ -128,7 +128,7 @@ lost or mixed between channels. <code>w.emit(sender, msg)</code> makes a widget&
 <li><a href="api/core/App.html#awake"><code>App.awake()</code></a> only wakes the loop.</li>
 </ul>
 <p>A worker handing each update to the GUI thread, from
-<a href="../../examples/upstream/src/main/scala/zfltk/ThreadAwake.scala">ThreadAwake.scala</a>:</p>
+<a href="../../examples/ports/src/main/scala/zfltk/ThreadAwake.scala">ThreadAwake.scala</a>:</p>
 <pre><code class="language-scala"><span class="k">while</span> true <span class="k">do</span>
   Thread.sleep(10)
   <span class="k">val</span> n = count
@@ -192,7 +192,7 @@ and <code>Fl_Printer_begin_job</code>. Scala Native then treats a
 thread inside them as being in native code, and the GC doesn&#x27;t wait for it
 (<a href="findings.html#11-fl_lock-must-be-blocking-for-any-gc-that-stops-the-world-binding-pitfall-high">Findings 1.1</a>).</p>
 <p>On a worker, take the lock explicitly around raw FLTK calls, as cfltk&#x27;s own C example does. From
-<a href="../../examples/upstream/src/main/scala/cfltk/CThreads.scala">CThreads.scala</a>:</p>
+<a href="../../examples/ports/src/main/scala/cfltk/CThreads.scala">CThreads.scala</a>:</p>
 <pre><code class="language-scala"><span class="k">for</span> i &lt;- 0 until 1000 <span class="k">do</span>
   Thread.sleep(10)
   fl.Fl_lock()

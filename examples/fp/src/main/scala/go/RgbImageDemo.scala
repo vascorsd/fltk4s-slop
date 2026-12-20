@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 Piotr Wieczorek. MIT: examples/ports/licenses/go-fltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/go/RgbImageDemo.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/go/RgbImageDemo.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package go
@@ -23,7 +23,7 @@ import fltk.{ColorDepth, RgbImage}
   */
 object RgbImageDemo extends harness.FpExample:
   def name    = "go/rgb_image_demo"
-  def mirrors = Some("examples/upstream/src/main/scala/go/RgbImageDemo.scala")
+  def mirrors = Some("examples/ports/src/main/scala/go/RgbImageDemo.scala")
 
   /** CMYK to RGB as Go's color.CMYK.RGBA does (8-bit). */
   def cmykToRgb(c: Int, m: Int, y: Int, k: Int): (Int, Int, Int) =

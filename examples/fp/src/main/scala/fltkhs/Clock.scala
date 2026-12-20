@@ -3,7 +3,7 @@
 //   Copyright (c) 2015 Aditya Siram. MIT: examples/ports/licenses/fltkhs-demos-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltkhs/Clock.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltkhs/Clock.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltkhs
@@ -18,7 +18,7 @@ import fltk.effect.*
   */
 object Clock extends harness.FpExample:
   def name    = "fltkhs/clock"
-  def mirrors = Some("examples/upstream/src/main/scala/fltkhs/Clock.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltkhs/Clock.scala")
 
   final case class Ui(w1: Widget[fltk.DoubleWindow], w2: Widget[fltk.DoubleWindow], c1: Widget[fltk.Clock], c2: Widget[fltk.Clock])
 

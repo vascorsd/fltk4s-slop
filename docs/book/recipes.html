@@ -403,14 +403,14 @@ wind.end()
 wind.show()
 button.setCallback(_ =&gt; frame.label = <span class="s">&quot;Hello World!&quot;</span>)
 App.run()</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/HelloButton.scala">rs/HelloButton.scala</a>.
+<p>From <a href="../../examples/ports/src/main/scala/rs/HelloButton.scala">rs/HelloButton.scala</a>.
 See <a href="tutorial-first-window.html">A first window</a>.</p>
 <h3 id="size-and-place-widgets-relative-to-each-other"><a class="anchor" href="#size-and-place-widgets-relative-to-each-other">Size and place widgets relative to each other</a></h3>
 <p>The builder methods (<code>withSize</code>, <code>withLabel</code>, <code>centerOfParent</code>, <code>sizeOf</code>, <code>belowOf</code>, <code>rightOf</code>) work
 on widgets created with <code>X()</code>:</p>
 <pre><code class="language-scala"><span class="k">val</span> wind = Window().withSize(400, 300)
 <span class="k">val</span> frame = Frame().withSize(200, 100).withLabel(<span class="s">&quot;Right click me!&quot;</span>).centerOfParent()</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/MenuButton.scala">rs/MenuButton.scala</a>.</p>
+<p>From <a href="../../examples/ports/src/main/scala/rs/MenuButton.scala">rs/MenuButton.scala</a>.</p>
 <h3 id="a-column-that-fills-the-window-with-a-fixed-size-row"><a class="anchor" href="#a-column-that-fills-the-window-with-a-fixed-size-row">A column that fills the window, with a fixed-size row</a></h3>
 <pre><code class="language-scala"><span class="k">val</span> win = Window().withSize(640, 480)
 <span class="k">val</span> col = fltk.Flex.defaultFill().column()
@@ -424,7 +424,7 @@ middlePanel(mp)
 mp.end()
 Frame()
 parent.fixed(mp, 200)</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Flex.scala">rs/Flex.scala</a>. <code>Flex(...)</code> is a row with a
+<p>From <a href="../../examples/ports/src/main/scala/rs/Flex.scala">rs/Flex.scala</a>. <code>Flex(...)</code> is a row with a
 5 px gap, as in fltk-rs. FLTK&#x27;s <code>Fl_Flex</code> is a column with no gap
 (<a href="gotchas.html#flex-defaults-differ-between-fltk-and-fltk-rs">Gotchas</a>).</p>
 <h3 id="a-grid"><a class="anchor" href="#a-grid">A grid</a></h3>
@@ -434,7 +434,7 @@ grid.setLayout(6, 6, 2, 2) <span class="c">// 6 rows, 6 columns, margin 2, gap 2
 <span class="k">val</span> i1 = Input(0, 0, 150, 30, <span class="s">&quot;Username:&quot;</span>)
 grid.setWidget(i1, 2 until 3, 3 until 5, GridAlign.Horizontal)
 grid.setRowGap(2, 10) <span class="c">// gap below username</span></code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/fltktest/GridLogin.scala">fltktest/GridLogin.scala</a>.
+<p>From <a href="../../examples/ports/src/main/scala/fltktest/GridLogin.scala">fltktest/GridLogin.scala</a>.
 See <a href="tutorial-layouts.html">Layouts</a>.</p>
 <h3 id="tabs"><a class="anchor" href="#tabs">Tabs</a></h3>
 <pre><code class="language-scala">tab = fltk.Tabs.defaultFill()
@@ -445,7 +445,7 @@ grp2 = fltk.Flex.defaultFill().withLabel(<span class="s">&quot;Tab2\t\t&quot;</s
 grp2.end()
 tab.end()
 tab.autoLayout()</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Tabs.scala">rs/Tabs.scala</a>. Each child group of a
+<p>From <a href="../../examples/ports/src/main/scala/rs/Tabs.scala">rs/Tabs.scala</a>. Each child group of a
 <code>Tabs</code> is one tab, and its label is the tab&#x27;s title.</p>
 <h3 id="a-toolbar-and-a-status-bar-around-the-main-area"><a class="anchor" href="#a-toolbar-and-a-status-bar-around-the-main-area">A toolbar and a status bar around the main area</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
@@ -1026,7 +1026,7 @@ FLTK&#x27;s default &quot;hide&quot;, so you decide:</p>
 <p>Use <code>choice2</code>, not <code>choice</code>, when button 0 does something you can&#x27;t undo: Esc or closing the
 question counts as button 0 with <code>choice</code> (here &quot;Yes&quot;, quitting without saving), while <code>choice2</code>
 gives <code>None</code>.</p>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>.
+<p>From <a href="../../examples/ports/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>.
 Test: <a href="examples.html#regress-window-callback-close"><code>regress/window_callback_close</code></a>.</p>
 <h3 id="handle-keys-in-a-window"><a class="anchor" href="#handle-keys-in-a-window">Handle keys in a window</a></h3>
 <p>Return true on <code>Focus</code> to get key events, and true for the keys you used:</p>
@@ -1038,7 +1038,7 @@ Test: <a href="examples.html#regress-window-callback-close"><code>regress/window
         <span class="k">case</span> Key.Left | `KeyA`  =&gt; paddlePos -= 30; true
         <span class="k">case</span> Key.Right | `KeyD` =&gt; paddlePos += 30; true
         <span class="k">case</span> _                  =&gt; false</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Pong.scala">rs/Pong.scala</a> (<code>KeyA</code> and <code>KeyD</code> are
+<p>From <a href="../../examples/ports/src/main/scala/rs/Pong.scala">rs/Pong.scala</a> (<code>KeyA</code> and <code>KeyD</code> are
 constants defined there). See <a href="tutorial-callbacks.html">Callbacks and events</a>.</p>
 <h3 id="move-something-with-the-arrow-keys"><a class="anchor" href="#move-something-with-the-arrow-keys">Move something with the arrow keys</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
@@ -1154,14 +1154,14 @@ which draws every stroke. The points are stored relative to the pad, so they sta
 moves.</p>
 <p>The line style is global drawing state: set it back to the default at the end of the hook, or every
 widget drawn afterwards uses thick lines too.</p>
-<p>A larger example, <a href="../../examples/upstream/src/main/scala/rs/Paint.scala">rs/Paint.scala</a>, draws into an
+<p>A larger example, <a href="../../examples/ports/src/main/scala/rs/Paint.scala">rs/Paint.scala</a>, draws into an
 image surface instead of keeping the strokes; its fp version claims the events with
 <code>subscribeClaimedEvents</code> (<a href="../../examples/fp/src/main/scala/rs/Paint.scala">fp rs/Paint.scala</a>).</p>
 <h3 id="find-a-widget-by-id"><a class="anchor" href="#find-a-widget-by-id">Find a widget by id</a></h3>
 <pre><code class="language-scala">Frame().withLabel(<span class="s">&quot;0&quot;</span>).withId(<span class="s">&quot;my_frame&quot;</span>)
 <span class="c">// elsewhere:</span>
 <span class="k">val</span> frame = App.widgetFromId[Frame](<span class="s">&quot;my_frame&quot;</span>).get</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/WidgetId.scala">rs/WidgetId.scala</a>. The lookup checks
+<p>From <a href="../../examples/ports/src/main/scala/rs/WidgetId.scala">rs/WidgetId.scala</a>. The lookup checks
 the type: asking for a <code>Button</code> with a frame&#x27;s id gives <code>None</code>.</p>
 <h2 id="menus"><a class="anchor" href="#menus">Menus</a></h2>
 <h3 id="a-menu-bar-with-shortcuts-a-check-item-and-radio-items"><a class="anchor" href="#a-menu-bar-with-shortcuts-a-check-item-and-radio-items">A menu bar with shortcuts, a check item and radio items</a></h3>
@@ -1228,7 +1228,7 @@ Hiding the status bar needs <code>column.layout()</code>: a <code>Flex</code> do
 <code>MenuBar</code> sits in the window; a <code>SysMenuBar</code> would use the macOS menu bar at the top of the screen.</p>
 <p><a href="api/core/ShortcutExtras.html#Command"><code>Shortcut.Command</code></a> is FLTK&#x27;s <code>FL_COMMAND</code>: Cmd on macOS, Ctrl
 elsewhere (<a href="examples.html"><code>regress/shortcut_command</code></a> checks it against FLTK&#x27;s own value). A larger
-example with a <code>SysMenuBar</code>: <a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>.
+example with a <code>SysMenuBar</code>: <a href="../../examples/ports/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>.
 See <a href="tutorial-menus.html">Menus</a>.</p>
 <h3 id="a-menu-that-opens-on-a-right-click"><a class="anchor" href="#a-menu-that-opens-on-a-right-click">A menu that opens on a right click</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
@@ -1268,7 +1268,7 @@ click to the last child first, and the menu button lets every click but a right 
 Mac, FLTK doesn&#x27;t treat Ctrl-click as a right click
 (<a href="gotchas.html#macos-ctrl-click-is-not-a-right-click">Gotchas</a>).</p>
 <p>Setting a widget&#x27;s <code>color</code> doesn&#x27;t redraw it, hence <code>card.redraw()</code>. Setting a <code>label</code> does.</p>
-<p>The same with fltk-rs&#x27;s builder methods: <a href="../../examples/upstream/src/main/scala/rs/MenuButton.scala">rs/MenuButton.scala</a>.</p>
+<p>The same with fltk-rs&#x27;s builder methods: <a href="../../examples/ports/src/main/scala/rs/MenuButton.scala">rs/MenuButton.scala</a>.</p>
 <h2 id="dialogs"><a class="anchor" href="#dialogs">Dialogs</a></h2>
 <h3 id="message-question-input"><a class="anchor" href="#message-question-input">Message, question, input</a></h3>
 <p><a href="api/core/Dialog.html"><code>Dialog</code></a> has the FLTK message boxes: <code>message</code>, <code>alert</code>, <code>choice</code> (returns the index of
@@ -1276,7 +1276,7 @@ the button clicked; Esc or closing the dialog counts as button 0), <code>choice2
 is closed), <code>input</code> and <code>password</code> (return <code>Option[String]</code>).</p>
 <pre><code class="language-scala"><span class="k">if</span> Dialog.choice2(<span class="s">&quot;Are you sure you want to clear the buffer?&quot;</span>, <span class="s">&quot;&amp;Yes&quot;</span>, <span class="s">&quot;&amp;No&quot;</span>).contains(0) <span class="k">then</span></code></pre>
 <p><code>choice2</code> here because button 0 is the destructive answer: with <code>choice</code>, Esc would clear the buffer.</p>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. See
+<p>From <a href="../../examples/ports/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. See
 <a href="tutorial-dialogs.html">Dialogs</a>.</p>
 <h3 id="a-dialog-of-your-own-with-ok-and-cancel"><a class="anchor" href="#a-dialog-of-your-own-with-ok-and-cancel">A dialog of your own, with OK and Cancel</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
@@ -1352,7 +1352,7 @@ until the user answers.</p>
       <span class="k">case</span> NativeFileChooser.Result.Cancelled =&gt; None
   <span class="k">catch</span> <span class="k">case</span> e: IllegalStateException =&gt; Console.err.println(e.getMessage); None
 <span class="k">finally</span> nfc.close()</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. The chooser must be
+<p>From <a href="../../examples/ports/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. The chooser must be
 closed.</p>
 <h2 id="text"><a class="anchor" href="#text">Text</a></h2>
 <h3 id="a-text-editor"><a class="anchor" href="#a-text-editor">A text editor</a></h3>
@@ -1365,7 +1365,7 @@ ed.linenumberWidth = 40
 ed.textFont = Font.Courier
 ed.when = CallbackTrigger.Changed
 ed.setCallback(_ =&gt; State.saved = false)</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. The buffer outlives
+<p>From <a href="../../examples/ports/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. The buffer outlives
 the editor: close it only after the editor is gone or detached
 (<a href="gotchas.html#a-buffer-must-outlive-its-displays">Gotchas</a>). See <a href="tutorial-text-editor.html">A text editor</a>.</p>
 <h3 id="colored-text"><a class="anchor" href="#colored-text">Colored text</a></h3>
@@ -1383,7 +1383,7 @@ disp.setHighlightData(sbuf, entries)
 <span class="c">// ...</span>
 buf.append(<span class="s">&quot;Hello\n&quot;</span>)
 sbuf.append(<span class="s">&quot;A&quot;</span> * <span class="s">&quot;Hello\n&quot;</span>.length)</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/go/StyledText.scala">go/StyledText.scala</a>. Set the
+<p>From <a href="../../examples/ports/src/main/scala/go/StyledText.scala">go/StyledText.scala</a>. Set the
 styles once per display: cfltk leaks a style table per call
 (<a href="findings.html#61-set_highlight_data-leaks-a-style-table-per-call-cfltk-bug">Findings 6.1</a>).</p>
 <h3 id="show-user-text-as-a-label"><a class="anchor" href="#show-user-text-as-a-label">Show user text as a label</a></h3>
@@ -1399,7 +1399,7 @@ Seq(<span class="s">&quot;One&quot;</span>, <span class="s">&quot;Two&quot;</spa
 <span class="c">// Preselect first item &quot;One&quot;</span>
 hold.select(1)</code></pre>
 <p>and in the callback, <code>brow.value</code> is the picked line and <code>brow.text(line)</code> its text. Lines start at 1.
-From <a href="../../examples/upstream/src/main/scala/fltkexamples/BrowserSimple.scala">fltkexamples/BrowserSimple.scala</a>.</p>
+From <a href="../../examples/ports/src/main/scala/fltkexamples/BrowserSimple.scala">fltkexamples/BrowserSimple.scala</a>.</p>
 <h3 id="a-list-with-columns-click-for-details-double-click-to-open"><a class="anchor" href="#a-list-with-columns-click-for-details-double-click-to-open">A list with columns: click for details, double-click to open</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
 
@@ -1473,7 +1473,7 @@ table.drawCell { (t, ctx, row, col, x, y, w, h) =&gt;
     <span class="k">case</span> TableContext.Cell      =&gt; drawData(s<span class="s">&quot;${row + col}&quot;</span>, x, y, w, h, t.isSelected(row, col)) <span class="c">// Data in cells</span>
     <span class="k">case</span> _                      =&gt; ()
 }</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Table.scala">rs/Table.scala</a> (one line that counts
+<p>From <a href="../../examples/ports/src/main/scala/rs/Table.scala">rs/Table.scala</a> (one line that counts
 draws is left out).</p>
 <h3 id="a-table-that-sorts-when-a-header-is-clicked"><a class="anchor" href="#a-table-that-sorts-when-a-header-is-clicked">A table that sorts when a header is clicked</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
@@ -1565,7 +1565,7 @@ tree2.add(<span class="s">&quot;First/1st&quot;</span>)
 tree2.add(<span class="s">&quot;First/2nd/3rd&quot;</span>)
 tree2.add(<span class="s">&quot;Second&quot;</span>)</code></pre>
 <p>and later <code>tree2.selectedItems</code> and <code>tree2.itemPathname(item)</code>. From
-<a href="../../examples/upstream/src/main/scala/rs/Tree.scala">rs/Tree.scala</a>. Item handles die with their
+<a href="../../examples/ports/src/main/scala/rs/Tree.scala">rs/Tree.scala</a>. Item handles die with their
 item (<a href="gotchas.html#tree-items-die-with-their-tree-position">Gotchas</a>).</p>
 <h3 id="a-tree-of-folders"><a class="anchor" href="#a-tree-of-folders">A tree of folders</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
@@ -1626,7 +1626,7 @@ d.draw({ d =&gt;
   Draw.line(x1, y1, x2, y2)
   Draw.line(x1, y2, x2, y1)
 }, superDraw = false)</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala">fltkexamples/HowtoDrawAnX.scala</a>.
+<p>From <a href="../../examples/ports/src/main/scala/fltkexamples/HowtoDrawAnX.scala">fltkexamples/HowtoDrawAnX.scala</a>.
 See <a href="tutorial-drawing.html">Drawing and custom widgets</a> and <a href="concepts-drawing.html">Drawing and surfaces</a>.</p>
 <h3 id="a-widget-that-draws-a-chart"><a class="anchor" href="#a-widget-that-draws-a-chart">A widget that draws a chart</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
@@ -1695,7 +1695,7 @@ throws.</p>
 frame.image = Some(image) <span class="c">// a copy: the frame owns it</span>
 image.close()
 frame.image.get.scale(200, 200, proportional = true, canExpand = true)</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/ImageExample.scala">rs/ImageExample.scala</a>. Set
+<p>From <a href="../../examples/ports/src/main/scala/rs/ImageExample.scala">rs/ImageExample.scala</a>. Set
 first, then scale the widget&#x27;s copy (<a href="concepts-images.html">Images and pixel buffers</a>).</p>
 <h3 id="an-svg-as-an-image-or-a-window-icon"><a class="anchor" href="#an-svg-as-an-image-or-a-window-icon">An SVG as an image or a window icon</a></h3>
 <pre><code class="language-scala">Using.resource(SvgImage.load(harness.Assets(<span class="s">&quot;RustLogo.svg&quot;</span>))) { image1 =&gt;
@@ -1704,7 +1704,7 @@ first, then scale the widget&#x27;s copy (<a href="concepts-images.html">Images 
 }
 <span class="c">// ...</span>
 Using.resource(SvgImage.fromData(Image2))(icon =&gt; wind.setIcon(icon)) <span class="c">// converted to RGB, FLTK keeps a copy</span></code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/HelloSvg.scala">rs/HelloSvg.scala</a>.</p>
+<p>From <a href="../../examples/ports/src/main/scala/rs/HelloSvg.scala">rs/HelloSvg.scala</a>.</p>
 <h3 id="pixels-you-compute-every-frame"><a class="anchor" href="#pixels-you-compute-every-frame">Pixels you compute every frame</a></h3>
 <pre><code class="language-scala"><span class="k">val</span> framebuf = PixelBuffer(Width * Height * 4)
 Draw.drawRgba(frame, framebuf) <span class="c">// shows the live buffer</span>
@@ -1714,13 +1714,13 @@ App.repeat(0.016) { _ =&gt;
   world.draw(framebuf)
   win.redraw()
 }</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Fb.scala">rs/Fb.scala</a> (a frame counter is left out).</p>
+<p>From <a href="../../examples/ports/src/main/scala/rs/Fb.scala">rs/Fb.scala</a> (a frame counter is left out).</p>
 <h3 id="render-a-widget-to-an-image"><a class="anchor" href="#render-a-widget-to-an-image">Render a widget to an image</a></h3>
 <pre><code class="language-scala">Using.resource(ImageSurface(w, h)) { surf =&gt;
   surf.draw(drawx)
   Using.resource(surf.image()) { img =&gt;
     <span class="k">val</span> px = img.toRgbData</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala">fltkexamples/HowtoDrawAnX.scala</a>,
+<p>From <a href="../../examples/ports/src/main/scala/fltkexamples/HowtoDrawAnX.scala">fltkexamples/HowtoDrawAnX.scala</a>,
 which checks the pixels of its own widget this way. The widget doesn&#x27;t have to be shown.</p>
 <h2 id="time-and-threads"><a class="anchor" href="#time-and-threads">Time and threads</a></h2>
 <h3 id="run-something-later-or-repeatedly"><a class="anchor" href="#run-something-later-or-repeatedly">Run something later, or repeatedly</a></h3>
@@ -1789,7 +1789,7 @@ the window doesn&#x27;t respond while one runs.</p>
   <span class="c">// ...</span>
 }</code></pre>
 <p><code>App.awakeCallback</code> (and <code>App.execute</code>) run the block on the GUI thread; any thread may call them.
-From <a href="../../examples/upstream/src/main/scala/zfltk/ThreadAwake.scala">zfltk/ThreadAwake.scala</a>.</p>
+From <a href="../../examples/ports/src/main/scala/zfltk/ThreadAwake.scala">zfltk/ThreadAwake.scala</a>.</p>
 <h3 id="a-long-task-with-a-progress-bar-and-cancel"><a class="anchor" href="#a-long-task-with-a-progress-bar-and-cancel">A long task with a progress bar and Cancel</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
 
@@ -1862,7 +1862,7 @@ butInc.setCallback(_ =&gt; work(Message.Increment, <span class="s">&quot;Increme
 <span class="c">// ...</span>
 <span class="k">while</span> App.waitEvent() <span class="k">do</span>
   r.recv().foreach { msg =&gt;</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/ThreadsWindows.scala">rs/ThreadsWindows.scala</a>. See
+<p>From <a href="../../examples/ports/src/main/scala/rs/ThreadsWindows.scala">rs/ThreadsWindows.scala</a>. See
 <a href="concepts-threading.html">Threads and the event loop</a>.</p>
 <h2 id="look-and-feel"><a class="anchor" href="#look-and-feel">Look and feel</a></h2>
 <h3 id="a-modern-look-or-a-dark-theme"><a class="anchor" href="#a-modern-look-or-a-dark-theme">A modern look, or a dark theme</a></h3>
@@ -1937,7 +1937,7 @@ opts.setInt(<span class="s">&quot;winsize&quot;</span>, 400)
 <span class="k">val</span> size = opts.getInt(<span class="s">&quot;winsize&quot;</span>, 300)
 opts.setString(<span class="s">&quot;wintitle&quot;</span>, <span class="s">&quot;Hello&quot;</span>)
 <span class="k">val</span> title = opts.getString(<span class="s">&quot;wintitle&quot;</span>, <span class="s">&quot;My Window&quot;</span>)</code></pre>
-<p>From <a href="../../examples/upstream/src/main/scala/rs/Prefs.scala">rs/Prefs.scala</a>. The file is written when
+<p>From <a href="../../examples/ports/src/main/scala/rs/Prefs.scala">rs/Prefs.scala</a>. The file is written when
 the root is closed (<a href="findings.html#10-preferences">Findings 10</a>).</p>
 <h2 id="the-fp-layer"><a class="anchor" href="#the-fp-layer">The fp layer</a></h2>
 <p>These use <code>import fltk.effect.*</code> inside a <code>FltkApp</code>. See <a href="tutorial-fp.html">The fp layer</a> and

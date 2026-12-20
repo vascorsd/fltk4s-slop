@@ -90,7 +90,7 @@ and FLTK&#x27;s <code>Fl_Menu_</code>:</p>
 <p><a href="api/core/MenuExt.html#add"><code>add(path, shortcut, flag)(callback)</code></a> adds an item and returns its index. The path
 uses <code>/</code> for submenus and <code>&amp;</code> for the underlined accelerator letter. (With <code>addChoice</code>, text after a
 tab is read as a shortcut; with <code>add</code>, a tab stays in the label.) From fltk-rs&#x27;s <code>editor</code>
-(<a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>):</p>
 <pre><code class="language-scala">m.add(<span class="s">&quot;&amp;File/&amp;New...\t&quot;</span>, Shortcut.Ctrl + Key.fromChar(&#x27;n&#x27;))(menuCb)
 m.add(<span class="s">&quot;&amp;File/&amp;Open...\t&quot;</span>, Shortcut.Ctrl + Key.fromChar(&#x27;o&#x27;))(menuCb)
 m.add(<span class="s">&quot;&amp;File/&amp;Save\t&quot;</span>, Shortcut.Ctrl + Key.fromChar(&#x27;s&#x27;))(menuCb)
@@ -132,7 +132,7 @@ first window is shown. The macOS application menu (&quot;About&quot;, &quot;Quit
 <a href="api/core/MenuExt.html#addItem"><code>addItem</code></a> adds one. Picking such an item runs the <em>menu widget&#x27;s</em> callback. In
 that callback, <a href="api/core/MenuExt.html#value"><code>value</code></a> is the index of the item and <a href="api/core/MenuExt.html#choice"><code>choice</code></a>
 is its label. fltk-rs&#x27;s <code>menubutton</code> example opens a popup with the right mouse button
-(<a href="../../examples/upstream/src/main/scala/rs/MenuButton.scala">rs/MenuButton.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/MenuButton.scala">rs/MenuButton.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> win = Window().withSize(400, 300)
 <span class="k">val</span> frame = Frame().withSize(200, 100).withLabel(<span class="s">&quot;Right click me!&quot;</span>).centerOfParent()
 frame.box = BoxType.BorderFrame
@@ -145,7 +145,7 @@ menu.addChoice(<span class="s">&quot;1st menu item\t|2nd menu item\t|3rd menu it
 menu.setCallback { m =&gt; picked += m.choice; println(m.choice) }</code></pre>
 <p><code>MenuButtonType.Popup3</code> makes the button invisible. It pops the menu up on a right click anywhere in
 its area. A <a href="api/core/Choice.html"><code>Choice</code></a> works the same way: fill it with <code>addChoice</code>, read <code>value</code> or
-<code>choice</code> in its callback. See <a href="../../examples/upstream/src/main/scala/rs/Charts.scala">rs/Charts.scala</a>.</p>
+<code>choice</code> in its callback. See <a href="../../examples/ports/src/main/scala/rs/Charts.scala">rs/Charts.scala</a>.</p>
 <h2 id="popup-menus-from-code"><a class="anchor" href="#popup-menus-from-code">Popup menus from code</a></h2>
 <p><a href="api/core/MenuButton.html#popup"><code>MenuButton.popup()</code></a> opens the menu at the mouse and waits for a pick. It
 runs a nested event loop, so other GUI work keeps running. It returns the picked item, or <code>None</code> if
@@ -153,7 +153,7 @@ the user dismissed the menu. An empty menu returns <code>None</code> at once, wh
 (<a href="findings.html#54-popup-of-an-empty-menu-fltk-behaviour">Findings §5.4</a>).</p>
 <p>For a menu that doesn&#x27;t belong to any widget, build a standalone item array with
 <a href="api/core/MenuItem.html"><code>MenuItem(labels*)</code></a> and call <a href="api/core/MenuItem.html#popup"><code>popup(x, y)</code></a> on it. From fltk-rs&#x27;s
-<code>popup_browser</code> (<a href="../../examples/upstream/src/main/scala/rs/PopupBrowser.scala">rs/PopupBrowser.scala</a>):</p>
+<code>popup_browser</code> (<a href="../../examples/ports/src/main/scala/rs/PopupBrowser.scala">rs/PopupBrowser.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> menu = MenuItem(<span class="s">&quot;1st menu item\t&quot;</span>, <span class="s">&quot;2nd menu item\t&quot;</span>, <span class="s">&quot;3rd menu item\t&quot;</span>)
 
 b.setCallback { _ =&gt;

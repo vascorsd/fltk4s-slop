@@ -89,7 +89,7 @@ corresponds to fltk-rs&#x27;s <code>fltk::dialog</code>. The file choosers are t
 <p>Like everything in core, dialogs must be called on the GUI thread. A callback is the usual place.</p>
 <h2 id="messages-and-questions"><a class="anchor" href="#messages-and-questions">Messages and questions</a></h2>
 <p>FLTK&#x27;s <code>test/message.cxx</code> shows them one after another
-(<a href="../../examples/upstream/src/main/scala/fltktest/Message.scala">fltktest/Message.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/fltktest/Message.scala">fltktest/Message.scala</a>):</p>
 <pre><code class="language-scala">Dialog.message(s<span class="s">&quot;Spelling check sucessful, ${1002} errors found with ${g(100 * (15 / 77.0))}% confidence&quot;</span>)
 
 Dialog.alert(<span class="s">&quot;Quantum fluctuations in the space-time continuum detected,\n&quot;</span> +
@@ -147,7 +147,7 @@ tell the two apart.</li>
 <p><a href="api/core/Dialog.html#colorChooser"><code>Dialog.colorChooser(title, mode, (r, g, b))</code></a> opens FLTK&#x27;s colour chooser.
 It returns <code>Some((r, g, b))</code>, or <code>None</code> if cancelled. <a href="api/core/Dialog.html#showColormap"><code>Dialog.showColormap(old)</code></a>
 shows the 256-colour palette. From FLTK&#x27;s <code>test/color_chooser.cxx</code>
-(<a href="../../examples/upstream/src/main/scala/fltktest/ColorChooser.scala">fltktest/ColorChooser.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/fltktest/ColorChooser.scala">fltktest/ColorChooser.scala</a>):</p>
 <pre><code class="language-scala">c = Dialog.showColormap(c) <span class="c">// c: a var holding the current colour</span>
 <span class="c">// ...</span>
 Dialog.colorChooser(<span class="s">&quot;New color:&quot;</span>, ColorMode.Hsv, c.toRgb) <span class="k">match</span></code></pre>
@@ -155,7 +155,7 @@ Dialog.colorChooser(<span class="s">&quot;New color:&quot;</span>, ColorMode.Hsv
 <p><a href="api/core/NativeFileChooser.html"><code>NativeFileChooser</code></a> uses the operating system&#x27;s dialog (an <code>NSOpenPanel</code> on
 macOS). It is <code>AutoCloseable</code>. Create it, set it up, call <code>show()</code> (a nested loop), read the result,
 and close it. From fltk-rs&#x27;s <code>editor</code>
-(<a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">private</span> <span class="k">def</span> nfcGetFile(mode: FileDialogType): Option[Path] =
   <span class="k">val</span> nfc = NativeFileChooser(mode)
   <span class="k">try</span>
@@ -193,7 +193,7 @@ on a real desktop forbid writing files outside a temporary directory.</p>
 <p>A dialog is just a window. To make it modal, call <a href="api/core/WindowExt.html#makeModal"><code>makeModal(true)</code></a>, then run a
 nested event loop until it is hidden. fltk-rs&#x27;s <code>custom_popup</code> builds a popup menu this way, from a
 borderless modal window full of buttons. Each button stores its label and hides the window
-(<a href="../../examples/upstream/src/main/scala/rs/CustomPopup.scala">rs/CustomPopup.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/CustomPopup.scala">rs/CustomPopup.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> win: Window   = Window().withSize(120, choices.length * 25)
 <span class="k">private</span> <span class="k">val</span> pack  = Pack().sizeOfParent()
 <span class="c">// ...</span>

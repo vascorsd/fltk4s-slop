@@ -6,7 +6,7 @@
 //   Copyright 1998-2025 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/moonfltk/MenubarAdd.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/moonfltk/MenubarAdd.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package moonfltk
@@ -25,7 +25,7 @@ import harness.{Check, Mvu}
   */
 object MenubarAdd extends harness.FpExample:
   def name    = "moonfltk/menubar_add"
-  def mirrors = Some("examples/upstream/src/main/scala/moonfltk/MenubarAdd.scala")
+  def mirrors = Some("examples/ports/src/main/scala/moonfltk/MenubarAdd.scala")
 
   final case class Pick(label: String, path: String, flags: MenuFlag, value: Option[Boolean])
 

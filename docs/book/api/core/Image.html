@@ -83,9 +83,10 @@
 them, so an image you create must be closed (<code>close()</code>, or <code>use</code> with
 <code>scala.util.Using</code>). Giving one to a widget (<code>widget.image = Some(img)</code>)
 hands FLTK a copy, so closing yours afterwards is fine.</p>
-<p>Images returned by FLTK (<code>widget.image</code>, <code>window.shape</code>...) are <em>borrowed</em>:
+<p>Images returned by FLTK (<code>widget.image</code>, <code>widget.deimage</code>...) are <em>borrowed</em>:
 owned by the widget, valid until it changes or goes; closing them does
-nothing.</p>
+nothing. Getters documented as returning a copy (<code>window.shape</code>,
+<code>browser.icon</code>, <code>tree.userIcon</code>) give you an image to close.</p>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="owned"><a class="anchor" href="#owned"><code>owned</code></a></h3>
 <pre><code class="language-scala"><span class="k">val</span> owned: Boolean</code></pre>

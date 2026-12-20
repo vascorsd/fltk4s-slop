@@ -15,7 +15,7 @@ on an Apple Silicon Mac. *Memory* is the peak memory footprint (what Activity Mo
 the details also give the peak resident set size, which counts shared system libraries.
 *CPU* is user + system time over the whole run, including startup. Treat them as rough sizes:
 they vary from run to run and with the screen's scale.
-Across 234 examples, memory ranges from 30 MB to 203 MB (median 94 MB).
+Across 235 examples, memory ranges from 30 MB to 197 MB (median 94 MB).
 
 Projects (pinned commits):
 
@@ -31,250 +31,250 @@ Projects (pinned commits):
 
 | Example | Origin | Ported/derived from | License | Shot | Memory | CPU |
 |---|---|---|---|---|--:|--:|
-| [`c3cfltk/fl_image_surface01`](#c3cfltk-fl-image-surface01) | cfltk-c3-binding | [cfltk-c3-binding `examples/fl_image_surface01.c3`](https://github.com/LukyGuyLucky/cfltk-c3-binding-/blob/d892e85403dce52c04fb0f4213aa07310197817b/examples/fl_image_surface01.c3) | [MIT](../examples/ports/licenses/c3-cfltk-MIT.txt) | [🖼](#c3cfltk-fl-image-surface01) | 46 MB | 0.17 s |
-| [`cfltk/counter`](#cfltk-counter) | cfltk | [cfltk `examples/counter.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/counter.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-counter) | 100 MB | 0.18 s |
-| [`cfltk/cthreads`](#cfltk-cthreads) | cfltk | [cfltk `examples/cthreads.cpp`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/cthreads.cpp) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-cthreads) | 108 MB | 0.27 s |
-| [`cfltk/deleter`](#cfltk-deleter) | cfltk | [cfltk `examples/deleter.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/deleter.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-deleter) | 94 MB | 0.18 s |
-| [`cfltk/handler`](#cfltk-handler) | cfltk | [cfltk `examples/handler.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/handler.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-handler) | 94 MB | 0.18 s |
-| [`cfltk/handler2`](#cfltk-handler2) | cfltk | [cfltk `examples/handler2.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/handler2.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-handler2) | 94 MB | 0.18 s |
-| [`cfltk/hello`](#cfltk-hello) | cfltk | [cfltk `examples/hello.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/hello.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-hello) | 94 MB | 0.17 s |
+| [`c3cfltk/fl_image_surface01`](#c3cfltk-fl-image-surface01) | cfltk-c3-binding | [cfltk-c3-binding `examples/fl_image_surface01.c3`](https://github.com/LukyGuyLucky/cfltk-c3-binding-/blob/d892e85403dce52c04fb0f4213aa07310197817b/examples/fl_image_surface01.c3) | [MIT](../examples/ports/licenses/c3-cfltk-MIT.txt) | [🖼](#c3cfltk-fl-image-surface01) | 46 MB | 0.19 s |
+| [`cfltk/counter`](#cfltk-counter) | cfltk | [cfltk `examples/counter.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/counter.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-counter) | 100 MB | 0.19 s |
+| [`cfltk/cthreads`](#cfltk-cthreads) | cfltk | [cfltk `examples/cthreads.cpp`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/cthreads.cpp) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-cthreads) | 108 MB | 0.25 s |
+| [`cfltk/deleter`](#cfltk-deleter) | cfltk | [cfltk `examples/deleter.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/deleter.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-deleter) | 94 MB | 0.17 s |
+| [`cfltk/handler`](#cfltk-handler) | cfltk | [cfltk `examples/handler.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/handler.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-handler) | 95 MB | 0.17 s |
+| [`cfltk/handler2`](#cfltk-handler2) | cfltk | [cfltk `examples/handler2.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/handler2.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-handler2) | 95 MB | 0.16 s |
+| [`cfltk/hello`](#cfltk-hello) | cfltk | [cfltk `examples/hello.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/hello.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-hello) | 94 MB | 0.16 s |
 | [`cfltk/img`](#cfltk-img) | cfltk | [cfltk `examples/img.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/img.c) | [MIT](../examples/ports/licenses/cfltk-MIT.txt) | [🖼](#cfltk-img) | 41 MB | 0.18 s |
-| [`fltkexamples/animgifimage_simple`](#fltkexamples-animgifimage-simple) | FLTK | [FLTK `examples/animgifimage-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-simple.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-animgifimage-simple) | 96 MB | 0.22 s |
+| [`fltkexamples/animgifimage_simple`](#fltkexamples-animgifimage-simple) | FLTK | [FLTK `examples/animgifimage-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-simple.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-animgifimage-simple) | 96 MB | 0.20 s |
 | [`fltkexamples/browser_simple`](#fltkexamples-browser-simple) | FLTK | [FLTK `examples/browser-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/browser-simple.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-browser-simple) | 92 MB | 0.18 s |
-| [`fltkexamples/draggable_group`](#fltkexamples-draggable-group) | FLTK | [FLTK `examples/draggable-group.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/draggable-group.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-draggable-group) | 102 MB | 0.20 s |
+| [`fltkexamples/draggable_group`](#fltkexamples-draggable-group) | FLTK | [FLTK `examples/draggable-group.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/draggable-group.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-draggable-group) | 101 MB | 0.23 s |
 | [`fltkexamples/howto_draw_an_x`](#fltkexamples-howto-draw-an-x) | FLTK | [FLTK `examples/howto-draw-an-x.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-draw-an-x.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-howto-draw-an-x) | 92 MB | 0.18 s |
-| [`fltkexamples/howto_remap_numpad_keyboard_keys`](#fltkexamples-howto-remap-numpad-keyboard-keys) | FLTK | [FLTK `examples/howto-remap-numpad-keyboard-keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-remap-numpad-keyboard-keys.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-howto-remap-numpad-keyboard-keys) | 92 MB | 0.18 s |
-| [`fltkexamples/howto_text_over_image_button`](#fltkexamples-howto-text-over-image-button) | FLTK | [FLTK `examples/howto-text-over-image-button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-text-over-image-button.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-howto-text-over-image-button) | 34 MB | 0.15 s |
-| [`fltkexamples/nativefilechooser_simple`](#fltkexamples-nativefilechooser-simple) | FLTK | [FLTK `examples/nativefilechooser-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/nativefilechooser-simple.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-nativefilechooser-simple) | 53 MB | 0.18 s |
+| [`fltkexamples/howto_remap_numpad_keyboard_keys`](#fltkexamples-howto-remap-numpad-keyboard-keys) | FLTK | [FLTK `examples/howto-remap-numpad-keyboard-keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-remap-numpad-keyboard-keys.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-howto-remap-numpad-keyboard-keys) | 93 MB | 0.18 s |
+| [`fltkexamples/howto_text_over_image_button`](#fltkexamples-howto-text-over-image-button) | FLTK | [FLTK `examples/howto-text-over-image-button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-text-over-image-button.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-howto-text-over-image-button) | 34 MB | 0.16 s |
+| [`fltkexamples/nativefilechooser_simple`](#fltkexamples-nativefilechooser-simple) | FLTK | [FLTK `examples/nativefilechooser-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/nativefilechooser-simple.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-nativefilechooser-simple) | 53 MB | 0.17 s |
 | [`fltkexamples/nativefilechooser_simple_app`](#fltkexamples-nativefilechooser-simple-app) | FLTK | [FLTK `examples/nativefilechooser-simple-app.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/nativefilechooser-simple-app.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-nativefilechooser-simple-app) | 39 MB | 0.17 s |
-| [`fltkexamples/progress_simple`](#fltkexamples-progress-simple) | FLTK | [FLTK `examples/progress-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/progress-simple.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-progress-simple) | 35 MB | 0.32 s |
+| [`fltkexamples/progress_simple`](#fltkexamples-progress-simple) | FLTK | [FLTK `examples/progress-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/progress-simple.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-progress-simple) | 36 MB | 0.33 s |
 | [`fltkexamples/shapedwindow`](#fltkexamples-shapedwindow) | FLTK | [FLTK `examples/shapedwindow.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/shapedwindow.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) |  | 30 MB | 0.11 s |
 | [`fltkexamples/simple_terminal`](#fltkexamples-simple-terminal) | FLTK | [FLTK `examples/simple-terminal.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/simple-terminal.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-simple-terminal) | 97 MB | 0.19 s |
-| [`fltkexamples/table_spreadsheet`](#fltkexamples-table-spreadsheet) | FLTK | [FLTK `examples/table-spreadsheet.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-table-spreadsheet) | 103 MB | 0.20 s |
-| [`fltkexamples/table_with_right_click_menu`](#fltkexamples-table-with-right-click-menu) | FLTK | [FLTK `examples/table-with-right-click-menu.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-click-menu.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-table-with-right-click-menu) | 58 MB | 0.22 s |
-| [`fltkexamples/table_with_right_column_stretch_fit`](#fltkexamples-table-with-right-column-stretch-fit) | FLTK | [FLTK `examples/table-with-right-column-stretch-fit.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-column-stretch-fit.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-table-with-right-column-stretch-fit) | 98 MB | 0.21 s |
+| [`fltkexamples/table_spreadsheet`](#fltkexamples-table-spreadsheet) | FLTK | [FLTK `examples/table-spreadsheet.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-table-spreadsheet) | 131 MB | 0.35 s |
+| [`fltkexamples/table_with_right_click_menu`](#fltkexamples-table-with-right-click-menu) | FLTK | [FLTK `examples/table-with-right-click-menu.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-click-menu.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-table-with-right-click-menu) | 103 MB | 0.30 s |
+| [`fltkexamples/table_with_right_column_stretch_fit`](#fltkexamples-table-with-right-column-stretch-fit) | FLTK | [FLTK `examples/table-with-right-column-stretch-fit.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-column-stretch-fit.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-table-with-right-column-stretch-fit) | 97 MB | 0.21 s |
 | [`fltkexamples/texteditor_with_dynamic_colors`](#fltkexamples-texteditor-with-dynamic-colors) | FLTK | [FLTK `examples/texteditor-with-dynamic-colors.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/texteditor-with-dynamic-colors.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-texteditor-with-dynamic-colors) | 108 MB | 0.19 s |
-| [`fltkexamples/tree_as_container`](#fltkexamples-tree-as-container) | FLTK | [FLTK `examples/tree-as-container.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-as-container.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-tree-as-container) | 201 MB | 0.84 s |
-| [`fltkexamples/tree_custom_sort`](#fltkexamples-tree-custom-sort) | FLTK | [FLTK `examples/tree-custom-sort.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-sort.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-tree-custom-sort) | 128 MB | 0.31 s |
+| [`fltkexamples/tree_as_container`](#fltkexamples-tree-as-container) | FLTK | [FLTK `examples/tree-as-container.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-as-container.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-tree-as-container) | 197 MB | 0.84 s |
+| [`fltkexamples/tree_custom_sort`](#fltkexamples-tree-custom-sort) | FLTK | [FLTK `examples/tree-custom-sort.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-sort.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkexamples-tree-custom-sort) | 129 MB | 0.30 s |
 | [`fltkhs/arc`](#fltkhs-arc) | fltkhs | [fltkhs `c-examples/arc.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/arc.c) ← [FLTK `test/arc.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/arc.cxx) | [MIT](../examples/ports/licenses/fltkhs-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkhs-arc) | 98 MB | 0.18 s |
-| [`fltkhs/clock`](#fltkhs-clock) | fltkhs-demos | [fltkhs-demos `src/Examples/clock.hs`](https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/clock.hs) | [MIT](../examples/ports/licenses/fltkhs-demos-MIT.txt) | [🖼](#fltkhs-clock) | 100 MB | 0.20 s |
-| [`fltkhs/curve`](#fltkhs-curve) | fltkhs | [fltkhs `c-examples/curve.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/curve.c) ← [FLTK `test/curve.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/curve.cxx) | [MIT](../examples/ports/licenses/fltkhs-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkhs-curve) | 126 MB | 0.30 s |
+| [`fltkhs/clock`](#fltkhs-clock) | fltkhs-demos | [fltkhs-demos `src/Examples/clock.hs`](https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/clock.hs) | [MIT](../examples/ports/licenses/fltkhs-demos-MIT.txt) | [🖼](#fltkhs-clock) | 98 MB | 0.21 s |
+| [`fltkhs/curve`](#fltkhs-curve) | fltkhs | [fltkhs `c-examples/curve.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/curve.c) ← [FLTK `test/curve.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/curve.cxx) | [MIT](../examples/ports/licenses/fltkhs-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkhs-curve) | 126 MB | 0.31 s |
 | [`fltkhs/pack`](#fltkhs-pack) | fltkhs-demos | [fltkhs-demos `src/Examples/pack.hs`](https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/pack.hs) ← [FLTK `test/pack.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pack.cxx) | [MIT](../examples/ports/licenses/fltkhs-demos-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkhs-pack) | 95 MB | 0.18 s |
-| [`fltkhs/texteditor_simple`](#fltkhs-texteditor-simple) | fltkhs-demos | [fltkhs-demos `src/Examples/texteditor-simple.hs`](https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/texteditor-simple.hs) ← [FLTK `examples/texteditor-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/texteditor-simple.cxx) | [MIT](../examples/ports/licenses/fltkhs-demos-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkhs-texteditor-simple) | 104 MB | 0.19 s |
-| [`fltkhs/tree_of_tables`](#fltkhs-tree-of-tables) | fltkhs | [fltkhs `c-examples/tree-of-tables.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/tree-of-tables.c) ← [FLTK `examples/tree-of-tables.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-of-tables.cxx) | [MIT](../examples/ports/licenses/fltkhs-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkhs-tree-of-tables) | 106 MB | 0.21 s |
+| [`fltkhs/texteditor_simple`](#fltkhs-texteditor-simple) | fltkhs-demos | [fltkhs-demos `src/Examples/texteditor-simple.hs`](https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/texteditor-simple.hs) ← [FLTK `examples/texteditor-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/texteditor-simple.cxx) | [MIT](../examples/ports/licenses/fltkhs-demos-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkhs-texteditor-simple) | 103 MB | 0.20 s |
+| [`fltkhs/tree_of_tables`](#fltkhs-tree-of-tables) | fltkhs | [fltkhs `c-examples/tree-of-tables.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/tree-of-tables.c) ← [FLTK `examples/tree-of-tables.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-of-tables.cxx) | [MIT](../examples/ports/licenses/fltkhs-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkhs-tree-of-tables) | 117 MB | 0.27 s |
 | [`fltkhs/tree_simple`](#fltkhs-tree-simple) | fltkhs | [fltkhs `c-examples/tree-simple.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/tree-simple.c) ← [FLTK `examples/tree-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-simple.cxx) | [MIT](../examples/ports/licenses/fltkhs-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltkhs-tree-simple) | 94 MB | 0.18 s |
-| [`fltktest/adjuster`](#fltktest-adjuster) | FLTK | [FLTK `test/adjuster.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/adjuster.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-adjuster) | 35 MB | 0.15 s |
-| [`fltktest/animated`](#fltktest-animated) | FLTK | [FLTK `test/animated.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/animated.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-animated) | 115 MB | 0.24 s |
-| [`fltktest/bitmap`](#fltktest-bitmap) | FLTK | [FLTK `test/bitmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/bitmap.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-bitmap) | 96 MB | 0.19 s |
+| [`fltktest/adjuster`](#fltktest-adjuster) | FLTK | [FLTK `test/adjuster.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/adjuster.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-adjuster) | 35 MB | 0.16 s |
+| [`fltktest/animated`](#fltktest-animated) | FLTK | [FLTK `test/animated.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/animated.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-animated) | 118 MB | 0.51 s |
+| [`fltktest/bitmap`](#fltktest-bitmap) | FLTK | [FLTK `test/bitmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/bitmap.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-bitmap) | 97 MB | 0.20 s |
 | [`fltktest/button`](#fltktest-button) | FLTK | [FLTK `test/button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/button.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-button) | 34 MB | 0.15 s |
-| [`fltktest/buttons`](#fltktest-buttons) | FLTK | [FLTK `test/buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/buttons.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-buttons) | 93 MB | 0.19 s |
-| [`fltktest/color_chooser`](#fltktest-color-chooser) | FLTK | [FLTK `test/color_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/color_chooser.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-color-chooser) | 98 MB | 0.21 s |
-| [`fltktest/coordinates`](#fltktest-coordinates) | FLTK | [FLTK `test/coordinates.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/coordinates.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-coordinates) | 97 MB | 0.21 s |
-| [`fltktest/cursor`](#fltktest-cursor) | FLTK | [FLTK `test/cursor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/cursor.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-cursor) | 95 MB | 0.18 s |
-| [`fltktest/doublebuffer`](#fltktest-doublebuffer) | FLTK | [FLTK `test/doublebuffer.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/doublebuffer.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-doublebuffer) | 157 MB | 0.32 s |
-| [`fltktest/flex_login`](#fltktest-flex-login) | FLTK | [FLTK `test/flex_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_login.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-flex-login) | 98 MB | 0.18 s |
+| [`fltktest/buttons`](#fltktest-buttons) | FLTK | [FLTK `test/buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/buttons.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-buttons) | 93 MB | 0.18 s |
+| [`fltktest/color_chooser`](#fltktest-color-chooser) | FLTK | [FLTK `test/color_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/color_chooser.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-color-chooser) | 98 MB | 0.22 s |
+| [`fltktest/coordinates`](#fltktest-coordinates) | FLTK | [FLTK `test/coordinates.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/coordinates.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-coordinates) | 98 MB | 0.21 s |
+| [`fltktest/cursor`](#fltktest-cursor) | FLTK | [FLTK `test/cursor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/cursor.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-cursor) | 95 MB | 0.19 s |
+| [`fltktest/doublebuffer`](#fltktest-doublebuffer) | FLTK | [FLTK `test/doublebuffer.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/doublebuffer.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-doublebuffer) | 180 MB | 0.34 s |
+| [`fltktest/flex_login`](#fltktest-flex-login) | FLTK | [FLTK `test/flex_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_login.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-flex-login) | 98 MB | 0.19 s |
 | [`fltktest/fltk_versions`](#fltktest-fltk-versions) | FLTK | [FLTK `test/fltk-versions.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fltk-versions.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-fltk-versions) | 95 MB | 0.19 s |
-| [`fltktest/grid_buttons`](#fltktest-grid-buttons) | FLTK | [FLTK `test/grid_buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_buttons.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-grid-buttons) | 94 MB | 0.17 s |
-| [`fltktest/grid_login`](#fltktest-grid-login) | FLTK | [FLTK `test/grid_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_login.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-grid-login) | 98 MB | 0.19 s |
-| [`fltktest/hello`](#fltktest-hello) | FLTK | [FLTK `test/hello.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/hello.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-hello) | 92 MB | 0.17 s |
-| [`fltktest/help_dialog`](#fltktest-help-dialog) | FLTK | [FLTK `test/help_dialog.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/help_dialog.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-help-dialog) | 104 MB | 0.26 s |
+| [`fltktest/grid_buttons`](#fltktest-grid-buttons) | FLTK | [FLTK `test/grid_buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_buttons.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-grid-buttons) | 94 MB | 0.19 s |
+| [`fltktest/grid_login`](#fltktest-grid-login) | FLTK | [FLTK `test/grid_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_login.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-grid-login) | 97 MB | 0.19 s |
+| [`fltktest/hello`](#fltktest-hello) | FLTK | [FLTK `test/hello.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/hello.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-hello) | 92 MB | 0.18 s |
+| [`fltktest/help_dialog`](#fltktest-help-dialog) | FLTK | [FLTK `test/help_dialog.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/help_dialog.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-help-dialog) | 104 MB | 0.28 s |
 | [`fltktest/icon`](#fltktest-icon) | FLTK | [FLTK `test/icon.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/icon.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-icon) | 95 MB | 0.18 s |
 | [`fltktest/iconize`](#fltktest-iconize) | FLTK | [FLTK `test/iconize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/iconize.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-iconize) | 39 MB | 0.21 s |
-| [`fltktest/image`](#fltktest-image) | FLTK | [FLTK `test/image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/image.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-image) | 98 MB | 0.19 s |
+| [`fltktest/image`](#fltktest-image) | FLTK | [FLTK `test/image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/image.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-image) | 99 MB | 0.20 s |
 | [`fltktest/input_choice`](#fltktest-input-choice) | FLTK | [FLTK `test/input_choice.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input_choice.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-input-choice) | 95 MB | 0.19 s |
-| [`fltktest/message`](#fltktest-message) | FLTK | [FLTK `test/message.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/message.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) |  | 33 MB | 0.21 s |
+| [`fltktest/message`](#fltktest-message) | FLTK | [FLTK `test/message.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/message.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) |  | 38 MB | 0.22 s |
 | [`fltktest/minimum`](#fltktest-minimum) | FLTK | [FLTK `test/minimum.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/minimum.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-minimum) | 95 MB | 0.20 s |
-| [`fltktest/navigation`](#fltktest-navigation) | FLTK | [FLTK `test/navigation.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/navigation.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-navigation) | 102 MB | 0.21 s |
-| [`fltktest/output`](#fltktest-output) | FLTK | [FLTK `test/output.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/output.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-output) | 96 MB | 0.19 s |
-| [`fltktest/overlay`](#fltktest-overlay) | FLTK | [FLTK `test/overlay.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/overlay.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-overlay) | 101 MB | 0.18 s |
+| [`fltktest/navigation`](#fltktest-navigation) | FLTK | [FLTK `test/navigation.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/navigation.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-navigation) | 102 MB | 0.20 s |
+| [`fltktest/output`](#fltktest-output) | FLTK | [FLTK `test/output.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/output.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-output) | 97 MB | 0.19 s |
+| [`fltktest/overlay`](#fltktest-overlay) | FLTK | [FLTK `test/overlay.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/overlay.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-overlay) | 150 MB | 0.27 s |
 | [`fltktest/pixmap`](#fltktest-pixmap) | FLTK | [FLTK `test/pixmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pixmap.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-pixmap) | 98 MB | 0.20 s |
 | [`fltktest/resize_box`](#fltktest-resize-box) | FLTK | [FLTK `test/resizebox.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resizebox.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-box) | 92 MB | 0.17 s |
 | [`fltktest/resize_example1`](#fltktest-resize-example1) | FLTK | [FLTK `test/resize-example1.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example1.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example1) | 108 MB | 0.20 s |
-| [`fltktest/resize_example2`](#fltktest-resize-example2) | FLTK | [FLTK `test/resize-example2.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example2.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example2) | 108 MB | 0.20 s |
-| [`fltktest/resize_example3a`](#fltktest-resize-example3a) | FLTK | [FLTK `test/resize-example3a.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3a.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example3a) | 99 MB | 0.20 s |
-| [`fltktest/resize_example3b`](#fltktest-resize-example3b) | FLTK | [FLTK `test/resize-example3b.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3b.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example3b) | 99 MB | 0.20 s |
-| [`fltktest/resize_example3c`](#fltktest-resize-example3c) | FLTK | [FLTK `test/resize-example3c.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3c.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example3c) | 99 MB | 0.19 s |
+| [`fltktest/resize_example2`](#fltktest-resize-example2) | FLTK | [FLTK `test/resize-example2.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example2.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example2) | 108 MB | 0.21 s |
+| [`fltktest/resize_example3a`](#fltktest-resize-example3a) | FLTK | [FLTK `test/resize-example3a.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3a.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example3a) | 99 MB | 0.19 s |
+| [`fltktest/resize_example3b`](#fltktest-resize-example3b) | FLTK | [FLTK `test/resize-example3b.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3b.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example3b) | 99 MB | 0.18 s |
+| [`fltktest/resize_example3c`](#fltktest-resize-example3c) | FLTK | [FLTK `test/resize-example3c.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3c.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example3c) | 99 MB | 0.20 s |
 | [`fltktest/resize_example4a`](#fltktest-resize-example4a) | FLTK | [FLTK `test/resize-example4a.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example4a.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example4a) | 96 MB | 0.18 s |
-| [`fltktest/resize_example4b`](#fltktest-resize-example4b) | FLTK | [FLTK `test/resize-example4b.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example4b.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example4b) | 95 MB | 0.18 s |
+| [`fltktest/resize_example4b`](#fltktest-resize-example4b) | FLTK | [FLTK `test/resize-example4b.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example4b.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example4b) | 96 MB | 0.18 s |
 | [`fltktest/resize_example5a`](#fltktest-resize-example5a) | FLTK | [FLTK `test/resize-example5a.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example5a.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example5a) | 95 MB | 0.18 s |
-| [`fltktest/resize_example5b`](#fltktest-resize-example5b) | FLTK | [FLTK `test/resize-example5b.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example5b.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example5b) | 96 MB | 0.18 s |
+| [`fltktest/resize_example5b`](#fltktest-resize-example5b) | FLTK | [FLTK `test/resize-example5b.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example5b.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example5b) | 95 MB | 0.18 s |
 | [`fltktest/resize_example5c`](#fltktest-resize-example5c) | FLTK | [FLTK `test/resize-example5c.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example5c.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-resize-example5c) | 95 MB | 0.18 s |
 | [`fltktest/scroll`](#fltktest-scroll) | FLTK | [FLTK `test/scroll.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/scroll.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-scroll) | 96 MB | 0.23 s |
 | [`fltktest/symbols`](#fltktest-symbols) | FLTK | [FLTK `test/symbols.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/symbols.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-symbols) | 103 MB | 0.20 s |
 | [`fltktest/tile`](#fltktest-tile) | FLTK | [FLTK `test/tile.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tile.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-tile) | 98 MB | 0.19 s |
-| [`fltktest/two_win`](#fltktest-two-win) | FLTK | [FLTK `test/twowin.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/twowin.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-two-win) | 98 MB | 0.20 s |
+| [`fltktest/two_win`](#fltktest-two-win) | FLTK | [FLTK `test/twowin.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/twowin.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-two-win) | 94 MB | 0.21 s |
 | [`fltktest/window_focus`](#fltktest-window-focus) | FLTK | [FLTK `test/windowfocus.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/windowfocus.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-window-focus) | 97 MB | 0.22 s |
 | [`fltktest/wizard`](#fltktest-wizard) | FLTK | [FLTK `test/wizard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/wizard.cxx) | [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#fltktest-wizard) | 92 MB | 0.17 s |
-| [`go/choice`](#go-choice) | go-fltk | [go-fltk `examples/choice/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/choice/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-choice) | 38 MB | 0.16 s |
-| [`go/crud`](#go-crud) | go-fltk | [go-fltk `examples/7GUIs/crud/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/crud/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-crud) | 92 MB | 0.17 s |
-| [`go/grid`](#go-grid) | go-fltk | [go-fltk `examples/grid/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/grid/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-grid) | 38 MB | 0.17 s |
-| [`go/help_view`](#go-help-view) | go-fltk | [go-fltk `examples/helpview/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/helpview/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-help-view) | 91 MB | 0.17 s |
-| [`go/rgb_image_demo`](#go-rgb-image-demo) | go-fltk | [go-fltk `examples/rgb_image/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/rgb_image/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-rgb-image-demo) | 41 MB | 0.16 s |
+| [`go/choice`](#go-choice) | go-fltk | [go-fltk `examples/choice/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/choice/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-choice) | 38 MB | 0.15 s |
+| [`go/crud`](#go-crud) | go-fltk | [go-fltk `examples/7GUIs/crud/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/crud/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-crud) | 93 MB | 0.18 s |
+| [`go/grid`](#go-grid) | go-fltk | [go-fltk `examples/grid/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/grid/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-grid) | 38 MB | 0.15 s |
+| [`go/help_view`](#go-help-view) | go-fltk | [go-fltk `examples/helpview/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/helpview/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-help-view) | 91 MB | 0.15 s |
+| [`go/rgb_image_demo`](#go-rgb-image-demo) | go-fltk | [go-fltk `examples/rgb_image/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/rgb_image/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-rgb-image-demo) | 42 MB | 0.19 s |
 | [`go/styled_text`](#go-styled-text) | go-fltk | [go-fltk `examples/styled_text/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/styled_text/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-styled-text) | 47 MB | 0.16 s |
 | [`go/table`](#go-table) | go-fltk | [go-fltk `examples/table/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/table/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-table) | 92 MB | 0.17 s |
-| [`go/text_editor`](#go-text-editor) | go-fltk | [go-fltk `examples/texteditor/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/texteditor/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-text-editor) | 106 MB | 0.19 s |
-| [`go/timeout`](#go-timeout) | go-fltk | [go-fltk `examples/timeout/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/timeout/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-timeout) | 41 MB | 0.15 s |
-| [`go/toggle`](#go-toggle) | go-fltk | [go-fltk `examples/toggle/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/toggle/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-toggle) | 91 MB | 0.17 s |
-| [`learn/hello/hello_button`](#learn-hello-hello-button) | tutorial | A first program: a button that changes a text | [CC0-1.0](../LICENSE) | [🖼](#learn-hello-hello-button) | 95 MB | 0.18 s |
-| [`learn/recipes/arrow_keys`](#learn-recipes-arrow-keys) | recipe | I want to move something with the arrow keys | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-arrow-keys) | 93 MB | 0.16 s |
-| [`learn/recipes/background_task`](#learn-recipes-background-task) | recipe | I want a long task that doesn't freeze the window, with a progress bar and Cancel | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-background-task) | 89 MB | 0.52 s |
-| [`learn/recipes/bar_chart`](#learn-recipes-bar-chart) | recipe | I want a widget that draws a chart of my numbers | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-bar-chart) | 100 MB | 0.22 s |
-| [`learn/recipes/button_shortcuts`](#learn-recipes-button-shortcuts) | recipe | I want keyboard shortcuts on buttons (&Save, Ctrl-S) | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-button-shortcuts) | 92 MB | 0.18 s |
-| [`learn/recipes/calculator`](#learn-recipes-calculator) | recipe | I want a basic calculator | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-calculator) | 90 MB | 0.18 s |
-| [`learn/recipes/click_counter`](#learn-recipes-click-counter) | recipe | I want a button that does something when it's clicked | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-click-counter) | 88 MB | 0.17 s |
-| [`learn/recipes/contact_list`](#learn-recipes-contact-list) | recipe | I want a list with columns: a click shows the details, a double-click opens the line | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-contact-list) | 95 MB | 0.22 s |
-| [`learn/recipes/custom_dialog`](#learn-recipes-custom-dialog) | recipe | I want my own dialog window with OK and Cancel | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-custom-dialog) | 95 MB | 0.27 s |
+| [`go/text_editor`](#go-text-editor) | go-fltk | [go-fltk `examples/texteditor/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/texteditor/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-text-editor) | 115 MB | 0.35 s |
+| [`go/timeout`](#go-timeout) | go-fltk | [go-fltk `examples/timeout/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/timeout/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-timeout) | 41 MB | 0.17 s |
+| [`go/toggle`](#go-toggle) | go-fltk | [go-fltk `examples/toggle/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/toggle/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#go-toggle) | 92 MB | 0.19 s |
+| [`learn/hello/hello_button`](#learn-hello-hello-button) | tutorial | A first program: a button that changes a text | [CC0-1.0](../LICENSE) | [🖼](#learn-hello-hello-button) | 95 MB | 0.17 s |
+| [`learn/recipes/arrow_keys`](#learn-recipes-arrow-keys) | recipe | I want to move something with the arrow keys | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-arrow-keys) | 95 MB | 0.18 s |
+| [`learn/recipes/background_task`](#learn-recipes-background-task) | recipe | I want a long task that doesn't freeze the window, with a progress bar and Cancel | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-background-task) | 89 MB | 0.54 s |
+| [`learn/recipes/bar_chart`](#learn-recipes-bar-chart) | recipe | I want a widget that draws a chart of my numbers | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-bar-chart) | 100 MB | 0.21 s |
+| [`learn/recipes/button_shortcuts`](#learn-recipes-button-shortcuts) | recipe | I want keyboard shortcuts on buttons (&Save, Ctrl-S) | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-button-shortcuts) | 93 MB | 0.17 s |
+| [`learn/recipes/calculator`](#learn-recipes-calculator) | recipe | I want a basic calculator | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-calculator) | 94 MB | 0.19 s |
+| [`learn/recipes/click_counter`](#learn-recipes-click-counter) | recipe | I want a button that does something when it's clicked | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-click-counter) | 91 MB | 0.17 s |
+| [`learn/recipes/contact_list`](#learn-recipes-contact-list) | recipe | I want a list with columns: a click shows the details, a double-click opens the line | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-contact-list) | 95 MB | 0.20 s |
+| [`learn/recipes/custom_dialog`](#learn-recipes-custom-dialog) | recipe | I want my own dialog window with OK and Cancel | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-custom-dialog) | 95 MB | 0.24 s |
 | [`learn/recipes/default_cancel_buttons`](#learn-recipes-default-cancel-buttons) | recipe | I want Enter to press OK and Esc to press Cancel | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-default-cancel-buttons) | 92 MB | 0.18 s |
-| [`learn/recipes/every_key_or_enter`](#learn-recipes-every-key-or-enter) | recipe | I want to react on every keystroke, or only on Enter | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-every-key-or-enter) | 94 MB | 0.20 s |
-| [`learn/recipes/feet_to_metres`](#learn-recipes-feet-to-metres) | recipe | I want a unit converter (feet to metres) | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-feet-to-metres) | 36 MB | 0.17 s |
-| [`learn/recipes/folder_tree`](#learn-recipes-folder-tree) | recipe | I want a tree of folders, and to know which item was picked | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-folder-tree) | 95 MB | 0.19 s |
-| [`learn/recipes/maximized_window`](#learn-recipes-maximized-window) | recipe | I want a window that opens maximized | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-maximized-window) | 172 MB | 0.24 s |
-| [`learn/recipes/menu_bar_options`](#learn-recipes-menu-bar-options) | recipe | I want a menu bar with shortcuts, a check item and radio items | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-menu-bar-options) | 94 MB | 0.17 s |
-| [`learn/recipes/number_fields`](#learn-recipes-number-fields) | recipe | I want fields that only take numbers | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-number-fields) | 94 MB | 0.20 s |
-| [`learn/recipes/pizza_order`](#learn-recipes-pizza-order) | recipe | I want check boxes and radio buttons | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-pizza-order) | 93 MB | 0.18 s |
-| [`learn/recipes/placeholder_text`](#learn-recipes-placeholder-text) | recipe | I want grey hint text in an empty field | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-placeholder-text) | 92 MB | 0.20 s |
-| [`learn/recipes/planet_table`](#learn-recipes-planet-table) | recipe | I want a table with column headers that sorts when a header is clicked | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-planet-table) | 112 MB | 0.25 s |
-| [`learn/recipes/right_click_menu`](#learn-recipes-right-click-menu) | recipe | I want a menu that opens when I right-click a widget | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-right-click-menu) | 94 MB | 0.18 s |
-| [`learn/recipes/scrolling_area`](#learn-recipes-scrolling-area) | recipe | I want an area that scrolls when its content is bigger than the window | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-scrolling-area) | 94 MB | 0.19 s |
-| [`learn/recipes/settings_form`](#learn-recipes-settings-form) | recipe | I want a form with Save, Reset, Defaults and Back buttons | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-settings-form) | 91 MB | 0.18 s |
-| [`learn/recipes/sketch_pad`](#learn-recipes-sketch-pad) | recipe | I want to draw with the mouse | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-sketch-pad) | 95 MB | 0.19 s |
-| [`learn/recipes/split_panes`](#learn-recipes-split-panes) | recipe | I want two panes with a border I can drag between them | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-split-panes) | 96 MB | 0.19 s |
-| [`learn/recipes/stopwatch`](#learn-recipes-stopwatch) | recipe | I want a stopwatch: something that updates on a timer | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-stopwatch) | 36 MB | 0.19 s |
-| [`learn/recipes/theme_switcher`](#learn-recipes-theme-switcher) | recipe | I want a more modern look, or a dark theme | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-theme-switcher) | 94 MB | 0.19 s |
+| [`learn/recipes/every_key_or_enter`](#learn-recipes-every-key-or-enter) | recipe | I want to react on every keystroke, or only on Enter | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-every-key-or-enter) | 94 MB | 0.18 s |
+| [`learn/recipes/feet_to_metres`](#learn-recipes-feet-to-metres) | recipe | I want a unit converter (feet to metres) | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-feet-to-metres) | 36 MB | 0.15 s |
+| [`learn/recipes/folder_tree`](#learn-recipes-folder-tree) | recipe | I want a tree of folders, and to know which item was picked | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-folder-tree) | 95 MB | 0.20 s |
+| [`learn/recipes/maximized_window`](#learn-recipes-maximized-window) | recipe | I want a window that opens maximized | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-maximized-window) | 183 MB | 0.27 s |
+| [`learn/recipes/menu_bar_options`](#learn-recipes-menu-bar-options) | recipe | I want a menu bar with shortcuts, a check item and radio items | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-menu-bar-options) | 94 MB | 0.16 s |
+| [`learn/recipes/number_fields`](#learn-recipes-number-fields) | recipe | I want fields that only take numbers | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-number-fields) | 94 MB | 0.18 s |
+| [`learn/recipes/pizza_order`](#learn-recipes-pizza-order) | recipe | I want check boxes and radio buttons | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-pizza-order) | 94 MB | 0.18 s |
+| [`learn/recipes/placeholder_text`](#learn-recipes-placeholder-text) | recipe | I want grey hint text in an empty field | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-placeholder-text) | 92 MB | 0.18 s |
+| [`learn/recipes/planet_table`](#learn-recipes-planet-table) | recipe | I want a table with column headers that sorts when a header is clicked | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-planet-table) | 112 MB | 0.27 s |
+| [`learn/recipes/right_click_menu`](#learn-recipes-right-click-menu) | recipe | I want a menu that opens when I right-click a widget | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-right-click-menu) | 94 MB | 0.17 s |
+| [`learn/recipes/scrolling_area`](#learn-recipes-scrolling-area) | recipe | I want an area that scrolls when its content is bigger than the window | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-scrolling-area) | 94 MB | 0.18 s |
+| [`learn/recipes/settings_form`](#learn-recipes-settings-form) | recipe | I want a form with Save, Reset, Defaults and Back buttons | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-settings-form) | 95 MB | 0.19 s |
+| [`learn/recipes/sketch_pad`](#learn-recipes-sketch-pad) | recipe | I want to draw with the mouse | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-sketch-pad) | 95 MB | 0.18 s |
+| [`learn/recipes/split_panes`](#learn-recipes-split-panes) | recipe | I want two panes with a border I can drag between them | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-split-panes) | 96 MB | 0.18 s |
+| [`learn/recipes/stopwatch`](#learn-recipes-stopwatch) | recipe | I want a stopwatch: something that updates on a timer | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-stopwatch) | 36 MB | 0.18 s |
+| [`learn/recipes/theme_switcher`](#learn-recipes-theme-switcher) | recipe | I want a more modern look, or a dark theme | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-theme-switcher) | 94 MB | 0.18 s |
 | [`learn/recipes/toolbar_and_status_bar`](#learn-recipes-toolbar-and-status-bar) | recipe | I want a toolbar and a status bar around the main area | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-toolbar-and-status-bar) | 96 MB | 0.19 s |
-| [`learn/recipes/validated_form`](#learn-recipes-validated-form) | recipe | I want a button that is enabled only while the form is valid | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-validated-form) | 93 MB | 0.20 s |
-| [`learn/recipes/wizard_pages`](#learn-recipes-wizard-pages) | recipe | I want pages with Back and Next buttons | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-wizard-pages) | 95 MB | 0.19 s |
-| [`learn/tictactoe/step1`](#learn-tictactoe-step1) | tutorial | Tic-tac-toe, step 1: a window with one button | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step1) | 39 MB | 0.16 s |
+| [`learn/recipes/validated_form`](#learn-recipes-validated-form) | recipe | I want a button that is enabled only while the form is valid | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-validated-form) | 93 MB | 0.18 s |
+| [`learn/recipes/wizard_pages`](#learn-recipes-wizard-pages) | recipe | I want pages with Back and Next buttons | [CC0-1.0](../LICENSE) | [🖼](#learn-recipes-wizard-pages) | 95 MB | 0.18 s |
+| [`learn/tictactoe/step1`](#learn-tictactoe-step1) | tutorial | Tic-tac-toe, step 1: a window with one button | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step1) | 40 MB | 0.17 s |
 | [`learn/tictactoe/step2`](#learn-tictactoe-step2) | tutorial | Tic-tac-toe, step 2: nine squares that react to clicks | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step2) | 94 MB | 0.18 s |
-| [`learn/tictactoe/step3`](#learn-tictactoe-step3) | tutorial | Tic-tac-toe, step 3: the board as data, taking turns | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step3) | 94 MB | 0.18 s |
+| [`learn/tictactoe/step3`](#learn-tictactoe-step3) | tutorial | Tic-tac-toe, step 3: the board as data, taking turns | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step3) | 94 MB | 0.19 s |
 | [`learn/tictactoe/step4`](#learn-tictactoe-step4) | tutorial | Tic-tac-toe, step 4: winning, drawing and a status line | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step4) | 94 MB | 0.18 s |
 | [`learn/tictactoe/step5`](#learn-tictactoe-step5) | tutorial | Tic-tac-toe, step 5: a new-game button, a question, keyboard keys | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step5) | 94 MB | 0.18 s |
-| [`learn/tictactoe/step6`](#learn-tictactoe-step6) | tutorial | Tic-tac-toe, step 6: history and going back in time | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step6) | 96 MB | 0.18 s |
-| [`learn/tictactoe/step7`](#learn-tictactoe-step7) | tutorial | Tic-tac-toe, step 7: highlights, a scheme and a computer opponent | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step7) | 97 MB | 0.24 s |
-| [`moonfltk/menubar_add`](#moonfltk-menubar-add) | MoonFLTK | [MoonFLTK `examples/fltk/menubar-add.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/menubar-add.lua) ← [FLTK `examples/menubar-add.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/menubar-add.cxx) | [MIT](../examples/ports/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#moonfltk-menubar-add) | 39 MB | 0.15 s |
-| [`moonfltk/textdisplay_with_colors`](#moonfltk-textdisplay-with-colors) | MoonFLTK | [MoonFLTK `examples/fltk/textdisplay-with-colors.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/textdisplay-with-colors.lua) ← [FLTK `examples/textdisplay-with-colors.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/textdisplay-with-colors.cxx) | [MIT](../examples/ports/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#moonfltk-textdisplay-with-colors) | 53 MB | 0.17 s |
+| [`learn/tictactoe/step6`](#learn-tictactoe-step6) | tutorial | Tic-tac-toe, step 6: history and going back in time | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step6) | 96 MB | 0.17 s |
+| [`learn/tictactoe/step7`](#learn-tictactoe-step7) | tutorial | Tic-tac-toe, step 7: highlights, a scheme and a computer opponent | [CC0-1.0](../LICENSE) | [🖼](#learn-tictactoe-step7) | 96 MB | 0.24 s |
+| [`moonfltk/menubar_add`](#moonfltk-menubar-add) | MoonFLTK | [MoonFLTK `examples/fltk/menubar-add.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/menubar-add.lua) ← [FLTK `examples/menubar-add.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/menubar-add.cxx) | [MIT](../examples/ports/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#moonfltk-menubar-add) | 39 MB | 0.16 s |
+| [`moonfltk/textdisplay_with_colors`](#moonfltk-textdisplay-with-colors) | MoonFLTK | [MoonFLTK `examples/fltk/textdisplay-with-colors.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/textdisplay-with-colors.lua) ← [FLTK `examples/textdisplay-with-colors.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/textdisplay-with-colors.cxx) | [MIT](../examples/ports/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#moonfltk-textdisplay-with-colors) | 54 MB | 0.17 s |
 | [`moonfltk/tiled_image_demo`](#moonfltk-tiled-image-demo) | MoonFLTK | [MoonFLTK `examples/fltk/tiled_image.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/tiled_image.lua) ← [FLTK `test/tiled_image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tiled_image.cxx) | [MIT](../examples/ports/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) |  | 39 MB | 0.13 s |
-| [`moonfltk/unittest_symbol`](#moonfltk-unittest-symbol) | MoonFLTK | [MoonFLTK `examples/fltk/unittest_symbol.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/unittest_symbol.lua) ← [FLTK `test/unittest_symbol.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/unittest_symbol.cxx) | [MIT](../examples/ports/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#moonfltk-unittest-symbol) | 49 MB | 0.19 s |
-| [`regress/anim_gif_canvas`](#regress-anim-gif-canvas) | regression test | animated GIF canvas lifecycle | [CC0-1.0](../LICENSE) | [🖼](#regress-anim-gif-canvas) | 92 MB | 0.17 s |
-| [`regress/api_additions`](#regress-api-additions) | regression test | Valuator.step_=, MenuButton.popupType, Tile size range defaults | [CC0-1.0](../LICENSE) |  | | |
-| [`regress/awake_burst`](#regress-awake-burst) | regression test | more than 1023 awakes from a worker burst | [CC0-1.0](../LICENSE) | [🖼](#regress-awake-burst) | 36 MB | 0.17 s |
-| [`regress/browser_data`](#regress-browser-data) | regression test | browser data registry freed on remove/clear/load | [CC0-1.0](../LICENSE) | [🖼](#regress-browser-data) | 94 MB | 0.17 s |
-| [`regress/browser_line_range`](#regress-browser-line-range) | regression test | browser line 0 / out of range | [CC0-1.0](../LICENSE) | [🖼](#regress-browser-line-range) | 94 MB | 0.18 s |
-| [`regress/channel_many_threads`](#regress-channel-many-threads) | regression test | channel messages from many threads (thread_msg keeps one value; awake ring 1023) | [CC0-1.0](../LICENSE) | [🖼](#regress-channel-many-threads) | 36 MB | 0.29 s |
-| [`regress/close_attached_buffer`](#regress-close-attached-buffer) | regression test | closing a text buffer still used by a display | [CC0-1.0](../LICENSE) | [🖼](#regress-close-attached-buffer) | 92 MB | 0.16 s |
+| [`moonfltk/unittest_symbol`](#moonfltk-unittest-symbol) | MoonFLTK | [MoonFLTK `examples/fltk/unittest_symbol.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/unittest_symbol.lua) ← [FLTK `test/unittest_symbol.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/unittest_symbol.cxx) | [MIT](../examples/ports/licenses/moonfltk-MIT.txt), [LGPL-2.0 with FLTK exceptions](../examples/ports/licenses/FLTK-COPYING.txt) | [🖼](#moonfltk-unittest-symbol) | 104 MB | 0.21 s |
+| [`regress/anim_gif_canvas`](#regress-anim-gif-canvas) | regression test | animated GIF canvas lifecycle | [CC0-1.0](../LICENSE) | [🖼](#regress-anim-gif-canvas) | 92 MB | 0.18 s |
+| [`regress/api_additions`](#regress-api-additions) | regression test | Valuator.step_=, MenuButton.popupType, Tile size range defaults | [CC0-1.0](../LICENSE) | [🖼](#regress-api-additions) | 92 MB | 0.17 s |
+| [`regress/awake_burst`](#regress-awake-burst) | regression test | more than 1023 awakes from a worker burst | [CC0-1.0](../LICENSE) | [🖼](#regress-awake-burst) | 36 MB | 0.16 s |
+| [`regress/browser_data`](#regress-browser-data) | regression test | browser data registry freed on remove/clear/load | [CC0-1.0](../LICENSE) | [🖼](#regress-browser-data) | 94 MB | 0.18 s |
+| [`regress/browser_line_range`](#regress-browser-line-range) | regression test | browser line 0 / out of range | [CC0-1.0](../LICENSE) | [🖼](#regress-browser-line-range) | 94 MB | 0.17 s |
+| [`regress/channel_many_threads`](#regress-channel-many-threads) | regression test | channel messages from many threads (thread_msg keeps one value; awake ring 1023) | [CC0-1.0](../LICENSE) | [🖼](#regress-channel-many-threads) | 35 MB | 0.30 s |
+| [`regress/close_attached_buffer`](#regress-close-attached-buffer) | regression test | closing a text buffer still used by a display | [CC0-1.0](../LICENSE) | [🖼](#regress-close-attached-buffer) | 92 MB | 0.17 s |
 | [`regress/delete_then_nested_loop`](#regress-delete-then-nested-loop) | regression test | delete() then App.check() in the same callback: the handles throw, nothing crashes | [CC0-1.0](../LICENSE) | [🖼](#regress-delete-then-nested-loop) | 92 MB | 0.17 s |
 | [`regress/dialog_choice_empty`](#regress-dialog-choice-empty) | regression test | Fl_choice with an empty third button | [CC0-1.0](../LICENSE) | [🖼](#regress-dialog-choice-empty) | 37 MB | 0.27 s |
-| [`regress/draw_hook_throws`](#regress-draw-hook-throws) | regression test | a draw hook that throws is reported, no crash | [CC0-1.0](../LICENSE) | [🖼](#regress-draw-hook-throws) | 92 MB | 0.17 s |
-| [`regress/empty_menu_popup`](#regress-empty-menu-popup) | regression test | popup on an empty menu | [CC0-1.0](../LICENSE) | [🖼](#regress-empty-menu-popup) | 38 MB | 0.16 s |
-| [`regress/gc_during_nested_loop`](#regress-gc-during-nested-loop) | regression test | garbage collections proceed while a non-UTF-8 file load shows FLTK's alert | [CC0-1.0](../LICENSE) | [🖼](#regress-gc-during-nested-loop) | 36 MB | 0.82 s |
-| [`regress/handle_address_reuse`](#regress-handle-address-reuse) | regression test | a deleted widget's handle never equals a new widget created at the same address | [CC0-1.0](../LICENSE) | [🖼](#regress-handle-address-reuse) | 34 MB | 0.15 s |
+| [`regress/draw_hook_throws`](#regress-draw-hook-throws) | regression test | a draw hook that throws is reported, no crash | [CC0-1.0](../LICENSE) | [🖼](#regress-draw-hook-throws) | 92 MB | 0.16 s |
+| [`regress/empty_menu_popup`](#regress-empty-menu-popup) | regression test | popup on an empty menu | [CC0-1.0](../LICENSE) | [🖼](#regress-empty-menu-popup) | 38 MB | 0.17 s |
+| [`regress/gc_during_nested_loop`](#regress-gc-during-nested-loop) | regression test | garbage collections proceed while a non-UTF-8 file load shows FLTK's alert | [CC0-1.0](../LICENSE) | [🖼](#regress-gc-during-nested-loop) | 91 MB | 0.83 s |
+| [`regress/handle_address_reuse`](#regress-handle-address-reuse) | regression test | a deleted widget's handle never equals a new widget created at the same address | [CC0-1.0](../LICENSE) | [🖼](#regress-handle-address-reuse) | 34 MB | 0.17 s |
 | [`regress/image_loaders`](#regress-image-loaders) | regression test | typed image loaders (XBM, ICO, GIF, XPM, PNM, JPEG/PNG data, tiled) | [CC0-1.0](../LICENSE) | [🖼](#regress-image-loaders) | 92 MB | 0.18 s |
-| [`regress/image_replace_loop`](#regress-image-replace-loop) | regression test | image replaced every frame keeps memory flat | [CC0-1.0](../LICENSE) | [🖼](#regress-image-replace-loop) | 107 MB | 1.41 s |
-| [`regress/label_special_chars`](#regress-label-special-chars) | regression test | @ and & in labels; Labels.escape | [CC0-1.0](../LICENSE) | [🖼](#regress-label-special-chars) | 37 MB | 0.16 s |
+| [`regress/image_replace_loop`](#regress-image-replace-loop) | regression test | image replaced every frame keeps memory flat | [CC0-1.0](../LICENSE) | [🖼](#regress-image-replace-loop) | 107 MB | 1.45 s |
+| [`regress/label_special_chars`](#regress-label-special-chars) | regression test | @ and & in labels; Labels.escape | [CC0-1.0](../LICENSE) | [🖼](#regress-label-special-chars) | 37 MB | 0.15 s |
 | [`regress/line_style_dashes`](#regress-line-style-dashes) | regression test | setLineStyle rejects an odd number of dash values | [CC0-1.0](../LICENSE) | [🖼](#regress-line-style-dashes) | 37 MB | 0.15 s |
-| [`regress/many_timeouts`](#regress-many-timeouts) | regression test | 2000+ timers through one trampoline | [CC0-1.0](../LICENSE) | [🖼](#regress-many-timeouts) | 36 MB | 0.18 s |
-| [`regress/measure_before_font`](#regress-measure-before-font) | regression test | Draw.width / measure / textExtents before any font is set don't crash | [CC0-1.0](../LICENSE) | [🖼](#regress-measure-before-font) | 33 MB | 0.15 s |
+| [`regress/many_timeouts`](#regress-many-timeouts) | regression test | 2000+ timers through one trampoline | [CC0-1.0](../LICENSE) | [🖼](#regress-many-timeouts) | 36 MB | 0.19 s |
+| [`regress/measure_before_font`](#regress-measure-before-font) | regression test | Draw.width / measure / textExtents before any font is set don't crash | [CC0-1.0](../LICENSE) | [🖼](#regress-measure-before-font) | 33 MB | 0.16 s |
 | [`regress/menu_callbacks_freed`](#regress-menu-callbacks-freed) | regression test | menu item callbacks freed on clear/remove/re-add/delete | [CC0-1.0](../LICENSE) | [🖼](#regress-menu-callbacks-freed) | 38 MB | 0.15 s |
-| [`regress/message_percent`](#regress-message-percent) | regression test | dialog text containing % | [CC0-1.0](../LICENSE) | [🖼](#regress-message-percent) | 38 MB | 0.29 s |
-| [`regress/nested_loop_ended_by_task`](#regress-nested-loop-ended-by-task) | regression test | a nested loop ended by an App.execute task returns without another event | [CC0-1.0](../LICENSE) |  | 32 MB | 0.15 s |
+| [`regress/message_percent`](#regress-message-percent) | regression test | dialog text containing % | [CC0-1.0](../LICENSE) | [🖼](#regress-message-percent) | 39 MB | 0.28 s |
+| [`regress/nested_loop_ended_by_task`](#regress-nested-loop-ended-by-task) | regression test | a nested loop ended by an App.execute task returns without another event | [CC0-1.0](../LICENSE) |  | 32 MB | 0.14 s |
 | [`regress/nul_in_strings`](#regress-nul-in-strings) | regression test | a label with an embedded NUL is cut at the NUL | [CC0-1.0](../LICENSE) | [🖼](#regress-nul-in-strings) | 92 MB | 0.17 s |
-| [`regress/offscreen_readback`](#regress-offscreen-readback) | regression test | offscreen and image-surface readback | [CC0-1.0](../LICENSE) | [🖼](#regress-offscreen-readback) | 92 MB | 0.17 s |
-| [`regress/program_should_quit`](#regress-program-should-quit) | regression test | runUntilQuit returns when FLTK's program_should_quit flag is set (macOS Quit) | [CC0-1.0](../LICENSE) |  | 31 MB | 0.13 s |
+| [`regress/offscreen_readback`](#regress-offscreen-readback) | regression test | offscreen and image-surface readback | [CC0-1.0](../LICENSE) | [🖼](#regress-offscreen-readback) | 91 MB | 0.15 s |
+| [`regress/program_should_quit`](#regress-program-should-quit) | regression test | runUntilQuit returns when FLTK's program_should_quit flag is set (macOS Quit) | [CC0-1.0](../LICENSE) |  | 32 MB | 0.15 s |
 | [`regress/quit_from_thread`](#regress-quit-from-thread) | regression test | quit from another thread | [CC0-1.0](../LICENSE) |  | 32 MB | 0.13 s |
-| [`regress/rebuild_submenu`](#regress-rebuild-submenu) | regression test | rebuilding a submenu (clear_submenu + add) | [CC0-1.0](../LICENSE) | [🖼](#regress-rebuild-submenu) | 38 MB | 0.16 s |
+| [`regress/rebuild_submenu`](#regress-rebuild-submenu) | regression test | rebuilding a submenu (clear_submenu + add) | [CC0-1.0](../LICENSE) | [🖼](#regress-rebuild-submenu) | 37 MB | 0.16 s |
 | [`regress/remove_backwards`](#regress-remove-backwards) | regression test | removing children backwards by index | [CC0-1.0](../LICENSE) | [🖼](#regress-remove-backwards) | 97 MB | 0.18 s |
 | [`regress/research_findings`](#regress-research-findings) | regression test | Group.clear() in a child's callback is deferred; Tabs.value of the selected tab doesn't throw | [CC0-1.0](../LICENSE) | [🖼](#regress-research-findings) | 92 MB | 0.17 s |
-| [`regress/research_fixes`](#regress-research-fixes) | regression test | show() inside within, delete parent then child, self-copy, shared icons, menu own-callback guard | [CC0-1.0](../LICENSE) | [🖼](#regress-research-fixes) | 40 MB | 0.46 s |
+| [`regress/research_fixes`](#regress-research-fixes) | regression test | show() inside within, delete parent then child, self-copy, shared icons, menu own-callback guard | [CC0-1.0](../LICENSE) | [🖼](#regress-research-fixes) | 40 MB | 0.45 s |
 | [`regress/resize_event28`](#regress-resize-event28) | regression test | event 28 on window resize | [CC0-1.0](../LICENSE) | [🖼](#regress-resize-event28) | 92 MB | 0.17 s |
-| [`regress/review_fixes`](#regress-review-fixes) | regression test | browser and menu own-callback guards, App.setFont, Font.count, MultiBrowser.selectedItems | [CC0-1.0](../LICENSE) | [🖼](#regress-review-fixes) | 93 MB | 0.18 s |
+| [`regress/review_fixes`](#regress-review-fixes) | regression test | browser and menu own-callback guards, App.setFont, Font.count, MultiBrowser.selectedItems | [CC0-1.0](../LICENSE) | [🖼](#regress-review-fixes) | 93 MB | 0.19 s |
 | [`regress/rgb_data_lifetime`](#regress-rgb-data-lifetime) | regression test | RGB data lifetime | [CC0-1.0](../LICENSE) | [🖼](#regress-rgb-data-lifetime) | 34 MB | 0.15 s |
 | [`regress/scroll_clear`](#regress-scroll-clear) | regression test | Fl_Scroll clear keeps its scrollbars | [CC0-1.0](../LICENSE) | [🖼](#regress-scroll-clear) | 94 MB | 0.18 s |
 | [`regress/set_image_copies`](#regress-set-image-copies) | regression test | set_image copies the image | [CC0-1.0](../LICENSE) | [🖼](#regress-set-image-copies) | 94 MB | 0.21 s |
 | [`regress/shortcut_command`](#regress-shortcut-command) | regression test | Shortcut.Command / Shortcut.Control equal FLTK's FL_COMMAND / FL_CONTROL | [CC0-1.0](../LICENSE) | [🖼](#regress-shortcut-command) | 33 MB | 0.15 s |
 | [`regress/table_draw_cell_throws`](#regress-table-draw-cell-throws) | regression test | drawCell/drawItemContent hooks throwing | [CC0-1.0](../LICENSE) | [🖼](#regress-table-draw-cell-throws) | 95 MB | 0.18 s |
-| [`regress/text_buffer_text_freed`](#regress-text-buffer-text-freed) | regression test | text buffer text() copied and freed | [CC0-1.0](../LICENSE) | [🖼](#regress-text-buffer-text-freed) | 203 MB | 2.85 s |
+| [`regress/text_buffer_text_freed`](#regress-text-buffer-text-freed) | regression test | text buffer text() copied and freed | [CC0-1.0](../LICENSE) | [🖼](#regress-text-buffer-text-freed) | 178 MB | 2.80 s |
 | [`regress/tree_item_after_remove`](#regress-tree-item-after-remove) | regression test | tree item handle after the item was removed | [CC0-1.0](../LICENSE) | [🖼](#regress-tree-item-after-remove) | 94 MB | 0.19 s |
 | [`regress/undo_fresh_editor`](#regress-undo-fresh-editor) | regression test | undo on a fresh editor | [CC0-1.0](../LICENSE) | [🖼](#regress-undo-fresh-editor) | 92 MB | 0.17 s |
-| [`regress/widget_lifecycle`](#regress-widget-lifecycle) | regression test | widget lifetime: deletion, canonical handles, foreign widgets | [CC0-1.0](../LICENSE) | [🖼](#regress-widget-lifecycle) | 92 MB | 0.16 s |
-| [`regress/window_callback_close`](#regress-window-callback-close) | regression test | a window callback replaces the default hide on close | [CC0-1.0](../LICENSE) | [🖼](#regress-window-callback-close) | 39 MB | 0.19 s |
-| [`regress/window_in_current_group`](#regress-window-in-current-group) | regression test | a window created before end() is embedded; Window(w, h, title) is always top-level | [CC0-1.0](../LICENSE) | [🖼](#regress-window-in-current-group) | 92 MB | 0.17 s |
-| [`regress/window_show_delete_in_task`](#regress-window-show-delete-in-task) | regression test | windows shown and deleted from App.execute tasks don't leak native memory | [CC0-1.0](../LICENSE) |  | 34 MB | 1.67 s |
-| [`rs/animations`](#rs-animations) | fltk-rs | [fltk-rs `fltk/examples/animations.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/animations.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-animations) | 109 MB | 0.50 s |
-| [`rs/calculator`](#rs-calculator) | fltk-rs | [fltk-rs `fltk/examples/calculator.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-calculator) | 108 MB | 0.20 s |
-| [`rs/calculator2`](#rs-calculator2) | fltk-rs | [fltk-rs `fltk/examples/calculator2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-calculator2) | 108 MB | 0.19 s |
-| [`rs/charts`](#rs-charts) | fltk-rs | [fltk-rs `fltk/examples/charts.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/charts.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-charts) | 113 MB | 0.19 s |
+| [`regress/widget_lifecycle`](#regress-widget-lifecycle) | regression test | widget lifetime: deletion, canonical handles, foreign widgets | [CC0-1.0](../LICENSE) | [🖼](#regress-widget-lifecycle) | 92 MB | 0.17 s |
+| [`regress/window_callback_close`](#regress-window-callback-close) | regression test | a window callback replaces the default hide on close | [CC0-1.0](../LICENSE) | [🖼](#regress-window-callback-close) | 38 MB | 0.19 s |
+| [`regress/window_in_current_group`](#regress-window-in-current-group) | regression test | a window created before end() is embedded; Window(w, h, title) is always top-level | [CC0-1.0](../LICENSE) | [🖼](#regress-window-in-current-group) | 92 MB | 0.16 s |
+| [`regress/window_show_delete_in_task`](#regress-window-show-delete-in-task) | regression test | windows shown and deleted from App.execute tasks don't leak native memory | [CC0-1.0](../LICENSE) |  | 34 MB | 1.63 s |
+| [`rs/animations`](#rs-animations) | fltk-rs | [fltk-rs `fltk/examples/animations.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/animations.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-animations) | 109 MB | 0.55 s |
+| [`rs/calculator`](#rs-calculator) | fltk-rs | [fltk-rs `fltk/examples/calculator.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-calculator) | 108 MB | 0.23 s |
+| [`rs/calculator2`](#rs-calculator2) | fltk-rs | [fltk-rs `fltk/examples/calculator2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-calculator2) | 110 MB | 0.22 s |
+| [`rs/charts`](#rs-charts) | fltk-rs | [fltk-rs `fltk/examples/charts.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/charts.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-charts) | 113 MB | 0.20 s |
 | [`rs/closable_tab`](#rs-closable-tab) | fltk-rs | [fltk-rs `fltk/examples/closable_tab.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/closable_tab.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-closable-tab) | 113 MB | 0.18 s |
-| [`rs/closable_tabs2`](#rs-closable-tabs2) | fltk-rs | [fltk-rs `fltk/examples/closable_tabs2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/closable_tabs2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-closable-tabs2) | 123 MB | 0.19 s |
+| [`rs/closable_tabs2`](#rs-closable-tabs2) | fltk-rs | [fltk-rs `fltk/examples/closable_tabs2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/closable_tabs2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-closable-tabs2) | 119 MB | 0.20 s |
 | [`rs/composite_widgets`](#rs-composite-widgets) | fltk-rs | [fltk-rs `fltk/examples/composite_widgets.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/composite_widgets.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-composite-widgets) | 98 MB | 0.18 s |
 | [`rs/counter`](#rs-counter) | fltk-rs | [fltk-rs `fltk/examples/counter.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-counter) | 36 MB | 0.16 s |
-| [`rs/counter2`](#rs-counter2) | fltk-rs | [fltk-rs `fltk/examples/counter2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-counter2) | 36 MB | 0.16 s |
-| [`rs/counter3`](#rs-counter3) | fltk-rs | [fltk-rs `fltk/examples/counter3.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter3.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-counter3) | 99 MB | 0.18 s |
+| [`rs/counter2`](#rs-counter2) | fltk-rs | [fltk-rs `fltk/examples/counter2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-counter2) | 36 MB | 0.17 s |
+| [`rs/counter3`](#rs-counter3) | fltk-rs | [fltk-rs `fltk/examples/counter3.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter3.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-counter3) | 101 MB | 0.20 s |
 | [`rs/counter4`](#rs-counter4) | fltk-rs | [fltk-rs `fltk/examples/counter4.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter4.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-counter4) | 36 MB | 0.15 s |
 | [`rs/custom_choice`](#rs-custom-choice) | fltk-rs | [fltk-rs `fltk/examples/custom_choice.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/custom_choice.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-custom-choice) | 95 MB | 0.22 s |
-| [`rs/custom_dial`](#rs-custom-dial) | fltk-rs | [fltk-rs `fltk/examples/custom_dial.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/custom_dial.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-custom-dial) | 95 MB | 0.18 s |
-| [`rs/custom_popup`](#rs-custom-popup) | fltk-rs | [fltk-rs `fltk/examples/custom_popup.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/custom_popup.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-custom-popup) | 41 MB | 0.19 s |
-| [`rs/defaults`](#rs-defaults) | fltk-rs | [fltk-rs `fltk/examples/defaults.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/defaults.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-defaults) | 41 MB | 0.16 s |
-| [`rs/editor`](#rs-editor) | fltk-rs | [fltk-rs `fltk/examples/editor.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/editor.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-editor) | 114 MB | 0.19 s |
-| [`rs/editor2`](#rs-editor2) | fltk-rs | [fltk-rs `fltk/examples/editor2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/editor2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-editor2) | 114 MB | 0.20 s |
-| [`rs/fb`](#rs-fb) | fltk-rs | [fltk-rs `fltk/examples/fb.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/fb.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-fb) | 115 MB | 0.95 s |
-| [`rs/flex`](#rs-flex) | fltk-rs | [fltk-rs `fltk/examples/flex.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/flex.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-flex) | 53 MB | 0.17 s |
+| [`rs/custom_dial`](#rs-custom-dial) | fltk-rs | [fltk-rs `fltk/examples/custom_dial.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/custom_dial.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-custom-dial) | 99 MB | 0.19 s |
+| [`rs/custom_popup`](#rs-custom-popup) | fltk-rs | [fltk-rs `fltk/examples/custom_popup.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/custom_popup.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-custom-popup) | 41 MB | 0.20 s |
+| [`rs/defaults`](#rs-defaults) | fltk-rs | [fltk-rs `fltk/examples/defaults.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/defaults.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-defaults) | 41 MB | 0.17 s |
+| [`rs/editor`](#rs-editor) | fltk-rs | [fltk-rs `fltk/examples/editor.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/editor.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-editor) | 116 MB | 0.30 s |
+| [`rs/editor2`](#rs-editor2) | fltk-rs | [fltk-rs `fltk/examples/editor2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/editor2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-editor2) | 115 MB | 0.21 s |
+| [`rs/fb`](#rs-fb) | fltk-rs | [fltk-rs `fltk/examples/fb.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/fb.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-fb) | 136 MB | 1.00 s |
+| [`rs/flex`](#rs-flex) | fltk-rs | [fltk-rs `fltk/examples/flex.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/flex.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-flex) | 53 MB | 0.18 s |
 | [`rs/format_text`](#rs-format-text) | fltk-rs | [fltk-rs `fltk/examples/format_text.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/format_text.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-format-text) | 94 MB | 0.18 s |
-| [`rs/frames`](#rs-frames) | fltk-rs | [fltk-rs `fltk/examples/frames.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/frames.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-frames) | 88 MB | 0.24 s |
+| [`rs/frames`](#rs-frames) | fltk-rs | [fltk-rs `fltk/examples/frames.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/frames.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-frames) | 89 MB | 0.24 s |
 | [`rs/gradients`](#rs-gradients) | fltk-rs | [fltk-rs `fltk/examples/gradients.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/gradients.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-gradients) | 39 MB | 0.16 s |
 | [`rs/hello_button`](#rs-hello-button) | fltk-rs | [fltk-rs `fltk/examples/hello_button.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/hello_button.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-hello-button) | 95 MB | 0.18 s |
-| [`rs/hello_flex`](#rs-hello-flex) | fltk-rs | [fltk-rs `fltk/examples/hello_flex.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/hello_flex.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-hello-flex) | 94 MB | 0.18 s |
+| [`rs/hello_flex`](#rs-hello-flex) | fltk-rs | [fltk-rs `fltk/examples/hello_flex.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/hello_flex.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-hello-flex) | 95 MB | 0.17 s |
 | [`rs/hello_svg`](#rs-hello-svg) | fltk-rs | [fltk-rs `fltk/examples/hello_svg.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/hello_svg.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-hello-svg) | 42 MB | 0.17 s |
 | [`rs/image_example`](#rs-image-example) | fltk-rs | [fltk-rs `fltk/examples/image.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/image.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-image-example) | 42 MB | 0.17 s |
 | [`rs/menu_button`](#rs-menu-button) | fltk-rs | [fltk-rs `fltk/examples/menubutton.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/menubutton.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-menu-button) | 41 MB | 0.16 s |
-| [`rs/messages`](#rs-messages) | fltk-rs | [fltk-rs `fltk/examples/messages.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/messages.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-messages) | 97 MB | 0.17 s |
-| [`rs/paint`](#rs-paint) | fltk-rs | [fltk-rs `fltk/examples/paint.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/paint.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-paint) | 115 MB | 0.19 s |
-| [`rs/pong`](#rs-pong) | fltk-rs | [fltk-rs `fltk/examples/pong.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/pong.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-pong) | 119 MB | 0.36 s |
+| [`rs/messages`](#rs-messages) | fltk-rs | [fltk-rs `fltk/examples/messages.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/messages.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-messages) | 94 MB | 0.21 s |
+| [`rs/paint`](#rs-paint) | fltk-rs | [fltk-rs `fltk/examples/paint.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/paint.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-paint) | 115 MB | 0.21 s |
+| [`rs/pong`](#rs-pong) | fltk-rs | [fltk-rs `fltk/examples/pong.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/pong.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-pong) | 126 MB | 0.38 s |
 | [`rs/popup_browser`](#rs-popup-browser) | fltk-rs | [fltk-rs `fltk/examples/popup_browser.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/popup_browser.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-popup-browser) | 49 MB | 0.20 s |
 | [`rs/prefs`](#rs-prefs) | fltk-rs | [fltk-rs `fltk/examples/prefs.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/prefs.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-prefs) | 39 MB | 0.17 s |
-| [`rs/rgb`](#rs-rgb) | fltk-rs | [fltk-rs `fltk/examples/rgb.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/rgb.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-rgb) | 161 MB | 0.83 s |
+| [`rs/rgb`](#rs-rgb) | fltk-rs | [fltk-rs `fltk/examples/rgb.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/rgb.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-rgb) | 163 MB | 1.02 s |
 | [`rs/rounded_images`](#rs-rounded-images) | fltk-rs | [fltk-rs `fltk/examples/rounded_images.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/rounded_images.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-rounded-images) | 170 MB | 0.32 s |
 | [`rs/screens_info`](#rs-screens-info) | fltk-rs | [fltk-rs `fltk/examples/screens_info.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/screens_info.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-screens-info) | 45 MB | 0.20 s |
-| [`rs/shapedwindow_taskbar`](#rs-shapedwindow-taskbar) | fltk-rs | [fltk-rs `fltk/examples/shapedwindow_taskbar.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/shapedwindow_taskbar.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-shapedwindow-taskbar) | 68 MB | 0.20 s |
-| [`rs/spreadsheet`](#rs-spreadsheet) | fltk-rs | [fltk-rs `fltk/examples/spreadsheet.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/spreadsheet.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-spreadsheet) | 113 MB | 0.22 s |
-| [`rs/sys_simple`](#rs-sys-simple) | fltk-rs | [fltk-rs `fltk-sys/examples/sys_simple.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk-sys/examples/sys_simple.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-sys-simple) | 95 MB | 0.17 s |
-| [`rs/system_fonts`](#rs-system-fonts) | fltk-rs | [fltk-rs `fltk/examples/system_fonts.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/system_fonts.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-system-fonts) | 110 MB | 0.38 s |
-| [`rs/table`](#rs-table) | fltk-rs | [fltk-rs `fltk/examples/table.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/table.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-table) | 113 MB | 0.24 s |
-| [`rs/tabs`](#rs-tabs) | fltk-rs | [fltk-rs `fltk/examples/tabs.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/tabs.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-tabs) | 100 MB | 0.19 s |
-| [`rs/temp_converter`](#rs-temp-converter) | fltk-rs | [fltk-rs `fltk/examples/temp_converter.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/temp_converter.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-temp-converter) | 35 MB | 0.14 s |
-| [`rs/temp_converter2`](#rs-temp-converter2) | fltk-rs | [fltk-rs `fltk/examples/temp_converter2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/temp_converter2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-temp-converter2) | 36 MB | 0.17 s |
-| [`rs/terminal`](#rs-terminal) | fltk-rs | [fltk-rs `fltk/examples/terminal.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/terminal.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-terminal) | 121 MB | 0.21 s |
-| [`rs/threads_windows`](#rs-threads-windows) | fltk-rs | [fltk-rs `fltk/examples/threads_windows.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/threads_windows.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-threads-windows) | 39 MB | 0.19 s |
-| [`rs/tile`](#rs-tile) | fltk-rs | [fltk-rs `fltk/examples/tile.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/tile.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-tile) | 94 MB | 0.19 s |
-| [`rs/tree`](#rs-tree) | fltk-rs | [fltk-rs `fltk/examples/tree.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/tree.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-tree) | 93 MB | 0.18 s |
-| [`rs/widget_id`](#rs-widget-id) | fltk-rs | [fltk-rs `fltk/examples/widget_id.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/widget_id.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-widget-id) | 37 MB | 0.15 s |
-| [`rs/widget_table`](#rs-widget-table) | fltk-rs | [fltk-rs `fltk/examples/widget_table.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/widget_table.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-widget-table) | 45 MB | 0.18 s |
-| [`rs/wizard`](#rs-wizard) | fltk-rs | [fltk-rs `fltk/examples/wizard.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/wizard.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-wizard) | 104 MB | 0.20 s |
-| [`sevenguis/counter`](#sevenguis-counter) | go-fltk | [go-fltk `examples/7GUIs/counter/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/counter/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#sevenguis-counter) | 31 MB | 0.16 s |
-| [`sevenguis/flight_booker`](#sevenguis-flight-booker) | go-fltk | [go-fltk `examples/7GUIs/flightbooker/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/flightbooker/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#sevenguis-flight-booker) | 92 MB | 0.22 s |
-| [`sevenguis/temperature`](#sevenguis-temperature) | go-fltk | [go-fltk `examples/7GUIs/temperature/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/temperature/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#sevenguis-temperature) | 31 MB | 0.15 s |
-| [`sevenguis/timer`](#sevenguis-timer) | go-fltk | [go-fltk `examples/7GUIs/timer/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/timer/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#sevenguis-timer) | 89 MB | 0.20 s |
-| [`upstreambugs/awake_ring_limit`](#upstreambugs-awake-ring-limit) | regression test | FLTK awake ring: 1023 usable entries, further awakes fail | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-awake-ring-limit) | 33 MB | 0.21 s |
-| [`upstreambugs/depth_zero_images_fail`](#upstreambugs-depth-zero-images-fail) | regression test | FLTK fail() is non-zero for valid XBM and tiled images | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-depth-zero-images-fail) | 33 MB | 0.17 s |
-| [`upstreambugs/menu_set_mode_noop`](#upstreambugs-menu-set-mode-noop) | regression test | cfltk *_set_mode calls the getter: setting a menu item's mode does nothing | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-menu-set-mode-noop) | 33 MB | 0.15 s |
+| [`rs/shapedwindow_taskbar`](#rs-shapedwindow-taskbar) | fltk-rs | [fltk-rs `fltk/examples/shapedwindow_taskbar.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/shapedwindow_taskbar.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-shapedwindow-taskbar) | 65 MB | 0.19 s |
+| [`rs/spreadsheet`](#rs-spreadsheet) | fltk-rs | [fltk-rs `fltk/examples/spreadsheet.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/spreadsheet.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-spreadsheet) | 113 MB | 0.24 s |
+| [`rs/sys_simple`](#rs-sys-simple) | fltk-rs | [fltk-rs `fltk-sys/examples/sys_simple.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk-sys/examples/sys_simple.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-sys-simple) | 95 MB | 0.18 s |
+| [`rs/system_fonts`](#rs-system-fonts) | fltk-rs | [fltk-rs `fltk/examples/system_fonts.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/system_fonts.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-system-fonts) | 109 MB | 0.38 s |
+| [`rs/table`](#rs-table) | fltk-rs | [fltk-rs `fltk/examples/table.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/table.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-table) | 124 MB | 0.29 s |
+| [`rs/tabs`](#rs-tabs) | fltk-rs | [fltk-rs `fltk/examples/tabs.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/tabs.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-tabs) | 101 MB | 0.19 s |
+| [`rs/temp_converter`](#rs-temp-converter) | fltk-rs | [fltk-rs `fltk/examples/temp_converter.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/temp_converter.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-temp-converter) | 36 MB | 0.16 s |
+| [`rs/temp_converter2`](#rs-temp-converter2) | fltk-rs | [fltk-rs `fltk/examples/temp_converter2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/temp_converter2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-temp-converter2) | 36 MB | 0.16 s |
+| [`rs/terminal`](#rs-terminal) | fltk-rs | [fltk-rs `fltk/examples/terminal.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/terminal.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-terminal) | 122 MB | 0.24 s |
+| [`rs/threads_windows`](#rs-threads-windows) | fltk-rs | [fltk-rs `fltk/examples/threads_windows.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/threads_windows.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-threads-windows) | 37 MB | 0.21 s |
+| [`rs/tile`](#rs-tile) | fltk-rs | [fltk-rs `fltk/examples/tile.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/tile.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-tile) | 94 MB | 0.18 s |
+| [`rs/tree`](#rs-tree) | fltk-rs | [fltk-rs `fltk/examples/tree.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/tree.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-tree) | 95 MB | 0.19 s |
+| [`rs/widget_id`](#rs-widget-id) | fltk-rs | [fltk-rs `fltk/examples/widget_id.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/widget_id.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-widget-id) | 36 MB | 0.16 s |
+| [`rs/widget_table`](#rs-widget-table) | fltk-rs | [fltk-rs `fltk/examples/widget_table.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/widget_table.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-widget-table) | 45 MB | 0.19 s |
+| [`rs/wizard`](#rs-wizard) | fltk-rs | [fltk-rs `fltk/examples/wizard.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/wizard.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-wizard) | 105 MB | 0.22 s |
+| [`sevenguis/counter`](#sevenguis-counter) | go-fltk | [go-fltk `examples/7GUIs/counter/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/counter/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#sevenguis-counter) | 32 MB | 0.14 s |
+| [`sevenguis/flight_booker`](#sevenguis-flight-booker) | go-fltk | [go-fltk `examples/7GUIs/flightbooker/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/flightbooker/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#sevenguis-flight-booker) | 94 MB | 0.24 s |
+| [`sevenguis/temperature`](#sevenguis-temperature) | go-fltk | [go-fltk `examples/7GUIs/temperature/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/temperature/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#sevenguis-temperature) | 33 MB | 0.16 s |
+| [`sevenguis/timer`](#sevenguis-timer) | go-fltk | [go-fltk `examples/7GUIs/timer/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/timer/main.go) | [MIT](../examples/ports/licenses/go-fltk-MIT.txt) | [🖼](#sevenguis-timer) | 89 MB | 0.22 s |
+| [`upstreambugs/awake_ring_limit`](#upstreambugs-awake-ring-limit) | regression test | FLTK awake ring: 1023 usable entries, further awakes fail | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-awake-ring-limit) | 34 MB | 0.20 s |
+| [`upstreambugs/depth_zero_images_fail`](#upstreambugs-depth-zero-images-fail) | regression test | FLTK fail() is non-zero for valid XBM and tiled images | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-depth-zero-images-fail) | 33 MB | 0.15 s |
+| [`upstreambugs/menu_set_mode_noop`](#upstreambugs-menu-set-mode-noop) | regression test | cfltk *_set_mode calls the getter: setting a menu item's mode does nothing | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-menu-set-mode-noop) | 33 MB | 0.16 s |
 | [`upstreambugs/pointers_kept`](#upstreambugs-pointers-kept) | regression test | constructor labels and Browser column_widths keep the caller's pointer | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-pointers-kept) | 33 MB | 0.15 s |
-| [`upstreambugs/pop_current_returns_null`](#upstreambugs-pop-current-returns-null) | regression test | cfltk Fl_Surface_Device_pop_current always returns NULL | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-pop-current-returns-null) | 33 MB | 0.16 s |
-| [`upstreambugs/read_image_alpha`](#upstreambugs-read-image-alpha) | regression test | macOS: fl_read_image ignores the alpha argument on RGBA surfaces | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-read-image-alpha) | 33 MB | 0.15 s |
+| [`upstreambugs/pop_current_returns_null`](#upstreambugs-pop-current-returns-null) | regression test | cfltk Fl_Surface_Device_pop_current always returns NULL | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-pop-current-returns-null) | 33 MB | 0.15 s |
+| [`upstreambugs/read_image_alpha`](#upstreambugs-read-image-alpha) | regression test | macOS: fl_read_image ignores the alpha argument on RGBA surfaces | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-read-image-alpha) | 33 MB | 0.14 s |
 | [`upstreambugs/remove_timeout_wildcard`](#upstreambugs-remove-timeout-wildcard) | regression test | FLTK remove_timeout(cb, NULL) removes all timeouts with cb | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-remove-timeout-wildcard) | 33 MB | 0.15 s |
 | [`upstreambugs/tree_close_ignores_docallback`](#upstreambugs-tree-close-ignores-docallback) | regression test | cfltk Fl_Tree_close always runs the callback | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-tree-close-ignores-docallback) | 33 MB | 0.15 s |
 | [`upstreambugs/tree_pathname_unterminated`](#upstreambugs-tree-pathname-unterminated) | regression test | cfltk Fl_Tree_item_pathname writes no terminator and ignores the length | [CC0-1.0](../LICENSE) | [🖼](#upstreambugs-tree-pathname-unterminated) | 33 MB | 0.15 s |
-| [`zfltk/custom_switch`](#zfltk-custom-switch) | zfltk | [zfltk `examples/customwidget.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/customwidget.zig) | [MIT](../examples/ports/licenses/zfltk-MIT.txt) | [🖼](#zfltk-custom-switch) | 95 MB | 0.18 s |
+| [`zfltk/custom_switch`](#zfltk-custom-switch) | zfltk | [zfltk `examples/customwidget.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/customwidget.zig) | [MIT](../examples/ports/licenses/zfltk-MIT.txt) | [🖼](#zfltk-custom-switch) | 97 MB | 0.20 s |
 | [`zfltk/editor`](#zfltk-editor) | zfltk | [zfltk `examples/editor.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/editor.zig) | [MIT](../examples/ports/licenses/zfltk-MIT.txt) |  | 53 MB | 0.13 s |
-| [`zfltk/thread_awake`](#zfltk-thread-awake) | zfltk | [zfltk `examples/threadawake.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/threadawake.zig) | [MIT](../examples/ports/licenses/zfltk-MIT.txt) | [🖼](#zfltk-thread-awake) | 97 MB | 0.30 s |
-| [`zfltk/valuators`](#zfltk-valuators) | zfltk | [zfltk `examples/valuators.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/valuators.zig) | [MIT](../examples/ports/licenses/zfltk-MIT.txt) | [🖼](#zfltk-valuators) | 95 MB | 0.19 s |
+| [`zfltk/thread_awake`](#zfltk-thread-awake) | zfltk | [zfltk `examples/threadawake.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/threadawake.zig) | [MIT](../examples/ports/licenses/zfltk-MIT.txt) | [🖼](#zfltk-thread-awake) | 97 MB | 0.32 s |
+| [`zfltk/valuators`](#zfltk-valuators) | zfltk | [zfltk `examples/valuators.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/valuators.zig) | [MIT](../examples/ports/licenses/zfltk-MIT.txt) | [🖼](#zfltk-valuators) | 95 MB | 0.18 s |
 
 ---
 
 ### c3cfltk-fl-image-surface01
 
-`c3cfltk/fl_image_surface01`: [port source](../examples/upstream/src/main/scala/c3cfltk/FlImageSurface01.scala)
+`c3cfltk/fl_image_surface01`: [program](../examples/ports/src/main/scala/c3cfltk/FlImageSurface01.scala) (standalone), [its check](../examples/upstream/src/main/scala/c3cfltk/FlImageSurface01Check.scala)
 
 - **Ported from:** [cfltk-c3-binding `examples/fl_image_surface01.c3`](https://github.com/LukyGuyLucky/cfltk-c3-binding-/blob/d892e85403dce52c04fb0f4213aa07310197817b/examples/fl_image_surface01.c3), Copyright (c) 2025 LukyGuyLucky, MIT
-- **Resources (smoke run):** memory 46 MB (peak RSS 117 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 46 MB (peak RSS 110 MB), CPU 0.19 s over 1.2 s
 
 c3-cfltk examples/fl_image_surface01.c3 (MIT, (c) 2025 LukyGuyLucky):
 text drawn on an ImageSurface, white made transparent, shown in a box.
@@ -287,10 +287,10 @@ and leaks the RGBA buffer; this port does what it means to.
 
 ### cfltk-counter
 
-`cfltk/counter`: [port source](../examples/upstream/src/main/scala/cfltk/Counter.scala)
+`cfltk/counter`: [program](../examples/ports/src/main/scala/cfltk/Counter.scala) (standalone), [its check](../examples/upstream/src/main/scala/cfltk/CounterCheck.scala)
 
 - **Ported from:** [cfltk `examples/counter.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/counter.c), Copyright (c) 2019 Mohammed Alyousef, MIT
-- **Resources (smoke run):** memory 100 MB (peak RSS 119 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 100 MB (peak RSS 115 MB), CPU 0.19 s over 1.2 s
 
 cfltk examples/counter.c ("Flutter-like"): Flex layout, a custom-drawn
 shadow under the app bar, and a counter button.
@@ -299,10 +299,10 @@ shadow under the app bar, and a counter button.
 
 ### cfltk-cthreads
 
-`cfltk/cthreads`: [port source](../examples/upstream/src/main/scala/cfltk/CThreads.scala)
+`cfltk/cthreads`: [program](../examples/ports/src/main/scala/cfltk/CThreads.scala) (standalone), [its check](../examples/upstream/src/main/scala/cfltk/CThreadsCheck.scala)
 
 - **Ported from:** [cfltk `examples/cthreads.cpp`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/cthreads.cpp), Copyright (c) 2019 Mohammed Alyousef, MIT
-- **Resources (smoke run):** memory 108 MB (peak RSS 127 MB), CPU 0.27 s over 1.1 s
+- **Resources (smoke run):** memory 108 MB (peak RSS 127 MB), CPU 0.25 s over 1.1 s
 
 cfltk examples/cthreads.cpp (and its C++ twin threads.cpp): worker
 threads change a label under FLTK's lock, then wake the GUI.
@@ -316,10 +316,10 @@ annotation (the lock is recursive, so with it held they never wait).
 
 ### cfltk-deleter
 
-`cfltk/deleter`: [port source](../examples/upstream/src/main/scala/cfltk/Deleter.scala)
+`cfltk/deleter`: [program](../examples/ports/src/main/scala/cfltk/Deleter.scala) (standalone), [its check](../examples/upstream/src/main/scala/cfltk/DeleterCheck.scala)
 
 - **Ported from:** [cfltk `examples/deleter.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/deleter.c), Copyright (c) 2019 Mohammed Alyousef, MIT
-- **Resources (smoke run):** memory 94 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
 
 cfltk examples/deleter.c: a button deletes itself from its own callback,
 and its deletion callback runs. FLTK 1.4's `do_callback` checks with a
@@ -330,10 +330,10 @@ immediate delete is safe here (the idiomatic layer still defers it).
 
 ### cfltk-handler
 
-`cfltk/handler`: [port source](../examples/upstream/src/main/scala/cfltk/Handler.scala)
+`cfltk/handler`: [program](../examples/ports/src/main/scala/cfltk/Handler.scala) (standalone), [its check](../examples/upstream/src/main/scala/cfltk/HandlerCheck.scala)
 
 - **Ported from:** [cfltk `examples/handler.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/handler.c), Copyright (c) 2019 Mohammed Alyousef, MIT
-- **Resources (smoke run):** memory 94 MB (peak RSS 116 MB), CPU 0.18 s over 1.2 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
 
 cfltk examples/handler.c: a custom event handler on a button.
 
@@ -341,10 +341,10 @@ cfltk examples/handler.c: a custom event handler on a button.
 
 ### cfltk-handler2
 
-`cfltk/handler2`: [port source](../examples/upstream/src/main/scala/cfltk/Handler2.scala)
+`cfltk/handler2`: [program](../examples/ports/src/main/scala/cfltk/Handler2.scala) (standalone), [its check](../examples/upstream/src/main/scala/cfltk/Handler2Check.scala)
 
 - **Ported from:** [cfltk `examples/handler2.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/handler2.c), Copyright (c) 2019 Mohammed Alyousef, MIT
-- **Resources (smoke run):** memory 94 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.16 s over 1.1 s
 
 cfltk examples/handler2.c: a custom event number (31) sent through the
 window with `Fl::handle` reaches a box's handler.
@@ -353,10 +353,10 @@ window with `Fl::handle` reaches a box's handler.
 
 ### cfltk-hello
 
-`cfltk/hello`: [port source](../examples/upstream/src/main/scala/cfltk/Hello.scala)
+`cfltk/hello`: [program](../examples/ports/src/main/scala/cfltk/Hello.scala) (standalone), [its check](../examples/upstream/src/main/scala/cfltk/HelloCheck.scala)
 
 - **Ported from:** [cfltk `examples/hello.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/hello.c), Copyright (c) 2019 Mohammed Alyousef, MIT
-- **Resources (smoke run):** memory 94 MB (peak RSS 116 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 114 MB), CPU 0.16 s over 1.1 s
 
 cfltk examples/hello.c, with the raw C API (`fltk.sys`), statement by statement.
 
@@ -364,7 +364,7 @@ cfltk examples/hello.c, with the raw C API (`fltk.sys`), statement by statement.
 
 ### cfltk-img
 
-`cfltk/img`: [port source](../examples/upstream/src/main/scala/cfltk/Img.scala)
+`cfltk/img`: [program](../examples/ports/src/main/scala/cfltk/Img.scala) (standalone), [its check](../examples/upstream/src/main/scala/cfltk/ImgCheck.scala)
 
 - **Ported from:** [cfltk `examples/img.c`](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/examples/img.c), Copyright (c) 2019 Mohammed Alyousef, MIT
 - **Resources (smoke run):** memory 41 MB (peak RSS 112 MB), CPU 0.18 s over 1.1 s
@@ -372,7 +372,7 @@ cfltk examples/hello.c, with the raw C API (`fltk.sys`), statement by statement.
 cfltk examples/img.c, with the raw C API (`fltk.sys`), statement by statement.
 
 Differences from the C original:
-- the PNG path comes from the assets directory instead of the cwd;
+- the PNG is read from assets/ under the working directory;
 - `Fl_Box_set_image` stores a *copy* (cfltk's `bind_image(image->copy())`),
 so the loaded image is ours to delete afterwards. The C example leaks it.
 As in the C, the image is scaled before it is set, so that copy is
@@ -384,16 +384,16 @@ statement by statement; fltk-core's `Widget.setImageScaled` sets first.
 
 ### fltkexamples-animgifimage-simple
 
-`fltkexamples/animgifimage_simple`: [port source](../examples/upstream/src/main/scala/fltkexamples/AnimgifimageSimple.scala)
+`fltkexamples/animgifimage_simple`: [program](../examples/ports/src/main/scala/fltkexamples/AnimgifimageSimple.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/AnimgifimageSimpleCheck.scala)
 
 - **Ported from:** [FLTK `examples/animgifimage-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-simple.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 96 MB (peak RSS 119 MB), CPU 0.22 s over 1.1 s
+- **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.20 s over 1.1 s
 
 FLTK examples/animgifimage-simple.cxx: an animated GIF playing in a box,
 scaled to the box (which it doesn't resize), behind the box's label.
 
-The GIF is FLTK's test/images/fltk_animated.gif (the C++ default; it
-also takes a file name as argument, the harness passes none). cfltk has
+The GIF is FLTK's test/images/fltk_animated.gif (the C++ default; the
+C++ also takes a file name as argument, this port doesn't). cfltk has
 no `frames()`, `valid()` or `canvas_w/h()`: the printout counts frames by
 their delays and uses the image's data size, which is the GIF canvas.
 Core's `load` throws when the GIF isn't valid, so that is the invalid case.
@@ -402,7 +402,7 @@ Core's `load` throws when the GIF isn't valid, so that is the invalid case.
 
 ### fltkexamples-browser-simple
 
-`fltkexamples/browser_simple`: [port source](../examples/upstream/src/main/scala/fltkexamples/BrowserSimple.scala)
+`fltkexamples/browser_simple`: [program](../examples/ports/src/main/scala/fltkexamples/BrowserSimple.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/BrowserSimpleCheck.scala)
 
 - **Ported from:** [FLTK `examples/browser-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/browser-simple.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
@@ -414,10 +414,10 @@ preselected items; their callbacks print the picked/selected lines.
 
 ### fltkexamples-draggable-group
 
-`fltkexamples/draggable_group`: [port source](../examples/upstream/src/main/scala/fltkexamples/DraggableGroup.scala)
+`fltkexamples/draggable_group`: [program](../examples/ports/src/main/scala/fltkexamples/DraggableGroup.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/DraggableGroupCheck.scala)
 
 - **Ported from:** [FLTK `examples/draggable-group.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/draggable-group.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 102 MB (peak RSS 121 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 101 MB (peak RSS 122 MB), CPU 0.23 s over 3.7 s
 
 FLTK examples/draggable-group.cxx: a group whose direct children can be
 dragged inside its borders with the right mouse button. Draggable groups
@@ -428,18 +428,16 @@ too, and clicking a button shows a status message for two seconds.
 The C++ DraggableGroup subclasses Fl_Group and overrides `handle`; here it
 is a wrapper around a Group with a `handle` hook that runs before
 Fl_Group's own handling, which only runs if the hook didn't use the event,
-as in the C++ override. The hook takes the event position, button and the
-widget below the mouse as parameters, so selfTest can drag without a real
-mouse.
+as in the C++ override.
 
 ![fltkexamples/draggable_group](screenshots/fltkexamples_draggable_group.png)
 
 ### fltkexamples-howto-draw-an-x
 
-`fltkexamples/howto_draw_an_x`: [port source](../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala)
+`fltkexamples/howto_draw_an_x`: [program](../examples/ports/src/main/scala/fltkexamples/HowtoDrawAnX.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnXCheck.scala)
 
 - **Ported from:** [FLTK `examples/howto-draw-an-x.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-draw-an-x.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 92 MB (peak RSS 113 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 112 MB), CPU 0.18 s over 1.1 s
 
 FLTK examples/howto-draw-an-x.cxx: a custom widget that draws a black 'X'
 corner to corner on white, and keeps doing so as the window is resized.
@@ -451,10 +449,10 @@ The C++ subclasses Fl_Widget and overrides draw(); here a blank
 
 ### fltkexamples-howto-remap-numpad-keyboard-keys
 
-`fltkexamples/howto_remap_numpad_keyboard_keys`: [port source](../examples/upstream/src/main/scala/fltkexamples/HowtoRemapNumpadKeyboardKeys.scala)
+`fltkexamples/howto_remap_numpad_keyboard_keys`: [program](../examples/ports/src/main/scala/fltkexamples/HowtoRemapNumpadKeyboardKeys.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/HowtoRemapNumpadKeyboardKeysCheck.scala)
 
 - **Ported from:** [FLTK `examples/howto-remap-numpad-keyboard-keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-remap-numpad-keyboard-keys.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 93 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
 
 FLTK examples/howto-remap-numpad-keyboard-keys.cxx: a global event
 dispatcher (`Fl::event_dispatch`) that rewrites key events so the
@@ -469,18 +467,14 @@ event data the dispatcher rewrites (`Fl::e_text`, `e_length`,
 through their mangled symbol names in libfltk (the FLTK ABI of the
 pinned build, Itanium C++ mangling).
 
-selfTest sends the event that keypad 7 with NumLock off produces
-(keysym Home, original key KP 7, no text) through `Fl::handle`: with the
-remapping on, the input gets a '7'; off, nothing is typed.
-
 ![fltkexamples/howto_remap_numpad_keyboard_keys](screenshots/fltkexamples_howto_remap_numpad_keyboard_keys.png)
 
 ### fltkexamples-howto-text-over-image-button
 
-`fltkexamples/howto_text_over_image_button`: [port source](../examples/upstream/src/main/scala/fltkexamples/HowtoTextOverImageButton.scala)
+`fltkexamples/howto_text_over_image_button`: [program](../examples/ports/src/main/scala/fltkexamples/HowtoTextOverImageButton.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/HowtoTextOverImageButtonCheck.scala)
 
 - **Ported from:** [FLTK `examples/howto-text-over-image-button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-text-over-image-button.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 34 MB (peak RSS 105 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 34 MB (peak RSS 104 MB), CPU 0.16 s over 1.1 s
 
 FLTK examples/howto-text-over-image-button.cxx: two buttons whose label
 is drawn over a gradient image (an XPM in the source), used as the
@@ -493,18 +487,16 @@ its own copy (core's `image =` copies), so the pixmap is closed after.
 
 ### fltkexamples-nativefilechooser-simple
 
-`fltkexamples/nativefilechooser_simple`: [port source](../examples/upstream/src/main/scala/fltkexamples/NativefilechooserSimple.scala)
+`fltkexamples/nativefilechooser_simple`: [program](../examples/ports/src/main/scala/fltkexamples/NativefilechooserSimple.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/NativefilechooserSimpleCheck.scala)
 
 - **Ported from:** [FLTK `examples/nativefilechooser-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/nativefilechooser-simple.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 53 MB (peak RSS 123 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 53 MB (peak RSS 122 MB), CPU 0.17 s over 1.1 s
 
 FLTK examples/nativefilechooser-simple.cxx: a window with a right-click
 popup menu whose "Open File Chooser.." item shows the platform's file
 dialog (Fl_Native_File_Chooser) and reports the picked file.
 
-The chooser is created and configured on first use, as in the C++; that
-part is a method of its own so selfTest can check it without showing the
-native dialog (it isn't an FLTK window, so it would block the test).
+The chooser is created and configured on first use, as in the C++.
 Core's `show()` throws on an error where the C++ gets -1 and ignores it.
 
 Deviation: "Quit" ends the event loop (`App.quit()`) instead of calling
@@ -514,7 +506,7 @@ exit(0), so the program ends normally and cleans up.
 
 ### fltkexamples-nativefilechooser-simple-app
 
-`fltkexamples/nativefilechooser_simple_app`: [port source](../examples/upstream/src/main/scala/fltkexamples/NativefilechooserSimpleApp.scala)
+`fltkexamples/nativefilechooser_simple_app`: [program](../examples/ports/src/main/scala/fltkexamples/NativefilechooserSimpleApp.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/NativefilechooserSimpleAppCheck.scala)
 
 - **Ported from:** [FLTK `examples/nativefilechooser-simple-app.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/nativefilechooser-simple-app.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 39 MB (peak RSS 109 MB), CPU 0.17 s over 1.1 s
@@ -527,9 +519,7 @@ world.") if it doesn't exist yet.
 The C++ Application subclasses Fl_Window; here it wraps one. File
 access uses java.io where the C++ uses fl_fopen. FL_COMMAND is Meta on
 macOS and Ctrl elsewhere. Core's `show()` throws on an error where the
-C++ gets -1 and ignores it. selfTest never shows the native dialog (not
-an FLTK window: it would block the test); it checks the menu and the
-file handling.
+C++ gets -1 and ignores it.
 
 Deviation: "Quit" ends the event loop (`App.quit()`) instead of calling
 exit(0), so the program ends normally and cleans up.
@@ -538,10 +528,10 @@ exit(0), so the program ends normally and cleans up.
 
 ### fltkexamples-progress-simple
 
-`fltkexamples/progress_simple`: [port source](../examples/upstream/src/main/scala/fltkexamples/ProgressSimple.scala)
+`fltkexamples/progress_simple`: [program](../examples/ports/src/main/scala/fltkexamples/ProgressSimple.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/ProgressSimpleCheck.scala)
 
 - **Ported from:** [FLTK `examples/progress-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/progress-simple.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 35 MB (peak RSS 105 MB), CPU 0.32 s over 1.5 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 105 MB), CPU 0.33 s over 1.6 s
 
 FLTK examples/progress-simple.cxx: pressing the button runs a "long
 computation" inside its callback, keeping the UI alive with `App.check()`
@@ -558,10 +548,10 @@ tutorial-timers-threads.md, "Doing work on another thread").
 
 ### fltkexamples-shapedwindow
 
-`fltkexamples/shapedwindow`: [port source](../examples/upstream/src/main/scala/fltkexamples/Shapedwindow.scala)
+`fltkexamples/shapedwindow`: [program](../examples/ports/src/main/scala/fltkexamples/Shapedwindow.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/ShapedwindowCheck.scala)
 
 - **Ported from:** [FLTK `examples/shapedwindow.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/shapedwindow.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 30 MB (peak RSS 98 MB), CPU 0.11 s over 0.4 s
+- **Resources (smoke run):** memory 30 MB (peak RSS 97 MB), CPU 0.11 s over 0.4 s
 
 FLTK examples/shapedwindow.cxx: a borderless window shaped like a disc
 with a hole, filled with a tiled pixmap, dragged with the mouse, with
@@ -574,7 +564,7 @@ are closed after use where the C++ deletes them at exit.
 
 ### fltkexamples-simple-terminal
 
-`fltkexamples/simple_terminal`: [port source](../examples/upstream/src/main/scala/fltkexamples/SimpleTerminal.scala)
+`fltkexamples/simple_terminal`: [program](../examples/ports/src/main/scala/fltkexamples/SimpleTerminal.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/SimpleTerminalCheck.scala)
 
 - **Ported from:** [FLTK `examples/simple-terminal.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/simple-terminal.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 97 MB (peak RSS 117 MB), CPU 0.19 s over 1.1 s
@@ -590,10 +580,10 @@ from C's `ctime()`, as in the original.
 
 ### fltkexamples-table-spreadsheet
 
-`fltkexamples/table_spreadsheet`: [port source](../examples/upstream/src/main/scala/fltkexamples/TableSpreadsheet.scala)
+`fltkexamples/table_spreadsheet`: [program](../examples/ports/src/main/scala/fltkexamples/TableSpreadsheet.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/TableSpreadsheetCheck.scala)
 
 - **Ported from:** [FLTK `examples/table-spreadsheet.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 103 MB (peak RSS 122 MB), CPU 0.20 s over 1.1 s
+- **Resources (smoke run):** memory 131 MB (peak RSS 151 MB), CPU 0.35 s over 1.2 s
 
 FLTK examples/table-spreadsheet.cxx: a 10x10 spreadsheet of integers with
 a TOTAL row and column. Clicking a cell (or typing a digit, + or - or
@@ -601,9 +591,6 @@ Enter on it) moves a single yellow Int_Input over the cell to edit it;
 Enter or clicking elsewhere stores the value and the totals follow.
 
 The C++ Spreadsheet subclasses Fl_Table; here it is a wrapper around one.
-The table's event callback takes the context/row/col, the event and the
-way to pass the typed key to the input as parameters, so selfTest can run
-it without real clicks and key presses.
 
 Deviation: ESC ends the event loop (`App.quit()`) instead of calling
 exit(0), so the program ends normally and cleans up.
@@ -612,27 +599,23 @@ exit(0), so the program ends normally and cleans up.
 
 ### fltkexamples-table-with-right-click-menu
 
-`fltkexamples/table_with_right_click_menu`: [port source](../examples/upstream/src/main/scala/fltkexamples/TableWithRightClickMenu.scala)
+`fltkexamples/table_with_right_click_menu`: [program](../examples/ports/src/main/scala/fltkexamples/TableWithRightClickMenu.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/TableWithRightClickMenuCheck.scala)
 
 - **Ported from:** [FLTK `examples/table-with-right-click-menu.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-click-menu.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 58 MB (peak RSS 128 MB), CPU 0.22 s over 1.2 s
+- **Resources (smoke run):** memory 103 MB (peak RSS 126 MB), CPU 0.30 s over 3.2 s
 
 FLTK examples/table-with-right-click-menu.cxx: a 30x26 table; right-click
 a cell or a column header for a context menu, built on the fly, whose
 first (inactive) item names what was clicked.
 
-The menu-posting code takes the table's callback context/row/col and the
-way to pop the menu up as parameters, so selfTest can run it without a
-real right click and a blocking popup.
-
 ![fltkexamples/table_with_right_click_menu](screenshots/fltkexamples_table_with_right_click_menu.png)
 
 ### fltkexamples-table-with-right-column-stretch-fit
 
-`fltkexamples/table_with_right_column_stretch_fit`: [port source](../examples/upstream/src/main/scala/fltkexamples/TableWithRightColumnStretchFit.scala)
+`fltkexamples/table_with_right_column_stretch_fit`: [program](../examples/ports/src/main/scala/fltkexamples/TableWithRightColumnStretchFit.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/TableWithRightColumnStretchFitCheck.scala)
 
 - **Ported from:** [FLTK `examples/table-with-right-column-stretch-fit.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-column-stretch-fit.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 98 MB (peak RSS 116 MB), CPU 0.21 s over 1.2 s
+- **Resources (smoke run):** memory 97 MB (peak RSS 116 MB), CPU 0.21 s over 1.2 s
 
 FLTK examples/table-with-right-column-stretch-fit.cxx: a two-column table
 whose right column always stretches to the table's right edge, so no
@@ -648,7 +631,7 @@ which cfltk runs after Fl_Table::resize, as the override does.
 
 ### fltkexamples-texteditor-with-dynamic-colors
 
-`fltkexamples/texteditor_with_dynamic_colors`: [port source](../examples/upstream/src/main/scala/fltkexamples/TexteditorWithDynamicColors.scala)
+`fltkexamples/texteditor_with_dynamic_colors`: [program](../examples/ports/src/main/scala/fltkexamples/TexteditorWithDynamicColors.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/TexteditorWithDynamicColorsCheck.scala)
 
 - **Ported from:** [FLTK `examples/texteditor-with-dynamic-colors.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/texteditor-with-dynamic-colors.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 108 MB (peak RSS 125 MB), CPU 0.19 s over 1.2 s
@@ -662,16 +645,16 @@ holding the editor and its two buffers. As in the original, a
 replacement (inserting and deleting at once) only resizes the style
 buffer: it inserts the new styles, then removes the deleted length from
 the same position, so the new characters keep styles of the old ones
-and aren't colored (selfTest shows it).
+and aren't colored.
 
 ![fltkexamples/texteditor_with_dynamic_colors](screenshots/fltkexamples_texteditor_with_dynamic_colors.png)
 
 ### fltkexamples-tree-as-container
 
-`fltkexamples/tree_as_container`: [port source](../examples/upstream/src/main/scala/fltkexamples/TreeAsContainer.scala)
+`fltkexamples/tree_as_container`: [program](../examples/ports/src/main/scala/fltkexamples/TreeAsContainer.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/TreeAsContainerCheck.scala)
 
 - **Ported from:** [FLTK `examples/tree-as-container.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-as-container.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 201 MB (peak RSS 271 MB), CPU 0.84 s over 1.5 s
+- **Resources (smoke run):** memory 197 MB (peak RSS 267 MB), CPU 0.84 s over 1.5 s
 
 FLTK examples/tree-as-container.cxx: a Tree used as a container of FLTK
 widgets: 20000 items, each showing a row of five colored Inputs (100,000
@@ -683,10 +666,10 @@ The C++ MyData subclasses Fl_Group; here it is a wrapper around one.
 
 ### fltkexamples-tree-custom-sort
 
-`fltkexamples/tree_custom_sort`: [port source](../examples/upstream/src/main/scala/fltkexamples/TreeCustomSort.scala)
+`fltkexamples/tree_custom_sort`: [program](../examples/ports/src/main/scala/fltkexamples/TreeCustomSort.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkexamples/TreeCustomSortCheck.scala)
 
 - **Ported from:** [FLTK `examples/tree-custom-sort.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-sort.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 128 MB (peak RSS 149 MB), CPU 0.31 s over 1.2 s
+- **Resources (smoke run):** memory 129 MB (peak RSS 149 MB), CPU 0.30 s over 1.1 s
 
 FLTK examples/tree-custom-sort.cxx: a tree of 200 random numbers that the
 "Fwd" and "Rev" buttons sort numerically, by swapping the root's children
@@ -700,11 +683,11 @@ one), given the same two children.
 
 ### fltkhs-arc
 
-`fltkhs/arc`: [port source](../examples/upstream/src/main/scala/fltkhs/Arc.scala)
+`fltkhs/arc`: [program](../examples/ports/src/main/scala/fltkhs/Arc.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkhs/ArcCheck.scala)
 
 - **Ported from:** [fltkhs `c-examples/arc.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/arc.c), Copyright (c) 2013 Aditya Siram, MIT
 - **Which is derived from:** [FLTK `test/arc.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/arc.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 98 MB (peak RSS 118 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 98 MB (peak RSS 117 MB), CPU 0.18 s over 1.1 s
 
 fltkhs c-examples/arc.c (MIT, (c) 2013 Aditya Siram; after FLTK's
 test/arc.cxx): a custom widget drawing a complex polygon with arcs,
@@ -714,10 +697,10 @@ driven by sliders.
 
 ### fltkhs-clock
 
-`fltkhs/clock`: [port source](../examples/upstream/src/main/scala/fltkhs/Clock.scala)
+`fltkhs/clock`: [program](../examples/ports/src/main/scala/fltkhs/Clock.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkhs/ClockCheck.scala)
 
 - **Ported from:** [fltkhs-demos `src/Examples/clock.hs`](https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/clock.hs), Copyright (c) 2015 Aditya Siram, MIT
-- **Resources (smoke run):** memory 100 MB (peak RSS 115 MB), CPU 0.20 s over 1.1 s
+- **Resources (smoke run):** memory 98 MB (peak RSS 116 MB), CPU 0.21 s over 1.2 s
 
 fltkhs-demos src/Examples/clock.hs (MIT, Aditya Siram), after FLTK's
 test/clock.cxx: a square and a round clock in two resizable windows.
@@ -728,11 +711,11 @@ test/clock.cxx: a square and a round clock in two resizable windows.
 
 ### fltkhs-curve
 
-`fltkhs/curve`: [port source](../examples/upstream/src/main/scala/fltkhs/Curve.scala)
+`fltkhs/curve`: [program](../examples/ports/src/main/scala/fltkhs/Curve.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkhs/CurveCheck.scala)
 
 - **Ported from:** [fltkhs `c-examples/curve.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/curve.c), Copyright (c) 2013 Aditya Siram, MIT
 - **Which is derived from:** [FLTK `test/curve.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/curve.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 126 MB (peak RSS 146 MB), CPU 0.30 s over 1.1 s
+- **Resources (smoke run):** memory 126 MB (peak RSS 146 MB), CPU 0.31 s over 1.2 s
 
 fltkhs c-examples/curve.c (MIT, (c) 2013 Aditya Siram; after FLTK's
 test/curve.cxx): a Bezier curve, filled or as points, with its control
@@ -742,11 +725,11 @@ polygon, driven by sliders.
 
 ### fltkhs-pack
 
-`fltkhs/pack`: [port source](../examples/upstream/src/main/scala/fltkhs/Pack.scala)
+`fltkhs/pack`: [program](../examples/ports/src/main/scala/fltkhs/Pack.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkhs/PackCheck.scala)
 
 - **Ported from:** [fltkhs-demos `src/Examples/pack.hs`](https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/pack.hs), Copyright (c) 2015 Aditya Siram, MIT
 - **Which is derived from:** [FLTK `test/pack.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pack.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.2 s
 
 fltkhs-demos src/Examples/pack.hs (MIT, Aditya Siram), itself FLTK's
 test/pack.cxx: 24 buttons in a Pack inside a Scroll; radio light buttons
@@ -756,11 +739,11 @@ switch the pack direction, a slider sets the spacing.
 
 ### fltkhs-texteditor-simple
 
-`fltkhs/texteditor_simple`: [port source](../examples/upstream/src/main/scala/fltkhs/TexteditorSimple.scala)
+`fltkhs/texteditor_simple`: [program](../examples/ports/src/main/scala/fltkhs/TexteditorSimple.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkhs/TexteditorSimpleCheck.scala)
 
 - **Ported from:** [fltkhs-demos `src/Examples/texteditor-simple.hs`](https://github.com/deech/fltkhs-demos/blob/64ed6dfd281d309535ea94d6396c0260395b37d0/src/Examples/texteditor-simple.hs), Copyright (c) 2015 Aditya Siram, MIT
 - **Which is derived from:** [FLTK `examples/texteditor-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/texteditor-simple.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 104 MB (peak RSS 122 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 103 MB (peak RSS 121 MB), CPU 0.20 s over 1.2 s
 
 fltkhs-demos src/Examples/texteditor-simple.hs: a text editor showing 24
 lines of text.
@@ -769,11 +752,11 @@ lines of text.
 
 ### fltkhs-tree-of-tables
 
-`fltkhs/tree_of_tables`: [port source](../examples/upstream/src/main/scala/fltkhs/TreeOfTables.scala)
+`fltkhs/tree_of_tables`: [program](../examples/ports/src/main/scala/fltkhs/TreeOfTables.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkhs/TreeOfTablesCheck.scala)
 
 - **Ported from:** [fltkhs `c-examples/tree-of-tables.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/tree-of-tables.c), Copyright (c) 2013 Aditya Siram, MIT
 - **Which is derived from:** [FLTK `examples/tree-of-tables.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-of-tables.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 106 MB (peak RSS 124 MB), CPU 0.21 s over 1.2 s
+- **Resources (smoke run):** memory 117 MB (peak RSS 135 MB), CPU 0.27 s over 1.2 s
 
 fltkhs c-examples/tree-of-tables.c (FLTK's examples/tree-of-tables.cxx):
 tree items whose content is a widget, here math tables drawn in drawCell.
@@ -784,7 +767,7 @@ becomes a resize hook.
 
 ### fltkhs-tree-simple
 
-`fltkhs/tree_simple`: [port source](../examples/upstream/src/main/scala/fltkhs/TreeSimple.scala)
+`fltkhs/tree_simple`: [program](../examples/ports/src/main/scala/fltkhs/TreeSimple.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltkhs/TreeSimpleCheck.scala)
 
 - **Ported from:** [fltkhs `c-examples/tree-simple.c`](https://github.com/deech/fltkhs/blob/71af56f7194946a495e0d9d6457470f97988f754/c-examples/tree-simple.c), Copyright (c) 2013 Aditya Siram, MIT
 - **Which is derived from:** [FLTK `examples/tree-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-simple.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
@@ -800,10 +783,10 @@ those lines commented out.
 
 ### fltktest-adjuster
 
-`fltktest/adjuster`: [port source](../examples/upstream/src/main/scala/fltktest/Adjuster.scala)
+`fltktest/adjuster`: [program](../examples/ports/src/main/scala/fltktest/Adjuster.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/AdjusterCheck.scala)
 
 - **Ported from:** [FLTK `test/adjuster.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/adjuster.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 35 MB (peak RSS 106 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 35 MB (peak RSS 106 MB), CPU 0.16 s over 1.1 s
 
 FLTK test/adjuster.cxx: two `Fl_Adjuster`s (one wide, one tall), each
 showing its formatted value in a box next to it.
@@ -812,10 +795,10 @@ showing its formatted value in a box next to it.
 
 ### fltktest-animated
 
-`fltktest/animated`: [port source](../examples/upstream/src/main/scala/fltktest/Animated.scala)
+`fltktest/animated`: [program](../examples/ports/src/main/scala/fltktest/Animated.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/AnimatedCheck.scala)
 
 - **Ported from:** [FLTK `test/animated.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/animated.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 115 MB (peak RSS 144 MB), CPU 0.24 s over 1.1 s
+- **Resources (smoke run):** memory 118 MB (peak RSS 146 MB), CPU 0.51 s over 2.6 s
 
 FLTK test/animated.cxx: an alpha-blending benchmark. 48 RGBA frames (a
 fading sphere and a moving translucent blob) drawn 24 times a second over
@@ -825,10 +808,10 @@ a dark red window, with clipping and a source offset.
 
 ### fltktest-bitmap
 
-`fltktest/bitmap`: [port source](../examples/upstream/src/main/scala/fltktest/Bitmap.scala)
+`fltktest/bitmap`: [program](../examples/ports/src/main/scala/fltktest/Bitmap.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/BitmapCheck.scala)
 
 - **Ported from:** [FLTK `test/bitmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/bitmap.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.19 s over 1.2 s
+- **Resources (smoke run):** memory 97 MB (peak RSS 116 MB), CPU 0.20 s over 1.2 s
 
 FLTK test/bitmap.cxx: a button with a bitmap (the sorceress XBM) and
 toggle buttons that set the label alignment (left, right, top, bottom,
@@ -838,7 +821,7 @@ inside, text over image) and deactivate it.
 
 ### fltktest-button
 
-`fltktest/button`: [port source](../examples/upstream/src/main/scala/fltktest/Button.scala)
+`fltktest/button`: [program](../examples/ports/src/main/scala/fltktest/Button.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ButtonCheck.scala)
 
 - **Ported from:** [FLTK `test/button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/button.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 34 MB (peak RSS 104 MB), CPU 0.15 s over 1.1 s
@@ -853,10 +836,10 @@ Deviation: Exit calls `App.quit()` where the original calls `exit(0)`, so
 
 ### fltktest-buttons
 
-`fltktest/buttons`: [port source](../examples/upstream/src/main/scala/fltktest/Buttons.scala)
+`fltktest/buttons`: [program](../examples/ports/src/main/scala/fltktest/Buttons.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ButtonsCheck.scala)
 
 - **Ported from:** [FLTK `test/buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/buttons.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 93 MB (peak RSS 115 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 93 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 
 FLTK test/buttons.cxx: one of each button class (plain, return, repeat,
 round, light, check), a compact keypad group and a scheme chooser.
@@ -865,10 +848,10 @@ round, light, check), a compact keypad group and a scheme chooser.
 
 ### fltktest-color-chooser
 
-`fltktest/color_chooser`: [port source](../examples/upstream/src/main/scala/fltktest/ColorChooser.scala)
+`fltktest/color_chooser`: [program](../examples/ports/src/main/scala/fltktest/ColorChooser.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ColorChooserCheck.scala)
 
 - **Ported from:** [FLTK `test/color_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/color_chooser.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 98 MB (peak RSS 119 MB), CPU 0.21 s over 1.1 s
+- **Resources (smoke run):** memory 98 MB (peak RSS 119 MB), CPU 0.22 s over 1.1 s
 
 FLTK test/color_chooser.cxx: pick the background color with
 `fl_show_colormap()` (the 256-color palette) or `fl_color_chooser()` (an
@@ -878,10 +861,10 @@ RGB/HSV dialog); also shows an RGB gradient image and the gray ramp.
 
 ### fltktest-coordinates
 
-`fltktest/coordinates`: [port source](../examples/upstream/src/main/scala/fltktest/Coordinates.scala)
+`fltktest/coordinates`: [program](../examples/ports/src/main/scala/fltktest/Coordinates.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/CoordinatesCheck.scala)
 
 - **Ported from:** [FLTK `test/coordinates.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/coordinates.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 97 MB (peak RSS 119 MB), CPU 0.21 s over 1.2 s
+- **Resources (smoke run):** memory 98 MB (peak RSS 119 MB), CPU 0.21 s over 1.2 s
 
 FLTK test/coordinates.cxx: subwindows and groups in one window, labelled
 with their coordinates: children of a subwindow are placed relative to
@@ -896,10 +879,10 @@ the mouse position.
 
 ### fltktest-cursor
 
-`fltktest/cursor`: [port source](../examples/upstream/src/main/scala/fltktest/Cursor.scala)
+`fltktest/cursor`: [program](../examples/ports/src/main/scala/fltktest/Cursor.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/CursorCheck.scala)
 
 - **Ported from:** [FLTK `test/cursor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/cursor.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.19 s over 1.1 s
 
 FLTK test/cursor.cxx: pick the mouse cursor from a menu of every
 `Fl_Cursor` (or a custom one made from an XPM), or by number with a slider.
@@ -908,10 +891,10 @@ FLTK test/cursor.cxx: pick the mouse cursor from a menu of every
 
 ### fltktest-doublebuffer
 
-`fltktest/doublebuffer`: [port source](../examples/upstream/src/main/scala/fltktest/Doublebuffer.scala)
+`fltktest/doublebuffer`: [program](../examples/ports/src/main/scala/fltktest/Doublebuffer.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/DoublebufferCheck.scala)
 
 - **Ported from:** [FLTK `test/doublebuffer.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/doublebuffer.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 157 MB (peak RSS 173 MB), CPU 0.32 s over 1.2 s
+- **Resources (smoke run):** memory 180 MB (peak RSS 195 MB), CPU 0.34 s over 1.2 s
 
 FLTK test/doublebuffer.cxx: the same slow drawing (a star of n points,
 every point joined to every other) in a single-buffered and a
@@ -928,10 +911,10 @@ flickers while redrawing.
 
 ### fltktest-flex-login
 
-`fltktest/flex_login`: [port source](../examples/upstream/src/main/scala/fltktest/FlexLogin.scala)
+`fltktest/flex_login`: [program](../examples/ports/src/main/scala/fltktest/FlexLogin.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/FlexLoginCheck.scala)
 
 - **Ported from:** [FLTK `test/flex_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_login.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 98 MB (peak RSS 118 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 98 MB (peak RSS 118 MB), CPU 0.19 s over 1.2 s
 
 FLTK test/flex_login.cxx: a login form (image placeholder, title,
 username and password fields, Register and Login buttons) laid out with
@@ -942,7 +925,7 @@ resizes. Compare with fltktest/grid_login.
 
 ### fltktest-fltk-versions
 
-`fltktest/fltk_versions`: [port source](../examples/upstream/src/main/scala/fltktest/FltkVersions.scala)
+`fltktest/fltk_versions`: [program](../examples/ports/src/main/scala/fltktest/FltkVersions.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/FltkVersionsCheck.scala)
 
 - **Ported from:** [FLTK `test/fltk-versions.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fltk-versions.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
@@ -955,10 +938,10 @@ with the library's, in a grid with OK/FAIL marks.
 
 ### fltktest-grid-buttons
 
-`fltktest/grid_buttons`: [port source](../examples/upstream/src/main/scala/fltktest/GridButtons.scala)
+`fltktest/grid_buttons`: [program](../examples/ports/src/main/scala/fltktest/GridButtons.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/GridButtonsCheck.scala)
 
 - **Ported from:** [FLTK `test/grid_buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_buttons.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 94 MB (peak RSS 116 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.19 s over 1.1 s
 
 FLTK test/grid_buttons.cxx: a row of five buttons spaced out with an
 `Fl_Grid` ([New] [Options] <gap> [About] [Help] <gap> [Quit]): only the
@@ -968,10 +951,10 @@ two empty columns grow when the window is resized.
 
 ### fltktest-grid-login
 
-`fltktest/grid_login`: [port source](../examples/upstream/src/main/scala/fltktest/GridLogin.scala)
+`fltktest/grid_login`: [program](../examples/ports/src/main/scala/fltktest/GridLogin.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/GridLoginCheck.scala)
 
 - **Ported from:** [FLTK `test/grid_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_login.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 98 MB (peak RSS 118 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 97 MB (peak RSS 117 MB), CPU 0.19 s over 1.2 s
 
 FLTK test/grid_login.cxx: the same login form as fltktest/flex_login,
 laid out with one 6x6 `Fl_Grid` (cells spanning rows/columns, per-row and
@@ -981,10 +964,10 @@ per-column gaps and weights).
 
 ### fltktest-hello
 
-`fltktest/hello`: [port source](../examples/upstream/src/main/scala/fltktest/Hello.scala)
+`fltktest/hello`: [program](../examples/ports/src/main/scala/fltktest/Hello.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/HelloCheck.scala)
 
 - **Ported from:** [FLTK `test/hello.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/hello.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
 
 FLTK test/hello.cxx: "Hello, World!" in a raised box, in a big bold
 italic font with a shadow label.
@@ -993,10 +976,10 @@ italic font with a shadow label.
 
 ### fltktest-help-dialog
 
-`fltktest/help_dialog`: [port source](../examples/upstream/src/main/scala/fltktest/HelpDialog.scala)
+`fltktest/help_dialog`: [program](../examples/ports/src/main/scala/fltktest/HelpDialog.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/HelpDialogCheck.scala)
 
 - **Ported from:** [FLTK `test/help_dialog.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/help_dialog.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 104 MB (peak RSS 127 MB), CPU 0.26 s over 1.2 s
+- **Resources (smoke run):** memory 104 MB (peak RSS 126 MB), CPU 0.28 s over 1.2 s
 
 FLTK test/help_dialog.cxx: `Fl_Help_Dialog` showing FLTK's HTML test page
 (text, entities, lists, tables, images, an animated GIF), redrawn 10
@@ -1006,7 +989,7 @@ times a second so the GIF animates.
 
 ### fltktest-icon
 
-`fltktest/icon`: [port source](../examples/upstream/src/main/scala/fltktest/Icon.scala)
+`fltktest/icon`: [program](../examples/ports/src/main/scala/fltktest/Icon.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/IconCheck.scala)
 
 - **Ported from:** [FLTK `test/icon.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/icon.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
@@ -1018,10 +1001,10 @@ task switcher) to a plain red, green or blue 32x32 RGB image, or none.
 
 ### fltktest-iconize
 
-`fltktest/iconize`: [port source](../examples/upstream/src/main/scala/fltktest/Iconize.scala)
+`fltktest/iconize`: [program](../examples/ports/src/main/scala/fltktest/Iconize.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/IconizeCheck.scala)
 
 - **Ported from:** [FLTK `test/iconize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/iconize.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 39 MB (peak RSS 110 MB), CPU 0.21 s over 1.1 s
+- **Resources (smoke run):** memory 39 MB (peak RSS 109 MB), CPU 0.21 s over 1.1 s
 
 FLTK test/iconize.cxx: a control window whose buttons hide, iconize and
 show an empty main window (and show the control window itself).
@@ -1032,10 +1015,10 @@ show an empty main window (and show the control window itself).
 
 ### fltktest-image
 
-`fltktest/image`: [port source](../examples/upstream/src/main/scala/fltktest/Image.scala)
+`fltktest/image`: [program](../examples/ports/src/main/scala/fltktest/Image.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ImageCheck.scala)
 
 - **Ported from:** [FLTK `test/image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/image.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 98 MB (peak RSS 119 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 99 MB (peak RSS 119 MB), CPU 0.20 s over 1.1 s
 
 FLTK test/image.cxx: a button with a generated RGBA image (color
 gradient, transparent in the middle) and its grayed copy as the
@@ -1045,7 +1028,7 @@ inactive image; toggle buttons set the label alignment and deactivate it.
 
 ### fltktest-input-choice
 
-`fltktest/input_choice`: [port source](../examples/upstream/src/main/scala/fltktest/InputChoice.scala)
+`fltktest/input_choice`: [program](../examples/ports/src/main/scala/fltktest/InputChoice.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/InputChoiceCheck.scala)
 
 - **Ported from:** [FLTK `test/input_choice.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input_choice.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
@@ -1058,10 +1041,10 @@ a scheme chooser, and a terminal logging every callback.
 
 ### fltktest-message
 
-`fltktest/message`: [port source](../examples/upstream/src/main/scala/fltktest/Message.scala)
+`fltktest/message`: [program](../examples/ports/src/main/scala/fltktest/Message.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/MessageCheck.scala)
 
 - **Ported from:** [FLTK `test/message.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/message.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 33 MB (peak RSS 104 MB), CPU 0.21 s over 0.6 s
+- **Resources (smoke run):** memory 38 MB (peak RSS 108 MB), CPU 0.22 s over 0.6 s
 
 FLTK test/message.cxx: the common dialogs one after another (no main
 window): fl_message, fl_alert, two fl_choice, fl_input and fl_password,
@@ -1069,10 +1052,10 @@ printing what each returned.
 
 ### fltktest-minimum
 
-`fltktest/minimum`: [port source](../examples/upstream/src/main/scala/fltktest/Minimum.scala)
+`fltktest/minimum`: [program](../examples/ports/src/main/scala/fltktest/Minimum.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/MinimumCheck.scala)
 
 - **Ported from:** [FLTK `test/minimum.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/minimum.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 114 MB), CPU 0.20 s over 1.2 s
 
 FLTK test/minimum.cxx: a check of FLTK's minimal update. The slider's
 label purposely sticks out of it (and isn't erased when it moves); only
@@ -1082,10 +1065,10 @@ the slider itself should be redrawn when it changes.
 
 ### fltktest-navigation
 
-`fltktest/navigation`: [port source](../examples/upstream/src/main/scala/fltktest/Navigation.scala)
+`fltktest/navigation`: [program](../examples/ports/src/main/scala/fltktest/Navigation.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/NavigationCheck.scala)
 
 - **Ported from:** [FLTK `test/navigation.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/navigation.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 102 MB (peak RSS 122 MB), CPU 0.21 s over 1.2 s
+- **Resources (smoke run):** memory 102 MB (peak RSS 121 MB), CPU 0.20 s over 1.1 s
 
 FLTK test/navigation.cxx: up to 10000 randomly placed, non-overlapping
 inputs, inserted in reading order, to try keyboard navigation (Tab,
@@ -1095,10 +1078,10 @@ arrows); a light button toggles `Fl::OPTION_ARROW_FOCUS`.
 
 ### fltktest-output
 
-`fltktest/output`: [port source](../examples/upstream/src/main/scala/fltktest/Output.scala)
+`fltktest/output`: [program](../examples/ports/src/main/scala/fltktest/Output.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/OutputCheck.scala)
 
 - **Ported from:** [FLTK `test/output.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/output.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 97 MB (peak RSS 117 MB), CPU 0.19 s over 1.1 s
 
 FLTK test/output.cxx: an `Fl_Output` and an `Fl_Multiline_Output` that
 mirror an input field as you type, with sliders for their font and size.
@@ -1107,10 +1090,10 @@ mirror an input field as you type, with sliders for their font and size.
 
 ### fltktest-overlay
 
-`fltktest/overlay`: [port source](../examples/upstream/src/main/scala/fltktest/Overlay.scala)
+`fltktest/overlay`: [program](../examples/ports/src/main/scala/fltktest/Overlay.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/OverlayCheck.scala)
 
 - **Ported from:** [FLTK `test/overlay.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/overlay.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 101 MB (peak RSS 126 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 150 MB (peak RSS 171 MB), CPU 0.27 s over 1.1 s
 
 FLTK test/overlay.cxx: an Fl_Overlay_Window drawing a red rectangle in
 its overlay plane, and four buttons (shortcuts a to d) that make it
@@ -1121,10 +1104,10 @@ to pick the overlay colour is left out.)
 
 ### fltktest-pixmap
 
-`fltktest/pixmap`: [port source](../examples/upstream/src/main/scala/fltktest/Pixmap.scala)
+`fltktest/pixmap`: [program](../examples/ports/src/main/scala/fltktest/Pixmap.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/PixmapCheck.scala)
 
 - **Ported from:** [FLTK `test/pixmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pixmap.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 98 MB (peak RSS 118 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 98 MB (peak RSS 118 MB), CPU 0.20 s over 1.1 s
 
 FLTK test/pixmap.cxx: a button showing the animated FLUID icon (and a
 greyed copy of it when deactivated), toggle buttons that set the label's
@@ -1136,10 +1119,10 @@ the same file here.
 
 ### fltktest-resize-box
 
-`fltktest/resize_box`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeBox.scala)
+`fltktest/resize_box`: [program](../examples/ports/src/main/scala/fltktest/ResizeBox.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeBoxCheck.scala)
 
 - **Ported from:** [FLTK `test/resizebox.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resizebox.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 113 MB), CPU 0.17 s over 1.1 s
 
 FLTK test/resizebox.cxx: a ring of boxes around a hole, and radio
 buttons that make a zero-width or zero-height box along one side of the
@@ -1150,7 +1133,7 @@ how the boxes on either side of that line move or stretch.
 
 ### fltktest-resize-example1
 
-`fltktest/resize_example1`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample1.scala)
+`fltktest/resize_example1`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample1.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample1Check.scala)
 
 - **Ported from:** [FLTK `test/resize-example1.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example1.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 108 MB (peak RSS 125 MB), CPU 0.20 s over 1.2 s
@@ -1165,10 +1148,10 @@ resized width and height.
 
 ### fltktest-resize-example2
 
-`fltktest/resize_example2`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample2.scala)
+`fltktest/resize_example2`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample2.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample2Check.scala)
 
 - **Ported from:** [FLTK `test/resize-example2.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example2.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 108 MB (peak RSS 125 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 108 MB (peak RSS 126 MB), CPU 0.21 s over 1.2 s
 
 FLTK test/resize-example2.cxx, from the "How does resizing work?"
 article: like resize-example1, but the middle box of each group is its
@@ -1180,10 +1163,10 @@ resized width and height.
 
 ### fltktest-resize-example3a
 
-`fltktest/resize_example3a`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample3a.scala)
+`fltktest/resize_example3a`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample3a.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample3aCheck.scala)
 
 - **Ported from:** [FLTK `test/resize-example3a.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3a.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 99 MB (peak RSS 119 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 99 MB (peak RSS 118 MB), CPU 0.19 s over 1.2 s
 
 FLTK test/resize-example3a.cxx, from the "How does resizing work?"
 article: an "Out of Memory" dialog (icon, message, button) four times,
@@ -1194,10 +1177,10 @@ so the icon grows while the message and button keep their size and move.
 
 ### fltktest-resize-example3b
 
-`fltktest/resize_example3b`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample3b.scala)
+`fltktest/resize_example3b`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample3b.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample3bCheck.scala)
 
 - **Ported from:** [FLTK `test/resize-example3b.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3b.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 99 MB (peak RSS 119 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 99 MB (peak RSS 118 MB), CPU 0.18 s over 1.1 s
 
 FLTK test/resize-example3b.cxx, from the "How does resizing work?"
 article: an "Out of Memory" dialog (icon, message, button) four times,
@@ -1209,10 +1192,10 @@ horizontally, is stretched along with it.
 
 ### fltktest-resize-example3c
 
-`fltktest/resize_example3c`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample3c.scala)
+`fltktest/resize_example3c`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample3c.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample3cCheck.scala)
 
 - **Ported from:** [FLTK `test/resize-example3c.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example3c.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 99 MB (peak RSS 119 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 99 MB (peak RSS 119 MB), CPU 0.20 s over 1.2 s
 
 FLTK test/resize-example3c.cxx, from the "How does resizing work?"
 article: an "Out of Memory" dialog (icon, message, button) four times,
@@ -1225,10 +1208,10 @@ stretches, the button keeps its size.
 
 ### fltktest-resize-example4a
 
-`fltktest/resize_example4a`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample4a.scala)
+`fltktest/resize_example4a`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample4a.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample4aCheck.scala)
 
 - **Ported from:** [FLTK `test/resize-example4a.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example4a.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 96 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
 
 FLTK test/resize-example4a.cxx, from the "How does resizing work?"
 article: a row of "btn", "input", "btn", "input" boxes, original and
@@ -1239,10 +1222,10 @@ input can't grow.
 
 ### fltktest-resize-example4b
 
-`fltktest/resize_example4b`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample4b.scala)
+`fltktest/resize_example4b`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample4b.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample4bCheck.scala)
 
 - **Ported from:** [FLTK `test/resize-example4b.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example4b.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 95 MB (peak RSS 117 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 96 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
 
 FLTK test/resize-example4b.cxx, from the "How does resizing work?"
 article: the row of resize-example4a split into two groups, each with
@@ -1254,7 +1237,7 @@ each gives its share to its input: both inputs grow.
 
 ### fltktest-resize-example5a
 
-`fltktest/resize_example5a`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample5a.scala)
+`fltktest/resize_example5a`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample5a.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample5aCheck.scala)
 
 - **Ported from:** [FLTK `test/resize-example5a.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example5a.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
@@ -1268,10 +1251,10 @@ proportion, B as well, which you may not want.
 
 ### fltktest-resize-example5b
 
-`fltktest/resize_example5b`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample5b.scala)
+`fltktest/resize_example5b`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample5b.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample5bCheck.scala)
 
 - **Ported from:** [FLTK `test/resize-example5b.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example5b.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
 
 FLTK test/resize-example5b.cxx, from the "How does resizing work?"
 article: A and B in one group, C in another, each group with its own
@@ -1283,7 +1266,7 @@ and A and C grow by the same amount while B keeps its size.
 
 ### fltktest-resize-example5c
 
-`fltktest/resize_example5c`: [port source](../examples/upstream/src/main/scala/fltktest/ResizeExample5c.scala)
+`fltktest/resize_example5c`: [program](../examples/ports/src/main/scala/fltktest/ResizeExample5c.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ResizeExample5cCheck.scala)
 
 - **Ported from:** [FLTK `test/resize-example5c.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example5c.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
@@ -1297,7 +1280,7 @@ grow by the same amount, B keeps its size.
 
 ### fltktest-scroll
 
-`fltktest/scroll`: [port source](../examples/upstream/src/main/scala/fltktest/Scroll.scala)
+`fltktest/scroll`: [program](../examples/ports/src/main/scala/fltktest/Scroll.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/ScrollCheck.scala)
 
 - **Ported from:** [FLTK `test/scroll.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/scroll.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.23 s over 1.2 s
@@ -1310,7 +1293,7 @@ line drawing, with controls below for the scroll's box, its type()
 
 ### fltktest-symbols
 
-`fltktest/symbols`: [port source](../examples/upstream/src/main/scala/fltktest/Symbols.scala)
+`fltktest/symbols`: [program](../examples/ports/src/main/scala/fltktest/Symbols.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/SymbolsCheck.scala)
 
 - **Ported from:** [FLTK `test/symbols.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/symbols.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 103 MB (peak RSS 122 MB), CPU 0.20 s over 1.2 s
@@ -1324,10 +1307,10 @@ bigger).
 
 ### fltktest-tile
 
-`fltktest/tile`: [port source](../examples/upstream/src/main/scala/fltktest/Tile.scala)
+`fltktest/tile`: [program](../examples/ports/src/main/scala/fltktest/Tile.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/TileCheck.scala)
 
 - **Ported from:** [FLTK `test/tile.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tile.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 98 MB (peak RSS 119 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 98 MB (peak RSS 118 MB), CPU 0.19 s over 1.1 s
 
 FLTK test/tile.cxx in its default (FLTK 1.4) mode: five panes in an
 Fl_Tile, one of them a child window, each at least 30x30, with the
@@ -1340,10 +1323,10 @@ CLASSIC_MODE: an inner resize box instead of size ranges.)
 
 ### fltktest-two-win
 
-`fltktest/two_win`: [port source](../examples/upstream/src/main/scala/fltktest/TwoWin.scala)
+`fltktest/two_win`: [program](../examples/ports/src/main/scala/fltktest/TwoWin.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/TwoWinCheck.scala)
 
 - **Ported from:** [FLTK `test/twowin.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/twowin.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 98 MB (peak RSS 116 MB), CPU 0.20 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.21 s over 1.1 s
 
 FLTK test/twowin.cxx: two windows, each with a button and an input. The
 button in one window moves the keyboard focus to the input in the other.
@@ -1354,10 +1337,10 @@ button in one window moves the keyboard focus to the input in the other.
 
 ### fltktest-window-focus
 
-`fltktest/window_focus`: [port source](../examples/upstream/src/main/scala/fltktest/WindowFocus.scala)
+`fltktest/window_focus`: [program](../examples/ports/src/main/scala/fltktest/WindowFocus.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/WindowFocusCheck.scala)
 
 - **Ported from:** [FLTK `test/windowfocus.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/windowfocus.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 97 MB (peak RSS 119 MB), CPU 0.22 s over 1.1 s
+- **Resources (smoke run):** memory 97 MB (peak RSS 116 MB), CPU 0.22 s over 1.1 s
 
 FLTK test/windowfocus.cxx: typing in the input pops up a second window
 beside the first; the keyboard focus must stay on the input so typing
@@ -1369,7 +1352,7 @@ can go on.
 
 ### fltktest-wizard
 
-`fltktest/wizard`: [port source](../examples/upstream/src/main/scala/fltktest/Wizard.scala)
+`fltktest/wizard`: [program](../examples/ports/src/main/scala/fltktest/Wizard.scala) (standalone), [its check](../examples/upstream/src/main/scala/fltktest/WizardCheck.scala)
 
 - **Ported from:** [FLTK `test/wizard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/wizard.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
 - **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
@@ -1381,10 +1364,10 @@ FLTK test/wizard.cxx: an Fl_Wizard with three labelled panels and
 
 ### go-choice
 
-`go/choice`: [port source](../examples/upstream/src/main/scala/go/Choice.scala)
+`go/choice`: [program](../examples/ports/src/main/scala/go/Choice.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/ChoiceCheck.scala)
 
 - **Ported from:** [go-fltk `examples/choice/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/choice/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 38 MB (peak RSS 108 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 38 MB (peak RSS 107 MB), CPU 0.15 s over 1.1 s
 
 go-fltk examples/choice/main.go: a Choice whose items add, insert, remove
 and relabel items of the same menu.
@@ -1399,10 +1382,10 @@ Relabeling doesn't move items and is fine inside.
 
 ### go-crud
 
-`go/crud`: [port source](../examples/upstream/src/main/scala/go/Crud.scala)
+`go/crud`: [program](../examples/ports/src/main/scala/go/Crud.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/CrudCheck.scala)
 
 - **Ported from:** [go-fltk `examples/7GUIs/crud/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/crud/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 92 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 93 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
 
 go-fltk 7GUIs/crud/main.go: 7GUIs task 5, a CRUD list of names with a
 surname-prefix filter. Each browser line carries the user id as data.
@@ -1411,10 +1394,10 @@ surname-prefix filter. Each browser line carries the user id as data.
 
 ### go-grid
 
-`go/grid`: [port source](../examples/upstream/src/main/scala/go/Grid.scala)
+`go/grid`: [program](../examples/ports/src/main/scala/go/Grid.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/GridCheck.scala)
 
 - **Ported from:** [go-fltk `examples/grid/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/grid/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 38 MB (peak RSS 108 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 38 MB (peak RSS 107 MB), CPU 0.15 s over 1.1 s
 
 go-fltk examples/grid (MIT, Piotr Wieczorek): five buttons in a 3x3 Grid.
 
@@ -1422,10 +1405,10 @@ go-fltk examples/grid (MIT, Piotr Wieczorek): five buttons in a 3x3 Grid.
 
 ### go-help-view
 
-`go/help_view`: [port source](../examples/upstream/src/main/scala/go/HelpView.scala)
+`go/help_view`: [program](../examples/ports/src/main/scala/go/HelpView.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/HelpViewCheck.scala)
 
 - **Ported from:** [go-fltk `examples/helpview/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/helpview/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 91 MB (peak RSS 113 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 91 MB (peak RSS 112 MB), CPU 0.15 s over 1.1 s
 
 go-fltk examples/helpview/main.go: an HTML list in a HelpView, with
 buttons scrolling to the top and the bottom.
@@ -1434,10 +1417,10 @@ buttons scrolling to the top and the bottom.
 
 ### go-rgb-image-demo
 
-`go/rgb_image_demo`: [port source](../examples/upstream/src/main/scala/go/RgbImageDemo.scala)
+`go/rgb_image_demo`: [program](../examples/ports/src/main/scala/go/RgbImageDemo.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/RgbImageDemoCheck.scala)
 
 - **Ported from:** [go-fltk `examples/rgb_image/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/rgb_image/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 41 MB (peak RSS 112 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 42 MB (peak RSS 111 MB), CPU 0.19 s over 1.2 s
 
 go-fltk examples/rgb_image/main.go (MIT, (c) 2021 Piotr Wieczorek): RGB
 images from raw bytes and from gray, RGBA and CMYK pixel data (Go's
@@ -1451,7 +1434,7 @@ scaling first would make the copy resample (see `Widget.setImageScaled`).
 
 ### go-styled-text
 
-`go/styled_text`: [port source](../examples/upstream/src/main/scala/go/StyledText.scala)
+`go/styled_text`: [program](../examples/ports/src/main/scala/go/StyledText.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/StyledTextCheck.scala)
 
 - **Ported from:** [go-fltk `examples/styled_text/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/styled_text/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
 - **Resources (smoke run):** memory 47 MB (peak RSS 117 MB), CPU 0.16 s over 1.1 s
@@ -1463,7 +1446,7 @@ go-fltk examples/styled_text/main.go: a text display with a style buffer
 
 ### go-table
 
-`go/table`: [port source](../examples/upstream/src/main/scala/go/Table.scala)
+`go/table`: [program](../examples/ports/src/main/scala/go/Table.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/TableCheck.scala)
 
 - **Ported from:** [go-fltk `examples/table/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/table/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
 - **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
@@ -1475,10 +1458,10 @@ everything drawn in the drawCell hook.
 
 ### go-text-editor
 
-`go/text_editor`: [port source](../examples/upstream/src/main/scala/go/TextEditor.scala)
+`go/text_editor`: [program](../examples/ports/src/main/scala/go/TextEditor.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/TextEditorCheck.scala)
 
 - **Ported from:** [go-fltk `examples/texteditor/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/texteditor/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 106 MB (peak RSS 124 MB), CPU 0.19 s over 1.2 s
+- **Resources (smoke run):** memory 115 MB (peak RSS 133 MB), CPU 0.35 s over 1.1 s
 
 go-fltk examples/texteditor/main.go: a text editor in a Flex column with a
 menu bar, using FLTK's own file chooser (Fl_File_Chooser).
@@ -1494,25 +1477,23 @@ and Open clears the changed flag.
 
 ### go-timeout
 
-`go/timeout`: [port source](../examples/upstream/src/main/scala/go/Timeout.scala)
+`go/timeout`: [program](../examples/ports/src/main/scala/go/Timeout.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/TimeoutCheck.scala)
 
 - **Ported from:** [go-fltk `examples/timeout/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/timeout/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 41 MB (peak RSS 111 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 41 MB (peak RSS 110 MB), CPU 0.17 s over 5.1 s
 
 go-fltk examples/timeout (MIT, Piotr Wieczorek): a button starts a timeout
-that re-arms itself (FLTK's `repeat_timeout`).
-
-Deviation: the period is a field (2s upstream) so the smoke test can see
-several ticks; each click starts another repeating chain, as in Go.
+that re-arms itself (FLTK's `repeat_timeout`) every 2 seconds and prints
+"test"; each click starts another repeating chain, as in Go.
 
 ![go/timeout](screenshots/go_timeout.png)
 
 ### go-toggle
 
-`go/toggle`: [port source](../examples/upstream/src/main/scala/go/Toggle.scala)
+`go/toggle`: [program](../examples/ports/src/main/scala/go/Toggle.scala) (standalone), [its check](../examples/upstream/src/main/scala/go/ToggleCheck.scala)
 
 - **Ported from:** [go-fltk `examples/toggle/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/toggle/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 91 MB (peak RSS 113 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 108 MB), CPU 0.19 s over 1.2 s
 
 go-fltk examples/toggle (MIT, Piotr Wieczorek): a switch-style toggle
 button whose knob (an `@+9circle` symbol label) moves on click.
@@ -1524,7 +1505,7 @@ button whose knob (an `@+9circle` symbol label) moves on click.
 `learn/hello/hello_button`: [program](../examples/learn/src/main/scala/hello/HelloButton.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/hello/HelloButton.scala)
 
 - **Tutorial step:** A first program: a button that changes a text
-- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
 
 The introduction's first program: a button that sets a text.
 
@@ -1535,7 +1516,7 @@ The introduction's first program: a button that sets a text.
 `learn/recipes/arrow_keys`: [program](../examples/learn/src/main/scala/recipes/ArrowKeys.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/ArrowKeys.scala)
 
 - **Recipe:** I want to move something with the arrow keys
-- **Resources (smoke run):** memory 93 MB (peak RSS 115 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 
 The arrow keys move a box: key presses go through FLTK's dispatch to the
 focused widget. A click on the button runs it without taking the focus:
@@ -1549,7 +1530,7 @@ the keys still reach the board afterwards.
 `learn/recipes/background_task`: [program](../examples/learn/src/main/scala/recipes/BackgroundTask.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/BackgroundTask.scala)
 
 - **Recipe:** I want a long task that doesn't freeze the window, with a progress bar and Cancel
-- **Resources (smoke run):** memory 89 MB (peak RSS 114 MB), CPU 0.52 s over 6.1 s
+- **Resources (smoke run):** memory 89 MB (peak RSS 114 MB), CPU 0.54 s over 6.1 s
 - **Reference:** [iced download_progress example](https://github.com/iced-rs/iced/tree/master/examples/download_progress)
 
 A long task on a worker thread with a progress bar and Cancel. The check
@@ -1563,7 +1544,7 @@ cancels it, then lets a second run finish.
 `learn/recipes/bar_chart`: [program](../examples/learn/src/main/scala/recipes/BarChart.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/BarChart.scala)
 
 - **Recipe:** I want a widget that draws a chart of my numbers
-- **Resources (smoke run):** memory 100 MB (peak RSS 121 MB), CPU 0.22 s over 1.2 s
+- **Resources (smoke run):** memory 100 MB (peak RSS 120 MB), CPU 0.21 s over 1.2 s
 
 A widget that draws itself: a bar chart drawn in a draw hook from Scala
 data. The check renders the widget into an image and measures the bars,
@@ -1576,7 +1557,7 @@ and reads back the texts it draws, before and after "Next week".
 `learn/recipes/button_shortcuts`: [program](../examples/learn/src/main/scala/recipes/ButtonShortcuts.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/ButtonShortcuts.scala)
 
 - **Recipe:** I want keyboard shortcuts on buttons (&Save, Ctrl-S)
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 93 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [Fl_Widget::test_shortcut: the & in labels (FLTK 1.4)](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/fl_shortcut.cxx)
 - **Reference:** [TkDocs: the underline option](https://tkdocs.com/tutorial/widgets.html)
 
@@ -1590,7 +1571,7 @@ modifier. The check presses the keys.
 `learn/recipes/calculator`: [program](../examples/learn/src/main/scala/recipes/Calculator.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/Calculator.scala)
 
 - **Recipe:** I want a basic calculator
-- **Resources (smoke run):** memory 90 MB (peak RSS 112 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.19 s over 1.1 s
 - **Reference:** [TkDocs: the classic first GUI exercises](https://tkdocs.com/tutorial/)
 
 A four-function calculator: a [[Grid]] of buttons over a display, each
@@ -1604,7 +1585,7 @@ model (`Calc`) checked here on its own.
 `learn/recipes/click_counter`: [program](../examples/learn/src/main/scala/recipes/ClickCounter.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/ClickCounter.scala)
 
 - **Recipe:** I want a button that does something when it's clicked
-- **Resources (smoke run):** memory 88 MB (peak RSS 110 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 91 MB (peak RSS 113 MB), CPU 0.17 s over 1.1 s
 
 A window with a button that counts its clicks: the smallest program that
 reacts to the user.
@@ -1616,7 +1597,7 @@ reacts to the user.
 `learn/recipes/contact_list`: [program](../examples/learn/src/main/scala/recipes/ContactList.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/ContactList.scala)
 
 - **Recipe:** I want a list with columns: a click shows the details, a double-click opens the line
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.22 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.20 s over 1.1 s
 - **Reference:** [Erco's FLTK cheat page: Fl_Browser with columns](https://www.seriss.com/people/erco/fltk/)
 
 A list with columns to pick from: a click shows the line's details, a
@@ -1633,7 +1614,7 @@ the event, and the arrow key below must not open anything.
 `learn/recipes/custom_dialog`: [program](../examples/learn/src/main/scala/recipes/CustomDialog.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/CustomDialog.scala)
 
 - **Recipe:** I want my own dialog window with OK and Cancel
-- **Resources (smoke run):** memory 95 MB (peak RSS 118 MB), CPU 0.27 s over 1.2 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 117 MB), CPU 0.24 s over 1.1 s
 - **Reference:** [Fl_Window::set_modal (FLTK 1.4)](https://www.fltk.org/doc-1.4/classFl__Window.html)
 
 A hand-made modal dialog that doesn't block: shown, answered, and its
@@ -1665,7 +1646,7 @@ A form where Enter presses OK (a [[ReturnButton]]) and Esc presses Cancel
 `learn/recipes/every_key_or_enter`: [program](../examples/learn/src/main/scala/recipes/EveryKeyOrEnter.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/EveryKeyOrEnter.scala)
 
 - **Recipe:** I want to react on every keystroke, or only on Enter
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.20 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.2 s
 - **Reference:** [Fl_Input_::maybe_do_callback (FLTK 1.4)](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Input_.cxx)
 - **Reference:** [7GUIs: Temperature Converter](https://eugenkiss.github.io/7guis/tasks/)
 
@@ -1679,7 +1660,7 @@ and the default (leaving the field after a change).
 `learn/recipes/feet_to_metres`: [program](../examples/learn/src/main/scala/recipes/FeetToMetres.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/FeetToMetres.scala)
 
 - **Recipe:** I want a unit converter (feet to metres)
-- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 106 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [TkDocs: a first (real) example](https://tkdocs.com/tutorial/firstexample.html)
 - **Reference:** [7GUIs: Temperature Converter](https://eugenkiss.github.io/7guis/tasks/)
 
@@ -1692,7 +1673,7 @@ A feet and metres converter that converts both ways on every keystroke.
 `learn/recipes/folder_tree`: [program](../examples/learn/src/main/scala/recipes/FolderTree.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/FolderTree.scala)
 
 - **Recipe:** I want a tree of folders, and to know which item was picked
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.20 s over 1.2 s
 
 A tree of folders and files built from paths; picking an item shows its
 path. Items are picked the way a click does in FLTK's default single
@@ -1708,7 +1689,7 @@ only react to `TreeReason.Selected`.
 `learn/recipes/maximized_window`: [program](../examples/learn/src/main/scala/recipes/MaximizedWindow.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/MaximizedWindow.scala)
 
 - **Recipe:** I want a window that opens maximized
-- **Resources (smoke run):** memory 172 MB (peak RSS 188 MB), CPU 0.24 s over 1.1 s
+- **Resources (smoke run):** memory 183 MB (peak RSS 187 MB), CPU 0.27 s over 1.2 s
 - **Reference:** [Fl_Window::maximize (FLTK 1.4)](https://www.fltk.org/doc-1.4/classFl__Window.html)
 
 A window that starts maximized, with a button to restore or maximize it
@@ -1723,7 +1704,7 @@ src/Fl_Window.cxx).
 `learn/recipes/menu_bar_options`: [program](../examples/learn/src/main/scala/recipes/MenuBarOptions.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/MenuBarOptions.scala)
 
 - **Recipe:** I want a menu bar with shortcuts, a check item and radio items
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 114 MB), CPU 0.16 s over 1.1 s
 - **Reference:** [Erco's FLTK cheat page: toggling menu items](https://www.seriss.com/people/erco/fltk/)
 - **Reference:** [FLTK examples/menubar-add.cxx](https://github.com/fltk/fltk/blob/master/examples/menubar-add.cxx)
 
@@ -1740,7 +1721,7 @@ inactive items are skipped by `Fl_Menu_Item::test_shortcut`, src/Fl_Menu.cxx).
 `learn/recipes/number_fields`: [program](../examples/learn/src/main/scala/recipes/NumberFields.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/NumberFields.scala)
 
 - **Recipe:** I want fields that only take numbers
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [Fl_Input::handle_key: what numeric inputs accept (FLTK 1.4)](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Input.cxx)
 - **Reference:** [TkDocs: spinbox and scale](https://tkdocs.com/tutorial/morewidgets.html)
 
@@ -1754,7 +1735,7 @@ refuse other characters), and a [[HorValueSlider]] with a step.
 `learn/recipes/pizza_order`: [program](../examples/learn/src/main/scala/recipes/PizzaOrder.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/PizzaOrder.scala)
 
 - **Recipe:** I want check boxes and radio buttons
-- **Resources (smoke run):** memory 93 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [TkDocs: checkbuttons and radiobuttons](https://tkdocs.com/tutorial/widgets.html)
 
 Radio buttons (one size) and check boxes (any toppings), and a summary
@@ -1767,7 +1748,7 @@ that follows them.
 `learn/recipes/placeholder_text`: [program](../examples/learn/src/main/scala/recipes/PlaceholderText.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/PlaceholderText.scala)
 
 - **Recipe:** I want grey hint text in an empty field
-- **Resources (smoke run):** memory 92 MB (peak RSS 115 MB), CPU 0.20 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [Qt: QLineEdit::placeholderText](https://doc.qt.io/qt-6/qlineedit.html#placeholderText-prop)
 - **Reference:** [Fl_Input_::drawtext: where an input draws its text (FLTK 1.4)](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Input_.cxx)
 
@@ -1782,7 +1763,7 @@ typed text, and gone once something is typed.
 `learn/recipes/planet_table`: [program](../examples/learn/src/main/scala/recipes/PlanetTable.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/PlanetTable.scala)
 
 - **Recipe:** I want a table with column headers that sorts when a header is clicked
-- **Resources (smoke run):** memory 112 MB (peak RSS 134 MB), CPU 0.25 s over 1.1 s
+- **Resources (smoke run):** memory 112 MB (peak RSS 133 MB), CPU 0.27 s over 1.2 s
 - **Reference:** [FLTK examples/table-sort.cxx](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-sort.cxx)
 - **Reference:** [NASA Planetary Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/)
 
@@ -1798,7 +1779,7 @@ from what the table draws.
 `learn/recipes/right_click_menu`: [program](../examples/learn/src/main/scala/recipes/RightClickMenu.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/RightClickMenu.scala)
 
 - **Recipe:** I want a menu that opens when I right-click a widget
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [Erco's FLTK cheat page: right-click context menu](https://www.seriss.com/people/erco/fltk/)
 
 A menu that opens on a right click: an invisible Popup3 MenuButton over a
@@ -1815,7 +1796,7 @@ as a click would (harness.Find.pickMenuItem) instead.
 `learn/recipes/scrolling_area`: [program](../examples/learn/src/main/scala/recipes/ScrollingArea.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/ScrollingArea.scala)
 
 - **Recipe:** I want an area that scrolls when its content is bigger than the window
-- **Resources (smoke run):** memory 94 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [iced: scrollable example](https://github.com/iced-rs/iced/tree/master/examples/scrollable)
 - **Reference:** [Fl_Scroll (FLTK 1.4)](https://www.fltk.org/doc-1.4/classFl__Scroll.html)
 
@@ -1833,7 +1814,7 @@ directly in the Scroll would lose it on `scrollTo(0, 0)`.
 `learn/recipes/settings_form`: [program](../examples/learn/src/main/scala/recipes/SettingsForm.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/SettingsForm.scala)
 
 - **Recipe:** I want a form with Save, Reset, Defaults and Back buttons
-- **Resources (smoke run):** memory 91 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
 
 A settings form with the four usual buttons: Save (checks the fields
 first), Reset (back to the last saved values), Defaults, and Back (asks
@@ -1847,7 +1828,7 @@ while there are unsaved changes.
 `learn/recipes/sketch_pad`: [program](../examples/learn/src/main/scala/recipes/SketchPad.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/SketchPad.scala)
 
 - **Recipe:** I want to draw with the mouse
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [Qt widgets examples: Scribble](https://doc.qt.io/qt-6/examples-widgets.html)
 
 Drawing with the mouse. The check drags real mouse events (push, drags,
@@ -1861,7 +1842,7 @@ the pad drawn into an image; Clear wipes it. It ends with a drawn face.
 `learn/recipes/split_panes`: [program](../examples/learn/src/main/scala/recipes/SplitPanes.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/SplitPanes.scala)
 
 - **Recipe:** I want two panes with a border I can drag between them
-- **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 96 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [TkDocs: paned windows](https://tkdocs.com/tutorial/complex.html)
 - **Reference:** [Fl_Tile (FLTK 1.4)](https://www.fltk.org/doc-1.4/classFl__Tile.html)
 
@@ -1878,7 +1859,7 @@ the resizable child changes first).
 `learn/recipes/stopwatch`: [program](../examples/learn/src/main/scala/recipes/Stopwatch.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/Stopwatch.scala)
 
 - **Recipe:** I want a stopwatch: something that updates on a timer
-- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.19 s over 2.1 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.18 s over 2.1 s
 - **Reference:** [iced stopwatch example](https://github.com/iced-rs/iced/tree/master/examples/stopwatch)
 
 A stopwatch: a repeating timer refreshes the display from the clock while
@@ -1893,7 +1874,7 @@ left, and resets it, so the screenshot shows 0:00.0.
 `learn/recipes/theme_switcher`: [program](../examples/learn/src/main/scala/recipes/ThemeSwitcher.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/ThemeSwitcher.scala)
 
 - **Recipe:** I want a more modern look, or a dark theme
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [TkDocs: styles and themes](https://tkdocs.com/tutorial/styles.html)
 - **Reference:** [fltk-rs book: style](https://fltk-rs.github.io/fltk-book/)
 
@@ -1912,7 +1893,7 @@ asked for, give or take rounding.
 `learn/recipes/toolbar_and_status_bar`: [program](../examples/learn/src/main/scala/recipes/ToolbarAndStatusBar.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/ToolbarAndStatusBar.scala)
 
 - **Recipe:** I want a toolbar and a status bar around the main area
-- **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 96 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
 - **Reference:** [Erco's FLTK cheat page: a toolbar](https://www.seriss.com/people/erco/fltk/)
 - **Reference:** [Qt: main window examples](https://doc.qt.io/qt-6/examples-widgets.html)
 
@@ -1927,7 +1908,7 @@ layout at two sizes, the buttons, and the status line following the text.
 `learn/recipes/validated_form`: [program](../examples/learn/src/main/scala/recipes/ValidatedForm.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/ValidatedForm.scala)
 
 - **Recipe:** I want a button that is enabled only while the form is valid
-- **Resources (smoke run):** memory 93 MB (peak RSS 115 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 93 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [7GUIs: Flight Booker](https://eugenkiss.github.io/7guis/tasks/)
 - **Reference:** [Elm guide: Forms](https://guide.elm-lang.org/architecture/forms.html)
 
@@ -1941,7 +1922,7 @@ every keystroke, with wrong fields shown red.
 `learn/recipes/wizard_pages`: [program](../examples/learn/src/main/scala/recipes/WizardPages.scala) (standalone), [its check](../examples/upstream/src/main/scala/learn/recipes/WizardPages.scala)
 
 - **Recipe:** I want pages with Back and Next buttons
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [Fl_Wizard (FLTK 1.4)](https://www.fltk.org/doc-1.4/classFl__Wizard.html)
 
 Pages shown one at a time with Back and Next buttons (a Wizard). Back is
@@ -1956,7 +1937,7 @@ and `next` on the last do nothing (src/Fl_Wizard.cxx).
 `learn/tictactoe/step1`: [program](../examples/learn/src/main/scala/tictactoe/step1) (standalone), [its check](../examples/upstream/src/main/scala/learn/tictactoe/Step1.scala)
 
 - **Tutorial step:** Tic-tac-toe, step 1: a window with one button
-- **Resources (smoke run):** memory 39 MB (peak RSS 109 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 40 MB (peak RSS 109 MB), CPU 0.17 s over 1.1 s
 
 Tic-tac-toe, step 1: a window with one button.
 
@@ -1967,7 +1948,7 @@ Tic-tac-toe, step 1: a window with one button.
 `learn/tictactoe/step2`: [program](../examples/learn/src/main/scala/tictactoe/step2) (standalone), [its check](../examples/upstream/src/main/scala/learn/tictactoe/Step2.scala)
 
 - **Tutorial step:** Tic-tac-toe, step 2: nine squares that react to clicks
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
 
 Tic-tac-toe, step 2: nine squares that react to clicks.
 
@@ -1978,7 +1959,7 @@ Tic-tac-toe, step 2: nine squares that react to clicks.
 `learn/tictactoe/step3`: [program](../examples/learn/src/main/scala/tictactoe/step3) (standalone), [its check](../examples/upstream/src/main/scala/learn/tictactoe/Step3.scala)
 
 - **Tutorial step:** Tic-tac-toe, step 3: the board as data, taking turns
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 114 MB), CPU 0.19 s over 1.2 s
 
 Tic-tac-toe, step 3: the board as data, taking turns.
 
@@ -2011,7 +1992,7 @@ Tic-tac-toe, step 5: a new-game button, a question, keyboard keys.
 `learn/tictactoe/step6`: [program](../examples/learn/src/main/scala/tictactoe/step6) (standalone), [its check](../examples/upstream/src/main/scala/learn/tictactoe/Step6.scala)
 
 - **Tutorial step:** Tic-tac-toe, step 6: history and going back in time
-- **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 96 MB (peak RSS 116 MB), CPU 0.17 s over 1.1 s
 
 Tic-tac-toe, step 6: history and going back in time.
 
@@ -2022,7 +2003,7 @@ Tic-tac-toe, step 6: history and going back in time.
 `learn/tictactoe/step7`: [program](../examples/learn/src/main/scala/tictactoe/step7) (standalone), [its check](../examples/upstream/src/main/scala/learn/tictactoe/Step7.scala)
 
 - **Tutorial step:** Tic-tac-toe, step 7: highlights, a scheme and a computer opponent
-- **Resources (smoke run):** memory 97 MB (peak RSS 117 MB), CPU 0.24 s over 4.2 s
+- **Resources (smoke run):** memory 96 MB (peak RSS 117 MB), CPU 0.24 s over 4.1 s
 
 Tic-tac-toe, step 7: highlights, a scheme and a computer opponent.
 
@@ -2030,11 +2011,11 @@ Tic-tac-toe, step 7: highlights, a scheme and a computer opponent.
 
 ### moonfltk-menubar-add
 
-`moonfltk/menubar_add`: [port source](../examples/upstream/src/main/scala/moonfltk/MenubarAdd.scala)
+`moonfltk/menubar_add`: [program](../examples/ports/src/main/scala/moonfltk/MenubarAdd.scala) (standalone), [its check](../examples/upstream/src/main/scala/moonfltk/MenubarAddCheck.scala)
 
 - **Ported from:** [MoonFLTK `examples/fltk/menubar-add.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/menubar-add.lua), Copyright (c) 2016 Stefano Trettel, MIT
 - **Which is derived from:** [FLTK `examples/menubar-add.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/menubar-add.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 39 MB (peak RSS 109 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 39 MB (peak RSS 109 MB), CPU 0.16 s over 1.1 s
 
 moonfltk examples/fltk/menubar-add.lua (from FLTK's menubar-add.cxx): a
 menu bar with shortcuts, dividers, radio and toggle items; one callback
@@ -2044,11 +2025,11 @@ prints what was picked.
 
 ### moonfltk-textdisplay-with-colors
 
-`moonfltk/textdisplay_with_colors`: [port source](../examples/upstream/src/main/scala/moonfltk/TextdisplayWithColors.scala)
+`moonfltk/textdisplay_with_colors`: [program](../examples/ports/src/main/scala/moonfltk/TextdisplayWithColors.scala) (standalone), [its check](../examples/upstream/src/main/scala/moonfltk/TextdisplayWithColorsCheck.scala)
 
 - **Ported from:** [MoonFLTK `examples/fltk/textdisplay-with-colors.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/textdisplay-with-colors.lua), Copyright (c) 2016 Stefano Trettel, MIT
 - **Which is derived from:** [FLTK `examples/textdisplay-with-colors.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/textdisplay-with-colors.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 53 MB (peak RSS 124 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 54 MB (peak RSS 124 MB), CPU 0.17 s over 1.1 s
 
 moonfltk examples/fltk/textdisplay-with-colors.lua (from FLTK's
 textdisplay-with-colors.cxx): a text display with a 4-color style table.
@@ -2061,11 +2042,11 @@ this text; it isn't bound in core, so it's left out.
 
 ### moonfltk-tiled-image-demo
 
-`moonfltk/tiled_image_demo`: [port source](../examples/upstream/src/main/scala/moonfltk/TiledImageDemo.scala)
+`moonfltk/tiled_image_demo`: [program](../examples/ports/src/main/scala/moonfltk/TiledImageDemo.scala) (standalone), [its check](../examples/upstream/src/main/scala/moonfltk/TiledImageDemoCheck.scala)
 
 - **Ported from:** [MoonFLTK `examples/fltk/tiled_image.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/tiled_image.lua), Copyright (c) 2016 Stefano Trettel, MIT
 - **Which is derived from:** [FLTK `test/tiled_image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tiled_image.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 39 MB (peak RSS 109 MB), CPU 0.13 s over 0.4 s
+- **Resources (smoke run):** memory 39 MB (peak RSS 108 MB), CPU 0.13 s over 0.4 s
 
 moonfltk examples/fltk/tiled_image.lua (MIT, (c) 2016 Stefano Trettel;
 derived from FLTK's test/tiled_image.cxx): a group's background image
@@ -2073,16 +2054,15 @@ tiled from an XPM. (Named TiledImageDemo: `TiledImage` is the fltk type.)
 
 ### moonfltk-unittest-symbol
 
-`moonfltk/unittest_symbol`: [port source](../examples/upstream/src/main/scala/moonfltk/UnittestSymbol.scala)
+`moonfltk/unittest_symbol`: [program](../examples/ports/src/main/scala/moonfltk/UnittestSymbol.scala) (standalone), [its check](../examples/upstream/src/main/scala/moonfltk/UnittestSymbolCheck.scala)
 
 - **Ported from:** [MoonFLTK `examples/fltk/unittest_symbol.lua`](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/examples/fltk/unittest_symbol.lua), Copyright (c) 2016 Stefano Trettel, MIT
 - **Which is derived from:** [FLTK `test/unittest_symbol.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/unittest_symbol.cxx), Copyright 1998-2025 by Bill Spitzak and others, LGPL-2.0 with FLTK exceptions
-- **Resources (smoke run):** memory 49 MB (peak RSS 119 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 104 MB (peak RSS 123 MB), CPU 0.21 s over 1.2 s
 
 moonfltk examples/fltk/unittest_symbol.lua (MIT, (c) 2016 Stefano
 Trettel; derived from FLTK's test/unittest_symbol.cxx): text with `@`
-symbols, with `measure()` boxes. The selfTest also adds a symbol of its
-own through `Draw.addSymbol`.
+symbols, with `measure()` boxes.
 
 ![moonfltk/unittest_symbol](screenshots/moonfltk_unittest_symbol.png)
 
@@ -2091,7 +2071,7 @@ own through `Draw.addSymbol`.
 `regress/anim_gif_canvas`: [test source](../examples/upstream/src/main/scala/regress/AnimGifCanvas.scala)
 
 - **Regression test:** animated GIF canvas lifecycle
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [FLTK Fl_Anim_GIF_Image: decouple the canvas before deleting it](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Anim_GIF_Image.cxx#L519-L520)
 - **Reference:** [FLTK Fl_Anim_GIF_Image::canvas() keeps a raw widget pointer](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Anim_GIF_Image.cxx#L639-L646)
 - **Reference:** [our AnimGifImage keeps both pointers valid](../modules/fltk-core/src/main/scala/fltk/ImageTypes.scala)
@@ -2108,6 +2088,7 @@ canvas must stop the image.
 `regress/api_additions`: [test source](../examples/upstream/src/main/scala/regress/ApiAdditions.scala)
 
 - **Regression test:** Valuator.step_=, MenuButton.popupType, Tile size range defaults
+- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [Fl_Valuator::step(double)](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Valuator.cxx)
 - **Reference:** [Fl_Menu_Button::handle and draw](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Menu_Button.cxx)
 
@@ -2120,12 +2101,14 @@ a division by 0.1.)
 - `MenuButton.popupType`, instead of writing the type code.
 - `Tile.sizeRangeByIndex/ByChild` with FLTK's default maximum.
 
+![regress/api_additions](screenshots/regress_api_additions.png)
+
 ### regress-awake-burst
 
 `regress/awake_burst`: [test source](../examples/upstream/src/main/scala/regress/AwakeBurst.scala)
 
 - **Regression test:** more than 1023 awakes from a worker burst
-- **Resources (smoke run):** memory 36 MB (peak RSS 106 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 105 MB), CPU 0.16 s over 1.1 s
 - **Reference:** [FLTK Fl_lock.cxx: awake ring of 1024 slots (1023 usable), full ring drops the item](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_lock.cxx#L67-L99)
 - **Reference:** [MoonFLTK fl.cc: frees the message when Fl::awake fails](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/src/fl.cc#L172-L176)
 - **Reference:** [go-fltk Awake: leaks the registry entry when the ring is full](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/fltk.go#L156-L159)
@@ -2142,7 +2125,7 @@ arrive anyway (App.execute queues on our side and coalesces wake-ups).
 `regress/browser_data`: [test source](../examples/upstream/src/main/scala/regress/BrowserData.scala)
 
 - **Regression test:** browser data registry freed on remove/clear/load
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [go-fltk Browser: icons map keyed by line number](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/browser.go#L15)
 - **Reference:** [go-fltk Browser.SetIcon: line-keyed map goes stale on insert/remove](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/browser.go#L153-L165)
 - **Reference:** [our per-browser data registry](../modules/fltk-core/src/main/scala/fltk/Browser.scala)
@@ -2161,7 +2144,7 @@ using it there must be refused rather than corrupt FLTK's pointer.
 `regress/browser_line_range`: [test source](../examples/upstream/src/main/scala/regress/BrowserLineRange.scala)
 
 - **Regression test:** browser line 0 / out of range
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [c3-cfltk fl_file_browser01: crashes with line 0](https://github.com/LukyGuyLucky/cfltk-c3-binding-/blob/d892e85403dce52c04fb0f4213aa07310197817b/examples/fl_file_browser01.c3#L16-L17)
 - **Reference:** [FLTK Fl_Browser::find_line returns NULL out of range](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Browser.cxx#L140-L160)
 - **Reference:** [FLTK Fl_Browser::show/hide dereference find_line unchecked](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Browser.cxx#L768-L793)
@@ -2182,7 +2165,7 @@ leaking the copy. The binding must range-check all of them.
 `regress/channel_many_threads`: [test source](../examples/upstream/src/main/scala/regress/ChannelManyThreads.scala)
 
 - **Regression test:** channel messages from many threads (thread_msg keeps one value; awake ring 1023)
-- **Resources (smoke run):** memory 36 MB (peak RSS 106 MB), CPU 0.29 s over 3.1 s
+- **Resources (smoke run):** memory 35 MB (peak RSS 105 MB), CPU 0.30 s over 3.1 s
 - **Reference:** [FLTK POSIX driver: thread_message is a single static slot](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/drivers/Posix/Fl_Posix_System_Driver.cxx#L377-L393)
 - **Reference:** [FLTK Fl_lock.cxx: awake ring of 1024 slots, 1023 usable](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_lock.cxx#L67-L99)
 - **Reference:** [zfltk channels example: a message can't be 0](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/channels.zig#L8-L12)
@@ -2200,7 +2183,7 @@ stuck in the queue until some unrelated event).
 `regress/close_attached_buffer`: [test source](../examples/upstream/src/main/scala/regress/TextPitfalls.scala)
 
 - **Regression test:** closing a text buffer still used by a display
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [fltk-rs TextBuffer::delete: must not be deleted while a display needs it](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/text.rs#L96-L111)
 - **Reference:** [go-fltk SetBuffer keeps no reference to the buffer](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/text.go#L298-L300)
 - **Reference:** [our TextBuffer ownership check](../modules/fltk-core/src/main/scala/fltk/TextBuffer.scala)
@@ -2251,7 +2234,7 @@ third button.
 `regress/draw_hook_throws`: [test source](../examples/upstream/src/main/scala/regress/DrawHookThrows.scala)
 
 - **Regression test:** a draw hook that throws is reported, no crash
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 113 MB), CPU 0.16 s over 1.1 s
 - **Reference:** [fltk-rs draw shim wraps the closure in catch_unwind](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/macros/widget.rs#L923-L932)
 - **Reference:** [MoonFLTK subclass.cc: lua_error longjmps through FLTK draw](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/src/subclass.cc#L44-L58)
 - **Reference:** [go-fltk text_test.go: a panic unwinding through Run()](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/text_test.go#L8-L35)
@@ -2269,7 +2252,7 @@ loop) unless caught at the trampoline. It must be reported through
 `regress/empty_menu_popup`: [test source](../examples/upstream/src/main/scala/regress/MenuPitfalls.scala)
 
 - **Regression test:** popup on an empty menu
-- **Resources (smoke run):** memory 38 MB (peak RSS 108 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 38 MB (peak RSS 108 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [go-fltk #64: popup() on an empty menu crashes](https://github.com/pwiecz/go-fltk/issues/64)
 - **Reference:** [go-fltk MenuButton.Popup guard](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/menu.go#L179-L185)
 - **Reference:** [fltk-rs MenuButton::popup guard](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/menu.rs#L86-L89)
@@ -2285,7 +2268,7 @@ Also a standalone empty popup array.
 `regress/gc_during_nested_loop`: [test source](../examples/upstream/src/main/scala/regress/GcDuringNestedLoop.scala)
 
 - **Regression test:** garbage collections proceed while a non-UTF-8 file load shows FLTK's alert
-- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.82 s over 1.1 s
+- **Resources (smoke run):** memory 91 MB (peak RSS 114 MB), CPU 0.83 s over 1.1 s
 - **Reference:** [Fl_Text_Buffer transcoding warning](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Text_Buffer.cxx)
 - **Reference:** [Scala Native: GC state only switches for @blocking calls](../docs/research/gc-cpp-interop.md)
 
@@ -2305,7 +2288,7 @@ nonstop, and counts the collections that finish while the alert is up.
 `regress/handle_address_reuse`: [test source](../examples/upstream/src/main/scala/regress/HandleAddressReuse.scala)
 
 - **Regression test:** a deleted widget's handle never equals a new widget created at the same address
-- **Resources (smoke run):** memory 34 MB (peak RSS 104 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 34 MB (peak RSS 104 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [found by research: docs/research/gc-cpp-interop.md](../docs/research/gc-cpp-interop.md)
 
 Handles compared their C++ address in `equals`, so the handle of a deleted
@@ -2338,7 +2321,7 @@ exception, not a NULL or a half-built image.
 `regress/image_replace_loop`: [test source](../examples/upstream/src/main/scala/regress/ImageReplaceLoop.scala)
 
 - **Regression test:** image replaced every frame keeps memory flat
-- **Resources (smoke run):** memory 107 MB (peak RSS 134 MB), CPU 1.41 s over 1.7 s
+- **Resources (smoke run):** memory 107 MB (peak RSS 125 MB), CPU 1.45 s over 1.7 s
 - **Reference:** [MoonFLTK #23: a new PNG every frame grew memory until GC](https://github.com/stetre/moonfltk/issues/23)
 - **Reference:** [cfltk set_image copies the image](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/include/cfltk/cfl_macros.h#L253-L255)
 - **Reference:** [cfltk image delete is release()](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_image.cpp#L87-L89)
@@ -2356,7 +2339,7 @@ macOS; elsewhere only the loop runs).
 `regress/label_special_chars`: [test source](../examples/upstream/src/main/scala/regress/ManualGotchas.scala)
 
 - **Regression test:** @ and & in labels; Labels.escape
-- **Resources (smoke run):** memory 37 MB (peak RSS 107 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 37 MB (peak RSS 107 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [docs/FINDINGS.md §13](../docs/FINDINGS.md)
 - **Reference:** [fltk-rs book: labels and symbols](https://fltk-rs.github.io/fltk-book/print.html)
 
@@ -2385,7 +2368,7 @@ is undefined. `Draw.setLineStyle` rejects it.
 `regress/many_timeouts`: [test source](../examples/upstream/src/main/scala/regress/ManyTimeouts.scala)
 
 - **Regression test:** 2000+ timers through one trampoline
-- **Resources (smoke run):** memory 36 MB (peak RSS 106 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 105 MB), CPU 0.19 s over 1.1 s
 - **Reference:** [FLTK remove_timeout: NULL data is a wildcard, removes all matches](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Timeout.cxx#L276-L300)
 - **Reference:** [MoonFLTK: one C timeout plus a Lua wheel because of this](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/src/handlers.cc#L33-L41)
 - **Reference:** [zfltk addTimeoutEx: frees the data after firing (breaks repeat)](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/src/app.zig#L228-L247)
@@ -2404,7 +2387,7 @@ closure exactly once (research report: timers, "2000+ timers").
 `regress/measure_before_font`: [test source](../examples/upstream/src/main/scala/regress/MeasureBeforeFont.scala)
 
 - **Regression test:** Draw.width / measure / textExtents before any font is set don't crash
-- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.16 s over 1.1 s
 - **Reference:** [FLTK master d2552f83](https://github.com/fltk/fltk/commit/d2552f83)
 - **Reference:** [docs/research/fltk-upstream-status.md](../docs/research/fltk-upstream-status.md)
 
@@ -2421,7 +2404,7 @@ make sure a font is set first. This runs before any window exists.
 `regress/menu_callbacks_freed`: [test source](../examples/upstream/src/main/scala/regress/MenuPitfalls.scala)
 
 - **Regression test:** menu item callbacks freed on clear/remove/re-add/delete
-- **Resources (smoke run):** memory 38 MB (peak RSS 108 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 38 MB (peak RSS 107 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [go-fltk: item callbacks freed only on menu deletion](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/menu.go#L24-L34)
 - **Reference:** [go-fltk Remove/Clear keep the item callbacks](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/menu.go#L86-L95)
 - **Reference:** [zfltk addEx: heap container never freed](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/src/menu.zig#L117-L122)
@@ -2439,7 +2422,7 @@ the old one would leak), and deleting the menu.
 `regress/message_percent`: [test source](../examples/upstream/src/main/scala/regress/MessagePercent.scala)
 
 - **Regression test:** dialog text containing %
-- **Resources (smoke run):** memory 38 MB (peak RSS 109 MB), CPU 0.29 s over 1.1 s
+- **Resources (smoke run):** memory 39 MB (peak RSS 109 MB), CPU 0.28 s over 1.1 s
 - **Reference:** [fltkhs #140: % in dialog text used as a printf format](https://github.com/deech/fltkhs/issues/140)
 - **Reference:** [cfltk dialogs already format with "%s"](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_dialog.cpp#L111-L180)
 - **Reference:** [go-fltk dialogs pass "%s" too](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/dialogs.cxx#L6-L13)
@@ -2455,7 +2438,7 @@ with "%s", so the text must arrive verbatim (and we must not escape it).
 `regress/nested_loop_ended_by_task`: [test source](../examples/upstream/src/main/scala/regress/NestedLoopEndedByTask.scala)
 
 - **Regression test:** a nested loop ended by an App.execute task returns without another event
-- **Resources (smoke run):** memory 32 MB (peak RSS 101 MB), CPU 0.15 s over 1.2 s
+- **Resources (smoke run):** memory 32 MB (peak RSS 100 MB), CPU 0.14 s over 1.2 s
 - **Reference:** [Fl_Darwin_System_Driver::wait: checks, then sleep](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_cocoa.mm)
 
 A nested event loop (a modal dialog) ended by a task (`App.execute`, which is how `gui.exec`
@@ -2485,7 +2468,7 @@ passes them on, and this test records what happens.
 `regress/offscreen_readback`: [test source](../examples/upstream/src/main/scala/regress/OffscreenReadback.scala)
 
 - **Regression test:** offscreen and image-surface readback
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 91 MB (peak RSS 113 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [cfltk Fl_capture_window_part returns the image's data, not a copy](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_draw.cpp#L623-L629)
 - **Reference:** [FLTK fl_read_image: NULL buffer is allocated with new[]](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/fl_read_image.cxx#L29-L31)
 - **Reference:** [go-fltk: fl_create_offscreen needs fl_open_display](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/drawings.cxx#L437-L440)
@@ -2505,7 +2488,7 @@ freed with `delete[]`; surfaces must be popped before they're deleted.
 `regress/program_should_quit`: [test source](../examples/upstream/src/main/scala/regress/ProgramShouldQuit.scala)
 
 - **Regression test:** runUntilQuit returns when FLTK's program_should_quit flag is set (macOS Quit)
-- **Resources (smoke run):** memory 31 MB (peak RSS 101 MB), CPU 0.13 s over 0.4 s
+- **Resources (smoke run):** memory 32 MB (peak RSS 100 MB), CPU 0.15 s over 0.4 s
 - **Reference:** [Fl_cocoa.mm: Quit sets program_should_quit](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_cocoa.mm)
 
 `App.runUntilQuit` kept running after macOS Quit (Cmd-Q): Quit closes the
@@ -2534,7 +2517,7 @@ deadline (the smoke driver would otherwise close the windows at ~1s).
 `regress/rebuild_submenu`: [test source](../examples/upstream/src/main/scala/regress/MenuPitfalls.scala)
 
 - **Regression test:** rebuilding a submenu (clear_submenu + add)
-- **Resources (smoke run):** memory 38 MB (peak RSS 108 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 37 MB (peak RSS 108 MB), CPU 0.16 s over 1.1 s
 - **Reference:** [go-fltk #95: rebuilt submenu crashed on keyboard navigation](https://github.com/pwiecz/go-fltk/issues/95)
 - **Reference:** [MoonFLTK addresses menu items by path, not pointer](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/doc/menu.adoc#L12-L18)
 - **Reference:** [our stale MenuItem handles](../modules/fltk-core/src/main/scala/fltk/MenuItem.scala)
@@ -2550,7 +2533,7 @@ reading freed memory; fresh lookups work and the new callbacks run.
 `regress/remove_backwards`: [test source](../examples/upstream/src/main/scala/regress/RemoveBackwards.scala)
 
 - **Regression test:** removing children backwards by index
-- **Resources (smoke run):** memory 97 MB (peak RSS 118 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 97 MB (peak RSS 118 MB), CPU 0.18 s over 1.2 s
 - **Reference:** [MoonFLTK PR #10: memory corruption removing children](https://github.com/stetre/moonfltk/pull/10)
 - **Reference:** [MoonFLTK groupclear removes backwards](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/src/group.cc#L28-L43)
 - **Reference:** [FLTK Fl_Group::remove(int) shifts the rest down](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Group.cxx#L585-L607)
@@ -2569,7 +2552,7 @@ out-of-range indexes into no-ops, never crashes.
 `regress/research_findings`: [test source](../examples/upstream/src/main/scala/regress/ResearchFindings.scala)
 
 - **Regression test:** Group.clear() in a child's callback is deferred; Tabs.value of the selected tab doesn't throw
-- **Resources (smoke run):** memory 92 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [cfltk Widget_Derived::handle](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/include/cfltk/cfl_widget.hpp)
 - **Reference:** [Fl_Tabs::value(Fl_Widget*) returns 0 when unchanged](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Tabs.cxx)
 - **Reference:** [docs/research/moalyousef-ecosystem.md](../docs/research/moalyousef-ecosystem.md)
@@ -2593,7 +2576,7 @@ the handles die at once, the C++ objects at the next loop.
 `regress/research_fixes`: [test source](../examples/upstream/src/main/scala/regress/ResearchFixes.scala)
 
 - **Regression test:** show() inside within, delete parent then child, self-copy, shared icons, menu own-callback guard
-- **Resources (smoke run):** memory 40 MB (peak RSS 111 MB), CPU 0.46 s over 1.1 s
+- **Resources (smoke run):** memory 40 MB (peak RSS 111 MB), CPU 0.45 s over 1.1 s
 - **Reference:** [Fl_cocoa.mm: makeWindow sets the current group to none](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_cocoa.mm)
 
 Fixes for items of docs/FINDINGS.md found by the research notes:
@@ -2614,7 +2597,7 @@ cfltk while still in FLTK's image pool.
 `regress/resize_event28`: [test source](../examples/upstream/src/main/scala/regress/ResizeEvent28.scala)
 
 - **Regression test:** event 28 on window resize
-- **Resources (smoke run):** memory 92 MB (peak RSS 113 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 112 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [cfltk resize() sends Fl::handle(28, top_window())](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/include/cfltk/cfl_widget.hpp#L58-L65)
 - **Reference:** [zfltk Event.FILLER for event 28](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/src/enums.zig#L328-L330)
 
@@ -2630,7 +2613,7 @@ at 27. zfltk crashed converting it. Our handlers must get it as a plain
 `regress/review_fixes`: [test source](../examples/upstream/src/main/scala/regress/ReviewFixes.scala)
 
 - **Regression test:** browser and menu own-callback guards, App.setFont, Font.count, MultiBrowser.selectedItems
-- **Resources (smoke run):** memory 93 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 93 MB (peak RSS 115 MB), CPU 0.19 s over 1.1 s
 - **Reference:** [Fl_Browser_::select_only uses the item after calling back](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Browser_.cxx)
 - **Reference:** [Fl::set_font(to, from) copies get_font(from)](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/fl_set_font.cxx)
 
@@ -2672,7 +2655,7 @@ live [[PixelBuffer]] must not outlive the buffer.
 `regress/scroll_clear`: [test source](../examples/upstream/src/main/scala/regress/ScrollClear.scala)
 
 - **Regression test:** Fl_Scroll clear keeps its scrollbars
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.2 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [go-fltk #105: removing all children removed the scrollbars](https://github.com/pwiecz/go-fltk/issues/105)
 - **Reference:** [MoonFLTK scrollclear skips the scrollbars](https://github.com/stetre/moonfltk/blob/8c63723dbbc85e41be97e3a4685ab66e4ea72e7b/src/group.cc#L45-L63)
 - **Reference:** [FLTK Fl_Scroll::clear keeps them](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Scroll.cxx#L23-L34)
@@ -2689,7 +2672,7 @@ which the scroll crashes or never scrolls again. `clear()` (FLTK's
 `regress/set_image_copies`: [test source](../examples/upstream/src/main/scala/regress/SetImageCopies.scala)
 
 - **Regression test:** set_image copies the image
-- **Resources (smoke run):** memory 94 MB (peak RSS 117 MB), CPU 0.21 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 116 MB), CPU 0.21 s over 1.1 s
 - **Reference:** [cfltk set_image copies the image](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/include/cfltk/cfl_macros.h#L253-L255)
 - **Reference:** [cfltk set_deimage copies too](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/include/cfltk/cfl_macros.h#L384-L387)
 - **Reference:** [go-fltk (raw FLTK) passes the caller's image](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/widget.go#L184-L189)
@@ -2705,7 +2688,7 @@ caller changes or closes its own, and must keep drawing afterwards.
 `regress/shortcut_command`: [test source](../examples/upstream/src/main/scala/regress/ShortcutCommand.scala)
 
 - **Regression test:** Shortcut.Command / Shortcut.Control equal FLTK's FL_COMMAND / FL_CONTROL
-- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [fl_command_modifier (FLTK 1.4.5)](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_System_Driver.cxx)
 - **Reference:** [the macOS values](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/drivers/Darwin/Fl_Darwin_System_Driver.cxx)
 
@@ -2720,7 +2703,7 @@ FLTK's functions (the window only gives the smoke test an event loop).
 `regress/table_draw_cell_throws`: [test source](../examples/upstream/src/main/scala/regress/TableDrawCellThrows.scala)
 
 - **Regression test:** drawCell/drawItemContent hooks throwing
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [fltk-rs draw_cell shim wraps the closure in catch_unwind](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/macros/table.rs#L394-L411)
 - **Reference:** [fltk-rs draw_item_content shim, same](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/tree.rs#L1195-L1205)
 - **Reference:** [our trampolines' guard](../modules/fltk-core/src/main/scala/fltk/Callbacks.scala)
@@ -2738,7 +2721,7 @@ Same for the tree's `drawItemContent` hook.
 `regress/text_buffer_text_freed`: [test source](../examples/upstream/src/main/scala/regress/TextPitfalls.scala)
 
 - **Regression test:** text buffer text() copied and freed
-- **Resources (smoke run):** memory 203 MB (peak RSS 225 MB), CPU 2.85 s over 2.9 s
+- **Resources (smoke run):** memory 178 MB (peak RSS 216 MB), CPU 2.80 s over 2.9 s
 - **Reference:** [FLTK Fl_Text_Buffer::text() returns a malloc'd copy](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Text_Buffer.cxx#L261-L262)
 - **Reference:** [cfltk Fl_Text_Buffer_text passes it through](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_text.cpp#L345-L348)
 - **Reference:** [cfltk Fl_free_str](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_term.cpp#L922-L924)
@@ -2791,7 +2774,7 @@ null cursor pointer to `Fl_Text_Buffer::undo`; FLTK must cope.)
 `regress/widget_lifecycle`: [test source](../examples/upstream/src/main/scala/regress/WidgetLifecycle.scala)
 
 - **Regression test:** widget lifetime: deletion, canonical handles, foreign widgets
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
 - **Reference:** [go-fltk widget_deletion_test.go](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/widget_deletion_test.go)
 - **Reference:** [go-fltk testGlobalMapsEmpty: every registry empty after teardown](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/widget_deletion_test.go#L24-L39)
 - **Reference:** [go-fltk onDelete unregisters every closure](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/widget.go#L102-L125)
@@ -2820,7 +2803,7 @@ usable, but hooks are refused (cfltk would cast them to the wrong type)
 `regress/window_callback_close`: [test source](../examples/upstream/src/main/scala/regress/ManualGotchas.scala)
 
 - **Regression test:** a window callback replaces the default hide on close
-- **Resources (smoke run):** memory 39 MB (peak RSS 108 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 38 MB (peak RSS 108 MB), CPU 0.19 s over 1.1 s
 - **Reference:** [docs/FINDINGS.md §13](../docs/FINDINGS.md)
 - **Reference:** [fltk-rs FAQ: why does FLTK exit when I hit Escape](https://github.com/fltk-rs/fltk-rs/blob/master/FAQ.md)
 - **Reference:** [FLTK manual: Apple quit event](https://www.fltk.org/doc-1.4/osissues.html)
@@ -2837,7 +2820,7 @@ hides it.
 `regress/window_in_current_group`: [test source](../examples/upstream/src/main/scala/regress/ManualGotchas.scala)
 
 - **Regression test:** a window created before end() is embedded; Window(w, h, title) is always top-level
-- **Resources (smoke run):** memory 92 MB (peak RSS 114 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 92 MB (peak RSS 113 MB), CPU 0.16 s over 1.1 s
 - **Reference:** [docs/FINDINGS.md §13](../docs/FINDINGS.md)
 - **Reference:** [FLTK: only Fl_Window(w, h) resets the current group](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Window.cxx#L70-L86)
 - **Reference:** [fltk-rs book: embedded windows](https://fltk-rs.github.io/fltk-book/print.html)
@@ -2856,7 +2839,7 @@ Our `Window(w, h, title)` does the same, so it is always top-level, while
 `regress/window_show_delete_in_task`: [test source](../examples/upstream/src/main/scala/regress/WindowShowDeleteInTask.scala)
 
 - **Regression test:** windows shown and deleted from App.execute tasks don't leak native memory
-- **Resources (smoke run):** memory 34 MB (peak RSS 104 MB), CPU 1.67 s over 2.6 s
+- **Resources (smoke run):** memory 34 MB (peak RSS 104 MB), CPU 1.63 s over 2.6 s
 - **Reference:** [docs/FINDINGS.md 1.11](../docs/FINDINGS.md)
 - **Reference:** [our task queue (App.drain)](../modules/fltk-core/src/main/scala/fltk/App.scala)
 - **Reference:** [found by the fp soak test](../examples/fp/src/main/scala/harness/FpSoak.scala)
@@ -2871,10 +2854,10 @@ windows from tasks and checks native memory in use (macOS
 
 ### rs-animations
 
-`rs/animations`: [port source](../examples/upstream/src/main/scala/rs/Animations.scala)
+`rs/animations`: [program](../examples/ports/src/main/scala/rs/Animations.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/AnimationsCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/animations.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/animations.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 109 MB (peak RSS 125 MB), CPU 0.50 s over 2.6 s
+- **Resources (smoke run):** memory 109 MB (peak RSS 124 MB), CPU 0.55 s over 2.6 s
 
 fltk-rs examples/animations.rs: a Pixmap label image moved by a repeating timer.
 
@@ -2882,10 +2865,10 @@ fltk-rs examples/animations.rs: a Pixmap label image moved by a repeating timer.
 
 ### rs-calculator
 
-`rs/calculator`: [port source](../examples/upstream/src/main/scala/rs/Calculator.scala)
+`rs/calculator`: [program](../examples/ports/src/main/scala/rs/Calculator.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/CalculatorCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/calculator.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 108 MB (peak RSS 117 MB), CPU 0.20 s over 1.1 s
+- **Resources (smoke run):** memory 108 MB (peak RSS 117 MB), CPU 0.23 s over 1.6 s
 
 fltk-rs examples/calculator.rs: Packs of buttons with shortcuts, each
 emitting a message on a channel; a hand-written `waitEvent` loop does the
@@ -2902,10 +2885,10 @@ reads an empty operand as 0.
 
 ### rs-calculator2
 
-`rs/calculator2`: [port source](../examples/upstream/src/main/scala/rs/Calculator2.scala)
+`rs/calculator2`: [program](../examples/ports/src/main/scala/rs/Calculator2.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/Calculator2Check.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/calculator2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator2.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 108 MB (peak RSS 117 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 110 MB (peak RSS 117 MB), CPU 0.22 s over 1.6 s
 
 fltk-rs examples/calculator2.rs: the dark-themed calculator (flat boxes,
 hover colors via a handle hook, a Frame as display), driven by a channel.
@@ -2920,10 +2903,10 @@ and "=" after CE crashed parsing "".
 
 ### rs-charts
 
-`rs/charts`: [port source](../examples/upstream/src/main/scala/rs/Charts.scala)
+`rs/charts`: [program](../examples/ports/src/main/scala/rs/Charts.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/ChartsCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/charts.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/charts.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 113 MB (peak RSS 128 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 113 MB (peak RSS 127 MB), CPU 0.20 s over 1.2 s
 
 fltk-rs examples/charts.rs: a pie chart whose type a Choice switches.
 
@@ -2931,7 +2914,7 @@ fltk-rs examples/charts.rs: a pie chart whose type a Choice switches.
 
 ### rs-closable-tab
 
-`rs/closable_tab`: [port source](../examples/upstream/src/main/scala/rs/ClosableTab.scala)
+`rs/closable_tab`: [program](../examples/ports/src/main/scala/rs/ClosableTab.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/ClosableTabCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/closable_tab.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/closable_tab.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
 - **Resources (smoke run):** memory 113 MB (peak RSS 127 MB), CPU 0.18 s over 1.1 s
@@ -2940,9 +2923,8 @@ fltk-rs examples/closable_tab.rs: Tabs whose children ask for a close box
 (trigger FL_WHEN_CLOSED) and remove themselves when it is clicked.
 
 FL_WHEN_CLOSED (16) is missing from cfltk's trigger enum, so it is built
-with `CallbackTrigger(16)`. The callback reason can't be faked from code,
-so the close logic takes the reason as a parameter and selfTest calls it
-with `CallbackReason.Closed` directly.
+with `CallbackTrigger(16)`. A tab closes only for the callback reason
+`CallbackReason.Closed`, the click on its close box.
 
 Deviation: a closed tab is deleted (upstream only removes it from the
 tabs, so it is never freed). In a callback the deletion is deferred, so
@@ -2952,10 +2934,10 @@ FLTK can still finish handling the click.
 
 ### rs-closable-tabs2
 
-`rs/closable_tabs2`: [port source](../examples/upstream/src/main/scala/rs/ClosableTabs2.scala)
+`rs/closable_tabs2`: [program](../examples/ports/src/main/scala/rs/ClosableTabs2.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/ClosableTabs2Check.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/closable_tabs2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/closable_tabs2.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 123 MB (peak RSS 127 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 119 MB (peak RSS 125 MB), CPU 0.20 s over 1.1 s
 
 fltk-rs examples/closable_tabs2.rs: home-made closable tabs (a Pack of
 label+close buttons over a contents Group) driven by a channel.
@@ -2969,10 +2951,10 @@ closing the front tab later shows nothing), and a closed tab is deleted
 
 ### rs-composite-widgets
 
-`rs/composite_widgets`: [port source](../examples/upstream/src/main/scala/rs/CompositeWidgets.scala)
+`rs/composite_widgets`: [program](../examples/ports/src/main/scala/rs/CompositeWidgets.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/CompositeWidgetsCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/composite_widgets.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/composite_widgets.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 98 MB (peak RSS 117 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 98 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
 
 fltk-rs examples/composite_widgets.rs: a "button" made of a Group (with a
 close button inside) that runs its callback when pushed.
@@ -2986,7 +2968,7 @@ others fill the space instead of leaving a gap.
 
 ### rs-counter
 
-`rs/counter`: [port source](../examples/upstream/src/main/scala/rs/Counter.scala)
+`rs/counter`: [program](../examples/ports/src/main/scala/rs/Counter.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/CounterCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/counter.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
 - **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.16 s over 1.1 s
@@ -2997,10 +2979,10 @@ fltk-rs examples/counter.rs: a themed +/- counter in a column Flex.
 
 ### rs-counter2
 
-`rs/counter2`: [port source](../examples/upstream/src/main/scala/rs/Counter2.scala)
+`rs/counter2`: [program](../examples/ports/src/main/scala/rs/Counter2.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/Counter2Check.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/counter2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter2.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.17 s over 1.1 s
 
 fltk-rs examples/counter2.rs: the counter driven by a channel and an
 `App.waitEvent()` loop (Rust's `app.wait()`).
@@ -3009,10 +2991,10 @@ fltk-rs examples/counter2.rs: the counter driven by a channel and an
 
 ### rs-counter3
 
-`rs/counter3`: [port source](../examples/upstream/src/main/scala/rs/Counter3.scala)
+`rs/counter3`: [program](../examples/ports/src/main/scala/rs/Counter3.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/Counter3Check.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/counter3.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter3.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 99 MB (peak RSS 119 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 101 MB (peak RSS 119 MB), CPU 0.20 s over 1.2 s
 
 fltk-rs examples/counter3.rs: a Flutter-like counter, with a draw hook
 adding a shadow under the app bar.
@@ -3021,10 +3003,10 @@ adding a shadow under the app bar.
 
 ### rs-counter4
 
-`rs/counter4`: [port source](../examples/upstream/src/main/scala/rs/Counter4.scala)
+`rs/counter4`: [program](../examples/ports/src/main/scala/rs/Counter4.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/Counter4Check.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/counter4.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/counter4.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 106 MB), CPU 0.15 s over 1.1 s
 
 fltk-rs examples/counter4.rs: a model that signals changes with a custom
 event (40) sent through `App.handleMain`, picked up by the frame's handler.
@@ -3033,7 +3015,7 @@ event (40) sent through `App.handleMain`, picked up by the frame's handler.
 
 ### rs-custom-choice
 
-`rs/custom_choice`: [port source](../examples/upstream/src/main/scala/rs/CustomChoice.scala)
+`rs/custom_choice`: [program](../examples/ports/src/main/scala/rs/CustomChoice.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/CustomChoiceCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/custom_choice.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/custom_choice.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
 - **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.22 s over 1.1 s
@@ -3049,10 +3031,10 @@ focus) keeps the current choice; upstream set the frame's label to "".
 
 ### rs-custom-dial
 
-`rs/custom_dial`: [port source](../examples/upstream/src/main/scala/rs/CustomDial.scala)
+`rs/custom_dial`: [program](../examples/ports/src/main/scala/rs/CustomDial.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/CustomDialCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/custom_dial.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/custom_dial.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 99 MB (peak RSS 119 MB), CPU 0.19 s over 1.1 s
 
 fltk-rs examples/custom_dial.rs: a custom widget made of a Group with a
 draw hook, wrapped in a class with its own state (`widget_extends!`).
@@ -3061,10 +3043,10 @@ draw hook, wrapped in a class with its own state (`widget_extends!`).
 
 ### rs-custom-popup
 
-`rs/custom_popup`: [port source](../examples/upstream/src/main/scala/rs/CustomPopup.scala)
+`rs/custom_popup`: [program](../examples/ports/src/main/scala/rs/CustomPopup.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/CustomPopupCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/custom_popup.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/custom_popup.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 41 MB (peak RSS 111 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 41 MB (peak RSS 111 MB), CPU 0.20 s over 1.1 s
 
 fltk-rs examples/custom_popup.rs: a popup menu made of a borderless
 modal window of buttons, run with a nested event loop.
@@ -3076,10 +3058,10 @@ popup without picking (Esc) returns "" instead of the last pick again.
 
 ### rs-defaults
 
-`rs/defaults`: [port source](../examples/upstream/src/main/scala/rs/Defaults.scala)
+`rs/defaults`: [program](../examples/ports/src/main/scala/rs/Defaults.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/DefaultsCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/defaults.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/defaults.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 41 MB (peak RSS 111 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 41 MB (peak RSS 111 MB), CPU 0.17 s over 1.2 s
 
 fltk-rs examples/defaults.rs: global theming (colors, font, box types,
 border radius) set through App before any widget is created.
@@ -3088,10 +3070,10 @@ border radius) set through App before any widget is created.
 
 ### rs-editor
 
-`rs/editor`: [port source](../examples/upstream/src/main/scala/rs/Editor.scala)
+`rs/editor`: [program](../examples/ports/src/main/scala/rs/Editor.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/EditorCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/editor.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/editor.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 114 MB (peak RSS 129 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 116 MB (peak RSS 131 MB), CPU 0.30 s over 1.1 s
 
 fltk-rs examples/editor.rs ("Ted"): a minimal text editor with a system
 menu bar, file dialogs and drag-and-drop of files.
@@ -3107,10 +3089,10 @@ mark it saved only after a successful write, and show an alert on failure.
 
 ### rs-editor2
 
-`rs/editor2`: [port source](../examples/upstream/src/main/scala/rs/Editor2.scala)
+`rs/editor2`: [program](../examples/ports/src/main/scala/rs/Editor2.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/Editor2Check.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/editor2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/editor2.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 114 MB (peak RSS 129 MB), CPU 0.20 s over 1.1 s
+- **Resources (smoke run):** memory 115 MB (peak RSS 129 MB), CPU 0.21 s over 1.1 s
 
 fltk-rs examples/editor2.rs ("RustyEd"): an editor driven by messages,
 with save state shown in the title and menu, file dialogs and printing.
@@ -3125,17 +3107,17 @@ says so and the text stays unsaved.
 Save's inactive state and Quit's red label are set through `MenuItem`
 setters, as upstream does. The macOS menu bar ignores those (see "The
 macOS menu bar ignores item setters" in docs/manual/gotchas.md): FLTK's
-menu array changes, and the self-test checks that, but the native menu
-keeps showing the state of the last `add`.
+menu array changes, and the check checks that, but the native menu keeps
+showing the state of the last `add`.
 
 ![rs/editor2](screenshots/rs_editor2.png)
 
 ### rs-fb
 
-`rs/fb`: [port source](../examples/upstream/src/main/scala/rs/Fb.scala)
+`rs/fb`: [program](../examples/ports/src/main/scala/rs/Fb.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/FbCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/fb.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/fb.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 115 MB (peak RSS 162 MB), CPU 0.95 s over 1.1 s
+- **Resources (smoke run):** memory 136 MB (peak RSS 170 MB), CPU 1.00 s over 1.1 s
 
 fltk-rs examples/fb.rs: a bouncing circle rendered into a framebuffer
 that the frame shows without copying.
@@ -3149,10 +3131,10 @@ after that) and a 16 ms repeating timer drives the frames.
 
 ### rs-flex
 
-`rs/flex`: [port source](../examples/upstream/src/main/scala/rs/Flex.scala)
+`rs/flex`: [program](../examples/ports/src/main/scala/rs/Flex.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/FlexCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/flex.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/flex.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 53 MB (peak RSS 123 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 53 MB (peak RSS 123 MB), CPU 0.18 s over 1.1 s
 
 fltk-rs examples/flex.rs: a login form built from nested Flex rows and
 columns, centered by flexible spacer frames.
@@ -3161,7 +3143,7 @@ columns, centered by flexible spacer frames.
 
 ### rs-format-text
 
-`rs/format_text`: [port source](../examples/upstream/src/main/scala/rs/FormatText.scala)
+`rs/format_text`: [program](../examples/ports/src/main/scala/rs/FormatText.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/FormatTextCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/format_text.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/format_text.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
 - **Resources (smoke run):** memory 94 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
@@ -3181,10 +3163,10 @@ followed the cursor.
 
 ### rs-frames
 
-`rs/frames`: [port source](../examples/upstream/src/main/scala/rs/Frames.scala)
+`rs/frames`: [program](../examples/ports/src/main/scala/rs/Frames.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/FramesCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/frames.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/frames.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 88 MB (peak RSS 159 MB), CPU 0.24 s over 1.2 s
+- **Resources (smoke run):** memory 89 MB (peak RSS 159 MB), CPU 0.24 s over 1.2 s
 
 fltk-rs examples/frames.rs: one frame per box type, labelled with its
 name.
@@ -3193,7 +3175,7 @@ name.
 
 ### rs-gradients
 
-`rs/gradients`: [port source](../examples/upstream/src/main/scala/rs/Gradients.scala)
+`rs/gradients`: [program](../examples/ports/src/main/scala/rs/Gradients.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/GradientsCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/gradients.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/gradients.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
 - **Resources (smoke run):** memory 39 MB (peak RSS 110 MB), CPU 0.16 s over 1.1 s
@@ -3206,7 +3188,7 @@ drops it).
 
 ### rs-hello-button
 
-`rs/hello_button`: [port source](../examples/upstream/src/main/scala/rs/HelloButton.scala)
+`rs/hello_button`: [program](../examples/ports/src/main/scala/rs/HelloButton.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/HelloButtonCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/hello_button.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/hello_button.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
 - **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
@@ -3217,10 +3199,10 @@ fltk-rs examples/hello_button.rs
 
 ### rs-hello-flex
 
-`rs/hello_flex`: [port source](../examples/upstream/src/main/scala/rs/HelloFlex.scala)
+`rs/hello_flex`: [program](../examples/ports/src/main/scala/rs/HelloFlex.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/HelloFlexCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/hello_flex.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/hello_flex.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
 
 fltk-rs examples/hello_flex.rs.
 
@@ -3228,7 +3210,7 @@ fltk-rs examples/hello_flex.rs.
 
 ### rs-hello-svg
 
-`rs/hello_svg`: [port source](../examples/upstream/src/main/scala/rs/HelloSvg.scala)
+`rs/hello_svg`: [program](../examples/ports/src/main/scala/rs/HelloSvg.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/HelloSvgCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/hello_svg.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/hello_svg.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
 - **Resources (smoke run):** memory 42 MB (peak RSS 113 MB), CPU 0.17 s over 1.1 s
@@ -3242,10 +3224,10 @@ Deviation: the label image is scaled after it is set, not before.
 
 ### rs-image-example
 
-`rs/image_example`: [port source](../examples/upstream/src/main/scala/rs/ImageExample.scala)
+`rs/image_example`: [program](../examples/ports/src/main/scala/rs/ImageExample.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/ImageExampleCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/image.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/image.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 42 MB (peak RSS 115 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 42 MB (peak RSS 113 MB), CPU 0.17 s over 1.1 s
 
 fltk-rs examples/image.rs: a SharedImage as a label image, scaled after
 it was set. (Named ImageExample: an `rs.Image` would clash with `fltk.Image`.)
@@ -3254,7 +3236,7 @@ it was set. (Named ImageExample: an `rs.Image` would clash with `fltk.Image`.)
 
 ### rs-menu-button
 
-`rs/menu_button`: [port source](../examples/upstream/src/main/scala/rs/MenuButton.scala)
+`rs/menu_button`: [program](../examples/ports/src/main/scala/rs/MenuButton.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/MenuButtonCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/menubutton.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/menubutton.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
 - **Resources (smoke run):** memory 41 MB (peak RSS 111 MB), CPU 0.16 s over 1.1 s
@@ -3265,10 +3247,10 @@ fltk-rs examples/menubutton.rs: a right-click popup menu over a frame.
 
 ### rs-messages
 
-`rs/messages`: [port source](../examples/upstream/src/main/scala/rs/Messages.scala)
+`rs/messages`: [program](../examples/ports/src/main/scala/rs/Messages.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/MessagesCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/messages.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/messages.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 97 MB (peak RSS 113 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 114 MB), CPU 0.21 s over 3.6 s
 
 fltk-rs examples/messages.rs: a worker thread sends a message every second
 through a channel; the `waitEvent` loop applies it to a frame.
@@ -3277,10 +3259,10 @@ through a channel; the `waitEvent` loop applies it to a frame.
 
 ### rs-paint
 
-`rs/paint`: [port source](../examples/upstream/src/main/scala/rs/Paint.scala)
+`rs/paint`: [program](../examples/ports/src/main/scala/rs/Paint.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/PaintCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/paint.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/paint.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 115 MB (peak RSS 134 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 115 MB (peak RSS 130 MB), CPU 0.21 s over 1.2 s
 
 fltk-rs examples/paint.rs: drawing with the mouse into an ImageSurface
 that a frame shows.
@@ -3293,10 +3275,10 @@ each draw is closed (Rust drops it); the surface is closed with the frame.
 
 ### rs-pong
 
-`rs/pong`: [port source](../examples/upstream/src/main/scala/rs/Pong.scala)
+`rs/pong`: [program](../examples/ports/src/main/scala/rs/Pong.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/PongCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/pong.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/pong.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 119 MB (peak RSS 125 MB), CPU 0.36 s over 1.1 s
+- **Resources (smoke run):** memory 126 MB (peak RSS 127 MB), CPU 0.38 s over 1.1 s
 
 fltk-rs examples/pong.rs: a window draw hook (the paddle), a handle hook
 (mouse and keys) and a timer moving a ball widget. Rust's idle callback
@@ -3306,10 +3288,10 @@ with `app::sleep(0.016)` is a 16 ms repeating timer here.
 
 ### rs-popup-browser
 
-`rs/popup_browser`: [port source](../examples/upstream/src/main/scala/rs/PopupBrowser.scala)
+`rs/popup_browser`: [program](../examples/ports/src/main/scala/rs/PopupBrowser.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/PopupBrowserCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/popup_browser.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/popup_browser.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 49 MB (peak RSS 120 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 49 MB (peak RSS 119 MB), CPU 0.20 s over 1.1 s
 
 fltk-rs examples/popup_browser.rs: a HoldBrowser with columns and a
 right-click popup menu.
@@ -3318,7 +3300,7 @@ right-click popup menu.
 
 ### rs-prefs
 
-`rs/prefs`: [port source](../examples/upstream/src/main/scala/rs/Prefs.scala)
+`rs/prefs`: [program](../examples/ports/src/main/scala/rs/Prefs.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/PrefsCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/prefs.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/prefs.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
 - **Resources (smoke run):** memory 39 MB (peak RSS 109 MB), CPU 0.17 s over 1.1 s
@@ -3330,7 +3312,8 @@ Deviations: the original uses `Root::USER_L` (the user's real preferences
 folder); this port writes under a fresh temp directory instead, so running
 it never touches the user's preferences (the directory and its file stay
 after the run). It also shows the printed lines in a window, since the
-example runner needs an event loop.
+example runner needs an event loop; the window gives only the file's
+name, as its directory is a temp directory of this machine.
 
 FLTK writes the file when the root is closed (cfltk binds no `flush()`),
 as Rust's drop does at the end of `main`: here after `App.run()`.
@@ -3339,10 +3322,10 @@ as Rust's drop does at the end of `main`: here after `App.run()`.
 
 ### rs-rgb
 
-`rs/rgb`: [port source](../examples/upstream/src/main/scala/rs/Rgb.scala)
+`rs/rgb`: [program](../examples/ports/src/main/scala/rs/Rgb.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/RgbCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/rgb.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/rgb.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 161 MB (peak RSS 181 MB), CPU 0.83 s over 1.4 s
+- **Resources (smoke run):** memory 163 MB (peak RSS 184 MB), CPU 1.02 s over 1.4 s
 
 fltk-rs examples/rgb.rs: an XOR pattern computed per draw, pushed through
 RgbImage's conversions (sRGB, blur, RGBA to RGB) and drawn.
@@ -3351,10 +3334,10 @@ RgbImage's conversions (sRGB, blur, RGBA to RGB) and drawn.
 
 ### rs-rounded-images
 
-`rs/rounded_images`: [port source](../examples/upstream/src/main/scala/rs/RoundedImages.scala)
+`rs/rounded_images`: [program](../examples/ports/src/main/scala/rs/RoundedImages.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/RoundedImagesCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/rounded_images.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/rounded_images.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 170 MB (peak RSS 205 MB), CPU 0.32 s over 1.2 s
+- **Resources (smoke run):** memory 170 MB (peak RSS 199 MB), CPU 0.32 s over 1.2 s
 
 fltk-rs examples/rounded_images.rs: an image converted to each colour
 depth, drawn with an SVG ring on top that rounds its corners. The SVG
@@ -3365,10 +3348,10 @@ converted image is closed with its frame.
 
 ### rs-screens-info
 
-`rs/screens_info`: [port source](../examples/upstream/src/main/scala/rs/ScreensInfo.scala)
+`rs/screens_info`: [program](../examples/ports/src/main/scala/rs/ScreensInfo.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/ScreensInfoCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/screens_info.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/screens_info.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 45 MB (peak RSS 116 MB), CPU 0.20 s over 1.1 s
+- **Resources (smoke run):** memory 45 MB (peak RSS 115 MB), CPU 0.20 s over 1.2 s
 
 fltk-rs examples/screens_info.rs: prints what FLTK knows about the screens.
 (Deviation: the report is also shown in a window, since the example runner
@@ -3378,10 +3361,10 @@ needs an event loop.)
 
 ### rs-shapedwindow-taskbar
 
-`rs/shapedwindow_taskbar`: [port source](../examples/upstream/src/main/scala/rs/ShapedwindowTaskbar.scala)
+`rs/shapedwindow_taskbar`: [program](../examples/ports/src/main/scala/rs/ShapedwindowTaskbar.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/ShapedwindowTaskbarCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/shapedwindow_taskbar.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/shapedwindow_taskbar.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 68 MB (peak RSS 138 MB), CPU 0.20 s over 1.2 s
+- **Resources (smoke run):** memory 65 MB (peak RSS 135 MB), CPU 0.19 s over 1.1 s
 
 fltk-rs examples/shapedwindow_taskbar.rs: a borderless window shaped by an
 image drawn on an ImageSurface, dragged by hand, with a 1x1 window acting
@@ -3394,10 +3377,10 @@ as its taskbar entry. The shape image is closed after `shape = ...`
 
 ### rs-spreadsheet
 
-`rs/spreadsheet`: [port source](../examples/upstream/src/main/scala/rs/Spreadsheet.scala)
+`rs/spreadsheet`: [program](../examples/ports/src/main/scala/rs/Spreadsheet.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/SpreadsheetCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/spreadsheet.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/spreadsheet.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 113 MB (peak RSS 127 MB), CPU 0.22 s over 1.2 s
+- **Resources (smoke run):** memory 113 MB (peak RSS 128 MB), CPU 0.24 s over 1.2 s
 
 fltk-rs examples/spreadsheet.rs: a table whose cells are edited with an
 Input moved over the selected cell; Enter stores the value.
@@ -3410,10 +3393,10 @@ edited cell. Here Enter commits only while the input is shown.
 
 ### rs-sys-simple
 
-`rs/sys_simple`: [port source](../examples/upstream/src/main/scala/rs/SysSimple.scala)
+`rs/sys_simple`: [program](../examples/ports/src/main/scala/rs/SysSimple.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/SysSimpleCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk-sys/examples/sys_simple.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk-sys/examples/sys_simple.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
 
 fltk-sys examples/sys_simple.rs: the raw layer, like Rust's fltk-sys.
 
@@ -3421,10 +3404,10 @@ fltk-sys examples/sys_simple.rs: the raw layer, like Rust's fltk-sys.
 
 ### rs-system-fonts
 
-`rs/system_fonts`: [port source](../examples/upstream/src/main/scala/rs/SystemFonts.scala)
+`rs/system_fonts`: [program](../examples/ports/src/main/scala/rs/SystemFonts.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/SystemFontsCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/system_fonts.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/system_fonts.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 110 MB (peak RSS 178 MB), CPU 0.38 s over 1.6 s
+- **Resources (smoke run):** memory 109 MB (peak RSS 177 MB), CPU 0.38 s over 1.6 s
 
 fltk-rs examples/system_fonts.rs: loads all system fonts and shows each
 name in its own face, one every half second, from a `waitEvent` loop.
@@ -3433,10 +3416,10 @@ name in its own face, one every half second, from a `waitEvent` loop.
 
 ### rs-table
 
-`rs/table`: [port source](../examples/upstream/src/main/scala/rs/Table.scala)
+`rs/table`: [program](../examples/ports/src/main/scala/rs/Table.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/TableCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/table.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/table.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 113 MB (peak RSS 127 MB), CPU 0.24 s over 1.2 s
+- **Resources (smoke run):** memory 124 MB (peak RSS 139 MB), CPU 0.29 s over 1.2 s
 
 fltk-rs examples/table.rs: a 30x26 table drawn cell by cell in drawCell.
 
@@ -3444,10 +3427,10 @@ fltk-rs examples/table.rs: a 30x26 table drawn cell by cell in drawCell.
 
 ### rs-tabs
 
-`rs/tabs`: [port source](../examples/upstream/src/main/scala/rs/Tabs.scala)
+`rs/tabs`: [program](../examples/ports/src/main/scala/rs/Tabs.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/TabsCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/tabs.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/tabs.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 100 MB (peak RSS 118 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 101 MB (peak RSS 118 MB), CPU 0.19 s over 1.1 s
 
 fltk-rs examples/tabs.rs: a widget gallery in a Tabs, laid out with Flex
 and `Tabs.autoLayout`.
@@ -3456,10 +3439,10 @@ and `Tabs.autoLayout`.
 
 ### rs-temp-converter
 
-`rs/temp_converter`: [port source](../examples/upstream/src/main/scala/rs/TempConverter.scala)
+`rs/temp_converter`: [program](../examples/ports/src/main/scala/rs/TempConverter.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/TempConverterCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/temp_converter.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/temp_converter.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 35 MB (peak RSS 106 MB), CPU 0.14 s over 1.1 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 106 MB), CPU 0.16 s over 1.1 s
 
 fltk-rs examples/temp_converter.rs: Celsius/Fahrenheit inputs that update
 each other on every change.
@@ -3468,10 +3451,10 @@ each other on every change.
 
 ### rs-temp-converter2
 
-`rs/temp_converter2`: [port source](../examples/upstream/src/main/scala/rs/TempConverter2.scala)
+`rs/temp_converter2`: [program](../examples/ports/src/main/scala/rs/TempConverter2.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/TempConverter2Check.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/temp_converter2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/temp_converter2.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.16 s over 1.1 s
 
 fltk-rs examples/temp_converter2.rs: the converter as an app object with
 global styles and a channel-driven `waitEvent` loop.
@@ -3480,10 +3463,10 @@ global styles and a channel-driven `waitEvent` loop.
 
 ### rs-terminal
 
-`rs/terminal`: [port source](../examples/upstream/src/main/scala/rs/Terminal.scala)
+`rs/terminal`: [program](../examples/ports/src/main/scala/rs/Terminal.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/TerminalCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/terminal.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/terminal.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 121 MB (peak RSS 136 MB), CPU 0.21 s over 1.1 s
+- **Resources (smoke run):** memory 122 MB (peak RSS 136 MB), CPU 0.24 s over 1.2 s
 
 fltk-rs examples/terminal.rs: the test program of the Terminal wrapper
 (by Jonathan Griffitts): startup tests, then five more sets of tests on
@@ -3502,17 +3485,14 @@ x = 2285, which is off-screen unless there is a second display.
 
 ### rs-threads-windows
 
-`rs/threads_windows`: [port source](../examples/upstream/src/main/scala/rs/ThreadsWindows.scala)
+`rs/threads_windows`: [program](../examples/ports/src/main/scala/rs/ThreadsWindows.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/ThreadsWindowsCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/threads_windows.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/threads_windows.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 39 MB (peak RSS 111 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 37 MB (peak RSS 110 MB), CPU 0.21 s over 3.4 s
 
 fltk-rs examples/threads_windows.rs: buttons start worker threads that
 report back through a channel; results go to the counter and to a second
 window with a HelpView.
-
-Deviation: the worker delay (1s upstream) is a field so the smoke test
-can shorten it.
 
 ![rs/threads_windows](screenshots/rs_threads_windows.png)
 
@@ -3520,10 +3500,10 @@ can shorten it.
 
 ### rs-tile
 
-`rs/tile`: [port source](../examples/upstream/src/main/scala/rs/Tile.scala)
+`rs/tile`: [program](../examples/ports/src/main/scala/rs/Tile.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/TileCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/tile.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/tile.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 94 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 
 fltk-rs examples/tile.rs (FLTK's test/tile.cxx): resizable panes, one of
 them a child window, with a resize box keeping borders away from the edges.
@@ -3534,26 +3514,25 @@ them a child window, with a resize box keeping borders away from the edges.
 
 ### rs-tree
 
-`rs/tree`: [port source](../examples/upstream/src/main/scala/rs/Tree.scala)
+`rs/tree`: [program](../examples/ports/src/main/scala/rs/Tree.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/TreeCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/tree.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/tree.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 93 MB (peak RSS 114 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.19 s over 1.2 s
 
 fltk-rs examples/tree.rs: a tree whose keyboard focus follows the mouse,
 and a multi-selection tree with a button listing the selected items.
 
-Deviations: the focus walk is a method (`followMouse`) so the self-test can
-run it with a known mouse position; the first tree's callback prints only
-for `TreeReason.Selected`, which upstream meant `set_callback_reason` to do.
+Deviation: the first tree's callback prints only for
+`TreeReason.Selected`, which upstream meant `set_callback_reason` to do.
 
 ![rs/tree](screenshots/rs_tree.png)
 
 ### rs-widget-id
 
-`rs/widget_id`: [port source](../examples/upstream/src/main/scala/rs/WidgetId.scala)
+`rs/widget_id`: [program](../examples/ports/src/main/scala/rs/WidgetId.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/WidgetIdCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/widget_id.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/widget_id.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 37 MB (peak RSS 107 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 36 MB (peak RSS 107 MB), CPU 0.16 s over 1.1 s
 
 fltk-rs examples/widget_id.rs: find widgets by id (`withId` /
 `App.widgetFromId`) and keep app state in a `GlobalState`.
@@ -3562,10 +3541,10 @@ fltk-rs examples/widget_id.rs: find widgets by id (`withId` /
 
 ### rs-widget-table
 
-`rs/widget_table`: [port source](../examples/upstream/src/main/scala/rs/WidgetTable.scala)
+`rs/widget_table`: [program](../examples/ports/src/main/scala/rs/WidgetTable.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/WidgetTableCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/widget_table.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/widget_table.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 45 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 45 MB (peak RSS 115 MB), CPU 0.19 s over 1.1 s
 
 fltk-rs examples/widget_table.rs: TableExt.findCell places buttons on the
 cells, using the table as a group.
@@ -3574,10 +3553,10 @@ cells, using the table as a group.
 
 ### rs-wizard
 
-`rs/wizard`: [port source](../examples/upstream/src/main/scala/rs/Wizard.scala)
+`rs/wizard`: [program](../examples/ports/src/main/scala/rs/Wizard.scala) (standalone), [its check](../examples/upstream/src/main/scala/rs/WizardCheck.scala)
 
 - **Ported from:** [fltk-rs `fltk/examples/wizard.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/wizard.rs), Copyright (c) 2021 The fltk-rs Authors, MIT
-- **Resources (smoke run):** memory 104 MB (peak RSS 125 MB), CPU 0.20 s over 1.1 s
+- **Resources (smoke run):** memory 105 MB (peak RSS 125 MB), CPU 0.22 s over 1.1 s
 
 fltk-rs examples/wizard.rs: a button opens a window with a three-page Wizard.
 
@@ -3590,7 +3569,7 @@ fltk-rs examples/wizard.rs: a button opens a window with a three-page Wizard.
 `sevenguis/counter`: [program](../examples/ports/src/main/scala/sevenguis/Counter.scala) (standalone), [its check](../examples/upstream/src/main/scala/sevenguis/CounterCheck.scala)
 
 - **Ported from:** [go-fltk `examples/7GUIs/counter/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/counter/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 31 MB (peak RSS 101 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 32 MB (peak RSS 102 MB), CPU 0.14 s over 1.1 s
 
 7GUIs task 1, Counter (go-fltk examples/7GUIs/counter, MIT): a field
 showing a number and a button that counts up.
@@ -3602,7 +3581,7 @@ showing a number and a button that counts up.
 `sevenguis/flight_booker`: [program](../examples/ports/src/main/scala/sevenguis/FlightBooker.scala) (standalone), [its check](../examples/upstream/src/main/scala/sevenguis/FlightBookerCheck.scala)
 
 - **Ported from:** [go-fltk `examples/7GUIs/flightbooker/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/flightbooker/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 92 MB (peak RSS 117 MB), CPU 0.22 s over 1.3 s
+- **Resources (smoke run):** memory 94 MB (peak RSS 118 MB), CPU 0.24 s over 1.3 s
 
 7GUIs task 3, Flight Booker (go-fltk examples/7GUIs/flightbooker, MIT):
 a one-way or return flight, dates typed as dd.MM.yyyy. An invalid date
@@ -3622,7 +3601,7 @@ return field's red; go-fltk leaves it red.
 `sevenguis/temperature`: [program](../examples/ports/src/main/scala/sevenguis/Temperature.scala) (standalone), [its check](../examples/upstream/src/main/scala/sevenguis/TemperatureCheck.scala)
 
 - **Ported from:** [go-fltk `examples/7GUIs/temperature/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/temperature/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 31 MB (peak RSS 101 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.16 s over 1.1 s
 
 7GUIs task 2, Temperature Converter (go-fltk examples/7GUIs/temperature,
 MIT). Typing in either field converts into the other; invalid input
@@ -3636,7 +3615,7 @@ other field's callback, so the two never update each other in a loop.
 `sevenguis/timer`: [program](../examples/ports/src/main/scala/sevenguis/Timer.scala) (standalone), [its check](../examples/upstream/src/main/scala/sevenguis/TimerCheck.scala)
 
 - **Ported from:** [go-fltk `examples/7GUIs/timer/main.go`](https://github.com/pwiecz/go-fltk/blob/3e944122e7b1f66db5e3a968e679285930c7e10e/examples/7GUIs/timer/main.go), Copyright (c) 2021 Piotr Wieczorek, MIT
-- **Resources (smoke run):** memory 89 MB (peak RSS 110 MB), CPU 0.20 s over 2.6 s
+- **Resources (smoke run):** memory 89 MB (peak RSS 114 MB), CPU 0.22 s over 2.6 s
 
 7GUIs task 4, Timer (go-fltk examples/7GUIs/timer, MIT): a ticker thread
 updates a progress bar through `App.awakeCallback`; a slider sets the
@@ -3655,7 +3634,7 @@ asks. go-fltk shows the time since Reset, which jumps ahead then.
 `upstreambugs/awake_ring_limit`: [test source](../examples/upstream/src/main/scala/upstreambugs/UpstreamBugs.scala)
 
 - **Regression test:** FLTK awake ring: 1023 usable entries, further awakes fail
-- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.21 s over 1.1 s
+- **Resources (smoke run):** memory 34 MB (peak RSS 103 MB), CPU 0.20 s over 1.1 s
 - **Reference:** [FLTK AWAKE_RING_SIZE](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_lock.cxx#L67)
 
 FLTK's awake ring has 1024 slots, of which 1023 are usable (one stays
@@ -3669,7 +3648,7 @@ the call when it is full (FINDINGS 1.3).
 `upstreambugs/depth_zero_images_fail`: [test source](../examples/upstream/src/main/scala/upstreambugs/UpstreamBugs.scala)
 
 - **Regression test:** FLTK fail() is non-zero for valid XBM and tiled images
-- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [FLTK Fl_Image::fail](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Image.cxx#L203-L212)
 - **Reference:** [fltk-rs XbmImage::load checks fail()](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/image.rs#L720)
 
@@ -3684,7 +3663,7 @@ perfectly good XBM bitmap or tiled image "fails" (FINDINGS 3.3). fltk-rs
 `upstreambugs/menu_set_mode_noop`: [test source](../examples/upstream/src/main/scala/upstreambugs/UpstreamBugs.scala)
 
 - **Regression test:** cfltk *_set_mode calls the getter: setting a menu item's mode does nothing
-- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.16 s over 1.1 s
 - **Reference:** [cfltk set_mode calls mode(fl)](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_menu.cpp#L104-L106)
 - **Reference:** [FINDINGS 5.1](../docs/FINDINGS.md#51-fl_menu_x_set_mode-calls-the-getter-cfltk-bug)
 
@@ -3698,7 +3677,7 @@ cfltk `Fl_Menu_Bar_set_mode(i, fl)` calls the getter `mode(fl)` instead of
 `upstreambugs/pointers_kept`: [test source](../examples/upstream/src/main/scala/upstreambugs/UpstreamBugs.scala)
 
 - **Regression test:** constructor labels and Browser column_widths keep the caller's pointer
-- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [cfltk set_column_widths](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_browser.cpp#L124-L126)
 
 FLTK keeps the caller's pointer for widget labels given to constructors
@@ -3712,7 +3691,7 @@ a temporary gets a dangling pointer.
 `upstreambugs/pop_current_returns_null`: [test source](../examples/upstream/src/main/scala/upstreambugs/UpstreamBugs.scala)
 
 - **Regression test:** cfltk Fl_Surface_Device_pop_current always returns NULL
-- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.16 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [cfltk pop_current](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_surface.cpp#L28-L32)
 
 cfltk `Fl_Surface_Device_pop_current` drops the result of
@@ -3725,7 +3704,7 @@ cfltk `Fl_Surface_Device_pop_current` drops the result of
 `upstreambugs/read_image_alpha`: [test source](../examples/upstream/src/main/scala/upstreambugs/UpstreamBugs.scala)
 
 - **Regression test:** macOS: fl_read_image ignores the alpha argument on RGBA surfaces
-- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.14 s over 1.1 s
 - **Reference:** [FLTK fl_read_image](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/fl_read_image.cxx)
 
 On macOS, `fl_read_image(..., alpha)` from an image surface leaves the
@@ -3738,7 +3717,7 @@ alpha bytes at 0 instead of the requested value (FINDINGS 3.7).
 `upstreambugs/remove_timeout_wildcard`: [test source](../examples/upstream/src/main/scala/upstreambugs/UpstreamBugs.scala)
 
 - **Regression test:** FLTK remove_timeout(cb, NULL) removes all timeouts with cb
-- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [FLTK Fl_Timeout::remove_timeout](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Timeout.cxx#L291-L300)
 
 FLTK `Fl::remove_timeout(cb, NULL)` removes every timeout using `cb`,
@@ -3764,7 +3743,7 @@ calls `close(path, 1)` (FINDINGS 7.3).
 `upstreambugs/tree_pathname_unterminated`: [test source](../examples/upstream/src/main/scala/upstreambugs/UpstreamBugs.scala)
 
 - **Regression test:** cfltk Fl_Tree_item_pathname writes no terminator and ignores the length
-- **Resources (smoke run):** memory 33 MB (peak RSS 103 MB), CPU 0.15 s over 1.1 s
+- **Resources (smoke run):** memory 33 MB (peak RSS 102 MB), CPU 0.15 s over 1.1 s
 - **Reference:** [cfltk strncpy without terminator](https://github.com/MoAlyousef/cfltk/blob/f14494e87eb772bdb9eb6cc1881e949218f41f6e/src/cfl_tree.cpp#L609-L619)
 
 cfltk `Fl_Tree_item_pathname` copies with `strncpy(dst, src, strlen(src))`:
@@ -3774,10 +3753,10 @@ no terminator, and the caller's buffer length is ignored (FINDINGS 2.6).
 
 ### zfltk-custom-switch
 
-`zfltk/custom_switch`: [port source](../examples/upstream/src/main/scala/zfltk/CustomSwitch.scala)
+`zfltk/custom_switch`: [program](../examples/ports/src/main/scala/zfltk/CustomSwitch.scala) (standalone), [its check](../examples/upstream/src/main/scala/zfltk/CustomSwitchCheck.scala)
 
 - **Ported from:** [zfltk `examples/customwidget.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/customwidget.zig), Copyright (c) 2021 Mohammed Alyousef, MIT
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.18 s over 1.1 s
+- **Resources (smoke run):** memory 97 MB (peak RSS 116 MB), CPU 0.20 s over 1.1 s
 
 zfltk examples/customwidget.zig (MIT, (c) 2021 Mohammed Alyousef): a
 sliding switch built from boxes, one of them using a custom box type
@@ -3791,7 +3770,7 @@ event handler; here a 16 ms timer moves the knob, so the UI isn't blocked.
 
 ### zfltk-editor
 
-`zfltk/editor`: [port source](../examples/upstream/src/main/scala/zfltk/Editor.scala)
+`zfltk/editor`: [program](../examples/ports/src/main/scala/zfltk/Editor.scala) (standalone), [its check](../examples/upstream/src/main/scala/zfltk/EditorCheck.scala)
 
 - **Ported from:** [zfltk `examples/editor.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/editor.zig), Copyright (c) 2021 Mohammed Alyousef, MIT
 - **Resources (smoke run):** memory 53 MB (peak RSS 123 MB), CPU 0.13 s over 0.4 s
@@ -3805,10 +3784,10 @@ callbacks close over them.
 
 ### zfltk-thread-awake
 
-`zfltk/thread_awake`: [port source](../examples/upstream/src/main/scala/zfltk/ThreadAwake.scala)
+`zfltk/thread_awake`: [program](../examples/ports/src/main/scala/zfltk/ThreadAwake.scala) (standalone), [its check](../examples/upstream/src/main/scala/zfltk/ThreadAwakeCheck.scala)
 
 - **Ported from:** [zfltk `examples/threadawake.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/threadawake.zig), Copyright (c) 2021 Mohammed Alyousef, MIT
-- **Resources (smoke run):** memory 97 MB (peak RSS 116 MB), CPU 0.30 s over 1.1 s
+- **Resources (smoke run):** memory 97 MB (peak RSS 116 MB), CPU 0.32 s over 1.1 s
 
 zfltk examples/threadawake.zig (MIT, Mohammed Alyousef): a worker thread
 animates a label every 10ms.
@@ -3821,10 +3800,10 @@ elsewhere throws), so the worker hands each update to `App.awakeCallback`.
 
 ### zfltk-valuators
 
-`zfltk/valuators`: [port source](../examples/upstream/src/main/scala/zfltk/Valuators.scala)
+`zfltk/valuators`: [program](../examples/ports/src/main/scala/zfltk/Valuators.scala) (standalone), [its check](../examples/upstream/src/main/scala/zfltk/ValuatorsCheck.scala)
 
 - **Ported from:** [zfltk `examples/valuators.zig`](https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/valuators.zig), Copyright (c) 2021 Mohammed Alyousef, MIT
-- **Resources (smoke run):** memory 95 MB (peak RSS 116 MB), CPU 0.19 s over 1.1 s
+- **Resources (smoke run):** memory 95 MB (peak RSS 115 MB), CPU 0.18 s over 1.1 s
 
 zfltk examples/valuators.zig (MIT, Mohammed Alyousef): four valuators
 stacked in a Pack with 40px spacing.

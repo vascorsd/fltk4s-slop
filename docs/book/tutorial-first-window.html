@@ -78,7 +78,7 @@
 <p>This chapter builds a window with a few widgets and runs it. It uses <code>fltk-core</code>, the package <code>fltk</code>.</p>
 <h2 id="the-smallest-program"><a class="anchor" href="#the-smallest-program">The smallest program</a></h2>
 <p>FLTK&#x27;s own <code>test/hello.cxx</code>, ported
-(<a href="../../examples/upstream/src/main/scala/fltktest/Hello.scala">fltktest/Hello.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/fltktest/Hello.scala">fltktest/Hello.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">import</span> fltk.*
 
 <span class="k">val</span> window = Window(340, 180, <span class="s">&quot;hello&quot;</span>)
@@ -125,7 +125,7 @@ then calls <code>end()</code>.</p>
 <p>fltk-rs has a builder style: <code>Frame::default().with_size(...).with_label(...)</code>. The same exists here.
 <code>X()</code> with no arguments creates a zero-sized widget, and the <code>withXxx</code> methods set it up and return it.
 This is the start of fltk-rs&#x27;s <code>counter</code> example
-(<a href="../../examples/upstream/src/main/scala/rs/Counter.scala">rs/Counter.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/rs/Counter.scala">rs/Counter.scala</a>):</p>
 <pre><code class="language-scala">App.setScheme(Scheme.Gtk)
 App.background(0x62, 0x00, 0xee)
 App.setVisibleFocus(false)
@@ -169,7 +169,7 @@ with <a href="api/core/App.html#setScheme"><code>App.setScheme</code></a> before
 <p>By default the user can&#x27;t resize a window. To allow it, give the window a <em>resizable</em> child:
 <a href="api/core/GroupExt.html#resizable"><code>resizable(w)</code></a>. When the window grows, that child grows with it, and the
 others move or stay as FLTK&#x27;s resize rules say. From go-fltk&#x27;s grid example
-(<a href="../../examples/upstream/src/main/scala/go/Grid.scala">go/Grid.scala</a>):</p>
+(<a href="../../examples/ports/src/main/scala/go/Grid.scala">go/Grid.scala</a>):</p>
 <pre><code class="language-scala"><span class="k">val</span> win = Window(320, 180, <span class="s">&quot;&quot;</span>)
 grid = fltk.Grid(0, 0, win.w, win.h)
 <span class="c">// ... buttons placed in the grid ...</span>
@@ -185,7 +185,7 @@ own ported tests in <a href="../../examples/upstream/src/main/scala/fltktest">fl
 <p>When the user clicks the close button, FLTK runs the window&#x27;s <em>callback</em>. The default callback hides
 the window, and <code>App.run()</code> returns once no window is shown. To ask first, or to quit the whole
 program, set your own callback. FLTK also runs a window&#x27;s callback when Escape is pressed, so check
-which event triggered it. From <a href="../../examples/upstream/src/main/scala/rs/Spreadsheet.scala">rs/Spreadsheet.scala</a>:</p>
+which event triggered it. From <a href="../../examples/ports/src/main/scala/rs/Spreadsheet.scala">rs/Spreadsheet.scala</a>:</p>
 <pre><code class="language-scala">wind.setCallback { _ =&gt;
   <span class="k">if</span> App.event == Event.Close <span class="k">then</span> App.quit() <span class="c">// Close only when the close button is clicked</span>
 }</code></pre>
