@@ -15,7 +15,8 @@ import fltk.*
   * folder); this port writes under a fresh temp directory instead, so running
   * it never touches the user's preferences (the directory and its file stay
   * after the run). It also shows the printed lines in a window, since the
-  * example runner needs an event loop.
+  * example runner needs an event loop; the window gives only the file's
+  * name, as its directory is a temp directory of this machine.
   *
   * FLTK writes the file when the root is closed (cfltk binds no `flush()`),
   * as Rust's drop does at the end of `main`: here after `App.run()`.
@@ -31,10 +32,11 @@ object Prefs:
     val title = opts.getString("wintitle", "My Window")
     val lines = List(size.toString, title, opts.name.toString, prefs.filename.toString)
     lines.foreach(println)
+    val shown = lines.init :+ prefs.filename.map(java.io.File(_).getName).toString
 
     val win = Window().withSize(400, 200).withLabel("prefs")
     val out = MultilineOutput(10, 10, 380, 180)
-    out.value = lines.mkString("\n")
+    out.value = shown.mkString("\n")
     win.end()
     win.show()
     App.run()

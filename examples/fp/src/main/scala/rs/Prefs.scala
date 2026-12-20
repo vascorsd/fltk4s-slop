@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/ports/licenses/fltk-rs-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/rs/Prefs.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/rs/Prefs.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package rs
@@ -27,7 +27,7 @@ import harness.Check
   */
 object Prefs extends harness.FpExample:
   def name    = "rs/prefs"
-  def mirrors = Some("examples/upstream/src/main/scala/rs/Prefs.scala")
+  def mirrors = Some("examples/ports/src/main/scala/rs/Prefs.scala")
 
   final case class Ui(win: Window, prefs: Preferences, lines: List[String])
 
@@ -50,7 +50,9 @@ object Prefs extends harness.FpExample:
       _   <- Resource.eval(IO.println(lines.mkString("\n")))
       win <- gui.window(fltk.Window().withSize(400, 200).withLabel("prefs"))
       out <- win.child(fltk.MultilineOutput(10, 10, 380, 180))
-      _   <- Resource.eval(out.exec(_.value = lines.mkString("\n")) >> win.show)
+      // the window gives only the file's name: its directory is a temp directory of this machine
+      shown = lines.init :+ prefs.filename.map(java.io.File(_).getName).toString
+      _   <- Resource.eval(out.exec(_.value = shown.mkString("\n")) >> win.show)
     yield Ui(win, prefs, lines)
 
   def awaitDone(ui: Ui): IO[Unit] = ui.win.closeRequested

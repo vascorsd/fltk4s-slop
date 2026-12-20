@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/ports/licenses/fltk-rs-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/rs/Tree.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/rs/Tree.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package rs
@@ -27,7 +27,7 @@ import harness.{Check, Logic}
   */
 object Tree extends harness.FpExample:
   def name    = "rs/tree"
-  def mirrors = Some("examples/upstream/src/main/scala/rs/Tree.scala")
+  def mirrors = Some("examples/ports/src/main/scala/rs/Tree.scala")
 
   private enum State:
     case MovingUp, MovingDown, Undefined
@@ -174,4 +174,7 @@ object Tree extends harness.FpExample:
       _ <- Check(h > 0, "items laid out")
       _ <- Check(focused, s"focus not on $label")
       _ <- tree.exec(_.handleEvent(Event.Move)) // runs the focus-follows-mouse handler
+      // The first tree lists the working directory, a path of this machine:
+      // fold it under the first folder so the screenshot doesn't show it.
+      _ <- tree.exec(_.items(1).close())
     yield ()

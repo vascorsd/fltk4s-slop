@@ -40,3 +40,6 @@ object TreeCheck extends harness.Example:
     Find.mouse(Event.Move, tree, mx, my)
     Find.mouse(Event.Move, tree, mx, my)
     assert(tree.itemFocus.contains(target), s"focus ${tree.itemFocus.map(_.label)}, not ${target.label}")
+    // The first tree lists the working directory, a path of this machine:
+    // fold it under the first folder so the screenshot doesn't show it.
+    target.close()

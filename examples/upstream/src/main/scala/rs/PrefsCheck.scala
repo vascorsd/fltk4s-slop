@@ -13,7 +13,7 @@ object PrefsCheck extends harness.Example:
   private var file: String = null
 
   def run(): Unit =
-    _root_.rs.Prefs.main(Array.empty)
+    Find.keepingOutput(_root_.rs.Prefs.main(Array.empty))
     // after the smoke test's selfTest: the file the program wrote on its way out
     if file != null then
       val text = String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(file)), "UTF-8")
@@ -25,6 +25,8 @@ object PrefsCheck extends harness.Example:
   override def selfTest(): Unit =
     val lines = Find.all[MultilineOutput].head.value.split('\n').toList
     assert(lines.take(3) == List("400", "Hello", "Some(Options)"), lines.toString)
-    val shown = lines.lift(3).getOrElse("")
-    assert(shown.startsWith("Some(") && shown.endsWith("tempapp.prefs)"), shown)
-    file = shown.stripPrefix("Some(").stripSuffix(")")
+    assert(lines.lift(3).contains("Some(tempapp.prefs)"), s"shown: $lines")
+    // the full path is printed (the window shows only the name)
+    val printed = Find.printed.lift(3).getOrElse("")
+    assert(printed.startsWith("Some(/") && printed.endsWith("/tempapp.prefs)"), printed)
+    file = printed.stripPrefix("Some(").stripSuffix(")")
