@@ -175,3 +175,15 @@ object Find:
   def printed: List[String] = kept.toString("UTF-8").linesIterator.toList
 
   private val kept = java.io.ByteArrayOutputStream() // its methods are synchronized
+
+  /** The macOS system menu bar. FLTK takes a `SysMenuBar` out of its window
+    * (it lives in the screen's menu bar), so [[all]] can't find it; FLTK keeps
+    * it in the global `fl_sys_menu_bar` (FL/Fl_Sys_Menu_Bar.H).
+    */
+  def sysMenuBar: SysMenuBar =
+    Widget.fromRaw(SysMenu.bar).collect { case m: SysMenuBar => m }
+      .getOrElse(throw AssertionError("no system menu bar"))
+
+  @extern
+  private object SysMenu:
+    @name("fl_sys_menu_bar") var bar: Ptr[Byte] = extern

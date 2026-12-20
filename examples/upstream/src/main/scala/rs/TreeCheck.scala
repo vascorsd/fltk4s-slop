@@ -29,7 +29,8 @@ object TreeCheck extends harness.Example:
     assert(none == "No items selected\n", none)
     assert(tree2.select("First/2nd/3rd") && tree2.select("Third"))
     val two = report()
-    assert(two == "In total 2 items selected:\nFirst/2nd/3rd\nThird\n", two)
+    // FLTK's item_pathname starts at the root while the root is shown
+    assert(two == "In total 2 items selected:\nROOT/First/2nd/3rd\nROOT/Third\n", two)
 
     // The mouse moves into the tree (FLTK sends the tree FL_ENTER), then
     // within it, to the middle of the first child: that one gets the focus.

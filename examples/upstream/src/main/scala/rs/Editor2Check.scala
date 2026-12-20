@@ -10,7 +10,7 @@ object Editor2Check extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/editor2.rs")
   def run(): Unit = _root_.rs.Editor2.main(Array.empty)
 
-  private def menu = Find.all[SysMenuBar].head
+  private def menu = Find.sysMenuBar
   private def ed   = Find.all[TextEditor].head
 
   override def selfTest(): Unit =

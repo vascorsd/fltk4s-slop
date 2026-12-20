@@ -26,7 +26,7 @@ object EditorCheck extends harness.Example:
     question
 
   override def selfTest(): Unit =
-    val menu = Find.all[SysMenuBar].head
+    val menu = Find.sysMenuBar
     val ed   = Find.all[TextEditor].head
     // the menu: paths and the red Quit item (cfltk has no shortcut getter)
     val quit = menu.findItem("&File/&Quit\t").getOrElse(throw AssertionError("no Quit item"))
