@@ -43,12 +43,9 @@ object UndoFreshEditor extends harness.Example:
     catch case _: IllegalStateException => ()
     bare.delete()
 
-@extern private object Rusage:
-  def getrusage(who: CInt, r: Ptr[Byte]): CInt = extern
-
 /** `Fl_Text_Buffer::text()` returns a malloc'd copy each call: we copy it
   * into a String and free it. Without the free, 400 reads (`text` and
-  * `textRange`) of a 1 MB buffer leak 400 MB, which the max RSS check catches. Also: the String stays
+  * `textRange`) of a 1 MB buffer leak 400 MB, which the native-memory check catches (macOS). Also: the String stays
   * valid after the buffer changes (it isn't a view).
   */
 object TextBufferTextFreed extends harness.Example:
@@ -64,13 +61,6 @@ object TextBufferTextFreed extends harness.Example:
 
   private var buf: TextBuffer = null
 
-  private def maxRssMb: Long = Zone {
-    val ru = alloc[Byte](256) // struct rusage: 2 timevals, then long ru_maxrss
-    Rusage.getrusage(0, ru) // RUSAGE_SELF
-    val v = (ru + 32).asInstanceOf[Ptr[Long]](0) // bytes on macOS, KiB on Linux
-    if scala.util.Properties.isMac then v >> 20 else v >> 10
-  }
-
   def run(): Unit =
     val w = Window(100, 100, 300, 200, "text freed")
     val d = TextDisplay(0, 0, 300, 200)
@@ -82,12 +72,14 @@ object TextBufferTextFreed extends harness.Example:
 
   override def selfTest(): Unit =
     val first = buf.text
-    val before = maxRssMb
+    val before = harness.NativeMemory.inUse
     var total = 0L
     for _ <- 1 to 200 do total += buf.text.length + buf.textRange(0, 1 << 20).get.length
-    val grown = maxRssMb - before
+    val after = harness.NativeMemory.inUse
     assert(total == 400L * (1 << 20))
-    assert(grown < 150, s"max RSS grew by $grown MB: text() copies leak")
+    // 400 leaked copies of 1 MB would be 400 MB (not checked where the platform can't tell)
+    for b <- before; a <- after do
+      assert(a - b < 150L * 1024 * 1024, s"native memory in use grew by ${(a - b) >> 20} MB: text() copies leak")
     buf.text = "changed"
     assert(first.length == (1 << 20) && first.forall(_ == 'x'), "the copy is independent of the buffer")
 

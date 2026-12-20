@@ -37,11 +37,6 @@ import fltk.*
   * what the allocator keeps cached after free, nor the GC heap (mapped
   * directly), so it shows leaks on the C side (FLTK, Cocoa) clearly.
   */
-@extern
-private object SoakMalloc:
-  // malloc_statistics_t: blocks_in_use, size_in_use, max_size_in_use, size_allocated
-  def malloc_zone_statistics(zone: Ptr[Byte], stats: Ptr[CStruct4[CUnsignedInt, CSize, CSize, CSize]]): Unit = extern
-
 object Soak:
   private val seconds  = scala.sys.env.get("SOAK_SECONDS").flatMap(_.toIntOption).getOrElse(300)
   private val warmup   = math.min(30, math.max(5, seconds / 10))
@@ -72,11 +67,8 @@ object Soak:
     p.waitFor()
     out.toLongOption.getOrElse(-1L)
 
-  /** Native memory in use in every malloc zone, in KB. */
-  private def mallocKb(): Long =
-    val st = stackalloc[CStruct4[CUnsignedInt, CSize, CSize, CSize]]()
-    SoakMalloc.malloc_zone_statistics(null, st)
-    st._2.toLong / 1024
+  /** Native memory in use, in KB; 0 where the platform can't tell, which skips the check. */
+  private def mallocKb(): Long = harness.NativeMemory.inUseKb
 
   /** Inside a callback `delete()` is deferred until the event loop runs,
     * so the editor would still hold the buffer: detach it first.
@@ -203,7 +195,7 @@ object Soak:
               fail(s"resident memory grew ${growth / 1024} MB after warm-up (${warmRss / 1024} -> ${endRss / 1024} MB)")
             val endMalloc = samples.last._5
             val mallocGrowth = endMalloc - warmMalloc
-            if mallocGrowth > 25 * 1024 && mallocGrowth > warmMalloc / 5 then
+            if warmMalloc > 0 && mallocGrowth > 25 * 1024 && mallocGrowth > warmMalloc / 5 then
               fail(s"native memory in use grew ${mallocGrowth / 1024} MB after warm-up (${warmMalloc / 1024} -> ${endMalloc / 1024} MB)")
             if executed.get != posted.get then fail(s"App.execute: ${executed.get} of ${posted.get} ran")
             if received != sent.get then fail(s"channel: $received of ${sent.get} received")

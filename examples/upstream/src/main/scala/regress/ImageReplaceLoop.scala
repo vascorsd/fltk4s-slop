@@ -5,10 +5,6 @@ import scala.scalanative.unsafe.*
 
 import fltk.*
 
-@extern private object MacMalloc:
-  /** macOS `malloc_zone_statistics`; fields: blocks_in_use, size_in_use, max_size_in_use, size_allocated. */
-  def malloc_zone_statistics(zone: Ptr[Byte], stats: Ptr[CStruct4[CUnsignedInt, CSize, CSize, CSize]]): Unit = extern
-
 /** Pitfall: replacing a widget's image every frame. The widget keeps a copy
   * (cfltk's `set_image` copies), so the caller's image has to be closed and
   * the widget's previous copy must be freed by FLTK/cfltk. Memory must stay
@@ -26,14 +22,7 @@ object ImageReplaceLoop extends harness.Example:
   private var frame: Frame = null
 
   /** Bytes in use in the C heap, if this platform can tell. */
-  def heapInUse(): Option[Long] =
-    if LinktimeInfo.isMac then
-      Zone {
-        val s = alloc[CStruct4[CUnsignedInt, CSize, CSize, CSize]]()
-        MacMalloc.malloc_zone_statistics(null, s)
-        Some(s._2.toLong)
-      }
-    else None
+  def heapInUse(): Option[Long] = harness.NativeMemory.inUse
 
   private def replace(i: Int): Unit =
     val px = Array.fill[Byte](200 * 200 * 4)((i & 0xff).toByte)

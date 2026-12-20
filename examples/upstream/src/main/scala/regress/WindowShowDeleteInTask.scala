@@ -5,14 +5,6 @@ import scala.scalanative.unsigned.*
 
 import fltk.*
 
-/** macOS malloc statistics: bytes of native memory in use (not RSS, which
-  * also counts what the allocator keeps cached).
-  */
-@extern
-private object WindowShowDeleteMalloc:
-  // malloc_statistics_t: blocks_in_use, size_in_use, max_size_in_use, size_allocated
-  def malloc_zone_statistics(zone: Ptr[Byte], stats: Ptr[CStruct4[CUnsignedInt, CSize, CSize, CSize]]): Unit = extern
-
 /** Windows shown and deleted by tasks queued with `App.execute` (which is how
   * the cats-effect layer runs all GUI work) leaked about 0.5 MB of native
   * memory each on macOS: tasks ran outside the autorelease pool FLTK keeps
@@ -37,10 +29,7 @@ object WindowShowDeleteInTask extends harness.Example:
   private var before       = 0L
   private var after        = 0L
 
-  private def mallocKb(): Long =
-    val st = stackalloc[CStruct4[CUnsignedInt, CSize, CSize, CSize]]()
-    WindowShowDeleteMalloc.malloc_zone_statistics(null, st)
-    st._2.toLong / 1024
+  private def mallocKb(): Long = harness.NativeMemory.inUseKb
 
   private def step(): Unit =
     val w = Window(200, 100, s"task window $done")
@@ -70,6 +59,9 @@ object WindowShowDeleteInTask extends harness.Example:
 
   override def finalCheck(): Unit =
     if done < total then throw AssertionError(s"only $done of $total windows shown and deleted")
+    if harness.NativeMemory.inUse.isEmpty then
+      println("native memory in use: unknown on this platform, not checked")
+      return
     val grown = after - before
     println(s"native memory in use: ${before / 1024} MB after $warmup windows, ${after / 1024} MB after $total")
     // Leaking, 100 windows grew it by about 48 MB (0.48 MB each); fixed, by

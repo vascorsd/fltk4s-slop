@@ -119,7 +119,10 @@ Smaller and provable first.
    good, so the widget can never be claimed afterwards (`subscribeClaimedEvents` refuses). Removing
    the hook when the last observer leaves would lift that; it needs `Hub` to report it.
 2. **Typed wrappers for core gaps** (FINDINGS §12), where cfltk has the function: only cfltk's C
-   API may be called, by the library, the examples and the tests alike (no shims, no C++ symbols).
+   API may be called, by the library, the examples and the tests alike (no shims, no C++ symbols, no
+   OS APIs; the library must stay portable to Linux). The build's linker settings
+   (`build.sbt`, `fltkLinking`) are still macOS-only: a Linux branch would mirror fltk-sys'
+   `build/link.rs` for Linux.
    Settable event data and animated GIF loading have no cfltk function, so they stay gaps. Done: `Fl::option`, overlay drawing, box borders (`BoxType.dx`…), the
    event dispatcher (`App.setEventDispatch`).
 3. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one

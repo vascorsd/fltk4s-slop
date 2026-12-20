@@ -204,6 +204,11 @@ The tags and commits are listed in the README's "History" section.
       examples left the screenshot comparison: their self-tests still reach the program's state.
     - `App.setEventDispatch` (cfltk's `Fl_event_dispatch`) was added first, as a typed wrapper for
       what cfltk does have.
+    - The library must also stay portable (macOS and Linux), so core lost its Objective-C call: the
+      autorelease pool around each queued task (FINDINGS 1.11) became unnecessary once tasks run
+      from an FLTK awake callback, inside `Fl::wait` and its pool. The tests' memory probes moved
+      into one isolated test helper, `harness.NativeMemory`, linked only on macOS; both leak tests
+      were rerun against the leaking code to see them still fail (48 MB, 406 MB).
 
 ## Key decisions, and why
 

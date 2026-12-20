@@ -96,7 +96,7 @@ lazy val soak = project // 5-minute leak/stability test of fltk-core
   .in(file("examples/soak"))
   .enablePlugins(ScalaNativePlugin)
   .dependsOn(core)
-  .settings(native, publish / skip := true)
+  .settings(native, sharedExamples, publish / skip := true)
 
 lazy val stress = project // threading/GC torture test
   .in(file("examples/stress"))

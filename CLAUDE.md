@@ -2,7 +2,8 @@
 
 FLTK 1.4.5 GUIs from Scala Native through cfltk 1.5.24's C API, modelled on Rust's fltk-rs 1.5.24.
 Layers: `modules/fltk-sys` (generated raw bindings) → `modules/fltk-core` (typed, synchronous,
-GUI-thread-confined) → `modules/fltk-effect` (cats-effect + fs2). macOS arm64 only.
+GUI-thread-confined) → `modules/fltk-effect` (cats-effect + fs2). Built and tested on macOS arm64;
+the code must stay portable to Linux.
 
 Read [docs/HANDOFF.md](docs/HANDOFF.md) before changing anything: the purpose, the process, how to
 verify and the open work, in priority order. [docs/FINDINGS.md](docs/FINDINGS.md) lists every bug
@@ -12,9 +13,13 @@ and quirk known, [docs/JOURNAL.md](docs/JOURNAL.md) how it got here.
 
 - **Correctness first.** Every behaviour claim needs a test or a source reference. Don't invent API
   names: grep. Fix bugs found along the way, add a regression test, record them in FINDINGS.
-- **Only cfltk's C API.** Scala → cfltk → FLTK, in the library, the examples and the tests: no C/C++
-  shims, no FLTK C++ symbols or globals bound by name, nothing else bound beside cfltk. cfltk isn't
-  ours: what it doesn't expose is a gap (FINDINGS §9, §12), not something to work around.
+- **Only cfltk's C API, and portable.** Scala → cfltk → FLTK, in the library, the examples and the
+  tests: no C/C++ shims, no FLTK C++ symbols or globals bound by name, no OS APIs (Objective-C,
+  macOS-only calls). The library must work on macOS and Linux. cfltk isn't ours: what it doesn't
+  expose is a gap (FINDINGS §9, §12), not something to work around. Platform integration, if ever
+  wanted, goes in an isolated piece users opt into. The one exception, test-only:
+  `examples/shared/src/main/scala/harness/NativeMemory.scala` (macOS malloc statistics for the
+  leak tests, linked only on macOS; elsewhere those checks skip).
 - **Never write absolute machine paths** (`/Users/…`, `/home/…`, `/private/…`, `/var/folders`) into
   files. Check before committing: `git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"`
 - **Provenance.** Every ported file starts with the upstream file, its URL at the pinned commit, its
@@ -24,7 +29,8 @@ and quirk known, [docs/JOURNAL.md](docs/JOURNAL.md) how it got here.
   outside a temp dir. When in doubt, don't port it.
 - **Commits**: when asked, with a message explaining why; end with the `Co-Authored-By` line
   requested in the session. Never push. Don't commit secrets.
-- Out of scope unless the user says otherwise: Linux/Windows, CI, publishing, filing upstream reports.
+- Out of scope unless the user says otherwise: running on Linux/Windows, CI, publishing, filing upstream
+  reports. The code must still stay portable (above).
 
 ## Commands
 

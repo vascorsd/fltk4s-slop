@@ -27,23 +27,9 @@ import fltk.effect.*
   * 0.5 MB of native memory each on macOS (docs/FINDINGS.md 1.11, fixed in
   * `App`; regression test regress/window_show_delete_in_task).
   */
-/** macOS malloc statistics: bytes of native memory in use right now, which,
-  * unlike RSS, doesn't count memory the allocator keeps cached after free.
-  */
-@scala.scalanative.unsafe.extern
-private object MallocStats:
-  import scala.scalanative.unsafe.*
-  // malloc_statistics_t: blocks_in_use, size_in_use, max_size_in_use, size_allocated
-  def malloc_zone_statistics(zone: Ptr[Byte], stats: Ptr[CStruct4[CUnsignedInt, CSize, CSize, CSize]]): Unit = extern
-
 object FpSoak:
-  /** Native bytes in use in every malloc zone (KB). */
-  private def mallocKb(): Long =
-    import scala.scalanative.unsafe.*
-    import scala.scalanative.unsigned.*
-    val st = stackalloc[CStruct4[CUnsignedInt, CSize, CSize, CSize]]()
-    MallocStats.malloc_zone_statistics(null, st)
-    (st._2.toLong / 1024)
+  /** Native bytes in use (KB); 0 where the platform can't tell, which skips the check. */
+  private def mallocKb(): Long = harness.NativeMemory.inUseKb
 
   private final case class Parts(
       win: Window, group: Widget[fltk.Group], buttons: List[Button], input: Input,
