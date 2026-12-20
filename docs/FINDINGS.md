@@ -806,3 +806,37 @@ More rules from the FLTK 1.4 manual, collected in [research/fltk-docs.md](resear
   ([Fl_Image](https://www.fltk.org/doc-1.4/classFl__Image.html#aceff9719ed8049b1dd52ed1d0804f6e6)).
   Invalid UTF-8 is shown as CP1252 by default; menu shortcuts are limited to the BMP; there is no
   bidirectional (RTL) editing ([unicode.html#unicode_illegals](https://www.fltk.org/doc-1.4/unicode.html#unicode_illegals)).
+
+## 14. Seen while writing the recipes
+
+Each is shown by the recipe check named, in `examples/upstream/src/main/scala/learn/recipes/`.
+
+- **`@` anywhere in a label can start a symbol (FLTK behaviour).** Besides a leading `@`, the last
+  single `@` after the second character makes the rest of the label a symbol: `fl_draw` looks for it
+  with `strrchr` ([FL]/src/fl_draw.cxx#L239). "Write to ada@example" loses "@example". Escape user
+  text with `Labels.escape`. (`ValidatedForm` avoids `@` in its messages.)
+- **`Fl_Scroll` takes its origin from its children (FLTK behaviour).** Each time it computes its
+  scrollbars, the scroll area starts at the top-left-most child ([FL]/src/Fl_Scroll.cxx#L221-L238),
+  and the positions follow from that ([FL]/src/Fl_Scroll.cxx#L419-L423). Children placed straight in
+  a Scroll with a margin get a negative position after the first draw, and `scrollTo(0, 0)` then
+  puts the first child against the edge. Put the content in one `Group` at the Scroll's corner
+  (`ScrollingArea`).
+- **A table calls back twice for one click (FLTK behaviour).** `Fl_Table::handle` calls back on the
+  push ([FL]/src/Fl_Table.cxx#L891-L893) and again on the release over the same row when `when`
+  includes `FL_WHEN_RELEASE` ([FL]/src/Fl_Table.cxx#L1066-L1079). A header click that sorts must
+  react to one of them (`PlanetTable` checks `App.event == Event.Push`; it sorts twice without it).
+- **`App.eventClicks` stays set during later key events (FLTK behaviour).** On macOS only a mouse
+  down changes `Fl::e_clicks` ([FL]/src/Fl_cocoa.mm#L1102-L1104), so a browser callback caused by an
+  arrow key after a double click still sees it. Check `App.event == Event.Released` as well
+  (`ContactList`).
+- **`Tree.items` starts with the root even when it is hidden (FLTK behaviour).** `Fl_Tree::first()`
+  returns the root whatever `showroot` is ([FL]/src/Fl_Tree.cxx#L1133-L1135) (`FolderTree`).
+- **No typed way to pick a menu item as a click would, or to send input events (binding gap).**
+  cfltk binds neither `Fl_Menu_::picked` nor `Fl_Menu_Item::setonly`, nor setters for FLTK's event
+  data. The recipe checks reach the event data through FLTK's C++ symbol names in the test harness
+  (`harness.Find.key`, `click`, `drag`) and copy `picked`'s logic (`Find.pickMenuItem`); the library
+  doesn't.
+- **API unevenness (binding, DX).** `Spinner` has `step_=` but other valuators only `setStep(a, b)`;
+  a menu button's popup type is `typeCode = MenuButtonType.Popup3.code`; `Tile.sizeRangeByChild`
+  requires a maximum size that FLTK ignores. Candidates for small typed additions.
+

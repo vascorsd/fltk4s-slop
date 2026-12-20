@@ -285,8 +285,10 @@ escape <code>%</code>: write it as is. <strong>Fixed in code</strong> (nothing t
 <a href="findings.html#25--in-dialog-messages-fltk-behaviour">Findings 2.5</a>.
 Test: <a href="examples.html#regress-message-percent"><code>regress/message_percent</code></a>.</p>
 <h3 id="--and--in-labels"><a class="anchor" href="#--and--in-labels"><code>@</code>, <code>&amp;</code> and <code>/</code> in labels</a></h3>
-<p>A leading or trailing <code>@</code> draws a symbol (<code>@-&gt;</code> is an arrow), and <code>&amp;</code> underlines the next character
-as a shortcut. In menu paths, <code>/</code> starts a submenu and a leading <code>_</code> adds a divider. Escape text that
+<p>A leading <code>@</code> draws a symbol (<code>@-&gt;</code> is an arrow), and so does the last single <code>@</code> after the second
+character, which turns the rest of the label into a symbol name: &quot;Write to ada@example&quot; loses
+&quot;@example&quot; (<a href="findings.html#14-seen-while-writing-the-recipes">Findings 14</a>). <code>&amp;</code> underlines the next
+character as a shortcut. In menu paths, <code>/</code> starts a submenu and a leading <code>_</code> adds a divider. Escape text that
 comes from users or files with <a href="api/core/Labels.html#escape"><code>Labels.escape</code></a>, which doubles <code>@</code> and <code>&amp;</code>.
 <strong>Documented</strong>, with a helper.
 <a href="findings.html#13-from-fltks-and-fltk-rss-own-documentation">Findings 13</a>.
@@ -517,6 +519,12 @@ error. <strong>Documented</strong> (in <a href="api/core/Flex.html#apply"><code>
 Caught by the <code>go/crud</code> screenshot in the <a href="examples.html#go-crud">examples catalog</a>.</p>
 <p>After changing the children of a shown <code>Flex</code> (adding, hiding, <code>fixed</code>), call
 <a href="api/core/Flex.html#layout"><code>layout()</code></a>.</p>
+<h3 id="a-scroll-starts-at-its-top-left-most-child"><a class="anchor" href="#a-scroll-starts-at-its-top-left-most-child">A <code>Scroll</code> starts at its top-left-most child</a></h3>
+<p><code>Fl_Scroll</code> computes its scroll area from its children, so a margin left above or beside them is
+lost: after the first draw the position is negative, and <code>scrollTo(0, 0)</code> puts the first child
+against the edge. Put the content in one <code>Group</code> at the Scroll&#x27;s top-left corner. <strong>FLTK behaviour.</strong>
+<a href="findings.html#14-seen-while-writing-the-recipes">Findings 14</a>.
+Test: <a href="examples.html#learn-recipes-scrolling-area"><code>learn/recipes/scrolling_area</code></a>.</p>
 <h2 id="events-and-input"><a class="anchor" href="#events-and-input">Events and input</a></h2>
 <h3 id="what-handle-returns-matters"><a class="anchor" href="#what-handle-returns-matters">What <code>handle</code> returns matters</a></h3>
 <p>FLTK sends Drag and Release only to a widget that returned true for Push, Move and Leave only after
@@ -525,6 +533,17 @@ is FLTK&#x27;s result OR yours, so a hook can&#x27;t stop FLTK&#x27;s handling. 
 your hook first; FLTK&#x27;s handler then runs only if the hook returns false. <strong>Documented.</strong>
 <a href="findings.html#13-from-fltks-and-fltk-rss-own-documentation">Findings 13</a>.
 See <a href="tutorial-callbacks.html">Callbacks and events</a>.</p>
+<h3 id="a-table-calls-back-on-both-the-push-and-the-release"><a class="anchor" href="#a-table-calls-back-on-both-the-push-and-the-release">A table calls back on both the push and the release</a></h3>
+<p>A click on a <code>Table</code> cell or header calls back when the mouse goes down and again when it comes up
+over the same row. Code that toggles or sorts must react to one of them (<code>App.event == Event.Push</code>),
+or the click is undone. <strong>FLTK behaviour.</strong>
+<a href="findings.html#14-seen-while-writing-the-recipes">Findings 14</a>.
+Test: <a href="examples.html#learn-recipes-planet-table"><code>learn/recipes/planet_table</code></a>.</p>
+<h3 id="a-double-click-is-still-counted-during-later-key-events"><a class="anchor" href="#a-double-click-is-still-counted-during-later-key-events">A double click is still counted during later key events</a></h3>
+<p><code>App.eventClicks</code> changes only on a mouse down, so a callback caused by a key after a double click
+still sees the double click. Check the event too (<code>App.event == Event.Released</code>).
+<strong>FLTK behaviour.</strong> <a href="findings.html#14-seen-while-writing-the-recipes">Findings 14</a>.
+Test: <a href="examples.html#learn-recipes-contact-list"><code>learn/recipes/contact_list</code></a>.</p>
 <h3 id="esc-and-cmd-q-go-through-the-window-callback"><a class="anchor" href="#esc-and-cmd-q-go-through-the-window-callback">Esc and Cmd-Q go through the window callback</a></h3>
 <p>Setting a window&#x27;s callback replaces its default &quot;hide&quot;. Esc and the close button then run your
 callback, and on macOS so does Cmd-Q (for each window, until one stays open). Your callback must hide

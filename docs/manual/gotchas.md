@@ -273,8 +273,10 @@ Test: [`regress/message_percent`](../EXAMPLES.md#regress-message-percent).
 
 ### `@`, `&` and `/` in labels
 
-A leading or trailing `@` draws a symbol (`@->` is an arrow), and `&` underlines the next character
-as a shortcut. In menu paths, `/` starts a submenu and a leading `_` adds a divider. Escape text that
+A leading `@` draws a symbol (`@->` is an arrow), and so does the last single `@` after the second
+character, which turns the rest of the label into a symbol name: "Write to ada@example" loses
+"@example" ([Findings 14](../FINDINGS.md#14-seen-while-writing-the-recipes)). `&` underlines the next
+character as a shortcut. In menu paths, `/` starts a submenu and a leading `_` adds a divider. Escape text that
 comes from users or files with [`Labels.escape`](api:Labels.escape), which doubles `@` and `&`.
 **Documented**, with a helper.
 [Findings 13](../FINDINGS.md#13-from-fltks-and-fltk-rss-own-documentation).
@@ -590,6 +592,14 @@ Caught by the `go/crud` screenshot in the [examples catalog](../EXAMPLES.md#go-c
 After changing the children of a shown `Flex` (adding, hiding, `fixed`), call
 [`layout()`](api:FlexMethods.layout).
 
+### A `Scroll` starts at its top-left-most child
+
+`Fl_Scroll` computes its scroll area from its children, so a margin left above or beside them is
+lost: after the first draw the position is negative, and `scrollTo(0, 0)` puts the first child
+against the edge. Put the content in one `Group` at the Scroll's top-left corner. **FLTK behaviour.**
+[Findings 14](../FINDINGS.md#14-seen-while-writing-the-recipes).
+Test: [`learn/recipes/scrolling_area`](../EXAMPLES.md#learn-recipes-scrolling-area).
+
 ## Events and input
 
 ### What `handle` returns matters
@@ -600,6 +610,21 @@ is FLTK's result OR yours, so a hook can't stop FLTK's handling. Call `superHand
 your hook first; FLTK's handler then runs only if the hook returns false. **Documented.**
 [Findings 13](../FINDINGS.md#13-from-fltks-and-fltk-rss-own-documentation).
 See [Callbacks and events](tutorial-callbacks.md).
+
+### A table calls back on both the push and the release
+
+A click on a `Table` cell or header calls back when the mouse goes down and again when it comes up
+over the same row. Code that toggles or sorts must react to one of them (`App.event == Event.Push`),
+or the click is undone. **FLTK behaviour.**
+[Findings 14](../FINDINGS.md#14-seen-while-writing-the-recipes).
+Test: [`learn/recipes/planet_table`](../EXAMPLES.md#learn-recipes-planet-table).
+
+### A double click is still counted during later key events
+
+`App.eventClicks` changes only on a mouse down, so a callback caused by a key after a double click
+still sees the double click. Check the event too (`App.event == Event.Released`).
+**FLTK behaviour.** [Findings 14](../FINDINGS.md#14-seen-while-writing-the-recipes).
+Test: [`learn/recipes/contact_list`](../EXAMPLES.md#learn-recipes-contact-list).
 
 ### Esc and Cmd-Q go through the window callback
 

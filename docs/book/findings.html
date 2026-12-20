@@ -874,6 +874,38 @@ resizes.</li>
 Invalid UTF-8 is shown as CP1252 by default; menu shortcuts are limited to the BMP; there is no
 bidirectional (RTL) editing (<a href="https://www.fltk.org/doc-1.4/unicode.html#unicode_illegals">unicode.html#unicode_illegals</a>).</li>
 </ul>
+<h2 id="14-seen-while-writing-the-recipes"><a class="anchor" href="#14-seen-while-writing-the-recipes">14. Seen while writing the recipes</a></h2>
+<p>Each is shown by the recipe check named, in <code>examples/upstream/src/main/scala/learn/recipes/</code>.</p>
+<ul>
+<li><strong><code>@</code> anywhere in a label can start a symbol (FLTK behaviour).</strong> Besides a leading <code>@</code>, the last
+single <code>@</code> after the second character makes the rest of the label a symbol: <code>fl_draw</code> looks for it
+with <code>strrchr</code> ([FL]/src/fl_draw.cxx#L239). &quot;Write to ada@example&quot; loses &quot;@example&quot;. Escape user
+text with <code>Labels.escape</code>. (<code>ValidatedForm</code> avoids <code>@</code> in its messages.)</li>
+<li><strong><code>Fl_Scroll</code> takes its origin from its children (FLTK behaviour).</strong> Each time it computes its
+scrollbars, the scroll area starts at the top-left-most child ([FL]/src/Fl_Scroll.cxx#L221-L238),
+and the positions follow from that ([FL]/src/Fl_Scroll.cxx#L419-L423). Children placed straight in
+a Scroll with a margin get a negative position after the first draw, and <code>scrollTo(0, 0)</code> then
+puts the first child against the edge. Put the content in one <code>Group</code> at the Scroll&#x27;s corner
+(<code>ScrollingArea</code>).</li>
+<li><strong>A table calls back twice for one click (FLTK behaviour).</strong> <code>Fl_Table::handle</code> calls back on the
+push ([FL]/src/Fl_Table.cxx#L891-L893) and again on the release over the same row when <code>when</code>
+includes <code>FL_WHEN_RELEASE</code> ([FL]/src/Fl_Table.cxx#L1066-L1079). A header click that sorts must
+react to one of them (<code>PlanetTable</code> checks <code>App.event == Event.Push</code>; it sorts twice without it).</li>
+<li><strong><code>App.eventClicks</code> stays set during later key events (FLTK behaviour).</strong> On macOS only a mouse
+down changes <code>Fl::e_clicks</code> ([FL]/src/Fl_cocoa.mm#L1102-L1104), so a browser callback caused by an
+arrow key after a double click still sees it. Check <code>App.event == Event.Released</code> as well
+(<code>ContactList</code>).</li>
+<li><strong><code>Tree.items</code> starts with the root even when it is hidden (FLTK behaviour).</strong> <code>Fl_Tree::first()</code>
+returns the root whatever <code>showroot</code> is ([FL]/src/Fl_Tree.cxx#L1133-L1135) (<code>FolderTree</code>).</li>
+<li><strong>No typed way to pick a menu item as a click would, or to send input events (binding gap).</strong>
+cfltk binds neither <code>Fl_Menu_::picked</code> nor <code>Fl_Menu_Item::setonly</code>, nor setters for FLTK&#x27;s event
+data. The recipe checks reach the event data through FLTK&#x27;s C++ symbol names in the test harness
+(<code>harness.Find.key</code>, <code>click</code>, <code>drag</code>) and copy <code>picked</code>&#x27;s logic (<code>Find.pickMenuItem</code>); the library
+doesn&#x27;t.</li>
+<li><strong>API unevenness (binding, DX).</strong> <code>Spinner</code> has <code>step_=</code> but other valuators only <code>setStep(a, b)</code>;
+a menu button&#x27;s popup type is <code>typeCode = MenuButtonType.Popup3.code</code>; <code>Tile.sizeRangeByChild</code>
+requires a maximum size that FLTK ignores. Candidates for small typed additions.</li>
+</ul>
 
 <nav class="pager"><a class="prev" href="fp-vs-core.html" title="fp and core side by side">&larr; fp and core side by side</a><a class="next" href="pending-examples.html" title="Examples not ported yet">Examples not ported yet &rarr;</a></nav>
 </main>

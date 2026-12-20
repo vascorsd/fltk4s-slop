@@ -1,6 +1,8 @@
 package harness
 
 import scala.reflect.ClassTag
+import scala.scalanative.libc.stdlib
+import scala.scalanative.unsafe.*
 
 import fltk.*
 
@@ -28,3 +30,125 @@ object Find:
   def window: WindowExt = App.windows match
     case List(w) => w
     case ws      => throw AssertionError(s"${ws.size} windows shown")
+
+  /** Presses a key as the user would: sets FLTK's event data and sends a
+    * key-down to the only window shown. FLTK dispatches it as usual: to the
+    * focused widget and its parents, then as a shortcut to every widget
+    * (`Fl::handle_` in src/Fl.cxx). `text` is what the key types ("" for
+    * Enter, Esc, arrows); `state` the modifiers held. True if a widget used it.
+    */
+  def key(k: Key, text: String = "", state: Shortcut = Shortcut.None): Boolean =
+    val bytes = text.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+    require(bytes.length < KeyTextSize, s"key text '$text' is too long")
+    for i <- bytes.indices do keyText(i) = bytes(i)
+    keyText(bytes.length) = 0.toByte
+    FlEvent.keysym = k.code
+    FlEvent.originalKeysym = k.code
+    FlEvent.text = keyText
+    FlEvent.length = bytes.length
+    FlEvent.state = state.code
+    App.handle(Event.KeyDown, window)
+
+  /** Types `s` into the focused widget, one key per character. */
+  def typeText(s: String): Unit = s.foreach(c => key(Key.fromChar(c), c.toString))
+
+  /** FLTK's event data (`Fl::e_keysym` & co, static members in FL/Fl.H),
+    * reached by their C++ symbol names: neither cfltk nor fltk-core can set
+    * them (as in fltkexamples/HowtoRemapNumpadKeyboardKeys).
+    */
+  @extern
+  private object FlEvent:
+    @name("_ZN2Fl6e_textE") var text: CString = extern
+    @name("_ZN2Fl8e_lengthE") var length: CInt = extern
+    @name("_ZN2Fl8e_keysymE") var keysym: CInt = extern
+    @name("_ZN2Fl17e_original_keysymE") var originalKeysym: CInt = extern
+    @name("_ZN2Fl7e_stateE") var state: CInt = extern
+
+  private val KeyTextSize = 32
+  // Writable and never freed: FLTK keeps pointing at it, and may change the
+  // case of its first letter to try a shortcut again (Fl::handle_).
+  private val keyText: CString = stdlib.malloc(KeyTextSize).asInstanceOf[CString]
+
+  /** Picks the menu item at `path` ("&File/&Save") as a click would, without
+    * opening the menu: what `Fl_Menu_::picked` and `Fl_Menu_::setonly` do
+    * (src/Fl_Menu_.cxx). A toggle item flips; a radio item turns on and the
+    * radio items next to it (up to a divider) turn off; the item becomes the
+    * menu's value; then the item's own callback runs (cfltk runs nothing for
+    * an item without one: call the menu's `doCallback()` for those).
+    */
+  def pickMenuItem(menu: MenuExt, path: String): MenuItem =
+    val i    = menu.findIndex(path)
+    val item = menu.at(i).getOrElse(throw AssertionError(s"no menu item '$path'"))
+    def radioAt(j: Int) = menu.at(j).exists(it => it.label.isDefined && it.isRadio)
+    def divider(j: Int) = menu.mode(j).has(MenuFlag.MenuDivider)
+    if item.isRadio then
+      if !item.value then
+        var j = i
+        while !divider(j) && radioAt(j + 1) do { j += 1; menu.at(j).foreach(_.clear()) }
+        j = i - 1
+        while j >= 0 && radioAt(j) && !divider(j) do { menu.at(j).foreach(_.clear()); j -= 1 }
+        item.set()
+    else if item.isCheckbox then (if item.value then item.clear() else item.set())
+    menu.setItem(item)
+    item.doCallback(menu)
+    item
+
+  /** Mouse input as the user's: sets FLTK's event data and sends `e` (Push,
+    * Drag or Released) to `on`'s window, which FLTK dispatches as usual
+    * (`Fl::handle_` in src/Fl.cxx): a push goes to the widget under the
+    * point, drags and the release to the widget that took the push. (x, y)
+    * are window coordinates, like widgets' own x and y; `clicks` is 1 for the
+    * second click of a double-click (`Fl::event_clicks`). True if a widget
+    * used it.
+    */
+  def mouse(e: Event, on: Widget, x: Int, y: Int, button: Int = 1, clicks: Int = 0): Boolean =
+    val win = on.topWindow.getOrElse(throw AssertionError(s"'${on.label}' is in no window"))
+    FlMouse.x = x
+    FlMouse.y = y
+    FlMouse.xRoot = win.x + x
+    FlMouse.yRoot = win.y + y
+    FlMouse.clicks = clicks
+    FlMouse.isClick = if e == Event.Drag then 0 else 1
+    FlEvent.keysym = Key.Button.code + button // Fl::event_button() is e_keysym - FL_Button
+    // the buttons held: FL_BUTTON(n) in FL/Enumerations.H; none after a release
+    FlEvent.state = if e == Event.Released then 0 else 0x00800000 << button
+    App.handle(e, win)
+
+  /** A left click (push, then release) at (x, y) in `on`'s window. */
+  def click(on: Widget, x: Int, y: Int, clicks: Int = 0): Unit =
+    mouse(Event.Push, on, x, y, clicks = clicks)
+    mouse(Event.Released, on, x, y, clicks = clicks)
+
+  /** A left-button drag along `points` (window coordinates): push at the
+    * first, drag through the others, release at the last.
+    */
+  def drag(on: Widget, points: Seq[(Int, Int)]): Unit =
+    require(points.nonEmpty, "no points to drag through")
+    mouse(Event.Push, on, points.head._1, points.head._2)
+    for (x, y) <- points.tail do mouse(Event.Drag, on, x, y)
+    mouse(Event.Released, on, points.last._1, points.last._2)
+
+  /** FLTK's mouse event data, like [[FlEvent]]. */
+  @extern
+  private object FlMouse:
+    @name("_ZN2Fl3e_xE") var x: CInt = extern
+    @name("_ZN2Fl3e_yE") var y: CInt = extern
+    @name("_ZN2Fl8e_x_rootE") var xRoot: CInt = extern
+    @name("_ZN2Fl8e_y_rootE") var yRoot: CInt = extern
+    @name("_ZN2Fl8e_clicksE") var clicks: CInt = extern
+    @name("_ZN2Fl10e_is_clickE") var isClick: CInt = extern
+
+  /** The texts `w` draws, in the order it draws them, for checking what a
+    * widget with its own drawing shows: `w` is drawn into an SVG file in a
+    * temp dir, where FLTK writes each string as a `<text>` element
+    * (`Fl_SVG_Graphics_Driver::draw` in src/drivers/SVG/Fl_SVG_File_Surface.cxx,
+    * which escapes &, < and >).
+    */
+  def drawnTexts(w: Widget): List[String] =
+    val f = java.io.File.createTempFile("fltk-check", ".svg")
+    try
+      scala.util.Using.resource(SvgFileSurface(w.w max 1, w.h max 1, f.getPath))(_.draw(w))
+      val svg = String(java.nio.file.Files.readAllBytes(f.toPath), "UTF-8")
+      "<text[^>]*>([^<]*)</text>".r.findAllMatchIn(svg).toList
+        .map(_.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
+    finally { val _ = f.delete() }

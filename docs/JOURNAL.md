@@ -166,6 +166,15 @@ The tags and commits are listed in the README's "History" section.
     - The research notes kept their analysis and gained dated status notes instead of being
       rewritten.
 
+17. **Recipes as complete programs** (2026-12-20)
+    - 24 new recipes, written by three agents in parallel (one per group of categories, no builds),
+      then compiled, run and reviewed here: every screenshot looked at, and four checks shown to
+      fail against a deliberately broken program (wrong factor, always-active button, a sort on
+      both push and release, a timer left running).
+    - The checks send real keys and clicks through FLTK's dispatch, so they test what a user does,
+      not the callbacks directly. recipes.md gained an index, and FINDINGS §14 what writing them
+      taught (`@` in labels, Scroll's origin, a table's two callbacks per click).
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |

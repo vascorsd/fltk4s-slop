@@ -29,6 +29,8 @@ toolkits' teaching material, and maps each one to this library's API. Nothing he
 manual text yet when this was written. Each recipe will become a small compiled program with its
 screenshot (see the round 2 plan in [README.md](README.md)).
 
+> **Status (2026-12-20):** 28 recipes are complete programs (24 added on 2026-12-20; see the index at
+> the top of [recipes.md](../manual/recipes.md)); the tables below were not updated row by row.
 > **Status (2026-12-19):** started. The maximized window, settings form and calculator recipes (plus
 > a click counter) are complete programs in `examples/learn/src/main/scala/recipes`, copied by
 > [recipes.md](../manual/recipes.md) ("Complete small programs"). T1 is written: tic-tac-toe in 7

@@ -265,6 +265,16 @@ failure). Each fixed test was run against the old code where possible, to see it
 <li>The research notes kept their analysis and gained dated status notes instead of being
 rewritten.</li>
 </ul></li>
+<li><p><strong>Recipes as complete programs</strong> (2026-12-20)</p>
+<ul>
+<li>24 new recipes, written by three agents in parallel (one per group of categories, no builds),
+then compiled, run and reviewed here: every screenshot looked at, and four checks shown to
+fail against a deliberately broken program (wrong factor, always-active button, a sort on
+both push and release, a timer left running).</li>
+<li>The checks send real keys and clicks through FLTK&#x27;s dispatch, so they test what a user does,
+not the callbacks directly. recipes.md gained an index, and FINDINGS §14 what writing them
+taught (<code>@</code> in labels, Scroll&#x27;s origin, a table&#x27;s two callbacks per click).</li>
+</ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
 <div class="table-wrap"><table>

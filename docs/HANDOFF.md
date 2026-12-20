@@ -130,7 +130,7 @@ Smaller and provable first.
    standalone programs in `examples/learn` (one file, or one directory per tutorial step; only
    fltk-core; run with `examples/learn/run.sh`). Their checks are in upstream's `learn` package and
    find the widgets from outside (`harness.Find`), so the programs carry no test code. The manual
-   copies whole files (`<!-- snippet: path -->`). Done: 4 recipes, T1 tic-tac-toe. Next: T2
+   copies whole files (`<!-- snippet: path -->`). Done: 28 recipes (24 added on 2026-12-20, by category: buttons and input, layout, menus, dialogs, lists, drawing, timers and threads, keys, look and feel), T1 tic-tac-toe. The checks send real key and mouse events through `harness.Find` (`key`, `click`, `drag`), which sets FLTK's event data by its C++ symbol names: test code only. Next: T2
    calculator, T3 7GUIs, then the larger ones; more recipes from the catalog.
 6. **Open items from the research notes**: 4.6 (drawing stacks unbalanced when a draw hook throws
    between a raw push and pop; the examples use `Draw.clipped`/`withMatrix`, which pop in `finally`), cfltk's tree

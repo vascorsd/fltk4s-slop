@@ -1,22 +1,43 @@
 # Recipes
 
-Short answers to "how do I...?", each taken from a working example. The complete small programs
-below are whole files you can copy. The other snippets are excerpts: follow the link for the whole
-program, which also has a `selfTest` showing what the code is expected to do. In excerpts, a name
-assigned without `val` (`button = Button(...)`) is a field of the example object, so its `selfTest`
-can reach it; in your own code write `val button = Button(...)`. Every example is described in the [examples catalog](../EXAMPLES.md), and most have an fp
-version in `examples/fp` ([fp and core side by side](../FP-VS-CORE.md)).
+Short answers to "how do I...?". Most are complete programs: whole files in
+`examples/learn/src/main/scala/recipes/` that use only fltk-core, with no test code or helpers from
+this repository, so you can copy one into your own project and adapt it. Run one with
+`examples/learn/run.sh recipes.ClickCounter`. The code shown is copied from those files by
+`tools/gen-book.py`, which refuses to build the manual if the two differ. A check in
+`examples/upstream/src/main/scala/learn/recipes/` drives each program from outside (it finds the
+widgets, sends clicks and keys, and checks the result), and its last state is the screenshot:
+`examples/upstream/smoke.sh learn/recipes`.
+
+The other answers are excerpts from the ported examples: follow the link for the whole program, which
+also has a `selfTest` showing what the code is expected to do. In excerpts, a name assigned without
+`val` (`button = Button(...)`) is a field of the example object, so its `selfTest` can reach it; in
+your own code write `val button = Button(...)`. Every example is described in the
+[examples catalog](../EXAMPLES.md), and most have an fp version in `examples/fp`
+([fp and core side by side](../FP-VS-CORE.md)).
 
 Snippets use `import fltk.*` unless they say otherwise.
 
+## Find a recipe
+
+- **Complete small programs:** [A button that does something](#a-button-that-does-something) · [A window that opens maximized](#a-window-that-opens-maximized) · [A calculator](#a-calculator) · [A form with Save, Reset, Defaults and Back](#a-form-with-save-reset-defaults-and-back)
+- **Windows and layout:** [A window with a button that changes a label](#a-window-with-a-button-that-changes-a-label) · [Size and place widgets relative to each other](#size-and-place-widgets-relative-to-each-other) · [A column that fills the window, with a fixed-size row](#a-column-that-fills-the-window-with-a-fixed-size-row) · [A grid](#a-grid) · [Tabs](#tabs) · [A toolbar and a status bar around the main area](#a-toolbar-and-a-status-bar-around-the-main-area) · [Two panes with a border you can drag](#two-panes-with-a-border-you-can-drag) · [An area that scrolls](#an-area-that-scrolls) · [Pages with Back and Next](#pages-with-back-and-next)
+- **Buttons and input:** [Enter presses OK, Esc presses Cancel](#enter-presses-ok-esc-presses-cancel) · [Check boxes and radio buttons](#check-boxes-and-radio-buttons) · [A button enabled only while the form is valid](#a-button-enabled-only-while-the-form-is-valid) · [React on every keystroke, or only on Enter](#react-on-every-keystroke-or-only-on-enter) · [Fields that only take numbers](#fields-that-only-take-numbers) · [A unit converter (feet to metres)](#a-unit-converter-feet-to-metres) · [Grey hint text in an empty field](#grey-hint-text-in-an-empty-field) · [Keyboard shortcuts on buttons](#keyboard-shortcuts-on-buttons)
+- **Events:** [Ask before closing a window](#ask-before-closing-a-window) · [Handle keys in a window](#handle-keys-in-a-window) · [Move something with the arrow keys](#move-something-with-the-arrow-keys) · [Draw with the mouse](#draw-with-the-mouse) · [Find a widget by id](#find-a-widget-by-id)
+- **Menus:** [A menu bar with shortcuts, a check item and radio items](#a-menu-bar-with-shortcuts-a-check-item-and-radio-items) · [A menu that opens on a right click](#a-menu-that-opens-on-a-right-click)
+- **Dialogs:** [Message, question, input](#message-question-input) · [A dialog of your own, with OK and Cancel](#a-dialog-of-your-own-with-ok-and-cancel) · [Pick a file](#pick-a-file)
+- **Text:** [A text editor](#a-text-editor) · [Colored text](#colored-text) · [Show user text as a label](#show-user-text-as-a-label)
+- **Lists, tables and trees:** [A list to pick from](#a-list-to-pick-from) · [A list with columns: click for details, double-click to open](#a-list-with-columns-click-for-details-double-click-to-open) · [A table drawn cell by cell](#a-table-drawn-cell-by-cell) · [A table that sorts when a header is clicked](#a-table-that-sorts-when-a-header-is-clicked) · [A tree](#a-tree) · [A tree of folders](#a-tree-of-folders)
+- **Drawing and images:** [A widget that draws itself](#a-widget-that-draws-itself) · [A widget that draws a chart](#a-widget-that-draws-a-chart) · [Show an image file](#show-an-image-file) · [An SVG as an image or a window icon](#an-svg-as-an-image-or-a-window-icon) · [Pixels you compute every frame](#pixels-you-compute-every-frame) · [Render a widget to an image](#render-a-widget-to-an-image)
+- **Time and threads:** [Run something later, or repeatedly](#run-something-later-or-repeatedly) · [A stopwatch: something that updates on a timer](#a-stopwatch-something-that-updates-on-a-timer) · [Update the GUI from a worker thread](#update-the-gui-from-a-worker-thread) · [A long task with a progress bar and Cancel](#a-long-task-with-a-progress-bar-and-cancel) · [Messages from workers through a channel](#messages-from-workers-through-a-channel)
+- **Look and feel:** [A modern look, or a dark theme](#a-modern-look-or-a-dark-theme)
+- **Settings:** [Save preferences](#save-preferences)
+- **The fp layer:** [Button clicks as a stream](#button-clicks-as-a-stream) · [Confirm before quitting, without blocking the app](#confirm-before-quitting-without-blocking-the-app) · [A text buffer that is closed for you](#a-text-buffer-that-is-closed-for-you)
+
 ## Complete small programs
 
-Each of these is a whole, standalone program in `examples/learn/src/main/scala/recipes/`: one file
-that uses only fltk-core, with no test code or helpers from this repository, so you can copy it into
-your own project. Run one with `examples/learn/run.sh recipes.ClickCounter`. The code below is copied
-from those files by `tools/gen-book.py`, which refuses to build the manual if the two differ. A check
-in `examples/upstream/src/main/scala/learn/recipes/` drives each program from outside (it finds the
-widgets, presses the buttons and checks the result): `examples/upstream/smoke.sh learn/recipes`.
+Four programs to start from: the smallest one that reacts to a click, and three that combine several
+of the recipes below.
 
 ### A button that does something
 
@@ -411,6 +432,669 @@ tab.autoLayout()
 From [rs/Tabs.scala](../../examples/upstream/src/main/scala/rs/Tabs.scala). Each child group of a
 `Tabs` is one tab, and its label is the tab's title.
 
+### A toolbar and a status bar around the main area
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/ToolbarAndStatusBar.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A toolbar at the top, a status bar at the bottom and the main area taking
+  * all the space between: a Flex column where the toolbar and the status bar
+  * have fixed heights. When the window is resized, only the main area grows.
+  */
+object ToolbarAndStatusBar:
+  def main(args: Array[String]): Unit =
+    val window = Window(480, 320, "Toolbar and status bar")
+    val column = Flex(0, 0, 480, 320).column()
+    column.setPad(0)
+
+    val toolbar = Flex.row()
+    toolbar.box = BoxType.ThinUpBox
+    toolbar.setMargin(4)
+    def tool(label: String, tip: String): Button =
+      val b = Button()
+      b.label = label
+      b.tooltip = tip
+      toolbar.fixed(b, 32)
+      b
+    val clear   = tool("@filenew", "Clear the text")
+    val smaller = tool("A-", "Smaller text")
+    val bigger  = tool("A+", "Bigger text")
+    Frame() // a spacer: takes the rest of the row, so the buttons stay on the left
+    toolbar.end()
+    column.fixed(toolbar, 40)
+
+    val editor = MultilineInput()
+    editor.value = "Type here."
+    editor.textSize = 14
+
+    val status = Frame()
+    status.box = BoxType.ThinDownBox
+    status.align = Align.Left | Align.Inside
+    column.fixed(status, 24)
+    column.end()
+    window.end()
+    window.resizable(column)
+
+    def update(): Unit =
+      val words = editor.value.split("\\s+").count(_.nonEmpty)
+      status.label = s"$words words, ${editor.value.length} characters, text size ${editor.textSize}"
+    def resizeText(by: Int): Unit =
+      editor.textSize = (editor.textSize + by).max(8).min(40)
+      editor.redraw()
+      update()
+
+    editor.when = CallbackTrigger.Changed // on every keystroke
+    editor.setCallback(_ => update())
+    clear.setCallback { _ => editor.value = ""; update() }
+    smaller.setCallback(_ => resizeText(-2))
+    bigger.setCallback(_ => resizeText(2))
+
+    update()
+    window.show()
+    App.run()
+```
+
+![An editor with a toolbar above it and a word count below](../screenshots/learn_recipes_toolbar_and_status_bar.png)
+
+The window holds one `Flex` column. The toolbar and the status bar get fixed heights with `fixed`;
+the editor has none, so it takes whatever is left, at any window size. The toolbar is itself a
+`Flex` row: the buttons have fixed widths and an empty `Frame` after them takes the rest of the row,
+which keeps the buttons on the left. A label starting with `@` draws one of FLTK's symbols
+(`@filenew` here).
+
+`Flex(...)` is a row with a 5 px gap, as in fltk-rs (FLTK's own `Fl_Flex` is a column with no gap):
+`.column()` turns it into a column and `setPad(0)` removes the gap. Changing `textSize` doesn't
+redraw the editor, so `resizeText` calls `redraw()` itself.
+
+### Two panes with a border you can drag
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/SplitPanes.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Two panes side by side with a border you can drag to share the space
+  * between them (a Tile). Neither pane can be dragged narrower than 120 px,
+  * and when the window is resized only the right pane changes width.
+  */
+object SplitPanes:
+  def main(args: Array[String]): Unit =
+    val window = Window(520, 300, "Split panes")
+    // A Tile's children must cover it exactly: no gaps, no overlaps.
+    val tile  = Tile(0, 0, 520, 300)
+    val left  = HoldBrowser(0, 0, 180, 300)
+    val right = Frame(180, 0, 340, 300, "Drag the border on the left of this pane")
+    right.box = BoxType.DownBox
+    right.color = Color.Background2
+    right.align = Align.Inside | Align.Wrap
+    tile.end()
+    window.end()
+
+    // Minimum sizes, so a pane can't be dragged away to nothing
+    // (maximum width and height: no limit)
+    for pane <- List(left, right) do tile.sizeRangeByChild(pane, 120, 50, Int.MaxValue, Int.MaxValue)
+    tile.resizable(right)   // takes the change when the window is resized
+    window.resizable(tile)
+    window.sizeRange(300, 150)
+
+    for folder <- List("Inbox", "Drafts", "Sent", "Archive", "Trash") do left.add(folder)
+    left.setCallback { b =>
+      b.selectedText.foreach(f => right.label = s"$f: no messages")
+    }
+
+    window.show()
+    App.run()
+```
+
+![A folder list on the left, its contents on the right](../screenshots/learn_recipes_split_panes.png)
+
+A `Tile` lets the user drag the borders between its children. The children must cover the whole tile,
+with no gap and no overlap, or dragging goes wrong. `sizeRangeByChild` gives a pane a minimum size,
+so it can't be dragged away to nothing; FLTK ignores the maximum for now. With a size range set,
+`tile.resizable(right)` makes the right pane take the change when the window is resized, and the
+left one keeps its width.
+
+`moveIntersection(oldX, 0, newX, 0)` moves a border from code, as a drag would; a 0 means "not in
+that direction".
+
+### An area that scrolls
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/ScrollingArea.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A list of options longer than the window, in a Scroll: the scrollbar
+  * appears because the content reaches past the bottom of the Scroll. A button
+  * below it scrolls back to the top.
+  */
+object ScrollingArea:
+  def main(args: Array[String]): Unit =
+    val window = Window(320, 300, "Scrolling")
+    val scroll = Scroll(0, 0, 320, 250)
+    scroll.scrollType = ScrollType.Vertical // a vertical scrollbar, only when needed
+
+    // One group for all the content, starting at the Scroll's top-left corner:
+    // the Scroll measures its children, and this keeps the margins in the group.
+    val content = Group(0, 0, 300, 30 * 30 + 10)
+    for i <- 1 to 30 do
+      CheckButton(20, 10 + (i - 1) * 30, 260, 25, s"Option $i")
+    content.end()
+    scroll.end()
+
+    val top = Button(110, 260, 100, 30, "Back to top")
+    window.end()
+    window.resizable(scroll)
+
+    top.setCallback(_ => scroll.scrollTo(0, 0)) // (0, 0): the content's top-left corner
+
+    window.show()
+    App.run()
+```
+
+![Options 11 to 18 in view, with a scrollbar](../screenshots/learn_recipes_scrolling_area.png)
+
+A `Scroll` shows a scrollbar when its children reach past its edges, and moves them when the user
+scrolls. `ScrollType.Vertical` asks for a vertical scrollbar only, and only when it is needed.
+`scrollTo(x, y)` scrolls from code; `xposition` and `yposition` say where it is.
+
+Put the content in one `Group` that starts at the Scroll's top-left corner. The Scroll works out its
+position from the top-left-most child each time it draws, so children placed straight in it with a
+margin lose that margin after `scrollTo(0, 0)`: the first one ends up against the edge.
+
+### Pages with Back and Next
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/WizardPages.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Pages shown one at a time with Back and Next buttons (a Wizard). Back is
+  * greyed out on the first page; on the last one Next becomes Finish.
+  */
+object WizardPages:
+  def main(args: Array[String]): Unit =
+    val window = Window(420, 260, "Setup")
+    val wizard = Wizard(10, 10, 400, 190)
+
+    // Each page is a group the size of the wizard: the wizard shows one at a time.
+    def page[A](title: String)(content: => A): A =
+      val group   = Group(10, 10, 400, 190)
+      val heading = Frame(30, 25, 360, 30, title)
+      heading.labelSize = 18
+      heading.align = Align.Left | Align.Inside
+      val made = content
+      group.end()
+      made
+    page("Welcome")(Frame(30, 70, 360, 60, "This sets up your profile.\nPress Next to start."))
+    val name    = page("Your name")(Input(130, 80, 230, 30, "Name"))
+    val summary = page("Done")(Frame(30, 70, 360, 60))
+    wizard.end()
+
+    val back = Button(10, 215, 90, 30, "Back")
+    val step = Frame(110, 215, 200, 30)
+    val next = ReturnButton(320, 215, 90, 30, "Next")
+    window.end()
+
+    val last = wizard.childCount - 1
+    def update(): Unit =
+      val i = wizard.index.getOrElse(0)
+      step.label = s"Step ${i + 1} of ${last + 1}"
+      if i == 0 then back.deactivate() else back.activate()
+      next.label = if i == last then "Finish" else "Next"
+      if i == last then
+        val who = if name.value.trim.isEmpty then "stranger" else name.value.trim
+        summary.label = s"All set. Hello, $who!"
+
+    back.setCallback { _ => wizard.prev(); update() }
+    next.setCallback { _ =>
+      if wizard.index.contains(last) then window.hide() // Finish
+      else { wizard.next(); update() }
+    }
+
+    update()
+    window.show()
+    App.run()
+```
+
+![The last page of the wizard](../screenshots/learn_recipes_wizard_pages.png)
+
+A `Wizard` shows one child at a time; each page is a `Group` the size of the wizard. `next()` and
+`prev()` move between pages and do nothing past the first or the last one, and `index` says which
+page is shown. The buttons are outside the wizard, so they stay put while the pages change.
+
+`update()` keeps everything that depends on the page in one place: the step counter, Back greyed out
+on the first page, and Next turning into Finish on the last.
+
+## Buttons and input
+
+### Enter presses OK, Esc presses Cancel
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/DefaultCancelButtons.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A form where Enter presses OK and Esc presses Cancel. OK is a
+  * ReturnButton, which takes the Enter key; Cancel gets Esc as its shortcut,
+  * so Esc no longer closes the window.
+  */
+object DefaultCancelButtons:
+  def main(args: Array[String]): Unit =
+    val window = Window(340, 150, "Rename")
+    val name   = Input(90, 20, 230, 30, "New name")
+    val status = Frame(20, 60, 300, 30, "Type a name, then Enter or Esc.")
+    val cancel = Button(120, 100, 95, 34, "Cancel")
+    val ok     = ReturnButton(225, 100, 95, 34, "OK")
+    window.end()
+
+    cancel.shortcut = Shortcut.key(Key.Escape)
+    ok.setCallback(_ => status.label = s"Renamed to ${Labels.escape(name.value)}.")
+    cancel.setCallback { _ =>
+      name.value = ""
+      status.label = "Cancelled."
+    }
+
+    window.show()
+    App.run()
+```
+
+![The rename form after Enter](../screenshots/learn_recipes_default_cancel_buttons.png)
+
+A `ReturnButton` is a button that Enter presses; it draws the return arrow so the user can see that.
+Enter reaches it even while the cursor is in a text field, because an `Input` doesn't use Enter
+unless its `when` includes `CallbackTrigger.EnterKey`. FLTK then offers the key to every widget as a
+shortcut, and the `ReturnButton` takes it.
+
+Esc works the same way, through `shortcut = Shortcut.key(Key.Escape)`. Without that, nobody takes
+Esc, and FLTK's fallback runs the window's callback, which closes the window. An inactive button
+takes no shortcuts, so a greyed-out OK ignores Enter.
+
+### Check boxes and radio buttons
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/PizzaOrder.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Radio buttons (pick one size) and check boxes (any number of toppings),
+  * with a line that sums up the order whenever one of them changes.
+  */
+object PizzaOrder:
+  def main(args: Array[String]): Unit =
+    val window = Window(360, 230, "Pizza")
+
+    // Radio buttons turn each other off within their parent group, so each
+    // set of radio buttons gets a group of its own.
+    val sizeGroup = Group(20, 35, 150, 115, "Size")
+    sizeGroup.box = BoxType.EngravedFrame
+    val sizes = List("Small", "Medium", "Large").zipWithIndex.map { (s, i) =>
+      RadioRoundButton(30, 40 + 35 * i, 130, 30, s)
+    }
+    sizeGroup.end()
+
+    val toppingGroup = Group(190, 35, 150, 115, "Toppings")
+    toppingGroup.box = BoxType.EngravedFrame
+    val toppings = List("Cheese", "Mushrooms", "Olives").zipWithIndex.map { (t, i) =>
+      CheckButton(200, 40 + 35 * i, 130, 30, t)
+    }
+    toppingGroup.end()
+
+    val summary = Frame(20, 165, 320, 40)
+    window.end()
+
+    def update(): Unit =
+      val size   = sizes.find(_.value).fold("")(_.label)
+      val chosen = toppings.filter(_.value).map(_.label.toLowerCase) match
+        case Nil       => "no toppings"
+        case List(one) => one
+        case more      => s"${more.init.mkString(", ")} and ${more.last}"
+      summary.label = s"$size pizza with $chosen"
+
+    for b <- sizes ++ toppings do b.setCallback(_ => update())
+    sizes(1).value = true // Medium to start with
+    update()
+
+    window.show()
+    App.run()
+```
+
+![A large pizza with cheese and olives](../screenshots/learn_recipes_pizza_order.png)
+
+`value` is a button's on/off state, for check boxes and radio buttons alike. When the user picks a
+radio button, FLTK turns off the other radio buttons in the same parent group, so each set of radio
+buttons needs a `Group` of its own. Check boxes are never turned off that way; here they have a group
+only for the frame and the title.
+
+Setting `value = true` from code doesn't turn the others off: only a click or the space bar does.
+From code, set the others to `false` yourself. At the start all are off, so setting Medium is enough.
+The callbacks run on every click, so the summary is always up to date.
+
+### A button enabled only while the form is valid
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/ValidatedForm.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A form whose button is active only while every field is valid. The
+  * fields are checked on every keystroke; a field with a wrong value turns
+  * red and a line under the form says what is wrong.
+  */
+object ValidatedForm:
+  def main(args: Array[String]): Unit =
+    val window = Window(380, 200, "Sign up")
+    val name   = Input(80, 20, 280, 30, "Name")
+    val email  = Input(80, 60, 280, 30, "Email")
+    val age    = IntInput(80, 100, 70, 30, "Age") // digits only
+    val hint   = Frame(20, 150, 220, 34)
+    val signUp = ReturnButton(250, 150, 110, 34, "Sign up")
+    window.end()
+    hint.align = Align.Left | Align.Inside | Align.Wrap
+
+    // Each field, its rule, and what to say when the rule is broken.
+    case class Rule(field: InputExt, ok: String => Boolean, problem: String):
+      def broken: Boolean = !ok(field.value)
+    val rules = List(
+      Rule(name, _.trim.nonEmpty, "Please type a name."),
+      Rule(email, _.matches("""[^@\s]+@[^@\s]+\.[^@\s]+"""), "That email doesn't look right."),
+      Rule(age, _.toIntOption.exists(a => a >= 13 && a <= 120), "The age must be 13 to 120."),
+    )
+    val wrongColor = Color.rgb(255, 210, 210)
+
+    def validate(): Unit =
+      for r <- rules do
+        // An empty field isn't shown as wrong: the user hasn't got to it yet.
+        r.field.color = if r.broken && r.field.value.nonEmpty then wrongColor else Color.Background2
+        r.field.redraw()
+      hint.label = rules.find(r => r.broken && r.field.value.nonEmpty).fold("")(_.problem)
+      hint.labelColor = Color.DarkRed
+      signUp.active = !rules.exists(_.broken) // an inactive button ignores clicks and Enter
+
+    for r <- rules do
+      r.field.when = CallbackTrigger.Changed // on every keystroke
+      r.field.setCallback(_ => validate())
+    signUp.setCallback { _ =>
+      hint.label = s"Welcome, ${Labels.escape(name.value.trim)}!"
+      hint.labelColor = Color.DarkGreen
+    }
+
+    validate()
+    window.show()
+    App.run()
+```
+
+![The sign-up form with a wrong email](../screenshots/learn_recipes_validated_form.png)
+
+Each field calls `validate()` on every keystroke (`when = CallbackTrigger.Changed`). It colours the
+wrong fields, writes the first problem under the form, and sets `signUp.active`. An inactive button
+is drawn greyed out and ignores clicks and Enter, so there is no need to check again in its callback.
+
+A field is shown red only once something is typed in it: an empty form isn't an error yet, even if
+the button stays inactive. `color` is the field's background; call `redraw()` after changing it.
+The age field is an `IntInput`, which refuses anything but digits. The messages avoid `@`: in a label,
+FLTK draws the text after the last `@` as a symbol (see [Gotchas](gotchas.md#--and--in-labels)).
+
+### React on every keystroke, or only on Enter
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/EveryKeyOrEnter.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** When a text field calls back: on every keystroke, only on Enter, or (the
+  * default) when the field loses the focus after a change. Each field counts
+  * its calls and shows the text it last saw.
+  */
+object EveryKeyOrEnter:
+  def main(args: Array[String]): Unit =
+    val window = Window(400, 230, "When inputs call back")
+    def field(y: Int, caption: String, trigger: CallbackTrigger): Unit =
+      val input = Input(130, y, 250, 30, caption)
+      val seen  = Frame(130, y + 32, 250, 24, "no calls yet")
+      seen.align = Align.Left | Align.Inside
+      input.when = trigger
+      var calls = 0
+      input.setCallback { in =>
+        calls += 1
+        seen.label = s"$calls call${if calls == 1 then "" else "s"}: ${Labels.escape(in.value)}"
+      }
+
+    field(20, "Every key", CallbackTrigger.Changed)
+    field(90, "Only Enter", CallbackTrigger.EnterKey)       // and only if the text changed
+    field(160, "Default", CallbackTrigger.Release)          // on leaving the field, if changed
+    window.end()
+
+    window.show()
+    App.run()
+```
+
+![Three fields and their callback counts](../screenshots/learn_recipes_every_key_or_enter.png)
+
+An input's `when` says when its callback runs:
+
+- `CallbackTrigger.Changed`: after every change, typed, deleted or pasted.
+- `CallbackTrigger.EnterKey`: on Enter, but only if the text changed since the last call. Use
+  `EnterKeyAlways` to be called on every Enter. Enter also selects the text, so typing replaces it.
+- `CallbackTrigger.Release`, the default: when the field loses the focus after a change. That is
+  why a plain `Input` seems to do nothing while you type.
+
+With `EnterKey` the input uses the Enter key itself, so a `ReturnButton` in the same window doesn't
+get it while that field has the focus. Setting `value` from code never runs the callback.
+
+### Fields that only take numbers
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/NumberFields.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Fields for numbers: a spinner with up/down arrows, text fields that take
+  * only whole numbers (IntInput) or decimals (FloatInput), and a slider that
+  * shows its value. A summary line follows every change.
+  */
+object NumberFields:
+  def main(args: Array[String]): Unit =
+    val window  = Window(380, 240, "Print")
+    val copies  = Spinner(120, 20, 70, 30, "Copies")
+    val from    = IntInput(120, 60, 60, 30, "Pages")
+    val to      = IntInput(210, 60, 60, 30, "to")
+    val margin  = FloatInput(120, 100, 70, 30, "Margin (cm)")
+    val scale   = HorValueSlider(120, 140, 240, 30, "Scale (%)")
+    val summary = Frame(20, 185, 340, 40)
+    window.end()
+
+    copies.setRange(1, 99)
+    copies.step = 1
+    copies.value = 1
+    from.value = "1"
+    to.value = "10"
+    margin.value = "2.5"
+    scale.align = Align.Left // sliders put their label below by default
+    scale.setRange(25, 200)
+    scale.setStep(5)          // values are multiples of 5
+    scale.value = 100
+
+    def update(): Unit =
+      summary.label = (from.value.toIntOption, to.value.toIntOption, margin.value.toDoubleOption) match
+        case (Some(first), Some(last), Some(cm)) if 1 <= first && first <= last && cm >= 0 =>
+          val sheets = (last - first + 1) * copies.value.toInt
+          s"$sheets sheets at ${scale.value.toInt}%, with ${margin.value} cm margins"
+        case _ => "Check the pages and the margin."
+
+    for f <- List[InputExt](from, to, margin) do f.when = CallbackTrigger.Changed // on every keystroke
+    for w <- List[Widget](copies, from, to, margin, scale) do w.setCallback(_ => update())
+    update()
+
+    window.show()
+    App.run()
+```
+
+![Print options: copies, pages, margin and scale](../screenshots/learn_recipes_number_fields.png)
+
+`IntInput` and `FloatInput` refuse keys that can't be part of a number, but their `value` is still a
+`String`, and it can be half typed ("-", "1e"). Parse it with `toIntOption` or `toDoubleOption` and
+decide what to show when that fails.
+
+A `Spinner` adds up and down arrows to a number field; set its range and `step`. A `HorValueSlider`
+shows its value next to the knob; `setStep(5)` makes it move in steps of 5. Sliders put their label
+below by default, hence `align = Align.Left`. Spinners and sliders hold a `Double`: use `.toInt` for
+whole numbers.
+
+### A unit converter (feet to metres)
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/FeetToMetres.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A feet and metres converter that works both ways: typing in either field
+  * updates the other at once. Setting a field's value from code doesn't run
+  * its callback, so the two fields don't keep updating each other.
+  */
+object FeetToMetres:
+  def main(args: Array[String]): Unit =
+    val metresPerFoot = 0.3048
+    val window = Window(300, 120, "Feet and metres")
+    val feet   = FloatInput(90, 20, 130, 30, "Feet")
+    val metres = FloatInput(90, 65, 130, 30, "Metres")
+    window.end()
+
+    def show(v: Double): String = // at most 3 decimals, no trailing zeros
+      BigDecimal(v).setScale(3, BigDecimal.RoundingMode.HALF_UP).bigDecimal.stripTrailingZeros.toPlainString
+
+    def convert(from: FloatInput, to: FloatInput, factor: Double): Unit =
+      from.value.toDoubleOption.filter(_.isFinite) match
+        case Some(v)                   => to.value = show(v * factor)
+        case None if from.value == ""  => to.value = ""
+        case None                      => () // half typed, like "-" or "1e": leave the other alone
+
+    for f <- List(feet, metres) do f.when = CallbackTrigger.Changed // on every keystroke
+    feet.setCallback(_ => convert(feet, metres, metresPerFoot))
+    metres.setCallback(_ => convert(metres, feet, 1 / metresPerFoot))
+
+    window.show()
+    App.run()
+```
+
+![Six feet in metres](../screenshots/learn_recipes_feet_to_metres.png)
+
+Both fields convert on every keystroke, each into the other. That works because setting an input's
+`value` from code doesn't run its callback: the field you type in updates the other one, and it stops
+there. If it did run the callback, the two fields would keep rewriting each other.
+
+While a number is half typed ("-", "1e"), the other field is left as it is; when the field is
+emptied, the other one is emptied too. `BigDecimal` rounds to three decimals without the float noise
+(`6 * 0.3048` is `1.8288000000000002` as a `Double`).
+
+### Grey hint text in an empty field
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/PlaceholderText.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Grey hint text ("placeholder") in empty text fields. FLTK has none, so a
+  * draw hook paints the hint after the field draws itself, while it's empty.
+  */
+object PlaceholderText:
+  def main(args: Array[String]): Unit =
+    val window = Window(340, 120, "Placeholders")
+    val search = Input(20, 20, 300, 30)
+    val email  = Input(20, 65, 300, 30)
+    window.end()
+    placeholder(search, "Search")
+    placeholder(email, "name@example.org")
+
+    window.show()
+    App.run()
+
+  /** Draws `hint` in grey where `field`'s text would be, while it's empty. */
+  def placeholder(field: Input, hint: String): Unit =
+    field.draw { f =>
+      if f.value.isEmpty then
+        val b = f.box // the text goes inside the box's border, 1 pixel in
+        Draw.clipped(f.x + b.dx, f.y + b.dy, f.w - b.dw, f.h - b.dh) {
+          Draw.setFont(f.textFont, f.textSize)
+          Draw.setDrawColor(Color.Dark2)
+          val top = f.y + b.dy + (f.h - b.dh - Draw.height) / 2 // one line, centred
+          Draw.drawText(hint, f.x + b.dx + 1, top + Draw.height - Draw.descent)
+        }
+    }
+```
+
+![A field with text and one with its hint](../screenshots/learn_recipes_placeholder_text.png)
+
+FLTK has no placeholder text, but a draw hook can add it: `draw` runs after the input has drawn
+itself, and paints the hint in grey while the value is empty. It uses the input's own font, and the
+position where the input draws its first character, so the hint sits where the text will go.
+Typing erases it: the input redraws its line, and the hook no longer paints the hint.
+
+`Draw.drawText` draws the string as it is. A label or `Draw.drawTextBox` would treat an `@` in it as
+the start of a symbol.
+
+### Keyboard shortcuts on buttons
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/ButtonShortcuts.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Buttons pressed from the keyboard. An `&` in a label underlines the next
+  * letter, and that key presses the button; `shortcut` sets any other key,
+  * with modifiers.
+  */
+object ButtonShortcuts:
+  def main(args: Array[String]): Unit =
+    val names  = Vector("Ada", "Grace", "Linus", "Margaret", "Dennis")
+    val window = Window(360, 150, "Keyboard shortcuts")
+    val shown  = Frame(20, 20, 320, 50)
+    val prev   = Button(20, 90, 100, 34, "&Previous") // P
+    val next   = Button(130, 90, 100, 34, "&Next")    // N
+    val reset  = Button(240, 90, 100, 34, "Reset")
+    window.end()
+    shown.labelSize = 24
+    reset.shortcut = Shortcut.Command | 'r' // Cmd-R on macOS, Ctrl-R elsewhere
+    reset.tooltip = "Back to the first name"
+
+    var i = 0
+    def go(to: Int): Unit =
+      i = (to + names.size) % names.size
+      shown.label = s"${i + 1}. ${names(i)}"
+    prev.setCallback(_ => go(i - 1))
+    next.setCallback(_ => go(i + 1))
+    reset.setCallback(_ => go(0))
+    go(0)
+
+    window.show()
+    App.run()
+```
+
+![Buttons with underlined shortcut letters](../screenshots/learn_recipes_button_shortcuts.png)
+
+An `&` in a button's label underlines the next letter, and that letter presses the button, in upper
+or lower case, and also with Alt held. That works only while no text field has the focus: the focused
+widget sees every key first, and a text field types it. Write `&&` for a real `&`.
+
+`shortcut` sets any other key: `Shortcut.Command | 'r'` is Cmd-R on macOS and Ctrl-R elsewhere, and
+`Shortcut.key(Key.F5)` a key without a letter. The modifiers must match: R alone doesn't press Reset.
+A button with a `shortcut` ignores the `&` in its label. FLTK doesn't show a `shortcut` anywhere,
+so mention it in a tooltip or the label.
+
 ## Events
 
 ### Ask before closing a window
@@ -455,22 +1139,139 @@ wind.handle { (_, ev) =>
 From [rs/Pong.scala](../../examples/upstream/src/main/scala/rs/Pong.scala) (`KeyA` and `KeyD` are
 constants defined there). See [Callbacks and events](tutorial-callbacks.md).
 
-### Draw with the mouse
+### Move something with the arrow keys
 
-Take Push and Drag (return true) and draw into an image surface:
-
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/ArrowKeys.scala -->
 ```scala
-widget.handle { (f, ev) =>
-  ev match
-    case Event.Push => dot(App.eventX - f.x, App.eventY - f.y); true
-    case Event.Drag => lineTo(App.eventX - f.x, App.eventY - f.y); true
-    case _          => false
-}
+package recipes
+
+import fltk.*
+
+/** The arrow keys move a box around a board. Keys go to the widget with the
+  * keyboard focus, so the board takes the focus, and the button next to it
+  * is told not to.
+  */
+object ArrowKeys:
+  def main(args: Array[String]): Unit =
+    val window = Window(360, 310, "Arrow keys")
+    val board  = CustomWidget(10, 10, 340, 240)
+    val status = Frame(10, 260, 240, 40, "Use the arrow keys.")
+    status.align = Align.Left | Align.Inside
+    val center = Button(260, 265, 90, 30, "Center")
+    center.visibleFocus = false // a click on it leaves the focus (and the keys) with the board
+    window.end()
+
+    val size = 40
+    var boxX = 0 // the box's top-left corner, relative to the board
+    var boxY = 0
+    def moveTo(x: Int, y: Int): Unit =
+      boxX = x.max(0).min(board.w - size)
+      boxY = y.max(0).min(board.h - size)
+      status.label = s"The box is at ($boxX, $boxY)."
+      board.redraw()
+
+    board.draw({ b =>
+      Draw.setDrawColor(Color.White)
+      Draw.rectf(b.x, b.y, b.w, b.h)
+      Draw.setDrawColor(if b.hasFocus then Color.DarkRed else Color.Dark3) // grey: keys go elsewhere
+      Draw.rectf(b.x + boxX, b.y + boxY, size, size)
+    }, superDraw = false)
+
+    board.handle { (b, ev) =>
+      ev match
+        case Event.Focus | Event.Unfocus => b.redraw(); true // true on Focus: "send me the keys"
+        case Event.Push                  => b.takeFocus(); true
+        case Event.KeyDown =>
+          App.eventKey match
+            case Key.Left  => moveTo(boxX - 20, boxY); true
+            case Key.Right => moveTo(boxX + 20, boxY); true
+            case Key.Up    => moveTo(boxX, boxY - 20); true
+            case Key.Down  => moveTo(boxX, boxY + 20); true
+            case _         => false // not ours: Tab, Esc and shortcuts keep working
+        case _ => false
+    }
+    center.setCallback(_ => moveTo((board.w - size) / 2, (board.h - size) / 2))
+
+    moveTo((board.w - size) / 2, (board.h - size) / 2)
+    window.show()
+    board.takeFocus() // so the keys work before the first click
+    App.run()
 ```
 
-From [rs/Paint.scala](../../examples/upstream/src/main/scala/rs/Paint.scala). The fp version claims
-the events with `subscribeClaimedEvents`
-([fp rs/Paint.scala](../../examples/fp/src/main/scala/rs/Paint.scala)).
+![The box on the board](../screenshots/learn_recipes_arrow_keys.png)
+
+Keys go to the widget with the keyboard focus, then to its parents. A widget gets the focus only if
+its `handle` returns true for `Event.Focus`. Here it takes the focus after `show()`, and again when
+it is clicked. Return true only for the keys you use: the others go on to FLTK, which uses Tab to
+move the focus and Esc to close the window.
+
+A button takes the focus when it is clicked. The next arrow key would then go to the button, which
+doesn't use it, and FLTK would move the focus with it instead of moving the box.
+`visibleFocus = false` keeps the button from taking the focus.
+
+### Draw with the mouse
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/SketchPad.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Drawing with the mouse: each drag adds a stroke, kept as a list of
+  * points and drawn again by the draw hook whenever FLTK asks. A button
+  * clears the pad.
+  */
+object SketchPad:
+  def main(args: Array[String]): Unit =
+    val window = Window(400, 340, "Sketch")
+    val pad    = CustomWidget(10, 10, 380, 280)
+    val clear  = Button(300, 300, 90, 30, "Clear")
+    window.end()
+
+    // The strokes, oldest first; points relative to the pad's top-left corner.
+    var strokes = Vector.empty[Vector[(Int, Int)]]
+    def here(p: Widget) = (App.eventX - p.x, App.eventY - p.y)
+
+    pad.draw({ p =>
+      Draw.clipped(p.x, p.y, p.w, p.h) {
+        Draw.setDrawColor(Color.White)
+        Draw.rectf(p.x, p.y, p.w, p.h)
+        Draw.setDrawColor(Color.Black)
+        Draw.setLineStyle(LineStyle.Solid | LineStyle.CapRound | LineStyle.JoinRound, 3)
+        for stroke <- strokes do
+          if stroke.size == 1 then Draw.rectf(p.x + stroke(0)._1 - 1, p.y + stroke(0)._2 - 1, 3, 3) // a click: a dot
+          for ((x1, y1), (x2, y2)) <- stroke.zip(stroke.tail) do Draw.line(p.x + x1, p.y + y1, p.x + x2, p.y + y2)
+        Draw.setLineStyle(LineStyle.Solid) // the line style is global: put the default back
+      }
+    }, superDraw = false)
+
+    pad.handle { (p, ev) =>
+      ev match
+        case Event.Push => // true: "I want this click", so FLTK sends the drags here too
+          strokes = strokes :+ Vector(here(p)); p.redraw(); true
+        case Event.Drag =>
+          strokes = strokes.init :+ (strokes.last :+ here(p)); p.redraw(); true
+        case _ => false
+    }
+    clear.setCallback { _ => strokes = Vector.empty; pad.redraw() }
+
+    window.show()
+    App.run()
+```
+
+![A face drawn on the sketch pad](../screenshots/learn_recipes_sketch_pad.png)
+
+FLTK sends the drags and the release only to the widget that returned true for the push. A push
+starts a new stroke, each drag adds a point to it, and `redraw()` asks for the hook to run again,
+which draws every stroke. The points are stored relative to the pad, so they stay right if the pad
+moves.
+
+The line style is global drawing state: set it back to the default at the end of the hook, or every
+widget drawn afterwards uses thick lines too.
+
+A larger example, [rs/Paint.scala](../../examples/upstream/src/main/scala/rs/Paint.scala), draws into an
+image surface instead of keeping the strokes; its fp version claims the events with
+`subscribeClaimedEvents` ([fp rs/Paint.scala](../../examples/fp/src/main/scala/rs/Paint.scala)).
 
 ### Find a widget by id
 
@@ -485,38 +1286,128 @@ the type: asking for a `Button` with a frame's id gives `None`.
 
 ## Menus
 
-### A menu bar with shortcuts
+### A menu bar with shortcuts, a check item and radio items
 
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/MenuBarOptions.scala -->
 ```scala
-m.add("&File/&New...\t", Shortcut.Ctrl + Key.fromChar('n'))(menuCb)
-m.add("&File/&Open...\t", Shortcut.Ctrl + Key.fromChar('o'))(menuCb)
-m.add("&File/Save &as...\t", Shortcut.Ctrl + Key.fromChar('w'), MenuFlag.MenuDivider)(menuCb)
-val idx = m.add("&File/&Quit\t", Shortcut.Ctrl + Key.fromChar('q'))(menuCb)
-m.at(idx).get.labelColor = Color.Red
+package recipes
+
+import fltk.*
+
+/** A menu bar with keyboard shortcuts, an item that is greyed out until it
+  * makes sense (Save), a check item that shows or hides the status bar, and
+  * three radio items that pick the text size.
+  */
+object MenuBarOptions:
+  def main(args: Array[String]): Unit =
+    val window = Window(440, 260, "Menus")
+    val column = Flex(0, 0, 440, 260).column()
+    column.setPad(0)
+    val menu = MenuBar()
+    column.fixed(menu, 30)
+    val text = Frame()
+    text.label = "Hello, menus"
+    text.labelSize = 16
+    val status = Frame()
+    status.label = "Ready"
+    status.box = BoxType.ThinDownBox
+    status.align = Align.Left | Align.Inside
+    column.fixed(status, 24)
+    column.end()
+    window.end()
+    window.resizable(column)
+
+    // MenuItem handles go stale when items are added: look items up when needed.
+    def save = menu.findItem("&File/&Save").get
+    def changed(what: String): Unit = { status.label = what; save.activate() }
+    def setSize(px: Int): Unit =
+      text.labelSize = px
+      text.redrawLabel()
+      changed(s"Text size $px")
+
+    menu.add("&File/&New", Shortcut.Command | 'n') { _ => text.label = "New document"; changed("New") }
+    menu.add("&File/&Save", Shortcut.Command | 's', MenuFlag.Inactive | MenuFlag.MenuDivider) { _ =>
+      status.label = "Saved"
+      save.deactivate()
+    }
+    menu.add("&File/&Close", Shortcut.Command | 'w')(_ => window.hide())
+    menu.add("&View/Status &bar", Shortcut.Command | '/', MenuFlag.Toggle | MenuFlag.Value | MenuFlag.MenuDivider) { m =>
+      if m.mvalue.exists(_.value) then status.show() else status.hide()
+      column.layout() // a Flex doesn't notice a child being shown or hidden
+    }
+    menu.add("&View/&Small", Shortcut.Command | '1', MenuFlag.Radio)(_ => setSize(12))
+    menu.add("&View/&Medium", Shortcut.Command | '2', MenuFlag.Radio | MenuFlag.Value)(_ => setSize(16))
+    menu.add("&View/&Large", Shortcut.Command | '3', MenuFlag.Radio)(_ => setSize(24))
+
+    window.show()
+    App.run()
 ```
 
-From [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala), where `m` is a
-`SysMenuBar` (on macOS, the system menu bar). `/` separates submenus and `&` marks the shortcut
-letter. See [Menus](tutorial-menus.md).
+![The View menu's text size set to Large](../screenshots/learn_recipes_menu_bar_options.png)
 
-The example keeps fltk-rs's `Ctrl`. For the platform's convention (Cmd on macOS, Ctrl elsewhere),
-use [`Shortcut.Command`](api:ShortcutExtras.Command), FLTK's `FL_COMMAND`:
-`Shortcut.Command + Key.fromChar('s')` is Cmd-S on a Mac
-([`regress/shortcut_command`](../EXAMPLES.md) checks it against FLTK's own value).
+`add(path, shortcut, flags)(callback)` adds an item: `/` in the path makes submenus and `&` marks
+the letter to type while the menu is open. `Shortcut.Command | 's'` is Cmd-S on a Mac and Ctrl-S
+elsewhere. `MenuFlag.Toggle` makes a check item, `MenuFlag.Radio` a radio item (FLTK turns the
+others in the group off; a divider ends the group), `MenuFlag.Value` starts it on, and
+`MenuFlag.Inactive` greys it out. An inactive item ignores its shortcut too.
 
-### A right-click popup menu
+Look items up with `findItem` when you need them: a `MenuItem` handle goes stale (and throws) once
+items are added. In the check item's callback, `m.mvalue` is the item just picked, already flipped.
+Hiding the status bar needs `column.layout()`: a `Flex` doesn't notice a child being hidden. This
+`MenuBar` sits in the window; a `SysMenuBar` would use the macOS menu bar at the top of the screen.
 
+[`Shortcut.Command`](api:ShortcutExtras.Command) is FLTK's `FL_COMMAND`: Cmd on macOS, Ctrl
+elsewhere ([`regress/shortcut_command`](../EXAMPLES.md) checks it against FLTK's own value). A larger
+example with a `SysMenuBar`: [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala).
+See [Menus](tutorial-menus.md).
+
+### A menu that opens on a right click
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/RightClickMenu.scala -->
 ```scala
-menu = fltk.MenuButton()
-  .sizeOf(frame)
-  .centerOf(frame)
-  .withType(MenuButtonType.Popup3.code)
-menu.addChoice("1st menu item\t|2nd menu item\t|3rd menu item\t")
-menu.setCallback { m => picked += m.choice; println(m.choice) }
+package recipes
+
+import fltk.*
+
+/** A menu that opens on a right click over a widget: an invisible MenuButton
+  * of type Popup3 laid over it. Left clicks go through to the widget below.
+  */
+object RightClickMenu:
+  def main(args: Array[String]): Unit =
+    val window = Window(360, 240, "Right-click menu")
+    val card   = Frame(30, 30, 300, 180, "Right-click me")
+    card.box = BoxType.BorderBox
+    val plain  = card.color
+
+    // Created after the card, so it is on top and sees the clicks first.
+    val menu = MenuButton(30, 30, 300, 180)
+    menu.typeCode = MenuButtonType.Popup3.code // opens on the right button only, draws nothing
+    window.end()
+
+    def paint(color: Color, name: String): Unit =
+      card.color = color
+      card.label = s"$name (right-click to change)"
+      card.redraw() // setting a colour doesn't redraw
+    menu.add("Red")(_ => paint(Color.fromHex(0xf4c7c3), "Red"))
+    menu.add("Green")(_ => paint(Color.fromHex(0xb7e1cd), "Green"))
+    menu.add("Blue", Shortcut.None, MenuFlag.MenuDivider)(_ => paint(Color.fromHex(0xc6dafc), "Blue"))
+    menu.add("Reset")(_ => paint(plain, "Plain"))
+
+    window.show()
+    App.run()
 ```
 
-From [rs/MenuButton.scala](../../examples/upstream/src/main/scala/rs/MenuButton.scala). A `Popup3`
-menu button is invisible and opens on a right click over its area.
+![The card after picking Blue](../screenshots/learn_recipes_right_click_menu.png)
+
+A `MenuButton` of type `Popup3` draws nothing and opens its menu on a right click over its area.
+Make it the same size as the widget it belongs to and create it after that widget: FLTK offers a
+click to the last child first, and the menu button lets every click but a right click through. On a
+Mac, FLTK doesn't treat Ctrl-click as a right click
+([Gotchas](gotchas.md#macos-ctrl-click-is-not-a-right-click)).
+
+Setting a widget's `color` doesn't redraw it, hence `card.redraw()`. Setting a `label` does.
+
+The same with fltk-rs's builder methods: [rs/MenuButton.scala](../../examples/upstream/src/main/scala/rs/MenuButton.scala).
 
 ## Dialogs
 
@@ -534,6 +1425,72 @@ if Dialog.choice2("Are you sure you want to clear the buffer?", "&Yes", "&No").c
 
 From [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala). See
 [Dialogs](tutorial-dialogs.md).
+
+### A dialog of your own, with OK and Cancel
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/CustomDialog.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A dialog window built by hand, with an input, OK and Cancel. It is modal
+  * (the other windows ignore the mouse and keyboard while it is open) but it
+  * doesn't block: `askName` returns at once, and `onDone` gets the answer
+  * later, None for Cancel, Esc or the window's close button.
+  */
+object CustomDialog:
+  def askName(current: String)(onDone: Option[String] => Unit): Unit =
+    val dialog = Window(300, 110, "Rename")
+    val input  = Input(70, 20, 210, 30, "Name")
+    val cancel = Button(100, 65, 85, 30, "Cancel")
+    val ok     = ReturnButton(195, 65, 85, 30, "OK") // Enter presses it
+    dialog.end()
+    input.value = current
+
+    def close(answer: Option[String]): Unit =
+      dialog.hide()
+      dialog.delete() // in a callback, FLTK deletes it once the callback is over
+      onDone(answer)
+    ok.setCallback(_ => close(Some(input.value.trim).filter(_.nonEmpty)))
+    cancel.setCallback(_ => close(None))
+    dialog.setCallback(_ => close(None)) // Esc and the close button
+
+    dialog.makeModal(true) // before show()
+    dialog.show()
+
+  def main(args: Array[String]): Unit =
+    val window = Window(340, 150, "A dialog of my own")
+    val label  = Frame(20, 25, 300, 40)
+    val rename = Button(120, 85, 100, 34, "Rename...")
+    window.end()
+
+    var name = "Ada"
+    def showName(): Unit = label.label = s"Name: $name"
+    rename.setCallback { _ =>
+      askName(name) {
+        case Some(newName) => name = newName; showName()
+        case None          => () // cancelled: nothing changes
+      }
+    }
+
+    showName()
+    window.show()
+    App.run()
+```
+
+![The main window after renaming](../screenshots/learn_recipes_custom_dialog.png)
+
+The dialog is an ordinary window with `makeModal(true)`: while it is open, the other windows get no
+mouse or keyboard events. `askName` doesn't wait for the answer. It shows the dialog and returns,
+and the buttons call `onDone` later. So the event loop keeps running and the rest of the program
+needs no special care. Every way out goes through `close`: OK, Cancel, and the window's own
+callback, which Esc and the close button run.
+
+`dialog.delete()` frees the window and its widgets; inside a callback FLTK does it once the callback
+is over. Without it, every hidden dialog would stay in memory. For a yes/no question or one line of text,
+`Dialog.choice2` and `Dialog.input` are shorter. They block, though: they run an event loop of their own
+until the user answers.
 
 ### Pick a file
 
@@ -628,6 +1585,71 @@ hold.select(1)
 and in the callback, `brow.value` is the picked line and `brow.text(line)` its text. Lines start at 1.
 From [fltkexamples/BrowserSimple.scala](../../examples/upstream/src/main/scala/fltkexamples/BrowserSimple.scala).
 
+### A list with columns: click for details, double-click to open
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/ContactList.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A list with columns to pick from: a click shows the line's details under
+  * the list, a double-click opens the contact in a window of its own.
+  */
+object ContactList:
+  final case class Contact(name: String, phone: String, city: String)
+
+  val contacts = Vector(
+    Contact("Ada Lovelace", "555-0101", "London"),
+    Contact("Alan Turing", "555-0102", "Manchester"),
+    Contact("Grace Hopper", "555-0103", "New York"),
+    Contact("Edsger Dijkstra", "555-0104", "Austin"),
+    Contact("Barbara Liskov", "555-0105", "Boston"),
+  )
+
+  def main(args: Array[String]): Unit =
+    val window = Window(400, 240, "Contacts")
+    val list   = HoldBrowser(10, 10, 380, 160)
+    list.columnWidths = Seq(150, 110) // tab-separated columns; the last one takes the rest
+    for c <- contacts do list.add(s"${c.name}\t${c.phone}\t${c.city}")
+    val details = Frame(10, 180, 380, 50, "Click a contact, double-click to open it.")
+    details.align = Align.Left | Align.Inside
+    window.end()
+
+    // The window a double-click opens: made once, filled in and shown again each time.
+    val card     = Window(260, 110, "Contact")
+    val cardText = Frame(10, 10, 240, 90)
+    cardText.labelSize = 16
+    card.end()
+
+    list.setCallback { l =>
+      contacts.lift(l.value - 1).foreach { c => // lines start at 1; 0 is "nothing selected"
+        details.label = s"${c.name}, ${c.city}. Phone ${c.phone}."
+        // The second click of a double-click. Check the event too: the click
+        // count stays set after the mouse is released, while arrow keys move the selection.
+        if App.event == Event.Released && App.eventClicks > 0 then
+          card.label = c.name
+          cardText.label = s"${c.name}\n${c.phone}\n${c.city}"
+          card.show()
+      }
+    }
+
+    window.show()
+    App.run()
+```
+
+![Contacts, with Grace Hopper selected](../screenshots/learn_recipes_contact_list.png)
+
+A browser splits each line at the tab character, and `columnWidths` gives the widths of all columns
+but the last. Lines are numbered from 1, and `value` is 0 when nothing is selected, so
+`contacts.lift(l.value - 1)` gives the contact or `None`. The callback runs on each click and when
+the arrow keys move the selection.
+
+A double-click is the second click of the pair: `App.eventClicks` is above 0. FLTK only sets that
+count when a mouse button goes down, so it is still set when the user then presses an arrow key.
+That is why the callback also checks `App.event == Event.Released`. Don't remove or change lines
+from the browser's own callback (`remove`, `clear`, `setText` throw there); `add` is allowed.
+
 ### A table drawn cell by cell
 
 ```scala
@@ -651,6 +1673,96 @@ table.drawCell { (t, ctx, row, col, x, y, w, h) =>
 From [rs/Table.scala](../../examples/upstream/src/main/scala/rs/Table.scala) (one line that counts
 draws is left out).
 
+### A table that sorts when a header is clicked
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/PlanetTable.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A table with column headers, drawn cell by cell from a Scala collection.
+  * Clicking a header sorts the rows by that column; clicking it again
+  * reverses the order. Clicking a row selects it.
+  */
+object PlanetTable:
+  final case class Planet(name: String, diameterKm: Int, distanceMkm: Int, dayHours: Int):
+    def cells: Vector[String] = Vector(name, diameterKm.toString, distanceMkm.toString, dayHours.toString)
+
+  val headers = Vector("Planet", "Diameter (km)", "Distance (Mkm)", "Day (hours)")
+  val planets = Vector( // NASA's planetary fact sheet, rounded
+    Planet("Mercury", 4879, 58, 4223), Planet("Venus", 12104, 108, 2802),
+    Planet("Earth", 12756, 150, 24), Planet("Mars", 6792, 228, 25),
+    Planet("Jupiter", 142984, 779, 10), Planet("Saturn", 120536, 1432, 11),
+    Planet("Uranus", 51118, 2867, 17), Planet("Neptune", 49528, 4515, 16),
+  )
+  def ordering(col: Int): Ordering[Planet] =
+    if col == 0 then Ordering.by((p: Planet) => p.name) else Ordering.by((p: Planet) => p.cells(col).toInt)
+
+  def main(args: Array[String]): Unit =
+    val window = Window(480, 250, "Planets")
+    val table  = TableRow(10, 10, 460, 230)
+    table.rows = planets.size
+    table.cols = headers.size
+    table.colHeader = true
+    table.colHeaderHeight = 26
+    table.setRowHeightAll(24)
+    table.setColWidthAll(112)
+    table.end() // a table is a group: without end() the next widgets would go inside it
+    window.end()
+
+    var shown      = planets // in the order shown
+    var sortedBy   = -1
+    var descending = false
+
+    table.drawCell { (t, ctx, row, col, x, y, w, h) =>
+      ctx match
+        case TableContext.ColHeader =>
+          val arrow = if col != sortedBy then "" else if descending then " ▼" else " ▲"
+          Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, t.colHeaderColor)
+          Draw.setDrawColor(Color.Black)
+          Draw.setFont(Font.HelveticaBold, 13)
+          Draw.drawTextBox(headers(col) + arrow, x, y, w, h, Align.Center)
+        case TableContext.Cell =>
+          Draw.clipped(x, y, w, h) { // the text must not spill into the next cell
+            Draw.setDrawColor(if t.rowSelected(row) then Color.fromHex(0xcfe0fa) else Color.White)
+            Draw.rectf(x, y, w, h)
+            Draw.setDrawColor(Color.Black)
+            Draw.setFont(Font.Helvetica, 13)
+            Draw.drawTextBox(shown(row).cells(col), x + 6, y, w - 12, h, if col == 0 then Align.Left else Align.Right)
+            Draw.setDrawColor(Color.Light2)
+            Draw.rect(x, y, w, h) // grid lines
+          }
+        case _ => ()
+    }
+
+    // The callback runs for pushes and releases on cells and headers alike:
+    // callbackContext says where, App.event what.
+    table.setCallback { t =>
+      if t.callbackContext == TableContext.ColHeader && App.event == Event.Push then
+        val col = t.callbackCol
+        descending = col == sortedBy && !descending // the same header again: reverse
+        sortedBy = col
+        shown = planets.sorted(if descending then ordering(col).reverse else ordering(col))
+        t.selectAllRows(TableRowSelectFlag.Deselect) // selections are row numbers, not planets
+        t.redraw()
+    }
+
+    window.show()
+    App.run()
+```
+
+![The planets, largest first, with Jupiter selected](../screenshots/learn_recipes_planet_table.png)
+
+A table holds no data. FLTK asks `drawCell` for each visible header and cell, and the hook draws it
+from a Scala collection, here `shown`. To sort, sort the collection and call `redraw()`. Only the
+visible cells are drawn, so a table with a million rows stays fast.
+
+The table's callback runs for pushes and releases, on cells and on headers. `callbackContext` says
+where, `callbackCol` which column, and `App.event` which event. React to the push only, or each
+click sorts twice, the second time in reverse. A `TableRow` selects whole rows, by row number: clear the selection when the rows move.
+A table is a group, so call `end()` after creating it.
+
 ### A tree
 
 ```scala
@@ -665,6 +1777,62 @@ tree2.add("Second")
 and later `tree2.selectedItems` and `tree2.itemPathname(item)`. From
 [rs/Tree.scala](../../examples/upstream/src/main/scala/rs/Tree.scala). Item handles die with their
 item ([Gotchas](gotchas.md#tree-items-die-with-their-tree-position)).
+
+### A tree of folders
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/FolderTree.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A tree of folders and files built from paths; picking an item shows
+  * its path, and for a folder how many items it holds.
+  */
+object FolderTree:
+  val paths = List(
+    "Documents/Letters/to the bank.txt",
+    "Documents/Letters/to the school.txt",
+    "Documents/taxes 2025.pdf",
+    "Music/Bach/Goldberg Variations.flac",
+    "Music/Satie/Gymnopedie 1.mp3",
+    "Pictures/beach.jpg",
+    "notes.txt",
+  )
+
+  def main(args: Array[String]): Unit =
+    val window = Window(360, 320, "Files")
+    val tree   = Tree(10, 10, 340, 250)
+    tree.showRoot = false     // the items are the top level, not one "ROOT" above them
+    for p <- paths do tree.add(p) // "a/b/c" makes the folders a and a/b as needed
+    tree.close("Music")       // starts closed: click its [+] to open it
+    val status = Frame(10, 270, 340, 40, "Pick a file or a folder.")
+    status.align = Align.Left | Align.Inside
+    window.end()
+
+    tree.setCallback { t =>
+      // The callback also runs when an item is opened, closed or deselected.
+      if t.callbackReason == TreeReason.Selected then
+        for item <- t.callbackItem; path <- t.itemPathname(item) do
+          val n = item.childCount
+          status.label =
+            if item.hasChildren then s"Folder $path: $n item${if n == 1 then "" else "s"}"
+            else s"File $path"
+    }
+
+    window.show()
+    App.run()
+```
+
+![The tree with the Letters folder selected](../screenshots/learn_recipes_folder_tree.png)
+
+`tree.add("a/b/c")` makes the folders `a` and `a/b` as needed, so a list of paths becomes a tree.
+To FLTK a folder is just an item with children: an empty folder would look like a file. `close`
+starts a folder closed; the user opens it with the small button in front of it.
+
+The callback runs when an item is selected, and also when one is deselected, opened or closed. Check
+`callbackReason`; `callbackItem` is the item it is about. In the default single-selection mode a
+click first deselects the old item, with its own callback.
 
 ## Drawing and images
 
@@ -684,6 +1852,76 @@ d.draw({ d =>
 
 From [fltkexamples/HowtoDrawAnX.scala](../../examples/upstream/src/main/scala/fltkexamples/HowtoDrawAnX.scala).
 See [Drawing and custom widgets](tutorial-drawing.md) and [Drawing and surfaces](concepts-drawing.md).
+
+### A widget that draws a chart
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/BarChart.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A widget that draws itself: a bar chart of a week of numbers, drawn in a
+  * draw hook from Scala data. A button switches the data and redraws.
+  */
+object BarChart:
+  val weeks = Vector(
+    Vector("Mon" -> 120, "Tue" -> 95, "Wed" -> 140, "Thu" -> 80, "Fri" -> 160, "Sat" -> 60, "Sun" -> 40),
+    Vector("Mon" -> 100, "Tue" -> 130, "Wed" -> 90, "Thu" -> 150, "Fri" -> 170, "Sat" -> 70, "Sun" -> 50),
+  )
+
+  def main(args: Array[String]): Unit =
+    val window = Window(420, 300, "Visitors")
+    val chart  = CustomWidget(10, 10, 400, 240)
+    val title  = Frame(10, 260, 280, 30, "Visitors per day, week 1")
+    title.align = Align.Left | Align.Inside
+    val next = Button(300, 260, 110, 30, "Next week")
+    window.end()
+
+    var week = 0
+    chart.draw({ c =>
+      val data = weeks(week)
+      Draw.clipped(c.x, c.y, c.w, c.h) { // never draw outside the widget
+        Draw.setDrawColor(Color.White)
+        Draw.rectf(c.x, c.y, c.w, c.h)
+        // Widget coordinates are the window's: everything is relative to c.x and c.y.
+        val top    = c.y + 25          // room for the numbers above the bars
+        val bottom = c.y + c.h - 25    // and for the day names below
+        val slot   = c.w / data.size
+        val max    = data.map(_._2).max
+        Draw.setFont(Font.Helvetica, 12)
+        for ((day, value), i) <- data.zipWithIndex do
+          val x      = c.x + i * slot
+          val height = (bottom - top) * value / max
+          Draw.setDrawColor(Color.fromHex(0x4070c0))
+          Draw.rectf(x + slot / 4, bottom - height, slot / 2, height)
+          Draw.setDrawColor(Color.Black)
+          Draw.drawTextBox(value.toString, x, bottom - height - 20, slot, 20, Align.Center)
+          Draw.drawTextBox(day, x, bottom, slot, 25, Align.Center)
+        Draw.line(c.x + 5, bottom, c.x + c.w - 5, bottom)
+      }
+    }, superDraw = false) // a blank widget: nothing of FLTK's to draw first
+
+    next.setCallback { _ =>
+      week = (week + 1) % weeks.size
+      title.label = s"Visitors per day, week ${week + 1}"
+      chart.redraw() // the data changed: ask FLTK to call the draw hook again
+    }
+
+    window.show()
+    App.run()
+```
+
+![A bar chart of a week of visitors](../screenshots/learn_recipes_bar_chart.png)
+
+A `CustomWidget` is a blank widget: the draw hook draws all of it, so pass `superDraw = false`.
+FLTK calls the hook whenever the widget needs drawing: when it is first shown, uncovered or resized,
+and after `redraw()`. So keep the data in Scala, draw from it, and call `redraw()` when it changes.
+Never draw from a button's callback: drawing only works inside the hook.
+
+The widget's `x` and `y` are in window coordinates, so draw relative to them. FLTK doesn't stop a
+widget from drawing outside its area; `Draw.clipped` does, and puts the clip back even if the hook
+throws.
 
 ### Show an image file
 
@@ -750,6 +1988,68 @@ From [regress/WidgetLifecycle.scala](../../examples/upstream/src/main/scala/regr
 Both run on the GUI thread and return a `Timeout` you can cancel. See
 [Timers and threads](tutorial-timers-threads.md).
 
+### A stopwatch: something that updates on a timer
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/Stopwatch.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A stopwatch: Start/Stop and Reset. A repeating timer refreshes the
+  * display ten times a second while it runs; the time shown comes from the
+  * clock, not from counting the timer's ticks.
+  */
+object Stopwatch:
+  def main(args: Array[String]): Unit =
+    val window = Window(260, 140, "Stopwatch")
+    val display = Frame(10, 10, 240, 60, "0:00.0")
+    display.labelSize = 36
+    val startStop = Button(10, 90, 115, 34, "Start")
+    val reset     = Button(135, 90, 115, 34, "Reset")
+    window.end()
+
+    var ticker: Option[Timeout] = None // the running timer, while the stopwatch runs
+    var startedAt = 0L                 // System.nanoTime when last started (or reset while running)
+    var before    = 0L                 // nanoseconds counted before that
+    def elapsed = before + (if ticker.isDefined then System.nanoTime - startedAt else 0L)
+    def show(): Unit =
+      val tenths = elapsed / 100_000_000
+      display.label = f"${tenths / 600}%d:${tenths / 10 % 60}%02d.${tenths % 10}%d"
+
+    startStop.setCallback { b =>
+      ticker match
+        case None =>
+          startedAt = System.nanoTime
+          ticker = Some(App.repeat(0.1)(_ => show()))
+          b.label = "Stop"
+        case Some(t) =>
+          before = elapsed
+          t.cancel() // a stopped stopwatch has no timer running
+          ticker = None
+          b.label = "Start"
+          show()
+    }
+    reset.setCallback { _ =>
+      before = 0
+      startedAt = System.nanoTime
+      show()
+    }
+
+    window.show()
+    App.run()
+```
+
+![The stopwatch, reset](../screenshots/learn_recipes_stopwatch.png)
+
+`App.repeat(0.1)` runs its function on the GUI thread every tenth of a second until the returned
+`Timeout` is cancelled; Stop cancels it, so a stopped stopwatch uses no CPU. The time shown comes
+from `System.nanoTime`, not from counting ticks: a timer runs late when the GUI is busy, and a
+count would fall behind.
+
+Timer functions run between events, like callbacks, so they may change widgets. Keep them short:
+the window doesn't respond while one runs.
+
 ### Update the GUI from a worker thread
 
 ```scala
@@ -761,6 +2061,72 @@ App.awakeCallback {
 
 `App.awakeCallback` (and `App.execute`) run the block on the GUI thread; any thread may call them.
 From [zfltk/ThreadAwake.scala](../../examples/upstream/src/main/scala/zfltk/ThreadAwake.scala).
+
+### A long task with a progress bar and Cancel
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/BackgroundTask.scala -->
+```scala
+package recipes
+
+import java.util.concurrent.atomic.AtomicBoolean
+
+import fltk.*
+
+/** A long task on a worker thread, so the window stays responsive: the
+  * worker reports its progress to a progress bar and checks a flag that the
+  * Cancel button sets.
+  */
+object BackgroundTask:
+  val steps = 100 // the work: 100 steps of 20 ms
+
+  def main(args: Array[String]): Unit =
+    val window   = Window(360, 130, "Long task")
+    val progress = Progress(10, 10, 340, 30)
+    progress.maximum = steps
+    progress.selectionColor = Color.fromHex(0x4070c0) // the bar's colour
+    val status = Frame(10, 45, 340, 30, "Press Start.")
+    val start  = Button(150, 85, 95, 30, "Start")
+    val cancel = Button(255, 85, 95, 30, "Cancel")
+    cancel.deactivate()
+    window.end()
+
+    val stop = AtomicBoolean(false) // set on the GUI thread, read by the worker
+
+    start.setCallback { _ =>
+      stop.set(false)
+      start.deactivate()
+      cancel.activate()
+      progress.value = 0
+      status.label = "Working..."
+      Thread { () =>
+        var done = 0
+        while done < steps && !stop.get do
+          Thread.sleep(20) // one step of the slow work
+          done += 1
+          val n = done
+          // Widgets only on the GUI thread: hand the update over.
+          App.awakeCallback { progress.value = n; progress.label = s"$n %" }
+        val result = if done == steps then "Done." else s"Cancelled at $done %."
+        App.awakeCallback { status.label = result; start.activate(); cancel.deactivate() }
+      }.start()
+    }
+    cancel.setCallback(_ => stop.set(true))
+    window.setCallback { w => stop.set(true); w.hide() } // closing the window stops the work too
+
+    window.show()
+    App.run()
+```
+
+![The progress bar at 100 %](../screenshots/learn_recipes_background_task.png)
+
+Work done in a callback freezes the window until it ends, so the task runs on a thread of its own.
+The worker must not touch widgets: every widget call checks the thread and throws on any other.
+`App.awakeCallback` hands a block to the GUI thread, which runs it soon, in order. The tasks wait in
+this library's own queue, so it doesn't matter how many the worker sends.
+
+Cancel only sets a flag. The worker checks it between steps and stops at the next one; work that
+can't be interrupted can't be cancelled sooner. Closing the window sets the flag too, so the worker
+doesn't keep the program running.
 
 ### Messages from workers through a channel
 
@@ -782,6 +2148,80 @@ while App.waitEvent() do
 
 From [rs/ThreadsWindows.scala](../../examples/upstream/src/main/scala/rs/ThreadsWindows.scala). See
 [Threads and the event loop](concepts-threading.md).
+
+## Look and feel
+
+### A modern look, or a dark theme
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/ThemeSwitcher.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A few widgets under one of FLTK's schemes (the shapes and shading of boxes)
+  * and a light or dark palette (the colours), both chosen while the window is
+  * open.
+  */
+object ThemeSwitcher:
+  type Rgb = (Int, Int, Int)
+
+  /** The colours most widgets are drawn with. */
+  final case class Palette(background: Rgb, background2: Rgb, foreground: Rgb, selection: Rgb):
+    /** Makes these the app's colours and redraws every window. */
+    def use(): Unit =
+      def set(f: (Int, Int, Int) => Unit, rgb: Rgb): Unit = f.tupled(rgb)
+      set(App.setBackground, background)       // windows, buttons, menus
+      set(App.setBackground2, background2)     // inside text fields and lists
+      set(App.setForeground, foreground)       // labels and text
+      set(App.setSelectionColor, selection)    // selected text and items
+      App.reloadScheme() // redraws every window (and redoes the plastic scheme's background)
+
+  val darkPalette = Palette((45, 45, 48), (30, 30, 30), (230, 230, 230), (38, 79, 120))
+
+  /** The colours in use now: read them before changing them, to go back later. */
+  def currentPalette: Palette =
+    Palette(Color.Background.toRgb, Color.Background2.toRgb, Color.Foreground.toRgb, Color.Selection.toRgb)
+
+  def main(args: Array[String]): Unit =
+    val light = currentPalette // FLTK's own colours, before anything changes them
+    App.setScheme(Scheme.Gtk)
+
+    val window = Window(360, 250, "Themes")
+    val scheme = Choice(90, 20, 140, 30, "Scheme")
+    val dark   = CheckButton(250, 20, 90, 30, "Dark")
+    val name   = Input(90, 70, 250, 30, "Name")
+    val volume = HorNiceSlider(90, 120, 250, 25, "Volume")
+    val news   = CheckButton(90, 160, 220, 30, "Send me the newsletter")
+    ReturnButton(240, 205, 100, 30, "OK")
+    window.end()
+
+    name.value = "Ada"
+    volume.align = Align.Left
+    volume.value = 0.7
+    news.setChecked(true)
+    scheme.addChoice(Scheme.values.mkString("|")) // Base|Gtk|Gleam|Plastic|Oxy
+    scheme.value = Scheme.values.indexOf(App.scheme)
+
+    scheme.setCallback(c => App.setScheme(Scheme.values(c.value)))
+    dark.setCallback(d => (if d.isChecked then darkPalette else light).use())
+
+    window.show()
+    App.run()
+```
+
+![The gtk+ scheme with the dark palette](../screenshots/learn_recipes_theme_switcher.png)
+
+A scheme changes how boxes are drawn: `Scheme.Gtk`, `Gleam`, `Plastic` and `Oxy` look newer than
+FLTK's `Base`. `App.setScheme` can be called at any time and redraws every window. Colours are a
+separate setting. Widgets refer to a few shared colours by number (background, background2 for text
+fields, foreground, selection), so changing those with `App.setBackground` and friends recolours
+every widget that still uses them; widgets you gave a colour of their own keep it.
+
+FLTK has no "light theme" to go back to, so read the colours with `toRgb` before changing them, as
+`currentPalette` does. After changing colours, `App.reloadScheme()` redraws the windows; the plastic
+scheme also needs it to redo its background in the new colour. FLTK can't tell whether the system
+is in dark mode.
 
 ## Settings
 
