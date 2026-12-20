@@ -7,5 +7,5 @@ private[rs] object PortKit:
   // Shared with the other fp ports (harness.Kit, harness.Assets).
   export harness.Kit.{built, render, at}
 
-  /** Absolute path of `examples/upstream/assets/<name>`. */
+  /** Absolute path of `examples/ports/assets/<name>`. */
   def asset(name: String): String = harness.Assets(name)

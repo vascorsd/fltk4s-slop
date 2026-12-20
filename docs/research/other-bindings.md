@@ -3,7 +3,7 @@ Research notes, written by an AI agent that read the source code and issue track
 bindings at the commits listed in section 1. Kept here so that others writing FLTK bindings can use it.
 Section 3 is a snapshot taken before most of this repo's core was written; see ../FINDINGS.md for
 what was later confirmed, fixed or worked around here.
-Quoted code fragments belong to their projects (licenses: ../../examples/upstream/licenses/).
+Quoted code fragments belong to their projects (licenses: ../../examples/ports/licenses/).
 -->
 
 # Lessons from other FLTK bindings, for a Scala Native binding over cfltk 1.5.24

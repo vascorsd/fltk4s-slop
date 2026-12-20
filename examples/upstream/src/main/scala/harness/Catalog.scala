@@ -9,6 +9,7 @@ package harness
 object Catalog:
   private val portsDir = "../examples/upstream/src/main/scala"
   private val learnDir = "../examples/learn/src/main/scala"
+  private val programsDir = "../examples/ports/src/main/scala"
 
   private def link(s: Source): String = s.url match
     case Some(u) => s"[${s.project.title} `${s.path}`]($u)"
@@ -20,7 +21,7 @@ object Catalog:
   private def licenses(s: Source): String =
     (s :: s.derivedFrom).map(_.project).distinct
       .filter(!_.local)
-      .map(p => s"[${p.license}](../examples/upstream/licenses/${p.licenseFile})").mkString(", ") match
+      .map(p => s"[${p.license}](../examples/ports/licenses/${p.licenseFile})").mkString(", ") match
       case "" => "[CC0-1.0](../LICENSE)"
       case l  => l
 
@@ -101,6 +102,8 @@ object Catalog:
       s.project match
         case Project.Recipe | Project.Tutorial =>
           sb ++= s"`$name`: [program]($learnDir/${s.path}) (standalone), [its check]($portsDir/$file)\n\n"
+        case p if Examples.programs.contains(name) =>
+          sb ++= s"`$name`: [program]($programsDir/${Examples.programs(name)}) (standalone), [its check]($portsDir/$file)\n\n"
         case p =>
           sb ++= s"`$name`: [${if p == Project.ThisRepo then "test source" else "port source"}]($portsDir/$file)\n\n"
       s.project match

@@ -60,5 +60,5 @@ private[fltktest] object Support:
         .traverse((x, y, ww, l) => w.child(fltk.ToggleButton(x, y, ww, 25, l)))
         .map(new AlignToggles(_))
 
-  /** Example assets, from `examples/upstream/assets`. */
+  /** Example assets, from `examples/ports/assets`. */
   val Assets: harness.Assets.type = harness.Assets

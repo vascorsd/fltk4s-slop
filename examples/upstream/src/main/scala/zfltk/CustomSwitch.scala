@@ -1,6 +1,6 @@
 // Ported from zfltk `examples/customwidget.zig`
 //   https://github.com/MoAlyousef/zfltk/blob/e73965b6ea4bfc41b8f216d3653358569eef4a52/examples/customwidget.zig
-//   Copyright (c) 2021 Mohammed Alyousef. MIT: examples/upstream/licenses/zfltk-MIT.txt
+//   Copyright (c) 2021 Mohammed Alyousef. MIT: examples/ports/licenses/zfltk-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
 

@@ -47,7 +47,7 @@ fp files, which add a line naming their core twin).
 
 ### 7GUIs Counter: `sevenguis/counter`
 
-[core](../examples/upstream/src/main/scala/sevenguis/Counter.scala) 40 (35) ·
+[core](../examples/ports/src/main/scala/sevenguis/Counter.scala) 40 (35) ·
 [fp](../examples/fp/src/main/scala/sevenguis/Counter.scala) 52 (45)
 
 The fp version is `Mvu(0, clicks)(_ + 1)(show)`. Most of its extra lines are layout as resources and
@@ -56,7 +56,7 @@ differences.
 
 ### 7GUIs Temperature Converter: `sevenguis/temperature`
 
-[core](../examples/upstream/src/main/scala/sevenguis/Temperature.scala) 65 (60) ·
+[core](../examples/ports/src/main/scala/sevenguis/Temperature.scala) 65 (60) ·
 [fp](../examples/fp/src/main/scala/sevenguis/Temperature.scala) 95 (88)
 
 - **fp:** two streams, `cEdits → convert → fInput.setValue` and the reverse. As in core, a value set
@@ -71,7 +71,7 @@ differences.
 
 ### 7GUIs Flight Booker: `sevenguis/flight_booker`
 
-[core](../examples/upstream/src/main/scala/sevenguis/FlightBooker.scala) 107 (102) ·
+[core](../examples/ports/src/main/scala/sevenguis/FlightBooker.scala) 107 (102) ·
 [fp](../examples/fp/src/main/scala/sevenguis/FlightBooker.scala) 143 (136)
 
 - **Easier in fp:** validation is a pure function of the model (`bookable`), so it can be tested
@@ -88,7 +88,7 @@ differences.
 
 ### 7GUIs Timer: `sevenguis/timer`
 
-[core](../examples/upstream/src/main/scala/sevenguis/Timer.scala) 94 (89) ·
+[core](../examples/ports/src/main/scala/sevenguis/Timer.scala) 94 (89) ·
 [fp](../examples/fp/src/main/scala/sevenguis/Timer.scala) 115 (108)
 
 - **Core** has a daemon ticker thread, `@volatile` fields, a stop flag and `App.awakeCallback` hops.

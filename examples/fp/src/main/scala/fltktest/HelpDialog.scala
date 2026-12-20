@@ -1,7 +1,7 @@
 // Ported from FLTK `test/help_dialog.cxx`
 //   https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/help_dialog.cxx
 //   Copyright 1999-2010 by Easy Software Products
-//   Copyright 2011-2017 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/upstream/licenses/FLTK-COPYING.txt
+//   Copyright 2011-2017 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltktest/HelpDialog.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.

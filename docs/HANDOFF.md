@@ -34,7 +34,7 @@ claim proved by a test or a source reference.
 | Catalog of examples, screenshots, memory/CPU | [EXAMPLES.md](EXAMPLES.md), `docs/screenshots/`, `docs/example-resources.tsv` |
 | FLTK programs not yet ported | [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) |
 | Core vs fp comparison | [FP-VS-CORE.md](FP-VS-CORE.md) |
-| Licenses and provenance | [../NOTICE.md](../NOTICE.md), `examples/upstream/licenses/` |
+| Licenses and provenance | [../NOTICE.md](../NOTICE.md), `examples/ports/licenses/` |
 | The manual (static HTML) | `docs/book/index.html`, built from `docs/manual/` by `tools/gen-book.py` |
 
 ## How to verify everything

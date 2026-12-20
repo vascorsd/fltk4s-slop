@@ -31,11 +31,11 @@ trait Example:
     */
   def minSmokeSeconds: Double = 0.0
 
-/** Example assets (images, text files), from `examples/upstream/assets`. */
+/** Example assets (images, text files), from `examples/ports/assets`. */
 object Assets:
   private val dir: java.io.File =
     sys.env.get("FLTK_EXAMPLES_ASSETS").map(java.io.File(_))
-      .orElse(List("assets", "examples/upstream/assets").map(java.io.File(_)).find(_.isDirectory))
+      .orElse(List("assets", "examples/ports/assets", "../ports/assets").map(java.io.File(_)).find(_.isDirectory))
       .getOrElse(java.io.File("assets"))
 
   /** Absolute path of `assets/<name>`. */

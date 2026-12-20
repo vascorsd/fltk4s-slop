@@ -1,6 +1,6 @@
 // Ported from FLTK `examples/howto-text-over-image-button.cxx`
 //   https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-text-over-image-button.cxx
-//   Copyright 2010 Greg Ercolano. Copyright 1998-2010 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/upstream/licenses/FLTK-COPYING.txt
+//   Copyright 2010 Greg Ercolano. Copyright 1998-2010 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
 // fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltkexamples/HowtoTextOverImageButton.scala,

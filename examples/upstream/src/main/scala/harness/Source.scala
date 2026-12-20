@@ -1,7 +1,7 @@
 package harness
 
 /** A project examples were ported from, pinned to the exact commit that was
-  * read. License texts are in `examples/upstream/licenses/`.
+  * read. License texts are in `examples/ports/licenses/`.
   */
 enum Project(
     val title: String,

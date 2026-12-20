@@ -114,13 +114,13 @@ retries). Core self-tests are synchronous: when <code>doCallback()</code> return
 <p>Line counts are whole files, with the provenance header in brackets (5 lines in core files, 7 in
 fp files, which add a line naming their core twin).</p>
 <h3 id="7guis-counter-sevenguiscounter"><a class="anchor" href="#7guis-counter-sevenguiscounter">7GUIs Counter: <code>sevenguis/counter</code></a></h3>
-<p><a href="../../examples/upstream/src/main/scala/sevenguis/Counter.scala">core</a> 40 (35) ·
+<p><a href="../../examples/ports/src/main/scala/sevenguis/Counter.scala">core</a> 40 (35) ·
 <a href="../../examples/fp/src/main/scala/sevenguis/Counter.scala">fp</a> 52 (45)</p>
 <p>The fp version is <code>Mvu(0, clicks)(_ + 1)(show)</code>. Most of its extra lines are layout as resources and
 the asynchronous test. With logic this small, the core version is easier to read. No behaviour
 differences.</p>
 <h3 id="7guis-temperature-converter-sevenguistemperature"><a class="anchor" href="#7guis-temperature-converter-sevenguistemperature">7GUIs Temperature Converter: <code>sevenguis/temperature</code></a></h3>
-<p><a href="../../examples/upstream/src/main/scala/sevenguis/Temperature.scala">core</a> 65 (60) ·
+<p><a href="../../examples/ports/src/main/scala/sevenguis/Temperature.scala">core</a> 65 (60) ·
 <a href="../../examples/fp/src/main/scala/sevenguis/Temperature.scala">fp</a> 95 (88)</p>
 <ul>
 <li><strong>fp:</strong> two streams, <code>cEdits → convert → fInput.setValue</code> and the reverse. As in core, a value set
@@ -134,7 +134,7 @@ conversion from A can overwrite B. The synchronous core version can&#x27;t do th
 at human speed, but it is a real race that core doesn&#x27;t have.</li>
 </ul>
 <h3 id="7guis-flight-booker-sevenguisflight_booker"><a class="anchor" href="#7guis-flight-booker-sevenguisflight_booker">7GUIs Flight Booker: <code>sevenguis/flight_booker</code></a></h3>
-<p><a href="../../examples/upstream/src/main/scala/sevenguis/FlightBooker.scala">core</a> 107 (102) ·
+<p><a href="../../examples/ports/src/main/scala/sevenguis/FlightBooker.scala">core</a> 107 (102) ·
 <a href="../../examples/fp/src/main/scala/sevenguis/FlightBooker.scala">fp</a> 143 (136)</p>
 <ul>
 <li><strong>Easier in fp:</strong> validation is a pure function of the model (<code>bookable</code>), so it can be tested
@@ -150,7 +150,7 @@ the typing. Right after an invalid edit there is a moment (well under a frame) w
 still active. In core it is deactivated in the same callback.</li>
 </ul>
 <h3 id="7guis-timer-sevenguistimer"><a class="anchor" href="#7guis-timer-sevenguistimer">7GUIs Timer: <code>sevenguis/timer</code></a></h3>
-<p><a href="../../examples/upstream/src/main/scala/sevenguis/Timer.scala">core</a> 94 (89) ·
+<p><a href="../../examples/ports/src/main/scala/sevenguis/Timer.scala">core</a> 94 (89) ·
 <a href="../../examples/fp/src/main/scala/sevenguis/Timer.scala">fp</a> 115 (108)</p>
 <ul>
 <li><strong>Core</strong> has a daemon ticker thread, <code>@volatile</code> fields, a stop flag and <code>App.awakeCallback</code> hops.

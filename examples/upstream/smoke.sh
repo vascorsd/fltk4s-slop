@@ -14,7 +14,8 @@
 # FLTK_SCHEME and FLTK_SCALING_FACTOR are cleared for each run, so results and
 # screenshots do not depend on the environment (docs/FINDINGS.md §13).
 set -uo pipefail
-cd "$(dirname "$0")"
+# Programs run from examples/ports, where they find assets/ (as with run.sh).
+cd "$(dirname "$0")/../ports"
 root=$(cd ../.. && pwd)
 filter=${1:-.}
 secs=${2:-1.0}
