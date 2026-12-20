@@ -427,8 +427,12 @@ with
 ```scala
 private def quitCb(): Unit =
   if State.saved then App.quit()
-  else if Dialog.choice("Are you sure you want to exit without saving?", "&Yes", "&No") == 0 then App.quit()
+  else if Dialog.choice2("Are you sure you want to exit without saving?", "&Yes", "&No").contains(0) then App.quit()
 ```
+
+Use `choice2`, not `choice`, when button 0 does something you can't undo: Esc or closing the
+question counts as button 0 with `choice` (here "Yes", quitting without saving), while `choice2`
+gives `None`.
 
 From [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala).
 Test: [`regress/window_callback_close`](../EXAMPLES.md#regress-window-callback-close).
@@ -519,11 +523,14 @@ menu button is invisible and opens on a right click over its area.
 ### Message, question, input
 
 [`Dialog`](api:Dialog) has the FLTK message boxes: `message`, `alert`, `choice` (returns the index of
-the button clicked), `input` and `password` (return `Option[String]`).
+the button clicked; Esc or closing the dialog counts as button 0), `choice2` (`None` when the dialog
+is closed), `input` and `password` (return `Option[String]`).
 
 ```scala
-if Dialog.choice("Are you sure you want to clear the buffer?", "&Yes", "&No") == 0 then
+if Dialog.choice2("Are you sure you want to clear the buffer?", "&Yes", "&No").contains(0) then
 ```
+
+`choice2` here because button 0 is the destructive answer: with `choice`, Esc would clear the buffer.
 
 From [rs/Editor.scala](../../examples/upstream/src/main/scala/rs/Editor.scala). See
 [Dialogs](tutorial-dialogs.md).

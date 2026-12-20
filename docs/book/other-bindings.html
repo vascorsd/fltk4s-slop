@@ -77,6 +77,10 @@
 <h1 id="lessons-from-other-fltk-bindings-for-a-scala-native-binding-over-cfltk-1524"><a class="anchor" href="#lessons-from-other-fltk-bindings-for-a-scala-native-binding-over-cfltk-1524">Lessons from other FLTK bindings, for a Scala Native binding over cfltk 1.5.24</a></h1>
 <p><em>Rendered from <a href="other-bindings.html"><code>docs/research/other-bindings.md</code></a> in the repository.</em></p>
 <p>Date: 2026-12-15. All downloaded sources were treated as untrusted data. They were read, never built or run.</p>
+<blockquote>
+<p>It cites no line numbers into <code>modules/</code>; what it says about this repo (section 3) is a snapshot
+of 2026-12-15, older than commit 743982f. See the <strong>Status (2026-12-19)</strong> note there.</p>
+</blockquote>
 <p><strong>Path conventions</strong></p>
 <ul>
 <li>Evidence paths such as <code>go-fltk/widget.go:12</code> are relative to each project&#x27;s source tree at the
@@ -687,6 +691,14 @@ part of this repository.</li>
 </ul></li>
 </ul>
 <h2 id="3-grep-level-cross-check-against-our-repo-not-an-audit"><a class="anchor" href="#3-grep-level-cross-check-against-our-repo-not-an-audit">3. Grep-level cross-check against our repo (not an audit)</a></h2>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> this snapshot is stale; for the current state see FINDINGS. Corrections:
+the <code>Fl_Widget_Tracker</code> is created in <code>Widget.scala</code> (<code>Callbacks.scala</code> only describes it); <code>ops</code>
+is <code>modules/fltk-core/src/main/scala/fltk/ops/ops.scala</code>; <code>Fl_free_str</code> is used by
+<code>NativeStrings.takeMalloced</code> (C1 applied); <code>Fl_awake_callback</code> is still not used (<code>App.execute</code>
+keeps its own queue and only wakes the loop); and constructors pass NULL to <code>X_new</code> and then set
+the label with <code>copy_label</code> (<code>Widget.create</code>), so the C2 question is answered (FINDINGS 2.1).</p>
+</blockquote>
 <p>A quick grep of <code>modules/fltk-core</code> shows the following:</p>
 <ul>
 <li><strong>Already applied:</strong>

@@ -13,6 +13,9 @@ short fragments are quoted. Images are linked, not copied.
 Date: 2026-12-18. Pages were downloaded as untrusted data, converted to text, and read. Nothing was
 built or run.
 
+> Line numbers into `modules/` are as of commit 743982f. Most items have been acted on since; each is
+> marked **Status (2026-12-19)**.
+
 ## 1. Sources and how to read this file
 
 - **Manual:** `https://www.fltk.org/doc-1.4/`. In this file, a link like `common.html#common_labels`
@@ -88,9 +91,16 @@ These let FINDINGS and the manual cite FLTK's own words.
 | f | Our core defers `delete()` inside callbacks (FINDINGS 8.7). | The manual contradicts itself: "You cannot delete a widget inside a callback" (`common.html#common_callbacks`) versus "It is legal to delete the widget in the callback" with a `Fl_Widget_Tracker` (`classFl__Widget.html#a6eb54e06a2655a2d459d2383b3df1115`). | Both are consistent with deferring. `do_callback` checks a tracker after the callback, so immediate deletion of the *calling* widget is survivable in plain C++; other widgets on the call stack are not protected. | Keep deferring; cite both. |
 | g | FINDINGS 3.7 calls zero alpha on macOS "FLTK behaviour". | `fl_read_image`'s alpha argument is the value written to the alpha channel (`drawing.html#drawing_direct_image_reading`). | Not re-checked here. | Call 3.7 a deviation from documented behaviour (FLTK macOS bug). |
 
+> **Status (2026-12-19):** suggestions a, b, c, d, e and g are applied in FINDINGS (1.2, 1.3, 3.1, 10,
+> 13 and 3.7) and in the manual's threading and ownership chapters. f needed no change.
+
 ## 4. New items not yet in FINDINGS
 
-Rating is for a garbage-collected binding. "Here" says what our code does today.
+Rating is for a garbage-collected binding. "Here" says what the code did on 2026-12-18.
+
+> **Status (2026-12-19):** every item below is now in FINDINGS: N1 → 8.11, N2 → 3.15, N3 → 1.1 and
+> section 11, N4 → 5.5, N5 → 1.12, N6 → 8.8, N7 → 6.5, N8 → 5.6, N9 → 8.9, N11 → 4.6, N13 → 8.10,
+> N14 → 10, and N10, N12, N15, N16, N17 → 13. N2 to N6 and N13 are fixed in the core, with tests.
 
 ### N1. cfltk `Fl_watch_widget_pointer` / `Fl_release_widget_pointer` register a stack slot (cfltk bug, HIGH, verified 1.4.5)
 
@@ -119,6 +129,9 @@ Rating is for a garbage-collected binding. "Here" says what our code does today.
 - **Fix:** in `Tree.setUserIcon` / `setOpenIcon` / window `shape`, convert a `SharedImage` to an
   RGB image first, or reject it. Not yet tested here.
 
+> **Status (2026-12-19):** fixed: those setters pass a `SharedImage` as an RGB copy
+> (`regress/research_fixes`: SIGSEGV without the fix). See FINDINGS 3.15.
+
 ### N3. Text file loads can open a modal alert from a non-`@blocking` call (FLTK behaviour, HIGH/MED, verified 1.4.5)
 
 - **Where:** `loadfile`, `insertfile` and `appendfile` call `transcoding_warning_action` when the
@@ -129,6 +142,9 @@ Rating is for a garbage-collected binding. "Here" says what our code does today.
   `@blocking` set (`tools/bindgen/Bindgen.scala:37-55`). cfltk has no setter for the warning action.
   Reasoned, not run: a GC started by a worker thread would wait until the user dismisses the alert.
 - **Fix:** add the three functions to the `@blocking` set, or check that the file is UTF-8 first.
+
+> **Status (2026-12-19):** fixed: the three loaders (and every `*_handle_event`) are `@blocking`
+> (`regress/gc_during_nested_loop`). See FINDINGS 1.1 and section 11.
 
 ### N4. Don't change a menu from its own callback (FLTK rule, MED-HIGH, doc text in source)
 
@@ -142,6 +158,9 @@ Rating is for a garbage-collected binding. "Here" says what our code does today.
   guard this. **Fix:** defer the rebuild (`App.execute` or a 0-second timeout), document it, and
   consider deferring automatically like `delete()`.
 
+> **Status (2026-12-19):** fixed: the menu mutators throw `IllegalStateException` from the menu's own
+> callback (`regress/research_fixes`, `regress/review_fixes`). See FINDINGS 5.5.
+
 ### N5. `App.runUntilQuit` ignores Cmd-Q (binding gap, MED, verified 1.4.5)
 
 - **Where:** on macOS, Quit sends `FL_CLOSE` to each window and, if all closed, sets
@@ -152,6 +171,9 @@ Rating is for a garbage-collected binding. "Here" says what our code does today.
   (`classFl.html#a7a3b1236b41800d24267288c564b187a`, `#a2e47798ab952686bc084e061a4a88da7`).
 - **Fix:** also stop when `Fl_should_program_quit()` is nonzero (`AppExtras.scala:208-209` has it).
 
+> **Status (2026-12-19):** fixed: `run`, `runUntilQuit` and `waitEvent` check the flag
+> (`regress/program_should_quit`). See FINDINGS 1.12.
+
 ### N6. `show()` resets the current group (FLTK behaviour, MED, verified 1.4.5)
 
 - **Where:** `[FL]/src/Fl_cocoa.mm:3088` (`Fl_Group::current(0)` while making the window); the
@@ -160,6 +182,9 @@ Rating is for a garbage-collected binding. "Here" says what our code does today.
 - **Effect:** calling `show()` (or a modal dialog) inside `group.within { ... }` makes widgets
   created afterwards parentless, and `end()` then sets the current group to the group's parent.
   Worth a gotcha entry and a regression test.
+
+> **Status (2026-12-19):** fixed: `show()` puts the current group back (`regress/research_fixes`).
+> See FINDINGS 8.8.
 
 ### N7. Modify callbacks fire on selection changes (FLTK behaviour, MED, verified 1.4.5)
 
@@ -214,6 +239,9 @@ Rating is for a garbage-collected binding. "Here" says what our code does today.
   Our `Widget.delete()` (`Widget.scala:266-277`) first removes the widget from its parent; when the
   parent's deletion is pending, the parent handle is already marked deleted and `remove` throws
   `WidgetDeletedException`. Safe, but the message is confusing. Not run.
+
+> **Status (2026-12-19):** fixed: deleting a child whose parent's deletion is pending only marks the
+> handle dead (`regress/research_fixes`). See FINDINGS 8.10.
 
 ### N14. `Fl_Preferences_from_path` uses the deprecated constructor (cfltk, MED, verified 1.4.5)
 

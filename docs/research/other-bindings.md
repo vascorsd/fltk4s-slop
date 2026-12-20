@@ -10,6 +10,9 @@ Quoted code fragments belong to their projects (licenses: ../../examples/upstrea
 
 Date: 2026-12-15. All downloaded sources were treated as untrusted data. They were read, never built or run.
 
+> It cites no line numbers into `modules/`; what it says about this repo (section 3) is a snapshot
+> of 2026-12-15, older than commit 743982f. See the **Status (2026-12-19)** note there.
+
 **Path conventions**
 - Evidence paths such as `go-fltk/widget.go:12` are relative to each project's source tree at the
   commit listed in section 1. Prepend the project's GitHub URL at that commit to follow them.
@@ -516,6 +519,13 @@ Not found or not substantial: a D binding (`fldtk` is a port of FLTK to D, not a
   - `Fl_Text_Display` with a custom handle still drag-selects
 
 ## 3. Grep-level cross-check against our repo (not an audit)
+
+> **Status (2026-12-19):** this snapshot is stale; for the current state see FINDINGS. Corrections:
+> the `Fl_Widget_Tracker` is created in `Widget.scala` (`Callbacks.scala` only describes it); `ops`
+> is `modules/fltk-core/src/main/scala/fltk/ops/ops.scala`; `Fl_free_str` is used by
+> `NativeStrings.takeMalloced` (C1 applied); `Fl_awake_callback` is still not used (`App.execute`
+> keeps its own queue and only wakes the loop); and constructors pass NULL to `X_new` and then set
+> the label with `copy_label` (`Widget.create`), so the C2 question is answered (FINDINGS 2.1).
 
 A quick grep of `modules/fltk-core` shows the following:
 - **Already applied:**

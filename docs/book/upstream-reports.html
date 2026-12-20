@@ -121,7 +121,9 @@ copied pixel buffer (with its size), or the image.</p>
 <h3 id="10-fl_jpeg_image_from-has-no-length-parameter"><a class="anchor" href="#10-fl_jpeg_image_from-has-no-length-parameter">10. <code>Fl_JPEG_Image_from</code> has no length parameter</a></h3>
 <p><code>src/cfl_image.cpp:225</code>: <code>new Fl_JPEG_Image(nullptr, data)</code>. A truncated or malicious buffer is read
 past its end. FLTK 1.4 has <code>Fl_JPEG_Image(const char *name, const unsigned char *data, int maxsize)</code>.
-Suggest adding a length parameter.</p>
+Suggest adding a length parameter. FLTK confirms the risk for untrusted data in
+<a href="https://github.com/fltk/fltk/issues/1601">fltk #1601</a> (open), where a maintainer says passing the
+data length &quot;will make this risk go away&quot;.</p>
 <h3 id="11-fl_tiled_image_new-leaks-its-copy"><a class="anchor" href="#11-fl_tiled_image_new-leaks-its-copy">11. <code>Fl_Tiled_Image_new</code> leaks its copy</a></h3>
 <p><code>src/cfl_image.cpp:135-137</code>: <code>new Fl_Tiled_Image(i-&gt;copy(), w, h)</code>. The tiled image is built with
 <code>alloc_image_ = 0</code>, so the copy is never freed.</p>
@@ -130,7 +132,9 @@ Suggest adding a length parameter.</p>
 <h3 id="13-fl_shared_image_from_rgbrgb-0-leaks"><a class="anchor" href="#13-fl_shared_image_from_rgbrgb-0-leaks">13. <code>Fl_Shared_Image_from_rgb(rgb, 0)</code> leaks</a></h3>
 <p><code>src/cfl_image.cpp:368-370</code>: it always passes <code>rgb-&gt;copy()</code>. With <code>own_it = 0</code>, nothing owns the copy.</p>
 <h3 id="14-fl_ico_image_icondirentry-size"><a class="anchor" href="#14-fl_ico_image_icondirentry-size">14. <code>Fl_ICO_Image_icondirentry</code> size</a></h3>
-<p><code>src/cfl_image.cpp:387-388</code>: <code>*size = idcount()</code> is an entry count, not a byte size.</p>
+<p><code>src/cfl_image.cpp:387-388</code>: <code>*size = idcount()</code> is an entry count, not a byte size. The
+<code>memcpy(temp, ret, *size)</code> right after it (<code>:390</code>) then copies <code>*size</code> <strong>bytes</strong> into an array of
+<code>*size</code> entries, so only the first bytes of the entries are copied and the rest is uninitialised.</p>
 <h3 id="15-fl_rgb_image_new-with-a-negative-ld"><a class="anchor" href="#15-fl_rgb_image_new-with-a-negative-ld">15. <code>Fl_RGB_Image_new</code> with a negative <code>ld</code></a></h3>
 <p><code>src/cfl_image.cpp:143-151</code>: <code>abs(ld)</code> sizes the buffer, but the copy treats the data as top-down.
 FLTK&#x27;s own negative-<code>ld</code> convention (bottom-up rows) is lost.</p>
@@ -142,9 +146,16 @@ next call and on deletion.</p>
 <p><code>src/cfl_window.cpp:131-133</code>. Suggest converting with <code>Fl_RGB_Image(const Fl_Pixmap*)</code> or a
 <code>copy()</code>-to-RGB path, or documenting that only RGB images are accepted. The <code>icon()</code> getter
 (lines 134-136) returns FLTK&#x27;s legacy platform icon data, not an <code>Fl_Image*</code>.</p>
+<p>The same cast is in <code>set_cursor_image</code> (<code>:212-216</code>, <code>(const Fl_RGB_Image *)image</code>) and in
+<code>set_icons</code> (<code>:271-273</code>, <code>(const Fl_RGB_Image **)images</code>), and <code>set_icons</code> doesn&#x27;t take the lock
+(no <code>LOCK(...)</code>, unlike its neighbours). Same lines on cfltk <code>main</code>.</p>
 <h3 id="18-synthetic-event-28"><a class="anchor" href="#18-synthetic-event-28">18. Synthetic event 28</a></h3>
-<p><code>include/cfltk/cfl_widget.hpp:61</code>: <code>Fl::handle(28, top_window())</code>. Not a bug, but undocumented, and it
+<p><code>include/cfltk/cfl_widget.hpp:61</code>: <code>Fl::handle(28, top_window())</code>. Undocumented, and it
 crashed at least zfltk (enum conversion). A named constant in <code>cfl_enums.h</code> would help bindings.</p>
+<p>More urgent for cfltk2 (<code>main</code>, which targets FLTK 1.5): FLTK 1.5 gives 28 to <code>FL_BEFORE_TOOLTIP</code>
+(and 29 to <code>FL_BEFORE_MENU</code>, 30/31 to <code>FL_APP_ACTIVATE</code>/<code>FL_APP_DEACTIVATE</code>, FLTK master
+<code>FL/Enumerations.H</code>), so a widget handler can no longer tell cfltk&#x27;s resize notice from a tooltip
+event. cfltk2 still sends 28 (<code>include/cfltk2/cfl_widget.hpp:61</code>). Suggest a number FLTK doesn&#x27;t use.</p>
 <h3 id="19-fl_menu_item_new-arrays-cant-grow"><a class="anchor" href="#19-fl_menu_item_new-arrays-cant-grow">19. <code>Fl_Menu_Item_new</code> arrays can&#x27;t grow</a></h3>
 <p><code>src/cfl_menu.cpp:201-209</code> allocates exactly <code>sz + 1</code> items, while <code>Fl_Menu_Item_add</code>/<code>insert</code>
 (<code>:451</code>, <code>:462</code>) assume FLTK&#x27;s growable array. Document it, or allocate through <code>Fl_Menu_Item::add</code>&#x27;s
@@ -166,7 +177,10 @@ that is gone when the function returns (FINDINGS 8.11). Suggest taking <code>Fl_
 <h3 id="a-xbmimageload-always-fails"><a class="anchor" href="#a-xbmimageload-always-fails">A. <code>XbmImage::load</code> always fails</a></h3>
 <p><code>fltk/src/image.rs:720</code>: <code>if Fl_XBM_Image_fail(image_ptr) &lt; 0</code>. FLTK&#x27;s <code>Fl_Image::fail()</code> returns
 <code>ERR_NO_IMAGE</code> whenever depth is 0 (<code>src/Fl_Image.cxx:203-210</code>), and bitmaps always have depth 0. Check
-<code>w() &gt; 0 &amp;&amp; h() &gt; 0</code> instead. <code>TiledImage</code> has the same problem if <code>fail()</code> is used on it.</p>
+<code>w() &gt; 0 &amp;&amp; h() &gt; 0</code> instead. <code>TiledImage</code> has the same problem if <code>fail()</code> is used on it.
+FLTK master fixed <code>fail()</code> for bitmaps (<a href="https://github.com/fltk/fltk/commit/ad537eddce76482de084fb6202c38649afe0b1fa">ad537edd</a>,
+not on <code>branch-1.4</code>), so this goes away once fltk-rs moves to FLTK 1.5; worth filing for 1.5.x only.
+Tiled images still have <code>count_ == 0</code> there, so they would still fail (from reading, not tested).</p>
 <h3 id="b-textbufferremove_modify_callback-cant-remove-anything"><a class="anchor" href="#b-textbufferremove_modify_callback-cant-remove-anything">B. <code>TextBuffer::remove_modify_callback</code> can&#x27;t remove anything</a></h3>
 <p><code>fltk/src/text.rs:658-667</code>: it boxes a new closure and passes its pointer as <code>data</code>. FLTK matches
 on <code>(cb, data)</code>, so it never matches the registered one, and the new box leaks. The same applies to

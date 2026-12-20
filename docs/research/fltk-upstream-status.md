@@ -22,6 +22,9 @@ duplicate: cfltk's tracker has no report of any of them, and cfltk `main` still 
 The biggest news is about the future: FLTK 1.5 gives event number 28 to `FL_BEFORE_TOOLTIP`,
 while cfltk2 still sends its synthetic resize event as 28.
 
+> Line numbers into `modules/` are as of commit 743982f. Items acted on since are marked
+> **Status (2026-12-19)**.
+
 Link prefixes used below:
 
 - [FL] FLTK at our pin a4b9c297: `https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04`
@@ -44,8 +47,8 @@ issue, PR or commit turned up in the searches listed in the header.
 | FINDINGS item | Upstream status | What it means for us |
 |---|---|---|
 | 1.1 `Fl_lock` must be `@blocking` (binding pitfall) | Not an upstream bug. | Keep. |
-| 1.2 Calling `Fl::lock()` twice on the GUI thread | FLTK's docs say nested locks are "benign" as long as every `lock()` has a matching `unlock()` ([FM]/documentation/src/advanced.dox#L68-L73). The main thread's first `lock()` is the only one meant to stay unbalanced (#L75). | Keep the rule. Our doc draft should say "an *unbalanced* extra `lock()`", which is what the docs already forbid. Lower its priority. |
-| 1.3 Awake ring holds 1024 entries | Same size on master ([FM]/src/Fl_lock.cxx#L69). FLTK 1.5 adds `Fl::awake_once(cb, data)`, which drops an earlier copy of the same `(cb, data)` before queueing ([FM]/FL/Fl.H#L733, [FM]/src/Fl_lock.cxx). [#1652](https://github.com/fltk/fltk/issues/1652) (open) asks for a public way to drain or check the ring; a maintainer suggests `bool Fl::awake_ring_empty()` for 1.5. | Keep our single-pending-awake queue. After a 1.5 upgrade, `awake_once` could replace our CAS flag. |
+| 1.2 Calling `Fl::lock()` twice on the GUI thread (**Status (2026-12-19):** FINDINGS 1.2 now says "unbalanced") | FLTK's docs say nested locks are "benign" as long as every `lock()` has a matching `unlock()` ([FM]/documentation/src/advanced.dox#L68-L73). The main thread's first `lock()` is the only one meant to stay unbalanced (#L75). | Keep the rule. Our doc draft should say "an *unbalanced* extra `lock()`", which is what the docs already forbid. Lower its priority. |
+| 1.3 Awake ring holds 1024 entries (**Status (2026-12-19):** corrected to 1023 usable in FINDINGS 1.3) | Same size on master ([FM]/src/Fl_lock.cxx#L69). FLTK 1.5 adds `Fl::awake_once(cb, data)`, which drops an earlier copy of the same `(cb, data)` before queueing ([FM]/FL/Fl.H#L733, [FM]/src/Fl_lock.cxx). [#1652](https://github.com/fltk/fltk/issues/1652) (open) asks for a public way to drain or check the ring; a maintainer suggests `bool Fl::awake_ring_empty()` for 1.5. | Keep our single-pending-awake queue. After a 1.5 upgrade, `awake_once` could replace our CAS flag. |
 | 1.4 `remove_timeout(cb, NULL)` removes all | Unchanged and documented. Master adds `Fl::timeout_list()` and keeps `remove_next_timeout` ([FM]/FL/Fl.H#L242-L246). Open PR [#1600](https://github.com/fltk/fltk/pull/1600) adds `Fl_Callback_Interface` timeouts. | Keep unique non-NULL data. |
 | 1.5 `Fl::wait()` with no window returns at once | Documented behaviour. Not found as a bug. | Keep. |
 | 1.6 Synthetic event 28 | Still in cfltk2 ([C2]/include/cfltk2/cfl_widget.hpp#L61). **FLTK 1.5 now uses 28 for `FL_BEFORE_TOOLTIP`**, 29 for `FL_BEFORE_MENU`, and 30/31 for `FL_APP_ACTIVATE`/`DEACTIVATE` ([FM]/FL/Enumerations.H#L336-L348; commits b7189192, 5dd1062d, 8ec5d86f). No cfltk or fltk-rs report found. | Keep our opaque `Int` events. Before moving to cfltk2 or FLTK 1.5, check what a handler receiving 28 means. **Worth filing on cfltk** (draft 18 grows from "document it" to "it clashes"). |
@@ -64,11 +67,11 @@ issue, PR or commit turned up in the searches listed in the header.
 | 3.2 `copy()` of a scaled image resamples | FLTK's documented contract: `copy()` is `copy(w(), h())`, the drawing size ([FL]/FL/Fl_Image.H#L240-L266). Related: [#431](https://github.com/fltk/fltk/issues/431), [#427](https://github.com/fltk/fltk/issues/427) (closed 2022). | Keep "set, then scale". |
 | 3.3 Tiled and XBM images report `fail()` | **Fixed on FLTK master only**: [ad537edd](https://github.com/fltk/fltk/commit/ad537eddce76482de084fb6202c38649afe0b1fa) (2026-04-03) "Fix Fl_Image::fail() that reported always failure for Fl_Bitmap's". It now fails only when `d_ <= 0 && count_ == 0` ([FM]/src/Fl_Image.cxx#L204-L213). Not backported to `branch-1.4`. `Fl_Tiled_Image` still has `count_ == 0` ([FM]/src/Fl_Tiled_Image.cxx#L58), so **tiled images still fail** (an inference from the code, not tested). | Keep `w > 0 && h > 0`. `upstreambugs/depth_zero_images_fail` will start failing for XBM on 1.5. Update it then. |
 | 3.4 `Fl_Tiled_Image_new` leaks its copy | Still in cfltk2 ([C2]/src/cfl_image.cpp#L300-L303). Not reported. | File (draft 11). |
-| 3.5 `Fl_JPEG_Image_from` has no length | Still in cfltk2 ([C2]/src/cfl_image.cpp#L120-L123). FLTK confirms it is a security risk on untrusted data: [#1601](https://github.com/fltk/fltk/issues/1601) (open). A maintainer says passing `data_length` "will make this risk go away". | Keep the temp-file path. Cite #1601 in draft 10. |
+| 3.5 `Fl_JPEG_Image_from` has no length | Still in cfltk2 ([C2]/src/cfl_image.cpp#L120-L123). FLTK confirms it is a security risk on untrusted data: [#1601](https://github.com/fltk/fltk/issues/1601) (open). A maintainer says passing `data_length` "will make this risk go away". | Keep the temp-file path. Cite #1601 in draft 10 (**done**). |
 | 3.6 `Fl_capture_window_part` | Still in cfltk2 ([C2]/src/cfl_draw.cpp#L625-L630). Not reported. | File (draft 9). |
 | 3.7 `fl_read_image` alpha on macOS | Not found. | Still needs a C++ reproduction before reporting. |
 | 3.8–3.11 RGB negative `ld`, `from_pixmap`, `Shared_Image_from_rgb`, ICO size | Still in cfltk2 ([C2]/src/cfl_image.cpp#L340-L344, #L358-L361, #L377-L381). Not reported. Extra detail on 3.11: the `memcpy(temp, ret, *size)` after it copies `*size` **bytes**, which is fewer than `*size` entries ([C2]/src/cfl_image.cpp#L379-L380). | File (drafts 12–15). |
-| 3.12 Window `set_icon` cast | Still in cfltk2 ([C2]/src/cfl_window.cpp#L131-L133). **The same cast is in `set_cursor_image` and `set_icons`**, and `set_icons` takes no lock ([CF]/src/cfl_window.cpp#L212-L216 and #L271-L273; same lines in [C2]). FLTK [#205](https://github.com/fltk/fltk/issues/205) (open since 2021): `default_icon()` gives a garbage icon when the image is scaled. | Keep `toRgb`. Check our cursor-image path does the same. Add both functions to draft 17. |
+| 3.12 Window `set_icon` cast | Still in cfltk2 ([C2]/src/cfl_window.cpp#L131-L133). **The same cast is in `set_cursor_image` and `set_icons`**, and `set_icons` takes no lock ([CF]/src/cfl_window.cpp#L212-L216 and #L271-L273; same lines in [C2]). FLTK [#205](https://github.com/fltk/fltk/issues/205) (open since 2021): `default_icon()` gives a garbage icon when the image is scaled. | Keep `toRgb`. Check our cursor-image path does the same. Add both functions to draft 17. **Status (2026-12-19):** done: `Window.setCursorImage` converts with `toRgb` (FINDINGS 3.12, section 11), and draft 17 names both functions. |
 | 3.13 Animated GIF canvas | Binding pitfall. | Keep. |
 | 3.14 `new` copies, `from_data` borrows | cfltk design. | Keep. |
 | 4.1 `Fl_draw5` | Still in cfltk2 ([C2]/src/cfl_draw.cpp#L571). Not reported. | File (draft 3). |
@@ -86,16 +89,16 @@ issue, PR or commit turned up in the searches listed in the header.
 | 7.3 `Fl_Tree_close` ignores `docallback` | Still in cfltk2 ([C2]/src/cfl_tree.cpp#L194). fltk-rs [#1658](https://github.com/fltk-rs/fltk-rs/issues/1658) is about `close`'s *return value* in Rust, not this. | File (draft 6). |
 | 8.3 `Fl_Scroll` scrollbars are children | Same design on master. `Fl_Scroll::clear()` keeps them ([FL]/src/Fl_Scroll.cxx#L22-L34). | Keep. |
 | 8.6 `Fl_Flex` defaults differ | By design. | Keep. |
-| §9 `show_line` / `make_visible` | **Our entry is wrong.** cfltk has `Fl_*Browser_make_visible` ([CF]/include/cfltk/cfl_browser.h#L41), and `Browser.makeVisible` already uses it (`modules/fltk-core/src/main/scala/fltk/Browser.scala:140`). | Fix §9. |
+| §9 `show_line` / `make_visible` | **Our entry is wrong.** cfltk has `Fl_*Browser_make_visible` ([CF]/include/cfltk/cfl_browser.h#L41), and `Browser.makeVisible` already uses it (`modules/fltk-core/src/main/scala/fltk/Browser.scala:140`). | Fix §9. **Status (2026-12-19):** done (FINDINGS 9 now says cfltk has `make_visible`; the missing call is `Fl_Browser::show(int line)`). |
 | §9 Uncheck one `Fl_Check_Browser` item | FLTK has `checked(int item, int b)` ([FL]/FL/Fl_Check_Browser.H#L98). cfltk only has `set_checked(item)`, in both branches. | Still a cfltk gap. |
 | §9 Menu item shortcut getter | FLTK has `Fl_Menu_Item::shortcut()` ([FL]/FL/Fl_Menu_Item.H#L370). Missing from both cfltk branches. | Still a cfltk gap. |
 | §9 `Fl_Menu_::replace` | FLTK has it ([FL]/FL/Fl_Menu_.H#L152). Missing from both. | Still a cfltk gap. |
 | §9 `Fl::add_fd` | FLTK has it ([FL]/FL/Fl.H#L497). Missing from both. | Still a cfltk gap. |
 | §9 `Fl_Counter::lstep` | FLTK has it ([FL]/FL/Fl_Counter.H#L73). Missing from both. | Still a cfltk gap. |
-| §9 `Fl_Flex` partly exposed | **Mostly wrong.** cfltk has `set_size` (that is `fixed`), `margin`, `margins` and `pad` ([CF]/include/cfltk/cfl_group.h#L104-L118). We wrap them all (`Groups.scala:41-62`). Missing: the `fixed(w)` getter and `need_layout` ([FL]/FL/Fl_Flex.H#L162-L191). | Narrow §9 to those two. |
+| §9 `Fl_Flex` partly exposed | **Mostly wrong.** cfltk has `set_size` (that is `fixed`), `margin`, `margins` and `pad` ([CF]/include/cfltk/cfl_group.h#L104-L118). We wrap them all (`Groups.scala:41-62`). Missing: the `fixed(w)` getter and `need_layout` ([FL]/FL/Fl_Flex.H#L162-L191). | Narrow §9 to those two. **Status (2026-12-19):** done. |
 | §9 `FL_WHEN_CLOSED` | FLTK has it (= 16, [FL]/FL/Enumerations.H#L444). cfltk's enum doesn't. | Still a cfltk gap. |
-| §12 No `Fl::option` wrapper | **A gap in our core, not in cfltk**: cfltk has `Fl_option` and `Fl_set_option` ([CF]/include/cfltk/cfl.h#L389-L391). | Add the wrapper. |
-| §12 No overlay hook | **A gap in our core**: cfltk has `Fl_Overlay_Window_draw_overlay` and `overlay_draw_data` ([CF]/include/cfltk/cfl_window.h#L109-L113). | Add the wrapper. |
+| §12 No `Fl::option` wrapper | **A gap in our core, not in cfltk**: cfltk has `Fl_option` and `Fl_set_option` ([CF]/include/cfltk/cfl.h#L389-L391). | Add the wrapper. **Status (2026-12-19):** added in a17461e (`App.option` / `App.setOption`, `AppOption`). |
+| §12 No overlay hook | **A gap in our core**: cfltk has `Fl_Overlay_Window_draw_overlay` and `overlay_draw_data` ([CF]/include/cfltk/cfl_window.h#L109-L113). | Add the wrapper. **Status (2026-12-19):** added in a17461e (`OverlayWindow.drawOverlay`, `redrawOverlay`). |
 | §12 Event data can't be set | No setter in either cfltk branch. In FLTK 1.5, `Fl` becomes a namespace and `e_keysym` etc. are plain `FL_EXPORT extern` variables ([FM]/FL/core/events.H#L41-L44). Itanium mangling of a namespace variable is the same as for the old static member (`_ZN2Fl8e_keysymE`), so the examples' trick should still link. **Guess, not tested.** | Keep for examples only. |
 | §12 `Fl_GIF_Image::animate` | Still a static on master ([FM]/FL/Fl_GIF_Image.H#L44). No cfltk setter. | Unchanged. |
 | §12 No `Fl_Scheme_Choice` | FLTK has it ([FL]/FL/Fl_Scheme_Choice.H#L24). Not in either cfltk branch. | Unchanged. |
@@ -117,13 +120,13 @@ Every cfltk draft still applies to both `fltk1.4` (= our pin) and `main`.
 | cfltk 7 `item_pathname` | No | No ([C2]/src/cfl_tree.cpp#L611) | New. File. |
 | cfltk 8 `Fl_Tree_Item_label` | No | No ([C2]/src/cfl_tree.cpp#L706-L707) | New. File. |
 | cfltk 9 `capture_window_part` | No | No | New. File. |
-| cfltk 10 JPEG length | No cfltk report. FLTK [#1601](https://github.com/fltk/fltk/issues/1601) confirms the risk. | No | New. File, and cite #1601. |
-| cfltk 11–15 images | No | No | New. File. Add the ICO `memcpy` detail to 14. |
+| cfltk 10 JPEG length | No cfltk report. FLTK [#1601](https://github.com/fltk/fltk/issues/1601) confirms the risk. | No | New. File, and cite #1601 (**added to the draft 2026-12-19**). |
+| cfltk 11–15 images | No | No | New. File. Add the ICO `memcpy` detail to 14 (**added 2026-12-19**). |
 | cfltk 16 highlight data | No | No | New. File. |
-| cfltk 17 `set_icon` cast | No | No | New. File. Add `set_cursor_image`, and `set_icons` (also takes no lock). |
-| cfltk 18 event 28 | No | No | New, and **more urgent**: it clashes with `FL_BEFORE_TOOLTIP` (28) in FLTK 1.5, which cfltk2 targets. |
+| cfltk 17 `set_icon` cast | No | No | New. File. Add `set_cursor_image`, and `set_icons` (also takes no lock) (**added 2026-12-19**). |
+| cfltk 18 event 28 | No | No | New, and **more urgent**: it clashes with `FL_BEFORE_TOOLTIP` (28) in FLTK 1.5, which cfltk2 targets (**added to the draft 2026-12-19**). |
 | cfltk 19 `Fl_Menu_Item_new` | No | No | New. File. |
-| fltk-rs A `XbmImage::load` | No hits ("xbm") | Not in 1.5.24. FLTK master's `fail()` fix (ad537edd) will fix it once fltk-rs moves to FLTK 1.5. | File, but say it is fixed by FLTK 1.5. |
+| fltk-rs A `XbmImage::load` | No hits ("xbm") | Not in 1.5.24. FLTK master's `fail()` fix (ad537edd) will fix it once fltk-rs moves to FLTK 1.5. | File, but say it is fixed by FLTK 1.5 (**added to the draft 2026-12-19**). |
 | fltk-rs B `remove_modify_callback` | No hits | No | New. File. |
 | fltk-rs C `set_mode` | Inherited from cfltk 1 | No | File with cfltk 1. |
 | fltk-rs D pointer-keeping setters | `set_column_widths` is **fixed in 1.5.24** ([#1698](https://github.com/fltk-rs/fltk-rs/issues/1698)). | `FileBrowser::set_filter` still leaks one string per call. Its comment says "This is deleted on the C++ side", but FLTK only stores the pointer ([FL]/src/Fl_File_Browser.cxx#L482-L490). `SimpleTerminal` text not rechecked. | Drop `column_widths` from D. Keep `set_filter`. |
@@ -188,6 +191,8 @@ What breaks:
 
 These are all lessons in the same family as our FINDINGS 8.1 and 5.2. #1699 is worth a check in our
 `Foreign.scala` (wrapping an existing pointer must not create a second owner). Not done here.
+[moalyousef-ecosystem.md](moalyousef-ecosystem.md) section 5, item 9, looked at the image side: our
+`Image.wrap(owned = false)` for borrowed images avoids it.
 
 ## 4. Upstream bugs a binding user could hit that are not in FINDINGS
 
@@ -196,10 +201,10 @@ That was checked by matching commit subjects against `git log` of `branch-1.4`.
 
 | Rating | Bug | Status | Note for us |
 |---|---|---|---|
-| HIGH | **macOS: measuring text before any font exists can crash.** `Fl_Quartz_Graphics_Driver::width(txt, n)` with more than one character passes the static `attributes` dictionary to `CFDictionarySetValue` in the same call as `valid_font_descriptor()`. That dictionary is created only when the first font descriptor is built ([FL]/src/drivers/Quartz/Fl_Quartz_Graphics_Driver_font.cxx#L302-L308, #L454-L464). | Master only: [d2552f83](https://github.com/fltk/fltk/commit/d2552f83) (2026-11-06). 1.4.5 only documented "a font must be loaded before measuring text" ([#1356](https://github.com/fltk/fltk/issues/1356)). | **Our `Draw` does not guard it.** `Draw.width`, `width(s, n)`, `textExtents` and `measure` call cfltk directly (`modules/fltk-core/src/main/scala/fltk/Draw.scala:130-141, 225`). A program that measures text before the first draw (layout code at startup) could crash. Not tested. The crash depends on argument evaluation order (an inference). Cheap fix: call `Fl_set_draw_font(Fl_font(), Fl_size())` once before measuring, then add a regression test. |
-| HIGH | BMP loader stack and heap overflow with a crafted file | Master only: [#1632](https://github.com/fltk/fltk/issues/1632) (3a049d82), [#1647](https://github.com/fltk/fltk/issues/1647) (a28e3927) | Don't load untrusted BMPs on 1.4.5. |
-| HIGH | GIF out-of-bounds write with a crafted file (no color table, LZW code size outside [2, 8]) | Master only: [bdf615d7](https://github.com/fltk/fltk/commit/bdf615d7). The `diff` of `src/Fl_GIF_Image.cxx` shows our pin lacks the check. | Don't load untrusted GIFs on 1.4.5. |
-| MED | `Fl_Text_Buffer::copy()` uses `memcpy` on overlapping memory | Master only: [bfd24d0b](https://github.com/fltk/fltk/commit/bfd24d0b) ([#1624](https://github.com/fltk/fltk/issues/1624)) | Matters if we expose copying a buffer into itself. |
+| HIGH | **macOS: measuring text before any font exists can crash.** `Fl_Quartz_Graphics_Driver::width(txt, n)` with more than one character passes the static `attributes` dictionary to `CFDictionarySetValue` in the same call as `valid_font_descriptor()`. That dictionary is created only when the first font descriptor is built ([FL]/src/drivers/Quartz/Fl_Quartz_Graphics_Driver_font.cxx#L302-L308, #L454-L464). | Master only: [d2552f83](https://github.com/fltk/fltk/commit/d2552f83) (2026-11-06). 1.4.5 only documented "a font must be loaded before measuring text" ([#1356](https://github.com/fltk/fltk/issues/1356)). | **Our `Draw` does not guard it.** `Draw.width`, `width(s, n)`, `textExtents` and `measure` call cfltk directly (`modules/fltk-core/src/main/scala/fltk/Draw.scala:130-141, 225`). A program that measures text before the first draw (layout code at startup) could crash. Not tested. The crash depends on argument evaluation order (an inference). Cheap fix: call `Fl_set_draw_font(Fl_font(), Fl_size())` once before measuring, then add a regression test. **Status (2026-12-19):** confirmed (SIGSEGV) and fixed: `Draw`'s measuring functions set the font first (`regress/measure_before_font`). See FINDINGS 4.5. |
+| HIGH | BMP loader stack and heap overflow with a crafted file | Master only: [#1632](https://github.com/fltk/fltk/issues/1632) (3a049d82), [#1647](https://github.com/fltk/fltk/issues/1647) (a28e3927) | Don't load untrusted BMPs on 1.4.5. **Status (2026-12-19):** now FINDINGS 3.16. |
+| HIGH | GIF out-of-bounds write with a crafted file (no color table, LZW code size outside [2, 8]) | Master only: [bdf615d7](https://github.com/fltk/fltk/commit/bdf615d7). The `diff` of `src/Fl_GIF_Image.cxx` shows our pin lacks the check. | Don't load untrusted GIFs on 1.4.5. **Status (2026-12-19):** now FINDINGS 3.16. |
+| MED | `Fl_Text_Buffer::copy()` uses `memcpy` on overlapping memory | Master only: [bfd24d0b](https://github.com/fltk/fltk/commit/bfd24d0b) ([#1624](https://github.com/fltk/fltk/issues/1624)) | Matters if we expose copying a buffer into itself. **Status (2026-12-19):** FINDINGS 6.6; `TextBuffer.copyFrom` copies a buffer into itself through a temporary buffer. |
 | MED | Out-of-bounds read in `fl_utf8_previous_composed_char` | Master only: [#1542](https://github.com/fltk/fltk/issues/1542) (18356f05) | Text editing with composed characters. |
 | MED | `Fl_Text_Display` destructor resets a static shared by all displays | Master only: 3d544307 (#1624) | Deleting one display can stop another's drag-scroll. |
 | MED | macOS: application menu shortcuts stop working after a user menu bar is deleted | Master only: [#1440](https://github.com/fltk/fltk/issues/1440) (f4a1b8cc) | Affects `SysMenuBar` deletion. |

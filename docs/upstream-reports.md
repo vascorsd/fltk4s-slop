@@ -72,7 +72,9 @@ copied pixel buffer (with its size), or the image.
 
 `src/cfl_image.cpp:225`: `new Fl_JPEG_Image(nullptr, data)`. A truncated or malicious buffer is read
 past its end. FLTK 1.4 has `Fl_JPEG_Image(const char *name, const unsigned char *data, int maxsize)`.
-Suggest adding a length parameter.
+Suggest adding a length parameter. FLTK confirms the risk for untrusted data in
+[fltk #1601](https://github.com/fltk/fltk/issues/1601) (open), where a maintainer says passing the
+data length "will make this risk go away".
 
 ### 11. `Fl_Tiled_Image_new` leaks its copy
 
@@ -89,7 +91,9 @@ Suggest adding a length parameter.
 
 ### 14. `Fl_ICO_Image_icondirentry` size
 
-`src/cfl_image.cpp:387-388`: `*size = idcount()` is an entry count, not a byte size.
+`src/cfl_image.cpp:387-388`: `*size = idcount()` is an entry count, not a byte size. The
+`memcpy(temp, ret, *size)` right after it (`:390`) then copies `*size` **bytes** into an array of
+`*size` entries, so only the first bytes of the entries are copied and the rest is uninitialised.
 
 ### 15. `Fl_RGB_Image_new` with a negative `ld`
 
@@ -108,10 +112,19 @@ next call and on deletion.
 `copy()`-to-RGB path, or documenting that only RGB images are accepted. The `icon()` getter
 (lines 134-136) returns FLTK's legacy platform icon data, not an `Fl_Image*`.
 
+The same cast is in `set_cursor_image` (`:212-216`, `(const Fl_RGB_Image *)image`) and in
+`set_icons` (`:271-273`, `(const Fl_RGB_Image **)images`), and `set_icons` doesn't take the lock
+(no `LOCK(...)`, unlike its neighbours). Same lines on cfltk `main`.
+
 ### 18. Synthetic event 28
 
-`include/cfltk/cfl_widget.hpp:61`: `Fl::handle(28, top_window())`. Not a bug, but undocumented, and it
+`include/cfltk/cfl_widget.hpp:61`: `Fl::handle(28, top_window())`. Undocumented, and it
 crashed at least zfltk (enum conversion). A named constant in `cfl_enums.h` would help bindings.
+
+More urgent for cfltk2 (`main`, which targets FLTK 1.5): FLTK 1.5 gives 28 to `FL_BEFORE_TOOLTIP`
+(and 29 to `FL_BEFORE_MENU`, 30/31 to `FL_APP_ACTIVATE`/`FL_APP_DEACTIVATE`, FLTK master
+`FL/Enumerations.H`), so a widget handler can no longer tell cfltk's resize notice from a tooltip
+event. cfltk2 still sends 28 (`include/cfltk2/cfl_widget.hpp:61`). Suggest a number FLTK doesn't use.
 
 ### 19. `Fl_Menu_Item_new` arrays can't grow
 
@@ -145,6 +158,9 @@ that is gone when the function returns (FINDINGS 8.11). Suggest taking `Fl_Widge
 `fltk/src/image.rs:720`: `if Fl_XBM_Image_fail(image_ptr) < 0`. FLTK's `Fl_Image::fail()` returns
 `ERR_NO_IMAGE` whenever depth is 0 (`src/Fl_Image.cxx:203-210`), and bitmaps always have depth 0. Check
 `w() > 0 && h() > 0` instead. `TiledImage` has the same problem if `fail()` is used on it.
+FLTK master fixed `fail()` for bitmaps ([ad537edd](https://github.com/fltk/fltk/commit/ad537eddce76482de084fb6202c38649afe0b1fa),
+not on `branch-1.4`), so this goes away once fltk-rs moves to FLTK 1.5; worth filing for 1.5.x only.
+Tiled images still have `count_ == 0` there, so they would still fail (from reading, not tested).
 
 ### B. `TextBuffer::remove_modify_callback` can't remove anything
 

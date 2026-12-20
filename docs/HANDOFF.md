@@ -55,10 +55,10 @@ target/out/native0.5/scala-3.10.1/fp/fp --soak     # 5 minutes, the same through
 git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"   # must print nothing
 ```
 
-Latest results (commit `d0c0477`): core smoke 207/208 (`go/timeout` failed once, item 7), fp smoke
-150/150, fp-compare 133 identical, 0 different, 27 skipped (time-dependent). At `a1fc37c`: stress
-passed, the 5-minute core soak passed (53,890 cycles, no growth). The last pass that included a clean
-build is in the message of commit `6edb57a`.
+Latest results (2026-12-20, after the review round): core smoke 210/210, fp smoke 151/151,
+fp-compare 133 identical, 0 different, 27 skipped (time-dependent), stress passed, fp soak passed
+(60 s). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
+included a clean build is in the message of commit `6edb57a`.
 
 ## How the tests work, and how to add one
 
@@ -136,8 +136,13 @@ Smaller and provable first.
    between a raw push and pop; the examples use `Draw.clipped`/`withMatrix`, which pop in `finally`), cfltk's tree
    open/close icon leak (3.15, upstream; not fixable here). Ideas for fltk-effect in
    [research/fp-architectures.md](research/fp-architectures.md).
-7. **An intermittent failure to look at:** `go/timeout` (a repeating 0.1 s timer) once ended
-    abnormally in a full core smoke run (2026-12-19, after the research-round fixes); 86 reruns
-    under the same conditions all passed. Cause unknown: watch for it in full runs.
-8. **More FLTK programs** (49 pending, all large or FLUID-based), each after a safety read.
+7. **An intermittent failure to watch:** `go/timeout` once ended abnormally in a full core smoke
+    run (2026-12-19); 86 reruns all passed. The likely cause, since fixed: the core harness counted
+    the self-test's deadline from process start, so a slow start left it less time. If it recurs,
+    smoke.sh now names the signal.
+8. **More FLTK programs** (53 pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md): 41 in C++, from
+   151 to 1,443 lines, and 12 whose UI is a FLUID `.fl` file to translate by hand, the smallest
+   37 lines), each after a safety read. Some are small (`test/fast_slow.fl`, `test/resize.fl`,
+   `examples/fluid-callback.fl`, `test/radio.fl`); the notes say what a port must leave out. 4 are
+   skipped for safety (processes, the clipboard).
 9. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.

@@ -52,7 +52,7 @@ The tags and commits are listed in the README's "History" section.
    - Each one also ported the matching upstream examples and wrote regression tests.
    - Their branches were merged one by one, with a full smoke run after each merge.
 8. **Surveying other bindings**
-   - An agent read the code and issue trackers of 15 other FLTK bindings (zfltk, PasFLTK, fltkhs,
+   - An agent read the code and issue trackers of 14 other FLTK bindings (zfltk, PasFLTK, fltkhs,
      go-fltk, pyFltk, MoonFLTK, FLTK.jl, Lightfast, …), several hundred issues in total.
    - The result is [research/other-bindings.md](research/other-bindings.md). Each finding was then
      checked against this code or turned into a regression test.
@@ -148,6 +148,24 @@ The tags and commits are listed in the README's "History" section.
     - A review of the tutorial found that looking back in tic-tac-toe's move list (against the
       computer) erased the later moves; the list now shows rounds and looking never changes the game.
 
+16. **Reviewing everything written** (2026-12-19)
+    - Five review agents read the docs, the manual, the research notes, every example and the
+      test harnesses against the code and FLTK's sources; fix agents then worked through their
+      findings in disjoint sets of files.
+    - Library bugs found by the review, each with a regression test (`regress/review_fixes`,
+      `effect_program_should_quit`): a browser's own callback could free the line FLTK uses next;
+      `App.setFont` overwrote Zapf Dingbats and gave slots wrong faces; `Font.count` read past
+      FLTK's table; `selectedItems` missed lines; fltk-effect's loop spun after macOS Quit.
+    - Example bugs (FINDINGS §11): `go/TextEditor` saving to "", the 7GUIs timer jumping when the
+      duration was raised, UTF-8 styles in the fp dynamic-colors editor, `Dialog.choice` with "Yes"
+      as button 0, Cut/Copy/Paste in self-tests overwriting the user's clipboard.
+    - Tests that could not fail were made to: several self-tests checked their own setup; the smoke
+      scripts accepted an exit 0 without `SMOKE OK`; fp background errors after the last check were
+      dropped; the core deadline counted from process start (the likely cause of the one `go/timeout`
+      failure). Each fixed test was run against the old code where possible, to see it fail.
+    - The research notes kept their analysis and gained dated status notes instead of being
+      rewritten.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |
@@ -207,7 +225,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 49 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 53 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

@@ -162,7 +162,7 @@ vascorsd fltk4s-slop` checks every link as Pages serves it.
 | [docs/FINDINGS.md](docs/FINDINGS.md) | FLTK/cfltk/fltk-rs bugs and quirks with source links, effects and workarounds. Useful for any FLTK binding |
 | [docs/JOURNAL.md](docs/JOURNAL.md) | Why and how this was built, the decisions and their reasons, how to verify it, open ends |
 | [docs/upstream-reports.md](docs/upstream-reports.md) | Draft bug reports for cfltk, fltk-rs and FLTK (not filed) |
-| [docs/research/](docs/research/README.md) | Research notes: FLTK's docs, the cfltk/fltk-rs ecosystem, 15 other bindings, GC and C++ memory, FP GUI architectures, the recipe catalog |
+| [docs/research/](docs/research/README.md) | Research notes: FLTK's docs, the cfltk/fltk-rs ecosystem, 14 other bindings, GC and C++ memory, FP GUI architectures, the recipe catalog |
 | [NOTICE.md](NOTICE.md) | Third-party material, licenses, compatibility analysis, attribution statements |
 
 ## FLTK / cfltk quirks found on the way

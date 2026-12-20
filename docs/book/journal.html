@@ -142,7 +142,7 @@ libraries for macOS arm64.</li>
 </ul></li>
 <li><p><strong>Surveying other bindings</strong></p>
 <ul>
-<li>An agent read the code and issue trackers of 15 other FLTK bindings (zfltk, PasFLTK, fltkhs,
+<li>An agent read the code and issue trackers of 14 other FLTK bindings (zfltk, PasFLTK, fltkhs,
 go-fltk, pyFltk, MoonFLTK, FLTK.jl, Lightfast, …), several hundred issues in total.</li>
 <li>The result is <a href="other-bindings.html">research/other-bindings.md</a>. Each finding was then
 checked against this code or turned into a regression test.</li>
@@ -246,6 +246,25 @@ programs that use only fltk-core, checked from outside by upstream&#x27;s <code>
 <li>A review of the tutorial found that looking back in tic-tac-toe&#x27;s move list (against the
 computer) erased the later moves; the list now shows rounds and looking never changes the game.</li>
 </ul></li>
+<li><p><strong>Reviewing everything written</strong> (2026-12-19)</p>
+<ul>
+<li>Five review agents read the docs, the manual, the research notes, every example and the
+test harnesses against the code and FLTK&#x27;s sources; fix agents then worked through their
+findings in disjoint sets of files.</li>
+<li>Library bugs found by the review, each with a regression test (<code>regress/review_fixes</code>,
+<code>effect_program_should_quit</code>): a browser&#x27;s own callback could free the line FLTK uses next;
+<code>App.setFont</code> overwrote Zapf Dingbats and gave slots wrong faces; <code>Font.count</code> read past
+FLTK&#x27;s table; <code>selectedItems</code> missed lines; fltk-effect&#x27;s loop spun after macOS Quit.</li>
+<li>Example bugs (FINDINGS §11): <code>go/TextEditor</code> saving to &quot;&quot;, the 7GUIs timer jumping when the
+duration was raised, UTF-8 styles in the fp dynamic-colors editor, <code>Dialog.choice</code> with &quot;Yes&quot;
+as button 0, Cut/Copy/Paste in self-tests overwriting the user&#x27;s clipboard.</li>
+<li>Tests that could not fail were made to: several self-tests checked their own setup; the smoke
+scripts accepted an exit 0 without <code>SMOKE OK</code>; fp background errors after the last check were
+dropped; the core deadline counted from process start (the likely cause of the one <code>go/timeout</code>
+failure). Each fixed test was run against the old code where possible, to see it fail.</li>
+<li>The research notes kept their analysis and gained dated status notes instead of being
+rewritten.</li>
+</ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
 <div class="table-wrap"><table>
@@ -304,7 +323,7 @@ need the other cfltk release archives.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 49 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 53 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

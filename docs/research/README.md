@@ -9,7 +9,7 @@ line in the pinned FLTK/cfltk sources). Anything not checked against a source sa
 
 | File | What it covers |
 |---|---|
-| [other-bindings.md](other-bindings.md) | 15 bindings in 12 languages (2026-12-15): callbacks, ownership, strings, images, threads |
+| [other-bindings.md](other-bindings.md) | 14 bindings in 13 languages, plus the cfltk tracker (2026-12-15): callbacks, ownership, strings, images, threads |
 | [fltk-docs.md](fltk-docs.md) | The FLTK 1.4 manual and class reference, read whole and checked against our FINDINGS and manual |
 | [fltk-upstream-status.md](fltk-upstream-status.md) | Each "FLTK behaviour" or "cfltk bug" finding looked up in FLTK's and cfltk's trackers and release notes |
 | [moalyousef-ecosystem.md](moalyousef-ecosystem.md) | The cfltk/fltk-rs author's other repositories and the fltk-rs organisation: patterns, helpers, demos |
@@ -29,3 +29,11 @@ line in the pinned FLTK/cfltk sources). Anything not checked against a source sa
    compiled program with a screenshot.
 
 Screenshots for 4 and 5 need a quiet desktop and are taken in a separate run.
+
+**Status (2026-12-19).** Steps 1 and 2 are done: FINDINGS, the manual and the code were corrected,
+and the notes carry **Status** lines where an item was acted on. Step 3 is the manual chapter
+[How it works](../manual/how-it-works.md). Step 4 has started: four recipes (click counter, maximized
+window, settings form, calculator) are complete programs in `examples/learn/src/main/scala/recipes`,
+which [recipes.md](../manual/recipes.md) copies. Step 5 has its first tutorial: T1, tic-tac-toe in
+seven steps ([tutorial-tictactoe.md](../manual/tutorial-tictactoe.md), each step a program in
+`examples/learn/src/main/scala/tictactoe`). Larger tutorials are open work (HANDOFF).

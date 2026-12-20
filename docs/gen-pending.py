@@ -1,6 +1,7 @@
 #!/usr/bin/env python3 -I
 """Regenerates docs/PENDING-EXAMPLES.md: the port status of every program in
-FLTK's own test/ and examples/ directories.
+FLTK's own test/ and examples/ directories: each .cxx, and each FLUID .fl that
+is a program by itself (it defines main(), and no .cxx uses it).
 
     python3 -I docs/gen-pending.py   (writes docs/PENDING-EXAMPLES.md)
 
@@ -37,6 +38,7 @@ COVERED = {
 # Can't be ported with cfltk 1.5.24 / this build.
 BLOCKED = {
     "examples/cairo-draw-x.cxx": "needs Cairo, which the prebuilt cfltk libraries don't include",
+    "test/cairo_test.cxx": "needs Cairo, which the prebuilt cfltk libraries don't include",
     "examples/howto-add_fd-and-popen.cxx": "cfltk has no `Fl::add_fd`",
     "examples/howto-parse-args.cxx": "cfltk has no `Fl::args(argc, argv, i, cb)`, `Fl::arg` or `Fl::help`",
 }
@@ -46,6 +48,53 @@ NOT_A_PROGRAM = {
     "test/shadow_variables.cxx": "compile-only check of the public headers",
     "test/resize-arrows.cxx": "helper widgets for the resize examples; ported as `fltktest/ResizeArrows.scala`",
     "test/CubeMain.cxx": "main() of the OpenGL cube demo (FLUID UI + OpenGL)",
+    "test/unittests.cxx": "main() of FLTK's unit-test runner; the tests are the `unittest_*.cxx` modules",
+}
+
+# Not to be ported: CLAUDE.md's safety rule (examples run unconstrained on a
+# real desktop; no processes, network or clipboard).
+SKIP = {
+    "test/demo.cxx": "runs the other test programs with `system()`",
+    "test/clipboard.cxx": "reads and follows the system clipboard: that is the program",
+    "examples/table-sort.cxx": "fills its table from a shell command (`popen`)",
+    "test/terminal.fl": "runs the commands typed in its command field (`popen`)",
+}
+
+# Portable, but a port must leave something out or redirect it.
+SAFETY_NOTES = {
+    "test/blocks.cxx": "safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir",
+    "test/sudoku.cxx": "safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir",
+    "test/preferences.fl": "safety: writes `Fl_Preferences` in the user's settings folder; a port must use a temp dir",
+    "test/grid_dialog.cxx": "safety: a button copies the text to the clipboard; the self-test must not press it",
+    "test/handle_keys.cxx": "safety: a button copies the text to the clipboard; the self-test must not press it",
+    "test/fonts.cxx": "safety: Save writes a file the user picks; the self-test must not save",
+    "test/editor.cxx": "safety: Save writes a file the user picks; the self-test must not save",
+    "test/device.cxx": "safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not",
+    "test/pixmap_browser.cxx": "safety: prints, or writes an SVG file the user picks; the self-test must not",
+    "test/mandelbrot.cxx": "safety: a button prints (`Fl_Printer`); the self-test must not press it",
+    "test/tree.fl": "safety: a button reads an `Fl_Preferences` file the user picks (read only)",
+    "examples/howto-drag-and-drop.cxx": "safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`)",
+}
+# A pending program that matches one of these and isn't listed above gets a
+# "check" note, so a new FLTK version can't add an unsafe program silently.
+UNSAFE = re.compile(r"\bsystem\(|\bpopen\(|\bfork\(|\bexec[lv]p?e?\(|Fl::copy\(|Fl::paste\(|\bsocket\(|Fl_Preferences|\bfopen\(|savefile|Fl_Printer|Fl_PostScript|Fl_SVG_File_Surface")
+
+# The header's first sentence, where it says little or is wrong.
+DESCRIPTIONS = {
+    "test/rotated_text.cxx": "Rotated text demo (its header says \"Label test program\")",
+    "test/checkers.cxx": "Checkers game",
+    "test/unittests.cxx": "Unit test runner",
+    "test/CubeMain.cxx": "main() of the CubeView demo",
+    "examples/fluid-callback.fl": "A complete FLTK program written in FLUID: a button with a virtual callback method",
+    "test/fast_slow.fl": "Slider callbacks on every move vs. only on release",
+    "test/inactive.fl": "activate() / deactivate() on a group of widgets",
+    "test/radio.fl": "Button types: radio, round, check, light and return buttons",
+    "test/resize.fl": "Buttons that move, grow and shrink their window",
+    "test/tabs.fl": "Fl_Tabs compared with Fl_Wizard",
+    "test/tree.fl": "Fl_Tree test program: every option of the tree and its items",
+    "test/valuators.fl": "Every valuator class, with its types",
+    "test/terminal.fl": "Fl_Terminal test program",
+    "test/preferences.fl": "Fl_Preferences demo: settings kept between runs",
 }
 UNITTEST = "module of FLTK's `test/unittests` program; needs its test framework"
 
@@ -68,25 +117,73 @@ def ported_paths():
 
 
 def describe(path, src):
-    m = re.search(r'(?m)^//\s+"?([A-Z][^\n]*?(?:program|demo|test|example|Example|Unit tests)[^\n]*)', src)
-    d = m.group(1) if m else ""
-    d = re.sub(r"\s*for the Fast Light Tool Kit \(FLTK\)\.?", "", d).strip(" .")
-    return d.replace("|", "/") or "(no description line)"
+    """The first paragraph of the leading comment, up to its first sentence.
+
+    FLTK's sources start with `//`, a blank `//`, then a description, then
+    the copyright. A .fl file has a `comment {...}` instead.
+    """
+    if path in DESCRIPTIONS:
+        return DESCRIPTIONS[path]
+    para = []
+    if path.endswith(".fl"):
+        m = re.search(r"(?m)^comment \{([^}]*)\}", src)
+        para = [l.strip() for l in (m.group(1) if m else "").splitlines()]
+    else:
+        for line in src.splitlines():
+            if not line.startswith("//"):
+                break
+            t = line[2:].strip()
+            if not t or '"$Id' in t:
+                if para:
+                    break
+                continue
+            if t.startswith("Copyright"):
+                break
+            # The description's own lines: stop at a line that starts a new
+            # thought (capital letter) after one that ended without a period.
+            if para and not t[0].islower():
+                break
+            para.append(t)
+    d = " ".join(p for p in para if p)
+    d = re.sub(r"^\S+ -- ", "", d)  # "table-sort -- An example ..."
+    d = re.sub(r"\s*(for|using) the Fast Light Tool Kit \(FLTK\)", "", d)
+    m = re.match(r"(.+?[.!])(\s|$)", d)  # the first sentence
+    if m and len(m.group(1)) > 15:
+        d = m.group(1)
+    if len(d) > 110:
+        d = d[:107].rsplit(" ", 1)[0] + "..."
+    return d.strip(" .").replace("|", "/") or "(no description line)"
+
+
+def fluid_ui(directory, src):
+    """The .fl files a .cxx uses: same base name, or an #included "x.h" with an x.fl."""
+    return [inc + ".fl" for inc in re.findall(r'(?m)^\s*#\s*include\s+"(\w+)\.h"', src)
+            if os.path.exists(os.path.join(directory, inc + ".fl"))]
 
 
 def main():
     ported = ported_paths()
     rows = []
     for d in ("test", "examples"):
-        for f in sorted(os.listdir(os.path.join(FLTK, d))):
-            if not f.endswith(".cxx"):
+        directory = os.path.join(FLTK, d)
+        names = sorted(os.listdir(directory))
+        sources = {f: open(os.path.join(directory, f), errors="replace").read()
+                   for f in names if f.endswith((".cxx", ".fl"))}
+        used_fl = {fl for f, src in sources.items() if f.endswith(".cxx") for fl in fluid_ui(directory, src)}
+        for f in names:
+            if f.endswith(".fl"):
+                # A FLUID file is a program by itself if it has an unnamed
+                # function (FLUID makes it main()) and no .cxx goes with it.
+                if (f[:-3] + ".cxx") in sources or f in used_fl or not re.search(r"(?m)^Function \{\}", sources[f]):
+                    continue
+            elif not f.endswith(".cxx"):
                 continue
             path = f"{d}/{f}"
-            src = open(os.path.join(FLTK, path), errors="replace").read()
+            src = sources[f]
             lines = src.count("\n")
-            base = os.path.join(FLTK, path[:-4])
             gl = bool(re.search(r"Fl_Gl_Window|<FL/gl\.h>|glut", src))
-            fluid = os.path.exists(base + ".fl")
+            fl_files = [f] if f.endswith(".fl") else sorted(set(fluid_ui(directory, src) + (
+                [f[:-4] + ".fl"] if os.path.exists(os.path.join(directory, f[:-4] + ".fl")) else [])))
             if path in ported:
                 status, note = "ported", ", ".join(sorted(ported[path]))
             elif path in COVERED:
@@ -95,16 +192,25 @@ def main():
                 status, note = "blocked", BLOCKED[path]
             elif path in NOT_A_PROGRAM:
                 status, note = "not a program", NOT_A_PROGRAM[path]
+            elif path in SKIP:
+                status, note = "skip (safety)", SKIP[path]
             elif f.startswith("unittest_"):
                 status, note = "not a program", UNITTEST
             elif gl:
                 status, note = "blocked", "OpenGL: the prebuilt cfltk libraries have no GL support"
-            elif fluid:
-                status, note = "pending", "FLUID-designed UI: translate the .fl by hand"
+            elif f.endswith(".fl"):
+                status, note = "pending (FLUID)", "FLUID only (no .cxx): translate the .fl by hand"
+            elif fl_files:
+                status, note = "pending (FLUID)", "UI in " + ", ".join(f"`{x}`" for x in fl_files) + ": translate it by hand"
             elif lines <= 150:
                 status, note = "pending", "easy"
             else:
                 status, note = "pending", ""
+            if status.startswith("pending"):
+                hit = UNSAFE.search(src)
+                extra = SAFETY_NOTES.get(path) or (hit and f"safety: check `{hit.group(0).rstrip('(')}` before porting")
+                if extra:
+                    note = f"{note}; {extra}" if note else extra
             rows.append((path, lines, describe(path, src), status, note))
 
     print("# FLTK's own test/ and examples/ programs: port status\n")
@@ -115,10 +221,13 @@ def main():
     print("- **covered**: the same program or demo is already ported from another source, so it is not ported again.")
     print("- **blocked**: it needs something cfltk 1.5.24 or the prebuilt libraries lack.")
     print("- **not a program**: a helper, a unit-test module, or a compile check.")
-    print("- **pending**: not done yet (\"easy\" means 150 lines or fewer, no OpenGL, no FLUID).\n")
+    print("- **skip (safety)**: not to be ported: it runs processes or is about the clipboard (CLAUDE.md, \"Safety\").")
+    print("- **pending**: not done yet (\"easy\" means 150 lines or fewer, no OpenGL, no FLUID). A \"safety\" note says")
+    print("  what a port must leave out or redirect.")
+    print("- **pending (FLUID)**: not done yet, and the UI (or the whole program) is a FLUID `.fl` file to translate by hand.\n")
     print("All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).\n")
     cnt = Counter(r[3] for r in rows)
-    order = ["ported", "covered", "blocked", "not a program", "pending"]
+    order = ["ported", "covered", "blocked", "not a program", "skip (safety)", "pending", "pending (FLUID)"]
     print("Summary: " + ", ".join(f"{cnt[k]} {k}" for k in order if cnt[k]) + f" ({len(rows)} programs).\n")
     print("| Program | Lines | What it is | Status | Notes |\n|---|---:|---|---|---|")
     for path, n, d, st, note in sorted(rows, key=lambda r: (order.index(r[3]), r[0])):

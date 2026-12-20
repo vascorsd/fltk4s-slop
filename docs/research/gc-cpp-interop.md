@@ -14,6 +14,9 @@ FLTK-specific bindings are covered in other-bindings.md and not repeated here.
 
 Date: 2026-12-18.
 
+> Line numbers into `modules/` are as of commit 743982f. Several gaps found here have been fixed
+> since; each is marked **Status (2026-12-19)** where it is described.
+
 The same problems come back in every binding of a C++ toolkit from a garbage-collected (GC)
 language. Who frees a C++ object? How does a handle learn its object is gone? How does C call back
 into managed code? Who owns a string? Which thread may touch the UI? What happens to an exception
@@ -187,8 +190,8 @@ JNI keeps a "pending exception" that the native code must check and clear
 | Finalizer hand-off | No finalizers or cleaners at all | |
 | Arena / zone | Yes, for strings C copies | `core/Widget.scala:123` |
 | Thread confinement | Yes, checked on every call | `core/App.scala:62-69`, `core/Widget.scala:55-57` |
-| GC transition | `@blocking` on 34 externs | `sys/fl.scala:15,75-76`, `sys/lock.scala:8`, `sys/dialog.scala:15-36` |
-| Exception firewall | Yes, with one gap | `core/Callbacks.scala:91-102`; gap in `core/App.scala:151-153` (section 3.6) |
+| GC transition | `@blocking` on 34 externs when written; 118 now (79 `*_handle_event`, 39 others), chosen by `blocking` / `isBlocking` in `tools/bindgen/Bindgen.scala` | `sys/fl.scala:15,75-76`, `sys/lock.scala:8`, `sys/dialog.scala:15-36` |
+| Exception firewall | Yes; the one gap (section 3.6) is closed: the drain check uses `Callbacks.noUnwind` | `core/Callbacks.scala:91-102`; gap was in `core/App.scala:151-153` |
 
 ---
 
@@ -271,8 +274,11 @@ its group; it then has no owner, and "nobody frees it but you" (manual). SIP wou
 - Widgets created from Scala get the cfltk deletion callback at construction
   (`core/Widget.scala:40-42` → `cfltk/include/cfltk/cfl_macros.h:415-420`). It runs inside the C++
   destructor, before `~Fl_Group` deletes the children (`cfltk/include/cfltk/cfl_widget.hpp:105-109`,
-  `fltk/src/Fl_Group.cxx:446-450`), so a parent and then each child are notified in turn. The callback
-  only touches Scala state (`core/Callbacks.scala:82-86`).
+  `fltk/src/Fl_Group.cxx:446-450`), so a parent and then each child are notified in turn. The binding's
+  own part of the callback only touches Scala state (`core/Callbacks.scala:82-86`). But it also runs
+  the `onDelete` listeners (`markDeleted` in `core/Widget.scala`; fltk-effect registers some, for
+  example in `effect/Claim.scala`), and those run inside the C++ destructor: a listener must not touch
+  the dying widget or its children.
 - Widgets FLTK created get an `Fl_Widget_Tracker` (`core/Widget.scala:43-45`), polled by `isDeleted`
   (`core/Widget.scala:51-53`).
 - Every call goes through `p`, which throws `WidgetDeletedException` (`core/Widget.scala:55-68`). This
@@ -288,6 +294,10 @@ deleted, `malloc` may hand the same address to a new widget. The registry is saf
 the memory is freed, `core/Callbacks.scala:40-41`; foreign entries are filtered by liveness,
 `core/Callbacks.scala:37`), but a dead handle kept by user code is `==` to the new widget, and a
 `Set` or `Map` keyed by widgets would mix them up. Not tested. Idea 5 in section 6.
+
+> **Status (2026-12-19):** fixed in 72b6c77: widget handles are canonical, so `equals` is identity;
+> tree items, menu items and buffers are equal only while both are valid (`regress/handle_address_reuse`,
+> which failed before the fix). See FINDINGS section 11.
 
 ### 3.3 Callbacks from C into the managed world
 
@@ -346,8 +356,11 @@ may not keep a copy of a Go pointer after the call returns, unless the memory it
   (`core/ImageTypes.scala:454-491`; FINDINGS 3.14).
 
 Passing `arr.at(0)` relies on two facts about Scala Native: the GC does not move objects, and the array
-is reachable from the caller's stack for the whole call (section 4). Go needs explicit rules for the
-same thing because its GC may one day move objects.
+is reachable from the caller's stack for the whole call (section 4). The second holds even when the
+array's variable is no longer used after `at(0)`: the conservative stack scan resolves interior
+pointers to the object that contains them (`Object_GetUnmarkedObject` → `Object_getInnerPointer` in
+`nativelib/src/main/resources/scala-native/gc/immix_commix/Object.c`), so the `Ptr` on the stack keeps
+the array alive. Go needs explicit rules for the same thing because its GC may one day move objects.
 
 ### 3.5 Threads and the GUI thread
 
@@ -367,7 +380,7 @@ same thing because its GC may one day move objects.
 - GC versus threads blocked in C: covered in section 4.
 
 **What this repo chose.** Confinement with a check on every core call (`core/App.scala:62-69`, called by
-`core/Widget.scala:56` and every `App` method). Other threads use one queue and at most one pending
+`core/Widget.scala:56` and every `App` method except the thread-safe ones: `execute`, `quit`, `awake`). Other threads use one queue and at most one pending
 `Fl::awake` (`core/App.scala:130-134,155-173`), which is JavaFX's batching advice built in. Like SWT's
 `asyncExec`, `App.execute` is asynchronous; the effect layer's `gui.exec` adds the `syncExec`-style
 "wait for the result" as an `IO` (`effect/Gui.scala:33-37`). The event loop stays on the main thread
@@ -393,7 +406,8 @@ from "print and continue" to "abort" because the printed message goes to `stderr
 **What this repo chose.** Every trampoline body runs inside `Callbacks.guard`
 (`core/Callbacks.scala:91-102`): non-fatal exceptions go to `App.onError` and are counted
 (`core/App.scala:181-187`), fatal ones abort. Queued tasks catch non-fatal exceptions too
-(`core/App.scala:171-172`). Scala Native 0.5.13 also documents that exceptions escaping a guarded
+(`core/App.scala:171-172`), and since 72b6c77 the drain check runs inside `Callbacks.noUnwind`, so
+fatal ones don't unwind into C either. Scala Native 0.5.13 also documents that exceptions escaping a guarded
 callback restore its entry scope, but warns that C and foreign code "cannot unwind Scala exceptions"
 (`[SN]/docs/user/embedding.md#L58-L68`), so catching first is required, not optional.
 
@@ -403,6 +417,10 @@ every wait, is not wrapped in `Callbacks.guard`. `drain` catches only `NonFatal`
 an `InterruptedException`, a `ControlThrowable` from a misplaced `boundary.break`) therefore unwinds
 through FLTK's `run_checks` instead of aborting like every other callback. Found by reading; not
 tested. Idea 2 in section 6.
+
+> **Status (2026-12-19):** fixed in 72b6c77: `drainCheck` runs inside `Callbacks.noUnwind` (the guard
+> without counting as a callback). Still untested: no test can trigger a fatal error safely. See
+> FINDINGS section 11.
 
 ### 3.7 Finalizers and cleaners
 
@@ -473,6 +491,12 @@ cats-effect worker allocates) waits until the next FLTK event re-enters Scala, a
 The repo's `@blocking` list covers the direct entry points (`sys/menu.scala:213,490-491`, the dialogs,
 `Fl_wait`, `Fl_run`) but not this indirect path. This is a hypothesis from reading the code; it has not
 been run. Idea 1 in section 6.
+
+> **Status (2026-12-19):** confirmed and fixed. bindgen marks every `*_handle_event`, `Fl_handle`,
+> `Fl_handle_` and the three text-file loaders (`Fl_Text_Buffer_load_file`, `_insertfile`,
+> `_appendfile`: a non-UTF-8 file shows a modal alert) `@blocking` (`isBlocking` in
+> `tools/bindgen/Bindgen.scala`). `regress/gc_during_nested_loop`: 2 collections in 0.45 s of alert
+> before, about 1,000 after. See FINDINGS 1.1 and section 11.
 
 **Callbacks re-enter managed state.** In 0.5.13, every `@exported` method and every `CFuncPtr` wrapper
 gets an entry guard (`[SN]/tools/src/main/scala/scala/scalanative/codegen/Lower.scala#L178-L186`,
@@ -616,8 +640,9 @@ Memory: GC heap (queues), touched by two threads through a lock-free queue.
 8. **C++ → C ABI → Scala.** `~Widget_Derived<Fl_Window>` runs first and calls the deleter
    (`cfl_widget.hpp:105-109`). `onDeleted` enters Scala and calls `Registry.ownDeleted`, which removes the
    entry and calls `markDeleted`: the handle is marked gone, its closures are dropped, and `onDelete`
-   listeners run (`core/Callbacks.scala:40-41,83-86`, `core/Widget.scala:280-287`). Nothing touches the
-   C++ object. Memory: GC heap only.
+   listeners run (`core/Callbacks.scala:40-41,83-86`, `core/Widget.scala:280-287`). The binding doesn't
+   touch the C++ object. The `onDelete` listeners are user (or fltk-effect) code running inside the C++
+   destructor: they must not touch the dying widget or its children. Memory: GC heap only.
 9. **C++.** Then `~Fl_Group` calls `clear()`, which deletes each child (`fltk/src/Fl_Group.cxx:446-450`).
    For the button this repeats step 8: its deleter runs, its registry entry goes, its closure is dropped.
    Then `~Fl_Widget` runs for each object: it nulls every watched pointer to it (which is how trackers
@@ -643,8 +668,11 @@ Memory: GC heap (queues), touched by two threads through a lock-free queue.
 
 ## 6. Ideas from other ecosystems, ranked
 
-Ranked by risk removed per unit of work. None is implemented. Items 1 to 3 need tests that run a GUI,
-so they wait for a quiet desktop.
+Ranked by risk removed per unit of work. None was implemented when this was written. Items 1 to 3 need
+tests that run a GUI, so they wait for a quiet desktop.
+
+> **Status (2026-12-19):** items 1, 2 and 5 are done (commit 72b6c77 and the `@blocking` change; see
+> each item). Items 3, 4, 6 and 7 are open.
 
 1. **Close the "nested loop inside a non-`@blocking` extern" GC gap.** *Problem:* a nested loop entered
    from Scala through a non-blocking extern (for example `handleEvent(Event.Push)` on a menu widget,
@@ -656,11 +684,14 @@ so they wait for a quiet desktop.
    transitions; the cost is likely small next to cfltk's per-call pthread lock, but unmeasured).
    *Test:* a worker allocating in a loop while the GUI thread sits in a menu pulled down from
    `handleEvent`, with `SCALANATIVE_GC_SYNC_TIMEOUT_MS` set low.
+   **Status (2026-12-19):** done: every `*_handle_event` and `Fl_handle` is `@blocking`, and so are
+   the text-file loaders; `regress/gc_during_nested_loop` (section 4).
 2. **One exception firewall for every trampoline.** *Problem:* `drainCheck` is the only C entry point
    not wrapped in `Callbacks.guard` (`core/App.scala:151-153`); a fatal throwable from a task in a nested
    loop unwinds through `-fno-exceptions` C++ and leaves FLTK's lock count wrong (3.6). *From:* Rust 1.81
    (abort on unwind out of `extern "C"`), PyQt 5.5 (`qFatal`). *Fix:* wrap it, and add a test that greps
    every `CFuncPtr.fromScalaFunction` in `modules/` for a `guard` call.
+   **Status (2026-12-19):** wrapped (`Callbacks.noUnwind`, 72b6c77); the grep test was not added.
 3. **GC-stress mode for callbacks.** *Problem:* the claim "C never holds a Scala pointer" is checked by
    design, not by a test that would catch a regression. *From:* .NET's `gcUnmanagedToManaged` debugging
    assistant, which "force[s] a garbage collection before every callback"
@@ -680,6 +711,7 @@ so they wait for a quiet desktop.
    `malloc` placed at the same address (`core/Widget.scala:71-74`; 3.2). *From:* .NET's handle-recycling
    warning in `SafeHandle`. *Fix:* make a deleted handle equal only to itself (`eq`), or add an incarnation
    number. Cheap; needs a regression test that deletes and recreates widgets until an address repeats.
+   **Status (2026-12-19):** done in 72b6c77 (`regress/handle_address_reuse`; 3.2).
 6. **Track detached widgets, like SIP's ownership flags.** *Problem:* `GroupExt.remove` leaves a widget
    with no owner, and nothing reports it if it is never deleted. *From:* SIP's `TransferBack` and
    `sip.ispyowned`-style queries. *How:* a `Diagnostics.counts` entry for widgets created from Scala that

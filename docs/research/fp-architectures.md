@@ -20,6 +20,10 @@ for reference only.
 
 Date: 2026-12-18.
 
+> Line numbers into `modules/` are as of commit 743982f (the `App.scala` ones in 4.4 were updated
+> on 2026-12-19). "HANDOFF item 2" in the original text meant the item now numbered 1 (the handle
+> hook of observed widgets); it is still open.
+
 The question: what functional or reactive designs have others built over FLTK, and over other
 toolkits, and what should `fltk-effect` take from them? The short answer is in
 [section 5](#5-proposals-ranked-by-value-and-effort).
@@ -373,7 +377,7 @@ Base: `https://github.com/raquo/Airstream/blob/a298d66f1a174c41089882847d5b58aa1
   ([core/WritableObservable.scala#L58-L133](https://github.com/raquo/Airstream/blob/a298d66f1a174c41089882847d5b58aa1e225279/src/main/scala/com/raquo/airstream/core/WritableObservable.scala#L58-L133)).
   `DomEventStream` adds its one listener in `onStart` and removes the same function in `onStop`
   ([web/DomEventStream.scala#L24-L41](https://github.com/raquo/Airstream/blob/a298d66f1a174c41089882847d5b58aa1e225279/src/main/scala/com/raquo/airstream/web/DomEventStream.scala#L24-L41)).
-  **This is exactly the mechanism our HANDOFF item 2 asks for**: one native hook shared by many
+  **This is exactly the mechanism our HANDOFF item 1 asks for**: one native hook shared by many
   subscribers, removed when the last one leaves.
 - **Owners.** Subscriptions belong to an `Owner` that kills them together; `DynamicOwner`
   activates and deactivates them on mount and unmount
@@ -444,8 +448,8 @@ Base: `https://github.com/Relm4/Relm4/blob/8ce783911554d96a5815f306dd892b07fdd85
 | Widget lifetime | `Resource` per widget, children released before parents (`modules/fltk-effect/.../Widget.scala:143-162`, `Gui.scala:61-68`); streams end on delete (`Widget.scala:35`) | Calico: same model. flemish, reactif, hyperchad: rebuild or diff, with the gaps listed in §2. HeroUI: view built once | **Stronger** than every FLTK layer; equal to Calico |
 | Threading | Program on cats-effect threads, every GUI touch through `gui.exec` (`Gui.scala:33-38`); quits and dead loops handled (`Gui.scala:128-145`) | FLTK layers run update and view **on the GUI thread, synchronously**; hyperchad and fltk-decl touch FLTK from other threads | Stronger on safety, **weaker on latency**: our view is one async hop behind (`docs/FP-VS-CORE.md:67-71, 85-87, 154-156`). No FLTK MVU has that race |
 | Events in | One `Hub` per widget and source, any number of subscribers, each with its own unbounded queue, snapshot taken in the callback (`Hub.scala:10-26`) | Polling flags (fltk-evented, flemish events): lossy. Lightfast: table lookup. Airstream: refcounted source | **Stronger** than every FLTK layer (lossless, ordered, snapshot at the right moment) |
-| Unsubscribe | Stream ends on release, but the `handle` hook stays installed for good (`Widget.scala:119-130`) | Airstream, Tyrian, iced, re-frame: native listener removed when the last user leaves | **Weaker**: HANDOFF item 2 (§4.2) |
-| State + view | Not in the library. `harness.Mvu`/`Loop` in examples (`examples/fp/.../harness/Mvu.scala:28-37`, `Loop.scala:28-34`), used by 34 and 14 of 146 fp example files; 44 use `harness.Logic` | Every FP layer found ships its loop in the library | **Weaker**: the pattern is proven but not offered (§4.3) |
+| Unsubscribe | Stream ends on release, but the `handle` hook stays installed for good (`Widget.scala:119-130`) | Airstream, Tyrian, iced, re-frame: native listener removed when the last user leaves | **Weaker**: HANDOFF item 1 (§4.2) |
+| State + view | Not in the library. `harness.Mvu`/`Loop` in examples (`examples/fp/.../harness/Mvu.scala:28-37`, `Loop.scala:28-34`), used by 34 and 14 of 146 fp example files; 44 use `harness.Logic` (recounted 2026-12-19: of 146 files outside `harness`, 33 build an `Mvu`, 12 a `Loop` and 44 use `harness.Logic`) | Every FP layer found ships its loop in the library | **Weaker**: the pattern is proven but not offered (§4.3) |
 | View writes | Hand-written `if prev.forall(_.x != m.x)` (10 occurrences in fp examples; e.g. `examples/fp/.../go/Crud.scala:89-101`); `Demo` issues four separate `exec`s per view (`examples/demo/.../Demo.scala:55-62`) | HeroUI: per-binding memo, compare with the widget for inputs. Relm4: setters every time. flemish: writes inputs back | Ours is correct where written, but by hand. No helper (§4.3) |
 | Dynamic children | By hand in `exec` (clear and refill) | Calico and Relm4: keyed. HeroUI, flemish, reactif: rebuild or positional | Same as FLTK layers, **weaker** than Calico and Relm4 |
 | Back-pressure | Never drops; unbounded per-subscriber queues; `Mvu` draws every message (`Mvu.scala:14-16`); the demo conflates with `discrete` (`Demo.scala:101-103`) | HeroUI, Tyrian, Outwatch: all messages, one view per batch. iced: drops when full | Lossless is right for messages. **Missing: conflated drawing and bounded buffers for high-rate events** (§4.4) |
@@ -493,7 +497,7 @@ both on one widget.
 - Its semantics are GUI-specific: `view(previous, next)` exists because a view over stateful
   widgets must not write back what the user types (`Mvu.scala:10-12`), and "each message drawn
   before the next" exists so tests can wait for a message to be on screen (`Mvu.scala:14-16`).
-- 48 of 146 fp example files use `Mvu` or `Loop`. Every FP layer over FLTK found (flemish,
+- 48 of 146 fp example files use `Mvu` or `Loop` (45 on 2026-12-19, by a stricter count: files that call `Mvu(` or `Loop(`). Every FP layer over FLTK found (flemish,
   HeroUI, reactif) and every Elm-like library (Tyrian, iced, Relm4) ships its loop.
 
 **Signal binding: yes, but small.** Calico's lifetime model is already ours (`child` is a
@@ -525,7 +529,7 @@ benefits (pure, testable update; effects as `IO`) and removes the hop (proposal 
 
 - **Ours drops nothing.** Each subscriber has its own unbounded queue, filled with a non-blocking
   `unsafeOffer` (`Hub.scala:14-23, 29-33`); `Emitter` likewise (`Emitter.scala:8-22`). Waking the
-  GUI thread is coalesced (`modules/fltk-core/src/main/scala/fltk/App.scala:31, 134, 162`, the
+  GUI thread is coalesced (`modules/fltk-core/src/main/scala/fltk/App.scala:31, 141, 182`: the flag, `execute`, the reset in `drain`, the
   Lightfast pattern). This is right for clicks, edits and menu picks, and better than flemish's
   8 ms polling, fltk-evented's single flags, and iced's capacity-100 `try_send`.
 - **The risk is memory, not loss.** A stalled consumer of `Move`/`Drag` events or a fast timer
@@ -554,7 +558,7 @@ benefits (pure, testable update; effects as `IO`) and removes the hop (proposal 
 
 Each has a sketch (types only) and the test that would prove it. "Small" is under a day.
 
-### 1. Release the `handle` hook when the last observer leaves (HANDOFF item 2). High value, small.
+### 1. Release the `handle` hook when the last observer leaves (HANDOFF item 1). High value, small.
 
 ```scala
 private[effect] final class Hub[E](gui: Gui, onIdle: () => Unit = () => ()):

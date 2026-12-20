@@ -25,9 +25,15 @@ not checked against a source or a test say "unchecked".
 Date: 2026-12-18.
 
 This is a plan for the manual's recipes and tutorials. It borrows the usual exercises from other GUI
-toolkits' teaching material, and maps each one to this library's API. Nothing here is written as
-manual text yet. Each recipe will become a small compiled program with its screenshot (see the
-round 2 plan in [README.md](README.md)).
+toolkits' teaching material, and maps each one to this library's API. Nothing here was written as
+manual text yet when this was written. Each recipe will become a small compiled program with its
+screenshot (see the round 2 plan in [README.md](README.md)).
+
+> **Status (2026-12-19):** started. The maximized window, settings form and calculator recipes (plus
+> a click counter) are complete programs in `examples/learn/src/main/scala/recipes`, copied by
+> [recipes.md](../manual/recipes.md) ("Complete small programs"). T1 is written: tic-tac-toe in 7
+> steps (see T1). `Shortcut.Command` and `App.option` exist now (section 3). Line numbers into
+> `modules/` are as of commit 743982f.
 
 Key to the tables:
 
@@ -46,7 +52,7 @@ Key to the tables:
 | I want... | Short answer | API | In recipes.md | Shot | Idea from |
 |---|---|---|---|---|---|
 | a window with a button that does something | Create the window, the button, `end()`, `show()`, then run the loop. | `Window(...)`, `Button(...)`, `setCallback`, `end`, `show`, `App.run` | yes | yes | [TkDocs first example](https://tkdocs.com/tutorial/firstexample.html), fltk-rs `hello_button` |
-| a maximized window | Make it resizable, show it, then maximize. FLTK ignores `maximize()` before `show()` or on a window that can't be resized ([`Fl_Window.cxx:1017`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Window.cxx#L1017)). `unMaximize()` undoes it. Unchecked on macOS: whether it must wait for the window to be mapped (`waitForExpose()`). | `resizable`, `show`, `maximize`, `maximizeActive`, `unMaximize`, `waitForExpose` | no | desktop | user; [Rosetta "Window management"](https://rosettacode.org/wiki/Window_management) |
+| a maximized window (**done**: `recipes.MaximizedWindow`) | Make it resizable, show it, then maximize. FLTK ignores `maximize()` before `show()` or on a window that can't be resized ([`Fl_Window.cxx:1017`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Window.cxx#L1017)). `unMaximize()` undoes it. Unchecked on macOS: whether it must wait for the window to be mapped (`waitForExpose()`). | `resizable`, `show`, `maximize`, `maximizeActive`, `unMaximize`, `waitForExpose` | yes | desktop | user; [Rosetta "Window management"](https://rosettacode.org/wiki/Window_management) |
 | a full-screen window | `fullscreen(true)`; Esc does not leave it unless you handle it. | `fullscreen`, `fullscreenActive` | no | desktop | [ImGui "Fullscreen window"](https://github.com/ocornut/imgui/blob/master/imgui_demo.cpp) |
 | a window centred on the screen | `centerScreen()` before `show()`. | `centerScreen` | no | desktop | common |
 | a minimum / maximum size, or a fixed size | `sizeRange(minW, minH, maxW, maxH)`; equal min and max means fixed. | `sizeRange` | no | no | [ImGui "Constrained-resizing window"](https://github.com/ocornut/imgui/blob/master/imgui_demo.cpp) |
@@ -60,7 +66,7 @@ Key to the tables:
 | to minimize a window from code | `iconize()`. | `iconize` | example | desktop | ours `fltktest/iconize` |
 | to know the screens and their usable area | `Screen.count`, `Screen.workArea(n)`; put a window on screen `n`. | `Screen.count`, `Screen.workArea`, `screenNum_=` | example | no | ours `rs/screens_info`, [Rosetta "GUI/Maximum window dimensions"](https://rosettacode.org/wiki/GUI/Maximum_window_dimensions) |
 | a busy (wait) cursor | Set it on the window, restore `Cursor.Default` after. | `setCursor`, `Cursor.Wait`, `Cursor.Default` | example | no | ours `fltktest/cursor` |
-| to ask before closing | Set the window callback; check `App.event == Event.Close`. | `setCallback`, `App.event`, `Event.Close`, `Dialog.choice`, `App.quit` | yes | no | ours `rs/editor` |
+| to ask before closing | Set the window callback; check `App.event == Event.Close`. Ask with `Dialog.choice2(...).contains(0)`: with `Dialog.choice`, Esc counts as button 0 ("Yes"). | `setCallback`, `App.event`, `Event.Close`, `Dialog.choice2`, `App.quit` | yes | no | ours `rs/editor` |
 | a tool window that floats above its owner | Not available: FLTK's `set_non_modal()` has no cfltk function. | gap (section 3) | no | – | [TkDocs windows chapter](https://tkdocs.com/tutorial/windows.html) |
 
 ### 1.2 Buttons
@@ -98,7 +104,7 @@ Key to the tables:
 | a number with up/down arrows | `Spinner` with `setRange`, `step_=`. | `Spinner`, `setRange`, `step_=`, `value` | no | yes | TkDocs "spinbox" |
 | a slider that shows its value | `HorValueSlider` with `setBounds`/`minimum_=`/`maximum_=`. | `HorValueSlider`, `minimum_=`, `maximum_=`, `step` | example | yes | [Erco "Slider+Input"](https://www.seriss.com/people/erco/fltk/), [iced `slider`](https://github.com/iced-rs/iced/tree/master/examples/slider) |
 | a login form | Grid or Flex with labels, `Input`, `SecretInput`, two buttons. | `Grid`, `setWidget`, `Input`, `SecretInput`, `ReturnButton` | yes (grid excerpt) | yes | ours `fltktest/grid_login`, `fltktest/flex_login` |
-| a form with Save / Reset / Defaults / Back | One `Model` case class; `load(model)` fills the widgets, `read()` builds a model. Save validates then stores; Reset reloads the last saved model; Defaults loads `Model.default`; Back asks if dirty. | `Input`, `CheckButton`, `Choice`, `changed`, `clearChanged`, `Dialog.choice`, `Wizard.prev` | no | yes | user; Qt 5 "Config Dialog" example, [gtk-rs book "Settings"](https://gtk-rs.org/gtk4-rs/stable/latest/book/settings.html) |
+| a form with Save / Reset / Defaults / Back (**done**: `recipes.SettingsForm`) | One `Model` case class; `load(model)` fills the widgets, `read()` builds a model. Save validates then stores; Reset reloads the last saved model; Defaults loads `Model.default`; Back asks if dirty. | `Input`, `CheckButton`, `Choice`, `changed`, `clearChanged`, `Dialog.choice`, `Wizard.prev` | yes | yes | user; Qt 5 "Config Dialog" example, [gtk-rs book "Settings"](https://gtk-rs.org/gtk4-rs/stable/latest/book/settings.html) |
 | to know if the user changed anything | Each widget's `changed` flag; clear it after saving. | `changed`, `clearChanged` | no | no | common |
 | to keep settings between runs | `Preferences` (writes on close). | `Preferences.fromPath`, `newGroup`, `setString`, `getInt` | yes | no | [gtk-rs book "Saving Window State"](https://gtk-rs.org/gtk4-rs/stable/latest/book/saving_window_state.html) |
 | a date field | No date widget in FLTK: validate an `Input` with `java.time`, or build a calendar (composite). | `Input`, `WidgetWrapper` | example (flight booker) | yes | [7GUIs flight booker](https://eugenkiss.github.io/7guis/tasks/), [fltk-rs/demos `calendar`](https://github.com/fltk-rs/demos) |
@@ -124,7 +130,7 @@ Key to the tables:
 | I want... | Short answer | API | In recipes.md | Shot | Idea from |
 |---|---|---|---|---|---|
 | a menu bar with shortcuts | `add("&File/&Open", shortcut)(cb)`. | `MenuBar`, `SysMenuBar`, `add`, `Shortcut.Ctrl`, `Key.fromChar` | yes | yes | ours `rs/editor` |
-| Cmd-key shortcuts on macOS | Use `Shortcut.Meta` (the Cmd key). A platform-neutral `Shortcut.Command` is missing. | `Shortcut.Meta`; gap (section 3) | no | no | TkDocs "platform menus" |
+| Cmd-key shortcuts on macOS | Use `Shortcut.Command` (Cmd on macOS, Ctrl elsewhere; commit 040bdc2). | `Shortcut.Command` | no | no | TkDocs "platform menus" |
 | a right-click menu | `MenuButton` with `MenuButtonType.Popup3`. | `MenuButton`, `withType`, `addChoice`, `choice` | yes | yes | [Erco "Right-Click Context Menu"](https://www.seriss.com/people/erco/fltk/) |
 | a check or radio menu item | `MenuFlag.Toggle` / `MenuFlag.Radio`; read the item's `value`. | `add`, `MenuFlag.Toggle`, `MenuFlag.Radio`, `at`, `MenuItem.value` | no | yes | [Erco "Toggling menu items"](https://www.seriss.com/people/erco/fltk/) |
 | to grey out a menu item | `at(idx).get.deactivate()`. | `at`, `MenuItem.activate`, `MenuItem.deactivate` | no | yes | common |
@@ -245,9 +251,10 @@ Key to the tables:
 
 ### 1.14 Counts
 
-- 137 recipe rows. 29 are already answered in recipes.md (*yes*). 4 more are covered only by a
-  tutorial, 27 only by a ported example, and 10 are partly covered. 67 are new.
-- 5 rows need a gap closed, or a workaround written, first (section 3).
+- 137 recipe rows. 31 are already answered in recipes.md (*yes*). 4 more are covered only by a
+  tutorial, 27 only by a ported example, and 10 are partly covered. 65 are new. (On 2026-12-18:
+  29 *yes* and 67 new; the maximized window and settings form recipes were written since.)
+- 4 rows need a gap closed, or a workaround written, first (section 3); 5 before `Shortcut.Command`.
 - 5 rows need care with screenshots (*desktop*); test them with getters.
 
 ## 2. Tutorials
@@ -271,11 +278,19 @@ Keys 1 to 9 play the squares. Optional last step: the computer plays O.
 | 4 | Board state in Scala: `Vector[Option[Player]]`, buttons drawn from it | the model is the truth, widgets show it | `label_=`, a `render()` function |
 | 5 | Taking turns; full squares ignore clicks | state transitions | `deactivate` |
 | 6 | Declaring a winner; status `Frame` | pure function `winner(board)`; derived state | `Frame`, `label_=`, `color_=` |
-| 7 | New game button; ask if a game is running | dialogs | `Dialog.choice` |
+| 7 | New game button; ask if a game is running | dialogs | `Dialog.choice` with the safe answer as button 0 (Esc counts as button 0), or `Dialog.choice2` |
 | 8 | History list and time travel | immutable history; `HoldBrowser` | `HoldBrowser`, `add`, `clear`, `value`, `setCallback` |
 | 9 | Keyboard: keys 1 to 9 | shortcuts | `shortcut_=`, `Key.fromChar` |
 | 10 | Highlight the winning line; a scheme | look and feel | `color_=`, `App.setScheme` |
 | 11 (optional) | Computer plays O after a short delay | timers; never block the loop | `App.addTimeout` |
+
+> **Status (2026-12-19):** written as [tutorial-tictactoe.md](../manual/tutorial-tictactoe.md), in 7
+> steps instead of 11 (planned steps 2-3, 4-5, 7 and 9, and 10-11 are merged), each a program in
+> `examples/learn/src/main/scala/tictactoe/step1` to `step7`. The window grows from 300×300 to
+> 300×340 (status line, step 4) and 460×340 (move list, steps 6 and 7), not 300×380. The plan above changed in one
+> point: choosing an earlier board in the list only shows it; the game changes only when you play a
+> square there, which drops the later moves (commit 3b268f8; before it, step 7's computer replayed
+> as soon as you looked back).
 
 **Borrows from**: [React "Tutorial: Tic-Tac-Toe"](https://react.dev/learn/tutorial-tic-tac-toe)
 (order of steps: board, props, state, lifting state up, taking turns, winner, history, time travel,
@@ -283,6 +298,10 @@ and its closing ideas: highlight the winning squares, show move coordinates). Id
 own code (section 4).
 
 ### T2. Beginner: a calculator
+
+> **Status (2026-12-19):** the finished calculator is a recipe, one complete program
+> (`examples/learn/src/main/scala/recipes/Calculator.scala`, "A calculator" in
+> [recipes.md](../manual/recipes.md)); the step-by-step tutorial is not written.
 
 **End result.** A 240×320 window. An `Output` display at the top. A 4×5 grid of buttons: digits,
 `.`, `+ − × ÷`, `=`, `C`, `±`. The keyboard works (digits, operators, Enter, Esc, Backspace).
@@ -312,7 +331,7 @@ self-test. Together they cover the usual GUI problems in order of difficulty.
 | 2 | Temperature converter | two-way binding, validation, no feedback loops | `FloatInput`, `when_=`, `CallbackTrigger.Changed`, `value_=` | ported (`sevenguis/temperature`, fp too; also `rs/temp_converter*`) |
 | 3 | Flight booker | constraints between widgets; enabling and colouring | `Choice`, `Input`, `active_=`, `color_=`, `Dialog.message` | ported (`sevenguis/flight_booker`, fp too) |
 | 4 | Timer | a timer and the user at once | `Progress`, `HorValueSlider`, `App.repeat` | ported (`sevenguis/timer`, fp too) |
-| 5 | CRUD | domain model apart from the view; filtering; layout that fills | `HoldBrowser`, `Input`, `Flex`, `Grid` | core ported (`go/crud`); **no fp version** |
+| 5 | CRUD | domain model apart from the view; filtering; layout that fills | `HoldBrowser`, `Input`, `Flex`, `Grid` | ported (`go/crud`, fp too: `examples/fp/src/main/scala/go/Crud.scala`) |
 | 6 | Circle drawer | custom drawing, hit tests, undo/redo, a modal dialog with a live slider | `CustomWidget`, `draw`, `handle`, `App.eventButton`, `Draw.drawCircle`, `makeModal`, `HorValueSlider` | **not ported** (go-fltk has `circle`, MIT) |
 | 7 | Cells | a spreadsheet: `Table` + editing `Input`, formula parsing, change propagation | `Table`, `drawCell`, `findCell`, `Input`, `App.eventClicks` | **not ported** (go-fltk has `cells`, SUM only, MIT; FLTK `table-spreadsheet` ported) |
 
@@ -335,8 +354,8 @@ The data is stored with `Preferences` in a temp directory. A menu bar with File/
 | 3 | Validation: red fields, Save disabled | live validation | `when_=`, `color_=`, `deactivate` |
 | 4 | Save / Reset / Defaults; dirty flag in the title | change tracking | `changed`, `clearChanged`, window `label_=` |
 | 5 | The list and the search field, in a `Tile` | filtering, selection | `HoldBrowser`, `Tile`, `value`, `select` |
-| 6 | Ask before leaving a changed contact, and before quitting | dialogs, window callback | `Dialog.choice`, `Event.Close`, `App.quit` |
-| 7 | Menu bar and shortcuts | menus | `SysMenuBar`, `add`, `Shortcut.Meta` |
+| 6 | Ask before leaving a changed contact, and before quitting | dialogs, window callback | `Dialog.choice2` (Esc gives `None`, not "Yes"), `Event.Close`, `App.quit` |
+| 7 | Menu bar and shortcuts | menus | `SysMenuBar`, `add`, `Shortcut.Command` |
 | 8 | Persist with `Preferences` | settings files | `Preferences.fromPath`, `newGroup`, `setString` |
 | 9 | Sort by clicking the list's column header (switch to `TableRow`) | tables | `TableRow`, `drawCell`, `callbackContext` |
 
@@ -358,7 +377,7 @@ position, Undo/Redo (menu and Cmd-Z / Shift-Cmd-Z), and "Export as SVG" to a tem
 | 3 | Shapes as data (`List[Shape]`), redrawn from the list | retained model, `redraw` | `redraw`, `Draw.rect`, `Draw.drawCircle` |
 | 4 | Toolbar of tools | radio buttons, `Pack` | `Pack`, `RadioButton`, `image_=` |
 | 5 | Colour and width | colour dialog, spinner | `Dialog.colorChooser`, `Spinner`, `Draw.setLineStyle` |
-| 6 | Undo / redo | two stacks of immutable states | `MenuBar.add`, `Shortcut.Meta` |
+| 6 | Undo / redo | two stacks of immutable states | `MenuBar.add`, `Shortcut.Command` |
 | 7 | Status bar and cursor | `Flex` fixed rows; cursors | `Flex`, `fixed`, `setCursor`, `Cursor.Cross` |
 | 8 | Faster drawing | offscreen buffer | `Offscreen`, `Offscreen.copy` |
 | 9 | Export | surfaces | `SvgFileSurface`, `ImageSurface` |
@@ -414,7 +433,7 @@ macro families in `cfl_macros.h` and `cfl_window.h`.
 
 | Gap | Needed by | Where it would go in fltk-core | cfltk has it? | Notes |
 |---|---|---|---|---|
-| `Shortcut.Command` (Cmd on macOS, Ctrl elsewhere) | menus, shortcuts in every tutorial | `EnumExtras.scala`, `ShortcutExtras` | no: `FL_COMMAND` is a C++ macro (`FL/platform_types.h:75,136`) | Pure Scala. On our only platform (macOS) it equals `Shortcut.Meta`. Our editor example uses `Ctrl`, which is not the Mac convention. |
+| ~~`Shortcut.Command` (Cmd on macOS, Ctrl elsewhere)~~ **Status (2026-12-19):** added (`EnumExtras.scala`, commit 040bdc2) | menus, shortcuts in every tutorial | `EnumExtras.scala`, `ShortcutExtras` | no: `FL_COMMAND` is a C++ macro (`FL/platform_types.h:75,136`) | Pure Scala. On our only platform (macOS) it equals `Shortcut.Meta`. |
 | Open a URL in the browser | About box, help links | `App` or `Utils.scala` | **yes**: `Fl_open_uri` (`cfl_utils.h:12`); bound in `fltk-sys` (`sys/utils.scala`) | Not in fltk-core. Examples must not run it (it starts a process). |
 | Several icon sizes for a window | window icons | `Window.scala`, `WindowExt` | **yes**: `Fl_Window_set_icons`; bound in `fltk-sys` (`sys/window.scala`) | fltk-core has only `setIcon(img)`. |
 | Default icon for all windows | window icons | `Window.scala`, `WindowCompanion` | no (`Fl_Window::default_icon(s)`, `Fl_Window.H:383-384`) | |
@@ -428,7 +447,7 @@ macro families in `cfl_macros.h` and `cfl_window.h`.
 | `Mvu` in the library | T6, fp recipes | `modules/fltk-effect` | n/a | It lives in `examples/fp/src/main/scala/harness/Mvu.scala`; tutorial-fp says "copy it". Decide whether to promote it. |
 | fp file and colour choosers | fp dialogs | `fltk-effect`, `Gui` | n/a | Only through `gui.modal(...)`. A thin `gui.pickFile` / `gui.pickColor` would read better in tutorials. |
 | Unchecking one `CheckBrowser` item | to-do list | `Browser.scala`, `CheckBrowserMethods` | no (already in [gotchas](../manual/gotchas.md#missing-from-cfltk)) | Workaround: rebuild the list from the model. |
-| `Fl::option` (arrow-key focus, etc.) | keyboard navigation recipe | `App` | no (already in gotchas) | Reached in examples by mangled symbol only. |
+| ~~`Fl::option` (arrow-key focus, etc.)~~ **Status (2026-12-19):** added as `App.option` / `App.setOption` with `AppOption` (a17461e) | keyboard navigation recipe | `App` | **yes**: `Fl_option`, `Fl_set_option` (`cfl.h`); the earlier "no" was wrong | `fltktest/navigation` uses it. |
 | Accessibility (screen readers) | all | – | n/a: FLTK 1.4 has none | The fltk-book has an "Accessibility" chapter (fltk-rs uses an AccessKit crate). Out of scope; say so in the manual. |
 | System tray, notifications | – | – | n/a: not part of FLTK | Out of scope; say so. |
 

@@ -78,9 +78,16 @@
 <p><em>Rendered from <a href="recipe-catalog.html"><code>docs/research/recipe-catalog.md</code></a> in the repository.</em></p>
 <p>Date: 2026-12-18.</p>
 <p>This is a plan for the manual&#x27;s recipes and tutorials. It borrows the usual exercises from other GUI
-toolkits&#x27; teaching material, and maps each one to this library&#x27;s API. Nothing here is written as
-manual text yet. Each recipe will become a small compiled program with its screenshot (see the
-round 2 plan in <a href="readme.html">README.md</a>).</p>
+toolkits&#x27; teaching material, and maps each one to this library&#x27;s API. Nothing here was written as
+manual text yet when this was written. Each recipe will become a small compiled program with its
+screenshot (see the round 2 plan in <a href="readme.html">README.md</a>).</p>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> started. The maximized window, settings form and calculator recipes (plus
+a click counter) are complete programs in <code>examples/learn/src/main/scala/recipes</code>, copied by
+<a href="recipes.html">recipes.md</a> (&quot;Complete small programs&quot;). T1 is written: tic-tac-toe in 7
+steps (see T1). <code>Shortcut.Command</code> and <code>App.option</code> exist now (section 3). Line numbers into
+<code>modules/</code> are as of commit 743982f.</p>
+</blockquote>
 <p>Key to the tables:</p>
 <ul>
 <li><strong>API</strong>: the fltk-core (or fltk-effect) names the recipe uses. All were grepped in <code>modules/</code>.</li>
@@ -97,7 +104,7 @@ getter instead (for example <code>maximizeActive</code>).</li>
 <thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
 <tbody>
 <tr><td>a window with a button that does something</td><td>Create the window, the button, <code>end()</code>, <code>show()</code>, then run the loop.</td><td><code>Window(...)</code>, <code>Button(...)</code>, <code>setCallback</code>, <code>end</code>, <code>show</code>, <code>App.run</code></td><td>yes</td><td>yes</td><td><a href="https://tkdocs.com/tutorial/firstexample.html">TkDocs first example</a>, fltk-rs <code>hello_button</code></td></tr>
-<tr><td>a maximized window</td><td>Make it resizable, show it, then maximize. FLTK ignores <code>maximize()</code> before <code>show()</code> or on a window that can&#x27;t be resized (<a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Window.cxx#L1017"><code>Fl_Window.cxx:1017</code></a>). <code>unMaximize()</code> undoes it. Unchecked on macOS: whether it must wait for the window to be mapped (<code>waitForExpose()</code>).</td><td><code>resizable</code>, <code>show</code>, <code>maximize</code>, <code>maximizeActive</code>, <code>unMaximize</code>, <code>waitForExpose</code></td><td>no</td><td>desktop</td><td>user; <a href="https://rosettacode.org/wiki/Window_management">Rosetta &quot;Window management&quot;</a></td></tr>
+<tr><td>a maximized window (<strong>done</strong>: <code>recipes.MaximizedWindow</code>)</td><td>Make it resizable, show it, then maximize. FLTK ignores <code>maximize()</code> before <code>show()</code> or on a window that can&#x27;t be resized (<a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_Window.cxx#L1017"><code>Fl_Window.cxx:1017</code></a>). <code>unMaximize()</code> undoes it. Unchecked on macOS: whether it must wait for the window to be mapped (<code>waitForExpose()</code>).</td><td><code>resizable</code>, <code>show</code>, <code>maximize</code>, <code>maximizeActive</code>, <code>unMaximize</code>, <code>waitForExpose</code></td><td>yes</td><td>desktop</td><td>user; <a href="https://rosettacode.org/wiki/Window_management">Rosetta &quot;Window management&quot;</a></td></tr>
 <tr><td>a full-screen window</td><td><code>fullscreen(true)</code>; Esc does not leave it unless you handle it.</td><td><code>fullscreen</code>, <code>fullscreenActive</code></td><td>no</td><td>desktop</td><td><a href="https://github.com/ocornut/imgui/blob/master/imgui_demo.cpp">ImGui &quot;Fullscreen window&quot;</a></td></tr>
 <tr><td>a window centred on the screen</td><td><code>centerScreen()</code> before <code>show()</code>.</td><td><code>centerScreen</code></td><td>no</td><td>desktop</td><td>common</td></tr>
 <tr><td>a minimum / maximum size, or a fixed size</td><td><code>sizeRange(minW, minH, maxW, maxH)</code>; equal min and max means fixed.</td><td><code>sizeRange</code></td><td>no</td><td>no</td><td><a href="https://github.com/ocornut/imgui/blob/master/imgui_demo.cpp">ImGui &quot;Constrained-resizing window&quot;</a></td></tr>
@@ -111,7 +118,7 @@ getter instead (for example <code>maximizeActive</code>).</li>
 <tr><td>to minimize a window from code</td><td><code>iconize()</code>.</td><td><code>iconize</code></td><td>example</td><td>desktop</td><td>ours <code>fltktest/iconize</code></td></tr>
 <tr><td>to know the screens and their usable area</td><td><code>Screen.count</code>, <code>Screen.workArea(n)</code>; put a window on screen <code>n</code>.</td><td><code>Screen.count</code>, <code>Screen.workArea</code>, <code>screenNum_=</code></td><td>example</td><td>no</td><td>ours <code>rs/screens_info</code>, <a href="https://rosettacode.org/wiki/GUI/Maximum_window_dimensions">Rosetta &quot;GUI/Maximum window dimensions&quot;</a></td></tr>
 <tr><td>a busy (wait) cursor</td><td>Set it on the window, restore <code>Cursor.Default</code> after.</td><td><code>setCursor</code>, <code>Cursor.Wait</code>, <code>Cursor.Default</code></td><td>example</td><td>no</td><td>ours <code>fltktest/cursor</code></td></tr>
-<tr><td>to ask before closing</td><td>Set the window callback; check <code>App.event == Event.Close</code>.</td><td><code>setCallback</code>, <code>App.event</code>, <code>Event.Close</code>, <code>Dialog.choice</code>, <code>App.quit</code></td><td>yes</td><td>no</td><td>ours <code>rs/editor</code></td></tr>
+<tr><td>to ask before closing</td><td>Set the window callback; check <code>App.event == Event.Close</code>. Ask with <code>Dialog.<wbr>choice2(<wbr>.<wbr>.<wbr>.<wbr>).<wbr>contains(<wbr>0)</code>: with <code>Dialog.choice</code>, Esc counts as button 0 (&quot;Yes&quot;).</td><td><code>setCallback</code>, <code>App.event</code>, <code>Event.Close</code>, <code>Dialog.choice2</code>, <code>App.quit</code></td><td>yes</td><td>no</td><td>ours <code>rs/editor</code></td></tr>
 <tr><td>a tool window that floats above its owner</td><td>Not available: FLTK&#x27;s <code>set_non_modal()</code> has no cfltk function.</td><td>gap (section 3)</td><td>no</td><td>–</td><td><a href="https://tkdocs.com/tutorial/windows.html">TkDocs windows chapter</a></td></tr>
 </tbody></table></div>
 <h3 id="12-buttons"><a class="anchor" href="#12-buttons">1.2 Buttons</a></h3>
@@ -149,7 +156,7 @@ getter instead (for example <code>maximizeActive</code>).</li>
 <tr><td>a number with up/down arrows</td><td><code>Spinner</code> with <code>setRange</code>, <code>step_=</code>.</td><td><code>Spinner</code>, <code>setRange</code>, <code>step_=</code>, <code>value</code></td><td>no</td><td>yes</td><td>TkDocs &quot;spinbox&quot;</td></tr>
 <tr><td>a slider that shows its value</td><td><code>HorValueSlider</code> with <code>setBounds</code>/<code>minimum_=</code>/<code>maximum_=</code>.</td><td><code>HorValueSlider</code>, <code>minimum_=</code>, <code>maximum_=</code>, <code>step</code></td><td>example</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Slider+Input&quot;</a>, <a href="https://github.com/iced-rs/iced/tree/master/examples/slider">iced <code>slider</code></a></td></tr>
 <tr><td>a login form</td><td>Grid or Flex with labels, <code>Input</code>, <code>SecretInput</code>, two buttons.</td><td><code>Grid</code>, <code>setWidget</code>, <code>Input</code>, <code>SecretInput</code>, <code>ReturnButton</code></td><td>yes (grid excerpt)</td><td>yes</td><td>ours <code>fltktest/grid_login</code>, <code>fltktest/flex_login</code></td></tr>
-<tr><td>a form with Save / Reset / Defaults / Back</td><td>One <code>Model</code> case class; <code>load(model)</code> fills the widgets, <code>read()</code> builds a model. Save validates then stores; Reset reloads the last saved model; Defaults loads <code>Model.default</code>; Back asks if dirty.</td><td><code>Input</code>, <code>CheckButton</code>, <code>Choice</code>, <code>changed</code>, <code>clearChanged</code>, <code>Dialog.choice</code>, <code>Wizard.prev</code></td><td>no</td><td>yes</td><td>user; Qt 5 &quot;Config Dialog&quot; example, <a href="https://gtk-rs.org/gtk4-rs/stable/latest/book/settings.html">gtk-rs book &quot;Settings&quot;</a></td></tr>
+<tr><td>a form with Save / Reset / Defaults / Back (<strong>done</strong>: <code>recipes.SettingsForm</code>)</td><td>One <code>Model</code> case class; <code>load(model)</code> fills the widgets, <code>read()</code> builds a model. Save validates then stores; Reset reloads the last saved model; Defaults loads <code>Model.default</code>; Back asks if dirty.</td><td><code>Input</code>, <code>CheckButton</code>, <code>Choice</code>, <code>changed</code>, <code>clearChanged</code>, <code>Dialog.choice</code>, <code>Wizard.prev</code></td><td>yes</td><td>yes</td><td>user; Qt 5 &quot;Config Dialog&quot; example, <a href="https://gtk-rs.org/gtk4-rs/stable/latest/book/settings.html">gtk-rs book &quot;Settings&quot;</a></td></tr>
 <tr><td>to know if the user changed anything</td><td>Each widget&#x27;s <code>changed</code> flag; clear it after saving.</td><td><code>changed</code>, <code>clearChanged</code></td><td>no</td><td>no</td><td>common</td></tr>
 <tr><td>to keep settings between runs</td><td><code>Preferences</code> (writes on close).</td><td><code>Preferences.fromPath</code>, <code>newGroup</code>, <code>setString</code>, <code>getInt</code></td><td>yes</td><td>no</td><td><a href="https://gtk-rs.org/gtk4-rs/stable/latest/book/saving_window_state.html">gtk-rs book &quot;Saving Window State&quot;</a></td></tr>
 <tr><td>a date field</td><td>No date widget in FLTK: validate an <code>Input</code> with <code>java.time</code>, or build a calendar (composite).</td><td><code>Input</code>, <code>WidgetWrapper</code></td><td>example (flight booker)</td><td>yes</td><td><a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs flight booker</a>, <a href="https://github.com/fltk-rs/demos">fltk-rs/demos <code>calendar</code></a></td></tr>
@@ -175,7 +182,7 @@ getter instead (for example <code>maximizeActive</code>).</li>
 <thead><tr><th>I want...</th><th>Short answer</th><th>API</th><th>In recipes.md</th><th>Shot</th><th>Idea from</th></tr></thead>
 <tbody>
 <tr><td>a menu bar with shortcuts</td><td><code>add(&quot;&amp;File/&amp;Open&quot;, shortcut)(cb)</code>.</td><td><code>MenuBar</code>, <code>SysMenuBar</code>, <code>add</code>, <code>Shortcut.Ctrl</code>, <code>Key.fromChar</code></td><td>yes</td><td>yes</td><td>ours <code>rs/editor</code></td></tr>
-<tr><td>Cmd-key shortcuts on macOS</td><td>Use <code>Shortcut.Meta</code> (the Cmd key). A platform-neutral <code>Shortcut.Command</code> is missing.</td><td><code>Shortcut.Meta</code>; gap (section 3)</td><td>no</td><td>no</td><td>TkDocs &quot;platform menus&quot;</td></tr>
+<tr><td>Cmd-key shortcuts on macOS</td><td>Use <code>Shortcut.Command</code> (Cmd on macOS, Ctrl elsewhere; commit 040bdc2).</td><td><code>Shortcut.Command</code></td><td>no</td><td>no</td><td>TkDocs &quot;platform menus&quot;</td></tr>
 <tr><td>a right-click menu</td><td><code>MenuButton</code> with <code>MenuButtonType.Popup3</code>.</td><td><code>MenuButton</code>, <code>withType</code>, <code>addChoice</code>, <code>choice</code></td><td>yes</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Right-Click Context Menu&quot;</a></td></tr>
 <tr><td>a check or radio menu item</td><td><code>MenuFlag.Toggle</code> / <code>MenuFlag.Radio</code>; read the item&#x27;s <code>value</code>.</td><td><code>add</code>, <code>MenuFlag.Toggle</code>, <code>MenuFlag.Radio</code>, <code>at</code>, <code>MenuItem.value</code></td><td>no</td><td>yes</td><td><a href="https://www.seriss.com/people/erco/fltk/">Erco &quot;Toggling menu items&quot;</a></td></tr>
 <tr><td>to grey out a menu item</td><td><code>at(idx).get.deactivate()</code>.</td><td><code>at</code>, <code>MenuItem.activate</code>, <code>MenuItem.deactivate</code></td><td>no</td><td>yes</td><td>common</td></tr>
@@ -296,9 +303,10 @@ getter instead (for example <code>maximizeActive</code>).</li>
 </tbody></table></div>
 <h3 id="114-counts"><a class="anchor" href="#114-counts">1.14 Counts</a></h3>
 <ul>
-<li>137 recipe rows. 29 are already answered in recipes.md (<em>yes</em>). 4 more are covered only by a
-tutorial, 27 only by a ported example, and 10 are partly covered. 67 are new.</li>
-<li>5 rows need a gap closed, or a workaround written, first (section 3).</li>
+<li>137 recipe rows. 31 are already answered in recipes.md (<em>yes</em>). 4 more are covered only by a
+tutorial, 27 only by a ported example, and 10 are partly covered. 65 are new. (On 2026-12-18:
+29 <em>yes</em> and 67 new; the maximized window and settings form recipes were written since.)</li>
+<li>4 rows need a gap closed, or a workaround written, first (section 3); 5 before <code>Shortcut.Command</code>.</li>
 <li>5 rows need care with screenshots (<em>desktop</em>); test them with getters.</li>
 </ul>
 <h2 id="2-tutorials"><a class="anchor" href="#2-tutorials">2. Tutorials</a></h2>
@@ -319,17 +327,31 @@ Keys 1 to 9 play the squares. Optional last step: the computer plays O.</p>
 <tr><td>4</td><td>Board state in Scala: <code>Vector[Option[Player]]</code>, buttons drawn from it</td><td>the model is the truth, widgets show it</td><td><code>label_=</code>, a <code>render()</code> function</td></tr>
 <tr><td>5</td><td>Taking turns; full squares ignore clicks</td><td>state transitions</td><td><code>deactivate</code></td></tr>
 <tr><td>6</td><td>Declaring a winner; status <code>Frame</code></td><td>pure function <code>winner(board)</code>; derived state</td><td><code>Frame</code>, <code>label_=</code>, <code>color_=</code></td></tr>
-<tr><td>7</td><td>New game button; ask if a game is running</td><td>dialogs</td><td><code>Dialog.choice</code></td></tr>
+<tr><td>7</td><td>New game button; ask if a game is running</td><td>dialogs</td><td><code>Dialog.choice</code> with the safe answer as button 0 (Esc counts as button 0), or <code>Dialog.choice2</code></td></tr>
 <tr><td>8</td><td>History list and time travel</td><td>immutable history; <code>HoldBrowser</code></td><td><code>HoldBrowser</code>, <code>add</code>, <code>clear</code>, <code>value</code>, <code>setCallback</code></td></tr>
 <tr><td>9</td><td>Keyboard: keys 1 to 9</td><td>shortcuts</td><td><code>shortcut_=</code>, <code>Key.fromChar</code></td></tr>
 <tr><td>10</td><td>Highlight the winning line; a scheme</td><td>look and feel</td><td><code>color_=</code>, <code>App.setScheme</code></td></tr>
 <tr><td>11 (optional)</td><td>Computer plays O after a short delay</td><td>timers; never block the loop</td><td><code>App.addTimeout</code></td></tr>
 </tbody></table></div>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> written as <a href="tutorial-tictactoe.html">tutorial-tictactoe.md</a>, in 7
+steps instead of 11 (planned steps 2-3, 4-5, 7 and 9, and 10-11 are merged), each a program in
+<code>examples/learn/src/main/scala/tictactoe/step1</code> to <code>step7</code>. The window grows from 300×300 to
+300×340 (status line, step 4) and 460×340 (move list, steps 6 and 7), not 300×380. The plan above changed in one
+point: choosing an earlier board in the list only shows it; the game changes only when you play a
+square there, which drops the later moves (commit 3b268f8; before it, step 7&#x27;s computer replayed
+as soon as you looked back).</p>
+</blockquote>
 <p><strong>Borrows from</strong>: <a href="https://react.dev/learn/tutorial-tic-tac-toe">React &quot;Tutorial: Tic-Tac-Toe&quot;</a>
 (order of steps: board, props, state, lifting state up, taking turns, winner, history, time travel,
 and its closing ideas: highlight the winning squares, show move coordinates). Ideas only; we write our
 own code (section 4).</p>
 <h3 id="t2-beginner-a-calculator"><a class="anchor" href="#t2-beginner-a-calculator">T2. Beginner: a calculator</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> the finished calculator is a recipe, one complete program
+(<code>examples/learn/src/main/scala/recipes/Calculator.scala</code>, &quot;A calculator&quot; in
+<a href="recipes.html">recipes.md</a>); the step-by-step tutorial is not written.</p>
+</blockquote>
 <p><strong>End result.</strong> A 240×320 window. An <code>Output</code> display at the top. A 4×5 grid of buttons: digits,
 <code>.</code>, <code>+ − × ÷</code>, <code>=</code>, <code>C</code>, <code>±</code>. The keyboard works (digits, operators, Enter, Esc, Backspace).
 Division by zero shows &quot;Error&quot;. A dark variant in the last step.</p>
@@ -356,7 +378,7 @@ self-test. Together they cover the usual GUI problems in order of difficulty.</p
 <tr><td>2</td><td>Temperature converter</td><td>two-way binding, validation, no feedback loops</td><td><code>FloatInput</code>, <code>when_=</code>, <code>CallbackTrigger.Changed</code>, <code>value_=</code></td><td>ported (<code>sevenguis/temperature</code>, fp too; also <code>rs/temp_converter*</code>)</td></tr>
 <tr><td>3</td><td>Flight booker</td><td>constraints between widgets; enabling and colouring</td><td><code>Choice</code>, <code>Input</code>, <code>active_=</code>, <code>color_=</code>, <code>Dialog.message</code></td><td>ported (<code>sevenguis/flight_booker</code>, fp too)</td></tr>
 <tr><td>4</td><td>Timer</td><td>a timer and the user at once</td><td><code>Progress</code>, <code>HorValueSlider</code>, <code>App.repeat</code></td><td>ported (<code>sevenguis/timer</code>, fp too)</td></tr>
-<tr><td>5</td><td>CRUD</td><td>domain model apart from the view; filtering; layout that fills</td><td><code>HoldBrowser</code>, <code>Input</code>, <code>Flex</code>, <code>Grid</code></td><td>core ported (<code>go/crud</code>); <strong>no fp version</strong></td></tr>
+<tr><td>5</td><td>CRUD</td><td>domain model apart from the view; filtering; layout that fills</td><td><code>HoldBrowser</code>, <code>Input</code>, <code>Flex</code>, <code>Grid</code></td><td>ported (<code>go/crud</code>, fp too: <code>examples/<wbr>fp/<wbr>src/<wbr>main/<wbr>scala/<wbr>go/<wbr>Crud.<wbr>scala</code>)</td></tr>
 <tr><td>6</td><td>Circle drawer</td><td>custom drawing, hit tests, undo/redo, a modal dialog with a live slider</td><td><code>CustomWidget</code>, <code>draw</code>, <code>handle</code>, <code>App.eventButton</code>, <code>Draw.drawCircle</code>, <code>makeModal</code>, <code>HorValueSlider</code></td><td><strong>not ported</strong> (go-fltk has <code>circle</code>, MIT)</td></tr>
 <tr><td>7</td><td>Cells</td><td>a spreadsheet: <code>Table</code> + editing <code>Input</code>, formula parsing, change propagation</td><td><code>Table</code>, <code>drawCell</code>, <code>findCell</code>, <code>Input</code>, <code>App.eventClicks</code></td><td><strong>not ported</strong> (go-fltk has <code>cells</code>, SUM only, MIT; FLTK <code>table-spreadsheet</code> ported)</td></tr>
 </tbody></table></div>
@@ -377,8 +399,8 @@ The data is stored with <code>Preferences</code> in a temp directory. A menu bar
 <tr><td>3</td><td>Validation: red fields, Save disabled</td><td>live validation</td><td><code>when_=</code>, <code>color_=</code>, <code>deactivate</code></td></tr>
 <tr><td>4</td><td>Save / Reset / Defaults; dirty flag in the title</td><td>change tracking</td><td><code>changed</code>, <code>clearChanged</code>, window <code>label_=</code></td></tr>
 <tr><td>5</td><td>The list and the search field, in a <code>Tile</code></td><td>filtering, selection</td><td><code>HoldBrowser</code>, <code>Tile</code>, <code>value</code>, <code>select</code></td></tr>
-<tr><td>6</td><td>Ask before leaving a changed contact, and before quitting</td><td>dialogs, window callback</td><td><code>Dialog.choice</code>, <code>Event.Close</code>, <code>App.quit</code></td></tr>
-<tr><td>7</td><td>Menu bar and shortcuts</td><td>menus</td><td><code>SysMenuBar</code>, <code>add</code>, <code>Shortcut.Meta</code></td></tr>
+<tr><td>6</td><td>Ask before leaving a changed contact, and before quitting</td><td>dialogs, window callback</td><td><code>Dialog.choice2</code> (Esc gives <code>None</code>, not &quot;Yes&quot;), <code>Event.Close</code>, <code>App.quit</code></td></tr>
+<tr><td>7</td><td>Menu bar and shortcuts</td><td>menus</td><td><code>SysMenuBar</code>, <code>add</code>, <code>Shortcut.Command</code></td></tr>
 <tr><td>8</td><td>Persist with <code>Preferences</code></td><td>settings files</td><td><code>Preferences.fromPath</code>, <code>newGroup</code>, <code>setString</code></td></tr>
 <tr><td>9</td><td>Sort by clicking the list&#x27;s column header (switch to <code>TableRow</code>)</td><td>tables</td><td><code>TableRow</code>, <code>drawCell</code>, <code>callbackContext</code></td></tr>
 </tbody></table></div>
@@ -398,7 +420,7 @@ position, Undo/Redo (menu and Cmd-Z / Shift-Cmd-Z), and &quot;Export as SVG&quot
 <tr><td>3</td><td>Shapes as data (<code>List[Shape]</code>), redrawn from the list</td><td>retained model, <code>redraw</code></td><td><code>redraw</code>, <code>Draw.rect</code>, <code>Draw.drawCircle</code></td></tr>
 <tr><td>4</td><td>Toolbar of tools</td><td>radio buttons, <code>Pack</code></td><td><code>Pack</code>, <code>RadioButton</code>, <code>image_=</code></td></tr>
 <tr><td>5</td><td>Colour and width</td><td>colour dialog, spinner</td><td><code>Dialog.colorChooser</code>, <code>Spinner</code>, <code>Draw.setLineStyle</code></td></tr>
-<tr><td>6</td><td>Undo / redo</td><td>two stacks of immutable states</td><td><code>MenuBar.add</code>, <code>Shortcut.Meta</code></td></tr>
+<tr><td>6</td><td>Undo / redo</td><td>two stacks of immutable states</td><td><code>MenuBar.add</code>, <code>Shortcut.Command</code></td></tr>
 <tr><td>7</td><td>Status bar and cursor</td><td><code>Flex</code> fixed rows; cursors</td><td><code>Flex</code>, <code>fixed</code>, <code>setCursor</code>, <code>Cursor.Cross</code></td></tr>
 <tr><td>8</td><td>Faster drawing</td><td>offscreen buffer</td><td><code>Offscreen</code>, <code>Offscreen.copy</code></td></tr>
 <tr><td>9</td><td>Export</td><td>surfaces</td><td><code>SvgFileSurface</code>, <code>ImageSurface</code></td></tr>
@@ -450,7 +472,7 @@ macro families in <code>cfl_macros.h</code> and <code>cfl_window.h</code>.</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Gap</th><th>Needed by</th><th>Where it would go in fltk-core</th><th>cfltk has it?</th><th>Notes</th></tr></thead>
 <tbody>
-<tr><td><code>Shortcut.Command</code> (Cmd on macOS, Ctrl elsewhere)</td><td>menus, shortcuts in every tutorial</td><td><code>EnumExtras.scala</code>, <code>ShortcutExtras</code></td><td>no: <code>FL_COMMAND</code> is a C++ macro (<code>FL/<wbr>platform_<wbr>types.<wbr>h:75,<wbr>136</code>)</td><td>Pure Scala. On our only platform (macOS) it equals <code>Shortcut.Meta</code>. Our editor example uses <code>Ctrl</code>, which is not the Mac convention.</td></tr>
+<tr><td>~~<code>Shortcut.Command</code> (Cmd on macOS, Ctrl elsewhere)~~ <strong>Status (2026-12-19):</strong> added (<code>EnumExtras.scala</code>, commit 040bdc2)</td><td>menus, shortcuts in every tutorial</td><td><code>EnumExtras.scala</code>, <code>ShortcutExtras</code></td><td>no: <code>FL_COMMAND</code> is a C++ macro (<code>FL/<wbr>platform_<wbr>types.<wbr>h:75,<wbr>136</code>)</td><td>Pure Scala. On our only platform (macOS) it equals <code>Shortcut.Meta</code>.</td></tr>
 <tr><td>Open a URL in the browser</td><td>About box, help links</td><td><code>App</code> or <code>Utils.scala</code></td><td><strong>yes</strong>: <code>Fl_open_uri</code> (<code>cfl_utils.h:12</code>); bound in <code>fltk-sys</code> (<code>sys/utils.scala</code>)</td><td>Not in fltk-core. Examples must not run it (it starts a process).</td></tr>
 <tr><td>Several icon sizes for a window</td><td>window icons</td><td><code>Window.scala</code>, <code>WindowExt</code></td><td><strong>yes</strong>: <code>Fl_Window_set_icons</code>; bound in <code>fltk-sys</code> (<code>sys/window.scala</code>)</td><td>fltk-core has only <code>setIcon(img)</code>.</td></tr>
 <tr><td>Default icon for all windows</td><td>window icons</td><td><code>Window.scala</code>, <code>WindowCompanion</code></td><td>no (<code>Fl_<wbr>Window::<wbr>default_<wbr>icon(<wbr>s)</code>, <code>Fl_Window.H:383-384</code>)</td><td></td></tr>
@@ -464,7 +486,7 @@ macro families in <code>cfl_macros.h</code> and <code>cfl_window.h</code>.</p>
 <tr><td><code>Mvu</code> in the library</td><td>T6, fp recipes</td><td><code>modules/fltk-effect</code></td><td>n/a</td><td>It lives in <code>examples/<wbr>fp/<wbr>src/<wbr>main/<wbr>scala/<wbr>harness/<wbr>Mvu.<wbr>scala</code>; tutorial-fp says &quot;copy it&quot;. Decide whether to promote it.</td></tr>
 <tr><td>fp file and colour choosers</td><td>fp dialogs</td><td><code>fltk-effect</code>, <code>Gui</code></td><td>n/a</td><td>Only through <code>gui.modal(...)</code>. A thin <code>gui.pickFile</code> / <code>gui.pickColor</code> would read better in tutorials.</td></tr>
 <tr><td>Unchecking one <code>CheckBrowser</code> item</td><td>to-do list</td><td><code>Browser.scala</code>, <code>CheckBrowserMethods</code></td><td>no (already in <a href="gotchas.html#missing-from-cfltk">gotchas</a>)</td><td>Workaround: rebuild the list from the model.</td></tr>
-<tr><td><code>Fl::option</code> (arrow-key focus, etc.)</td><td>keyboard navigation recipe</td><td><code>App</code></td><td>no (already in gotchas)</td><td>Reached in examples by mangled symbol only.</td></tr>
+<tr><td>~~<code>Fl::option</code> (arrow-key focus, etc.)~~ <strong>Status (2026-12-19):</strong> added as <code>App.option</code> / <code>App.setOption</code> with <code>AppOption</code> (a17461e)</td><td>keyboard navigation recipe</td><td><code>App</code></td><td><strong>yes</strong>: <code>Fl_option</code>, <code>Fl_set_option</code> (<code>cfl.h</code>); the earlier &quot;no&quot; was wrong</td><td><code>fltktest/navigation</code> uses it.</td></tr>
 <tr><td>Accessibility (screen readers)</td><td>all</td><td>–</td><td>n/a: FLTK 1.4 has none</td><td>The fltk-book has an &quot;Accessibility&quot; chapter (fltk-rs uses an AccessKit crate). Out of scope; say so in the manual.</td></tr>
 <tr><td>System tray, notifications</td><td>–</td><td>–</td><td>n/a: not part of FLTK</td><td>Out of scope; say so.</td></tr>
 </tbody></table></div>

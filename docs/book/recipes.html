@@ -435,7 +435,10 @@ FLTK&#x27;s default &quot;hide&quot;, so you decide:</p>
 <p>with</p>
 <pre><code class="language-scala"><span class="k">private</span> <span class="k">def</span> quitCb(): Unit =
   <span class="k">if</span> State.saved <span class="k">then</span> App.quit()
-  <span class="k">else</span> <span class="k">if</span> Dialog.choice(<span class="s">&quot;Are you sure you want to exit without saving?&quot;</span>, <span class="s">&quot;&amp;Yes&quot;</span>, <span class="s">&quot;&amp;No&quot;</span>) == 0 <span class="k">then</span> App.quit()</code></pre>
+  <span class="k">else</span> <span class="k">if</span> Dialog.choice2(<span class="s">&quot;Are you sure you want to exit without saving?&quot;</span>, <span class="s">&quot;&amp;Yes&quot;</span>, <span class="s">&quot;&amp;No&quot;</span>).contains(0) <span class="k">then</span> App.quit()</code></pre>
+<p>Use <code>choice2</code>, not <code>choice</code>, when button 0 does something you can&#x27;t undo: Esc or closing the
+question counts as button 0 with <code>choice</code> (here &quot;Yes&quot;, quitting without saving), while <code>choice2</code>
+gives <code>None</code>.</p>
 <p>From <a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>.
 Test: <a href="examples.html#regress-window-callback-close"><code>regress/window_callback_close</code></a>.</p>
 <h3 id="handle-keys-in-a-window"><a class="anchor" href="#handle-keys-in-a-window">Handle keys in a window</a></h3>
@@ -493,8 +496,10 @@ menu button is invisible and opens on a right click over its area.</p>
 <h2 id="dialogs"><a class="anchor" href="#dialogs">Dialogs</a></h2>
 <h3 id="message-question-input"><a class="anchor" href="#message-question-input">Message, question, input</a></h3>
 <p><a href="api/core/Dialog.html"><code>Dialog</code></a> has the FLTK message boxes: <code>message</code>, <code>alert</code>, <code>choice</code> (returns the index of
-the button clicked), <code>input</code> and <code>password</code> (return <code>Option[String]</code>).</p>
-<pre><code class="language-scala"><span class="k">if</span> Dialog.choice(<span class="s">&quot;Are you sure you want to clear the buffer?&quot;</span>, <span class="s">&quot;&amp;Yes&quot;</span>, <span class="s">&quot;&amp;No&quot;</span>) == 0 <span class="k">then</span></code></pre>
+the button clicked; Esc or closing the dialog counts as button 0), <code>choice2</code> (<code>None</code> when the dialog
+is closed), <code>input</code> and <code>password</code> (return <code>Option[String]</code>).</p>
+<pre><code class="language-scala"><span class="k">if</span> Dialog.choice2(<span class="s">&quot;Are you sure you want to clear the buffer?&quot;</span>, <span class="s">&quot;&amp;Yes&quot;</span>, <span class="s">&quot;&amp;No&quot;</span>).contains(0) <span class="k">then</span></code></pre>
+<p><code>choice2</code> here because button 0 is the destructive answer: with <code>choice</code>, Esc would clear the buffer.</p>
 <p>From <a href="../../examples/upstream/src/main/scala/rs/Editor.scala">rs/Editor.scala</a>. See
 <a href="tutorial-dialogs.html">Dialogs</a>.</p>
 <h3 id="pick-a-file"><a class="anchor" href="#pick-a-file">Pick a file</a></h3>

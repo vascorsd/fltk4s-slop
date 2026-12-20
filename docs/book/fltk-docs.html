@@ -78,6 +78,10 @@
 <p><em>Rendered from <a href="fltk-docs.html"><code>docs/research/fltk-docs.md</code></a> in the repository.</em></p>
 <p>Date: 2026-12-18. Pages were downloaded as untrusted data, converted to text, and read. Nothing was
 built or run.</p>
+<blockquote>
+<p>Line numbers into <code>modules/</code> are as of commit 743982f. Most items have been acted on since; each is
+marked <strong>Status (2026-12-19)</strong>.</p>
+</blockquote>
 <h2 id="1-sources-and-how-to-read-this-file"><a class="anchor" href="#1-sources-and-how-to-read-this-file">1. Sources and how to read this file</a></h2>
 <ul>
 <li><strong>Manual:</strong> <code>https://www.fltk.org/doc-1.4/</code>. In this file, a link like <code>common.html#common_labels</code>
@@ -152,8 +156,17 @@ not listed above.</li>
 <tr><td>f</td><td>Our core defers <code>delete()</code> inside callbacks (FINDINGS 8.7).</td><td>The manual contradicts itself: &quot;You cannot delete a widget inside a callback&quot; (<code>common.<wbr>html#common_<wbr>callbacks</code>) versus &quot;It is legal to delete the widget in the callback&quot; with a <code>Fl_Widget_Tracker</code> (<code>classFl_<wbr>_<wbr>Widget.<wbr>html#a6eb54e06a2655a2d459d2383b3df1115</code>).</td><td>Both are consistent with deferring. <code>do_callback</code> checks a tracker after the callback, so immediate deletion of the <em>calling</em> widget is survivable in plain C++; other widgets on the call stack are not protected.</td><td>Keep deferring; cite both.</td></tr>
 <tr><td>g</td><td>FINDINGS 3.7 calls zero alpha on macOS &quot;FLTK behaviour&quot;.</td><td><code>fl_read_image</code>&#x27;s alpha argument is the value written to the alpha channel (<code>drawing.<wbr>html#drawing_<wbr>direct_<wbr>image_<wbr>reading</code>).</td><td>Not re-checked here.</td><td>Call 3.7 a deviation from documented behaviour (FLTK macOS bug).</td></tr>
 </tbody></table></div>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> suggestions a, b, c, d, e and g are applied in FINDINGS (1.2, 1.3, 3.1, 10,
+13 and 3.7) and in the manual&#x27;s threading and ownership chapters. f needed no change.</p>
+</blockquote>
 <h2 id="4-new-items-not-yet-in-findings"><a class="anchor" href="#4-new-items-not-yet-in-findings">4. New items not yet in FINDINGS</a></h2>
-<p>Rating is for a garbage-collected binding. &quot;Here&quot; says what our code does today.</p>
+<p>Rating is for a garbage-collected binding. &quot;Here&quot; says what the code did on 2026-12-18.</p>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> every item below is now in FINDINGS: N1 → 8.11, N2 → 3.15, N3 → 1.1 and
+section 11, N4 → 5.5, N5 → 1.12, N6 → 8.8, N7 → 6.5, N8 → 5.6, N9 → 8.9, N11 → 4.6, N13 → 8.10,
+N14 → 10, and N10, N12, N15, N16, N17 → 13. N2 to N6 and N13 are fixed in the core, with tests.</p>
+</blockquote>
 <h3 id="n1-cfltk-fl_watch_widget_pointer--fl_release_widget_pointer-register-a-stack-slot-cfltk-bug-high-verified-145"><a class="anchor" href="#n1-cfltk-fl_watch_widget_pointer--fl_release_widget_pointer-register-a-stack-slot-cfltk-bug-high-verified-145">N1. cfltk <code>Fl_watch_widget_pointer</code> / <code>Fl_release_widget_pointer</code> register a stack slot (cfltk bug, HIGH, verified 1.4.5)</a></h3>
 <ul>
 <li><strong>Where:</strong> <code>[CF]/src/cfl.cpp:895-905</code> passes its by-value parameter <code>w</code> to
@@ -181,6 +194,10 @@ copy and never free the previous one: a leak per call.</li>
 <li><strong>Fix:</strong> in <code>Tree.setUserIcon</code> / <code>setOpenIcon</code> / window <code>shape</code>, convert a <code>SharedImage</code> to an
 RGB image first, or reject it. Not yet tested here.</li>
 </ul>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> fixed: those setters pass a <code>SharedImage</code> as an RGB copy
+(<code>regress/research_fixes</code>: SIGSEGV without the fix). See FINDINGS 3.15.</p>
+</blockquote>
 <h3 id="n3-text-file-loads-can-open-a-modal-alert-from-a-non-blocking-call-fltk-behaviour-highmed-verified-145"><a class="anchor" href="#n3-text-file-loads-can-open-a-modal-alert-from-a-non-blocking-call-fltk-behaviour-highmed-verified-145">N3. Text file loads can open a modal alert from a non-<code>@blocking</code> call (FLTK behaviour, HIGH/MED, verified 1.4.5)</a></h3>
 <ul>
 <li><strong>Where:</strong> <code>loadfile</code>, <code>insertfile</code> and <code>appendfile</code> call <code>transcoding_warning_action</code> when the
@@ -192,6 +209,10 @@ file was not UTF-8 (<code>[FL]/src/Fl_Text_Buffer.cxx:2037-2038</code>). The def
 Reasoned, not run: a GC started by a worker thread would wait until the user dismisses the alert.</li>
 <li><strong>Fix:</strong> add the three functions to the <code>@blocking</code> set, or check that the file is UTF-8 first.</li>
 </ul>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> fixed: the three loaders (and every <code>*_handle_event</code>) are <code>@blocking</code>
+(<code>regress/gc_during_nested_loop</code>). See FINDINGS 1.1 and section 11.</p>
+</blockquote>
 <h3 id="n4-dont-change-a-menu-from-its-own-callback-fltk-rule-med-high-doc-text-in-source"><a class="anchor" href="#n4-dont-change-a-menu-from-its-own-callback-fltk-rule-med-high-doc-text-in-source">N4. Don&#x27;t change a menu from its own callback (FLTK rule, MED-HIGH, doc text in source)</a></h3>
 <ul>
 <li><strong>Where:</strong> the doc comments of <code>Fl_Menu_::add</code>, <code>insert</code>, <code>clear</code>, <code>clear_submenu</code>
@@ -204,6 +225,10 @@ reallocation inside the callback leaves <code>value()</code>/<code>mvalue()</cod
 guard this. <strong>Fix:</strong> defer the rebuild (<code>App.execute</code> or a 0-second timeout), document it, and
 consider deferring automatically like <code>delete()</code>.</li>
 </ul>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> fixed: the menu mutators throw <code>IllegalStateException</code> from the menu&#x27;s own
+callback (<code>regress/research_fixes</code>, <code>regress/review_fixes</code>). See FINDINGS 5.5.</p>
+</blockquote>
 <h3 id="n5-apprununtilquit-ignores-cmd-q-binding-gap-med-verified-145"><a class="anchor" href="#n5-apprununtilquit-ignores-cmd-q-binding-gap-med-verified-145">N5. <code>App.runUntilQuit</code> ignores Cmd-Q (binding gap, MED, verified 1.4.5)</a></h3>
 <ul>
 <li><strong>Where:</strong> on macOS, Quit sends <code>FL_CLOSE</code> to each window and, if all closed, sets
@@ -214,6 +239,10 @@ program using <code>runUntilQuit</code> keeps running with no windows. <code>App
 (<code>classFl.html#a7a3b1236b41800d24267288c564b187a</code>, <code>#a2e47798ab952686bc084e061a4a88da7</code>).</li>
 <li><strong>Fix:</strong> also stop when <code>Fl_should_program_quit()</code> is nonzero (<code>AppExtras.scala:208-209</code> has it).</li>
 </ul>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> fixed: <code>run</code>, <code>runUntilQuit</code> and <code>waitEvent</code> check the flag
+(<code>regress/program_should_quit</code>). See FINDINGS 1.12.</p>
+</blockquote>
 <h3 id="n6-show-resets-the-current-group-fltk-behaviour-med-verified-145"><a class="anchor" href="#n6-show-resets-the-current-group-fltk-behaviour-med-verified-145">N6. <code>show()</code> resets the current group (FLTK behaviour, MED, verified 1.4.5)</a></h3>
 <ul>
 <li><strong>Where:</strong> <code>[FL]/src/Fl_cocoa.mm:3088</code> (<code>Fl_Group::current(0)</code> while making the window); the
@@ -223,6 +252,10 @@ program using <code>runUntilQuit</code> keeps running with no windows. <code>App
 created afterwards parentless, and <code>end()</code> then sets the current group to the group&#x27;s parent.
 Worth a gotcha entry and a regression test.</li>
 </ul>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> fixed: <code>show()</code> puts the current group back (<code>regress/research_fixes</code>).
+See FINDINGS 8.8.</p>
+</blockquote>
 <h3 id="n7-modify-callbacks-fire-on-selection-changes-fltk-behaviour-med-verified-145"><a class="anchor" href="#n7-modify-callbacks-fire-on-selection-changes-fltk-behaviour-med-verified-145">N7. Modify callbacks fire on selection changes (FLTK behaviour, MED, verified 1.4.5)</a></h3>
 <ul>
 <li><strong>Where:</strong> selecting text calls modify callbacks with <code>inserted = deleted = 0</code> and <code>restyled &gt; 0</code>
@@ -277,6 +310,10 @@ Our <code>Widget.delete()</code> (<code>Widget.scala:266-277</code>) first remov
 parent&#x27;s deletion is pending, the parent handle is already marked deleted and <code>remove</code> throws
 <code>WidgetDeletedException</code>. Safe, but the message is confusing. Not run.</li>
 </ul>
+<blockquote>
+<p><strong>Status (2026-12-19):</strong> fixed: deleting a child whose parent&#x27;s deletion is pending only marks the
+handle dead (<code>regress/research_fixes</code>). See FINDINGS 8.10.</p>
+</blockquote>
 <h3 id="n14-fl_preferences_from_path-uses-the-deprecated-constructor-cfltk-med-verified-145"><a class="anchor" href="#n14-fl_preferences_from_path-uses-the-deprecated-constructor-cfltk-med-verified-145">N14. <code>Fl_Preferences_from_path</code> uses the deprecated constructor (cfltk, MED, verified 1.4.5)</a></h3>
 <ul>
 <li><code>[CF]/src/cfl_prefs.cpp:22-26</code> calls the 3-argument path constructor, which 1.4 deprecates as
