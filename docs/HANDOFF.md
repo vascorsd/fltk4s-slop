@@ -56,9 +56,9 @@ target/out/native0.5/scala-3.10.1/fp/fp --soak     # 5 minutes, the same through
 git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"   # must print nothing
 ```
 
-Latest results (2026-12-20, after moving the programs to `examples/ports`): core smoke 235/235
-(all screenshots retaken), fp smoke 151/151, fp-compare 134 identical, 0 different, 26 skipped
-(time-dependent). Before the move: stress passed, fp soak passed (60 s). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
+Latest results (2026-12-20, after the checks stopped injecting input): clean build with no
+warnings, core smoke 236/236, fp smoke 151/151, fp-compare 130 identical, 0 different, 30 skipped
+(`compare-skip.txt`), stress passed, core and fp soaks passed (60 s each). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
 included a clean build is in the message of commit `6edb57a`.
 
 ## How the tests work, and how to add one
@@ -118,10 +118,9 @@ Smaller and provable first.
    events (`events`, `subscribeEvents`, `subscribeEventsWith`) installs the widget's handle hook for
    good, so the widget can never be claimed afterwards (`subscribeClaimedEvents` refuses). Removing
    the hook when the last observer leaves would lift that; it needs `Hub` to report it.
-2. **Typed wrappers for core gaps** (FINDINGS §12): settable event data
-   (`fltkexamples/howto_remap_numpad_keyboard_keys`) and animated GIF loading
-   (`fltktest/help_dialog`); both examples reach them through FLTK's mangled C++ names, which is not
-   acceptable in the library. Done: `Fl::option`, overlay drawing, box borders (`BoxType.dx`…), the
+2. **Typed wrappers for core gaps** (FINDINGS §12), where cfltk has the function: only cfltk's C
+   API may be called, by the library, the examples and the tests alike (no shims, no C++ symbols).
+   Settable event data and animated GIF loading have no cfltk function, so they stay gaps. Done: `Fl::option`, overlay drawing, box borders (`BoxType.dx`…), the
    event dispatcher (`App.setEventDispatch`).
 3. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one
    checked conversion used by all ~128 call sites.
@@ -132,7 +131,7 @@ Smaller and provable first.
    standalone programs in `examples/learn` (one file, or one directory per tutorial step; only
    fltk-core; run with `examples/learn/run.sh`). Their checks are in upstream's `learn` package and
    find the widgets from outside (`harness.Find`), so the programs carry no test code. The manual
-   copies whole files (`<!-- snippet: path -->`). Done: 28 recipes (24 added on 2026-12-20, by category: buttons and input, layout, menus, dialogs, lists, drawing, timers and threads, keys, look and feel), T1 tic-tac-toe. The checks send real key and mouse events through `harness.Find` (`key`, `click`, `drag`), which sets FLTK's event data by its C++ symbol names: test code only. Next: T2
+   copies whole files (`<!-- snippet: path -->`). Done: 28 recipes (24 added on 2026-12-20, by category: buttons and input, layout, menus, dialogs, lists, drawing, timers and threads, keys, look and feel), T1 tic-tac-toe. The checks drive the widgets through their API (`harness.Find.press`, `enter`, `pickMenuItem`): cfltk can't set event data, so key and mouse handling isn't checked. Next: T2
    calculator, T3 7GUIs, then the larger ones; more recipes from the catalog.
 6. **Open items from the research notes**: 4.6 (drawing stacks unbalanced when a draw hook throws
    between a raw push and pop; the examples use `Draw.clipped`/`withMatrix`, which pop in `finally`), cfltk's tree

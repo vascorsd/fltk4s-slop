@@ -293,6 +293,20 @@ commit messages of the merges).</li>
 directory, the preferences example its temp file); both programs now hide them, and the
 screenshots were retaken. <code>Window.shape</code> turned out to return a copy that was never freed.</li>
 </ul></li>
+<li><p><strong>Only cfltk</strong> (2026-12-20)</p>
+<ul>
+<li>The rule was made explicit: Scala calls cfltk&#x27;s C API and nothing else, in the library, the
+examples and the tests. Two examples and the check harness had gone around cfltk, writing
+FLTK&#x27;s C++ statics by their mangled names (event data, <code>Fl_GIF_Image::animate</code>) and reading
+the <code>fl_sys_menu_bar</code> global.</li>
+<li>The checks now drive widgets through their API (<code>Find.press</code>, <code>Find.enter</code>,
+<code>Find.pickMenuItem</code>); what only a key or the mouse reaches is no longer checked, and each
+check says so where it stopped. The numpad example types the digit into the focused input
+itself, and help_dialog&#x27;s GIF no longer animates. Nine screenshots were retaken, and four fp
+examples left the screenshot comparison: their self-tests still reach the program&#x27;s state.</li>
+<li><code>App.setEventDispatch</code> (cfltk&#x27;s <code>Fl_event_dispatch</code>) was added first, as a typed wrapper for
+what cfltk does have.</li>
+</ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
 <div class="table-wrap"><table>

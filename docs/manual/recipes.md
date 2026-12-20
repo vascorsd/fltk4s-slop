@@ -1259,7 +1259,7 @@ object SketchPad:
     App.run()
 ```
 
-![A face drawn on the sketch pad](../screenshots/learn_recipes_sketch_pad.png)
+![The sketch pad and its Clear button](../screenshots/learn_recipes_sketch_pad.png)
 
 FLTK sends the drags and the release only to the widget that returned true for the push. A push
 starts a new stroke, each drag adds a point to it, and `redraw()` asks for the hook to run again,
@@ -1752,7 +1752,7 @@ object PlanetTable:
     App.run()
 ```
 
-![The planets, largest first, with Jupiter selected](../screenshots/learn_recipes_planet_table.png)
+![The planets in order from the Sun, with Mercury selected](../screenshots/learn_recipes_planet_table.png)
 
 A table holds no data. FLTK asks `drawCell` for each visible header and cell, and the hook draws it
 from a Scala collection, here `shown`. To sort, sort the collection and call `redraw()`. Only the

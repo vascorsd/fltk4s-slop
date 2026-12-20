@@ -1147,7 +1147,7 @@ doesn&#x27;t use it, and FLTK would move the focus with it instead of moving the
 
     window.show()
     App.run()</code></pre>
-<p><img src="../screenshots/learn_recipes_sketch_pad.png" alt="A face drawn on the sketch pad"></p>
+<p><img src="../screenshots/learn_recipes_sketch_pad.png" alt="The sketch pad and its Clear button"></p>
 <p>FLTK sends the drags and the release only to the widget that returned true for the push. A push
 starts a new stroke, each drag adds a point to it, and <code>redraw()</code> asks for the hook to run again,
 which draws every stroke. The points are stored relative to the pad, so they stay right if the pad
@@ -1549,7 +1549,7 @@ draws is left out).</p>
 
     window.show()
     App.run()</code></pre>
-<p><img src="../screenshots/learn_recipes_planet_table.png" alt="The planets, largest first, with Jupiter selected"></p>
+<p><img src="../screenshots/learn_recipes_planet_table.png" alt="The planets in order from the Sun, with Mercury selected"></p>
 <p>A table holds no data. FLTK asks <code>drawCell</code> for each visible header and cell, and the hook draws it
 from a Scala collection, here <code>shown</code>. To sort, sort the collection and call <code>redraw()</code>. Only the
 visible cells are drawn, so a table with a million rows stays fast.</p>

@@ -12,6 +12,9 @@ and quirk known, [docs/JOURNAL.md](docs/JOURNAL.md) how it got here.
 
 - **Correctness first.** Every behaviour claim needs a test or a source reference. Don't invent API
   names: grep. Fix bugs found along the way, add a regression test, record them in FINDINGS.
+- **Only cfltk's C API.** Scala → cfltk → FLTK, in the library, the examples and the tests: no C/C++
+  shims, no FLTK C++ symbols or globals bound by name, nothing else bound beside cfltk. cfltk isn't
+  ours: what it doesn't expose is a gap (FINDINGS §9, §12), not something to work around.
 - **Never write absolute machine paths** (`/Users/…`, `/home/…`, `/private/…`, `/var/folders`) into
   files. Check before committing: `git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"`
 - **Provenance.** Every ported file starts with the upstream file, its URL at the pinned commit, its

@@ -591,10 +591,10 @@ next used.</li>
 <code>Fl_Check_Browser</code> item, a menu item&#x27;s shortcut getter, <code>Fl_Menu_::replace</code>, <code>Fl::add_fd</code>,
 <code>Fl_Counter::lstep</code>, <code>Fl_Flex</code>&#x27;s <code>fixed(w)</code> getter and <code>need_layout</code>, <code>FL_WHEN_CLOSED</code>,
 <code>Fl_Preferences::flush()</code> and <code>Fl_Sys_Menu_Bar::update()</code>. <a href="findings.html#9-missing-from-cfltk-1524-no-c-function">Findings 9</a>.</p>
-<p><code>Fl::option</code> is <code>App.option(AppOption.X)</code> / <code>App.setOption</code>, and an <code>OverlayWindow</code> draws its overlay
-with <code>drawOverlay { ... }</code> and <code>redrawOverlay()</code>. Two ports still reach FLTK through mangled C++
-symbols, because cfltk has no function for them: setting event data and animated <code>Fl_GIF_Image</code>.
-That is fine for an example, not for the library.
+<p><code>Fl::option</code> is <code>App.option(AppOption.X)</code> / <code>App.setOption</code>, <code>Fl::event_dispatch</code> is
+<code>App.setEventDispatch</code>, and an <code>OverlayWindow</code> draws its overlay with <code>drawOverlay { ... }</code> and
+<code>redrawOverlay()</code>. cfltk has no function to set event data (<code>Fl::e_text</code>, <code>e_keysym</code>, ...) or to load
+GIFs as animated (<code>Fl_GIF_Image::animate</code>), and nothing here goes around cfltk, so those can&#x27;t be done.
 <a href="findings.html#12-seen-while-porting-fltks-own-test-and-examples-programs">Findings 12</a>.</p>
 <h2 id="preferences"><a class="anchor" href="#preferences">Preferences</a></h2>
 <p><a href="api/core/Preferences.html#fromPath"><code>Preferences.fromPath</code></a> writes <code>dir/app.prefs</code> with no vendor folder.

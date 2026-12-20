@@ -192,6 +192,19 @@ The tags and commits are listed in the README's "History" section.
       directory, the preferences example its temp file); both programs now hide them, and the
       screenshots were retaken. `Window.shape` turned out to return a copy that was never freed.
 
+19. **Only cfltk** (2026-12-20)
+    - The rule was made explicit: Scala calls cfltk's C API and nothing else, in the library, the
+      examples and the tests. Two examples and the check harness had gone around cfltk, writing
+      FLTK's C++ statics by their mangled names (event data, `Fl_GIF_Image::animate`) and reading
+      the `fl_sys_menu_bar` global.
+    - The checks now drive widgets through their API (`Find.press`, `Find.enter`,
+      `Find.pickMenuItem`); what only a key or the mouse reaches is no longer checked, and each
+      check says so where it stopped. The numpad example types the digit into the focused input
+      itself, and help_dialog's GIF no longer animates. Nine screenshots were retaken, and four fp
+      examples left the screenshot comparison: their self-tests still reach the program's state.
+    - `App.setEventDispatch` (cfltk's `Fl_event_dispatch`) was added first, as a typed wrapper for
+      what cfltk does have.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |

@@ -690,14 +690,15 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
     `App.deliver` for `Fl::handle_` (cfltk's `Fl_event_dispatch`, [CF]/include/cfltk/cfl.h#L317).
     An exception in the dispatcher is reported and the event still delivered.
     `regress/event_dispatch`; `fltkexamples/howto_remap_numpad_keyboard_keys` uses it.
-  - Event data (`Fl::e_text`, `e_keysym`, `e_state`, …) can be read but not set.
-    `fltkexamples/howto_remap_numpad_keyboard_keys` writes FLTK's static members through their
-    mangled C++ symbol names.
-  - `Fl_GIF_Image::animate` (load GIFs as animated) has no cfltk setter. `fltktest/help_dialog`
-    sets it through its mangled symbol.
+  - Event data (`Fl::e_text`, `e_keysym`, `e_x`, …) can be read but not set. So
+    `fltkexamples/howto_remap_numpad_keyboard_keys` types the digit into the focused input itself
+    instead of rewriting the event, and no check can send a key or a mouse click (below).
+  - `Fl_GIF_Image::animate` (load GIFs as animated) has no cfltk setter: `fltktest/help_dialog`
+    shows its GIF's first frame.
   - No `Fl_Scheme_Choice` in cfltk. `examples/common/src/main/scala/fltktest/FlSchemeChoice.scala` rebuilds it from a `Choice`.
-  - The mangled-symbol trick depends on FLTK's C++ ABI and on those statics being exported from
-    `libfltk.a`, so it is fine for examples but not for the core.
+  - Everything here calls FLTK only through cfltk's C API, examples and tests included: nothing
+    binds FLTK's C++ symbols or globals directly (it used to, for the two gaps above, the test
+    harness's input and `fl_sys_menu_bar`). A gap in cfltk stays a gap.
 - **Harness gap (fixed).** The harness ran `finalCheck` only from its deadline timer, inside the
   event loop. When `run()` returned earlier (5 examples: the example closed its own windows, or, like
   `fltktest/message`, only showed modal dialogs), `finalCheck` was silently skipped. It now runs right
@@ -841,9 +842,11 @@ Each is shown by the recipe check named, in `examples/upstream/src/main/scala/le
   returns the root whatever `showroot` is ([FL]/src/Fl_Tree.cxx#L1133-L1135) (`FolderTree`).
 - **No typed way to pick a menu item as a click would, or to send input events (binding gap).**
   cfltk binds neither `Fl_Menu_::picked` nor `Fl_Menu_Item::setonly`, nor setters for FLTK's event
-  data. The recipe checks reach the event data through FLTK's C++ symbol names in the test harness
-  (`harness.Find.key`, `click`, `drag`) and copy `picked`'s logic (`Find.pickMenuItem`); the library
-  doesn't.
+  data. The checks drive widgets through their API instead: `harness.Find.press` (what
+  `Fl_Button::handle` does on push and release), `Find.enter` (value and callback) and
+  `Find.pickMenuItem` (`picked`'s logic). What only a key or the mouse reaches (a widget's handle
+  hook, drags, shortcuts, popup menus opened by a click) isn't checked, and a macOS `SysMenuBar`,
+  which FLTK takes out of its window, can't be found by a check.
 - **API unevenness (binding, DX). Fixed.** Valuators have `step = s` now, which stores the step as
   FLTK's `step(double)` does (a fraction A / 10^n: a step of 0.1 rounds to exact tenths, which
   `setStep(0.1)` doesn't); menu buttons have `popupType`; `Tile.sizeRangeByIndex/ByChild` default the
