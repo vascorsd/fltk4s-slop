@@ -14,9 +14,10 @@ final class ImageLoadException(what: String) extends RuntimeException(what)
   * `scala.util.Using`). Giving one to a widget (`widget.image = Some(img)`)
   * hands FLTK a copy, so closing yours afterwards is fine.
   *
-  * Images returned by FLTK (`widget.image`, `window.shape`...) are *borrowed*:
+  * Images returned by FLTK (`widget.image`, `widget.deimage`...) are *borrowed*:
   * owned by the widget, valid until it changes or goes; closing them does
-  * nothing.
+  * nothing. Getters documented as returning a copy (`window.shape`,
+  * `browser.icon`, `tree.userIcon`) give you an image to close.
   */
 abstract class Image private[fltk] (ptr0: Raw, private[fltk] val ops: ImageOps, val owned: Boolean) extends AutoCloseable:
   App.checkThread()

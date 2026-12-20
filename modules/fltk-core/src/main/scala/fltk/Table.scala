@@ -28,7 +28,9 @@ trait TableExt extends GroupExt:
   final def cols: Int = tableOps.cols(p)
   final def cols_=(n: Int): Unit = tableOps.set_cols(p, n)
 
-  /** (rowTop, colLeft, rowBottom, colRight) of the cells in view. */
+  /** (topRow, bottomRow, leftCol, rightCol) of the cells in view, in that
+    * order: FLTK's `visible_cells(r1, r2, c1, c2)` (FL/Fl_Table.H).
+    */
   final def visibleCells: (Int, Int, Int, Int) = quad(tableOps.visible_cells(p, _, _, _, _))
   /** [[visibleCells]], None if FLTK reports none (-1s). */
   final def tryVisibleCells: Option[(Int, Int, Int, Int)] =

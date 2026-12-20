@@ -27,6 +27,8 @@ object ShapedwindowCheck extends harness.Example:
     val (sc, d) = (shape.dataW.toDouble / shape.w, shape.depth)
     def at(x: Int, y: Int) = px(((y * sc).toInt * shape.dataW + (x * sc).toInt) * d) & 0xff
     assert(at(0, 0) == 0 && at(40, 100) == 255 && at(165, 125) == 0, s"corner ${at(0, 0)}, disc ${at(40, 100)}, hole ${at(165, 125)}")
+    assert(shape.owned, "shape should be a copy of our own")
+    shape.close()
     assert(box.w == 200 && box.h == 200 && box.image.exists(_.isInstanceOf[TiledImage]), s"box ${box.w}x${box.h}, image ${box.image}")
     assert(!bs.active && be.active, "Shrink starts inactive")
     be.doCallback()

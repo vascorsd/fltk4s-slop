@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/ports/licenses/fltk-rs-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/rs/ShapedwindowTaskbar.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/rs/ShapedwindowTaskbar.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package rs
@@ -28,7 +28,7 @@ import harness.{Check, Logic}
   */
 object ShapedwindowTaskbar extends harness.FpExample:
   def name    = "rs/shapedwindow_taskbar"
-  def mirrors = Some("examples/upstream/src/main/scala/rs/ShapedwindowTaskbar.scala")
+  def mirrors = Some("examples/ports/src/main/scala/rs/ShapedwindowTaskbar.scala")
 
   /** GUI thread. */
   def prepShape(w: Int, h: Int): RgbImage =
@@ -120,7 +120,7 @@ object ShapedwindowTaskbar extends harness.FpExample:
 
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     for
-      s  <- ui.win.exec(_.shape.map(s => (s.w, s.h)))
+      s  <- ui.win.exec(_.shape.map(s => try (s.w, s.h) finally s.close()))
       _  <- Check(s.isDefined, "no shape")
       _  <- Check(s.contains((900, 500)), s"shape is $s")
       px <- gui.exec(Using.resource(prepShape(100, 50))(_.toRgbData))

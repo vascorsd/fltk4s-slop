@@ -91,7 +91,10 @@ trait WindowExt extends GroupExt:
         finally rgb.close()
   final def setIcon(img: Image): Unit = setIcon(Some(img))
   /** Non-rectangular window: the image's transparent parts are cut out. */
-  final def shape: Option[Image]         = Image.borrowed(windowOps.shape(p))
+  /** A copy of the window's shape image (yours to close): cfltk returns
+    * `shape()->copy()` (cfl_window.cpp).
+    */
+  final def shape: Option[Image]         = Image.wrap(windowOps.shape(p), owned = true)
   final def shape_=(img: Option[Image]): Unit = { val q = p; Image.unshared(img)(windowOps.set_shape(q, _)) }
   /** Override-redirect (no decorations, not managed: popups, tooltips). */
   final def setOverride(): Unit          = windowOps.set_override(p)

@@ -3,7 +3,7 @@
 //   Copyright 1998-2024 by Bill Spitzak and others. LGPL-2.0 with the FLTK exceptions: examples/ports/licenses/FLTK-COPYING.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/fltkexamples/Shapedwindow.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/fltkexamples/Shapedwindow.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package fltkexamples
@@ -27,7 +27,7 @@ import harness.{Check, Mvu}
   */
 object Shapedwindow extends harness.FpExample:
   def name    = "fltkexamples/shapedwindow"
-  def mirrors = Some("examples/upstream/src/main/scala/fltkexamples/Shapedwindow.scala")
+  def mirrors = Some("examples/ports/src/main/scala/fltkexamples/Shapedwindow.scala")
 
   private val factor = 1.3f
   private val dim    = 200
@@ -141,6 +141,7 @@ object Shapedwindow extends harness.FpExample:
              val (sc, d) = (shape.dataW.toDouble / shape.w, shape.depth)
              def at(x: Int, y: Int) = px(((y * sc).toInt * shape.dataW + (x * sc).toInt) * d) & 0xff
              assert(at(0, 0) == 0 && at(40, 100) == 255 && at(165, 125) == 0, s"corner ${at(0, 0)}, disc ${at(40, 100)}, hole ${at(165, 125)}")
+             shape.close()
              assert(box.core.image.exists(_.isInstanceOf[TiledImage]), s"box image ${box.core.image}")
              assert(!bs.core.active && be.core.active, "Shrink starts inactive")
            }

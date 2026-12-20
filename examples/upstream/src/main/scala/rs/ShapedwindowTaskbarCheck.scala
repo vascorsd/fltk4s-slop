@@ -17,3 +17,4 @@ object ShapedwindowTaskbarCheck extends harness.Example:
     val px          = shape.toRgbData
     def at(x: Int, y: Int) = px((y * dw + x) * d) & 0xff
     assert(at(0, 0) == 0 && at(dw / 2, dh / 2) == 255, s"corner ${at(0, 0)}, middle ${at(dw / 2, dh / 2)}")
+    shape.close()
