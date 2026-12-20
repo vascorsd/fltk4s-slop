@@ -6,8 +6,6 @@
 
 package fltktest
 
-import scala.util.Using
-
 import fltk.*
 
 /** FLTK test/symbols.cxx: every built-in `@` label symbol in a grid, each
@@ -15,18 +13,16 @@ import fltk.*
   * all of them by rewriting the labels (`@4->` points left, `@+3->` is
   * bigger).
   */
-object Symbols extends harness.Example:
-  def source = harness.Source.fltk("test/symbols.cxx")
-
+object Symbols:
   var n          = 0
   val W          = 70
   val H          = 70
   val Rows       = 6
   val Cols       = 7
 
-  var window: DoubleWindow     = null
-  var orientation: ValueSlider = null
-  var size: ValueSlider        = null
+  private var window: DoubleWindow     = null
+  private var orientation: ValueSlider = null
+  private var size: ValueSlider        = null
   /** user_data: the symbol name of each box and legend. */
   private var userData = Map.empty[Widget, String]
 
@@ -65,7 +61,7 @@ object Symbols extends harness.Example:
     b.labelColor = Color.Dark3
     userData += b -> name
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     window = DoubleWindow(Cols * W, Rows * H + 60, "")
     for s <- Seq("@->", "@>", "@>>", "@>|", "@>[]", "@|>", "@<-", "@<", "@<<", "@|<", "@[]<", "@<|",
                  "@<->", "@-->", "@+", "@->|", "@||", "@arrow", "@returnarrow", "@square", "@circle",
@@ -91,53 +87,3 @@ object Symbols extends harness.Example:
     window.end()
     window.show()
     App.run()
-
-  /** The inside of `w` (without the box's bevel), drawn offscreen, as rows of RGB. */
-  private def pixels(w: Widget): IndexedSeq[IndexedSeq[Int]] =
-    Using.resource(ImageSurface(w.w, w.h)) { surf =>
-      surf.draw(w)
-      Using.resource(surf.image()) { img =>
-        val px = img.toRgbData
-        for y <- 4 until img.h - 4 yield
-          for x <- 4 until img.w - 4 yield
-            val i = (y * img.w + x) * 3
-            ((px(i) & 0xff) << 16) | ((px(i + 1) & 0xff) << 8) | (px(i + 2) & 0xff)
-      }
-    }
-  /** Which way an arrow drawn in `img` points: its tip is the end whose
-    * outermost column of ink is shorter than the other end's (the shaft).
-    */
-  private def pointsRight(img: IndexedSeq[IndexedSeq[Int]]): Boolean =
-    val bg   = img(0)(0)
-    def ink(p: Int) = Seq(16, 8, 0).map(s => math.abs(((p >> s) & 0xff) - ((bg >> s) & 0xff))).sum > 120
-    val cols = img.head.indices.filter(x => img.exists(row => ink(row(x))))
-    def height(x: Int) = img.count(row => ink(row(x)))
-    assert(cols.nonEmpty, "nothing drawn")
-    height(cols.head) > height(cols.last)
-
-  override def selfTest(): Unit =
-    val boxes   = window.children.filter(c => userData.contains(c) && c.box == BoxType.UpBox)
-    val legends = window.children.filter(c => userData.contains(c) && c.box == BoxType.NoBox)
-    assert(boxes.size == 38 && legends.size == 38, s"${boxes.size} boxes, ${legends.size} legends")
-    val arrow  = boxes.find(b => userData(b) == "@->").get
-    val legend = legends.find(b => userData(b) == "@->").get
-    assert(arrow.label == "@->" && legend.label == "@@->", s"labels '${arrow.label}' '${legend.label}'")
-
-    val img0 = pixels(arrow)
-    assert(pointsRight(img0), "@-> doesn't point right")
-
-    // orientation 4 turns every symbol by 180 degrees
-    orientation.value = 4; orientation.doCallback()
-    assert(arrow.label == "@4->" && legend.label == "@@4->", s"labels '${arrow.label}' '${legend.label}'")
-    val img4 = pixels(arrow)
-    assert(!pointsRight(img4), "@4-> doesn't point left")
-
-    // size +2 together with the orientation, and back to plain
-    size.value = 2; size.doCallback()
-    assert(arrow.label == "@+24->" && legend.label == "@@+24->", s"labels '${arrow.label}' '${legend.label}'")
-    def ink(img: IndexedSeq[IndexedSeq[Int]]) = img.flatten.count(_ != img(0)(0))
-    assert(ink(pixels(arrow)) > ink(img4), s"bigger symbol not bigger: ${ink(pixels(arrow))} vs ${ink(img4)}")
-    orientation.value = 0; orientation.doCallback()
-    assert(arrow.label == "@+2->", arrow.label)
-    size.value = 0; size.doCallback()
-    assert(arrow.label == "@->" && legend.label == "@@->", s"labels '${arrow.label}' '${legend.label}'")

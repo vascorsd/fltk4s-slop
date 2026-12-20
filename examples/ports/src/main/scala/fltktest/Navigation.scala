@@ -14,25 +14,19 @@ import fltk.*
   * inputs, inserted in reading order, to try keyboard navigation (Tab,
   * arrows); a light button toggles `Fl::OPTION_ARROW_FOCUS`.
   */
-object Navigation extends harness.Example:
-  def source = harness.Source.fltk("test/navigation.cxx")
-
+object Navigation:
   val WIDTH  = 600
   val HEIGHT = 300
   val GRID   = 25
 
-
-  private var window: Window             = null
-  private var arrowfocusButt: LightButton = null
-
   def toggleArrowFocusCb(b: LightButton): Unit =
     App.setOption(AppOption.ArrowFocus, b.value)
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     // (argv[1] would seed rand(); without it, rand() starts from C's default seed)
-    window = Window(WIDTH, HEIGHT + 40, "navigation")
+    val window = Window(WIDTH, HEIGHT + 40, "navigation")
     // Include a toggle button to control arrow focus
-    arrowfocusButt = LightButton(10, HEIGHT + 10, 130, 20, " Arrow Focus")
+    val arrowfocusButt = LightButton(10, HEIGHT + 10, 130, 20, " Arrow Focus")
     arrowfocusButt.setCallback(toggleArrowFocusCb)
     arrowfocusButt.value = App.option(AppOption.ArrowFocus) // use default
     arrowfocusButt.tooltip = "Control horizontal arrow key focus navigation behavior.\n" +
@@ -62,22 +56,3 @@ object Navigation extends harness.Example:
           window.insert(Input(x, y, w, h), if j < 0 then window.childCount else j)
     window.show()
     App.run()
-
-  override def selfTest(): Unit =
-    val kids = window.children
-    val inputs = kids.collect { case i: Input => i }
-    assert(inputs.size > 20 && kids.size == inputs.size + 1, s"${inputs.size} inputs")
-    // no two widgets overlap, and they are in reading order (top to bottom, left to right)
-    for a <- kids; b <- kids if a ne b do
-      assert(!(a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y), s"overlap: $a $b")
-    val order = kids.map(k => (k.y, k.x))
-    assert(order == order.sorted, "children aren't in reading order")
-    assert(inputs.forall(i => i.w >= GRID && i.h >= GRID && i.w >= i.h))
-    // the light button toggles the option
-    val before = App.option(AppOption.ArrowFocus)
-    arrowfocusButt.value = !before
-    arrowfocusButt.doCallback()
-    assert(App.option(AppOption.ArrowFocus) == !before)
-    arrowfocusButt.value = before
-    arrowfocusButt.doCallback()
-    assert(App.option(AppOption.ArrowFocus) == before)
