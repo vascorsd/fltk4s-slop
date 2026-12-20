@@ -165,6 +165,32 @@ numbers above 30). True if some widget used it.</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_handle"><code>Fl_handle</code></a> <em>(blocking)</em> → C++ <code>Fl::handle</code> — cfltk: <code>Fl::handle(ev, (Fl_Window *)win)</code> <em>(via <code>handle</code>)</em></li>
 </ul>
+<h3 id="setEventDispatch"><a class="anchor" href="#setEventDispatch"><code>setEventDispatch</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setEventDispatch(f: (Event, Option[WindowExt]) =&gt; Boolean): Unit</code></pre>
+<p>Puts <code>f</code> between the system and the widgets (<code>Fl::event_dispatch</code>):
+FLTK calls <code>f(event, window)</code> for every event instead of delivering it,
+and <code>f</code> delivers it with <a href="AppExtras.html#deliver"><code>deliver</code></a> or drops it by not doing so. It
+returns what <code>deliver</code> returned (whether a widget used the event), or
+false. The event data (<code>eventKey</code>, <code>eventText</code>, ...) can be read in <code>f</code>.
+If <code>f</code> throws, the error goes to <code>onError</code> and the event is delivered.
+Replaces any earlier dispatcher; <a href="AppExtras.html#resetEventDispatch"><code>resetEventDispatch</code></a> restores FLTK&#x27;s.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_dispatch"><code>Fl_event_dispatch</code></a> → C++ <code>Fl::event_dispatch</code> — cfltk: <code>Fl::event_dispatch((int (*)(int, Fl_Window *))cb)</code></li>
+</ul>
+<h3 id="resetEventDispatch"><a class="anchor" href="#resetEventDispatch"><code>resetEventDispatch</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> resetEventDispatch(): Unit</code></pre>
+<p>FLTK delivers events itself again.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_event_dispatch"><code>Fl_event_dispatch</code></a> → C++ <code>Fl::event_dispatch</code> — cfltk: <code>Fl::event_dispatch((int (*)(int, Fl_Window *))cb)</code></li>
+</ul>
+<h3 id="deliver"><a class="anchor" href="#deliver"><code>deliver</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> deliver(e: Event, w: Option[WindowExt]): Boolean</code></pre>
+<p>Delivers <code>e</code> to the widgets of <code>w</code> the way FLTK does when there is no
+dispatcher (<code>Fl::handle_</code>): call it from a <a href="AppExtras.html#setEventDispatch"><code>setEventDispatch</code></a>
+function. True if a widget used it.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_handle_"><code>Fl_handle_</code></a> <em>(blocking)</em> → C++ <code>Fl::handle_</code> — cfltk: <code>Fl::handle_(ev, (Fl_Window *)win)</code></li>
+</ul>
 <h3 id="eventInsideWidget"><a class="anchor" href="#eventInsideWidget"><code>eventInsideWidget</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> eventInsideWidget(w: Widget): Boolean</code></pre>
 <h3 id="setBelowmouse"><a class="anchor" href="#setBelowmouse"><code>setBelowmouse</code></a></h3>

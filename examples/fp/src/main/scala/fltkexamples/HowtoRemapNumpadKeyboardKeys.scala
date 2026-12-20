@@ -11,10 +11,8 @@ package fltkexamples
 import cats.effect.{IO, Resource}
 import scala.scalanative.libc.stdlib
 import scala.scalanative.unsafe.*
-import scala.util.control.NonFatal
 
 import fltk.effect.*
-import fltk.sys.fl
 
 /** FLTK examples/howto-remap-numpad-keyboard-keys.cxx: a global event
   * dispatcher (`Fl::event_dispatch`) that rewrites key events so the
@@ -23,9 +21,9 @@ import fltk.sys.fl
   * button turns the remapping off.
   *
   * The dispatcher rewrites FLTK's event data while FLTK delivers the event,
-  * so it is core code by nature (raw calls, as in the core version: core has
-  * no event dispatcher, and FLTK's event data is reached through its C++
-  * symbols). Here it is a resource: installed with the UI, removed on
+  * so it is core code by nature (`App.setEventDispatch`, and FLTK's event
+  * data reached through its C++ symbols, as in the core version). Here it is
+  * a resource: installed with the UI, removed on
   * release. It reads the check button's state when an event arrives.
   *
   * The test sends the event that keypad 7 with NumLock off produces (keysym
@@ -48,8 +46,6 @@ object HowtoRemapNumpadKeyboardKeys extends harness.FpExample:
   private val FlKp     = 0xff80 // FL_KP
   private val FlKpLast = 0xffbd // FL_KP_Last
   private val FlHome   = 0xff50 // FL_Home
-  private val FlKeydown = 8     // FL_KEYDOWN
-  private val FlKeyup   = 9     // FL_KEYUP
 
   // GUI thread: the check button the dispatcher reads (set while the UI is up)
   private var gCheckbut: fltk.CheckButton | Null = null
@@ -58,13 +54,13 @@ object HowtoRemapNumpadKeyboardKeys extends harness.FpExample:
   private val buf: CString = stdlib.malloc(2).asInstanceOf[CString]
 
   // Global event handler: FLTK calls this after event translation. It's up to us
-  // to call Fl::handle_(e,w) to actually deliver the event to the widgets.
-  private def myHandler(e: Int, w: Ptr[Byte]): Int =
+  // to call App.deliver(e, w) to actually deliver the event to the widgets.
+  private def myHandler(e: Event, w: Option[fltk.WindowExt]): Boolean =
     val cb = gCheckbut
     // Remapping disabled? Early exit..
-    if cb == null || cb.isDeleted || !cb.value then return fl.Fl_handle_(e, w)
+    if cb == null || cb.isDeleted || !cb.value then return fltk.App.deliver(e, w)
     // Keyboard key pressed? See if we should remap..
-    if e == FlKeydown || e == FlKeyup then
+    if e == Event.KeyDown || e == Event.KeyUp then
       // Get FLTK keycode /before/ NumLock state is applied
       val keycode = fltk.App.eventOriginalKey.code   // get keycode before FLTK applies NumLock
       if keycode >= FlKp && keycode <= FlKpLast then // keypad key pressed?
@@ -73,14 +69,7 @@ object HowtoRemapNumpadKeyboardKeys extends harness.FpExample:
         FlEvent.eText = buf                          // point to our static buffer
         FlEvent.eLength = 1                          // only first char relevant
         FlEvent.eKeysym = keycode                    // note: some input widgets require this too
-    fl.Fl_handle_(e, w)                              // let FLTK deliver event to widgets
-
-  // C can't call a closure: a static trampoline, and no exception gets into C
-  private val dispatch: CFuncPtr2[CInt, Ptr[Byte], CInt] =
-    CFuncPtr2.fromScalaFunction { (e: CInt, w: Ptr[Byte]) =>
-      try HowtoRemapNumpadKeyboardKeys.myHandler(e, w)
-      catch case NonFatal(t) => { t.printStackTrace(); fltk.App.errorCount += 1; 0 }
-    }
+    fltk.App.deliver(e, w)                           // let FLTK deliver event to widgets
 
   final case class Ui(win: Widget[fltk.DoubleWindow], input: Widget[fltk.Input], checkbut: Widget[fltk.CheckButton])
 
@@ -97,8 +86,8 @@ object HowtoRemapNumpadKeyboardKeys extends harness.FpExample:
       _        <- Resource.eval(win.exec(w => w.resizable(w)) >> win.show >>
                     win.setTooltip("Turn NumLock OFF, then type into Input:\nusing numeric keypad to test translation"))
       // Set up our event handler to manage events
-      _        <- Resource.make(gui.exec { gCheckbut = checkbut.core; fl.Fl_event_dispatch(dispatch) })(_ =>
-                    gui.exec { fl.Fl_event_dispatch(null); gCheckbut = null })
+      _        <- Resource.make(gui.exec { gCheckbut = checkbut.core; fltk.App.setEventDispatch(myHandler) })(_ =>
+                    gui.exec { fltk.App.resetEventDispatch(); gCheckbut = null })
     yield Ui(win, input, checkbut)
 
   def awaitDone(ui: Ui): IO[Unit] = ui.win.closeRequested
@@ -107,13 +96,13 @@ object HowtoRemapNumpadKeyboardKeys extends harness.FpExample:
 
   /** What keypad 7 sends with NumLock off: Home, from the keypad key, no text. */
   private def pressKeypad7(win: fltk.WindowExt): Unit =
-    for e <- Seq(FlKeydown, FlKeyup) do
+    for e <- Seq(Event.KeyDown, Event.KeyUp) do
       FlEvent.eKeysym = FlHome
       FlEvent.eOriginalKeysym = FlKp + '7'
       FlEvent.eText = empty
       FlEvent.eLength = 0
       FlEvent.eState = 0
-      fltk.App.handle(Event(e), win)
+      fltk.App.handle(e, win)
 
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     import ui.*

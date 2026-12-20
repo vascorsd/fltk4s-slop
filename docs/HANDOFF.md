@@ -121,7 +121,8 @@ Smaller and provable first.
 2. **Typed wrappers for core gaps** (FINDINGS §12): settable event data
    (`fltkexamples/howto_remap_numpad_keyboard_keys`) and animated GIF loading
    (`fltktest/help_dialog`); both examples reach them through FLTK's mangled C++ names, which is not
-   acceptable in the library. Done: `Fl::option`, overlay drawing, box borders (`BoxType.dx`…).
+   acceptable in the library. Done: `Fl::option`, overlay drawing, box borders (`BoxType.dx`…), the
+   event dispatcher (`App.setEventDispatch`).
 3. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one
    checked conversion used by all ~128 call sites.
 4. **The manual** (sources in `docs/manual`, generated into `docs/book` by `tools/gen-book.py`): keep it generated from code where possible; extend recipes. It is

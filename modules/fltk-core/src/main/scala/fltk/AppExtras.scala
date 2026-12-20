@@ -260,6 +260,41 @@ trait AppExtras:
   /** [[handle]] to the first window; false if there's none (Rust's `handle_main`). */
   def handleMain(e: Event): Boolean = Windows.first.exists(handle(e, _))
 
+  // --- the event dispatcher (Fl::event_dispatch) ---
+  private var dispatcher: Option[(Event, Option[WindowExt]) => Boolean] = None
+  /** Puts `f` between the system and the widgets (`Fl::event_dispatch`):
+    * FLTK calls `f(event, window)` for every event instead of delivering it,
+    * and `f` delivers it with [[deliver]] or drops it by not doing so. It
+    * returns what `deliver` returned (whether a widget used the event), or
+    * false. The event data (`eventKey`, `eventText`, ...) can be read in `f`.
+    * If `f` throws, the error goes to [[onError]] and the event is delivered.
+    * Replaces any earlier dispatcher; [[resetEventDispatch]] restores FLTK's.
+    */
+  def setEventDispatch(f: (Event, Option[WindowExt]) => Boolean): Unit =
+    App.checkThread()
+    dispatcher = Some(f)
+    fl.Fl_event_dispatch(AppExtras.dispatchTrampoline)
+  /** FLTK delivers events itself again. */
+  def resetEventDispatch(): Unit =
+    App.checkThread()
+    dispatcher = None
+    fl.Fl_event_dispatch(null)
+  /** Delivers `e` to the widgets of `w` the way FLTK does when there is no
+    * dispatcher (`Fl::handle_`): call it from a [[setEventDispatch]]
+    * function. True if a widget used it.
+    */
+  def deliver(e: Event, w: Option[WindowExt]): Boolean =
+    App.checkThread()
+    fl.Fl_handle_(e.code, w.fold(null)(_.raw.asInstanceOf[Ptr[Byte]])) != 0
+  private[fltk] def dispatch(e: Int, w: Ptr[Byte]): Int =
+    val event  = Event(e)
+    val window = if w == null then None else Widget.fromRawWindow(w)
+    dispatcher match
+      case None    => fl.Fl_handle_(e, w)
+      case Some(f) =>
+        try if f(event, window) then 1 else 0
+        catch case scala.util.control.NonFatal(t) => { App.reportError(t); fl.Fl_handle_(e, w) }
+
   // --- event extras (Rust's app::event_*) ---
   def eventInsideWidget(w: Widget): Boolean = App.eventInside(w.x, w.y, w.w, w.h)
   def setBelowmouse(w: Widget): Unit = { App.checkThread(); fl.Fl_set_belowmouse(w.widgetPtr) }
@@ -417,6 +452,9 @@ trait AppExtras:
     ids.get(id).filter(w => !w.isDeleted && ct.runtimeClass.isInstance(w)).map(_.asInstanceOf[T])
 
 private[fltk] object AppExtras:
+  val dispatchTrampoline: CFuncPtr2[CInt, Ptr[Byte], CInt] = CFuncPtr2.fromScalaFunction { (e: CInt, w: Ptr[Byte]) =>
+    Callbacks.guard(0)(App.dispatch(e, w))
+  }
   val globalHandler: CFuncPtr1[CInt, CInt] = CFuncPtr1.fromScalaFunction { (e: CInt) =>
     Callbacks.guard(0)(if App.fireHandlers(Event(e)) then 1 else 0)
   }

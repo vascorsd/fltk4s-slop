@@ -10,7 +10,7 @@ fltkexamples/animgifimage_simple	1.11	0.20	122650624	101057664
 fltkexamples/browser_simple	1.13	0.18	119488512	96863360
 fltkexamples/draggable_group	3.65	0.23	127467520	105841792
 fltkexamples/howto_draw_an_x	1.14	0.18	117882880	96224384
-fltkexamples/howto_remap_numpad_keyboard_keys	1.14	0.18	119586816	96994384
+fltkexamples/howto_remap_numpad_keyboard_keys	1.12	0.17	115343360	92996736
 fltkexamples/howto_text_over_image_button	1.12	0.16	109363200	35914808
 fltkexamples/nativefilechooser_simple	1.12	0.17	128401408	55559248
 fltkexamples/nativefilechooser_simple_app	1.13	0.17	114720768	41059384
@@ -133,6 +133,7 @@ regress/delete_then_nested_loop	1.12	0.17	119046144	96273488
 regress/dialog_choice_empty	1.12	0.27	112918528	38487096
 regress/draw_hook_throws	1.10	0.16	118636544	96011392
 regress/empty_menu_popup	1.12	0.17	112803840	39863352
+regress/event_dispatch	1.12	0.15	109707264	36176976
 regress/gc_during_nested_loop	1.09	0.83	119799808	95749248
 regress/handle_address_reuse	1.11	0.17	109527040	36095008
 regress/image_loaders	1.14	0.18	119504896	95995008

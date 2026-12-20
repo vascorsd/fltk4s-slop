@@ -686,12 +686,16 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
     leaked these closures until 1.5.24. `fltktest/overlay` (core and fp) uses it.
   - **Fixed:** `Fl::box_dx/dy/dw/dh` are `BoxType.dx/dy/dw/dh` (`EnumExtras.scala`).
     `fltkexamples/draggable_group` and `table_with_right_column_stretch_fit` use them.
+  - **Fixed:** `Fl::event_dispatch` is `App.setEventDispatch` / `resetEventDispatch`, with
+    `App.deliver` for `Fl::handle_` (cfltk's `Fl_event_dispatch`, [CF]/include/cfltk/cfl.h#L317).
+    An exception in the dispatcher is reported and the event still delivered.
+    `regress/event_dispatch`; `fltkexamples/howto_remap_numpad_keyboard_keys` uses it.
   - Event data (`Fl::e_text`, `e_keysym`, `e_state`, …) can be read but not set.
     `fltkexamples/howto_remap_numpad_keyboard_keys` writes FLTK's static members through their
     mangled C++ symbol names.
   - `Fl_GIF_Image::animate` (load GIFs as animated) has no cfltk setter. `fltktest/help_dialog`
     sets it through its mangled symbol.
-  - No `Fl_Scheme_Choice` in cfltk. `examples/shared/src/main/scala/fltktest/FlSchemeChoice.scala` rebuilds it from a `Choice`.
+  - No `Fl_Scheme_Choice` in cfltk. `examples/common/src/main/scala/fltktest/FlSchemeChoice.scala` rebuilds it from a `Choice`.
   - The mangled-symbol trick depends on FLTK's C++ ABI and on those statics being exported from
     `libfltk.a`, so it is fine for examples but not for the core.
 - **Harness gap (fixed).** The harness ran `finalCheck` only from its deadline timer, inside the

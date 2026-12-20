@@ -8,10 +8,8 @@ package fltkexamples
 
 import scala.scalanative.libc.stdlib
 import scala.scalanative.unsafe.*
-import scala.util.control.NonFatal
 
 import fltk.*
-import fltk.sys.fl
 
 /** FLTK examples/howto-remap-numpad-keyboard-keys.cxx: a global event
   * dispatcher (`Fl::event_dispatch`) that rewrites key events so the
@@ -19,12 +17,12 @@ import fltk.sys.fl
   * not Home), while the dedicated Home/End keys keep working. A check
   * button turns the remapping off.
   *
-  * Raw calls: core has no event dispatcher, so `Fl_event_dispatch` and
-  * `Fl_handle_` are used directly. Neither cfltk nor core can *set* the
-  * event data the dispatcher rewrites (`Fl::e_text`, `e_length`,
-  * `e_keysym`), so they are reached as the C++ static members they are,
-  * through their mangled symbol names in libfltk (the FLTK ABI of the
-  * pinned build, Itanium C++ mangling).
+  * `App.setEventDispatch` is `Fl::event_dispatch`, and `App.deliver` is
+  * `Fl::handle_`. Neither cfltk nor core can *set* the event data the
+  * dispatcher rewrites (`Fl::e_text`, `e_length`, `e_keysym`), so they are
+  * reached as the C++ static members they are, through their mangled
+  * symbol names in libfltk (the FLTK ABI of the pinned build, Itanium C++
+  * mangling).
   */
 object HowtoRemapNumpadKeyboardKeys:
 
@@ -37,22 +35,19 @@ object HowtoRemapNumpadKeyboardKeys:
 
   private val FlKp     = 0xff80 // FL_KP
   private val FlKpLast = 0xffbd // FL_KP_Last
-  private val FlKeydown = 8     // FL_KEYDOWN
-  private val FlKeyup   = 9     // FL_KEYUP
-
   private var gCheckbut: CheckButton = null
 
   // static: we don't want buffer to go out of scope
   private val buf: CString = stdlib.malloc(2).asInstanceOf[CString]
 
   // Global event handler: FLTK calls this after event translation. It's up to us
-  // to call Fl::handle_(e,w) to actually deliver the event to the widgets. If we
+  // to call App.deliver(e, w) to actually deliver the event to the widgets. If we
   // don't and just return, the event will be dropped. See docs for more.
-  private def myHandler(e: Int, w: Ptr[Byte]): Int =
+  private def myHandler(e: Event, w: Option[WindowExt]): Boolean =
     // Remapping disabled (or the check button already gone)? Early exit..
-    if gCheckbut == null || gCheckbut.isDeleted || !gCheckbut.value then return fl.Fl_handle_(e, w)
+    if gCheckbut == null || gCheckbut.isDeleted || !gCheckbut.value then return App.deliver(e, w)
     // Keyboard key pressed? See if we should remap..
-    if e == FlKeydown || e == FlKeyup then
+    if e == Event.KeyDown || e == Event.KeyUp then
       // Get FLTK keycode /before/ NumLock state is applied (see above DESCRIPTION)
       val keycode = App.eventOriginalKey.code        // get keycode before FLTK applies NumLock
       if keycode >= FlKp && keycode <= FlKpLast then // keypad key pressed?
@@ -61,14 +56,7 @@ object HowtoRemapNumpadKeyboardKeys:
         FlEvent.eText = buf                          // point to our static buffer
         FlEvent.eLength = 1                          // only first char relevant
         FlEvent.eKeysym = keycode                    // note: some input widgets require this too
-    fl.Fl_handle_(e, w)                              // let FLTK deliver event to widgets
-
-  // C can't call a closure: a static trampoline, and no exception gets into C
-  private val dispatch: CFuncPtr2[CInt, Ptr[Byte], CInt] =
-    CFuncPtr2.fromScalaFunction { (e: CInt, w: Ptr[Byte]) =>
-      try HowtoRemapNumpadKeyboardKeys.myHandler(e, w)
-      catch case NonFatal(t) => { t.printStackTrace(); App.errorCount += 1; 0 }
-    }
+    App.deliver(e, w)                                // let FLTK deliver event to widgets
 
   def main(args: Array[String]): Unit =
     val win = DoubleWindow(400, 150, "Keyboard Translation Test")
@@ -82,6 +70,6 @@ object HowtoRemapNumpadKeyboardKeys:
     win.show()
     win.tooltip = "Turn NumLock OFF, then type into Input:\nusing numeric keypad to test translation"
     // Set up our event handler to manage events
-    fl.Fl_event_dispatch(dispatch)
+    App.setEventDispatch(myHandler)
     App.run()
-    fl.Fl_event_dispatch(null) // FLTK's own dispatch again (the C++ just exits)
+    App.resetEventDispatch() // FLTK's own dispatch again (the C++ just exits)
