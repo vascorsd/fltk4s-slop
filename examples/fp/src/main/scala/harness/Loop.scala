@@ -30,5 +30,6 @@ object Loop:
     for
       st    <- Resource.eval(SignallingRef[IO].of((init, 0L)))
       loop   = messages.evalScan(init)((s, m) => step(s, m).flatTap(s2 => st.update((_, n) => (s2, n + 1)))).compile.drain
-      fiber <- Resource.make(loop.start)(_.cancel)
+      // Recorded for the smoke report too: an error nobody awaits isn't lost.
+      fiber <- Resource.make(loop.handleErrorWith(e => BackgroundErrors.recordAndRethrow(e)).start)(_.cancel)
     yield new Loop(st, fiber)

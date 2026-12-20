@@ -16,7 +16,8 @@ import fltk.effect.*
   * example's UI is built, `selfTest` runs once it's up, the windows stay
   * until <seconds> have passed, then everything is released. Prints
   * `SMOKE OK <name>` and exits 0 only if the test passed, nothing threw (in
-  * FLTK callbacks too: App.errorCount) and every widget was deleted.
+  * FLTK callbacks too: App.errorCount; in background logic too, even after
+  * the test's last check: BackgroundErrors) and every widget was deleted.
   */
 object Main extends FltkApp:
   /** Every `object X extends FpExample`, collected by build.sbt. */
@@ -66,14 +67,19 @@ object Main extends FltkApp:
             }
         }
       } >> leftOver
-    def report(result: Either[Throwable, Unit]): IO[ExitCode] =
+    def report(result: Either[Throwable, Unit]): IO[ExitCode] = BackgroundErrors.all.flatMap { bg =>
+      // Background errors the self-test didn't already fail with
+      val unseen = bg.filterNot(e => result.left.toOption.exists(_ eq e))
       val problems = List(
         result.left.toOption.map(e => s"failed: $e"),
+        Option.when(unseen.nonEmpty)(s"background logic failed: ${unseen.mkString(", ")}"),
         Option.when(App.errorCount > 0)(s"${App.errorCount} exception(s) in callbacks (printed above)")
       ).flatten
       result.left.foreach(_.printStackTrace())
+      unseen.foreach(_.printStackTrace())
       if problems.isEmpty then IO.println(s"SMOKE OK ${ex.name}").as(ExitCode.Success)
       else IO.consoleForIO.errorln(s"SMOKE FAIL ${ex.name}: ${problems.mkString("; ")}").as(ExitCode.Error)
+    }
     // `App.quit()` makes FltkApp cancel this. Releasing the UI still needs
     // the event loop: if it didn't run, this would hang (and smoke.sh's
     // alarm would fail it).

@@ -48,9 +48,11 @@ object TableDrawCellThrows extends harness.Example:
 
   override def selfTest(): Unit =
     val savedHandler = App.onError
-    val savedCount   = App.errorCount
     var caught       = List.empty[Throwable]
-    App.onError = t => caught ::= t
+    val expected     = Set("boom in cell 1,1", "boom in item")
+    // Keep the expected errors; anything else goes to the usual handler and,
+    // still counted in App.errorCount, fails the run.
+    App.onError = t => if expected(t.getMessage) then caught ::= t else savedHandler(t)
     armed = true
     try
       table.redraw(); tree.redraw()
@@ -62,7 +64,7 @@ object TableDrawCellThrows extends harness.Example:
     finally
       armed = false
       App.onError = savedHandler
-      App.errorCount = savedCount // these errors were expected
+      App.errorCount -= caught.length // these errors were expected
     // a non-derived item can't have the hook
     val plain = tree.add("plain").get
     val refused = try { plain.drawItemContent((_, _) => 0); false } catch case _: UnsupportedOperationException => true

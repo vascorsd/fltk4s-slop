@@ -15,6 +15,7 @@ import fltk.effect.*
   * drives each one and checks what its stream delivered, then releases it
   * all. Every 25th window is shown first. It fails if
   * - any check in a cycle fails,
+  * - anything threw in an FLTK callback (`App.errorCount` grew),
   * - widgets are left alive after a cycle,
   * - any registry in `Diagnostics.counts` doesn't return to its warm-up
   *   baseline,
@@ -154,6 +155,7 @@ object FpSoak:
     for
       start    <- IO.monotonic
       live0    <- gui.exec(fltk.Widget.liveCount)
+      errors0  <- IO(fltk.App.errorCount)
       failures <- cats.effect.Ref[IO].of(List.empty[String])
       fail      = (m: String) => IO.consoleForIO.errorln(s"FAIL: $m") >> failures.update(m :: _)
       state    <- cats.effect.Ref[IO].of((0L, Map.empty[String, Int], 0L, 0.0)) // cycles, baseline, warm rss, last report
@@ -192,6 +194,8 @@ object FpSoak:
       (n, base, warmMalloc, _) <- state.get
       grown <- gui.exec(fltk.Diagnostics.grown(base))
       _     <- IO.whenA(base.nonEmpty && grown.nonEmpty)(fail(s"registries grew after warm-up: $grown"))
+      errors <- IO(fltk.App.errorCount - errors0)
+      _     <- IO.whenA(errors > 0)(fail(s"$errors exception(s) in FLTK callbacks (printed above)"))
       rss    = rssKb()
       mal    = mallocKb()
       growth = mal - warmMalloc

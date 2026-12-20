@@ -63,13 +63,18 @@ object RgbDataLifetime extends harness.Example:
     assert(img.isClosed, "image outlived its buffer")
     assert(scala.util.Try(img.toRgbData).failed.toOption.exists(_.isInstanceOf[ImageClosedException]), "closed image used")
     // the frame's draw hook now fails cleanly (reported, not a crash)
-    val (savedCount, savedHandler) = (App.errorCount, App.onError)
+    val savedHandler = App.onError
     var seen: List[Throwable] = Nil
-    App.onError = t => seen ::= t
+    // Keep the expected error ("PixelBuffer was already closed", or an
+    // ImageClosedException); anything else goes to the usual handler and,
+    // still counted in App.errorCount, fails the run.
+    App.onError = t =>
+      if t.isInstanceOf[IllegalStateException] && String.valueOf(t.getMessage).endsWith("was already closed") then seen ::= t
+      else savedHandler(t)
     try
       frame.redraw(); App.flush()
       assert(seen.nonEmpty, "drawing from a closed buffer wasn't reported")
     finally
-      App.errorCount = savedCount
+      App.errorCount -= seen.length // expected: they don't fail the smoke run
       App.onError = savedHandler
       frame.hide() // nothing left to draw

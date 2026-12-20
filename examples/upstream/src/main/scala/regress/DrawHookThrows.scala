@@ -34,7 +34,9 @@ object DrawHookThrows extends harness.Example:
   override def selfTest(): Unit =
     val (savedCount, savedHandler) = (App.errorCount, App.onError)
     var seen: List[Throwable] = Nil
-    App.onError = t => seen ::= t
+    // Keep the expected error; anything else goes to the usual handler and,
+    // still counted in App.errorCount, fails the run.
+    App.onError = t => if t.getMessage == "boom from draw" then seen ::= t else savedHandler(t)
     try
       val goodBefore = goodDraws
       throwing = true
@@ -49,6 +51,6 @@ object DrawHookThrows extends harness.Example:
       bad.redraw(); App.flush()
       assert(seen.length == n, s"reported again: ${seen.take(seen.length - n)}")
     finally
-      // the exception was expected: don't fail the smoke run for it
-      App.errorCount = savedCount
+      // the expected exceptions don't fail the smoke run; unexpected ones do
+      App.errorCount -= seen.length
       App.onError = savedHandler

@@ -55,14 +55,30 @@ object Check:
       }
     IO.monotonic.flatMap(now => go(now + within))
 
+/** Errors of background logic ([[Logic]], [[Loop]], so [[Mvu]] too), kept for
+  * the smoke report. An example races its logic with what it waits for, but an
+  * error after the self-test's last await, or in an example whose self-test
+  * never awaits the logic, would otherwise be dropped when the UI is released
+  * and the run would pass. Thread-safe.
+  */
+object BackgroundErrors:
+  private val errors = cats.effect.Ref.unsafe[IO, List[Throwable]](Nil)
+
+  /** Records `e` and fails with it again. */
+  def recordAndRethrow[A](e: Throwable): IO[A] = errors.update(e :: _) >> IO.raiseError(e)
+
+  /** Every error recorded so far, oldest first. */
+  def all: IO[List[Throwable]] = errors.get.map(_.reverse)
+
 /** Program logic running in the background of a UI. */
 object Logic:
   /** Starts `io` for the life of the resource. The `IO` it gives fails with
     * `io`'s error if `io` fails, and never completes otherwise: race it with
-    * whatever the program waits for, so errors aren't lost.
+    * whatever the program waits for, so errors aren't lost. (In smoke mode
+    * the error is also recorded in [[BackgroundErrors]], which fails the run.)
     */
   def apply(io: IO[Unit]): Resource[IO, IO[Nothing]] =
-    io.background.map(_.flatMap {
+    io.handleErrorWith(e => BackgroundErrors.recordAndRethrow(e)).background.map(_.flatMap {
       case cats.effect.Outcome.Errored(e) => IO.raiseError(e)
       case _                              => IO.never
     })

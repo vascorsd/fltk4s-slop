@@ -2,7 +2,6 @@
 sevenguis/timer
 regress/.*
 # animated by timers: the picture depends on when the screenshot is taken
-rs/animations
 rs/fb
 # animation at 24 frames/s: the frame at screenshot time depends on timing
 fltktest/animated
