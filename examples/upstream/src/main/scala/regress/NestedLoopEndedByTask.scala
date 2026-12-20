@@ -6,8 +6,9 @@ import fltk.*
   * runs) could stay "open" forever: inside a nested loop the task ran from
   * FLTK's check callback, which comes before FLTK's sleep in `Fl::wait`, so
   * the dialog's loop only looked at `shown()` again after an event that never
-  * came. The drain now wakes the loop when it ran a task. Found by the fp
-  * fltktest/message hanging on its last dialog (intermittently).
+  * came. Tasks now run from an FLTK awake callback, after which `Fl::wait`
+  * returns. Found by the fp fltktest/message hanging on its last dialog
+  * (intermittently).
   */
 object NestedLoopEndedByTask extends harness.Example:
   def source = harness.Source.regression(

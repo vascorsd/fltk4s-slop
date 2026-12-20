@@ -421,6 +421,11 @@ tested. Idea 2 in section 6.
 > **Status (2026-12-19):** fixed in 72b6c77: `drainCheck` runs inside `Callbacks.noUnwind` (the guard
 > without counting as a callback). Still untested: no test can trigger a fatal error safely. See
 > FINDINGS section 11.
+>
+> **Status (2026-12-20):** `drainCheck` is gone. Tasks run from an FLTK awake callback
+> (`drainAwake`, also inside `Callbacks.noUnwind`), inside `Fl::wait`, nested loops included; the
+> loop no longer runs tasks between waits, and the Objective-C pool around each task was removed
+> (FINDINGS 1.11). The walk-through below describes the earlier design.
 
 ### 3.7 Finalizers and cleaners
 

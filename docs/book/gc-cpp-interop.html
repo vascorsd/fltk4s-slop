@@ -452,6 +452,10 @@ tested. Idea 2 in section 6.</p>
 <p><strong>Status (2026-12-19):</strong> fixed in 72b6c77: <code>drainCheck</code> runs inside <code>Callbacks.noUnwind</code> (the guard
 without counting as a callback). Still untested: no test can trigger a fatal error safely. See
 FINDINGS section 11.</p>
+<p><strong>Status (2026-12-20):</strong> <code>drainCheck</code> is gone. Tasks run from an FLTK awake callback
+(<code>drainAwake</code>, also inside <code>Callbacks.noUnwind</code>), inside <code>Fl::wait</code>, nested loops included; the
+loop no longer runs tasks between waits, and the Objective-C pool around each task was removed
+(FINDINGS 1.11). The walk-through below describes the earlier design.</p>
 </blockquote>
 <h3 id="37-finalizers-and-cleaners"><a class="anchor" href="#37-finalizers-and-cleaners">3.7 Finalizers and cleaners</a></h3>
 <p><strong>Options.</strong> Free native memory from finalizers (old Java, Python <code>__del__</code>); hand off from finalizers

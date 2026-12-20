@@ -17,7 +17,8 @@ private object WindowShowDeleteMalloc:
   * the cats-effect layer runs all GUI work) leaked about 0.5 MB of native
   * memory each on macOS: tasks ran outside the autorelease pool FLTK keeps
   * around event handling, so the Cocoa objects they autoreleased were never
-  * freed. `App` now runs each task in its own pool. This shows and deletes 100
+  * freed. `App` now runs tasks from an FLTK awake callback, inside the wait
+  * and its pool. This shows and deletes 100
   * windows from tasks and checks native memory in use (macOS
   * `malloc_zone_statistics`) after a warm-up of 10.
   */

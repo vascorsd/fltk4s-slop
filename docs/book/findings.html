@@ -203,8 +203,12 @@ Cocoa objects a task autoreleased went into the outer pool and were never freed.
 <li><strong>Effect:</strong> about 0.5 MB of native memory per window shown and then deleted from a task. A program
 that builds dialogs as windows from tasks grew without bound. Callbacks and timers were never
 affected, which is why <code>examples/soak</code> (timer driven) stayed flat.</li>
-<li><strong>Fixed here:</strong> <code>drain</code> runs each task inside its own pool (<code>objc_autoreleasePoolPush</code>/<code>Pop</code>,
-macOS only).</li>
+<li><strong>Fixed here:</strong> tasks run from an FLTK awake callback (<code>Fl_awake_callback</code>), which FLTK calls
+inside <code>Fl::wait</code>, so inside its pool, nested loops included (on macOS from the event its select
+thread posts for the wake-up pipe, <code>DataReady</code> in Fl_cocoa.mm; on Linux from the pipe&#x27;s fd
+callback, <code>thread_awake_cb</code> in Fl_Posix_System_Driver.cxx). The first fix pushed an Objective-C
+pool around each task; that bound the Objective-C runtime, which the library mustn&#x27;t (it stays
+portable and calls only cfltk).</li>
 <li><strong>Test:</strong> <code>regress/window_show_delete_in_task</code> shows and deletes 100 windows from tasks, with the
 event loop running in between. Native memory in use (<code>malloc_zone_statistics</code>; RSS is useless
 here, it swings by hundreds of MB as the allocator caches freed memory) grew 48 MB without the
@@ -700,7 +704,7 @@ Source: <a href="fltk-docs.html">research/fltk-docs.md</a> §3 d, N14.</li>
 <tr><td><code>rs/editor</code>, <code>rs/editor2</code>: Java&#x27;s <code>Files.<wbr>exists(<wbr>Paths.<wbr>get(<wbr>&quot;&quot;))</code> is true (the current directory), Rust&#x27;s <code>PathBuf::new().exists()</code> is false, so Save with no file open tried to write over the current directory.</td><td>Check for the empty path. Found by the fp port.</td></tr>
 <tr><td><code>fltk-effect</code> <code>child</code> created widgets parentless and then added them. FLTK hides a window created without a parent, so subwindows weren&#x27;t shown and took the focus.</td><td>Create inside the group (<code>regress/<wbr>effect_<wbr>child_<wbr>window</code>). Found by an fp-vs-core screenshot.</td></tr>
 <tr><td><code>fltk-effect</code> <code>child</code> put a macOS <code>SysMenuBar</code> back into its group after FLTK took it out, so it used 30 px of the window.</td><td>Leave it out (<code>regress/<wbr>effect_<wbr>sys_<wbr>menu_<wbr>bar</code>). Found by an fp-vs-core screenshot.</td></tr>
-<tr><td>Tasks queued with <code>App.execute</code> ran outside FLTK&#x27;s autorelease pool on macOS, leaking about 0.5 MB per window shown and deleted from a task (1.11).</td><td><code>App.drain</code> runs each task in its own pool (<code>regress/<wbr>window_<wbr>show_<wbr>delete_<wbr>in_<wbr>task</code>). Found by the fp soak test.</td></tr>
+<tr><td>Tasks queued with <code>App.execute</code> ran outside FLTK&#x27;s autorelease pool on macOS, leaking about 0.5 MB per window shown and deleted from a task (1.11).</td><td>Tasks run from an FLTK awake callback, inside <code>Fl::wait</code> and its pool (<code>regress/<wbr>window_<wbr>show_<wbr>delete_<wbr>in_<wbr>task</code>). Found by the fp soak test.</td></tr>
 <tr><td>Handles compared C++ addresses in <code>equals</code>: a deleted widget&#x27;s (or closed buffer&#x27;s, removed tree item&#x27;s) handle was <code>==</code> to a new object malloc placed at the same address.</td><td>Widget handles are canonical, so <code>==</code> is identity; tree items, menu items and buffers are equal only while both are valid (<code>regress/<wbr>handle_<wbr>address_<wbr>reuse</code>, which failed before). Found by <a href="gc-cpp-interop.html">research/<wbr>gc-<wbr>cpp-<wbr>interop.<wbr>md</a>.</td></tr>
 <tr><td><code>Group.clear()</code> inside a child&#x27;s callback deleted the child at once; cfltk&#x27;s <code>Widget_Derived::handle</code> reads the widget after FLTK&#x27;s <code>handle</code> returns (<code>cfl_widget.hpp</code>): use after free.</td><td>Inside callbacks <code>clear()</code> defers like <code>delete()</code> (<code>regress/<wbr>research_<wbr>findings</code>, which failed before: 3 C++ objects deleted inside the callback). Found by <a href="moalyousef-ecosystem.html">research/<wbr>moalyousef-<wbr>ecosystem.<wbr>md</a>.</td></tr>
 <tr><td><code>Tabs.value = tab</code> threw when <code>tab</code> was already selected: FLTK returns 0 for &quot;no change&quot; (<code>Fl_Tabs::value</code>).</td><td>Check membership with <code>find</code> (<code>regress/<wbr>research_<wbr>findings</code>). Same source.</td></tr>

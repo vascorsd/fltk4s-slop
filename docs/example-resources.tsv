@@ -144,7 +144,7 @@ regress/many_timeouts	1.12	0.18	106790912	35111992
 regress/measure_before_font	1.11	0.15	105037824	32916560
 regress/menu_callbacks_freed	1.11	0.16	107134976	35177552
 regress/message_percent	1.11	0.28	113065984	39191632
-regress/nested_loop_ended_by_task	1.16	0.14	104775680	32932896
+regress/nested_loop_ended_by_task	1.15	0.16	104955904	32965712
 regress/nul_in_strings	1.13	0.17	113541120	91948160
 regress/offscreen_readback	1.13	0.17	114769920	91898960
 regress/program_should_quit	0.40	0.13	104464384	32867384
@@ -166,7 +166,7 @@ regress/undo_fresh_editor	1.12	0.16	114900992	92587136
 regress/widget_lifecycle	1.12	0.17	115294208	92456064
 regress/window_callback_close	1.11	0.19	108445696	36570216
 regress/window_in_current_group	1.13	0.17	113655808	91784272
-regress/window_show_delete_in_task	2.67	1.64	108101632	35865656
+regress/window_show_delete_in_task	2.43	2.02	109035520	36750416
 rs/animations	2.61	0.48	125059072	108594304
 rs/calculator	1.60	0.18	120111104	113083544
 rs/calculator2	1.62	0.20	120209408	113591448

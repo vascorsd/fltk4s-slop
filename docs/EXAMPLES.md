@@ -177,7 +177,7 @@ Projects (pinned commits):
 | [`regress/measure_before_font`](#regress-measure-before-font) | regression test | Draw.width / measure / textExtents before any font is set don't crash | [CC0-1.0](../LICENSE) | [🖼](#regress-measure-before-font) | 31 MB | 0.15 s |
 | [`regress/menu_callbacks_freed`](#regress-menu-callbacks-freed) | regression test | menu item callbacks freed on clear/remove/re-add/delete | [CC0-1.0](../LICENSE) | [🖼](#regress-menu-callbacks-freed) | 34 MB | 0.16 s |
 | [`regress/message_percent`](#regress-message-percent) | regression test | dialog text containing % | [CC0-1.0](../LICENSE) | [🖼](#regress-message-percent) | 37 MB | 0.28 s |
-| [`regress/nested_loop_ended_by_task`](#regress-nested-loop-ended-by-task) | regression test | a nested loop ended by an App.execute task returns without another event | [CC0-1.0](../LICENSE) |  | 31 MB | 0.14 s |
+| [`regress/nested_loop_ended_by_task`](#regress-nested-loop-ended-by-task) | regression test | a nested loop ended by an App.execute task returns without another event | [CC0-1.0](../LICENSE) |  | 31 MB | 0.16 s |
 | [`regress/nul_in_strings`](#regress-nul-in-strings) | regression test | a label with an embedded NUL is cut at the NUL | [CC0-1.0](../LICENSE) | [🖼](#regress-nul-in-strings) | 88 MB | 0.17 s |
 | [`regress/offscreen_readback`](#regress-offscreen-readback) | regression test | offscreen and image-surface readback | [CC0-1.0](../LICENSE) | [🖼](#regress-offscreen-readback) | 88 MB | 0.17 s |
 | [`regress/program_should_quit`](#regress-program-should-quit) | regression test | runUntilQuit returns when FLTK's program_should_quit flag is set (macOS Quit) | [CC0-1.0](../LICENSE) |  | 31 MB | 0.13 s |
@@ -199,7 +199,7 @@ Projects (pinned commits):
 | [`regress/widget_lifecycle`](#regress-widget-lifecycle) | regression test | widget lifetime: deletion, canonical handles, foreign widgets | [CC0-1.0](../LICENSE) | [🖼](#regress-widget-lifecycle) | 88 MB | 0.17 s |
 | [`regress/window_callback_close`](#regress-window-callback-close) | regression test | a window callback replaces the default hide on close | [CC0-1.0](../LICENSE) | [🖼](#regress-window-callback-close) | 35 MB | 0.19 s |
 | [`regress/window_in_current_group`](#regress-window-in-current-group) | regression test | a window created before end() is embedded; Window(w, h, title) is always top-level | [CC0-1.0](../LICENSE) | [🖼](#regress-window-in-current-group) | 88 MB | 0.17 s |
-| [`regress/window_show_delete_in_task`](#regress-window-show-delete-in-task) | regression test | windows shown and deleted from App.execute tasks don't leak native memory | [CC0-1.0](../LICENSE) |  | 34 MB | 1.64 s |
+| [`regress/window_show_delete_in_task`](#regress-window-show-delete-in-task) | regression test | windows shown and deleted from App.execute tasks don't leak native memory | [CC0-1.0](../LICENSE) |  | 35 MB | 2.02 s |
 | [`rs/animations`](#rs-animations) | fltk-rs | [fltk-rs `fltk/examples/animations.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/animations.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-animations) | 104 MB | 0.48 s |
 | [`rs/calculator`](#rs-calculator) | fltk-rs | [fltk-rs `fltk/examples/calculator.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-calculator) | 108 MB | 0.18 s |
 | [`rs/calculator2`](#rs-calculator2) | fltk-rs | [fltk-rs `fltk/examples/calculator2.rs`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/examples/calculator2.rs) | [MIT](../examples/ports/licenses/fltk-rs-MIT.txt) | [🖼](#rs-calculator2) | 108 MB | 0.20 s |
@@ -2478,15 +2478,16 @@ with "%s", so the text must arrive verbatim (and we must not escape it).
 `regress/nested_loop_ended_by_task`: [test source](../examples/upstream/src/main/scala/regress/NestedLoopEndedByTask.scala)
 
 - **Regression test:** a nested loop ended by an App.execute task returns without another event
-- **Resources (smoke run):** memory 31 MB (peak RSS 100 MB), CPU 0.14 s over 1.2 s
+- **Resources (smoke run):** memory 31 MB (peak RSS 100 MB), CPU 0.16 s over 1.2 s
 - **Reference:** [Fl_Darwin_System_Driver::wait: checks, then sleep](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/Fl_cocoa.mm)
 
 A nested event loop (a modal dialog) ended by a task (`App.execute`, which is how `gui.exec`
 runs) could stay "open" forever: inside a nested loop the task ran from
 FLTK's check callback, which comes before FLTK's sleep in `Fl::wait`, so
 the dialog's loop only looked at `shown()` again after an event that never
-came. The drain now wakes the loop when it ran a task. Found by the fp
-fltktest/message hanging on its last dialog (intermittently).
+came. Tasks now run from an FLTK awake callback, after which `Fl::wait`
+returns. Found by the fp fltktest/message hanging on its last dialog
+(intermittently).
 
 ### regress-nul-in-strings
 
@@ -2884,7 +2885,7 @@ Our `Window(w, h, title)` does the same, so it is always top-level, while
 `regress/window_show_delete_in_task`: [test source](../examples/upstream/src/main/scala/regress/WindowShowDeleteInTask.scala)
 
 - **Regression test:** windows shown and deleted from App.execute tasks don't leak native memory
-- **Resources (smoke run):** memory 34 MB (peak RSS 103 MB), CPU 1.64 s over 2.7 s
+- **Resources (smoke run):** memory 35 MB (peak RSS 104 MB), CPU 2.02 s over 2.4 s
 - **Reference:** [docs/FINDINGS.md 1.11](../docs/FINDINGS.md)
 - **Reference:** [our task queue (App.drain)](../modules/fltk-core/src/main/scala/fltk/App.scala)
 - **Reference:** [found by the fp soak test](../examples/fp/src/main/scala/harness/FpSoak.scala)
@@ -2893,7 +2894,8 @@ Windows shown and deleted by tasks queued with `App.execute` (which is how
 the cats-effect layer runs all GUI work) leaked about 0.5 MB of native
 memory each on macOS: tasks ran outside the autorelease pool FLTK keeps
 around event handling, so the Cocoa objects they autoreleased were never
-freed. `App` now runs each task in its own pool. This shows and deletes 100
+freed. `App` now runs tasks from an FLTK awake callback, inside the wait
+and its pool. This shows and deletes 100
 windows from tasks and checks native memory in use (macOS
 `malloc_zone_statistics`) after a warm-up of 10.
 

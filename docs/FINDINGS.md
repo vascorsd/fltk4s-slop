@@ -126,8 +126,12 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Effect:** about 0.5 MB of native memory per window shown and then deleted from a task. A program
   that builds dialogs as windows from tasks grew without bound. Callbacks and timers were never
   affected, which is why `examples/soak` (timer driven) stayed flat.
-- **Fixed here:** `drain` runs each task inside its own pool (`objc_autoreleasePoolPush`/`Pop`,
-  macOS only).
+- **Fixed here:** tasks run from an FLTK awake callback (`Fl_awake_callback`), which FLTK calls
+  inside `Fl::wait`, so inside its pool, nested loops included (on macOS from the event its select
+  thread posts for the wake-up pipe, `DataReady` in Fl_cocoa.mm; on Linux from the pipe's fd
+  callback, `thread_awake_cb` in Fl_Posix_System_Driver.cxx). The first fix pushed an Objective-C
+  pool around each task; that bound the Objective-C runtime, which the library mustn't (it stays
+  portable and calls only cfltk).
 - **Test:** `regress/window_show_delete_in_task` shows and deletes 100 windows from tasks, with the
   event loop running in between. Native memory in use (`malloc_zone_statistics`; RSS is useless
   here, it swings by hundreds of MB as the allocator caches freed memory) grew 48 MB without the
@@ -639,7 +643,7 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
 | `rs/editor`, `rs/editor2`: Java's `Files.exists(Paths.get(""))` is true (the current directory), Rust's `PathBuf::new().exists()` is false, so Save with no file open tried to write over the current directory. | Check for the empty path. Found by the fp port. |
 | `fltk-effect` `child` created widgets parentless and then added them. FLTK hides a window created without a parent, so subwindows weren't shown and took the focus. | Create inside the group (`regress/effect_child_window`). Found by an fp-vs-core screenshot. |
 | `fltk-effect` `child` put a macOS `SysMenuBar` back into its group after FLTK took it out, so it used 30 px of the window. | Leave it out (`regress/effect_sys_menu_bar`). Found by an fp-vs-core screenshot. |
-| Tasks queued with `App.execute` ran outside FLTK's autorelease pool on macOS, leaking about 0.5 MB per window shown and deleted from a task (1.11). | `App.drain` runs each task in its own pool (`regress/window_show_delete_in_task`). Found by the fp soak test. |
+| Tasks queued with `App.execute` ran outside FLTK's autorelease pool on macOS, leaking about 0.5 MB per window shown and deleted from a task (1.11). | Tasks run from an FLTK awake callback, inside `Fl::wait` and its pool (`regress/window_show_delete_in_task`). Found by the fp soak test. |
 | Handles compared C++ addresses in `equals`: a deleted widget's (or closed buffer's, removed tree item's) handle was `==` to a new object malloc placed at the same address. | Widget handles are canonical, so `==` is identity; tree items, menu items and buffers are equal only while both are valid (`regress/handle_address_reuse`, which failed before). Found by [research/gc-cpp-interop.md](research/gc-cpp-interop.md). |
 | `Group.clear()` inside a child's callback deleted the child at once; cfltk's `Widget_Derived::handle` reads the widget after FLTK's `handle` returns (`cfl_widget.hpp`): use after free. | Inside callbacks `clear()` defers like `delete()` (`regress/research_findings`, which failed before: 3 C++ objects deleted inside the callback). Found by [research/moalyousef-ecosystem.md](research/moalyousef-ecosystem.md). |
 | `Tabs.value = tab` threw when `tab` was already selected: FLTK returns 0 for "no change" (`Fl_Tabs::value`). | Check membership with `find` (`regress/research_findings`). Same source. |

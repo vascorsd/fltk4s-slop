@@ -101,7 +101,6 @@ it wait forever.</p>
 <li><a href="../sys/fl.html#Fl_lock"><code>Fl_lock</code></a> <em>(blocking)</em> → C++ <code>Fl::lock</code> — cfltk: <code>return Fl::lock()</code></li>
 <li><a href="../sys/fl.html#Fl_awake"><code>Fl_awake</code></a> → C++ <code>Fl::awake</code> — cfltk: <code>Fl::awake()</code></li>
 <li><a href="../sys/fl.html#Fl_open_display"><code>Fl_open_display</code></a> → C++ <code>fl_open_display</code> — cfltk: <code>fl_open_display()</code></li>
-<li><a href="../sys/fl.html#Fl_add_check"><code>Fl_add_check</code></a> → C++ <code>Fl::add_check</code> — cfltk: <code>Fl::add_check(cb, arg)</code></li>
 </ul>
 <h3 id="isGuiThread"><a class="anchor" href="#isGuiThread"><code>isGuiThread</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> isGuiThread: Boolean</code></pre>
@@ -153,13 +152,29 @@ called: <code>while App.waitEvent() do ...</code> (<code>wait</code> is taken by
 <pre><code class="language-scala"><span class="k">def</span> execute(task: Runnable): Unit</code></pre>
 <p>Thread-safe: runs <code>task</code> on the GUI thread, soon.</p>
 <ul>
-<li><a href="../sys/fl.html#Fl_awake"><code>Fl_awake</code></a> → C++ <code>Fl::awake</code> — cfltk: <code>Fl::awake()</code></li>
+<li><a href="../sys/fl.html#Fl_init_all"><code>Fl_init_all</code></a> → C++ <code>Fl::use_high_res_GL</code>, <code>fl_define_FL_ROUND_UP_BOX</code>, <code>fl_define_FL_SHADOW_BOX</code>, <code>fl_define_FL_ROUNDED_BOX</code>, <code>fl_define_FL_RFLAT_BOX</code>, <code>fl_define_FL_RSHADOW_BOX</code> — cfltk: 17-line body in <code>cfl.cpp</code> <em>(via <code>init</code>)</em></li>
+<li><a href="../sys/image.html#Fl_register_images"><code>Fl_register_images</code></a> → C++ <code>fl_register_images</code> — cfltk: <code>fl_register_images()</code> <em>(via <code>init</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_lock"><code>Fl_lock</code></a> <em>(blocking)</em> → C++ <code>Fl::lock</code> — cfltk: <code>return Fl::lock()</code> <em>(via <code>init</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_awake"><code>Fl_awake</code></a> → C++ <code>Fl::awake</code> — cfltk: <code>Fl::awake()</code> <em>(via <code>init</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_open_display"><code>Fl_open_display</code></a> → C++ <code>fl_open_display</code> — cfltk: <code>fl_open_display()</code> <em>(via <code>init</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event"><code>Fl_event</code></a> → C++ <code>Fl::event</code> — cfltk: <code>return Fl::event()</code> <em>(via <code>event</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_should_program_quit"><code>Fl_should_program_quit</code></a> → C++ <code>Fl::program_should_quit</code> — cfltk: <code>return Fl::program_should_quit()</code> <em>(via <code>loop</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_first_window"><code>Fl_first_window</code></a> → C++ <code>Fl::first_window</code> — cfltk: <code>return (void *)Fl::first_window()</code> <em>(via <code>loop</code>)</em></li>
+<li>... and 3 more</li>
 </ul>
 <h3 id="executionContext"><a class="anchor" href="#executionContext"><code>executionContext</code></a></h3>
 <pre><code class="language-scala"><span class="k">val</span> executionContext: ExecutionContext</code></pre>
 <p><a href="App.html#execute"><code>execute</code></a> as an <code>ExecutionContext</code> (what cats-effect&#x27;s <code>evalOn</code> takes).</p>
 <ul>
+<li><a href="../sys/fl.html#Fl_init_all"><code>Fl_init_all</code></a> → C++ <code>Fl::use_high_res_GL</code>, <code>fl_define_FL_ROUND_UP_BOX</code>, <code>fl_define_FL_SHADOW_BOX</code>, <code>fl_define_FL_ROUNDED_BOX</code>, <code>fl_define_FL_RFLAT_BOX</code>, <code>fl_define_FL_RSHADOW_BOX</code> — cfltk: 17-line body in <code>cfl.cpp</code> <em>(via <code>execute</code>)</em></li>
+<li><a href="../sys/image.html#Fl_register_images"><code>Fl_register_images</code></a> → C++ <code>fl_register_images</code> — cfltk: <code>fl_register_images()</code> <em>(via <code>execute</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_lock"><code>Fl_lock</code></a> <em>(blocking)</em> → C++ <code>Fl::lock</code> — cfltk: <code>return Fl::lock()</code> <em>(via <code>execute</code>)</em></li>
 <li><a href="../sys/fl.html#Fl_awake"><code>Fl_awake</code></a> → C++ <code>Fl::awake</code> — cfltk: <code>Fl::awake()</code> <em>(via <code>execute</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_open_display"><code>Fl_open_display</code></a> → C++ <code>fl_open_display</code> — cfltk: <code>fl_open_display()</code> <em>(via <code>execute</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_event"><code>Fl_event</code></a> → C++ <code>Fl::event</code> — cfltk: <code>return Fl::event()</code> <em>(via <code>execute</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_should_program_quit"><code>Fl_should_program_quit</code></a> → C++ <code>Fl::program_should_quit</code> — cfltk: <code>return Fl::program_should_quit()</code> <em>(via <code>execute</code>)</em></li>
+<li><a href="../sys/fl.html#Fl_first_window"><code>Fl_first_window</code></a> → C++ <code>Fl::first_window</code> — cfltk: <code>return (void *)Fl::first_window()</code> <em>(via <code>execute</code>)</em></li>
+<li>... and 3 more</li>
 </ul>
 <h3 id="onError"><a class="anchor" href="#onError"><code>onError</code></a></h3>
 <pre><code class="language-scala"><span class="k">var</span> onError: Throwable =&gt; Unit</code></pre>

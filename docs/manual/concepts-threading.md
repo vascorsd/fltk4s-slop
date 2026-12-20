@@ -16,9 +16,10 @@ draws, which is on the GUI thread anyway. [`App.isGuiThread`](api:App.isGuiThrea
 it turns a crash, or a race that shows up once a week, into an exception at the line that caused it.
 
 `App.init` does five things once: it initialises FLTK, registers the image formats, takes FLTK's lock
-(which turns on FLTK's thread support), opens the display, and installs a check callback that runs
-queued tasks inside nested event loops (dialogs, popup menus)
-([App.scala](../../modules/fltk-core/src/main/scala/fltk/App.scala)).
+(which turns on FLTK's thread support), and opens the display
+([App.scala](../../modules/fltk-core/src/main/scala/fltk/App.scala)). Queued tasks run from an FLTK
+awake callback, inside `Fl::wait`: in nested event loops too (dialogs, popup menus), and on macOS
+inside the autorelease pool FLTK keeps around each wait.
 
 ## The event loop
 

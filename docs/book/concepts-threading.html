@@ -87,9 +87,10 @@ process&#x27;s main thread, which it is when you start from a plain <code>@main<
 draws, which is on the GUI thread anyway. <a href="api/core/App.html#isGuiThread"><code>App.isGuiThread</code></a> tells you where you are. The check is cheap, and
 it turns a crash, or a race that shows up once a week, into an exception at the line that caused it.</p>
 <p><code>App.init</code> does five things once: it initialises FLTK, registers the image formats, takes FLTK&#x27;s lock
-(which turns on FLTK&#x27;s thread support), opens the display, and installs a check callback that runs
-queued tasks inside nested event loops (dialogs, popup menus)
-(<a href="../../modules/fltk-core/src/main/scala/fltk/App.scala">App.scala</a>).</p>
+(which turns on FLTK&#x27;s thread support), and opens the display
+(<a href="../../modules/fltk-core/src/main/scala/fltk/App.scala">App.scala</a>). Queued tasks run from an FLTK
+awake callback, inside <code>Fl::wait</code>: in nested event loops too (dialogs, popup menus), and on macOS
+inside the autorelease pool FLTK keeps around each wait.</p>
 <h2 id="the-event-loop"><a class="anchor" href="#the-event-loop">The event loop</a></h2>
 <div class="table-wrap"><table>
 <thead><tr><th>Call</th><th>What it does</th></tr></thead>

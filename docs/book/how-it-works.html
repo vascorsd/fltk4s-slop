@@ -606,14 +606,14 @@ svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
 <text x="230" y="151.5" class="m" text-anchor="middle">= IO(thunk).evalOn(App.executionContext)</text>
 <rect x="40" y="182" width="380" height="54" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
 <text x="230" y="204.5" class="c" text-anchor="middle">App.execute(task)</text>
-<text x="230" y="221.5" class="m" text-anchor="middle">queue.add(task); Fl_awake() once</text>
+<text x="230" y="221.5" class="m" text-anchor="middle">queue.add(task); Fl_awake_callback once</text>
 <path d="M230 166 L230 182" class="ln" marker-end="url(#ah-threads)"/>
 <rect x="480" y="112" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
 <text x="670" y="134.5" class="c" text-anchor="middle">Fl_wait_for(forever)</text>
 <text x="670" y="151.5" class="m" text-anchor="middle">sleeps: @blocking, the GC doesn't wait for it</text>
 <rect x="480" y="182" width="380" height="54" rx="8" fill="rgba(59,125,216,.14)" stroke="#3b7dd8" stroke-width="1.5"/>
-<text x="670" y="204.5" class="c" text-anchor="middle">drain(): for each task</text>
-<text x="670" y="221.5" class="m" text-anchor="middle">autorelease pool push, run, pop</text>
+<text x="670" y="204.5" class="c" text-anchor="middle">awake callback: drain()</text>
+<text x="670" y="221.5" class="m" text-anchor="middle">inside Fl::wait (and its pool on macOS)</text>
 <path d="M420 209 L480 139" class="ln" marker-end="url(#ah-threads)"/>
 <path d="M670 166 L670 182" class="ln" marker-end="url(#ah-threads)"/>
 <rect x="40" y="252" width="380" height="40" rx="8" fill="rgba(31,154,166,.14)" stroke="#1f9aa6" stroke-width="1.5"/>
@@ -639,8 +639,9 @@ svg.dg .grid { stroke: var(--dg-line); stroke-width: 1; fill: none; }
 <p>FLTK runs on one thread, here the main thread, which spends most of its time asleep in <code>Fl::wait</code>.
 Everything that touches widgets runs there. Other threads hand it work through a queue:</p>
 <ul>
-<li><a href="api/core/App.html#execute"><code>App.execute</code></a> adds a task and wakes the loop with <code>Fl::awake</code>. The loop runs
-the queued tasks between events, each inside its own autorelease pool on macOS.</li>
+<li><a href="api/core/App.html#execute"><code>App.execute</code></a> adds a task and posts an FLTK awake callback
+(<code>Fl::awake(cb, data)</code>), which FLTK runs inside its wait, in nested loops too: on macOS inside the
+autorelease pool it keeps around each wait.</li>
 <li>In the fp layer, <a href="api/effect/Gui.html#exec"><code>gui.exec</code></a> is <code>IO(thunk).evalOn(App.executionContext)</code>:
 the same queue, seen as a cats-effect execution context.</li>
 <li>Events go the other way through fltk-effect&#x27;s hubs. The callback takes a snapshot of the event at

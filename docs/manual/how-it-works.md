@@ -144,8 +144,9 @@ lists the functions in each group.
 FLTK runs on one thread, here the main thread, which spends most of its time asleep in `Fl::wait`.
 Everything that touches widgets runs there. Other threads hand it work through a queue:
 
-- [`App.execute`](api:App.execute) adds a task and wakes the loop with `Fl::awake`. The loop runs
-  the queued tasks between events, each inside its own autorelease pool on macOS.
+- [`App.execute`](api:App.execute) adds a task and posts an FLTK awake callback
+  (`Fl::awake(cb, data)`), which FLTK runs inside its wait, in nested loops too: on macOS inside the
+  autorelease pool it keeps around each wait.
 - In the fp layer, [`gui.exec`](api:effect.Gui.exec) is `IO(thunk).evalOn(App.executionContext)`:
   the same queue, seen as a cats-effect execution context.
 - Events go the other way through fltk-effect's hubs. The callback takes a snapshot of the event at

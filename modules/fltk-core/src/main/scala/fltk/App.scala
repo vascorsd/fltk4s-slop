@@ -3,7 +3,6 @@ package fltk
 import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.atomic.AtomicBoolean
 import scala.concurrent.ExecutionContext
-import scala.scalanative.meta.LinktimeInfo
 import scala.scalanative.runtime.{fromRawPtr, Intrinsics}
 import scala.scalanative.unsafe.*
 import scala.scalanative.unsigned.*
@@ -45,8 +44,9 @@ object App extends AppExtras:
       fltk.sys.image.Fl_register_images()
       fl.Fl_lock() // enables FLTK's thread support (Fl_awake from other threads)
       fl.Fl_open_display()
-      fl.Fl_add_check(drainCheck, null) // see "running work on the GUI" below
       guiThread = Thread.currentThread()
+      // tasks queued before there was an event loop to wake (see "running work on the GUI")
+      if !tasks.isEmpty && wakePending.compareAndSet(false, true) then postDrain()
   }
 
   def isGuiThread: Boolean = guiThread eq Thread.currentThread()
@@ -94,8 +94,7 @@ object App extends AppExtras:
   def waitEvent(): Boolean =
     checkThread()
     def goOn = !quitRequested && fl.Fl_should_program_quit() == 0 && fl.Fl_first_window() != null
-    loopDrain()
-    val more = goOn && { fl.Fl_wait_for(Forever); loopDrain(); goOn }
+    val more = goOn && { fl.Fl_wait_for(Forever); drainIfNotPosted(); goOn }
     if !more then quitRequested = false
     more
 
@@ -115,59 +114,63 @@ object App extends AppExtras:
       !(untilNoWindows && fl.Fl_first_window() == null)
     try
       while keepGoing do
-        loopDrain()
-        // @blocking: sleeps until an event, a timer or a wake-up. Not
-        // `Fl_wait()`: that one returns at once while no window is shown
-        // (`if (!Fl_X::first) return 0;` in Fl.cxx) and the loop would spin.
-        if keepGoing then fl.Fl_wait_for(Forever)
-      loopDrain()
+        // @blocking: sleeps until an event, a timer or a wake-up, and runs
+        // them (queued tasks included). Not `Fl_wait()`: that one returns at
+        // once while no window is shown (`if (!Fl_X::first) return 0;` in
+        // Fl.cxx) and the loop would spin.
+        fl.Fl_wait_for(Forever)
+        drainIfNotPosted()
+      // what is still queued when the loop ends (e.g. releasing resources)
+      val _ = drain()
     finally quitRequested = false
 
   // ----------------------------------------------- running work on the GUI --
   //
-  // Queued tasks run in two places, both on the GUI thread:
-  //  1. our own loop above, in between waits: tasks run outside of any FLTK
-  //     callback, so a task may itself run a nested event loop (a modal
-  //     dialog);
-  //  2. an FLTK "check" callback, which FLTK calls at the start of every wait,
-  //     so while a nested loop runs (e.g. that dialog), tasks keep flowing.
-  // `Fl_awake()` interrupts whichever wait is sleeping.
+  // Queued tasks run in an FLTK awake callback (`Fl::awake(cb, data)`), which
+  // FLTK calls from inside `Fl::wait` on the GUI thread: on Linux from the
+  // wake-up pipe's fd callback (Fl_Posix_System_Driver.cxx, `thread_awake_cb`),
+  // on macOS from the event that FLTK's select thread posts for that pipe
+  // (Fl_cocoa.mm, `DataReady`). So they run where FLTK's callbacks run:
+  //  - inside the wait, on macOS inside the autorelease pool FLTK keeps around
+  //    each wait (Fl_cocoa.mm#L853-L877). Tasks run between waits used to
+  //    leak about 0.5 MB per window shown and deleted (docs/FINDINGS.md 1.11);
+  //  - in nested loops too (a modal dialog, a menu), since every `Fl::wait`
+  //    runs awake callbacks, so a task may itself run a nested loop;
+  //  - and the wait returns after them, so a task that ends a nested loop
+  //    (hides its dialog) is seen at once.
+  // One callback is posted per batch (`wakePending`); it drains the queue.
 
   /** Thread-safe: runs `task` on the GUI thread, soon. */
   def execute(task: Runnable): Unit =
     tasks.add(task)
     // One pending wake-up is enough for any number of tasks. Before init
-    // there's no event loop to wake: `loop` drains the queue when it starts.
-    if guiThread != null && wakePending.compareAndSet(false, true) then fl.Fl_awake()
+    // there's no event loop to wake: init posts one if tasks are waiting.
+    if guiThread != null && wakePending.compareAndSet(false, true) then postDrain()
 
   /** [[execute]] as an `ExecutionContext` (what cats-effect's `evalOn` takes). */
   val executionContext: ExecutionContext = new ExecutionContext:
     def execute(r: Runnable): Unit         = App.execute(r)
     def reportFailure(t: Throwable): Unit  = App.reportError(t)
 
-  private var loopDraining = false // GUI thread only
+  // Set when FLTK's awake ring (1023 entries, FINDINGS 1.3) was full: the
+  // tasks then run after the wait instead, outside its autorelease pool.
+  @volatile private var postFailed = false
 
-  private def loopDrain(): Unit =
-    loopDraining = true
-    try drain()
-    finally loopDraining = false
+  private def postDrain(): Unit =
+    if fl.Fl_awake_callback(drainAwake, null) != 0 then
+      postFailed = true
+      fl.Fl_awake()
 
-  // Only drain when a nested loop is running: started by a task we're running
-  // (loopDraining) or by a widget callback (depth > 0). The checks run at the
-  // start of our own top-level wait are skipped: our loop drains right after.
+  private def drainIfNotPosted(): Unit =
+    if postFailed then
+      postFailed = false
+      val _ = drain()
+
   // Called by FLTK: nothing may unwind into C. drain() reports non-fatal errors
   // per task; noUnwind stops fatal ones (without counting as a callback, so
   // deleting widgets from these tasks isn't deferred).
-  //
-  // FLTK runs checks first and then sleeps (Fl_Darwin_System_Driver::wait:
-  // Fl_System_Driver::wait, then do_queued_events). A task run here may end
-  // the nested loop (hide a modal dialog), but that loop only looks again
-  // after the sleep: with nothing else to wake it, it slept forever (the fp
-  // fltktest/message hung on its last dialog). So wake it if a task ran.
-  private val drainCheck: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
-    Callbacks.noUnwind(
-      if (App.loopDraining || Callbacks.depth > 0) && App.drain() > 0 then fl.Fl_awake()
-    )
+  private val drainAwake: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
+    Callbacks.noUnwind { val _ = App.drain() }
   }
 
   /** Runs the queued tasks; returns how many ran. */
@@ -177,21 +180,15 @@ object App extends AppExtras:
     while more do
       // Clear the flag before EVERY poll, so a drain only ends after an empty
       // poll made with the flag cleared: any task added after that sets it
-      // and wakes us. (Clearing it once at the start loses wake-ups when a
-      // task's nested event loop consumes the wake-up.)
+      // and posts another callback. (Clearing it once at the start loses
+      // wake-ups when a task's nested event loop runs that callback.)
       wakePending.set(false)
       val task = tasks.poll()
       if task == null then more = false
       else
         ran += 1
-        // macOS: tasks run outside Fl::wait, so outside the autorelease pool
-        // FLTK keeps around event handling. Cocoa objects autoreleased by a
-        // task (showing, hiding, deleting windows) would never be freed:
-        // about 0.5 MB per window shown and deleted (docs/FINDINGS.md 1.11).
-        val pool = if LinktimeInfo.isMac then ObjC.objc_autoreleasePoolPush() else null
         try task.run()
         catch case NonFatal(t) => reportError(t)
-        finally if LinktimeInfo.isMac then ObjC.objc_autoreleasePoolPop(pool)
     ran
 
   // ------------------------------------------------------------ errors ----
@@ -405,11 +402,3 @@ object Screen extends ScreenExtras:
   private def xywh(f: (Ptr[CInt], Ptr[CInt], Ptr[CInt], Ptr[CInt]) => Unit) =
     App.checkThread()
     Zone { val a = alloc[CInt](4); f(a, a + 1, a + 2, a + 3); (a(0), a(1), a(2), a(3)) }
-
-/** The Objective-C runtime's autorelease pools (macOS only: every call is
-  * guarded by `LinktimeInfo.isMac`, so other platforms don't link it).
-  */
-@extern
-private[fltk] object ObjC:
-  def objc_autoreleasePoolPush(): Ptr[Byte] = extern
-  def objc_autoreleasePoolPop(pool: Ptr[Byte]): Unit = extern
