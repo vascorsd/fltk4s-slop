@@ -16,12 +16,8 @@ import fltk.*
   * FLTK's `swap_children(int, int)` is the item version here (cfltk has that
   * one), given the same two children.
   */
-object TreeCustomSort extends harness.Example:
-  def source = harness.Source.fltk("examples/tree-custom-sort.cxx")
-
+object TreeCustomSort:
   private var gTree: Tree = null
-  private var fwd: Button = null
-  private var rev: Button = null
 
   // Resort the tree
   private def mySortCallback(dir: Int): Unit = // forward or reverse
@@ -37,7 +33,7 @@ object TreeCustomSort extends harness.Example:
           case _  => ()
     gTree.redraw()
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     // Randomize the random number generator
     val rand = scala.util.Random(System.currentTimeMillis())
 
@@ -53,24 +49,9 @@ object TreeCustomSort extends harness.Example:
       gTree.add((rand.nextDouble() * 1000000).toLong.toString)
 
     // Add some sort buttons
-    fwd = Button(10, win.h - 40, 80, 20, "Fwd"); fwd.setCallback(_ => mySortCallback(1))
-    rev = Button(20 + 80, win.h - 40, 80, 20, "Rev"); rev.setCallback(_ => mySortCallback(-1))
+    val fwd = Button(10, win.h - 40, 80, 20, "Fwd"); fwd.setCallback(_ => mySortCallback(1))
+    val rev = Button(20 + 80, win.h - 40, 80, 20, "Rev"); rev.setCallback(_ => mySortCallback(-1))
     win.end()
     win.resizable(win)
     win.show()
     App.run()
-
-  override def selfTest(): Unit =
-    def numbers = gTree.root.get.children.map(_.label.toLong)
-    val before = numbers
-    // add() doesn't duplicate an existing label, so a repeated number makes it fewer than 200
-    assert(before.size > 190 && before.forall(n => n >= 0 && n <= 1000000), s"${before.size} items")
-    fwd.doCallback()
-    assert(numbers == before.sorted, s"Fwd: ${numbers.take(5)}...")
-    rev.doCallback()
-    assert(numbers == before.sorted.reverse, s"Rev: ${numbers.take(5)}...")
-    // the item objects move (labels are unique): the last one goes to the top
-    val root = gTree.root.get
-    val last = root.child(root.childCount - 1).get
-    fwd.doCallback()
-    assert(root.child(0).get.label == last.label, "Fwd didn't move the smallest item to the top")

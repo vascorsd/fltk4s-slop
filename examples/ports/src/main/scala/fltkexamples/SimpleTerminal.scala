@@ -18,16 +18,11 @@ import fltk.*
   * `G_tty->printf(...)` is `append` of a formatted string; the date comes
   * from C's `ctime()`, as in the original.
   */
-object SimpleTerminal extends harness.Example:
-  def source = harness.Source.fltk("examples/simple-terminal.cxx")
-
+object SimpleTerminal:
   private val TerminalHeight = 120
 
   // Globals
-  private var gWin: DoubleWindow   = null
-  private var gBox: Frame          = null
-  private var gTty: fltk.Terminal  = null
-  private var ticks                = 0
+  private var gTty: fltk.Terminal = null
 
   private def now(): String = Zone {
     val lt = alloc[time_t]()
@@ -38,14 +33,13 @@ object SimpleTerminal extends harness.Example:
   // Append a date/time message to the terminal every 2 seconds
   private def tickCb(t: Timeout): Unit =
     gTty.append(s"Timer tick: \u001b[32m${now()}\u001b[0m\n")
-    ticks += 1
     t.repeat(2.0)
 
-  def run(): Unit =
-    gWin = DoubleWindow(500, 200 + TerminalHeight, "Your App")
+  def main(args: Array[String]): Unit =
+    val gWin = DoubleWindow(500, 200 + TerminalHeight, "Your App")
     gWin.begin()
 
-    gBox = Frame(0, 0, gWin.w, 200,
+    val gBox = Frame(0, 0, gWin.w, 200,
       "Your app GUI in this area.\n\n" +
       "Your app's debugging output in tty below")
 
@@ -58,16 +52,3 @@ object SimpleTerminal extends harness.Example:
     gWin.show()
     App.addTimeout(0.5)(tickCb)
     App.run()
-
-  override def selfTest(): Unit =
-    assert(gTty.ansi && gTty.y == 200 && gTty.h == TerminalHeight, s"terminal at ${gTty.y}, h ${gTty.h}")
-    assert(now().matches("""\w{3} \w{3} [ \d]\d \d\d:\d\d:\d\d \d{4}\n"""), s"ctime: ${now()}")
-
-  // The first tick (after 0.5 s) is in the terminal: the date in green, the rest not.
-  override def finalCheck(): Unit =
-    assert(ticks >= 1, "the timer never ticked")
-    val row = (0 until gTty.displayRows).map(gTty.u8cDispRow).find(_.text.startsWith("Timer tick: "))
-      .getOrElse(throw AssertionError(s"no tick line in:\n${gTty.text(true)}"))
-    val green = XtermColor.FgGreen
-    assert(row.col(12).fgColor == green && row.col(0).fgColor != green, s"colors: ${row.col(0)} ${row.col(12)}")
-    assert(row.text.drop(12).trim.matches("""\w{3} \w{3} [ \d]\d \d\d:\d\d:\d\d \d{4}"""), s"line: ${row.text.trim}")

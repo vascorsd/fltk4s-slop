@@ -17,8 +17,7 @@ import fltk.*
   * FLTK shares one Fl_Pixmap between both buttons; here each button keeps
   * its own copy (core's `image =` copies), so the pixmap is closed after.
   */
-object HowtoTextOverImageButton extends harness.Example:
-  def source = harness.Source.fltk("examples/howto-text-over-image-button.cxx")
+object HowtoTextOverImageButton:
 
   /* XPM */
   private val gradientXpm = Seq(
@@ -51,36 +50,17 @@ object HowtoTextOverImageButton extends harness.Example:
     "hiiiiiiijjjjjjjkkkkkkkklllllllmmmmmmmnnnnnnnnnoooooooppppppppqqqqqqrrrrrrrsssssssssttttttuuuuuuuuvvvvvvvwwwwwwwwxxxxxxyyyyyyyyzzzzzzzzz"
   )
 
-  private var but1: Button = null
-  private var but2: Button = null
-
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     val win = Window(160, 75, "test")                            // create window
     Using.resource(Pixmap(gradientXpm)) { gradient =>
-      but1 = Button(10, 10, 140, 25, "Button 1")                // create regular button
+      val but1 = Button(10, 10, 140, 25, "Button 1")            // create regular button
       but1.image = Some(gradient)                               // assign it an image
       but1.align = Align.ImageBackdrop | but1.align             // use image as a 'backdrop'
 
-      but2 = Button(10, 40, 140, 25, "Button 2")                // create second instance of button
+      val but2 = Button(10, 40, 140, 25, "Button 2")            // create second instance of button
       but2.image = Some(gradient)                               // assign it same image
       but2.align = Align.ImageBackdrop | but2.align             // use image as a 'backdrop'
     }
     win.end()
     win.show()
     App.run()
-
-  override def selfTest(): Unit =
-    for b <- Seq(but1, but2) do
-      val img = b.image.getOrElse(throw AssertionError(s"${b.label} has no image"))
-      assert(img.w == 135 && img.h == 20, s"${b.label}: image ${img.w}x${img.h}")
-      assert(b.align.has(Align.ImageBackdrop), s"${b.label}: align ${b.align.code}")
-      // drawn behind the label: light gray (#e0e0e0) on the left, darker (#909090) on the right
-      Using.resource(ImageSurface(b.w, b.h)) { surf =>
-        surf.draw(b)
-        Using.resource(surf.image()) { shot =>
-          val px = shot.toRgbData
-          def gray(x: Int, y: Int) = px((y * b.w + x) * 3) & 0xff
-          val (left, right) = (gray(8, 12), gray(132, 12))
-          assert(left >= 0xc8 && left <= 0xe0 && right >= 0x90 && right < 0xa8, s"${b.label}: no gradient backdrop ($left -> $right)")
-        }
-      }

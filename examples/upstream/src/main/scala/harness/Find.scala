@@ -32,22 +32,26 @@ object Find:
     case ws      => throw AssertionError(s"${ws.size} windows shown")
 
   /** Presses a key as the user would: sets FLTK's event data and sends a
-    * key-down to the only window shown. FLTK dispatches it as usual: to the
-    * focused widget and its parents, then as a shortcut to every widget
-    * (`Fl::handle_` in src/Fl.cxx). `text` is what the key types ("" for
-    * Enter, Esc, arrows); `state` the modifiers held. True if a widget used it.
+    * key-down to window `to` (by default the only window shown). FLTK
+    * dispatches it as usual: to the grab (an open menu) or the focused widget
+    * and its parents, then as a shortcut to every widget (`Fl::handle_` in
+    * src/Fl.cxx). `text` is what the key types ("" for Enter, Esc, arrows);
+    * `state` the modifiers held; `original` the key before NumLock is applied
+    * (`Fl::event_original_key`), when it differs: keypad 7 with NumLock off
+    * is `Key.Home` from `Key(Key.KP.code + '7')`. True if a widget used it.
     */
-  def key(k: Key, text: String = "", state: Shortcut = Shortcut.None): Boolean =
+  def key(k: Key, text: String = "", state: Shortcut = Shortcut.None, original: Option[Key] = None,
+          to: WindowExt = window): Boolean =
     val bytes = text.getBytes(java.nio.charset.StandardCharsets.UTF_8)
     require(bytes.length < KeyTextSize, s"key text '$text' is too long")
     for i <- bytes.indices do keyText(i) = bytes(i)
     keyText(bytes.length) = 0.toByte
     FlEvent.keysym = k.code
-    FlEvent.originalKeysym = k.code
+    FlEvent.originalKeysym = original.getOrElse(k).code
     FlEvent.text = keyText
     FlEvent.length = bytes.length
     FlEvent.state = state.code
-    App.handle(Event.KeyDown, window)
+    App.handle(Event.KeyDown, to)
 
   /** Types `s` into the focused widget, one key per character. */
   def typeText(s: String): Unit = s.foreach(c => key(Key.fromChar(c), c.toString))
@@ -94,9 +98,11 @@ object Find:
     item
 
   /** Mouse input as the user's: sets FLTK's event data and sends `e` (Push,
-    * Drag or Released) to `on`'s window, which FLTK dispatches as usual
+    * Drag, Released, or Move) to `on`'s window, which FLTK dispatches as usual
     * (`Fl::handle_` in src/Fl.cxx): a push goes to the widget under the
-    * point, drags and the release to the widget that took the push. (x, y)
+    * point, drags and the release to the widget that took the push; a move
+    * makes the widget under the point `App.belowMouse` (`Fl_Group::handle`,
+    * src/Fl_Group.cxx), as the user's mouse moving there first would. (x, y)
     * are window coordinates, like widgets' own x and y; `clicks` is 1 for the
     * second click of a double-click (`Fl::event_clicks`). True if a widget
     * used it.
@@ -110,8 +116,8 @@ object Find:
     FlMouse.clicks = clicks
     FlMouse.isClick = if e == Event.Drag then 0 else 1
     FlEvent.keysym = Key.Button.code + button // Fl::event_button() is e_keysym - FL_Button
-    // the buttons held: FL_BUTTON(n) in FL/Enumerations.H; none after a release
-    FlEvent.state = if e == Event.Released then 0 else 0x00800000 << button
+    // the buttons held: FL_BUTTON(n) in FL/Enumerations.H; none after a release or in a move
+    FlEvent.state = if e == Event.Released || e == Event.Move then 0 else 0x00800000 << button
     App.handle(e, win)
 
   /** A left click (push, then release) at (x, y) in `on`'s window. */

@@ -18,34 +18,28 @@ import fltk.*
   * The C++ Application subclasses Fl_Window; here it wraps one. File
   * access uses java.io where the C++ uses fl_fopen. FL_COMMAND is Meta on
   * macOS and Ctrl elsewhere. Core's `show()` throws on an error where the
-  * C++ gets -1 and ignores it. selfTest never shows the native dialog (not
-  * an FLTK window: it would block the test); it checks the menu and the
-  * file handling.
+  * C++ gets -1 and ignores it.
   *
   * Deviation: "Quit" ends the event loop (`App.quit()`) instead of calling
   * exit(0), so the program ends normally and cleans up.
   */
-object NativefilechooserSimpleApp extends harness.Example:
-  def source = harness.Source.fltk("examples/nativefilechooser-simple-app.cxx")
+object NativefilechooserSimpleApp:
 
   private val FlCommand = if scala.util.Properties.isMac then Shortcut.Meta else Shortcut.Ctrl
 
   final class Application extends WidgetWrapper[Window]:
     val widget = Window(400, 200, "Native File Chooser Example")
     private var fc: NativeFileChooser = null
-    var log = Vector.empty[String] // what was printed, for selfTest
-
-    private def out(s: String): Unit = { println(s); log :+= s }
 
     // Does file exist?
     def exist(filename: String): Boolean = File(filename).isFile
     // 'Open' the file
-    def open(filename: String): Unit = out(s"Open '$filename'")
+    def open(filename: String): Unit = println(s"Open '$filename'")
     // 'Save' the file
     //    Create the file if it doesn't exist
     //    and save something in it.
     def save(filename: String): Unit =
-      out(s"Saving '$filename'")
+      println(s"Saving '$filename'")
       if !exist(filename) then
         try
           val fp = FileWriter(filename) // create file if it doesn't exist
@@ -115,31 +109,8 @@ object NativefilechooserSimpleApp extends harness.Example:
     fc.presetFile = untitledDefault()
     widget.end()
 
-  private var app: Application = null
-
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     App.setScheme(Scheme.Gtk)
-    app = Application()
+    val app = Application()
     app.widget.show()
     App.run()
-
-  override def selfTest(): Unit =
-    val m = app.menu
-    for p <- Seq("&File/&Open", "&File/&Save", "&File/&Save As", "&File/&Quit") do
-      assert(m.findIndex(p) >= 0, s"no menu item $p")
-    assert(app.untitledDefault().endsWith("/untitled.txt"))
-    assert(app.box.label.startsWith("This demo shows") && app.box.align.has(Align.Wrap))
-    // save: creates a missing file with "Hello world.", leaves an existing one alone
-    val f = File.createTempFile("nfc-simple-app", ".txt")
-    try
-      f.delete()
-      app.save(f.getPath)
-      assert(app.exist(f.getPath), "save didn't create the file")
-      val text = scala.io.Source.fromFile(f).mkString
-      assert(text == "Hello world.\n", s"file holds '$text'")
-      val w = FileWriter(f); w.write("mine"); w.close()
-      app.save(f.getPath)
-      assert(scala.io.Source.fromFile(f).mkString == "mine", "save overwrote an existing file")
-      app.open(f.getPath)
-      assert(app.log == Vector(s"Saving '${f.getPath}'", s"Saving '${f.getPath}'", s"Open '${f.getPath}'"), app.log.mkString("|"))
-    finally f.delete()

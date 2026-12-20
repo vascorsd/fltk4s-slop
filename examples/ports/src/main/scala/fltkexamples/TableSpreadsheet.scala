@@ -14,16 +14,11 @@ import fltk.*
   * Enter or clicking elsewhere stores the value and the totals follow.
   *
   * The C++ Spreadsheet subclasses Fl_Table; here it is a wrapper around one.
-  * The table's event callback takes the context/row/col, the event and the
-  * way to pass the typed key to the input as parameters, so selfTest can run
-  * it without real clicks and key presses.
   *
   * Deviation: ESC ends the event loop (`App.quit()`) instead of calling
   * exit(0), so the program ends normally and cleans up.
   */
-object TableSpreadsheet extends harness.Example:
-  def source = harness.Source.fltk("examples/table-spreadsheet.cxx")
-
+object TableSpreadsheet:
   private val MaxCols = 10
   private val MaxRows = 10
 
@@ -31,9 +26,9 @@ object TableSpreadsheet extends harness.Example:
     val widget: fltk.Table = fltk.Table(x, y, w, h, l)
     private val table = widget
     // single instance of Fl_Int_Input widget (created inside the table, like the C++ one)
-    val input: IntInput = IntInput(w / 2, h / 2, 0, 0)
-    val values: Array[Array[Int]] = Array.ofDim[Int](MaxRows, MaxCols) // array of data for cells
-    var rowEdit, colEdit = 0                                            // row/col being modified
+    private val input: IntInput = IntInput(w / 2, h / 2, 0, 0)
+    private val values: Array[Array[Int]] = Array.ofDim[Int](MaxRows, MaxCols) // array of data for cells
+    private var rowEdit, colEdit = 0                                            // row/col being modified
 
     table.setCallback(_ => eventCallback2())
     table.when = CallbackTrigger.NotChanged | table.when
@@ -150,30 +145,24 @@ object TableSpreadsheet extends harness.Example:
 
     // Callback whenever someone clicks on different parts of the table
     private def eventCallback2(): Unit =
-      onTableEvent(table.callbackContext, table.callbackRow, table.callbackCol,
-        App.event, App.eventKey, App.eventText, () => input.handleEvent(App.event))
-
-    /** event_callback2's switch. `passKey` hands the typed key to the input
-      * (`input->handle(Fl::event())`).
-      */
-    def onTableEvent(context: TableContext, r: Int, c: Int, event: Event, key: Key, text: String,
-                     passKey: () => Unit): Unit =
-      context match
+      val r = table.callbackRow
+      val c = table.callbackCol
+      table.callbackContext match
         case TableContext.Cell =>                    // A table event occurred on a cell
-          event match                                // see what FLTK event caused it
+          App.event match                            // see what FLTK event caused it
             case Event.Push =>                       // mouse click?
               doneEditing()                          // finish editing previous
               if r != table.rows - 1 && c != table.cols - 1 then // only edit cells not in total's columns
                 startEditing(r, c)                   // start new edit
-            case Event.KeyDown if key == Key.Escape => // key press in table?
+            case Event.KeyDown if App.eventKey == Key.Escape => // key press in table?
               App.quit()                             // ESC closes app
             case Event.KeyDown =>
               doneEditing()                          // finish any previous editing
               if !(c == table.cols - 1 || r == table.rows - 1) then // no editing of totals column
-                text.headOption match
+                App.eventText.headOption match
                   case Some('0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '+' | '-') =>
                     startEditing(r, c)               // start new edit
-                    passKey()                        // pass typed char to input
+                    input.handleEvent(App.event)     // pass typed char to input
                   case Some('\r' | '\n') =>          // let enter key edit the cell
                     startEditing(r, c)               // start new edit
                   case _ => ()
@@ -187,11 +176,9 @@ object TableSpreadsheet extends harness.Example:
     val m = """^\s*([+-]?\d+)""".r.findFirstMatchIn(s)
     m.flatMap(x => x.group(1).toIntOption).getOrElse(0)
 
-  private var sheet: Spreadsheet = null
-
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     val win   = DoubleWindow(862, 322, "Table Spreadsheet")
-    sheet = Spreadsheet(10, 10, win.w - 20, win.h - 20)
+    val sheet = Spreadsheet(10, 10, win.w - 20, win.h - 20)
     val table = sheet.widget
     table.tabCellNav = true // enable tab navigation of table cells (instead of fltk widgets)
     table.tooltip = "Use keyboard to navigate cells:\n" +
@@ -213,52 +200,3 @@ object TableSpreadsheet extends harness.Example:
     win.resizable(table)
     win.show()
     App.run()
-
-  override def selfTest(): Unit =
-    val s     = sheet
-    val table = s.widget
-    val input = s.input
-    assert(table.rows == 11 && table.cols == 11 && table.colWidth(10) == 70 && table.rowHeight(10) == 25)
-    assert(input.parentWidget.exists(_.isGroup) && !input.visible && input.maximumSize == 5)
-    // initial values c + r*10 and totals
-    assert(s.values(2)(3) == 23 && s.sumCols(2) == 245 && s.sumRows(3) == 480 && s.sumAll() == 4950,
-      s"totals ${(s.sumCols(2), s.sumRows(3), s.sumAll())}")
-    def noKey(): Unit = throw AssertionError("no key should be passed to the input")
-    // click cell (2,3): the input appears over it, preloaded and all selected
-    s.onTableEvent(TableContext.Cell, 2, 3, Event.Push, Key.None, "", noKey)
-    val Some((x, y, w, h)) = table.findCell(TableContext.Cell, 2, 3): @unchecked
-    assert(input.visible && (input.x, input.y, input.w, input.h) == (x, y, w, h), s"input at ${(input.x, input.y, input.w, input.h)}")
-    assert(input.value == "23" && Set(input.position, input.mark) == Set(0, 2), s"input '${input.value}' ${input.position}..${input.mark}")
-    assert(table.getSelection == (2, 3, 2, 3), s"selection ${table.getSelection}")
-    // type 100 and press Enter (the input's callback)
-    input.value = "100"
-    input.doCallback()
-    assert(s.values(2)(3) == 100 && !input.visible, s"cell ${s.values(2)(3)}")
-    assert(s.sumCols(2) == 322 && s.sumRows(3) == 557 && s.sumAll() == 5027, s"totals ${(s.sumCols(2), s.sumRows(3), s.sumAll())}")
-    // clicks on totals don't edit
-    s.onTableEvent(TableContext.Cell, 10, 4, Event.Push, Key.None, "", noKey)
-    s.onTableEvent(TableContext.Cell, 4, 10, Event.Push, Key.None, "", noKey)
-    assert(!input.visible)
-    // typing '7' on cell (5,6): starts editing, the key replaces the selected text.
-    // The real passKey, input.handleEvent(App.event), needs FLTK's event state
-    // (the key's text), which can't be made up here: this one does what it does.
-    s.onTableEvent(TableContext.Cell, 5, 6, Event.KeyDown, Key('7'.toInt), "7",
-      () => input.replace(input.position min input.mark, input.position max input.mark, "7"))
-    assert(input.visible && input.value == "7" && (s.rowEdit, s.colEdit) == (5, 6), s"typed '${input.value}'")
-    // clicking a header finishes the edit
-    s.onTableEvent(TableContext.ColHeader, -1, 2, Event.Push, Key.None, "", noKey)
-    assert(!input.visible && s.values(5)(6) == 7 && (s.rowEdit, s.colEdit) == (0, 0))
-    // Enter on a cell edits it; clicking another cell stores the value
-    s.onTableEvent(TableContext.Cell, 0, 0, Event.KeyDown, Key.Enter, "\r", noKey)
-    assert(input.visible && input.value == "0")
-    input.value = "-12"
-    s.onTableEvent(TableContext.Cell, 9, 9, Event.Push, Key.None, "", noKey)
-    assert(s.values(0)(0) == -12 && input.visible && input.value == "99" && (s.rowEdit, s.colEdit) == (9, 9))
-    s.onTableEvent(TableContext.Table, -1, -1, Event.Push, Key.None, "", noKey)
-    assert(!input.visible && s.values(9)(9) == 99)
-    assert(s.sumAll() == 5027 - 49 - 12, s"sum ${s.sumAll()}")
-    // other keys on a cell, and keys on totals, don't edit
-    s.onTableEvent(TableContext.Cell, 1, 1, Event.KeyDown, Key('a'.toInt), "a", noKey)
-    s.onTableEvent(TableContext.Cell, 10, 1, Event.KeyDown, Key('5'.toInt), "5", noKey)
-    assert(!input.visible)
-    table.redraw()

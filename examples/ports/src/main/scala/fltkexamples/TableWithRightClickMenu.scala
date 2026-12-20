@@ -11,23 +11,16 @@ import fltk.*
 /** FLTK examples/table-with-right-click-menu.cxx: a 30x26 table; right-click
   * a cell or a column header for a context menu, built on the fly, whose
   * first (inactive) item names what was clicked.
-  *
-  * The menu-posting code takes the table's callback context/row/col and the
-  * way to pop the menu up as parameters, so selfTest can run it without a
-  * real right click and a blocking popup.
   */
-object TableWithRightClickMenu extends harness.Example:
-  def source = harness.Source.fltk("examples/table-with-right-click-menu.cxx")
+object TableWithRightClickMenu:
 
   private val MaxRows = 30
   private val MaxCols = 26 // A-Z
 
   private var table: fltk.Table = null
-  private var chosen            = Vector.empty[String] // what was printed, for selfTest
 
   // Post context menu at current event x,y
-  private def postContextMenu(context: TableContext, row: Int, col: Int,
-                              popup: MenuButton => Option[MenuItem] = _.popup()): Unit =
+  private def postContextMenu(context: TableContext, row: Int, col: Int): Unit =
     context match
       case TableContext.ColHeader | TableContext.Cell =>
         // Create context sensitive menu label
@@ -40,20 +33,14 @@ object TableWithRightClickMenu extends harness.Example:
           menu.addItem(s, Shortcut.None, MenuFlag.MenuDivider | MenuFlag.Inactive)
           menu.addItem("Item 1")
           menu.addItem("Item 2")
-          val item = popup(menu)
-          item.flatMap(_.label).foreach { l =>
-            println(s"You chose '$l'")
-            chosen :+= l
-          }
+          val item = menu.popup()
+          item.flatMap(_.label).foreach(l => println(s"You chose '$l'"))
         finally menu.delete() // the C++ menu is a local: gone at the end of the block
       case _ => ()
 
   // MyTable callback
-  private def myCallback(o: fltk.Table): Unit = onClick(o, App.eventButton)
-
-  /** The callback's body, with the mouse button as a parameter. */
-  private def onClick(o: fltk.Table, button: Int): Unit =
-    if button == 3 then // FL_RIGHT_MOUSE
+  private def myCallback(o: fltk.Table): Unit =
+    if App.eventButton == 3 then // FL_RIGHT_MOUSE
       postContextMenu(o.callbackContext, o.callbackRow, o.callbackCol)
 
   // Draw the row/col headings
@@ -100,29 +87,10 @@ object TableWithRightClickMenu extends harness.Example:
     t.setCallback(myCallback) // set a callback for the table
     t
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     val win = DoubleWindow(900, 400, "Table Simple")
     table = myTable(10, 10, 880, 380)
     win.end()
     win.resizable(table)
     win.show()
     App.run()
-
-  override def selfTest(): Unit =
-    assert(table.rows == MaxRows && table.cols == MaxCols && table.colWidth(25) == 80 && table.rowHeight(29) == 20)
-    assert(table.colResize && !table.rowResize)
-    // what a right click would show, and picking from it
-    var shown = Vector.empty[(String, Boolean)]
-    def pick(i: Int)(m: MenuButton): Option[MenuItem] =
-      shown = m.items.flatMap(it => it.label.map(_ -> it.active)).toVector
-      m.at(i)
-    postContextMenu(TableContext.Cell, 5, 2, pick(2))
-    assert(shown.take(3) == Vector("Cell C5" -> false, "Item 1" -> true, "Item 2" -> true), s"cell menu $shown")
-    postContextMenu(TableContext.ColHeader, -1, 25, pick(1))
-    assert(shown.headOption.contains("Column Z" -> false), s"header menu $shown")
-    postContextMenu(TableContext.Cell, 0, 0, _ => None) // dismissed
-    postContextMenu(TableContext.RowHeader, 3, 0, _ => throw AssertionError("no menu on row headers"))
-    assert(chosen == Vector("Item 2", "Item 1"), s"chosen $chosen")
-    // a callback with the left button posts nothing
-    onClick(table, 1)
-    assert(chosen.size == 2, s"chosen $chosen")

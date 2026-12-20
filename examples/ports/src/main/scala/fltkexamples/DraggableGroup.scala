@@ -17,13 +17,9 @@ import fltk.*
   * The C++ DraggableGroup subclasses Fl_Group and overrides `handle`; here it
   * is a wrapper around a Group with a `handle` hook that runs before
   * Fl_Group's own handling, which only runs if the hook didn't use the event,
-  * as in the C++ override. The hook takes the event position, button and the
-  * widget below the mouse as parameters, so selfTest can drag without a real
-  * mouse.
+  * as in the C++ override.
   */
-object DraggableGroup extends harness.Example:
-  def source = harness.Source.fltk("examples/draggable-group.cxx")
-
+object DraggableGroup:
   /** Class with draggable children, derived from Fl_Group.
     *
     * Use this class if you want the user to be able to drag the children
@@ -44,13 +40,13 @@ object DraggableGroup extends harness.Example:
   final class DraggableGroup(x: Int, y: Int, w: Int, h: Int, l: String = "") extends WidgetWrapper[Group]:
     val widget: Group = Group(x, y, w, h, l)
     private val g = widget
-    var xoff, yoff = 0                    // start offsets while dragging
-    var dragIndex  = 0                    // index of dragged child
-    var dragWidget: Widget | Null = null  // dragged child widget
+    private var xoff, yoff = 0                    // start offsets while dragging
+    private var dragIndex  = 0                    // index of dragged child
+    private var dragWidget: Widget | Null = null  // dragged child widget
 
     g.box = BoxType.UpBox
     g.superHandleFirst(false) // the hook first; Fl_Group::handle only if it returns false
-    g.handle((_, e) => handle(e, App.eventX, App.eventY, App.eventButton, App.belowMouse))
+    g.handle((_, e) => handle(e))
 
     /** Raise the dragged widget to the top (last child) of its group.
       *
@@ -73,16 +69,16 @@ object DraggableGroup extends harness.Example:
       * Fl_Group::handle(). Dragged widgets are limited inside the borders of
       * their parent group.
       */
-    def handle(e: Event, eventX: Int, eventY: Int, button: Int, belowMouse: Option[Widget]): Boolean =
+    def handle(e: Event): Boolean =
       e match
         case Event.Push =>
-          if button == 3 then // FL_RIGHT_MOUSE
-            belowMouse match
+          if App.eventButton == 3 then // FL_RIGHT_MOUSE
+            App.belowMouse match
               case Some(bm) if bm.parent.exists(_.raw == g.raw) =>
                 dragWidget = bm
                 // save pointer offsets relative to drag_widget's x/y position
-                xoff = eventX - bm.x
-                yoff = eventY - bm.y
+                xoff = App.eventX - bm.x
+                yoff = App.eventY - bm.y
                 topLevel(bm) // raise to top for visible feedback
                 g.redraw()
                 true
@@ -93,8 +89,8 @@ object DraggableGroup extends harness.Example:
           dragWidget match
             case null => false
             case dw: Widget =>
-              var nX = eventX - xoff // new x coordinate
-              var nY = eventY - yoff // new y coordinate
+              var nX = App.eventX - xoff // new x coordinate
+              var nY = App.eventY - yoff // new y coordinate
 
               // left/right and top/bottom border width (Fl::box_dx/box_dy)
               val bbx = g.box.dx
@@ -114,7 +110,7 @@ object DraggableGroup extends harness.Example:
 
         case Event.Released =>
           dragWidget match
-            case dw: Widget if button == 3 =>
+            case dw: Widget if App.eventButton == 3 =>
               // Optional: restore the original widget order in the group.
               // Remove the next statement (or comment it out) if not desired.
               g.insert(dw, dragIndex)
@@ -152,39 +148,32 @@ object DraggableGroup extends harness.Example:
   private val ttButton = "You can drag this button with the right mouse button " +
                          "and you can click it with the left mouse button."
 
-  // for selfTest
-  private var area, dobj, dobj3, dobj4: DraggableGroup = null
-  private var dobj2: Group                             = null
-  private var b1, b2, b3, b5: Frame                    = null
-  private var button1, button2: Button                 = null
-  private var status: Frame                            = null
-
   // main program:
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     val win = DoubleWindow(500, 500, "Drag children within their parent group")
 
-    area = DraggableGroup(0, 0, 500, 400, "Use the right mouse button (MB3)\nto drag objects")
+    val area = DraggableGroup(0, 0, 500, 400, "Use the right mouse button (MB3)\nto drag objects")
     area.widget.align = Align.Inside
     area.widget.tooltip = ttDrag
 
     // draggable group inside draggable area
-    dobj = DraggableGroup(5, 5, 140, 140, "DraggableGroup")
+    val dobj = DraggableGroup(5, 5, 140, 140, "DraggableGroup")
     dobj.widget.align = Align.Inside
-    b1 = Frame(25, 25, 20, 20)
+    val b1 = Frame(25, 25, 20, 20)
     b1.color = Color.Red
     b1.box = BoxType.FlatBox
-    b2 = Frame(105, 105, 20, 20)
+    val b2 = Frame(105, 105, 20, 20)
     b2.color = Color.Green
     b2.box = BoxType.FlatBox
     dobj.widget.end()
     dobj.widget.tooltip = ttDrag
 
     // regular group inside draggable area
-    dobj2 = Group(5, 280, 110, 110, "Fl_Group")
+    val dobj2 = Group(5, 280, 110, 110, "Fl_Group")
     dobj2.box = BoxType.DownBox
     dobj2.align = Align.Inside
-    b3 = Frame(15, 290, 20, 20)
+    val b3 = Frame(15, 290, 20, 20)
     b3.color = Color.Blue
     b3.box = BoxType.FlatBox
     val b4 = Frame(85, 360, 20, 20)
@@ -194,13 +183,13 @@ object DraggableGroup extends harness.Example:
     dobj2.tooltip = ttGroup
 
     // draggable group inside draggable area
-    dobj3 = DraggableGroup(245, 5, 150, 150, "DraggableGroup")
+    val dobj3 = DraggableGroup(245, 5, 150, 150, "DraggableGroup")
     dobj3.widget.align = Align.Inside
     dobj3.widget.tooltip = ttDrag
 
     // nested draggable group
-    dobj4 = DraggableGroup(250, 10, 50, 50)
-    b5 = Frame(255, 15, 15, 15)
+    val dobj4 = DraggableGroup(250, 10, 50, 50)
+    val b5 = Frame(255, 15, 15, 15)
     b5.color = Color.Black
     b5.box = BoxType.FlatBox
     val b6 = Frame(275, 30, 15, 15)
@@ -211,17 +200,17 @@ object DraggableGroup extends harness.Example:
 
     dobj3.widget.end()
 
-    button1 = Button(200, 350, 180, 40, "Fl_Button inside DraggableGroup")
+    val button1 = Button(200, 350, 180, 40, "Fl_Button inside DraggableGroup")
     button1.align = Align.Inside | Align.Wrap
     button1.tooltip = ttButton
 
     area.widget.end()
 
-    button2 = Button(200, 410, 180, 40, "Fl_Button outside DraggableGroup")
+    val button2 = Button(200, 410, 180, 40, "Fl_Button outside DraggableGroup")
     button2.align = Align.Inside | Align.Wrap
     button2.tooltip = "This is a normal button and can't be dragged."
 
-    status = Frame(0, 460, win.w, 40, "Messages ...")
+    val status = Frame(0, 460, win.w, 40, "Messages ...")
     status.box = BoxType.DownBox
 
     button1.setCallback(w => buttonCb(w, status))
@@ -232,55 +221,3 @@ object DraggableGroup extends harness.Example:
     win.show()
 
     App.run()
-
-  override def selfTest(): Unit =
-    def pos(w: Widget) = (w.x, w.y)
-    val d   = dobj.widget
-    val bbx = BoxType.UpBox.dx
-    val bby = BoxType.UpBox.dy
-    assert(d.find(b1) == 0 && d.childCount == 2)
-    // right-press on the red square in dobj (offset 5,5): it's raised to the top
-    assert(dobj.handle(Event.Push, 30, 30, 3, Some(b1)))
-    assert(d.find(b1) == 1 && (dobj.xoff, dobj.yoff) == (5, 5) && dobj.dragIndex == 0, s"raised to ${d.find(b1)}")
-    // drag it
-    assert(dobj.handle(Event.Drag, 60, 70, 3, None))
-    assert(pos(b1) == (55, 65), s"b1 at ${pos(b1)}")
-    // dragged too far: kept inside dobj's borders
-    assert(dobj.handle(Event.Drag, 1000, -50, 3, None))
-    assert(pos(b1) == (5 + 140 - 20 - bbx, 5 + bby), s"b1 clamped at ${pos(b1)}")
-    assert(dobj.handle(Event.Drag, -1000, 1000, 3, None))
-    assert(pos(b1) == (5 + bbx, 5 + 140 - 20 - bby), s"b1 clamped at ${pos(b1)}")
-    // release: the order is restored
-    assert(dobj.handle(Event.Released, 0, 0, 3, None))
-    assert(d.find(b1) == 0 && dobj.dragWidget == null)
-    // a drag without a press isn't used
-    assert(!dobj.handle(Event.Drag, 10, 10, 3, None))
-    // left button, or a widget that isn't a direct child: not dragged
-    assert(!dobj.handle(Event.Push, 30, 30, 1, Some(b1)))
-    assert(!area.handle(Event.Push, 30, 30, 3, Some(b1)))   // b1 belongs to dobj
-    assert(!area.handle(Event.Push, 20, 300, 3, Some(b3)))  // b3 belongs to the plain Fl_Group
-    assert(!dobj3.handle(Event.Push, 260, 20, 3, Some(b5))) // b5 belongs to the nested dobj4
-    assert(area.dragWidget == null && dobj3.dragWidget == null)
-    // drag the plain group in the area: its squares move with it
-    val b3At = pos(b3)
-    assert(area.handle(Event.Push, 10, 285, 3, Some(dobj2)))
-    assert(area.widget.find(dobj2) == area.widget.childCount - 1)
-    assert(area.handle(Event.Drag, 110, 185, 3, None))
-    assert(pos(dobj2) == (105, 180) && pos(b3) == (b3At._1 + 100, b3At._2 - 100), s"dobj2 at ${pos(dobj2)}, b3 at ${pos(b3)}")
-    assert(area.handle(Event.Released, 110, 185, 3, None))
-    assert(area.widget.find(dobj2) == 1, s"dobj2 back at ${area.widget.find(dobj2)}")
-    // and back
-    assert(area.handle(Event.Push, 110, 185, 3, Some(dobj2)) && area.handle(Event.Drag, 10, 285, 3, None))
-    assert(area.handle(Event.Released, 10, 285, 3, None))
-    assert(pos(dobj2) == (5, 280) && pos(b3) == b3At)
-    // move the red square back where it was
-    assert(dobj.handle(Event.Push, b1.x + 1, b1.y + 1, 3, Some(b1)) && dobj.handle(Event.Drag, 26, 26, 3, None))
-    assert(dobj.handle(Event.Released, 26, 26, 3, None) && pos(b1) == (25, 25), s"b1 at ${pos(b1)}")
-    // the buttons show a message, cleared by a single 2 s timeout
-    button1.doCallback()
-    assert(status.label == "button_cb: 'Fl_Button inside DraggableGroup'.\n", s"status '${status.label}'")
-    val first = statusTimeout.nn
-    button2.doCallback()
-    assert(status.label == "button_cb: 'Fl_Button outside DraggableGroup'.\n", s"status '${status.label}'")
-    assert(!first.active && statusTimeout.nn.active)
-    assert(button1.parent.exists(_.raw == area.widget.raw) && button2.parent.exists(_.raw != area.widget.raw))
