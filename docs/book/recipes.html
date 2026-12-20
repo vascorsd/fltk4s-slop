@@ -1542,7 +1542,7 @@ draws is left out).</p>
         <span class="k">val</span> col = t.callbackCol
         descending = col == sortedBy &amp;&amp; !descending <span class="c">// the same header again: reverse</span>
         sortedBy = col
-        shown = planets.sorted(<span class="k">if</span> descending <span class="k">then</span> ordering(col).reverse <span class="k">else</span> ordering(col))
+        shown = planets.sorted(<span class="k">using</span> <span class="k">if</span> descending <span class="k">then</span> ordering(col).reverse <span class="k">else</span> ordering(col))
         t.selectAllRows(TableRowSelectFlag.Deselect) <span class="c">// selections are row numbers, not planets</span>
         t.redraw()
     }

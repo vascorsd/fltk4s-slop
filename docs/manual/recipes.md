@@ -1743,7 +1743,7 @@ object PlanetTable:
         val col = t.callbackCol
         descending = col == sortedBy && !descending // the same header again: reverse
         sortedBy = col
-        shown = planets.sorted(if descending then ordering(col).reverse else ordering(col))
+        shown = planets.sorted(using if descending then ordering(col).reverse else ordering(col))
         t.selectAllRows(TableRowSelectFlag.Deselect) // selections are row numbers, not planets
         t.redraw()
     }
