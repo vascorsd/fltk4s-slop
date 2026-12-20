@@ -28,6 +28,7 @@ object ThreadsWindows extends harness.Example:
   private var frame: Frame     = null
   private var msgWind: Window  = null
   private var lastMessage      = ""
+  private var messages         = 0 // text messages received, one per finished worker
 
   private def setHelpText(v: HelpView, s: String): Unit =
     v.value = s
@@ -68,7 +69,7 @@ object ThreadsWindows extends harness.Example:
           case Message.Decrement  => frame.label = (label - 1).toString
           case Message.Activate   => butInc.activate(); butDec.activate()
           case Message.Deactivate => butInc.deactivate(); butDec.deactivate()
-          case Message.Msg(t)     => setHelpText(msgview, t); lastMessage = t; msgWind.show()
+          case Message.Msg(t)     => setHelpText(msgview, t); lastMessage = t; messages += 1; msgWind.show()
       }
 
   override def selfTest(): Unit =
@@ -79,5 +80,7 @@ object ThreadsWindows extends harness.Example:
 
   override def finalCheck(): Unit =
     assert(frame.label == "1", s"label '${frame.label}'")
+    // "1" is also the label after only the first worker: check all three reported.
+    assert(messages == 3, s"$messages of 3 workers reported")
     assert(butInc.active && butDec.active, "buttons left inactive")
     assert(msgWind.shown && (lastMessage == "Incremented" || lastMessage == "Decremented"), lastMessage)

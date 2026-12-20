@@ -26,6 +26,15 @@ import harness.Check
   * `SignallingRef`; dialogs are `gui.modal` calls, file I/O is IO. Quitting
   * completes `done` instead of calling `App.quit()`. Drag-and-drop is the
   * same core hook as in rs/editor.
+  *
+  * Deviation: upstream panics when saving fails (`unwrap`); here an alert
+  * says so and the text stays unsaved.
+  *
+  * Save's inactive state and Quit's red label are set through `MenuItem`
+  * setters, as upstream does. The macOS menu bar ignores those (see "The
+  * macOS menu bar ignores item setters" in docs/manual/gotchas.md): FLTK's
+  * menu array changes, and the self-test checks that, but the native menu
+  * keeps showing the state of the last `add`.
   */
 object Editor2 extends harness.FpExample:
   def name    = "rs/editor2"
@@ -37,7 +46,7 @@ object Editor2 extends harness.FpExample:
   final case class State(modified: Boolean, filename: Option[Path]):
     def displayName: String = filename.map(_.toString).getOrElse("(Untitled)")
 
-  /** MyMenu */
+  /** MyMenu. Ctrl as in upstream; on macOS `Shortcut.Command` (Cmd) is the usual choice. */
   val Menu: List[MenuEntry[Message]] =
     import Message.*
     List(
@@ -112,17 +121,24 @@ object Editor2 extends harness.FpExample:
       m.findItem("&File/&Quit\t").get.labelColor = Color.Black
     }
 
+  /** Writes the buffer to `file` and marks it saved; on failure shows an alert. True if saved. */
+  private def saveTo(gui: Gui, ui: Ui, file: Path): IO[Boolean] =
+    gui.exec(ui.buf.saveFile(file.toString)).attempt.flatMap {
+      case Right(_) => markSaved(ui, file) >> ui.mainWin.setLabel(s"$file - RustyEd").as(true)
+      case Left(e: java.io.IOException) => gui.alert(s"An issue occured while saving the file: $e").as(false)
+      case Left(e)                      => IO.raiseError(e)
+    }
+
   /** "Save": saves to the current file, or asks for one. True if saved. */
   private def saveFile(gui: Gui, ui: Ui): IO[Boolean] =
     ui.state.get.flatMap(_.filename match
-      case Some(f) =>
-        gui.exec(ui.buf.saveFile(f.toString)) >> markSaved(ui, f) >> ui.mainWin.setLabel(s"$f - RustyEd").as(true)
-      case None => saveFileAs(gui, ui))
+      case Some(f) => saveTo(gui, ui, f)
+      case None    => saveFileAs(gui, ui))
 
   /** "Save As...", or "Save" when no file is set yet. True if saved. */
   private def saveFileAs(gui: Gui, ui: Ui): IO[Boolean] =
     gui.modal(Editor.nfcGetFile(FileDialogType.BrowseSaveFile)).flatMap {
-      case Some(c) => gui.exec(ui.buf.saveFile(c.toString)) >> markSaved(ui, c) >> ui.mainWin.setLabel(s"$c - RustyEd").as(true)
+      case Some(c) => saveTo(gui, ui, c)
       case None    => IO.pure(false)
     }
 
@@ -157,8 +173,10 @@ object Editor2 extends harness.FpExample:
         }
       case New =>
         gui.exec(buf.text).flatMap { t =>
-          gui.choice("File unsaved, Do you wish to continue?", "&Yes", "&No!")
-            .flatMap(c => gui.exec(buf.text = "").whenA(c == 0)).whenA(t != "")
+          // choice2, not choice: Esc or closing the dialog gives None. With
+          // choice it gives 0, here "&Yes", which would clear the buffer.
+          gui.modal(fltk.Dialog.choice2("File unsaved, Do you wish to continue?", "&Yes", "&No!"))
+            .flatMap(c => gui.exec(buf.text = "").whenA(c.contains(0))).whenA(t != "")
         }
       case Open =>
         gui.modal(Editor.nfcGetFile(FileDialogType.BrowseFile)).flatMap(_.traverse_ { c =>
@@ -176,10 +194,11 @@ object Editor2 extends harness.FpExample:
       case Quit =>
         state.get.flatMap { s =>
           if s.modified then
-            gui.choice("Would you like to save your work?", "&Yes", "&No").flatMap {
-              case 0 => saveFile(gui, ui).flatMap(quit.whenA(_))
-              case 1 => quit
-              case _ => IO.unit
+            // choice2: Esc or closing the dialog (None) cancels the quit
+            gui.modal(fltk.Dialog.choice2("Would you like to save your work?", "&Yes", "&No")).flatMap {
+              case Some(0) => saveFile(gui, ui).flatMap(quit.whenA(_))
+              case Some(1) => quit
+              case _       => IO.unit
             }
           else quit
         }
@@ -200,13 +219,13 @@ object Editor2 extends harness.FpExample:
       _ <- Check(l == "RustyEd", l)
       n <- handled.get
       // type: the editor's callback sends Changed
-      _ <- editor.exec { e => buf.text = "hello world"; e.doCallback() }
-      // cut "hello" through the menu: the item's callback sends Cut
-      _ <- gui.exec(buf.select(0, 5))
-      t <- menu.exec { m => m.findItem("&Edit/Cu&t\t").get.doCallback(m); buf.text }
-      _ <- Check(t == "hello world", "messages are handled later, by the stream")
+      l <- editor.exec { e => buf.text = "hello world"; e.doCallback(); mainWin.core.label }
+      _ <- Check(l == "RustyEd", "messages are handled later, by the stream")
+      // (Cut, Copy and Paste aren't run: they use the system clipboard, which a
+      // test must not change.)
+      _ <- menu.exec(m => for p <- List("Cu&t", "&Copy", "&Paste") do assert(m.findItem(s"&Edit/$p\t").isDefined, p))
       // (the core version checks the rest in finalCheck)
-      _ <- IO.race(handled.waitUntil(_ >= n + 2), failed)
+      _ <- IO.race(handled.waitUntil(_ >= n + 1), failed)
       s <- state.get
       _ <- Check(s.modified, "not modified")
       l <- mainWin.label
@@ -216,5 +235,5 @@ object Editor2 extends harness.FpExample:
       c <- item("&File/&Quit\t")(_.labelColor)
       _ <- Check(c == Color.Red, s"quit color $c")
       t <- gui.exec(buf.text)
-      _ <- Check(t == " world", s"buffer '$t'")
+      _ <- Check(t == "hello world", s"buffer '$t'")
     yield ()

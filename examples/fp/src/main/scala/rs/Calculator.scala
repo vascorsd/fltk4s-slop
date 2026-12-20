@@ -21,6 +21,13 @@ import harness.{Check, Mvu}
   * stream of the buttons' messages; its loop body, with the variables it
   * kept (`operation`, `txt`, `oldVal`) and the display, is a pure `update`
   * (shared with calculator2, whose loop is the same).
+  *
+  * Deviation: upstream doesn't reset `txt`, the number being typed, after an
+  * operator or "=", so it drifts from the display: a digit after "=" showed
+  * "04", 1 2 + . 5 = gave 24.5, and "=" after CE crashed parsing "". Here
+  * `txt` restarts at "0" after an operator, "=" and a Back that empties it,
+  * a digit replaces a `txt` of "0" (upstream: a display of "0"), and "="
+  * reads an empty operand as 0.
   */
 object Calculator extends harness.FpExample:
   def name    = "rs/calculator"
@@ -40,21 +47,24 @@ object Calculator extends harness.FpExample:
 
   def update(m: Model, msg: Message): Model = msg match
     case Message.Number(num) =>
-      val txt = (if m.display == "0" then "" else m.txt) + num.toString
+      val txt = (if m.txt == "0" then "" else m.txt) + num.toString
       m.copy(txt = txt, display = txt)
     case Message.Dot =>
+      // as upstream: operation is never Eq, "=" sets Ops.None
       val m1 = if m.operation == Ops.Eq then m.copy(operation = Ops.None, display = "0.", txt = "0.") else m
       if !m1.txt.contains('.') then m1.copy(txt = m1.txt + ".", display = m1.txt + ".") else m1
     case Message.Op(op) =>
       op match
-        case Ops.Add | Ops.Sub | Ops.Div | Ops.Mul => m.copy(oldVal = m.display, operation = op, display = "0")
+        case Ops.Add | Ops.Sub | Ops.Div | Ops.Mul => m.copy(oldVal = m.display, operation = op, txt = "0", display = "0")
         case Ops.Back =>
-          val txt = m.txt.dropRight(1)
-          m.copy(txt = txt, display = if m.display.length > 1 then txt else "0")
+          val txt = m.txt.dropRight(1) match
+            case "" => "0"
+            case t  => t
+          m.copy(txt = txt, display = txt)
         case Ops.CE => m.copy(txt = "0", oldVal = "", display = "0")
         case Ops.C  => m.copy(txt = "0", display = "0")
         case Ops.Eq =>
-          val (o, n) = (m.oldVal.toDouble, m.display.toDouble)
+          val (o, n) = (m.oldVal.toDoubleOption.getOrElse(0.0), m.display.toDoubleOption.getOrElse(0.0))
           val v = m.operation match
             case Ops.Div => o / n
             case Ops.Mul => o * n
@@ -131,10 +141,24 @@ object Calculator extends harness.FpExample:
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.win.closeRequested, ui.mvu.failed).void
 
+  /** Clicks the buttons `labels` and checks that the display then shows `expected`. */
+  def pressCheck(buttons: Map[String, Button], mvu: Mvu[Model], labels: List[String], expected: String,
+      display: IO[String]): IO[Unit] =
+    labels.traverse_(b => mvu.after(buttons(b).click)) >> display.flatMap(v =>
+      Check(v == expected, s"${labels.mkString(" ")} shows '$v', not '$expected'"))
+
+  /** The display and `txt` stay in step (upstream: a crash, 24.5 and "04"), then C. */
+  def checkSequences(buttons: Map[String, Button], mvu: Mvu[Model], display: IO[String]): IO[Unit] =
+    pressCheck(buttons, mvu, List("CE", "="), "0.0", display) >>
+      pressCheck(buttons, mvu, List("1", "2", "+", ".", "5", "="), "12.5", display) >>
+      pressCheck(buttons, mvu, List("4"), "4", display) >>
+      pressCheck(buttons, mvu, List("C"), "0", display)
+
   // 12 + 3 = 15
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     import ui.*
     for
+      _ <- checkSequences(buttons, mvu, out.exec(_.value))
       _ <- List("1", "2", "+", "3", "=").traverse_(b => mvu.after(buttons(b).click))
       v <- out.exec(_.value)
       _ <- Check(v == "15.0", s"display shows '$v'")

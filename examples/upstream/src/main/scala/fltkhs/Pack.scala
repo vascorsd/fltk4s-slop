@@ -39,6 +39,7 @@ object Pack extends harness.Example:
     pack.box = BoxType.DownFrame
     for i <- 1 to 24 do Button(25 + i * 10, 25 + i * 10, 25, 25, s"b$i")
     pack.end()
+    // pack.hs's `setResizable w (Just w)`; FLTK's pack.cxx makes the pack the resizable
     w.resizable(w)
     scrolled.end()
     lb1 = LightButton(10, 305, 165, 25, "HORIZONTAL").withType(ButtonType.Radio.code)

@@ -17,14 +17,15 @@ import harness.{Check, Mvu}
 
 /** fltk-rs examples/calculator2.rs: the dark-themed calculator (flat boxes,
   * hover colors, a Frame as display). Its message loop is the same as
-  * calculator's, so it uses that `update`. The digit buttons' hover colors
-  * come from their event streams (Enter / Leave).
+  * calculator's, so it uses that `update` (with its deviation: `txt` is reset
+  * after an operator and "="). The digit buttons' hover colors come from
+  * their event streams (Enter / Leave).
   */
 object Calculator2 extends harness.FpExample:
   def name    = "rs/calculator2"
   def mirrors = Some("examples/upstream/src/main/scala/rs/Calculator2.scala")
 
-  import Calculator.{Model, Rows, Init, update, messages}
+  import Calculator.{Model, Rows, Init, update, messages, checkSequences}
 
   val Hover  = Color.fromHex(0x2b2b2b)
   val Normal = Color.fromHex(0x424242)
@@ -97,6 +98,7 @@ object Calculator2 extends harness.FpExample:
     import ui.*
     val b = buttons("5")
     for
+      _ <- checkSequences(buttons, mvu, out.label)
       _ <- List("9", "/", "4", "=").traverse_(b => mvu.after(buttons(b).click))
       l <- out.label
       _ <- Check(l == "2.25", s"display shows '$l'")

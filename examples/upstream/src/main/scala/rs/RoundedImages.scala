@@ -43,7 +43,7 @@ object RoundedImages extends harness.Example:
     val image = Using.resource(SharedImage.load(harness.Assets("calc2.jpg")))(_.toRgb)
 
     val wind = Window(100, 100, 800, 400, "Hello from rust")
-    val row  = RawLayout.flex().withSize(800, 200).centerOfParent()
+    val row  = Flex().withSize(800, 200).centerOfParent() // a row with a 5 px gap, like Rust's Flex::default()
     boxes = for i <- 1 to 4 yield RoundImageBox(100, image.convert(ColorDepth.fromCode(i)))
     row.end()
     wind.end()
@@ -51,19 +51,26 @@ object RoundedImages extends harness.Example:
     wind.show()
     App.run()
 
+  /** Box `f` drawn offscreen: its RGB bytes, and the image's width. */
+  private def render(f: Frame): (Array[Byte], Int) =
+    Using.resource(ImageSurface(f.w, f.h)) { surf =>
+      surf.draw(f)
+      Using.resource(surf.image())(img => (img.toRgbData, img.w))
+    }
+
+  private def at(px: Array[Byte], w: Int, x: Int, y: Int): (Int, Int, Int) =
+    val i = (y * w + x) * 3
+    (px(i) & 0xff, px(i + 1) & 0xff, px(i + 2) & 0xff)
+
   override def selfTest(): Unit =
     assert(boxes.map(_.widget.w).forall(_ > 0), s"box widths ${boxes.map(_.widget.w)}")
-    // each box drew its own depth: render the row and compare a pixel of the
-    // gray (depth 1) box's middle, whose channels are equal
-    val b0 = boxes.head.widget
-    Using.resource(ImageSurface(b0.w, b0.h)) { surf =>
-      surf.draw(b0)
-      Using.resource(surf.image()) { img =>
-        val px = img.toRgbData
-        val i  = ((img.h / 2) * img.w + img.w / 2) * 3
-        val (r, g, b) = (px(i) & 0xff, px(i + 1) & 0xff, px(i + 2) & 0xff)
-        assert(r == g && g == b, s"gray box pixel is ($r, $g, $b)")
-        // the corners are covered by the ring (the frame's near-black colour: FLTK maps background(0, 0, 0) to (1, 1, 1))
-        assert(px.take(3).forall(b => (b & 0xff) <= 8), s"corner pixel is ${px.take(3).toList}")
-      }
-    }
+    // each box drew its own depth: the picture's red "CE" key (at (36, 76) of
+    // a box) is gray in the gray (depth 1) box and red in the RGB (depth 3) one
+    val (gray, gw) = render(boxes(0).widget)
+    val (r, g, b)  = at(gray, gw, 36, 76)
+    assert(r == g && g == b && r < 150, s"gray box: the red key is ($r, $g, $b)")
+    val (rgb, cw)   = render(boxes(2).widget)
+    val (r2, g2, b2) = at(rgb, cw, 36, 76)
+    assert(r2 > 150 && g2 < 80 && b2 < 80, s"RGB box: the red key is ($r2, $g2, $b2)")
+    // the corners are covered by the ring (the frame's near-black colour: FLTK maps background(0, 0, 0) to (1, 1, 1))
+    assert(gray.take(3).forall(b => (b & 0xff) <= 8), s"corner pixel is ${gray.take(3).toList}")

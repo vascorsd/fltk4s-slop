@@ -125,6 +125,8 @@ object Cursor extends harness.FpExample:
       s <- state.after(slider.exec { s => s.value = 66; s.doCallback() })
       _ <- Check(s.cursor == fltk.Cursor.Cross)
       s <- pick(21) // custom cursor: an XPM scaled to 16x16
+      // only shows that the callback ran and setCursorImage didn't throw: the
+      // window's cursor can't be read back
       _ <- Check(s.customSet, "custom cursor not set")
       s <- pick(0)
       v <- sliderValue

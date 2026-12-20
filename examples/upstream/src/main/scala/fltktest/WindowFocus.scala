@@ -56,6 +56,8 @@ object WindowFocus extends harness.Example:
     input1.doCallback()
     assert(win2.shown && win2.visible, "typing didn't pop window2 up")
     assert(win2.x == win1.x + win1.w && win2.y == win1.y, s"window2 at ${win2.x},${win2.y}, window1 ${win1.x},${win1.y} ${win1.w}")
-    // (whether it stays there once the window system activates window2
-    // depends on this app being the active one, so that isn't checked)
+    // the focus is on the input right after popup(): this shows only that its
+    // take_focus() still works once window2 is shown. Whether the focus stays
+    // there once the window system activates window2 depends on this app
+    // being the active one, so that isn't checked.
     assert(focusOnInput, s"focus on ${App.focus} after the popup")

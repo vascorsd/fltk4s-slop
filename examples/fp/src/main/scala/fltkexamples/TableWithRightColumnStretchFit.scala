@@ -24,7 +24,7 @@ import harness.{Check, Mvu}
   * it and fits the column. The fitting itself is core code, shared with the
   * table's resize hook (which FLTK runs synchronously while resizing). As in
   * the core version, the data area's right edge (Fl_Table's protected
-  * `tox + tow`) is computed with raw calls.
+  * `tox + tow`) is computed the way Fl_Table::recalc_dimensions() does it.
   */
 object TableWithRightColumnStretchFit extends harness.FpExample:
   def name    = "fltkexamples/table_with_right_column_stretch_fit"
@@ -133,9 +133,13 @@ object TableWithRightColumnStretchFit extends harness.FpExample:
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.win.closeRequested, ui.mvu.failed).void
 
-  private def checkFit(table: fltk.Table, when: String): Unit =
+  /** The right column ends at `edge` and no horizontal scrollbar shows. The
+    * edges are worked out by hand, not with dataRight: the table's x + w less
+    * 1 px of its thin down frame, less the 16 px vertical scrollbar if shown.
+    */
+  private def checkFit(table: fltk.Table, when: String, edge: Int): Unit =
     val Some((x, _, w, _)) = table.findCell(TableContext.Cell, 0, 1): @unchecked
-    assert(x + w == dataRight(table), s"$when: right column ends at ${x + w}, data area at ${dataRight(table)}")
+    assert(x + w == edge, s"$when: right column ends at ${x + w}, expected $edge")
     assert(!table.hscrollbar.visible, s"$when: horizontal scrollbar shows")
 
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
@@ -144,14 +148,14 @@ object TableWithRightColumnStretchFit extends harness.FpExample:
     for
       _    <- table.exec { t =>
                 assert(t.rows == 10 && !t.scrollbar.visible, s"rows ${t.rows}, vscrollbar ${t.scrollbar.visible}")
-                checkFit(t, "at start")
+                checkFit(t, "at start", 10 + 480 - 1)
               }
       wide <- table.exec(_.colWidth(1))
       // enough rows for a vertical scrollbar: the column narrows by its width
       _    <- clicks(more, 10)
       _    <- table.exec { t =>
                 assert(t.rows == 20 && t.scrollbar.visible, s"rows ${t.rows}, vscrollbar ${t.scrollbar.visible}")
-                checkFit(t, "with 20 rows")
+                checkFit(t, "with 20 rows", 10 + 480 - 1 - 16)
                 assert(t.colWidth(1) < wide, s"column ${t.colWidth(1)} didn't narrow from $wide")
               }
       // and back
@@ -162,12 +166,12 @@ object TableWithRightColumnStretchFit extends harness.FpExample:
                 val (w, t) = (win.core, table.core)
                 w.resize(w.x, w.y, 700, 400)
                 assert(t.w == 680, s"table w ${t.w}")
-                checkFit(t, "after resize")
+                checkFit(t, "after resize", 10 + 680 - 1)
                 assert(t.colWidth(1) == wide + 200, s"column ${t.colWidth(1)}, expected ${wide + 200}")
               }
       // no rows: nothing to fit, and no crash
       _    <- clicks(less, 11)
       _    <- table.exec(t => assert(t.rows == 0))
       _    <- clicks(more, 10) // back to the start (and for the screenshot)
-      _    <- table.exec(checkFit(_, "10 rows again"))
+      _    <- table.exec(checkFit(_, "10 rows again", 10 + 680 - 1))
     yield ()

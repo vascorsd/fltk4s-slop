@@ -23,6 +23,10 @@ import harness.{Check, Mvu}
   * editor on it, Enter (the window takes that KeyDown) commits the input's
   * text. As in the core version, the hook records the selected cell's
   * geometry while drawing, and the click reads it.
+  *
+  * Deviation: upstream stores the input's text on every Enter, so an Enter
+  * with no cell being edited (the input hidden) writes "" into the last
+  * edited cell. Here Enter commits only while a cell is being edited.
   */
 object Spreadsheet extends harness.FpExample:
   def name    = "rs/spreadsheet"
@@ -51,8 +55,9 @@ object Spreadsheet extends harness.FpExample:
 
   def update(m: Model, msg: Msg): Model = msg match
     case Msg.Edit(c) => m.copy(editing = Some(c), edits = m.edits + 1)
-    case Msg.Commit(text, c) =>
+    case Msg.Commit(text, c) if m.editing.isDefined =>
       m.copy(data = m.data.updated(c.row, m.data(c.row).updated(c.col, text)), editing = None, commits = m.commits + 1)
+    case Msg.Commit(_, _) => m // nothing is being edited: the input is hidden
     case Msg.OtherKey => m
 
   final case class Ui(win: Window, table: Widget[fltk.Table], inp: Input, st: DrawState, inbox: Emitter[Msg], mvu: Mvu[Model])
@@ -170,4 +175,7 @@ object Spreadsheet extends harness.FpExample:
       m <- (inp.value, gui.exec(st.cell)).tupled.flatMap((v, c) => mvu.after(inbox.send(Msg.Commit(v, c))))
       s <- gui.exec((inp.core.visible, inp.core.value))
       _ <- Check(m.data(2)(3) == "42" && !s._1 && s._2 == "", s"cell '${m.data(2)(3)}', input $s")
+      // Enter again, with the input hidden: the cell keeps its value
+      m <- (inp.value, gui.exec(st.cell)).tupled.flatMap((v, c) => mvu.after(inbox.send(Msg.Commit(v, c))))
+      _ <- Check(m.data(2)(3) == "42", s"cell '${m.data(2)(3)}' after a second Enter")
     yield ()

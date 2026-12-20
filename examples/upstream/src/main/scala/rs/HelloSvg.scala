@@ -12,6 +12,8 @@ import fltk.*
 
 /** fltk-rs examples/hello_svg.rs: an SVG from a file as a label image, one
   * from a string as the window icon.
+  *
+  * Deviation: the label image is scaled after it is set, not before.
   */
 object HelloSvg extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/hello_svg.rs")
@@ -28,8 +30,10 @@ object HelloSvg extends harness.Example:
     frame = Frame().withSize(360, 260).centerOfParent()
     frame.box = BoxType.EngravedBox
     Using.resource(SvgImage.load(harness.Assets("RustLogo.svg"))) { image1 =>
-      image1.scale(200, 200, proportional = true, canExpand = true)
       frame.image = Some(image1) // the frame keeps a copy
+      // scaled after setting (upstream scales first): the copy of a scaled image
+      // would be rasterized at the drawing size, losing HiDPI detail
+      frame.image.get.scale(200, 200, proportional = true, canExpand = true)
     }
     wind.makeResizable(true)
     wind.end()

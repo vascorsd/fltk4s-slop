@@ -27,7 +27,11 @@ object Icon extends harness.FpExample:
   val choices: Seq[(String, Color)] =
     Seq("None" -> Color.ForeGround, "Red" -> Color.Red, "Green" -> Color.Green, "Blue" -> Color.Blue)
 
-  /** Color of the last icon set (None: no icon), and how many were set. */
+  /** Color of the last icon image passed to `setIcon` (None: the icon was
+    * removed), read back from the image itself, and how many picks there were.
+    * The window's icon isn't read back: fltk-core has no icon getter, so the
+    * checks cover the menu and the images it makes, not what the window shows.
+    */
   final case class State(lastIcon: Option[(Int, Int, Int)], calls: Int)
 
   final case class Ui(win: Widget[fltk.DoubleWindow], choice: Widget[fltk.Choice], state: Loop[State])
@@ -70,6 +74,7 @@ object Icon extends harness.FpExample:
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     import ui.*
     def pick(i: Int) = state.after(choice.exec { c => c.value = i; c.doCallback() })
+    // each pick runs the callback and builds an icon of the right color
     for
       s <- state.state
       _ <- Check(s.calls == 1 && s.lastIcon.isEmpty, "the initial do_callback() didn't clear the icon")

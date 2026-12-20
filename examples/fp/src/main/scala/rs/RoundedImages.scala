@@ -52,9 +52,8 @@ object RoundedImages extends harness.FpExample:
       built <- PortKit.built(gui) {
                  val image = Using.resource(SharedImage.load(PortKit.asset("calc2.jpg")))(_.toRgb)
                  val wind  = fltk.Window(100, 100, 800, 400, "Hello from rust")
-                 // Rust's Flex::default(): a row with a 5 px gap
-                 val row   = fltk.Flex().row().withSize(800, 200).centerOfParent()
-                 row.setPad(5)
+                 // a row with a 5 px gap, like Rust's Flex::default()
+                 val row   = fltk.Flex().withSize(800, 200).centerOfParent()
                  val boxes = for i <- 1 to 4 yield roundImageBox(100, image.convert(ColorDepth.fromCode(i)))
                  row.end()
                  wind.end()
@@ -71,12 +70,15 @@ object RoundedImages extends harness.FpExample:
     for
       ws <- gui.exec(ui.boxes.map(_.core.w))
       _  <- Check(ws.forall(_ > 0), s"box widths $ws")
-      // each box drew its own depth: render the gray (depth 1) box and look
-      // at its middle, whose channels are equal
-      r  <- gui.exec(PortKit.render(ui.boxes.head.core))
-      (px, w, h) = r
-      (cr, cg, cb) = PortKit.at(px, w, w / 2, h / 2)
-      _  <- Check(cr == cg && cg == cb, s"gray box pixel is ($cr, $cg, $cb)")
+      // each box drew its own depth: the picture's red "CE" key (at (36, 76)
+      // of a box) is gray in the gray (depth 1) box and red in the RGB (depth 3) one
+      r  <- gui.exec(PortKit.render(ui.boxes(0).core))
+      (px, w, _) = r
+      (cr, cg, cb) = PortKit.at(px, w, 36, 76)
+      _  <- Check(cr == cg && cg == cb && cr < 150, s"gray box: the red key is ($cr, $cg, $cb)")
+      c  <- gui.exec(PortKit.render(ui.boxes(2).core))
+      (r2, g2, b2) = PortKit.at(c._1, c._2, 36, 76)
+      _  <- Check(r2 > 150 && g2 < 80 && b2 < 80, s"RGB box: the red key is ($r2, $g2, $b2)")
       // the corners are covered by the ring (the frame's near-black colour: FLTK maps background(0, 0, 0) to (1, 1, 1))
       _  <- Check(px.take(3).forall(b => (b & 0xff) <= 8), s"corner pixel is ${px.take(3).toList}")
     yield ()

@@ -31,7 +31,9 @@ object Message extends harness.Example:
   private def printf(s: String): Unit = { printed += s; println(s) }
 
   def run(): Unit =
-    fltk.sys.fl.Fl_set_scheme(null) // Fl::scheme(NULL): the default, or $FLTK_SCHEME
+    // Fl::scheme(NULL): the default, or $FLTK_SCHEME. A deliberate raw call:
+    // App.setScheme takes a named Scheme and has no "default" to pass.
+    fltk.sys.fl.Fl_set_scheme(null)
     // (Fl::args(argc, argv): no command line here)
     App.getSystemColors()
 

@@ -13,8 +13,12 @@ import fltk.*
   * `fromPath(dir, ...)` keeps the file at `dir/<app>.prefs` (no vendor folder).
   * Deviations: the original uses `Root::USER_L` (the user's real preferences
   * folder); this port writes under a fresh temp directory instead, so running
-  * it leaves nothing behind. It also shows the printed lines in a window,
-  * since the example runner needs an event loop.
+  * it never touches the user's preferences (the directory and its file stay
+  * after the run). It also shows the printed lines in a window, since the
+  * example runner needs an event loop.
+  *
+  * FLTK writes the file when the root is closed (cfltk binds no `flush()`),
+  * as Rust's drop does at the end of `main`: here after `App.run()`.
   */
 object Prefs extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/prefs.rs")
@@ -39,6 +43,7 @@ object Prefs extends harness.Example:
     win.end()
     win.show()
     App.run()
+    prefs.close() // writes the file
 
   override def selfTest(): Unit =
     assert(lines.take(3) == List("400", "Hello", "Some(Options)"), lines.toString)

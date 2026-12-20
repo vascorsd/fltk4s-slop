@@ -13,7 +13,8 @@ import fltk.*
 
 /** fltkhs c-examples/tree-of-tables.c (FLTK's examples/tree-of-tables.cxx):
   * tree items whose content is a widget, here math tables drawn in drawCell.
-  * The original's `resize` override (max width 718) becomes a resize hook.
+  * The original's `resize` override (max width 718, height unchanged)
+  * becomes a resize hook.
   */
 object TreeOfTables extends harness.Example:
   def source = harness.Source.fltkhs("c-examples/tree-of-tables.c", harness.Source.fltk("examples/tree-of-tables.cxx"))
@@ -33,13 +34,15 @@ object TreeOfTables extends harness.Example:
         f"${m}e${if exp < 0 then "-" else "+"}${math.abs(exp)}%02d"
       else BigDecimal(d).round(java.math.MathContext(6)).bigDecimal.stripTrailingZeros.toPlainString
 
+  private val PI = 3.14159 // the original's #define
+
   private def cellText(mode: String, row: Int, col: Int): String = mode match
     case "Addition" => s"${row + col}"
     case "Subtract" => s"${row - col}"
     case "Multiply" => s"${row * col}"
     case "Divide"   => if col == 0 then "N/A" else f"${row.toFloat / col.toFloat}%.2f"
     case "Exponent" => cG(math.pow(row.toFloat, col.toFloat).toFloat.toDouble)
-    case "SinCos"   => f"${math.sin((row / 10.0) * math.Pi) * math.cos((col / 10.0) * math.Pi)}%.2f"
+    case "SinCos"   => f"${math.sin((row / 10.0) * PI) * math.cos((col / 10.0) * PI)}%.2f"
     case _          => "???"
 
   private def initializeTable(table: Table, mode: String): Unit =
@@ -52,8 +55,11 @@ object TreeOfTables extends harness.Example:
     table.colHeader = true
     table.colResize = true
     table.end()
-    table.resizeCallback { (t, x, y, w, _) =>
-      if w > 718 then t.resize(x, y, 718, t.h) // keep the original's max width
+    // the original's resize(): at most 718 wide, and the height never changes
+    // (the hook runs after the resize, so the height is the one it was made with)
+    val height = table.h
+    table.resizeCallback { (t, x, y, w, h) =>
+      if w > 718 || h != height then t.resize(x, y, math.min(w, 718), height)
     }
     table.drawCell { (t, context, row, col, x, y, w, h) =>
       context match
@@ -63,7 +69,7 @@ object TreeOfTables extends harness.Example:
           val v = if context == TableContext.ColHeader then col else row
           val c = if context == TableContext.ColHeader then t.colHeaderColor else t.rowHeaderColor
           Draw.clipped(x, y, w, h) {
-            val s = if mode == "SinCos" then f"${(v / 10.0) * 3.14159}%.2f" else s"$v"
+            val s = if mode == "SinCos" then f"${(v / 10.0) * PI}%.2f" else s"$v"
             Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, c)
             Draw.setDrawColor(Color.Black)
             Draw.drawTextBox(s, x, y, w, h, Align.Center)
@@ -117,5 +123,5 @@ object TreeOfTables extends harness.Example:
     assert(lastText.get(("Addition", 2, 3)).contains("5"), lastText.get(("Addition", 2, 3)).toString)
     assert(cellText("Exponent", 2, 10) == "1024" && cellText("Exponent", 10, 10) == "1e+10" && cellText("Divide", 1, 0) == "N/A")
     val t = tables("Divide")
-    t.resize(t.x, t.y, 900, t.h)
-    assert(t.w == 718, s"width ${t.w} (max 718)")
+    t.resize(t.x, t.y, 900, t.h + 50)
+    assert(t.w == 718 && t.h == 156, s"size ${t.w}x${t.h} (max width 718, height 156)")

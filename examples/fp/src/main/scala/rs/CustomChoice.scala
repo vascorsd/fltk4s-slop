@@ -25,6 +25,9 @@ import harness.Check
   * popup with `gui.modal` (not inside the button's callback, as the core
   * version does) and puts the pick in the frame. The choices are part of the
   * program's state (a `Ref`).
+  *
+  * Deviation: closing the popup without a pick (it closes when it loses
+  * focus) keeps the current choice; upstream set the frame's label to "".
   */
 object CustomChoice extends harness.FpExample:
   def name    = "rs/custom_choice"
@@ -68,7 +71,7 @@ object CustomChoice extends harness.FpExample:
       }
       pack.add(but)
       but
-    CustomPopup.autoLayout(pack)
+    pack.autoLayout()
 
     /** Runs a nested loop until it's closed: run it with `gui.modal`. */
     def popup(x: Int, y: Int): (String, Int) =
@@ -103,7 +106,8 @@ object CustomChoice extends harness.FpExample:
         Resource.make(choices.get.flatMap(cs => gui.exec(fltk.Group.unparented(MyPopup(cs)))))(m =>
           openPopup.set(None) >> gui.exec(m.win.delete())
         ).use(menu => openPopup.set(Some(menu)) >> gui.modal(menu.popup(x, y)))
-          .flatMap((s, _) => frame.setLabel(s))
+          // "": closed without a pick (upstream cleared the label)
+          .flatMap((s, _) => frame.setLabel(s).whenA(s.nonEmpty))
       }.compile.drain
 
   private def myChoice(x: Int, y: Int, w: Int, h: Int, label: String = ""): fltk.Group =
@@ -144,20 +148,30 @@ object CustomChoice extends harness.FpExample:
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     import ui.choice
     def state = (choice.choice, choice.value).tupled
-    def pick: IO[Unit] =
+    def open: IO[MyPopup] =
       for
         _ <- choice.button.click
         p <- Check.eventually(choice.openPopup.get.flatMap(IO.fromOption(_)(AssertionError("no popup"))))
         _ <- Check.eventually(gui.exec(p.win.shown).flatMap(s => Check(s, "popup not shown")))
-        _ <- gui.exec(p.buttons(2).doCallback())
-        _ <- Check.eventually(state.flatMap(s => Check(s == ("choice3", 2), s"after picking: $s")), 3.seconds)
-      yield ()
+      yield p
+    def closed: IO[Unit] =
+      Check.eventually(choice.openPopup.get.flatMap(p => Check(p.isEmpty, "popup still open")))
+    def pickIn(p: MyPopup): IO[Unit] =
+      gui.exec(p.buttons(2).doCallback()) >>
+        Check.eventually(state.flatMap(s => Check(s == ("choice3", 2), s"after picking: $s")), 3.seconds)
     for
       s0 <- state
       _  <- Check(s0 == ("choice2", 1), s"initial $s0")
-      // open the popup and pick the 3rd entry while its loop runs
-      // The popup closes itself when it loses focus (like the original). If
-      // something else took focus first (another app, a loaded machine), it
-      // returned nothing: try once more.
-      _  <- pick.handleErrorWith(_ => pick)
+      // closing the popup without a pick (it closes itself when it loses
+      // focus) keeps the current choice. Clicks are handled in order: once
+      // the next popup is open, the closed one's result has been applied.
+      p1 <- open
+      _  <- gui.exec(p1.win.hide()) >> closed
+      p2 <- open
+      s1 <- state
+      _  <- Check(s1 == ("choice2", 1), s"after dismissing: $s1")
+      // pick the 3rd entry while its loop runs. If something else took focus
+      // first (another app, a loaded machine), the popup closed without a
+      // pick: try once more.
+      _  <- pickIn(p2).handleErrorWith(_ => closed >> open.flatMap(pickIn))
     yield ()

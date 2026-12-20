@@ -22,7 +22,10 @@ object ImageExample extends harness.Example:
     frame = Frame().sizeOfParent()
 
     val image = SharedImage.load(harness.Assets("calc.jpg"))
-    frame.image = Some(image) // a copy: the frame owns it
+    // Setting an image gives the frame a copy, but a SharedImage's copy is the
+    // same pooled image with its reference count raised: closing `image` drops
+    // only this handle's reference.
+    frame.image = Some(image)
     image.close()
     frame.image.get.scale(200, 200, proportional = true, canExpand = true)
 
@@ -39,8 +42,8 @@ object ImageExample extends harness.Example:
     // 501x657 scaled proportionally into 200x200
     assert(img.h == 200 && (img.w - 152).abs <= 1, s"image is ${img.w}x${img.h}")
     assert(img.dataW == 501 && img.dataH == 657, s"data is ${img.dataW}x${img.dataH} (the copy was resampled)")
-    // the cache gives the same pixels to a second load
+    // the cache gives every load of the file the pooled image the frame shows
     val a = SharedImage.load(harness.Assets("calc.jpg"))
     val b = SharedImage.load(harness.Assets("calc.jpg"))
-    try assert(a.toRgbData.sameElements(b.toRgbData), "shared loads differ")
+    try assert(a.raw == b.raw && a.raw == img.raw, s"not one pooled image: $a, $b, $img")
     finally { a.close(); b.close() }

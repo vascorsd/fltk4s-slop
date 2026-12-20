@@ -48,12 +48,13 @@ object Minimum extends harness.Example:
     // the label (centered, not inside) is wider than the 20 px slider
     val (lw, _) = s.measureLabel
     assert(lw > s.w, s"label is $lw px wide, slider ${s.w}")
-    // moving the slider redraws only the slider: the window isn't damaged
+    // moving the slider asks for a partial redraw of the slider only
+    // (Fl_Valuator::value_damage: FL_DAMAGE_EXPOSE); the window is only told
+    // that a child changed
     window.clearDamage()
     s.clearDamage()
     s.value = 0.7
-    s.redraw()
-    assert(s.damage.has(Damage.All) && window.damage == Damage.Child,
+    assert(s.damage.has(Damage.Expose) && !s.damage.has(Damage.All) && window.damage == Damage.Child,
       s"slider damage ${s.damage.code}, window damage ${window.damage.code}")
     // the box is the resizable: it grows with the window
     window.resize(window.x, window.y, 500, 420)

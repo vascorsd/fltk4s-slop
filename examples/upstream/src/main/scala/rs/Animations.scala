@@ -56,8 +56,13 @@ object Animations extends harness.Example:
     "##################################################"
   )
 
-  private var frame: Frame = null
-  private var moves        = 0
+  private var frame: Frame   = null
+  private var moves         = 0
+  private var timer: Timeout = null
+
+  // From x = -200 in 5 px steps every 16 ms, it stops at x = 265 after 93
+  // moves, about 1.5 s: give the smoke test time to see it stop.
+  override def minSmokeSeconds: Double = 2.5
 
   private def moveImage(frm: Frame, handle: Timeout): Unit =
     frm.setPos(frm.x + 5, frm.y)
@@ -76,7 +81,7 @@ object Animations extends harness.Example:
     wind.color = Color.White
     wind.end()
     wind.show()
-    App.repeat(0.016)(t => moveImage(frame, t))
+    timer = App.repeat(0.016)(t => moveImage(frame, t))
     App.run()
 
   override def selfTest(): Unit =
@@ -87,6 +92,6 @@ object Animations extends harness.Example:
     assert(short.failed.toOption.exists(_.isInstanceOf[ImageLoadException]), s"short XPM: $short")
 
   override def finalCheck(): Unit =
-    // ~0.016 s per move: it moved, and stopped after crossing x = 260
-    assert(moves > 5, s"only $moves moves")
-    assert(frame.x <= 265, s"moved past the end: x = ${frame.x}")
+    // it stopped right after crossing x = 260: (265 - -200) / 5 = 93 moves
+    assert(frame.x == 265, s"x = ${frame.x}, expected 265")
+    assert(moves == 93 && !timer.active, s"$moves moves, timer active: ${timer.active}")

@@ -60,16 +60,17 @@ object Minimum extends harness.FpExample:
       _ <- Check(l._1 == Align(0) && l._2 == "Too_Big_Label")
       // the label (centered, not inside) is wider than the 20 px slider
       _ <- Check(l._3 > l._4, s"label is ${l._3} px wide, slider ${l._4}")
-      // moving the slider redraws only the slider: the window isn't damaged
-      // (one GUI-thread step, so that nothing is drawn in between)
+      // moving the slider asks for a partial redraw of the slider only
+      // (Fl_Valuator::value_damage: FL_DAMAGE_EXPOSE); the window is only told
+      // that a child changed (one GUI-thread step, so that nothing is drawn in between)
       d <- gui.exec {
              window.core.clearDamage()
              s.core.clearDamage()
              s.core.value = 0.7
-             s.core.redraw()
              (s.core.damage, window.core.damage)
            }
-      _ <- Check(d._1.has(Damage.All) && d._2 == Damage.Child, s"slider damage ${d._1.code}, window damage ${d._2.code}")
+      _ <- Check(d._1.has(Damage.Expose) && !d._1.has(Damage.All) && d._2 == Damage.Child,
+             s"slider damage ${d._1.code}, window damage ${d._2.code}")
       // the box is the resizable: it grows with the window
       r <- gui.exec {
              window.core.resize(window.core.x, window.core.y, 500, 420)

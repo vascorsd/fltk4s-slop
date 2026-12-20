@@ -16,6 +16,9 @@ import fltk.*
   * part is a method of its own so selfTest can check it without showing the
   * native dialog (it isn't an FLTK window, so it would block the test).
   * Core's `show()` throws on an error where the C++ gets -1 and ignores it.
+  *
+  * Deviation: "Quit" ends the event loop (`App.quit()`) instead of calling
+  * exit(0), so the program ends normally and cleans up.
   */
 object NativefilechooserSimple extends harness.Example:
   def source = harness.Source.fltk("examples/nativefilechooser-simple.cxx")
@@ -39,19 +42,18 @@ object NativefilechooserSimple extends harness.Example:
   private def menuCb(choice: String): Unit =
     // Handle the popup menu item the user picked..
     if choice == "quit" then                             // Handle "quit"
-      scala.sys.exit(0)
+      App.quit()
     else if choice == "open" then                        // Handle "open"
       val c = chooser()
       // Show the chooser
       //    This blocks while chooser is open.
-      try
-        c.show() match
-          case NativeFileChooser.Result.Cancelled => ()  // Cancel
-          case NativeFileChooser.Result.Picked =>        // Choice
-            val f = c.filename.getOrElse("")
-            c.presetFile = f
-            Dialog.message(s"You chose: $f")
-      catch case _: IllegalStateException => ()          // Error
+      val result = try Some(c.show()) catch case _: IllegalStateException => None // None: error
+      result match
+        case Some(NativeFileChooser.Result.Picked) =>    // Choice
+          val f = c.filename.getOrElse("")
+          c.presetFile = f
+          Dialog.message(s"You chose: $f")
+        case _ => ()                                     // Cancel, or error
 
   def run(): Unit =
     App.setScheme(Scheme.Gtk)

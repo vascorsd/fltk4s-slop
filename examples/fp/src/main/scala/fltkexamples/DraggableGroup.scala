@@ -139,7 +139,7 @@ object DraggableGroup extends harness.FpExample:
 
   final case class Ui(win: Widget[fltk.DoubleWindow], area: Draggable, dobj: Draggable, dobj3: Draggable, dobj2: Widget[fltk.Group],
                       b1: Frame, b3: Frame, b5: Frame, button1: Button, button2: Button, status: Frame,
-                      pendingClears: Ref[IO, Int], logic: IO[Nothing])
+                      clears: Ref[IO, (Int, Int)], logic: IO[Nothing])
 
   def ui(gui: Gui): Resource[IO, Ui] =
     def withTooltip[W <: fltk.Widget](r: Resource[IO, Widget[W]], tip: String, align: Align) =
@@ -173,8 +173,8 @@ object DraggableGroup extends harness.FpExample:
       // button callback: display status message for two seconds
       clicks1      <- button1.subscribeCallbacks(_.label)
       clicks2      <- button2.subscribeCallbacks(_.label)
-      pending      <- Resource.eval(Ref[IO].of(0))
-      clear         = Stream.bracket(pending.update(_ + 1))(_ => pending.update(_ - 1)) >>
+      clears       <- Resource.eval(Ref[IO].of((0, 0))) // clear timers started, and pending (for the test)
+      clear         = Stream.bracket(clears.update((s, p) => (s + 1, p + 1)))(_ => clears.update((s, p) => (s, p - 1))) >>
                         Stream.sleep[IO](2.seconds) >> Stream.eval(status.exec { s => s.label = ""; s.redraw() })
       logic        <- harness.Logic(
                         clicks1.merge(clicks2)
@@ -182,7 +182,7 @@ object DraggableGroup extends harness.FpExample:
                           .switchMap(_ => clear) // a new message cancels the pending clear
                           .compile.drain
                       )
-    yield Ui(win, area, dobj, dobj3, dobj2, b1, b3, b5, button1, button2, status, pending, logic)
+    yield Ui(win, area, dobj, dobj3, dobj2, b1, b3, b5, button1, button2, status, clears, logic)
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.win.closeRequested, ui.logic).void
 
@@ -237,11 +237,12 @@ object DraggableGroup extends harness.FpExample:
       // the buttons show a message, cleared by a single 2 s timer
       _ <- button1.click
       _ <- Check.eventually(status.label.flatMap(l => Check(l == "button_cb: 'Fl_Button inside DraggableGroup'.\n", s"status '$l'")))
-      _ <- Check.eventually(pendingClears.get.flatMap(n => Check(n == 1, s"$n pending clears")))
+      _ <- Check.eventually(clears.get.flatMap(c => Check(c == (1, 1), s"clears started, pending: $c")))
       _ <- button2.click
       _ <- Check.eventually(status.label.flatMap(l => Check(l == "button_cb: 'Fl_Button outside DraggableGroup'.\n", s"status '$l'")))
-      _ <- IO.sleep(50.millis) // the first timer's cancellation
-      n <- pendingClears.get
-      _ <- Check(n == 1, s"$n pending clears: the first wasn't cancelled")
+      // the second timer started and only it is pending: the first was
+      // cancelled (else it would be pending for 2 s, longer than this waits)
+      _ <- Check.eventually(clears.get.flatMap(c => Check(c == (2, 1), s"clears started, pending: $c: the first wasn't cancelled")),
+             within = 1.second)
       _ <- gui.exec(assert(button1.core.parent.exists(_.raw == area.g.raw) && button2.core.parent.exists(_.raw != area.g.raw)))
     yield ()

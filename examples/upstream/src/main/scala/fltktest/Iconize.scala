@@ -35,7 +35,7 @@ object Iconize extends harness.Example:
     buttons = Seq(hideButton, iconizeButton, showButton, showButton2)
     control.end()
     control.show()
-    control.setCallback(_ => scala.sys.exit(0))
+    control.setCallback(_ => App.quit()) // test/iconize.cxx: exit(0)
     App.run()
 
   override def selfTest(): Unit =

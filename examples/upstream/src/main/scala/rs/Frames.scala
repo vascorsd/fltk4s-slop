@@ -9,7 +9,7 @@ package rs
 import fltk.*
 
 /** fltk-rs examples/frames.rs: one frame per box type, labelled with its
-  * name. Flex calls go through [[RawLayout]].
+  * name.
   */
 object Frames extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/frames.rs")
@@ -28,19 +28,19 @@ object Frames extends harness.Example:
     val win = Window().withSize(1000, 800).withLabel("Frames")
     win.centerScreen()
 
-    val col = RawLayout.column(RawLayout.flexFill())
-    RawLayout.margin(col, 20)
+    val col = Flex.defaultFill().column()
+    col.margin = 20
 
     val ranges = Seq(0 until 8, 8 until 17, 17 until 26, 26 until 35, 35 until 44, 44 until 53)
     for r <- ranges do
-      val row = RawLayout.flex()
-      RawLayout.fixed(col, row, 75)
+      val row = Flex() // a row, like Rust's Flex::default()
+      col.fixed(row, 75)
       frames ++= r.map(MyFrame(_))
       row.end()
-      RawLayout.pad(row, 10)
+      row.pad = 10
 
     col.end()
-    RawLayout.pad(col, 30)
+    col.pad = 30
 
     win.end()
     win.show()

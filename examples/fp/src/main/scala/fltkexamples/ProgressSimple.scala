@@ -59,7 +59,7 @@ object ProgressSimple extends harness.FpExample:
                        } <* IO.sleep(1.millis)           // 'your stuff' that's compute intensive
                      }
           yield Run(seen._1, seen._2, steps.map(_._1), steps.map(_._2))
-        } <* butt.exec(_.activate()) <* win.redraw     // the bar is gone: reactivate the button, redraw
+        }.guarantee(butt.exec(_.activate()) >> win.redraw) // the bar is gone: reactivate the button (even after an error), redraw
     for
       win  <- gui.window(220, 90, "")
       butt <- win.button(10, 10, 100, 25, "Press")

@@ -37,8 +37,9 @@ object Grid extends harness.Example:
     assert(b1.y == b0.y && b1.x > b2.x && b2.x > b0.x, "columns out of order")
     assert(b3.x == b0.x && b4.x == b1.x && b4.y == b3.y && b3.y > b2.y && b2.y > b0.y, "rows out of order")
     assert(b0.w + b2.w + b4.w == 280 && b4.x + b4.w == 310, s"widths ${b0.w}/${b2.w}, right edge ${b4.x + b4.w}")
-    val other = Button(0, 0, 10, 10, "x")
+    val other = Group.unparented(Button(0, 0, 10, 10, "x"))
     try
       grid.setWidget(other, 5, 5)
       throw AssertionError("setWidget outside the layout should throw")
     catch case _: IllegalArgumentException => ()
+    finally other.delete() // no parent: nothing else frees it

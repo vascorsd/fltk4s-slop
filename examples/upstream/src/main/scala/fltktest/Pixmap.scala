@@ -42,7 +42,8 @@ object Pixmap extends harness.Example:
   def stepCb(): Unit = { pixmap.nextFrame(); depixmap.nextFrame() }
 
   def run(): Unit =
-    // Fl::visual(FL_RGB): only matters on X11
+    // Fl::visual(FL_RGB): only matters on X11. A deliberate raw call: there's
+    // no typed Fl::visual.
     val _ = fltk.sys.fl.Fl_visual(0) // FL_RGB
 
     w = DoubleWindow(400, 440, "")
@@ -50,12 +51,13 @@ object Pixmap extends harness.Example:
 
     // Fl_Anim_GIF_Image::animate = true only affects GIFs loaded as plain
     // Fl_GIF_Image (e.g. through Fl_Shared_Image); cfltk has no setter.
+    // Like the original's, it is never freed: it plays until the program ends.
     pixmap = AnimGifImage.load(harness.Assets("fluid.animated.gif"), Some(b), AnimGifFlags.DontResizeCanvas)
     pixmap.speed = 0.5
     // b.image(pixmap): loading with b as the canvas made it b's image
 
     // The widget gets its own copy of the deimage (cfltk's set_deimage
-    // copies); drive that one.
+    // copies); drive that one. b owns it.
     val copy = pixmap.copy()
     copy.inactive()
     b.deimage = Some(copy)
@@ -101,6 +103,7 @@ object Pixmap extends harness.Example:
 
     stop.doCallback()
     assert(!pixmap.playing && !depixmap.playing, "stop")
+    // (no frame getter: this shows only that a step doesn't start playing)
     step.doCallback()
     assert(!pixmap.playing, "step started the animation")
     play.doCallback()

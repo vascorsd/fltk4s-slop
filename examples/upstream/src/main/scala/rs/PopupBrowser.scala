@@ -20,6 +20,7 @@ object PopupBrowser extends harness.Example:
   private val widths = Seq(50, 50, 50, 70, 70, 40, 40, 70, 70, 50)
   private var b: HoldBrowser = null
   private var menu: MenuItem = null
+  private var handled        = 0 // callbacks run
 
   def run(): Unit =
     App.setScheme(Scheme.Gtk)
@@ -41,6 +42,7 @@ object PopupBrowser extends harness.Example:
     b.select(2)
 
     b.setCallback { _ =>
+      handled += 1
       if App.eventButton == 3 then // right button
         val (x, y) = App.eventCoords
         menu.popup(x, y) match
@@ -61,3 +63,4 @@ object PopupBrowser extends harness.Example:
     assert(b.selectedText.exists(_.startsWith("root\t2888")), s"selected ${b.selectedText}")
     assert(menu.label.contains("1st menu item\t"), s"label ${menu.label}")
     b.doCallback() // not a right click: no popup
+    assert(handled == 1, s"$handled callbacks handled")

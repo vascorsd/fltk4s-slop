@@ -68,9 +68,25 @@ object CustomDial extends harness.FpExample:
 
   def awaitDone(ui: Ui): IO[Unit] = ui.win.closeRequested
 
+  /** 10x10 pixels 75 px above the dial's centre: in the light gray half-disc,
+    * and in the green arc only for values above about 52. None where the
+    * screen can't be read back (e.g. Wayland).
+    */
+  private def topOfDial(gui: Gui, win: Window): IO[Option[Seq[Int]]] =
+    gui.exec {
+      win.core.redraw(); App.flush()
+      Draw.captureWindowPart(win.core, 195, 120, 10, 10).map { img =>
+        val px = try img.toRgbData finally img.close()
+        px.grouped(3).map(p => (p(0) & 0xff) << 16 | (p(1) & 0xff) << 8 | (p(2) & 0xff)).toSeq
+      }
+    }
+
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     import ui.*
     for
+      // the draw hook ran with value 10: no arc at the top yet
+      before <- topOfDial(gui, win)
+      _ <- Check(before.forall(_.forall(_ == 0xe6e6e6)), s"value 10: ${before.map(_.distinct.map(_.toHexString))}")
       _ <- dial.setValue(70)
       v <- dial.value
       t <- dial.valueText
@@ -78,14 +94,7 @@ object CustomDial extends harness.FpExample:
       // the wrapped Group, where a widget is expected (Rust's Deref)
       g <- dial.group.exec(g => (g.childCount, g.labelSize))
       _ <- Check(g == (1, 22), s"group: ${g._1} children, label size ${g._2}")
-      // the draw hook ran: the arc's colour is on screen inside the dial
-      green <- gui.exec {
-                 win.core.redraw(); App.flush()
-                 Draw.captureWindowPart(win.core, 100, 100, 200, 100).map { img =>
-                   val px = try img.toRgbData finally img.close()
-                   px.grouped(3).exists(p => (p(0) & 0xff) == 0xb0 && (p(1) & 0xff) == 0xbf && (p(2) & 0xff) == 0x1a)
-                 }
-               }
-      // reading back the screen isn't possible everywhere (e.g. Wayland): None
-      _ <- Check(green.forall(identity), "no dial-green pixel in the dial")
+      // redrawn with value 70: the arc covers the top
+      after <- topOfDial(gui, win)
+      _ <- Check(after.forall(_.forall(_ == 0xb0bf1a)), s"value 70: ${after.map(_.distinct.map(_.toHexString))}")
     yield ()

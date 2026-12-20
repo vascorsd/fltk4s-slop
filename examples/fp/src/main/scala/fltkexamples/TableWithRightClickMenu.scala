@@ -79,7 +79,7 @@ object TableWithRightClickMenu extends harness.FpExample:
     t
 
   final case class Ui(win: Widget[fltk.DoubleWindow], table: Widget[fltk.Table], chosen: Ref[IO, Vector[String]],
-                      post: (TableContext, Int, Int, Int, Int, Popup) => IO[Unit], loop: Loop[Unit])
+                      post: (TableContext, Int, Int, Int, Int, Popup) => IO[Unit], onClick: Click => IO[Unit], loop: Loop[Unit])
 
   def ui(gui: Gui): Resource[IO, Ui] =
     // Post context menu at x,y
@@ -111,10 +111,11 @@ object TableWithRightClickMenu extends harness.FpExample:
       clicks <- table.subscribeCallbacks(t =>
                   Click(t.callbackContext, t.callbackRow, t.callbackCol, fltk.App.eventButton, fltk.App.eventX, fltk.App.eventY))
       post    = postContextMenu(chosen)
-      loop   <- Loop((), clicks) { (_, c) =>
+      // MyTable callback
+      onClick = (c: Click) =>
                   if c.button == 3 then post(c.context, c.row, c.col, c.x, c.y, realPopup) else IO.unit // FL_RIGHT_MOUSE
-                }
-    yield Ui(win, table, chosen, post, loop)
+      loop   <- Loop((), clicks)((_, c) => onClick(c))
+    yield Ui(win, table, chosen, post, onClick, loop)
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.win.closeRequested, ui.loop.failed).void
 
@@ -140,7 +141,8 @@ object TableWithRightClickMenu extends harness.FpExample:
       _     <- post(TableContext.RowHeader, 3, 0, 0, 0, _ => IO.raiseError(AssertionError("no menu on row headers")))
       c     <- chosen.get
       _     <- Check(c == Vector("Item 2", "Item 1"), s"chosen $c")
-      // a callback without the right button posts nothing
-      b     <- gui.exec(fltk.App.eventButton)
-      _     <- IO.whenA(b != 3)(loop.after(table.trigger) >> chosen.get.flatMap(c => Check(c.size == 2)))
+      // a callback with the left button posts nothing
+      _     <- onClick(Click(TableContext.Cell, 1, 1, 1, 0, 0))
+      c     <- chosen.get
+      _     <- Check(c.size == 2, s"chosen $c")
     yield ()

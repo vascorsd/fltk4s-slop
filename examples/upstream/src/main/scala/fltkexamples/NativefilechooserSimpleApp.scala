@@ -21,6 +21,9 @@ import fltk.*
   * C++ gets -1 and ignores it. selfTest never shows the native dialog (not
   * an FLTK window: it would block the test); it checks the menu and the
   * file handling.
+  *
+  * Deviation: "Quit" ends the event loop (`App.quit()`) instead of calling
+  * exit(0), so the program ends normally and cleans up.
   */
 object NativefilechooserSimpleApp extends harness.Example:
   def source = harness.Source.fltk("examples/nativefilechooser-simple-app.cxx")
@@ -78,7 +81,7 @@ object NativefilechooserSimpleApp extends harness.Example:
       fc.filename.filter(_.nonEmpty) match
         case None    => saveasCb()
         case Some(f) => save(f)
-    private def quitCb(): Unit = scala.sys.exit(0)
+    private def quitCb(): Unit = App.quit()
 
     // Return an 'untitled' default pathname
     def untitledDefault(): String =

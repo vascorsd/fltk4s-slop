@@ -18,6 +18,10 @@ import harness.{Check, Mvu}
 /** 7GUIs task 4, Timer (go-fltk examples/7GUIs/timer, MIT): a 100 ms tick
   * stream (cats-effect's timer, no thread of our own) drives a model that the
   * view puts on a progress bar; a slider sets the duration.
+  *
+  * Deviation: the elapsed time adds up the time between ticks and stops at
+  * the duration, so raising the duration resumes it from there, as 7GUIs
+  * asks. go-fltk shows the time since Reset, which jumps ahead then.
   */
 object Timer extends harness.FpExample:
   def name    = "sevenguis/timer"
@@ -27,19 +31,25 @@ object Timer extends harness.FpExample:
   val DurationDefault = 15.0; val DurationMaximum = 30.0
 
   // ---- model / update ------------------------------------------------------------
-  /** Times are `System.nanoTime` values. */
-  final case class Model(start: Long, duration: Double, elapsed: Double, ticks: Int)
+  /** `lastTick` is a `System.nanoTime` value; `ticks` counts the ticks that
+    * moved the bar.
+    */
+  final case class Model(lastTick: Long, duration: Double, elapsed: Double, ticks: Int)
 
   enum Msg:
     case Tick(now: Long)
     case DurationSet(seconds: Double)
-    case Reset(now: Long)
+    case Reset
 
   def update(m: Model, msg: Msg): Model = msg match
     case Msg.Tick(now) =>
-      if m.duration - m.elapsed >= 0 then m.copy(elapsed = (now - m.start) / 1e9, ticks = m.ticks + 1) else m
+      // the elapsed time grows up to the duration and stays there
+      val ticked = m.copy(lastTick = now)
+      if m.elapsed < m.duration then
+        ticked.copy(elapsed = math.min(m.duration, m.elapsed + (now - m.lastTick) / 1e9), ticks = m.ticks + 1)
+      else ticked
     case Msg.DurationSet(s) => m.copy(duration = s)
-    case Msg.Reset(now)     => m.copy(start = now, elapsed = 0.0)
+    case Msg.Reset          => m.copy(elapsed = 0.0)
 
   // ---- view ------------------------------------------------------------------------
   final case class Ui(
@@ -86,7 +96,7 @@ object Timer extends harness.FpExample:
       reset   <- col.child(fltk.Button(0, 0, 0, 0, "Reset"))
       _       <- Resource.eval(win.show)
       durs    <- slider.subscribeCallbacks(s => Msg.DurationSet(s.value))
-      resets  <- reset.subscribeCallbacks(_ => Msg.Reset(System.nanoTime()))
+      resets  <- reset.subscribeCallbacks(_ => Msg.Reset)
       ticks    = Stream.fixedRate[IO](100.millis).evalMap(_ => IO(Msg.Tick(System.nanoTime())))
       t0      <- Resource.eval(IO(System.nanoTime()))
       mvu     <- Mvu(Model(t0, DurationDefault, 0.0, 0), ticks.merge(durs).merge(resets))(update)(view(elapsed, elLabel))
@@ -96,7 +106,13 @@ object Timer extends harness.FpExample:
 
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     import ui.*
+    // the elapsed time stops at the duration, and resumes from there when
+    // the duration is raised (times in ns)
+    val full = update(update(Model(0L, 0.6, 0.5, 0), Msg.Tick(300000000L)), Msg.Tick(400000000L))
+    val more = update(update(full, Msg.DurationSet(1.0)), Msg.Tick(500000000L))
     for
+      _ <- Check(full.elapsed == 0.6, s"elapsed ${full.elapsed} at the duration")
+      _ <- Check(math.abs(more.elapsed - 0.7) < 1e-9, s"elapsed ${more.elapsed} after raising the duration")
       _ <- slider.exec { s => s.value = 0.6; s.doCallback() }
       _ <- Check.eventually(elapsed.exec(_.maximum).flatMap(m => Check(math.abs(m - 0.6) < 1e-6, s"max $m"))) // Fl_Progress stores floats
       _ <- resetBtn.click
@@ -110,6 +126,6 @@ object Timer extends harness.FpExample:
       m <- mvu.model
       v <- gui.exec((elapsed.core.value, elapsedLabel.core.label))
       _ <- Check(m.ticks >= 3, s"only ${m.ticks} ticks arrived")
-      _ <- Check(v._1 >= 0.6 && v._1 < 0.9, s"elapsed ${v._1}")
+      _ <- Check(m.elapsed == 0.6 && math.abs(v._1 - 0.6) < 1e-6, s"elapsed ${m.elapsed}, bar ${v._1}")
       _ <- Check(v._2.endsWith("s"), v._2)
     yield ()

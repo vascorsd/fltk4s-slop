@@ -20,6 +20,9 @@ import harness.{Check, Mvu}
   * The form is model / update / view: validation is a pure function of the
   * model, the view colours fields and (de)activates widgets. Booking reads the
   * form when the button is clicked and shows a (cancelable) message box.
+  *
+  * Deviation: switching back to a one-way flight clears the (now inactive)
+  * return field's red; go-fltk leaves it red.
   */
 object FlightBooker extends harness.FpExample:
   def name    = "sevenguis/flight_booker"
@@ -69,14 +72,14 @@ object FlightBooker extends harness.FpExample:
   )
 
   // The core version's update(): the return field is only validated (and
-  // coloured) for return flights.
+  // coloured) for return flights; for one-way flights it isn't red.
   def view(start: Input, back: Input, book: Button)(m: Model): IO[Unit] =
     def colour(in: fltk.Input, ok: Boolean): Unit =
       in.color = if ok then Color.Background2 else Color.Red
       in.redraw()
     start.gui.exec {
       colour(start.core, m.startDate.isDefined)
-      if m.option == Return then colour(back.core, m.backDate.isDefined)
+      colour(back.core, m.option != Return || m.backDate.isDefined)
       back.core.active = m.option == Return
       book.core.active = m.bookable
     }
@@ -128,6 +131,14 @@ object FlightBooker extends harness.FpExample:
       _ <- typeIn(returnInput, "28.02.2030")
       s <- state
       _ <- Check(!s._2, "return before start accepted")
+      _ <- typeIn(returnInput, "not a date")
+      s <- state
+      _ <- Check(s._4 == Color.Red, "invalid return date accepted")
+      // one-way again: the unused return field isn't left red
+      _ <- pick(OneWay)
+      s <- state
+      _ <- Check(!s._1 && s._4 == Color.Background2, "inactive return field left red")
+      _ <- pick(Return)
       _ <- typeIn(returnInput, "02.03.2030")
       s <- state
       _ <- Check(s._2 && s._4 == Color.Background2, "valid return flight refused")

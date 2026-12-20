@@ -10,7 +10,10 @@ import fltk.*
 
 /** fltk-rs examples/custom_choice.rs: a choice widget made of a frame and a
   * button that opens a popup window of buttons (run with a nested event
-  * loop). Pack's `auto_layout` goes through [[RawLayout]].
+  * loop).
+  *
+  * Deviation: closing the popup without a pick (it closes when it loses
+  * focus) keeps the current choice; upstream set the frame's label to "".
   */
 object CustomChoice extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/custom_choice.rs")
@@ -51,7 +54,7 @@ object CustomChoice extends harness.Example:
       }
       pack.add(but)
       but
-    RawLayout.autoLayout(pack)
+    pack.autoLayout()
 
     def popup(x: Int, y: Int): (String, Int) =
       win.show()
@@ -83,7 +86,7 @@ object CustomChoice extends harness.Example:
       val (s, _) = menu.popup(b.x + btnWin.x - frame.w, b.y + btnWin.y + b.h)
       openPopup = None
       menu.win.delete()
-      frame.label = s
+      if s.nonEmpty then frame.label = s // "": closed without a pick (upstream cleared the label)
     }
 
     def addChoices(cs: Seq[String]): Unit = choices = cs
@@ -110,9 +113,13 @@ object CustomChoice extends harness.Example:
     def pick(): Unit =
       App.addTimeout(0.05)(_ => choice.openPopup.foreach(_.buttons(2).doCallback()))
       choice.button.doCallback()
+    // closing the popup without a pick (it closes itself when it loses
+    // focus) keeps the current choice
+    App.addTimeout(0.05)(_ => choice.openPopup.foreach(_.win.hide()))
+    choice.button.doCallback()
+    assert(choice.choice == "choice2" && choice.value == 1, s"after dismissing: ${choice.choice} / ${choice.value}")
     pick()
-    // The popup closes itself when it loses focus (like the original). If
-    // something else took focus before the timer fired (another app, a loaded
-    // machine), it returned nothing: try once more.
-    if choice.value == -1 then pick()
+    // If something else took focus before the timer fired (another app, a
+    // loaded machine), the popup closed without a pick: try once more.
+    if choice.value != 2 then pick()
     assert(choice.choice == "choice3" && choice.value == 2, s"after picking: ${choice.choice} / ${choice.value}")

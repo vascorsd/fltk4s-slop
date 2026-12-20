@@ -31,16 +31,16 @@ object Scroll extends harness.FpExample:
     d.color = Color.White
     d.draw({ d =>
       Draw.drawBox(d.box, d.x, d.y, d.w, d.h, d.color) // draw_box()
-      Draw.pushMatrix()
-      Draw.translate(d.x + d.w / 2, d.y + d.h / 2)
-      Draw.scale(d.w / 2, d.h / 2)
-      Draw.setDrawColor(Color.Black)
-      for i <- 0 until 20; j <- i + 1 until 20 do
-        Draw.beginLine()
-        Draw.vertex(math.cos(math.Pi * i / 10 + .1), math.sin(math.Pi * i / 10 + .1))
-        Draw.vertex(math.cos(math.Pi * j / 10 + .1), math.sin(math.Pi * j / 10 + .1))
-        Draw.endLine()
-      Draw.popMatrix()
+      Draw.withMatrix {
+        Draw.translate(d.x + d.w / 2, d.y + d.h / 2)
+        Draw.scale(d.w / 2, d.h / 2)
+        Draw.setDrawColor(Color.Black)
+        for i <- 0 until 20; j <- i + 1 until 20 do
+          Draw.beginLine()
+          Draw.vertex(math.cos(math.Pi * i / 10 + .1), math.sin(math.Pi * i / 10 + .1))
+          Draw.vertex(math.cos(math.Pi * j / 10 + .1), math.sin(math.Pi * j / 10 + .1))
+          Draw.endLine()
+      }
     }, superDraw = false)
     d
 

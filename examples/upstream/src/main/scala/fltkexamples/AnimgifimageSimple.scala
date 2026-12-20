@@ -6,19 +6,16 @@
 
 package fltkexamples
 
-import scala.scalanative.unsafe.Ptr
-
 import fltk.*
-import fltk.sys.{image as si, Fl_Anim_GIF_Image}
 
 /** FLTK examples/animgifimage-simple.cxx: an animated GIF playing in a box,
   * scaled to the box (which it doesn't resize), behind the box's label.
   *
   * The GIF is FLTK's test/images/fltk_animated.gif (the C++ default; it
-  * also takes a file name as argument, the harness passes none). Core has no
-  * `ld()` (a raw cfltk call here), and cfltk has no `frames()`, `valid()` or
-  * `canvas_w/h()`: the printout counts frames by their delays, uses
-  * `!failed` for valid, and the image's data size, which is the GIF canvas.
+  * also takes a file name as argument, the harness passes none). cfltk has
+  * no `frames()`, `valid()` or `canvas_w/h()`: the printout counts frames by
+  * their delays and uses the image's data size, which is the GIF canvas.
+  * Core's `load` throws when the GIF isn't valid, so that is the invalid case.
   */
 object AnimgifimageSimple extends harness.Example:
   def source = harness.Source.fltk("examples/animgifimage-simple.cxx")
@@ -43,15 +40,20 @@ object AnimgifimageSimple extends harness.Example:
     // We use the `DONT_RESIZE_CANVAS` flag here to tell the
     // animation *not* to change the canvas size (which is the default).
     val defaultImage = harness.Assets("fltk_animated.gif")
-    animgif = AnimGifImage.load(defaultImage, Some(canvas), AnimGifFlags.DontResizeCanvas)
-    // resize animation to canvas size
-    animgif.scale(canvas.w, canvas.h, proportional = true, canExpand = true)
+    val loaded =
+      try Some(AnimGifImage.load(defaultImage, Some(canvas), AnimGifFlags.DontResizeCanvas))
+      catch case _: ImageLoadException => None
 
     // check if loading succeeded
-    val valid  = !animgif.failed
-    val frames = Iterator.from(0).takeWhile(animgif.delay(_) > 0).size
-    println(s"$defaultImage: ld=${si.Fl_Anim_GIF_Image_ld(animgif.raw.asInstanceOf[Ptr[Fl_Anim_GIF_Image]])}, valid=${if valid then 1 else 0}, frames=$frames, size=${animgif.dataW}x${animgif.dataH}")
-    if valid then App.run()
+    loaded match
+      case None => println(s"$defaultImage: valid=0") // like the original, end without running
+      case Some(a) =>
+        animgif = a
+        // resize animation to canvas size
+        animgif.scale(canvas.w, canvas.h, proportional = true, canExpand = true)
+        val frames = Iterator.from(0).takeWhile(animgif.delay(_) > 0).size
+        println(s"$defaultImage: ld=${animgif.lineData}, valid=1, frames=$frames, size=${animgif.dataW}x${animgif.dataH}")
+        App.run()
 
   override def selfTest(): Unit =
     assert(animgif.isAnimated && animgif.playing, s"animated ${animgif.isAnimated}, playing ${animgif.playing}")

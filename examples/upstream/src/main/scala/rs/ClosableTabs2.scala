@@ -10,6 +10,11 @@ import fltk.*
 
 /** fltk-rs examples/closable_tabs2.rs: home-made closable tabs (a Pack of
   * label+close buttons over a contents Group) driven by a channel.
+  *
+  * Deviations: closing a tab before the foreground one moves the foreground
+  * index down with it (upstream leaves it pointing one past its tab, so
+  * closing the front tab later shows nothing), and a closed tab is deleted
+  * (upstream only removes it from its groups, so it is never freed).
   */
 object ClosableTabs2 extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/closable_tabs2.rs")
@@ -60,11 +65,16 @@ object ClosableTabs2 extends harness.Example:
       }
 
     def remove(idx: Int): Unit =
-      contents.removeByIndex(idx)
-      tabLabels.removeByIndex(idx)
-      if current.contains(idx) then
-        if idx > 1 then setForeground(idx - 1)
-        else if contents.childCount > 0 then setForeground(0)
+      // delete() also takes the widget out of its group. This runs from the
+      // channel loop, not from a callback, so the deletion is immediate.
+      contents.child(idx).foreach(_.delete())
+      tabLabels.child(idx).foreach(_.delete())
+      current match
+        case Some(c) if c == idx =>
+          if idx > 1 then setForeground(idx - 1)
+          else if contents.childCount > 0 then setForeground(0)
+        case Some(c) if c > idx => current = Some(c - 1) // same tab, one place down
+        case _                  => ()
 
     def setForeground(fgIdx: Int): Unit =
       for idx <- 0 until contents.childCount do
@@ -122,8 +132,9 @@ object ClosableTabs2 extends harness.Example:
 
   override def finalCheck(): Unit =
     assert(tabs.contents.childCount == 4 && tabs.tabLabels.childCount == 4, s"${tabs.contents.childCount} tabs")
-    assert(tabs.foreground == Some(4), s"foreground ${tabs.foreground}")
-    // The labels left are tabs 1, 2, 4 and 5; tab 5 (index 3 now) is still shown.
+    // The labels left are tabs 1, 2, 4 and 5; tab 5 (index 3 now) is still
+    // the foreground (upstream would still say 4).
+    assert(tabs.foreground == Some(3), s"foreground ${tabs.foreground}")
     val labels = (0 until 4).map(i => labelGroup(i).child(0).get.label)
     assert(labels == Seq("tab 1", "tab 2", "tab 4", "tab 5"), labels.toString)
     assert(tabs.contents.child(3).get.visible, "tab 5 contents hidden")

@@ -19,8 +19,11 @@ import harness.Check
   * lock, from any thread).
   *
   * As in the core version: the file goes under a fresh temp directory (the
-  * original uses the user's real preferences folder), and the printed lines
-  * are also shown in a window.
+  * original uses the user's real preferences folder; the directory and its
+  * file stay after the run), and the printed lines are also shown in a
+  * window. FLTK writes the file when the root is closed (cfltk binds no
+  * `flush()`), as Rust's drop does at the end of `main`: here when the
+  * resource is released.
   */
 object Prefs extends harness.FpExample:
   def name    = "rs/prefs"
@@ -42,7 +45,7 @@ object Prefs extends harness.FpExample:
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
-      r   <- Resource.eval(writeAndRead)
+      r   <- Resource.make(writeAndRead)((prefs, _) => IO.blocking(prefs.close())) // closing writes the file
       (prefs, lines) = r
       _   <- Resource.eval(IO.println(lines.mkString("\n")))
       win <- gui.window(fltk.Window().withSize(400, 200).withLabel("prefs"))

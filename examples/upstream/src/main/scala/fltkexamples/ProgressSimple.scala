@@ -12,6 +12,12 @@ import fltk.*
   * computation" inside its callback, keeping the UI alive with `App.check()`
   * while a progress bar, added to the window for the duration, counts to
   * 100%; then the bar is removed and deleted.
+  *
+  * `App.check()` inside a callback handles other events, so the button's
+  * callback could run again inside itself: that is safe here only because
+  * the button is deactivated first. For real work, compute on a worker thread
+  * and send the progress to the GUI with `App.execute` (docs/manual/
+  * tutorial-timers-threads.md, "Doing work on another thread").
   */
 object ProgressSimple extends harness.Example:
   def source = harness.Source.fltk("examples/progress-simple.cxx")

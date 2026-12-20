@@ -11,6 +11,13 @@ import fltk.*
 /** fltk-rs examples/calculator.rs: Packs of buttons with shortcuts, each
   * emitting a message on a channel; a hand-written `waitEvent` loop does the
   * arithmetic.
+  *
+  * Deviation: upstream doesn't reset `txt`, the number being typed, after an
+  * operator or "=", so it drifts from the display: a digit after "=" showed
+  * "04", 1 2 + . 5 = gave 24.5, and "=" after CE crashed parsing "". Here
+  * `txt` restarts at "0" after an operator, "=" and a Back that empties it,
+  * a digit replaces a `txt` of "0" (upstream: a display of "0"), and "="
+  * reads an empty operand as 0.
   */
 object Calculator extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/calculator.rs")
@@ -49,11 +56,65 @@ object Calculator extends harness.Example:
   private var out: Output         = null
   private var buttons: Map[String, Button] = Map.empty
 
+  // The loop's variables: the pending operation, the number being typed and the left operand
+  private var operation = Ops.None
+  private var txt       = "0"
+  private var oldVal    = "0"
+
+  private val OpsByLabel = Map("+" -> Ops.Add, "-" -> Ops.Sub, "x" -> Ops.Mul, "/" -> Ops.Div, "=" -> Ops.Eq,
+    "CE" -> Ops.CE, "C" -> Ops.C, "@<-" -> Ops.Back)
+
+  /** The message a button labelled `l` sends. */
+  private def message(l: String): Message =
+    OpsByLabel.get(l).map(Message.Op(_)).getOrElse(if l == "." then Message.Dot else Message.Number(l.toInt))
+
+  /** The loop body: what a button's message does to the display. */
+  private def onMessage(msg: Message): Unit = msg match
+    case Message.Number(num) =>
+      if txt == "0" then txt = ""
+      txt += num.toString
+      out.value = txt
+    case Message.Dot =>
+      if operation == Ops.Eq then // as upstream: never true, "=" sets Ops.None
+        txt = ""
+        operation = Ops.None
+        out.value = "0."
+        txt = "0."
+      if !txt.contains('.') then
+        txt += "."
+        out.value = txt
+    case Message.Op(op) =>
+      op match
+        case Ops.Add | Ops.Sub | Ops.Div | Ops.Mul =>
+          oldVal = out.value
+          operation = op
+          txt = "0"
+          out.value = "0"
+        case Ops.Back =>
+          txt = txt.dropRight(1)
+          if txt.isEmpty then txt = "0"
+          out.value = txt
+        case Ops.CE =>
+          txt = "0"; oldVal = ""
+          out.value = txt
+        case Ops.C =>
+          txt = "0"
+          out.value = txt
+        case Ops.Eq =>
+          val (o, n) = (oldVal.toDoubleOption.getOrElse(0.0), out.value.toDoubleOption.getOrElse(0.0))
+          val v = operation match
+            case Ops.Div => o / n
+            case Ops.Mul => o * n
+            case Ops.Add => o + n
+            case Ops.Sub => o - n
+            case _       => n
+          operation = Ops.None
+          txt = "0"
+          out.value = v.toString
+        case _ => ()
+
   def run(): Unit =
     val (winW, winH, border, butRow) = (400, 500, 20, 180)
-    var operation = Ops.None
-    var txt       = "0"
-    var oldVal    = "0"
 
     val wind = Window().withLabel("FLTK Calc").withSize(winW, winH)
     wind.centerScreen()
@@ -81,60 +142,23 @@ object Calculator extends harness.Example:
     App.setFocus(buttons("1"))
 
     val (s, r) = App.channel[Message]()
-    for d <- 0 to 9 do buttons(d.toString).emit(s, Message.Number(d))
-    val ops = Map("+" -> Ops.Add, "-" -> Ops.Sub, "x" -> Ops.Mul, "/" -> Ops.Div, "=" -> Ops.Eq,
-      "CE" -> Ops.CE, "C" -> Ops.C, "@<-" -> Ops.Back)
-    for (l, op) <- ops do buttons(l).emit(s, Message.Op(op))
-    buttons(".").emit(s, Message.Dot)
+    for (l, b) <- buttons do b.emit(s, message(l))
 
-    while App.waitEvent() do
-      r.recv().foreach {
-        case Message.Number(num) =>
-          if out.value == "0" then txt = ""
-          txt += num.toString
-          out.value = txt
-        case Message.Dot =>
-          if operation == Ops.Eq then
-            txt = ""
-            operation = Ops.None
-            out.value = "0."
-            txt = "0."
-          if !txt.contains('.') then
-            txt += "."
-            out.value = txt
-        case Message.Op(op) =>
-          op match
-            case Ops.Add | Ops.Sub | Ops.Div | Ops.Mul =>
-              oldVal = out.value
-              operation = op
-              out.value = "0"
-            case Ops.Back =>
-              val v = out.value
-              txt = txt.dropRight(1)
-              out.value = if v.length > 1 then txt else "0"
-            case Ops.CE =>
-              txt = "0"; oldVal = ""
-              out.value = txt
-            case Ops.C =>
-              txt = "0"
-              out.value = txt
-            case Ops.Eq =>
-              val (o, n) = (oldVal.toDouble, out.value.toDouble)
-              val v = operation match
-                case Ops.Div => o / n
-                case Ops.Mul => o * n
-                case Ops.Add => o + n
-                case Ops.Sub => o - n
-                case _       => n
-              operation = Ops.None
-              txt = "0"
-              out.value = v.toString
-            case _ => ()
-      }
+    while App.waitEvent() do r.recv().foreach(onMessage)
 
-  // 12 + 3 = 15, then 15 x 4 = 60: the messages go through the channel, so
-  // the result shows up after the loop has run (checked in finalCheck).
+  /** Runs the loop body on the messages of the buttons `labels`, returns the display. */
+  private def press(labels: String*): String =
+    labels.foreach(l => onMessage(message(l)))
+    out.value
+
   override def selfTest(): Unit =
+    // The display and `txt` stay in step (upstream: a crash, 24.5 and "04")
+    assert(press("CE", "=") == "0.0", s"CE = shows '${out.value}'")
+    assert(press("1", "2", "+", ".", "5", "=") == "12.5", s"12 + .5 = shows '${out.value}'")
+    assert(press("4") == "4", s"a digit after = shows '${out.value}'")
+    press("C")
+    // 12 + 3 = 15: these messages go through the channel, so the result
+    // shows up after the loop has run (checked in finalCheck).
     List("1", "2", "+", "3", "=").foreach(buttons(_).doCallback())
 
   override def finalCheck(): Unit =

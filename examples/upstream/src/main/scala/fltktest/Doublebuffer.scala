@@ -20,15 +20,15 @@ object Doublebuffer extends harness.Example:
 
   // this purposely draws each line 10 times to be slow:
   def star(w: Int, h: Int, n: Int): Unit =
-    Draw.pushMatrix()
-    Draw.translate(w / 2, h / 2)
-    Draw.scale(w / 2, h / 2)
-    for i <- 0 until n; j <- i + 1 until n do /* for (int k=0; k<10; k++) */
-      Draw.beginLine()
-      Draw.vertex(math.cos(2 * math.Pi * i / n + .1), math.sin(2 * math.Pi * i / n + .1))
-      Draw.vertex(math.cos(2 * math.Pi * j / n + .1), math.sin(2 * math.Pi * j / n + .1))
-      Draw.endLine()
-    Draw.popMatrix()
+    Draw.withMatrix {
+      Draw.translate(w / 2, h / 2)
+      Draw.scale(w / 2, h / 2)
+      for i <- 0 until n; j <- i + 1 until n do /* for (int k=0; k<10; k++) */
+        Draw.beginLine()
+        Draw.vertex(math.cos(2 * math.Pi * i / n + .1), math.sin(2 * math.Pi * i / n + .1))
+        Draw.vertex(math.cos(2 * math.Pi * j / n + .1), math.sin(2 * math.Pi * j / n + .1))
+        Draw.endLine()
+    }
 
   val sides = Array(20, 20)
 

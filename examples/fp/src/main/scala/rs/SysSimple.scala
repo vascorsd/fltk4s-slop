@@ -18,6 +18,9 @@ import harness.{Check, Logic}
 /** fltk-sys examples/sys_simple.rs: the raw layer, like Rust's fltk-sys. The
   * widgets are made with raw cfltk calls on the GUI thread; the button's
   * clicks, a stream, set the frame's label with a raw call.
+  *
+  * Deviation: no `Fl_init_all`/`Fl_register_images`/`Fl_lock` (the Gui has
+  * initialised FLTK already).
   */
 object SysSimple extends harness.FpExample:
   def name    = "rs/sys_simple"
@@ -28,9 +31,9 @@ object SysSimple extends harness.FpExample:
   def ui(gui: Gui): Resource[IO, Ui] =
     for
       raw    <- Resource.make(gui.exec {
-                  fl.Fl_init_all()
-                  image.Fl_register_images()
-                  fl.Fl_lock()
+                  // No Fl_init_all, Fl_register_images or Fl_lock as in upstream: the
+                  // Gui's App.init did all three, and a second Fl_lock on the GUI thread
+                  // would stay held while Fl::wait sleeps, locking out every worker.
                   fltk.Group.unparented {
                     val win = window.Fl_Window_new(100, 100, 400, 300, c"Window")
                     val frm = frame.Fl_Box_new(0, 0, 400, 200, null)

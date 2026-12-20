@@ -24,6 +24,9 @@ import harness.{Check, Mvu}
   * The callback reason can't be faked from code, so the self-test sends the
   * message a Closed callback would send (the core test calls its close logic
   * with `CallbackReason.Closed` directly).
+  *
+  * Deviation: a closed tab is deleted (upstream only removes it from the
+  * tabs, so it is never freed); its resource then finds it deleted.
   */
 object ClosableTab extends harness.FpExample:
   def name    = "rs/closable_tab"
@@ -73,7 +76,7 @@ object ClosableTab extends harness.FpExample:
       mvu  <- Mvu(pages.indices.toVector, cbs.merge(Stream.fromQueueUnterminated(test)))(update) { (prev, open) =>
                 val closed = prev.getOrElse(open).diff(open)
                 gui.exec {
-                  closed.foreach(i => pages(i).core.parent.foreach(_.remove(pages(i).core)))
+                  closed.foreach(i => pages(i).core.delete()) // also takes it out of the tabs
                   if closed.nonEmpty then App.redraw()
                 }
               }

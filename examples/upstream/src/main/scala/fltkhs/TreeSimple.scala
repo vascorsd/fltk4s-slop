@@ -11,9 +11,11 @@ package fltkhs
 
 import fltk.*
 
-/** fltkhs c-examples/tree-simple.c (itself FLTK's test/tree-simple.cxx): a
-  * tree whose callback reports the item and the reason (selected, opened...).
-  * Paths with '/' or '\' in item names are escaped with '\'.
+/** fltkhs c-examples/tree-simple.c (itself FLTK's examples/tree-simple.cxx):
+  * a tree whose callback reports the item and the reason (selected, opened...).
+  * Paths with '/' or '\' in item names are escaped with '\'. As in fltkhs's
+  * version, deselecting, opening and closing are reported too: FLTK's has
+  * those lines commented out.
   */
 object TreeSimple extends harness.Example:
   def source = harness.Source.fltkhs("c-examples/tree-simple.c", harness.Source.fltk("examples/tree-simple.cxx"))

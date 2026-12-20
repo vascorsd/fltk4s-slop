@@ -108,11 +108,11 @@ object Animations extends harness.FpExample:
       // a header that promises more lines than given is refused, not read past the end
       short <- gui.exec(scala.util.Try(Pixmap(Pxm.take(10))))
       _     <- Check(short.failed.toOption.exists(_.isInstanceOf[ImageLoadException]), s"short XPM: $short")
-      // ~0.016 s per move: it moved, and stopped after crossing x = 260
-      // (the core version checks this in finalCheck, at the deadline)
-      _     <- IO.sleep(500.millis)
+      // it stops right after crossing x = 260: (265 - -200) / 5 = 93 moves,
+      // about 1.5 s (the core version checks this in finalCheck, at the deadline)
+      _     <- Check.eventually(frame.exec(_.x).flatMap(x => Check(x == 265, s"x = $x, expected 265")))
+      _     <- IO.sleep(100.millis) // 6 more ticks if it hadn't stopped
       n     <- moves.get
       x     <- frame.exec(_.x)
-      _     <- Check(n > 5, s"only $n moves")
-      _     <- Check(x <= 265, s"moved past the end: x = $x")
+      _     <- Check(n == 93 && x == 265, s"$n moves, x = $x: didn't stop at 265")
     yield ()

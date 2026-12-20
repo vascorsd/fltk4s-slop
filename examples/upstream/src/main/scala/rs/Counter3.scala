@@ -9,7 +9,7 @@ package rs
 import fltk.*
 
 /** fltk-rs examples/counter3.rs: a Flutter-like counter, with a draw hook
-  * adding a shadow under the app bar. Flex calls go through [[RawLayout]].
+  * adding a shadow under the app bar.
   */
 object Counter3 extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/counter3.rs")
@@ -26,21 +26,21 @@ object Counter3 extends harness.Example:
 
   def run(): Unit =
     val win = Window().withSize(Width, Height).withLabel("Flutter-like!")
-    val col = RawLayout.column(RawLayout.flexFill())
+    val col = Flex.defaultFill().column()
     val bar = Frame().withLabel("  FLTK App!").withAlign(Align.Left | Align.Inside)
-    RawLayout.fixed(col, bar, 60)
+    col.fixed(bar, 60)
     val text = Frame().withLabel("You have pushed the button this many times:").withAlign(Align.Bottom | Align.Inside)
     count = Frame().withLabel("0").withAlign(Align.Top | Align.Inside)
-    val row = RawLayout.flex()
-    RawLayout.fixed(col, row, 60)
+    val row = Flex() // a row, like Rust's Flex::default()
+    col.fixed(row, 60)
     Frame()
     but = Button().withLabel("@+6plus")
-    RawLayout.fixed(row, but, 60)
+    row.fixed(but, 60)
     val spacing = Frame()
-    RawLayout.fixed(row, spacing, 20)
+    row.fixed(spacing, 20)
     row.end()
     val spacing2 = Frame()
-    RawLayout.fixed(col, spacing2, 20)
+    col.fixed(spacing2, 20)
     col.end()
     win.end()
     win.makeResizable(true)

@@ -54,11 +54,12 @@ object Rgb extends harness.Example:
       assert(out.w == 64 && out.h == 32 && out.depth == 3, s"got ${out.w}x${out.h}x${out.depth}")
       val px = out.toRgbData
       assert(px.length == 64 * 32 * 3, s"${px.length} bytes")
-      // the middle isn't blurred: pixel (32, 16) is hex2rgb(32 ^ 16) gamma-encoded
+      // the middle isn't blurred: pixel (32, 16) is hex2rgb(32 ^ 16) gamma-encoded,
+      // and the sRGB curve takes 48 to 255 * (1.055 * (48 / 255)^(1 / 2.4) - 0.055) = 120.1
       val (r, g, b) = Utils.hex2rgb(32 ^ 16)
       assert(r == 0 && g == 0 && b == 48, s"hex2rgb gave ($r, $g, $b)")
       val i = (16 * 64 + 32) * 3
-      assert(px(i) == 0 && px(i + 1) == 0 && (px(i + 2) & 0xff) > 48, s"pixel is ${px.slice(i, i + 3).toList}")
+      assert(px(i) == 0 && px(i + 1) == 0 && (px(i + 2) & 0xff) == 120, s"pixel is ${px.slice(i, i + 3).map(_ & 0xff).toList}")
     }.get
     frame.redraw()
 

@@ -17,6 +17,9 @@ import fltk.*
   * checked for its prefix and trailing blank lines, not an exact count of
   * them (that depends on the font height). `pwidth` is printed, not checked
   * against 9 px (font dependent).
+  *
+  * Deviation: the window is centered on the screen. Upstream places it at
+  * x = 2285, which is off-screen unless there is a second display.
   */
 object Terminal extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/terminal.rs")
@@ -30,6 +33,7 @@ object Terminal extends harness.Example:
 
   def run(): Unit =
     val mainWin = Window(2285, 180, WinWidth, WinHeight, "FLTK/Terminal Rust wrapper test")
+    mainWin.centerScreen() // upstream's x = 2285 is off-screen on one display
     mainWin.typeCode = WindowType.Double.code
     mainWin.makeResizable(true)
 
@@ -44,7 +48,7 @@ object Terminal extends harness.Example:
       val idx  = menuBar.addChoice(s"Test&${n + 1}")
       val item = menuBar.at(idx).get
       item.setCallback { _ => test(term); testsRun += 1 }
-      item.setShortcut(Shortcut(0x80031 + n)) // Alt-1 .. Alt-5
+      item.setShortcut(Shortcut.Alt | ('1' + n).toChar) // Alt-1 .. Alt-5 (upstream: 0x80031 + n)
 
 
     mainWin.end()

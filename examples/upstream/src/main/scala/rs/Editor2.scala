@@ -16,6 +16,15 @@ import fltk.*
   * Rust's `app::channel` + `while app.wait() { r.recv() }` becomes
   * `send(msg) = App.execute(handle(msg))`: messages are handled on the GUI
   * thread between waits of `App.run()`, like the original's loop.
+  *
+  * Deviation: upstream panics when saving fails (`unwrap`); here an alert
+  * says so and the text stays unsaved.
+  *
+  * Save's inactive state and Quit's red label are set through `MenuItem`
+  * setters, as upstream does. The macOS menu bar ignores those (see "The
+  * macOS menu bar ignores item setters" in docs/manual/gotchas.md): FLTK's
+  * menu array changes, and the self-test checks that, but the native menu
+  * keeps showing the state of the last `add`.
   */
 object Editor2 extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/editor2.rs")
@@ -61,6 +70,7 @@ object Editor2 extends harness.Example:
     menu.box = BoxType.FlatBox
     def emit(path: String, sc: Shortcut, msg: Message, flag: MenuFlag = MenuFlag.Normal) =
       menu.add(path, sc, flag)(_ => send(msg))
+    // Ctrl as in upstream; on macOS `Shortcut.Command` (Cmd) is the usual choice.
     emit("&File/&New...\t", Shortcut.Ctrl + Key.fromChar('n'), New)
     emit("&File/&Open...\t", Shortcut.Ctrl + Key.fromChar('o'), Open)
     emit("&File/&Save\t", Shortcut.Ctrl + Key.fromChar('s'), Save)
@@ -110,6 +120,7 @@ object Editor2 extends harness.Example:
           case Event.DndRelease => released = true; true
           case Event.Paste if dnd && released =>
             val path = Paths.get(App.eventText.trim.replace("file://", ""))
+            // nonEmpty: Paths.get("") is the current directory, which exists
             if path.toString.nonEmpty && Files.exists(path) then
               // a timeout, to avoid pasting the path into the buffer
               App.addTimeout(0.0) { _ =>
@@ -138,24 +149,34 @@ object Editor2 extends harness.Example:
       menu.findItem("&File/&Save\t").get.deactivate()
       menu.findItem("&File/&Quit\t").get.labelColor = Color.Black
 
+    /** Writes the buffer to `path`; on failure shows an alert. True if written. */
+    private def write(path: Path): Boolean =
+      try { buf.saveFile(path.toString); true }
+      catch
+        case e: java.io.IOException =>
+          Dialog.alert(s"An issue occured while saving the file: $e")
+          false
+
     /** Called by "Save": saves to the current file, or asks for one. True if saved. */
     def saveFile(): Boolean = filename match
       case Some(f) =>
-        buf.saveFile(f.toString)
-        markSaved()
-        mainWin.label = s"$displayName - RustyEd"
-        true
+        write(f) && {
+          markSaved()
+          mainWin.label = s"$displayName - RustyEd"
+          true
+        }
       case None => saveFileAs()
 
     /** Called by "Save As..." or by "Save" when no file is set yet. True if saved. */
     def saveFileAs(): Boolean =
       nfcGetFile(FileDialogType.BrowseSaveFile) match
         case Some(c) =>
-          buf.saveFile(c.toString)
-          markSaved()
-          filename = Some(c)
-          mainWin.label = s"$c - RustyEd"
-          true
+          write(c) && {
+            markSaved()
+            filename = Some(c)
+            mainWin.label = s"$c - RustyEd"
+            true
+          }
         case None => false
 
     def handle(msg: Message): Unit =
@@ -169,7 +190,9 @@ object Editor2 extends harness.Example:
             mainWin.label = s"* $displayName - RustyEd"
         case New =>
           if buf.text != "" then
-            val clear = Dialog.choice("File unsaved, Do you wish to continue?", "&Yes", "&No!") == 0
+            // choice2, not choice: Esc or closing the dialog gives None. With
+            // choice it gives 0, here "&Yes", which would clear the buffer.
+            val clear = Dialog.choice2("File unsaved, Do you wish to continue?", "&Yes", "&No!").contains(0)
             if clear then buf.text = ""
         case Open =>
           nfcGetFile(FileDialogType.BrowseFile).foreach { c =>
@@ -197,10 +220,11 @@ object Editor2 extends harness.Example:
           finally printer.close()
         case Quit =>
           if modified then
-            Dialog.choice("Would you like to save your work?", "&Yes", "&No") match
-              case 0 => if saveFile() then App.quit()
-              case 1 => App.quit()
-              case _ => ()
+            // choice2: Esc or closing the dialog (None) cancels the quit
+            Dialog.choice2("Would you like to save your work?", "&Yes", "&No") match
+              case Some(0) => if saveFile() then App.quit()
+              case Some(1) => App.quit()
+              case _       => ()
           else App.quit()
         case Cut   => editor.cut()
         case Copy  => editor.copy()
@@ -220,10 +244,10 @@ object Editor2 extends harness.Example:
     // type: the editor's callback sends Changed
     a.buf.text = "hello world"
     a.editor.doCallback()
-    // cut "hello" through the menu: the item's callback sends Cut
-    a.buf.select(0, 5)
-    a.menu.findItem("&Edit/Cu&t\t").get.doCallback(a.menu)
-    assert(a.buf.text == "hello world", "messages are handled later, by the loop")
+    assert(!a.modified && a.mainWin.label == "RustyEd", "messages are handled later, by the loop")
+    // (Cut, Copy and Paste aren't run: they use the system clipboard, which a
+    // test must not change.)
+    for p <- List("Cu&t", "&Copy", "&Paste") do assert(a.menu.findItem(s"&Edit/$p\t").isDefined, p)
 
   override def finalCheck(): Unit =
     val a = app
@@ -231,4 +255,4 @@ object Editor2 extends harness.Example:
     assert(a.mainWin.label == "* (Untitled) - RustyEd", s"title '${a.mainWin.label}'")
     assert(a.menu.findItem("&File/&Save\t").get.active, "Save active once modified")
     assert(a.menu.findItem("&File/&Quit\t").get.labelColor == Color.Red)
-    assert(a.buf.text == " world", s"buffer '${a.buf.text}'")
+    assert(a.buf.text == "hello world", s"buffer '${a.buf.text}'")

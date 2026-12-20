@@ -41,7 +41,8 @@ object MenuButton extends harness.FpExample:
       _      <- Resource.eval(win.show)
       picked <- Resource.eval(Ref[IO].of(List.empty[Option[String]]))
       picks  <- menu.subscribeCallbacks(_.choice)
-      failed <- Logic(picks.foreach(c => picked.update(_ :+ c) >> IO.println(c)).compile.drain)
+      // upstream prints the Option with `{:?}`; this prints the label itself
+      failed <- Logic(picks.foreach(c => picked.update(_ :+ c) >> c.fold(IO.unit)(IO.println)).compile.drain)
     yield Ui(win, menu, picked, failed)
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.win.closeRequested, ui.failed).void

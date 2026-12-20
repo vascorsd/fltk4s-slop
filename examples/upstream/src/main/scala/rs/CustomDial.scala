@@ -54,17 +54,24 @@ object CustomDial extends harness.Example:
     dial.setValue(10)
     App.run()
 
+  /** 10x10 pixels 75 px above the dial's centre: in the light gray half-disc,
+    * and in the green arc only for values above about 52. None where the
+    * screen can't be read back (e.g. Wayland).
+    */
+  private def topOfDial(): Option[Seq[Int]] =
+    win.redraw(); App.flush()
+    Draw.captureWindowPart(win, 195, 120, 10, 10).map { img =>
+      val px = try img.toRgbData finally img.close()
+      px.grouped(3).map(p => (p(0) & 0xff) << 16 | (p(1) & 0xff) << 8 | (p(2) & 0xff)).toSeq
+    }
+
   override def selfTest(): Unit =
+    // the draw hook ran with value 10: no arc at the top yet
+    topOfDial().foreach(px => assert(px.forall(_ == 0xe6e6e6), s"value 10: ${px.distinct.map(_.toHexString)}"))
     dial.setValue(70)
     assert(dial.value == 70 && dial.valueText == "70", s"value ${dial.value} / '${dial.valueText}'")
     // the wrapped Group, where a widget is expected (Rust's Deref)
     val g: Group = dial.widget
     assert(g.childCount == 1 && g.labelSize == 22, s"group: ${g.childCount} children, label size ${g.labelSize}")
-    // the draw hook ran: the arc's colour is on screen inside the dial
-    win.redraw(); App.flush()
-    Draw.captureWindowPart(win, 100, 100, 200, 100) match
-      case Some(img) =>
-        val px = try img.toRgbData finally img.close()
-        val green = px.grouped(3).exists(p => (p(0) & 0xff) == 0xb0 && (p(1) & 0xff) == 0xbf && (p(2) & 0xff) == 0x1a)
-        assert(green, "no dial-green pixel in the dial")
-      case None => () // reading back the screen isn't possible everywhere (e.g. Wayland)
+    // redrawn with value 70: the arc covers the top
+    topOfDial().foreach(px => assert(px.forall(_ == 0xb0bf1a), s"value 70: ${px.distinct.map(_.toHexString)}"))

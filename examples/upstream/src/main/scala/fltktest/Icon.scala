@@ -18,7 +18,11 @@ object Icon extends harness.Example:
 
   private var win: DoubleWindow = null
   private var choice: Choice    = null
-  /** Color of the last icon set (black: none), read back from the image. */
+  /** Color of the last icon image passed to `setIcon` (None: the icon was
+    * removed), read back from the image itself. The window's icon isn't read
+    * back: fltk-core has no icon getter, so the checks below cover the menu
+    * and the images it makes, not what the window shows.
+    */
   private var lastIcon: Option[(Int, Int, Int)] = None
   private var calls = 0
 
@@ -59,6 +63,7 @@ object Icon extends harness.Example:
     choice.at(i).foreach(_.doCallback(choice))
 
   override def selfTest(): Unit =
+    // each pick runs the callback and builds an icon of the right color
     assert(calls == 1 && lastIcon.isEmpty, "the initial do_callback() didn't clear the icon")
     pick(1)
     assert(lastIcon.contains(Color.Red.toRgb), s"red icon is $lastIcon")

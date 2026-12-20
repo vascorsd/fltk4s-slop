@@ -17,6 +17,9 @@ import fltk.*
   * The table's event callback takes the context/row/col, the event and the
   * way to pass the typed key to the input as parameters, so selfTest can run
   * it without real clicks and key presses.
+  *
+  * Deviation: ESC ends the event loop (`App.quit()`) instead of calling
+  * exit(0), so the program ends normally and cleans up.
   */
 object TableSpreadsheet extends harness.Example:
   def source = harness.Source.fltk("examples/table-spreadsheet.cxx")
@@ -162,8 +165,9 @@ object TableSpreadsheet extends harness.Example:
               doneEditing()                          // finish editing previous
               if r != table.rows - 1 && c != table.cols - 1 then // only edit cells not in total's columns
                 startEditing(r, c)                   // start new edit
-            case Event.KeyDown =>                    // key press in table?
-              if key == Key.Escape then scala.sys.exit(0) // ESC closes app
+            case Event.KeyDown if key == Key.Escape => // key press in table?
+              App.quit()                             // ESC closes app
+            case Event.KeyDown =>
               doneEditing()                          // finish any previous editing
               if !(c == table.cols - 1 || r == table.rows - 1) then // no editing of totals column
                 text.headOption match
@@ -235,7 +239,9 @@ object TableSpreadsheet extends harness.Example:
     s.onTableEvent(TableContext.Cell, 10, 4, Event.Push, Key.None, "", noKey)
     s.onTableEvent(TableContext.Cell, 4, 10, Event.Push, Key.None, "", noKey)
     assert(!input.visible)
-    // typing '7' on cell (5,6): starts editing, the key replaces the selected text
+    // typing '7' on cell (5,6): starts editing, the key replaces the selected text.
+    // The real passKey, input.handleEvent(App.event), needs FLTK's event state
+    // (the key's text), which can't be made up here: this one does what it does.
     s.onTableEvent(TableContext.Cell, 5, 6, Event.KeyDown, Key('7'.toInt), "7",
       () => input.replace(input.position min input.mark, input.position max input.mark, "7"))
     assert(input.visible && input.value == "7" && (s.rowEdit, s.colEdit) == (5, 6), s"typed '${input.value}'")

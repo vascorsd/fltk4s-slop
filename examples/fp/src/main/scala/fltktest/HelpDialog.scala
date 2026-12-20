@@ -26,7 +26,10 @@ object HelpDialog extends harness.FpExample:
   def name    = "fltktest/help_dialog"
   def mirrors = Some("examples/upstream/src/main/scala/fltktest/HelpDialog.scala")
 
-  /** `Fl_GIF_Image::animate`, a static data member cfltk doesn't expose. */
+  /** `Fl_GIF_Image::animate`, a static data member that neither cfltk nor
+    * fltk-core exposes. A deliberate raw workaround: it binds the C++ symbol
+    * by its C++ (Itanium ABI) mangled name.
+    */
   @extern private object GifImageStatics:
     @name("_ZN12Fl_GIF_Image7animateE") var animate: CBool = extern
 

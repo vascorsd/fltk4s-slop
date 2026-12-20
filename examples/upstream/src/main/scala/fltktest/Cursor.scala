@@ -103,6 +103,8 @@ object Cursor extends harness.Example:
     cursorSlider.doCallback()
     assert(cursor == fltk.Cursor.Cross)
     pick(21) // custom cursor: an XPM scaled to 16x16
+    // only shows that the callback ran and setCursorImage didn't throw: the
+    // window's cursor can't be read back
     assert(customSet, "custom cursor not set")
     pick(0)
     assert(cursor == fltk.Cursor.Default && cursorSlider.value == 0.0)

@@ -21,6 +21,9 @@ import harness.{Check, Logic}
   * focus is the program's state, and each move walks from it to the item
   * under the mouse (tree items are GUI objects: the walk runs on the GUI
   * thread). The button's clicks are a stream producing the report.
+  *
+  * Deviation: the first tree's picks print only for `TreeReason.Selected`,
+  * which upstream meant `set_callback_reason` to do.
   */
 object Tree extends harness.FpExample:
   def name    = "rs/tree"
@@ -80,7 +83,15 @@ object Tree extends harness.FpExample:
 
   private def currentDir = java.io.File(".").getAbsoluteFile.getParent.replace('\\', '/') // posix paths
 
-  final case class Ui(win: Window, tree: Widget[fltk.Tree], tree2: Widget[fltk.Tree], but: Button, report: Ref[IO, String], failed: IO[Nothing])
+  final case class Ui(
+      win: Window,
+      tree: Widget[fltk.Tree],
+      tree2: Widget[fltk.Tree],
+      but: Button,
+      report: Ref[IO, String],
+      focus: Ref[IO, Option[TreeItem]],
+      failed: IO[Nothing]
+  )
 
   def ui(gui: Gui): Resource[IO, Ui] =
     val path = currentDir
@@ -91,6 +102,9 @@ object Tree extends harness.FpExample:
                   val but  = fltk.Button(260, 255, 80, 40, "Get Items")
                   fltk.Frame(20, 255, 160, 40, "Focus follow mouse")
                   val tree = fltk.Tree(5, 10, 190, 240, "")
+                  // Kept from upstream, but it filters nothing: FLTK sets the reason
+                  // itself before each callback (Fl_Tree::do_callback_for_item), so
+                  // the picks stream checks it.
                   tree.setCallbackReason(TreeReason.Selected)
                   tree.add(path)
                   tree.items(0).label = "/"
@@ -110,7 +124,7 @@ object Tree extends harness.FpExample:
                 }
       (win, (tree, tree2, but)) = built
       _      <- Resource.eval(win.show)
-      picks  <- tree.subscribeCallbacks(_ => ())
+      picks  <- tree.subscribeCallbacks(_.callbackReason)
       moves  <- tree.subscribeClaimedEvents(_.event == Event.Move)
       // the button reads the selection when it's clicked
       gets   <- but.subscribeCallbacks { _ =>
@@ -123,12 +137,12 @@ object Tree extends harness.FpExample:
       report <- Resource.eval(Ref[IO].of(""))
       focus  <- Resource.eval(Ref[IO].of(Option.empty[TreeItem]))
       failed <- Logic(
-                  picks.foreach(_ => IO.println("clicked an item"))
+                  picks.foreach(r => IO.whenA(r == TreeReason.Selected)(IO.println("clicked an item")))
                     .merge(moves.foreach(e => focus.get.flatMap(f => tree.exec(followMouse(_, f, e.y))).flatMap(focus.set)))
                     .merge(gets.foreach(r => report.set(r) >> IO.print(if r.endsWith("\n") then r else r + "\n")))
                     .compile.drain
                 )
-    yield Ui(win, tree, tree2, but, report, failed)
+    yield Ui(win, tree, tree2, but, report, focus, failed)
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.win.closeRequested, ui.failed).void
 
@@ -146,5 +160,18 @@ object Tree extends harness.FpExample:
       s <- tree2.exec(t => t.select("First/2nd/3rd") && t.select("Third"))
       _ <- Check(s)
       _ <- but.click >> reportIs(r => r.startsWith("In total 2 items selected:") && r.contains("First/2nd/3rd\n") && r.contains("Third\n"))
+      // The walk with a mouse in the middle of the first child: it gets the focus.
+      // (The real mouse is wherever it is, so the handler's own result can't be
+      // predicted; the walk is the same code.)
+      f <- focus.get
+      w <- tree.exec { t =>
+             val target = t.items(1)
+             val now    = followMouse(t, f, target.y + target.h / 2)
+             (target.h, target.label, now, t.itemFocus.contains(target))
+           }
+      (h, label, now, focused) = w
+      _ <- focus.set(now)
+      _ <- Check(h > 0, "items laid out")
+      _ <- Check(focused, s"focus not on $label")
       _ <- tree.exec(_.handleEvent(Event.Move)) // runs the focus-follows-mouse handler
     yield ()

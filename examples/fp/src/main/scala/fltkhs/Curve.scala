@@ -45,29 +45,29 @@ object Curve extends harness.FpExample:
     Draw.clipped(w.x, w.y, w.w, w.h) {
       Draw.setDrawColor(Color.Dark3)
       Draw.rectf(w.x, w.y, w.w, w.h)
-      Draw.pushMatrix()
-      if args(8) != 0 then
-        Draw.translate(w.x + w.w / 2.0, w.y + w.h / 2.0)
-        Draw.rotate(args(8))
-        Draw.translate(-(w.x + w.w / 2.0), -(w.y + w.h / 2.0))
-      Draw.translate(w.x, w.y)
-      if !points then
-        Draw.setDrawColor(Color.White)
-        Draw.beginComplexPolygon()
+      Draw.withMatrix {
+        if args(8) != 0 then
+          Draw.translate(w.x + w.w / 2.0, w.y + w.h / 2.0)
+          Draw.rotate(args(8))
+          Draw.translate(-(w.x + w.w / 2.0), -(w.y + w.h / 2.0))
+        Draw.translate(w.x, w.y)
+        if !points then
+          Draw.setDrawColor(Color.White)
+          Draw.beginComplexPolygon()
+          Draw.curve(args(0), args(1), args(2), args(3), args(4), args(5), args(6), args(7))
+          Draw.endComplexPolygon()
+        Draw.setDrawColor(Color.Black)
+        Draw.beginLine()
+        Draw.vertex(args(0), args(1))
+        Draw.vertex(args(2), args(3))
+        Draw.vertex(args(4), args(5))
+        Draw.vertex(args(6), args(7))
+        Draw.endLine()
+        Draw.setDrawColor(if points then Color.White else Color.Red)
+        if points then Draw.beginPoints() else Draw.beginLine()
         Draw.curve(args(0), args(1), args(2), args(3), args(4), args(5), args(6), args(7))
-        Draw.endComplexPolygon()
-      Draw.setDrawColor(Color.Black)
-      Draw.beginLine()
-      Draw.vertex(args(0), args(1))
-      Draw.vertex(args(2), args(3))
-      Draw.vertex(args(4), args(5))
-      Draw.vertex(args(6), args(7))
-      Draw.endLine()
-      Draw.setDrawColor(if points then Color.White else Color.Red)
-      if points then Draw.beginPoints() else Draw.beginLine()
-      Draw.curve(args(0), args(1), args(2), args(3), args(4), args(5), args(6), args(7))
-      if points then Draw.endPoints() else Draw.endLine()
-      Draw.popMatrix()
+        if points then Draw.endPoints() else Draw.endLine()
+      }
     }
 
   final case class Ui(win: Widget[fltk.DoubleWindow], d: Widget[fltk.CustomWidget], toggle: Widget[fltk.ToggleButton], mvu: Mvu[Model])

@@ -85,9 +85,13 @@ object MenubarAdd extends harness.FpExample:
 
   def selfTest(gui: Gui, ui: Ui): IO[Unit] =
     import ui.*
+    // What a click does (Fl_Menu_::picked): a toggle item flips, the item
+    // becomes the menu's value, then its callback runs. (No radio item is
+    // picked here: those would be turned on, their siblings off.)
     def pick(path: String) = mvu.after(menu.exec { m =>
       val item = m.findItem(path).get
-      m.setItem(item) // what a click does before the callback
+      if item.isCheckbox then (if item.value then item.clear() else item.set())
+      m.setItem(item)
       item.doCallback(m)
     })
     for
@@ -100,6 +104,9 @@ object MenubarAdd extends harness.FpExample:
       _     <- pick("&Edit/Toggle 3")
       picks <- pick("&Help/Google")
       _     <- Check(picks.map(_.path).toList == List("&File/&Open", "&Edit/Toggle 3", "&Help/Google"), picks.toString)
-      _     <- Check(picks(1).value == Some(true) && picks(0).value.isEmpty, picks.toString)
+      // the click turned Toggle 3 off before the callback read it
+      _     <- Check(picks(1).value == Some(false) && picks(0).value.isEmpty, picks.toString)
+      on    <- menu.exec(_.findItem("&Edit/Toggle 3").get.value)
+      _     <- Check(!on, "Toggle 3 still on")
       _     <- menu.exec(m => assert(m.mode(m.findIndex("&Edit/Radio 2")).has(MenuFlag.Radio | MenuFlag.MenuDivider)))
     yield ()

@@ -67,13 +67,12 @@ object Buttons extends harness.Example:
   override def selfTest(): Unit =
     assert(all.map(_.tooltip) == Seq("Fl_Button", "Fl_Return_Button", "Fl_Repeat_Button",
       "Fl_Round_Button", "Fl_Light_Button", "Fl_Check_Button"), all.map(_.tooltip).toString)
-    assert(all(1).isInstanceOf[ReturnButton] && all(2).isInstanceOf[RepeatButton] && all(3).isInstanceOf[RoundButton]
-      && all(4).isInstanceOf[LightButton] && all(5).isInstanceOf[CheckButton])
+    // FLTK's Fl_Light_Button constructor makes it a toggle button, and the round
+    // and check buttons inherit that; the other three are push buttons
+    val (push, toggle) = (ButtonType.Normal.code, ButtonType.Toggle.code)
+    val types = all.map(_.typeCode)
+    assert(types == Seq(push, push, push, toggle, toggle, toggle), s"button types $types")
     assert(kp.forall(b => b.compact && b.selectionColor == Color.Selection), "keypad not compact")
-    // the light and check buttons toggle
-    val light = all(4).asInstanceOf[LightButton]
-    light.value = true
-    assert(light.value)
     // the scheme choice shows the current scheme and changes it
     val before = App.scheme
     assert(schemeChoice.choice.contains(FlSchemeChoice.schemes.find(_._2 == before).get._1),

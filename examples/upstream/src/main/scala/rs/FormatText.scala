@@ -13,6 +13,13 @@ import fltk.*
 /** fltk-rs examples/format_text.rs: a rich-text editor. A style buffer and a
   * compact style table follow the edits; the choices/spinner style the
   * selection.
+  *
+  * Deviations: upstream looks the "Font" choice's label up with
+  * `Font::by_name`, which finds no "Times" in FLTK's macOS font table
+  * ("TimesNewRomanPSMT"), so Times gave Helvetica; here the labels map to
+  * `Font.Courier`/`Helvetica`/`Times`. And to show the cursor's style it looks
+  * the colour up without the "#" its items have, so the colour choice never
+  * followed the cursor.
   */
 object FormatText extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/format_text.rs")
@@ -75,6 +82,9 @@ object FormatText extends harness.Example:
   private var size: Spinner          = null
   private var btnClear: Button       = null
 
+  /** The fonts of the "Font" choice, in its items' order. */
+  private val Fonts = Vector(Font.Courier, Font.Helvetica, Font.Times)
+
   def run(): Unit =
     style = Style()
 
@@ -124,7 +134,7 @@ object FormatText extends harness.Example:
     for item <- color.items; lbl <- item.label do item.labelColor = Color.fromHexString(lbl.trim)
 
     def selectedColor = Color.fromHexString(color.text(color.value).get.trim)
-    def selectedFont  = Font.byName(font.text(font.value).get.trim).getOrElse(Font.Helvetica)
+    def selectedFont  = Fonts(font.value)
 
     textEditor.buffer.get.addModifyCallback { (pos, insItems, delItems, _, _) =>
       val attr =
@@ -161,7 +171,7 @@ object FormatText extends harness.Example:
                 font.findItem(st.font.name).foreach(font.setItem)
                 size.value = st.size.toDouble
                 val (r, g, b) = st.color.toRgb
-                color.findItem(f"$r%02x$g%02x$b%02x").foreach(color.setItem)
+                color.findItem(f"#$r%02x$g%02x$b%02x").foreach(color.setItem)
               }
             }
           }
@@ -206,6 +216,21 @@ object FormatText extends harness.Example:
     color.doCallback()
     assert(styles.contains("BAA"), s"styles $styles")
     assert(style.styleTable.length == 2 && style.styleTable(1).color == Color.fromHex(0xff0000), s"table ${style.styleTable}")
+    // Times for it: the label maps to Font.Times
+    font.value = 2
+    font.doCallback() // -> color's callback
+    def styleAt(i: Int) = style.styleTable(textEditor.styleBuffer.get.text(i) - 65)
+    assert(styleAt(0).font == Font.Times && styleAt(0).color == Color.fromHex(0xff0000), s"table ${style.styleTable}")
+    // the controls follow the cursor: a key released on the first char shows its style
+    font.value = 0
+    color.value = 0
+    val at = textEditor.insertPosition
+    textEditor.insertPosition = 0
+    textEditor.handleEvent(Event.KeyUp)
+    assert(font.value == 2 && color.value == 1, s"font ${font.value}, color ${color.value}")
+    textEditor.insertPosition = at
+    font.value = 0
+    color.value = 0
     // underline the rest
     buf.select(1, 3)
     choice.value = 1

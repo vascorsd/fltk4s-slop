@@ -68,7 +68,9 @@ object WindowFocus extends harness.FpExample:
            }
       _ <- Check(r._1, "typing didn't pop window2 up")
       _ <- Check(r._2 == r._3, s"window2 at ${r._2}, beside window1 is ${r._3}")
-      // (whether it stays there once the window system activates window2
-      // depends on this app being the active one, so that isn't checked)
+      // the focus is on the input right after popup(): this shows only that its
+      // take_focus() still works once window2 is shown. Whether the focus stays
+      // there once the window system activates window2 depends on this app
+      // being the active one, so that isn't checked.
       _ <- Check(r._4, "focus not on the input after the popup")
     yield ()

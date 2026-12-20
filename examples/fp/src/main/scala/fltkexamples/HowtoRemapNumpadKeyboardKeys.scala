@@ -66,7 +66,7 @@ object HowtoRemapNumpadKeyboardKeys extends harness.FpExample:
     // Keyboard key pressed? See if we should remap..
     if e == FlKeydown || e == FlKeyup then
       // Get FLTK keycode /before/ NumLock state is applied
-      val keycode = fl.Fl_event_original_key()       // get keycode before FLTK applies NumLock
+      val keycode = fltk.App.eventOriginalKey.code   // get keycode before FLTK applies NumLock
       if keycode >= FlKp && keycode <= FlKpLast then // keypad key pressed?
         buf(0) = (keycode - FlKp).toByte             // convert keypad keycode -> ascii
         buf(1) = 0.toByte                            // terminate string (for safety)

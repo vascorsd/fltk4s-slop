@@ -42,23 +42,30 @@ object TexteditorWithDynamicColors extends harness.FpExample:
     StyleTableEntry(Color.Red, Font.Courier, 14),       // C - Red
   )
 
-  /** A change of the text buffer. */
-  final case class Change(pos: Int, inserted: String, nDeleted: Int)
+  /** A change of the text buffer. Positions and counts are in bytes. */
+  final case class Change(pos: Int, nInserted: Int, inserted: String, nDeleted: Int)
 
   /** SIMPLE EXAMPLE: color the digits 0-4 in green, 5-9 in red. */
   def style(c: Char): Char = if "01234".contains(c) then 'B' else if "56789".contains(c) then 'C' else 'A'
+
+  /** The styles of inserted text, one per UTF-8 byte: a style buffer needs one
+    * byte per text byte. The bytes of a non-ASCII character are never digits,
+    * so they are all 'A' (the original's char_at per byte gives the same).
+    */
+  def stylesOf(inserted: String): String =
+    inserted.getBytes(java.nio.charset.StandardCharsets.UTF_8).map(b => style((b & 0xff).toChar)).mkString
 
   /** The style buffer edit for a change: insert styles, or (deleting won't
     * affect our single char coloring) remove the deleted length; a
     * replacement does both, and its inserted text keeps plain styles.
     */
   def restyle(sbuff: fltk.TextBuffer, c: Change): Unit =
-    if c.inserted.nonEmpty || c.nDeleted > 0 then
+    if c.nInserted > 0 || c.nDeleted > 0 then
       if c.nDeleted > 0 then
         // Insert same number of chars into style buffer.. then delete the deleted ones
-        if c.inserted.nonEmpty then sbuff.insert(c.pos, "A" * c.inserted.length)
+        if c.nInserted > 0 then sbuff.insert(c.pos, "A" * c.nInserted)
         sbuff.remove(c.pos, c.pos + c.nDeleted)
-      else sbuff.insert(c.pos, c.inserted.map(style))
+      else sbuff.insert(c.pos, stylesOf(c.inserted))
 
   final case class Ui(win: Window, editor: Widget[fltk.TextEditor], tbuff: fltk.TextBuffer, sbuff: fltk.TextBuffer, loop: Loop[Unit])
 
@@ -69,7 +76,7 @@ object TexteditorWithDynamicColors extends harness.FpExample:
       changes <- Emitter[Change]
       _       <- Resource.make(gui.exec(tbuff.addModifyCallback { (pos, nInserted, nDeleted, _, _) =>
                    // the snapshot: the inserted text, read while it's there
-                   changes.emit(Change(pos, if nInserted > 0 then tbuff.textRange(pos, pos + nInserted).getOrElse("") else "", nDeleted))
+                   changes.emit(Change(pos, nInserted, if nInserted > 0 then tbuff.textRange(pos, pos + nInserted).getOrElse("") else "", nDeleted))
                  }))(r => gui.exec(r.remove()))
       win     <- gui.window(720, 480, "Text Editor With Dynamic Coloring")
       editor  <- win.child {
@@ -114,5 +121,11 @@ object TexteditorWithDynamicColors extends harness.FpExample:
       _ <- gui.exec {
              assert(sbuff.length == tbuff.length, s"lengths ${sbuff.length} vs ${tbuff.length}")
              assert(sbuff.textRange(at, at + 2).contains("BB"), s"replaced styles ${sbuff.textRange(at, at + 2)}")
+           }
+      // a two-byte character gets two style bytes: the digit after it is still colored
+      _ <- loop.after(editor.exec { e => e.insertPosition = tbuff.length; e.insert("é7") })
+      _ <- gui.exec {
+             assert(sbuff.length == tbuff.length, s"lengths ${sbuff.length} vs ${tbuff.length}")
+             assert(sbuff.text.endsWith("AAC"), s"styles of é7: ${sbuff.text.takeRight(3)}")
            }
     yield ()

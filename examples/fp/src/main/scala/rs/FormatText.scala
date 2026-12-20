@@ -27,6 +27,13 @@ import harness.Check
   * (`Styles`). The controls' callbacks, with the style and the selection
   * read when they run, are one stream of messages; so are the editor's
   * key/button releases, which show the cursor's style in the controls.
+  *
+  * Deviations: upstream looks the "Font" choice's label up with
+  * `Font::by_name`, which finds no "Times" in FLTK's macOS font table
+  * ("TimesNewRomanPSMT"), so Times gave Helvetica; here the labels map to
+  * `Font.Courier`/`Helvetica`/`Times`. And to show the cursor's style it looks
+  * the colour up without the "#" its items have, so the colour choice never
+  * followed the cursor.
   */
 object FormatText extends harness.FpExample:
   def name    = "rs/format_text"
@@ -84,6 +91,9 @@ object FormatText extends harness.FpExample:
       if styleBuffer.text != s then styleBuffer.text = s
       editor.setHighlightData(styleBuffer, table.toList)
 
+  /** The fonts of the "Font" choice, in its items' order. */
+  val Fonts = Vector(Font.Courier, Font.Helvetica, Font.Times)
+
   /** The style controls. */
   final case class Controls(font: Widget[fltk.Choice], choice: Widget[fltk.Choice], size: Widget[fltk.Spinner],
       color: Widget[fltk.Choice], btnClear: Button):
@@ -96,8 +106,7 @@ object FormatText extends harness.FpExample:
         case v => throw IllegalStateException(s"unreachable: $v")
       val c      = color.core
       val color0 = Color.fromHexString(c.text(c.value).get.trim)
-      val f     = font.core
-      val font0 = Font.byName(f.text(f.value).get.trim).getOrElse(Font.Helvetica)
+      val font0  = Fonts(font.core.value)
       StyleTableEntry(color0, font0, size.core.value.toInt, attr, Color.Black)
 
   enum Msg:
@@ -142,7 +151,7 @@ object FormatText extends harness.FpExample:
               f.findItem(st.font.name).foreach(f.setItem)
               c.size.core.value = st.size.toDouble
               val (r, g, b) = st.color.toRgb
-              cl.findItem(f"$r%02x$g%02x$b%02x").foreach(cl.setItem)
+              cl.findItem(f"#$r%02x$g%02x$b%02x").foreach(cl.setItem)
             }
           }
         }
@@ -228,6 +237,27 @@ object FormatText extends harness.FpExample:
       st <- state
       _  <- Check(st._1.contains("BAA"), s"styles ${st._1}")
       _  <- Check(st._2.length == 2 && st._2(1).color == Color.fromHex(0xff0000), s"table ${st._2}")
+      // Times for it: the label maps to Font.Times
+      _  <- after(font.exec { f => f.value = 2; f.doCallback() })
+      st <- state
+      s0  = st._1.map(t => st._2(t(0) - 65))
+      _  <- Check(s0.exists(s => s.font == Font.Times && s.color == Color.fromHex(0xff0000)), s"styles ${st._1}, table ${st._2}")
+      // the controls follow the cursor: a key released on the first char shows its style
+      at <- editor.exec { e =>
+              font.core.value = 0
+              color.core.value = 0
+              val at = e.insertPosition
+              e.insertPosition = 0
+              at
+            }
+      _  <- after(editor.exec(_.handleEvent(Event.KeyUp)).void)
+      fc <- gui.exec((font.core.value, color.core.value))
+      _  <- Check(fc == (2, 1), s"font ${fc._1}, color ${fc._2}")
+      _  <- editor.exec { e =>
+              e.insertPosition = at
+              font.core.value = 0
+              color.core.value = 0
+            }
       // underline the rest
       _  <- after(choice.exec { c => buf.select(1, 3); c.value = 1; c.doCallback() })
       st <- state

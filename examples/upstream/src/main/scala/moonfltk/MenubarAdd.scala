@@ -61,9 +61,14 @@ object MenubarAdd extends harness.Example:
     win.show()
     App.run()
 
+  /** What a click does (Fl_Menu_::picked): a toggle item flips, the item
+    * becomes the menu's value, then its callback runs. (No radio item is
+    * picked here: those would be turned on, their siblings off.)
+    */
   private def pick(path: String): Unit =
     val item = menu.findItem(path).get
-    menu.setItem(item) // what a click does before the callback
+    if item.isCheckbox then (if item.value then item.clear() else item.set())
+    menu.setItem(item)
     item.doCallback(menu)
 
   override def selfTest(): Unit =
@@ -74,5 +79,7 @@ object MenubarAdd extends harness.Example:
     pick("&Edit/Toggle 3")
     pick("&Help/Google")
     assert(picks.map(_._2).toList == List("&File/&Open", "&Edit/Toggle 3", "&Help/Google"), picks)
-    assert(picks(1)._3 == Some(true) && picks(0)._3.isEmpty, picks)
+    // the click turned Toggle 3 off before the callback read it
+    assert(picks(1)._3 == Some(false) && picks(0)._3.isEmpty, picks)
+    assert(!menu.findItem("&Edit/Toggle 3").get.value, "Toggle 3 still on")
     assert(menu.mode(menu.findIndex("&Edit/Radio 2")).has(MenuFlag.Radio | MenuFlag.MenuDivider))

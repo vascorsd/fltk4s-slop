@@ -15,6 +15,10 @@ import fltk.*
   * (examples/fp/.../rs/Terminal.scala): GUI-thread code on the widget,
   * the same in both. The programs around them differ: how the tests are
   * started, counted and how keys reach the terminal.
+  *
+  * Deviation: upstream prints the selection colours under "Default text
+  * colors" and "Text colors"; here those lines print the text colours they
+  * name. An assertion message upstream copied from display_rows is fixed too.
   */
 private[rs] object TerminalTests:
   val WinWidth  = 900
@@ -44,7 +48,7 @@ private[rs] object TerminalTests:
     term.cursorUp(2, false)
     assertEq(term.text(false), "Startup tests\n\n") // Ignores lines below cursor
     val all = term.text(true)
-    assert(all.startsWith("Startup tests\n\n<tmp>\n") && all.drop(22).forall(_ == '\n') && all.length > 30, all)
+    assert(all.startsWith("Startup tests\n\n<tmp>\n") && all.drop(21).forall(_ == '\n') && all.length > 30, all)
 
     // Testing ansi() and set_ansi() methods
     assert(term.ansi, "Default ANSI mode should be ON at startup")
@@ -104,7 +108,7 @@ private[rs] object TerminalTests:
 
     // The default display_columns() will derive from the window size
     val dc = term.displayColumns
-    assert(dc > 80, "Default display_rows at startup")
+    assert(dc > 80, "Default display_columns at startup")
     term.displayColumns = 200
     assertEq(term.displayColumns, 200)
     term.append("\n         1         2         3         4         5         6         7         8         9")
@@ -203,7 +207,7 @@ private[rs] object TerminalTests:
     val tbcd = term.textBgColorDefault
     assertEq(tfcd, XtermWhite)
     assertEq(tbcd, TransparentBg)
-    term.append(s"Default text colors: ${sfc.name} ${sbc.name}\n")
+    term.append(s"Default text colors: ${tfcd.name} ${tbcd.name}\n")
     term.textFgColorDefault = Color.Green
     term.textBgColorDefault = Color.DarkBlue
     assertEq(term.textFgColorDefault, Color.Green)
@@ -217,7 +221,7 @@ private[rs] object TerminalTests:
     val tbc = term.textBgColor
     assertEq(tfc, XtermWhite)
     assertEq(tbc, TransparentBg)
-    term.append(s"Text colors: ${sfc.name} ${sbc.name}\n")
+    term.append(s"Text colors: ${tfc.name} ${tbc.name}\n")
     term.textFgColor = Color.Green
     term.textBgColor = Color.DarkBlue
     assertEq(term.textFgColor, Color.Green)

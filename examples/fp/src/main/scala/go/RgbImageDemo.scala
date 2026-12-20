@@ -17,6 +17,9 @@ import fltk.{ColorDepth, RgbImage}
 /** go-fltk examples/rgb_image/main.go (MIT, (c) 2021 Piotr Wieczorek): RGB
   * images from raw bytes and from gray, RGBA and CMYK pixel data. The pixel
   * data is computed by pure functions; each box is a resource.
+  *
+  * Deviation: the raw image is scaled after it is set, on the box's copy:
+  * scaling first would make the copy resample (see `Widget.setImageScaled`).
   */
 object RgbImageDemo extends harness.FpExample:
   def name    = "go/rgb_image_demo"
@@ -42,23 +45,20 @@ object RgbImageDemo extends harness.FpExample:
 
   def ui(gui: Gui): Resource[IO, Ui] =
     // the box keeps a copy of the image
-    def boxWith(win: Window, x: Int, y: Int)(img: => RgbImage): Resource[IO, Frame] =
+    def boxWith(win: Window, x: Int, y: Int, scale: Boolean = false)(img: => RgbImage): Resource[IO, Frame] =
       win.child {
         val b = fltk.Frame(x, y, 100, 100)
         b.box = BoxType.FlatBox
         val i = img
         b.image = Some(i)
         i.close()
+        if scale then b.image.foreach(_.scale(100, 100, proportional = true, canExpand = true))
         b
       }
     for
       win   <- gui.window(fltk.Window(0, 0, 400, 300, ""))
       boxes <- List(
-                 boxWith(win, 0, 0) {
-                   val image = RgbImage(raw, 100, 100, ColorDepth.Rgb8)
-                   image.scale(100, 100, proportional = true, canExpand = true)
-                   image
-                 },
+                 boxWith(win, 0, 0, scale = true)(RgbImage(raw, 100, 100, ColorDepth.Rgb8)),
                  boxWith(win, 0, 100)(RgbImage(gray, 100, 100, ColorDepth.L8)),
                  boxWith(win, 0, 200)(RgbImage(rgba, 100, 100, ColorDepth.Rgba8)),
                  boxWith(win, 100, 0)(RgbImage(cmyk, 100, 100, ColorDepth.Rgb8))

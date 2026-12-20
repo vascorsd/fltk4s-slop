@@ -29,6 +29,10 @@ import harness.Check
   *
   * Drag-and-drop stays a core `handle` hook: FLTK needs its answer (accept
   * the drop?) synchronously.
+  *
+  * Deviation: upstream's "Save" never marks the text saved, and its "Save as"
+  * marks it saved even when the write failed (the error is dropped). Here both
+  * mark it saved only after a successful write, and show an alert on failure.
   */
 object Editor extends harness.FpExample:
   def name    = "rs/editor"
@@ -47,6 +51,7 @@ object Editor extends harness.FpExample:
     */
   final case class State(saved: Boolean, currentFile: Option[Path])
 
+  // Ctrl as in upstream; on macOS `Shortcut.Command` (Cmd) is the usual choice.
   val Menu: List[MenuEntry[Msg]] = List(
     MenuEntry("&File/&New...\t", Msg.New, Shortcut.Ctrl + Key.fromChar('n')),
     MenuEntry("&File/&Open...\t", Msg.Open, Shortcut.Ctrl + Key.fromChar('o')),
@@ -89,7 +94,8 @@ object Editor extends harness.FpExample:
         case Event.DndRelease => released = true; true
         case Event.Paste if dnd && released =>
           val path = Paths.get(App.eventText.trim.replace("file://", ""))
-          if Files.exists(path) then
+          // nonEmpty: Paths.get("") is the current directory, which exists
+          if path.toString.nonEmpty && Files.exists(path) then
             // a timeout, to avoid pasting the path into the buffer
             App.addTimeout(0.0) { _ =>
               try buf.loadFile(path.toString)
@@ -154,6 +160,13 @@ object Editor extends harness.FpExample:
           .flatMap(c => done.complete(()).whenA(c.contains(0)))
       }
     def done = ui.done
+    /** Writes the buffer to `path`; on failure shows an alert. True if written. */
+    def write(path: Path): IO[Boolean] =
+      gui.exec(buf.text).flatMap(t => IO.blocking(Files.writeString(path, t)).attempt).flatMap {
+        case Right(_)                     => IO.pure(true)
+        case Left(e: java.io.IOException) => gui.alert(s"An issue occured while saving the file: $e").as(false)
+        case Left(e)                      => IO.raiseError(e)
+      }
     msg match
       case Msg.Edited => state.update(_.copy(saved = false))
       case Msg.New =>
@@ -172,13 +185,12 @@ object Editor extends harness.FpExample:
       case Msg.Save =>
         state.get.flatMap { s =>
           s.currentFile.filter(f => !s.saved && Files.exists(f)).traverse_ { f =>
-            gui.exec(buf.text).flatMap(t => IO.blocking(Files.writeString(f, t)).attempt.void)
+            write(f).flatMap(ok => state.update(_.copy(saved = true)).whenA(ok))
           }
         }
       case Msg.SaveAs =>
         gui.modal(nfcGetFile(FileDialogType.BrowseSaveFile)).flatMap(_.traverse_ { c =>
-          gui.exec(buf.text).flatMap(t => IO.blocking(Files.writeString(c, t)).attempt) >>
-            state.set(State(saved = true, currentFile = Some(c)))
+          write(c).flatMap(ok => state.set(State(saved = true, currentFile = Some(c))).whenA(ok))
         })
       case Msg.Quit  => quit
       case Msg.Cut   => ui.ed.exec(_.cut())
@@ -200,7 +212,7 @@ object Editor extends harness.FpExample:
       item.doCallback(m)
     })
     for
-      // the menu: paths, the red Quit item, shortcuts
+      // the menu: paths and the red Quit item (cfltk has no shortcut getter)
       q <- menu.exec(m => (m.findItem("&File/&Quit\t").map(_.labelColor), m.findItem("&Edit/&Paste\t").isDefined))
       _ <- Check(q._1.isDefined, "no Quit item")
       _ <- Check(q._1.contains(Color.Red), s"quit color ${q._1.map(_.name)}")
@@ -212,4 +224,6 @@ object Editor extends harness.FpExample:
       // (Cut isn't run: it uses the system clipboard, which a test must not change.)
       // "Save" with no current file does nothing (no dialog)
       _ <- pick("&File/&Save\t")
+      s <- state.get
+      _ <- Check(s == State(saved = false, currentFile = None), s"after Save: $s")
     yield ()

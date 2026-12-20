@@ -16,6 +16,10 @@ import fltk.*
   *
   * Differences: the global `State` is a plain object; the editor is a field
   * rather than looked up by widget id.
+  *
+  * Deviation: upstream's "Save" never marks the text saved, and its "Save as"
+  * marks it saved even when the write failed (the error is dropped). Here both
+  * mark it saved only after a successful write, and show an alert on failure.
   */
 object Editor extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/editor.rs")
@@ -32,6 +36,7 @@ object Editor extends harness.Example:
   private var ed: TextEditor   = null
 
   private def initMenu(m: SysMenuBar): Unit =
+    // Ctrl as in upstream; on macOS `Shortcut.Command` (Cmd) is the usual choice.
     m.add("&File/&New...\t", Shortcut.Ctrl + Key.fromChar('n'))(menuCb)
     m.add("&File/&Open...\t", Shortcut.Ctrl + Key.fromChar('o'))(menuCb)
     m.add("&File/&Save\t", Shortcut.Ctrl + Key.fromChar('s'))(menuCb)
@@ -77,6 +82,7 @@ object Editor extends harness.Example:
         case Event.DndRelease => released = true; true
         case Event.Paste if dnd && released =>
           val path = Paths.get(App.eventText.trim.replace("file://", ""))
+          // nonEmpty: Paths.get("") is the current directory, which exists
           if path.toString.nonEmpty && Files.exists(path) then
             // a timeout, to avoid pasting the path into the buffer
             App.addTimeout(0.0) { _ =>
@@ -90,6 +96,14 @@ object Editor extends harness.Example:
         case Event.DndLeave => dnd = false; released = false; true
         case _              => false
     }
+
+  /** Writes the buffer to `path`; on failure shows an alert. True if written. */
+  private def write(path: Path): Boolean =
+    try { Files.writeString(path, State.buf.text); true }
+    catch
+      case e: java.io.IOException =>
+        Dialog.alert(s"An issue occured while saving the file: $e")
+        false
 
   private def menuCb(m: SysMenuBar): Unit =
     m.itemPathname().foreach {
@@ -112,12 +126,12 @@ object Editor extends harness.Example:
         // is true (the current directory): check for the empty path, or this would
         // try to write the text over the current directory.
         if !State.saved && State.currentFile.toString.nonEmpty && Files.exists(State.currentFile) then
-          try Files.writeString(State.currentFile, State.buf.text) catch case _: java.io.IOException => ()
+          if write(State.currentFile) then State.saved = true
       case "&File/Save &as...\t" =>
         nfcGetFile(FileDialogType.BrowseSaveFile).foreach { c =>
-          try Files.writeString(c, State.buf.text) catch case _: java.io.IOException => ()
-          State.saved = true
-          State.currentFile = c
+          if write(c) then
+            State.saved = true
+            State.currentFile = c
         }
       case "&File/&Quit\t"  => quitCb()
       case "&Edit/Cu&t\t"   => ed.cut()
@@ -159,7 +173,7 @@ object Editor extends harness.Example:
     App.run()
 
   override def selfTest(): Unit =
-    // the menu: paths, the red Quit item, shortcuts
+    // the menu: paths and the red Quit item (cfltk has no shortcut getter)
     val quit = menu.findItem("&File/&Quit\t").getOrElse(throw AssertionError("no Quit item"))
     assert(quit.labelColor == Color.Red, s"quit color ${quit.labelColor.name}")
     assert(menu.findItem("&Edit/&Paste\t").isDefined)
@@ -176,3 +190,5 @@ object Editor extends harness.Example:
     // "Save" with no current file does nothing (no dialog)
     menu.setItem(menu.findItem("&File/&Save\t").get)
     menu.findItem("&File/&Save\t").get.doCallback(menu)
+    assert(!State.saved, "saved without a file")
+    assert(State.currentFile.toString.isEmpty, s"current file '${State.currentFile}'")

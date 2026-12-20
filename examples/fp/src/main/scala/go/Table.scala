@@ -67,9 +67,11 @@ object Table extends harness.FpExample:
     import ui.*
     import fltk.{TableRowSelectFlag, TableRowSelectMode}
     for
-      _ <- table.exec { t => t.redraw(); fltk.App.flush() }
+      // a redraw draws all 12 cells (they fit in the table)
+      _ <- table.exec { t => drawn.clear(); t.redraw(); fltk.App.flush() }
       d <- gui.exec(drawn.toSet)
-      _ <- harness.Check(d.contains((0, 0)) && d.forall((r, c) => r < 4 && c < 3), s"drawn $d")
+      all = (for r <- 0 until 4; c <- 0 until 3 yield (r, c)).toSet
+      _ <- harness.Check(d == all, s"drawn $d")
       // TableRow: whole-row selection
       _ <- table.exec { table =>
              table.selectMode = TableRowSelectMode.Multi

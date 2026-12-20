@@ -29,11 +29,14 @@ object SimpleTerminal extends harness.FpExample:
 
   private val TerminalHeight = 120
 
-  private def now: IO[String] = IO(Zone {
+  /** `ctime()` of now. GUI thread only, as in the core version: ctime's
+    * result is a static buffer, shared by every thread that calls it.
+    */
+  private def now(): String = Zone {
     val lt = alloc[time_t]()
     !lt = time(null)
     fromCString(ctime(lt))
-  })
+  }
 
   final case class Ui(win: Widget[fltk.DoubleWindow], tty: Widget[fltk.Terminal], ticks: Ref[IO, Int], logic: IO[Nothing])
 
@@ -48,7 +51,7 @@ object SimpleTerminal extends harness.FpExample:
       // Append a date/time message to the terminal every 2 seconds
       logic <- harness.Logic(
                  (Stream.sleep[IO](0.5.seconds) ++ Stream.fixedRate[IO](2.seconds))
-                   .evalMap(_ => now.flatMap(t => tty.exec(_.append(s"Timer tick: \u001b[32m$t\u001b[0m\n"))) >> ticks.update(_ + 1))
+                   .evalMap(_ => tty.exec(_.append(s"Timer tick: \u001b[32m${now()}\u001b[0m\n")) >> ticks.update(_ + 1))
                    .compile
                    .drain
                )
@@ -61,7 +64,7 @@ object SimpleTerminal extends harness.FpExample:
     val date = """\w{3} \w{3} [ \d]\d \d\d:\d\d:\d\d \d{4}"""
     for
       _ <- tty.exec(t => assert(t.ansi && t.y == 200 && t.h == TerminalHeight, s"terminal at ${t.y}, h ${t.h}"))
-      n <- now
+      n <- gui.exec(now())
       _ <- Check(n.matches(date + "\n"), s"ctime: $n")
       // The first tick (after 0.5 s) is in the terminal: the date in green, the rest not.
       // (The core version checks this in finalCheck, at the smoke deadline.)

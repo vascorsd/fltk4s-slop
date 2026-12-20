@@ -38,8 +38,8 @@ object FltkVersions extends harness.FpExample:
   val FL_ABI_VERSION: Int = FL_MAJOR_VERSION * 10000 + FL_MINOR_VERSION * 100
 
   // Function to determine the platform (system and backend).
-  // Note: the display must have been opened before this is called.
-  // Returns a string describing the system/platform and backend.
+  // Returns a string describing the system/platform and backend. (The
+  // original asks the display, which must be open; this one reads the OS name.)
   private def getPlatform(): String =
     val os = System.getProperty("os.name", "").toLowerCase
     if os.contains("windows") then "Windows"
@@ -76,10 +76,8 @@ object FltkVersions extends harness.FpExample:
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
-      info <- Resource.eval(gui.exec {
-                fltk.sys.fl.Fl_open_display()
-                (getPlatform(), App.version, App.apiVersion, App.abiVersion)
-              })
+      // fl_open_display(): the Gui's App.init has opened it
+      info <- Resource.eval(gui.exec((getPlatform(), App.version, App.apiVersion, App.abiVersion)))
       (platform, v, api, abi) = info
       _    <- Resource.eval(IO.println(s"System/platform   = $platform"))
       version = versions(v, api, abi)

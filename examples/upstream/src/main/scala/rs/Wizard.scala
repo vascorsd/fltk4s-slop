@@ -16,9 +16,13 @@ object Wizard extends harness.Example:
   private var pages: List[Group]  = Nil
   private var nav: List[Button]   = Nil
   private var showBut: Button     = null
+  // every wizard window made: each click opens a new one (as upstream), and
+  // a closed window is only hidden, so they're deleted when the program ends
+  private val windows = collection.mutable.ArrayBuffer.empty[Window]
 
   def showWizard(but: Button): Unit =
     val win = Window().withSize(400, 300).withLabel("Wizard")
+    windows += win
     wizard = fltk.Wizard().withSize(400, 300)
     val grp1 = Group().sizeOf(wizard)
     val but1 = Button().withSize(80, 40).centerOf(wizard).withLabel("next")
@@ -52,6 +56,7 @@ object Wizard extends harness.Example:
     win.end()
     win.show()
     App.run()
+    windows.foreach(w => if !w.isDeleted then w.delete())
 
   override def selfTest(): Unit =
     showBut.doCallback()

@@ -12,9 +12,11 @@ import java.time.format.DateTimeFormatter
 import scala.util.Try
 
 /** 7GUIs task 3, Flight Booker (go-fltk examples/7GUIs/flightbooker, MIT).
-  * The Choice items are added through the raw ops layer (menu wrappers belong
-  * to another module); items have no callback of their own, so picking one
-  * runs the Choice's callback.
+  * The Choice items have no callback of their own, so picking one runs the
+  * Choice's callback.
+  *
+  * Deviation: switching back to a one-way flight clears the (now inactive)
+  * return field's red; go-fltk leaves it red.
   */
 object FlightBooker extends harness.Example:
   def source = harness.Source.goFltk("examples/7GUIs/flightbooker/main.go")
@@ -41,6 +43,8 @@ object FlightBooker extends harness.Example:
     option = optionChoice.value
     if option == OneWay then
       returnInput.deactivate()
+      returnInput.color = Color.Background2 // not validated: not red
+      returnInput.redraw()
       if validate(startInput).isDefined then bookBtn.activate() else bookBtn.deactivate()
     else
       returnInput.activate()
@@ -96,6 +100,12 @@ object FlightBooker extends harness.Example:
     assert(returnInput.active, "return input stays inactive")
     typeIn(returnInput, "28.02.2030")
     assert(!bookBtn.active, "return before start accepted")
+    typeIn(returnInput, "not a date")
+    assert(returnInput.color == Color.Red, "invalid return date accepted")
+    // one-way again: the unused return field isn't left red
+    pick(OneWay)
+    assert(!returnInput.active && returnInput.color == Color.Background2, "inactive return field left red")
+    pick(Return)
     typeIn(returnInput, "02.03.2030")
     assert(bookBtn.active && returnInput.color == Color.Background2, "valid return flight refused")
     // Book from a timer: the message box runs its own loop until the smoke

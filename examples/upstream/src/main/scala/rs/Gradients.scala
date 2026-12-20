@@ -17,7 +17,7 @@ import fltk.*
 object Gradients extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/gradients.rs")
 
-  private def fontSize: Int = fltk.sys.fl.Fl_font_size() // app::font_size()
+  private def fontSize: Int = fltk.App.fontSize // app::font_size()
 
   private def label(f: Frame): Unit =
     Draw.setDrawColor(Color.Black)
@@ -103,7 +103,7 @@ object Gradients extends harness.Example:
         val (lr, _, lb) = at(1, 200)
         val (rr, _, rb) = at(298, 200)
         assert(lr > 200 && lb < 60 && rr < 60 && rb > 150, s"window gradient: left ${at(1, 200)}, right ${at(298, 200)}")
-        // the SVG frame: lighter (inactive red) at the top than cyan-ish at the bottom in blue
+        // the SVG frame: red at the top, cyan at the bottom (both inactive): more blue at the bottom
         val (_, _, tb) = at(250, 2)
         val (_, _, bb) = at(250, 97)
         assert(bb > tb, s"svg gradient: top ${at(250, 2)}, bottom ${at(250, 97)}")

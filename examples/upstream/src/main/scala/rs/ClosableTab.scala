@@ -15,6 +15,10 @@ import fltk.*
   * with `CallbackTrigger(16)`. The callback reason can't be faked from code,
   * so the close logic takes the reason as a parameter and selfTest calls it
   * with `CallbackReason.Closed` directly.
+  *
+  * Deviation: a closed tab is deleted (upstream only removes it from the
+  * tabs, so it is never freed). In a callback the deletion is deferred, so
+  * FLTK can still finish handling the click.
   */
 object ClosableTab extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/closable_tab.rs")
@@ -23,7 +27,7 @@ object ClosableTab extends harness.Example:
 
   def tabClose(g: Widget, reason: CallbackReason): Unit =
     if reason == CallbackReason.Closed then
-      g.parent.foreach(_.remove(g))
+      g.delete() // also takes it out of the tabs
       App.redraw()
 
   private var tabs: fltk.Tabs = null

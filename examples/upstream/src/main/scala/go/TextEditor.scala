@@ -15,6 +15,11 @@ import fltk.*
   * menu bar, using FLTK's own file chooser (Fl_File_Chooser).
   *
   * The original's `menuBar.SetType(FLAT_BOX)` is meant as the box.
+  *
+  * Deviation: Save with no file name yet asks for one (Save As) where the
+  * original panics, write errors are printed (as the original does for read
+  * errors) and leave the text marked changed where the original ignores them,
+  * and Open clears the changed flag.
   */
 object TextEditor extends harness.Example:
   def source = harness.Source.goFltk("examples/texteditor/main.go")
@@ -72,22 +77,32 @@ object TextEditor extends harness.Example:
       val fnames = choose(FileChooserType.Single, "Open text file")
       if fnames.length == 1 then
         println(s"select file name ${fnames(0)}")
-        try
-          textBuffer.text = Files.readString(Paths.get(fnames(0)))
-          fileName = fnames(0)
-        catch case e: java.io.IOException => println(e.getMessage)
+        openFile(fnames(0))
+
+    /** Open, once a file is picked. */
+    def openFile(name: String): Unit =
+      try
+        textBuffer.text = Files.readString(Paths.get(name))
+        fileName = name
+        isChanged = false
+      catch case e: java.io.IOException => println(e.getMessage)
 
     def callbackMenuFileSave(): Unit =
       if isChanged then
-        Files.writeString(Paths.get(fileName), textBuffer.text)
-        isChanged = false
+        if fileName.isEmpty then callbackMenuFileSaveAs()
+        else saveFile(fileName)
 
     def callbackMenuFileSaveAs(): Unit =
       val fnames = choose(FileChooserType.Create, "Enter/Select file name")
-      if fnames.length == 1 then
-        Files.writeString(Paths.get(fnames(0)), textBuffer.text)
+      if fnames.length == 1 then saveFile(fnames(0))
+
+    /** Writes the text to `name`. On an error the text stays changed. */
+    private def saveFile(name: String): Unit =
+      try
+        Files.writeString(Paths.get(name), textBuffer.text)
         isChanged = false
-        fileName = fnames(0)
+        fileName = name
+      catch case e: java.io.IOException => println(e.getMessage)
 
     def callbackMenuHelpAbout(): Unit = Dialog.message("Sample Text Editor")
 
@@ -113,4 +128,15 @@ object TextEditor extends harness.Example:
       a.fileName = f.toString
       a.menuBar.findItem("File/&Save").get.doCallback(a.menuBar)
       assert(!a.isChanged && Files.readString(f) == "hello")
+      // a file that can't be written (its directory doesn't exist): the error
+      // is printed and the text stays changed
+      a.textBuffer.text = "changed"
+      a.textEditor.doCallback()
+      val missing = f.resolveSibling(s"${f.getFileName}.missing").resolve("x.txt")
+      a.fileName = missing.toString
+      a.menuBar.findItem("File/&Save").get.doCallback(a.menuBar)
+      assert(a.isChanged && a.fileName == missing.toString && !Files.exists(missing))
+      // opening a file loads it and clears the changed flag
+      a.openFile(f.toString)
+      assert(!a.isChanged && a.fileName == f.toString && a.textBuffer.text == "hello")
     finally Files.deleteIfExists(f)

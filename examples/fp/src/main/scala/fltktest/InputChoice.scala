@@ -17,7 +17,10 @@ import harness.{Check, Logic}
   * side by side in a group that a check button activates and deactivates,
   * a scheme chooser, and a terminal logging every callback. Each widget's
   * callbacks are a stream of log lines (and, for the check button, an
-  * action); the merged stream goes to the terminal.
+  * action); the merged stream goes to the terminal. Unlike the core port,
+  * active_cb's clear_changed() runs one async step after the callback, in
+  * the stream (FLTK's do_callback has cleared the flag by then anyway); the
+  * click's changed() is read inside the callback.
   */
 object InputChoice extends harness.FpExample:
   def name    = "fltktest/input_choice"

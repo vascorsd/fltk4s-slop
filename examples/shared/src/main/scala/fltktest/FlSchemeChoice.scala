@@ -27,6 +27,11 @@ private[fltktest] object FlSchemeChoice:
     }
     initValue(c)
     c.superHandleFirst(false) // init_value() before Fl_Choice::handle (which pops the menu up)
+    // Fl_Scheme_Choice::handle returns 1 for these three events, or'ed with
+    // Fl_Choice::handle's result. Here the hook must return false, or
+    // Fl_Choice::handle wouldn't run at all; Fl_Choice already returns 1 for
+    // push and enter, so only FL_SHOW reports 0 instead of 1, and FLTK
+    // ignores what FL_SHOW returns (Fl_Group::handle, Fl_Widget::show).
     c.handle { (c, ev) =>
       if ev == Event.Show || ev == Event.Push || ev == Event.Enter then initValue(c)
       false

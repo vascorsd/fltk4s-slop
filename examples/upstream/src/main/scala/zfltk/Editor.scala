@@ -78,6 +78,8 @@ object Editor extends harness.Example:
     mymenu.add("&Edit/Cut...\t", ctrl('x'))(_ => cutCb(editor))
     mymenu.add("&Edit/Copy...\t", ctrl('c'))(_ => copyCb(editor))
     mymenu.add("&Edit/Paste...\t", ctrl('v'))(_ => pasteCb(editor))
+    // Ctrl-Q again, as in editor.zig: the menu bar takes the first item with
+    // that shortcut, Quit, so About has none that works
     mymenu.add("&Help/About...\t", ctrl('q'))(_ => helpCb())
 
     val item = mymenu.findItem("&File/Quit...\t").get

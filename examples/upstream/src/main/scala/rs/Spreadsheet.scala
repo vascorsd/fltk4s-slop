@@ -10,6 +10,10 @@ import fltk.*
 
 /** fltk-rs examples/spreadsheet.rs: a table whose cells are edited with an
   * Input moved over the selected cell; Enter stores the value.
+  *
+  * Deviation: upstream stores the input's text on every Enter, so an Enter
+  * with no cell being edited (the input hidden) writes "" into the last
+  * edited cell. Here Enter commits only while the input is shown.
   */
 object Spreadsheet extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/spreadsheet.rs")
@@ -90,6 +94,15 @@ object Spreadsheet extends harness.Example:
     inp.value = ""
     inp.hide()
 
+  /** The window's key handler. */
+  private def onKey(key: Key): Boolean =
+    if key == Key.Enter then
+      if inp.visible then commit() // Press enter to store the data into the cell
+      true
+    else
+      table.redraw()
+      false
+
   def run(): Unit =
     App.setScheme(Scheme.Gtk)
     val wind = Window().withSize(800, 600)
@@ -103,16 +116,7 @@ object Spreadsheet extends harness.Example:
     wind.end()
     wind.show()
 
-    wind.handle { (_, ev) =>
-      if ev == Event.KeyDown then
-        if App.eventKey == Key.Enter then
-          commit() // Press enter to store the data into the cell
-          true
-        else
-          table.redraw()
-          false
-      else false
-    }
+    wind.handle((_, ev) => ev == Event.KeyDown && onKey(App.eventKey))
 
     wind.setCallback { _ =>
       if App.event == Event.Close then App.quit() // Close only when the close button is clicked
@@ -130,5 +134,8 @@ object Spreadsheet extends harness.Example:
     val Some((x, y, w, h)) = t.findCell(TableContext.Cell, 2, 3): @unchecked
     assert(inp.visible && (inp.x, inp.y, inp.w, inp.h) == (x, y, w, h), s"input at ${(inp.x, inp.y, inp.w, inp.h)}")
     inp.value = "42"
-    commit()
+    onKey(Key.Enter)
     assert(table.data(2)(3) == "42" && !inp.visible && inp.value == "")
+    // Enter again, with the input hidden: the cell keeps its value
+    onKey(Key.Enter)
+    assert(table.data(2)(3) == "42", s"cell '${table.data(2)(3)}' after a second Enter")

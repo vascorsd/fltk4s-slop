@@ -21,8 +21,10 @@ import harness.{Check, Mvu}
   * model is the open tabs and the foreground index, the view removes closed
   * tabs and restyles the labels.
   *
-  * Like the original, the foreground is an index that isn't adjusted when an
-  * earlier tab is closed (the self-test checks this quirk too).
+  * Deviations: closing a tab before the foreground one moves the foreground
+  * index down with it (upstream leaves it pointing one past its tab, so
+  * closing the front tab later shows nothing), and a closed tab is deleted
+  * (upstream only removes it from its groups, so it is never freed).
   */
 object ClosableTabs2 extends harness.FpExample:
   def name    = "rs/closable_tabs2"
@@ -46,10 +48,13 @@ object ClosableTabs2 extends harness.FpExample:
     case Message.Foreground(idx) => setForeground(m, idx)
     case Message.Delete(idx) =>
       val m1 = m.copy(open = m.open.patch(idx, Nil, 1))
-      if !m.current.contains(idx) then m1
-      else if idx > 1 then setForeground(m1, idx - 1)
-      else if m1.open.nonEmpty then setForeground(m1, 0)
-      else m1
+      m.current match
+        case Some(c) if c == idx =>
+          if idx > 1 then setForeground(m1, idx - 1)
+          else if m1.open.nonEmpty then setForeground(m1, 0)
+          else m1
+        case Some(c) if c > idx => m1.copy(current = Some(c - 1)) // same tab, one place down
+        case _                  => m1
     case Message.InsertNew(_) => m
 
   private def createTabButton(label: String): fltk.Group =
@@ -116,9 +121,11 @@ object ClosableTabs2 extends harness.FpExample:
   def view(tabs: Vector[Tab], tabLabels: Widget[fltk.Pack], contents: Widget[fltk.Group])(prev: Option[Model], m: Model): IO[Unit] =
     contents.gui.exec {
       val closed = prev.fold(Vector.empty[Int])(_.open.diff(m.open))
+      // delete() also takes the widget out of its group (deferred while in a
+      // callback); the resources that made them then find them deleted.
       closed.foreach { id =>
-        contents.core.remove(tabs(id).page.core)
-        tabLabels.core.remove(tabs(id).label.core)
+        tabs(id).page.core.delete()
+        tabs(id).label.core.delete()
       }
       if prev.forall(_.restyled != m.restyled) then m.current.foreach { fgIdx =>
         for idx <- 0 until contents.core.childCount do
@@ -151,8 +158,9 @@ object ClosableTabs2 extends harness.FpExample:
       m  <- mvu.after(tabs(2).close.click)
       n  <- gui.exec((contents.core.childCount, tabLabels.core.childCount))
       _  <- Check(n == (4, 4), s"$n tabs")
-      _  <- Check(m.current == Some(4), s"foreground ${m.current}")
-      // The labels left are tabs 1, 2, 4 and 5; tab 5 (index 3 now) is still shown.
+      // The labels left are tabs 1, 2, 4 and 5; tab 5 (index 3 now) is still
+      // the foreground (upstream would still say 4).
+      _  <- Check(m.current == Some(3), s"foreground ${m.current}")
       ls <- gui.exec((0 until 4).map(i => tabLabels.core.child(i).get.asInstanceOf[fltk.Group].child(0).get.label))
       _  <- Check(ls == Seq("tab 1", "tab 2", "tab 4", "tab 5"), ls.toString)
       v3 <- contents.exec(_.child(3).get.visible)

@@ -17,6 +17,10 @@ import fltk.sys.*
   *  - the PNG path comes from the assets directory instead of the cwd;
   *  - `Fl_Box_set_image` stores a *copy* (cfltk's `bind_image(image->copy())`),
   *    so the loaded image is ours to delete afterwards. The C example leaks it.
+  *    As in the C, the image is scaled before it is set, so that copy is
+  *    resampled to 300x300 (FLTK's `copy()` is `copy(w(), h())`): on a HiDPI
+  *    screen it is drawn from fewer pixels than the 466x466 PNG has. Kept
+  *    statement by statement; fltk-core's `Widget.setImageScaled` sets first.
   */
 object Img extends harness.Example:
   def source = harness.Source.cfltk("examples/img.c")

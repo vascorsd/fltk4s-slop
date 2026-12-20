@@ -21,6 +21,11 @@ import harness.Check
   * a callback and must answer FLTK synchronously: it took the event). The
   * program's reactions are streams: each group's callbacks record its label,
   * each close button's clicks hide its group.
+  *
+  * Deviations: a push on the close button no longer also runs the group's
+  * callback (the group's `handle` hook runs after FLTK's, which gave the push
+  * to the button), and closing a group lays the column out again, so the
+  * others fill the space instead of leaving a gap.
   */
 object CompositeWidgets extends harness.FpExample:
   def name    = "rs/composite_widgets"
@@ -40,8 +45,8 @@ object CompositeWidgets extends harness.FpExample:
     g.end()
     g.handle { (g, ev) =>
       ev match
-        case Event.Push => g.doCallback(); true
-        case _          => false
+        case Event.Push if !fltk.App.eventInsideWidget(btn) => g.doCallback(); true
+        case _                                              => false
     }
     g.label = label
     g
@@ -66,7 +71,8 @@ object CompositeWidgets extends harness.FpExample:
       closes  <- buttons.traverse(b => b.btn.subscribeCallbacks(_ => b.widget))
       failed  <- harness.Logic(
                    (pushes.map(_.foreach(label => IO.println(label) >> clicked.update(label :: _))) ++
-                     closes.map(_.foreach(_.hide))).reduce(_ merge _).compile.drain)
+                     // a Flex lays out again only when told to (or resized)
+                     closes.map(_.foreach(g => gui.exec { g.core.hide(); col.core.layout() }))).reduce(_ merge _).compile.drain)
     yield Ui(win, buttons, clicked, failed)
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.win.closeRequested, ui.failed).void
@@ -84,4 +90,7 @@ object CompositeWidgets extends harness.FpExample:
       // the inner close button hides its group
       _ <- buttons(2).btn.click
       _ <- Check.eventually(buttons(2).widget.exec(_.visible).flatMap(v => Check(!v, "close button didn't hide its group")))
+      // and the two left share the column: (360 - 10) / 2
+      _ <- Check.eventually(gui.exec(buttons.map(_.widget.core.h)).flatMap(hs =>
+             Check(hs.take(2).forall(_ == 175), s"heights after closing: $hs")))
     yield ()

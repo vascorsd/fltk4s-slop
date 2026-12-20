@@ -14,6 +14,9 @@ import fltk.*
   * images from raw bytes and from gray, RGBA and CMYK pixel data (Go's
   * `image` package; converted by hand here). (Named RgbImageDemo:
   * `RgbImage` is the fltk type.)
+  *
+  * Deviation: the raw image is scaled after it is set, on the box's copy:
+  * scaling first would make the copy resample (see `Widget.setImageScaled`).
   */
 object RgbImageDemo extends harness.Example:
   def source = harness.Source.goFltk("examples/rgb_image/main.go")
@@ -42,8 +45,8 @@ object RgbImageDemo extends harness.Example:
       data(i) = x.toByte; data(i + 1) = y.toByte; data(i + 2) = ((x + y) % 256).toByte
       i += 3
     val image = RgbImage(data, 100, 100, ColorDepth.Rgb8)
-    image.scale(100, 100, proportional = true, canExpand = true)
     val box1 = boxWith(0, 0, image)
+    box1.image.foreach(_.scale(100, 100, proportional = true, canExpand = true))
 
     // gray
     val gray = Array.tabulate[Byte](100 * 100)(p => ((p % 100) + (p / 100)).toByte)

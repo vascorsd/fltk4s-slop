@@ -49,8 +49,11 @@ object TableWithRightClickMenu extends harness.Example:
       case _ => ()
 
   // MyTable callback
-  private def myCallback(o: fltk.Table): Unit =
-    if App.eventButton == 3 then // FL_RIGHT_MOUSE
+  private def myCallback(o: fltk.Table): Unit = onClick(o, App.eventButton)
+
+  /** The callback's body, with the mouse button as a parameter. */
+  private def onClick(o: fltk.Table, button: Int): Unit =
+    if button == 3 then // FL_RIGHT_MOUSE
       postContextMenu(o.callbackContext, o.callbackRow, o.callbackCol)
 
   // Draw the row/col headings
@@ -120,7 +123,6 @@ object TableWithRightClickMenu extends harness.Example:
     postContextMenu(TableContext.Cell, 0, 0, _ => None) // dismissed
     postContextMenu(TableContext.RowHeader, 3, 0, _ => throw AssertionError("no menu on row headers"))
     assert(chosen == Vector("Item 2", "Item 1"), s"chosen $chosen")
-    // a callback without the right button posts nothing
-    if App.eventButton != 3 then
-      table.doCallback()
-      assert(chosen.size == 2)
+    // a callback with the left button posts nothing
+    onClick(table, 1)
+    assert(chosen.size == 2, s"chosen $chosen")

@@ -13,6 +13,10 @@ import fltk.*
   * duration. (go-fltk calls `fltk.Lock()` first; here App's awake queue
   * needs no lock, and calling `Fl_lock` on the GUI thread would starve
   * worker threads.)
+  *
+  * Deviation: the elapsed time adds up the time between ticks and stops at
+  * the duration, so raising the duration resumes it from there, as 7GUIs
+  * asks. go-fltk shows the time since Reset, which jumps ahead then.
   */
 object Timer extends harness.Example:
   def source = harness.Source.goFltk("examples/7GUIs/timer/main.go")
@@ -20,8 +24,10 @@ object Timer extends harness.Example:
   val Height = 25; val Padding = 10; val Width = 180; val LabelWidth = 110
   val DurationDefault = 15.0; val DurationMaximum = 30.0
 
-  @volatile private var startTime = System.nanoTime()
   @volatile private var stop      = false
+  // GUI thread only: when the last tick was taken, and the elapsed seconds
+  private var lastTick            = System.nanoTime()
+  private var elapsedTime         = 0.0
   private var elapsed: Progress   = null
   private var elapsedLabel: Frame = null
   private var slider: Slider      = null
@@ -57,18 +63,16 @@ object Timer extends harness.Example:
     row.end()
 
     resetBtn = Button(0, 0, 0, 0, "Reset")
-    resetBtn.setCallback { _ => startTime = System.nanoTime(); elapsed.value = 0.0 }
+    resetBtn.setCallback { _ => elapsedTime = 0.0; elapsed.value = 0.0 }
 
     val ticker = Thread { () =>
       while !stop do
         Thread.sleep(100)
         val t = System.nanoTime()
         App.awakeCallback {
-          if slider.value - elapsed.value >= 0 then
-            val d = (t - startTime) / 1e9
-            elapsed.value = d
-            elapsedLabel.label = f"$d%.1fs"
-            ticks += 1
+          tick((t - lastTick) / 1e9)
+          lastTick = t
+          ticks += 1
         }
     }
     ticker.setDaemon(true)
@@ -80,15 +84,36 @@ object Timer extends harness.Example:
     App.run()
     stop = true
 
+  /** A tick `dt` seconds after the previous one: the elapsed time grows up to
+    * the duration and stays there. GUI thread.
+    */
+  private def tick(dt: Double): Unit =
+    if elapsedTime < slider.value then
+      elapsedTime = math.min(slider.value, elapsedTime + dt)
+      elapsed.value = elapsedTime
+      elapsedLabel.label = f"$elapsedTime%.1fs"
+
   override def selfTest(): Unit =
     slider.value = 0.6
     slider.doCallback()
     assert(math.abs(elapsed.maximum - 0.6) < 1e-6, s"max ${elapsed.maximum}") // Fl_Progress stores floats
+    // the elapsed time stops at the duration, and resumes from there when the
+    // duration is raised (no real tick runs during selfTest)
+    elapsedTime = 0.5
+    tick(0.3)
+    tick(0.1)
+    assert(elapsedTime == 0.6, s"elapsed $elapsedTime at the duration")
+    slider.value = 1.0
+    slider.doCallback()
+    tick(0.1)
+    assert(math.abs(elapsedTime - 0.7) < 1e-9, s"elapsed $elapsedTime after raising the duration")
+    slider.value = 0.6
+    slider.doCallback()
     resetBtn.doCallback()
     assert(elapsed.x == Padding + LabelWidth && slider.x == Padding + LabelWidth, s"rows gap: bar x=${elapsed.x}, slider x=${slider.x}")
 
   // Reset ran ~0.7s ago with a 0.6s duration: the bar filled up and stopped.
   override def finalCheck(): Unit =
     assert(ticks >= 3, s"only $ticks ticks arrived")
-    assert(elapsed.value >= 0.6 && elapsed.value < 0.9, s"elapsed ${elapsed.value}")
+    assert(elapsedTime == 0.6 && math.abs(elapsed.value - 0.6) < 1e-6, s"elapsed $elapsedTime, bar ${elapsed.value}")
     assert(elapsedLabel.label.endsWith("s"), elapsedLabel.label)

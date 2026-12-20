@@ -25,7 +25,8 @@ object MenuButton extends harness.Example:
       .centerOf(frame)
       .withType(MenuButtonType.Popup3.code)
     menu.addChoice("1st menu item\t|2nd menu item\t|3rd menu item\t")
-    menu.setCallback { m => picked += m.choice; println(m.choice) }
+    // upstream prints the Option with `{:?}`; this prints the label itself
+    menu.setCallback { m => picked += m.choice; m.choice.foreach(println) }
     win.end()
     win.show()
     App.run()

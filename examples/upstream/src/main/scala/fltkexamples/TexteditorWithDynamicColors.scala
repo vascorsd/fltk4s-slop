@@ -110,3 +110,8 @@ object TexteditorWithDynamicColors extends harness.Example:
     t.replace(at, at + 4, "99")
     assert(s.length == t.length, s"lengths ${s.length} vs ${t.length}")
     assert(s.textRange(at, at + 2).contains("BB"), s"replaced styles ${s.textRange(at, at + 2)}")
+    // a two-byte character gets two style bytes: the digit after it is still colored
+    med.widget.insertPosition = t.length
+    med.widget.insert("é7")
+    assert(s.length == t.length, s"lengths ${s.length} vs ${t.length}")
+    assert(s.text.endsWith("AAC"), s"styles of é7: ${s.text.takeRight(3)}")

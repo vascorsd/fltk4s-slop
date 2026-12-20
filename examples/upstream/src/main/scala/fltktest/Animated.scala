@@ -22,6 +22,7 @@ object Animated extends harness.Example:
   val dim    = 256
   val frames = 48
 
+  // Like the original's, the frames are never freed: they live as long as the program.
   private val img      = new Array[RgbImage](frames)
   private var curframe = 0
   private var ticks    = 0

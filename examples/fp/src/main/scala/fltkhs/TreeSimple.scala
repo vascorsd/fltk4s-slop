@@ -17,9 +17,11 @@ import fltk.effect.*
 import fltk.TreeReason
 import harness.{Check, Mvu}
 
-/** fltkhs c-examples/tree-simple.c (itself FLTK's test/tree-simple.cxx): a
-  * tree whose callback reports the item and the reason (selected, opened...).
-  * Paths with '/' or '\' in item names are escaped with '\'.
+/** fltkhs c-examples/tree-simple.c (itself FLTK's examples/tree-simple.cxx):
+  * a tree whose callback reports the item and the reason (selected, opened...).
+  * Paths with '/' or '\' in item names are escaped with '\'. As in fltkhs's
+  * version, deselecting, opening and closing are reported too: FLTK's has
+  * those lines commented out.
   *
   * The callback's snapshot is the line to report (the item and reason are
   * only valid while the callback runs); the model is the log of lines.

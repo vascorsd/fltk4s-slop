@@ -22,6 +22,9 @@ import harness.Check
   * `popup` runs the nested loop). The program runs it with `gui.modal`, from
   * a stream of the frame's right-button pushes (with the pointer's screen
   * position, read when the event arrives), so it can be cancelled.
+  *
+  * Deviation: `popup` forgets the previous pick when it opens, so closing the
+  * popup without picking (Esc) returns "" instead of the last pick again.
   */
 object CustomPopup extends harness.FpExample:
   def name    = "rs/custom_popup"
@@ -45,18 +48,6 @@ object CustomPopup extends harness.FpExample:
     }
     b
 
-  /** Rust's `Pack::auto_layout` (the core port's `RawLayout.autoLayout`):
-    * children share the pack's length equally and get its full width.
-    */
-  private[rs] def autoLayout(p: fltk.Pack): Unit =
-    val n = p.childCount
-    if n > 0 then
-      val spacing  = p.spacing * (n - 1)
-      val vertical = p.typeCode == 0
-      val (cw, ch) = ((p.w - spacing) / n, (p.h - spacing) / n)
-      for c <- p.children do
-        if vertical then c.setSize(p.w, ch) else c.setSize(cw, p.h)
-
   /** Rust's `MyPopup`, a core widget. GUI thread only. */
   final class MyPopup(choices: Seq[String]):
     private var value = ""
@@ -76,10 +67,11 @@ object CustomPopup extends harness.FpExample:
       }
       pack.add(but)
       but
-    autoLayout(pack)
+    pack.autoLayout()
 
     /** Shows it at (x, y) and runs a nested loop until it's closed: run it with `gui.modal`. */
     def popup(x: Int, y: Int): String =
+      value = "" // upstream keeps the last pick, which Esc then returned
       win.show()
       win.setPos(x, y)
       win.redraw()
@@ -122,4 +114,10 @@ object CustomPopup extends harness.FpExample:
       st    <- gui.exec((menu.win.shown, menu.buttons.map(_.h)))
       _     <- Check(!st._1, "popup still shown")
       _     <- Check(st._2.forall(_ == 25), s"button heights ${st._2}")
+      // closing it without a pick (what Esc does) returns nothing, not the last pick
+      again <- gui.modal(menu.popup(100, 100)).start
+      _     <- Check.eventually(gui.exec(menu.win.shown).flatMap(s => Check(s, "popup not shown again")))
+      _     <- gui.exec(menu.win.hide())
+      none  <- again.joinWithNever.timeout(3.seconds)
+      _     <- Check(none == "", s"dismissed popup returned '$none'")
     yield ()

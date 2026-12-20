@@ -49,9 +49,12 @@ object Table extends harness.Example:
     App.run()
 
   override def selfTest(): Unit =
+    // a redraw draws all 12 cells (they fit in the table)
+    drawnCells = Set.empty
     table.redraw()
     App.flush()
-    assert(drawnCells.contains((0, 0)) && drawnCells.forall((r, c) => r < 4 && c < 3), s"drawn $drawnCells")
+    val all = (for r <- 0 until 4; c <- 0 until 3 yield (r, c)).toSet
+    assert(drawnCells == all, s"drawn $drawnCells")
     // TableRow: whole-row selection
     table.selectMode = TableRowSelectMode.Multi
     assert(table.selectRow(1) && table.selectRow(3) && !table.selectRow(9))

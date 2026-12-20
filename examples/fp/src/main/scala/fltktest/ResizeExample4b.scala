@@ -17,8 +17,9 @@ import ResizeArrows.harrow
 
 /** FLTK test/resize-example4b.cxx, from the "How does resizing work?"
   * article: the row of resize-example4a split into two groups, each with
-  * its input as resizable. The outer group has none (it is its own), so the
-  * two halves share the extra width and both inputs grow.
+  * its input as resizable. The outer group's resizable is left at FLTK's
+  * default, the group itself, so its two halves scale in proportion and
+  * each gives its share to its input: both inputs grow.
   */
 object ResizeExample4b extends harness.FpExample:
   def name    = "fltktest/resize_example4b"
@@ -135,7 +136,7 @@ object ResizeExample4b extends harness.FpExample:
     Support.resizeWindow(ui, ww + 90, wh) >>
     gui.exec {
       assert(rectOf(tr.group) == Rect(320, 35, 350, 65), s"TR ${rectOf(tr.group)}")
-      // no resizable in the outer group: its two halves scale in proportion
+      // the outer group is its own resizable (FLTK's default): its two halves scale in proportion
       // (330..450 -> 333..495, 450..570 -> 495..656), and each half gives its
       // share to its input
       assert(rectOf(tr.left) == Rect(333, 45, 162, 45) && rectOf(tr.right) == Rect(495, 45, 161, 45),

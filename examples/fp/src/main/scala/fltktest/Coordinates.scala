@@ -18,7 +18,10 @@ import harness.{Check, Logic}
   * with their coordinates: children of a subwindow are placed relative to
   * it, children of a group relative to the main window. A status line shows
   * the mouse position: the window's event stream, mapped by a pure function
-  * to the status text.
+  * to the status text. Unlike the core port, whose handle hook returns true
+  * for these events as MainWindow::handle does, the stream only observes:
+  * the window's own handling decides what FLTK sees as handled, and the
+  * status line changes one async step after the event.
   */
 object Coordinates extends harness.FpExample:
   def name    = "fltktest/coordinates"

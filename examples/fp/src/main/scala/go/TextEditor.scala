@@ -23,6 +23,11 @@ import harness.{Check, Loop}
   * dialogs (`gui.modal`, so they can be cancelled).
   *
   * The original's `menuBar.SetType(FLAT_BOX)` is meant as the box.
+  *
+  * Deviation: Save with no file name yet asks for one (Save As) where the
+  * original panics, write errors are printed (as the original does for read
+  * errors) and leave the text marked changed where the original ignores them,
+  * and Open clears the changed flag.
   */
 object TextEditor extends harness.FpExample:
   def name    = "go/text_editor"
@@ -38,6 +43,8 @@ object TextEditor extends harness.FpExample:
     case Edited, Open, Save, SaveAs, About
     /** Edit this file from now on (what Open and Save As end with). */
     case UseFile(name: String)
+    /** Open, once a file is picked. */
+    case OpenFile(name: String)
 
   final case class Ui(win: Window, menuBar: Widget[fltk.MenuBar], editor: Widget[fltk.TextEditor], buffer: fltk.TextBuffer,
                       msgs: Emitter[Msg], loop: Loop[State])
@@ -47,27 +54,32 @@ object TextEditor extends harness.FpExample:
       Resource.make(gui.exec(FileChooser("./", "*.*", kind, title)))(c => gui.exec(c.close()))
         .use(c => gui.modal(c.showAndWait()))
 
+    /** A read or write error is printed and leaves the state as it was. */
+    def orPrint(s: State)(io: IO[State]): IO[State] =
+      io.recoverWith { case e: java.io.IOException => IO.println(e.getMessage).as(s) }
+
+    def openFile(buffer: fltk.TextBuffer)(s: State, f: String): IO[State] =
+      orPrint(s)(IO.blocking(Files.readString(Paths.get(f))).flatMap(text => gui.exec(buffer.text = text)).as(State(f, false)))
+
+    def saveFile(buffer: fltk.TextBuffer)(s: State, f: String): IO[State] =
+      orPrint(s)(gui.exec(buffer.text).flatMap(t => IO.blocking(Files.writeString(Paths.get(f), t))).as(State(f, false)))
+
     def step(buffer: fltk.TextBuffer)(s: State, msg: Msg): IO[State] = msg match
-      case Msg.Edited        => IO.pure(s.copy(isChanged = true))
-      case Msg.UseFile(name) => IO.pure(s.copy(fileName = name))
+      case Msg.Edited         => IO.pure(s.copy(isChanged = true))
+      case Msg.UseFile(name)  => IO.pure(s.copy(fileName = name))
+      case Msg.OpenFile(name) => openFile(buffer)(s, name)
       case Msg.Open =>
         choose(FileChooserType.Single, "Open text file").flatMap {
-          case Seq(f) =>
-            IO.println(s"select file name $f") >>
-              IO.blocking(Files.readString(Paths.get(f))).attempt.flatMap {
-                case Right(text)                     => gui.exec(buffer.text = text).as(s.copy(fileName = f))
-                case Left(e: java.io.IOException)    => IO.println(e.getMessage).as(s)
-                case Left(e)                         => IO.raiseError(e)
-              }
-          case _ => IO.pure(s)
+          case Seq(f) => IO.println(s"select file name $f") >> openFile(buffer)(s, f)
+          case _      => IO.pure(s)
         }
       case Msg.Save =>
-        if s.isChanged then
-          gui.exec(buffer.text).flatMap(t => IO.blocking(Files.writeString(Paths.get(s.fileName), t))).as(s.copy(isChanged = false))
-        else IO.pure(s)
+        if !s.isChanged then IO.pure(s)
+        else if s.fileName.isEmpty then step(buffer)(s, Msg.SaveAs)
+        else saveFile(buffer)(s, s.fileName)
       case Msg.SaveAs =>
         choose(FileChooserType.Create, "Enter/Select file name").flatMap {
-          case Seq(f) => gui.exec(buffer.text).flatMap(t => IO.blocking(Files.writeString(Paths.get(f), t))).as(State(f, false))
+          case Seq(f) => saveFile(buffer)(s, f)
           case _      => IO.pure(s)
         }
       case Msg.About => gui.message("Sample Text Editor").as(s)
@@ -128,6 +140,18 @@ object TextEditor extends harness.FpExample:
                s    <- pick("File/&Save")
                text <- IO.blocking(Files.readString(f))
                _    <- Check(!s.isChanged && text == "hello", s"$s, '$text'")
+               // a file that can't be written (its directory doesn't exist):
+               // the error is printed and the text stays changed
+               _    <- loop.after(editor.exec { e => buffer.text = "changed"; e.doCallback() })
+               missing = f.resolveSibling(s"${f.getFileName}.missing").resolve("x.txt")
+               _    <- loop.after(IO(msgs.emit(Msg.UseFile(missing.toString))))
+               s    <- pick("File/&Save")
+               gone <- IO.blocking(!Files.exists(missing))
+               _    <- Check(s == State(missing.toString, true) && gone, s.toString)
+               // opening a file loads it and clears the changed flag
+               s    <- loop.after(IO(msgs.emit(Msg.OpenFile(f.toString))))
+               text <- gui.exec(buffer.text)
+               _    <- Check(s == State(f.toString, false) && text == "hello", s"$s, '$text'")
              yield ()
            }
     yield ()

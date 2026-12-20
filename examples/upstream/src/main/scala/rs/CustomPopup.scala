@@ -9,8 +9,10 @@ package rs
 import fltk.*
 
 /** fltk-rs examples/custom_popup.rs: a popup menu made of a borderless
-  * modal window of buttons, run with a nested event loop. Pack's
-  * `auto_layout` goes through [[RawLayout]].
+  * modal window of buttons, run with a nested event loop.
+  *
+  * Deviation: `popup` forgets the previous pick when it opens, so closing the
+  * popup without picking (Esc) returns "" instead of the last pick again.
   */
 object CustomPopup extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/custom_popup.rs")
@@ -49,9 +51,10 @@ object CustomPopup extends harness.Example:
       }
       pack.add(but)
       but
-    RawLayout.autoLayout(pack)
+    pack.autoLayout()
 
     def popup(x: Int, y: Int): String =
+      value = "" // upstream keeps the last pick, which Esc then returned
       win.show()
       win.setPos(x, y)
       win.redraw()
@@ -85,3 +88,7 @@ object CustomPopup extends harness.Example:
     assert(v == "BorderFrame", s"popup returned '$v'")
     assert(!menu.win.shown, "popup still shown")
     assert(menu.buttons.forall(b => b.h == 25), s"button heights ${menu.buttons.map(_.h)}")
+    // closing it without a pick (what Esc does) returns nothing, not the last pick
+    App.addTimeout(0.05)(_ => menu.win.hide())
+    val none = menu.popup(100, 100)
+    assert(none == "", s"dismissed popup returned '$none'")

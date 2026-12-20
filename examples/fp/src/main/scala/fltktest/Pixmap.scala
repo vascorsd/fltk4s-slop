@@ -52,29 +52,31 @@ object Pixmap extends harness.FpExample:
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
-      // Fl::visual(FL_RGB): only matters on X11
+      // Fl::visual(FL_RGB): only matters on X11. A deliberate raw call: there's
+      // no typed Fl::visual.
       _ <- Resource.eval(gui.exec(fltk.sys.fl.Fl_visual(0)).void)
       w <- gui.window(fltk.DoubleWindow(400, 440, ""))
       b <- w.child(fltk.Button(130, 170, 140, 140, "Pixmap"))
-      images <- Resource.eval(gui.exec {
-                  // Fl_Anim_GIF_Image::animate = true only affects GIFs loaded as plain
-                  // Fl_GIF_Image (e.g. through Fl_Shared_Image); cfltk has no setter.
+      // Fl_Anim_GIF_Image::animate = true only affects GIFs loaded as plain
+      // Fl_GIF_Image (e.g. through Fl_Shared_Image); cfltk has no setter.
+      // Closed on release (it stops, and leaves b if b is still there).
+      pixmap <- gui.owned {
                   val pixmap = fltk.AnimGifImage.load(Support.Assets("fluid.animated.gif"), Some(b.core), fltk.AnimGifFlags.DontResizeCanvas)
                   pixmap.speed = 0.5
                   // b.image(pixmap): loading with b as the canvas made it b's image
-
+                  pixmap
+                }
+      depixmap <- Resource.eval(gui.exec {
                   // The widget gets its own copy of the deimage (cfltk's set_deimage
-                  // copies); drive that one.
+                  // copies); drive that one. b owns it.
                   val copy = pixmap.copy()
                   copy.inactive()
                   b.core.deimage = Some(copy)
                   copy.close()
-                  val depixmap = b.core.deimage match
+                  b.core.deimage match
                     case Some(g: fltk.AnimGifImage) => g
                     case other                      => throw AssertionError(s"deimage is $other")
-                  (pixmap, depixmap)
                 })
-      (pixmap, depixmap) = images
       toggles <- AlignToggles(w)
       play    <- w.child(control(300, "@>"))
       stop    <- w.child(control(325, "@||"))
@@ -123,6 +125,7 @@ object Pixmap extends harness.FpExample:
       _ <- after(stop.click)
       p <- playing
       _ <- Check(p == (false, false), "stop")
+      // (no frame getter: this shows only that a step doesn't start playing)
       _ <- after(step.click)
       p <- playing
       _ <- Check(!p._1, "step started the animation")

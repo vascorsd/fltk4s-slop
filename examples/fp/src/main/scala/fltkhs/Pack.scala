@@ -47,6 +47,7 @@ object Pack extends harness.FpExample:
       scrolled <- w.child(fltk.Scroll(10, 10, 340, 285))
       pack     <- scrolled.child { val p = fltk.Pack(10, 10, 340, 285); p.box = BoxType.DownFrame; p }
       _        <- (1 to 24).toList.traverse(i => pack.child(fltk.Button(25 + i * 10, 25 + i * 10, 25, 25, s"b$i")))
+      // pack.hs's `setResizable w (Just w)`; FLTK's pack.cxx makes the pack the resizable
       _        <- Resource.eval(w.exec(x => x.resizable(x)))
       lb1      <- w.child(fltk.LightButton(10, 305, 165, 25, "HORIZONTAL").withType(fltk.ButtonType.Radio.code))
       lb2      <- w.child {

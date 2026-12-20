@@ -9,8 +9,12 @@ package rs
 import fltk.*
 
 /** fltk-rs examples/composite_widgets.rs: a "button" made of a Group (with a
-  * close button inside) that runs its callback when pushed. Flex calls go
-  * through [[RawLayout]].
+  * close button inside) that runs its callback when pushed.
+  *
+  * Deviations: a push on the close button no longer also runs the group's
+  * callback (the group's `handle` hook runs after FLTK's, which gave the push
+  * to the button), and closing a group lays the column out again, so the
+  * others fill the space instead of leaving a gap.
   */
 object CompositeWidgets extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/composite_widgets.rs")
@@ -23,12 +27,16 @@ object CompositeWidgets extends harness.Example:
     val btn = Button(widget.x + 420, widget.y + 35, 30, 25, "@1+")
     btn.box = BoxType.OFlatBox
     btn.color = Color.fromHex(0xf49da9)
-    btn.setCallback(b => b.parent.foreach(_.hide()))
+    btn.setCallback { _ =>
+      widget.hide()
+      // a Flex lays out again only when told to (or resized)
+      widget.parent.foreach { case f: Flex => f.layout(); case _ => () }
+    }
     widget.end()
     widget.handle { (g, ev) =>
       ev match
-        case Event.Push => g.doCallback(); true
-        case _          => false
+        case Event.Push if !App.eventInsideWidget(btn) => g.doCallback(); true
+        case _                                         => false
     }
     export widget.{label, label_=, visible}
 
@@ -40,9 +48,9 @@ object CompositeWidgets extends harness.Example:
     val win = Window().withSize(500, 400)
     win.makeResizable(true)
     win.color = Color.Black
-    val col = RawLayout.column(RawLayout.flexFill())
-    RawLayout.margin(col, 20)
-    RawLayout.pad(col, 10)
+    val col = Flex.defaultFill().column()
+    col.margin = 20
+    col.pad = 10
 
     buttons = for i <- 0 until 3 yield
       val label = s"Button ${i + 1}"
@@ -66,3 +74,5 @@ object CompositeWidgets extends harness.Example:
     // the inner close button hides its group
     buttons(2).btn.doCallback()
     assert(!buttons(2).visible, "close button didn't hide its group")
+    // and the two left share the column: (360 - 10) / 2
+    assert(buttons.take(2).forall(_.widget.h == 175), s"heights after closing: ${buttons.map(_.widget.h)}")

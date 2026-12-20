@@ -29,7 +29,10 @@ object ImageExample extends harness.FpExample:
                  val wind  = fltk.Window().withSize(400, 300)
                  val frame = fltk.Frame().sizeOfParent()
                  val image = fltk.SharedImage.load(PortKit.asset("calc.jpg"))
-                 frame.image = Some(image) // a copy: the frame owns it
+                 // Setting an image gives the frame a copy, but a SharedImage's copy is
+                 // the same pooled image with its reference count raised: closing
+                 // `image` drops only this handle's reference.
+                 frame.image = Some(image)
                  image.close()
                  frame.image.get.scale(200, 200, proportional = true, canExpand = true)
                  wind.end()
@@ -50,11 +53,11 @@ object ImageExample extends harness.FpExample:
       // 501x657 scaled proportionally into 200x200
       _    <- Check(h == 200 && (w - 152).abs <= 1, s"image is ${w}x$h")
       _    <- Check(dw == 501 && dh == 657, s"data is ${dw}x$dh (the copy was resampled)")
-      // the cache gives the same pixels to a second load (both loaded before either is closed)
-      same <- gui.exec {
+      // the cache gives every load of the file the pooled image the frame shows
+      same <- ui.frame.exec { f =>
                 val a = fltk.SharedImage.load(PortKit.asset("calc.jpg"))
                 val b = fltk.SharedImage.load(PortKit.asset("calc.jpg"))
-                try a.toRgbData.sameElements(b.toRgbData) finally { a.close(); b.close() }
+                try f.image.exists(i => a.raw == b.raw && a.raw == i.raw) finally { a.close(); b.close() }
               }
-      _    <- Check(same, "shared loads differ")
+      _    <- Check(same, "not one pooled image")
     yield ()

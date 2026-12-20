@@ -59,12 +59,12 @@ object HowtoRemapNumpadKeyboardKeys extends harness.Example:
   // to call Fl::handle_(e,w) to actually deliver the event to the widgets. If we
   // don't and just return, the event will be dropped. See docs for more.
   private def myHandler(e: Int, w: Ptr[Byte]): Int =
-    // Remapping disabled? Early exit..
-    if !gCheckbut.value then return fl.Fl_handle_(e, w)
+    // Remapping disabled (or the check button already gone)? Early exit..
+    if gCheckbut == null || gCheckbut.isDeleted || !gCheckbut.value then return fl.Fl_handle_(e, w)
     // Keyboard key pressed? See if we should remap..
     if e == FlKeydown || e == FlKeyup then
       // Get FLTK keycode /before/ NumLock state is applied (see above DESCRIPTION)
-      val keycode = fl.Fl_event_original_key()       // get keycode before FLTK applies NumLock
+      val keycode = App.eventOriginalKey.code        // get keycode before FLTK applies NumLock
       if keycode >= FlKp && keycode <= FlKpLast then // keypad key pressed?
         buf(0) = (keycode - FlKp).toByte             // convert keypad keycode -> ascii
         buf(1) = 0.toByte                            // terminate string (for safety)
@@ -94,6 +94,7 @@ object HowtoRemapNumpadKeyboardKeys extends harness.Example:
     // Set up our event handler to manage events
     fl.Fl_event_dispatch(dispatch)
     App.run()
+    fl.Fl_event_dispatch(null) // FLTK's own dispatch again (the C++ just exits)
 
   private val empty: CString = c""
 

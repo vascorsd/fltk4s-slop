@@ -74,11 +74,12 @@ object Rgb extends harness.FpExample:
       (w, h, depth, px) = r
       _ <- Check(w == 64 && h == 32 && depth == 3, s"got ${w}x${h}x$depth")
       _ <- Check(px.length == 64 * 32 * 3, s"${px.length} bytes")
-      // the middle isn't blurred: pixel (32, 16) is hex2rgb(32 ^ 16) gamma-encoded
+      // the middle isn't blurred: pixel (32, 16) is hex2rgb(32 ^ 16) gamma-encoded,
+      // and the sRGB curve takes 48 to 255 * (1.055 * (48 / 255)^(1 / 2.4) - 0.055) = 120.1
       (cr, cg, cb) = Utils.hex2rgb(32 ^ 16)
       _ <- Check(cr == 0 && cg == 0 && cb == 48, s"hex2rgb gave ($cr, $cg, $cb)")
       i  = (16 * 64 + 32) * 3
-      _ <- Check(px(i) == 0 && px(i + 1) == 0 && (px(i + 2) & 0xff) > 48, s"pixel is ${px.slice(i, i + 3).toList}")
+      _ <- Check(px(i) == 0 && px(i + 1) == 0 && (px(i + 2) & 0xff) == 120, s"pixel is ${px.slice(i, i + 3).map(_ & 0xff).toList}")
       _ <- ui.frame.redraw
       // the core version checks this at the deadline
       _ <- Check.eventually(gui.exec(ui.draws.n).flatMap(n => Check(n > 0, "never drawn")))

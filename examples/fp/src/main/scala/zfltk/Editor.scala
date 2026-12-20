@@ -40,11 +40,18 @@ object Editor extends harness.FpExample:
           gui.modal(dlg.show()) >> gui.exec(dlg.filename.filter(_.nonEmpty))
       }
 
+    /** A file that can't be read or written is reported and the editor goes
+      * on, as in the core version (where App.onError prints the exception);
+      * zfltk's `catch unreachable` would end the program.
+      */
+    def reported(io: IO[Unit]): IO[Unit] =
+      io.recoverWith { case e: java.io.IOException => IO(System.err.println(e)) }
+
     def step(editor: Widget[fltk.TextEditor], buffer: fltk.TextBuffer, win: Window, quit: Deferred[IO, Unit])(u: Unit, msg: Msg): IO[Unit] =
       msg match
         case Msg.New   => gui.exec(buffer.text = "")
-        case Msg.Open  => fileDialog(FileDialogType.BrowseFile, FileDialogOptions.NoOptions).flatMap(_.traverse_(f => gui.exec(buffer.loadFile(f))))
-        case Msg.Save  => fileDialog(FileDialogType.BrowseSaveFile, FileDialogOptions.SaveAsConfirm).flatMap(_.traverse_(f => gui.exec(buffer.saveFile(f))))
+        case Msg.Open  => fileDialog(FileDialogType.BrowseFile, FileDialogOptions.NoOptions).flatMap(_.traverse_(f => reported(gui.exec(buffer.loadFile(f)))))
+        case Msg.Save  => fileDialog(FileDialogType.BrowseSaveFile, FileDialogOptions.SaveAsConfirm).flatMap(_.traverse_(f => reported(gui.exec(buffer.saveFile(f)))))
         case Msg.Quit  => win.hide >> quit.complete(()).void
         case Msg.Cut   => editor.exec(_.cut())
         case Msg.Copy  => editor.exec(_.copy())
@@ -77,6 +84,8 @@ object Editor extends harness.FpExample:
                   add("&Edit/Cut...\t", ctrl('x'), Msg.Cut)
                   add("&Edit/Copy...\t", ctrl('c'), Msg.Copy)
                   add("&Edit/Paste...\t", ctrl('v'), Msg.Paste)
+                  // Ctrl-Q again, as in editor.zig: the menu bar takes the first item
+                  // with that shortcut, Quit, so About has none that works
                   add("&Help/About...\t", ctrl('q'), Msg.Help)
                   m.findItem("&File/Quit...\t").get.labelColor = Color.Red
                 })

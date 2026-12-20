@@ -112,12 +112,12 @@ object Shapedwindow extends harness.Example:
   override def selfTest(): Unit =
     val shape = win.shape.getOrElse(throw AssertionError("no shape"))
     assert(shape.w == 200 && shape.h == 200, s"shape ${shape.w}x${shape.h}")
-    // the shape: black corners, white disc, black hole
-    Using.resource(prepareShape(100)) { img =>
-      val px = img.toRgbData
-      def at(x: Int, y: Int) = px((y * 100 + x) * 3) & 0xff
-      assert(at(0, 0) == 0 && at(20, 50) == 255 && at(82, 62) == 0, s"corner ${at(0, 0)}, disc ${at(20, 50)}, hole ${at(82, 62)}")
-    }
+    // the window's shape (its copy of the image): black corners, white disc,
+    // black hole. Window coordinates, scaled to the image's pixel data.
+    val px = shape.toRgbData
+    val (sc, d) = (shape.dataW.toDouble / shape.w, shape.depth)
+    def at(x: Int, y: Int) = px(((y * sc).toInt * shape.dataW + (x * sc).toInt) * d) & 0xff
+    assert(at(0, 0) == 0 && at(40, 100) == 255 && at(165, 125) == 0, s"corner ${at(0, 0)}, disc ${at(40, 100)}, hole ${at(165, 125)}")
     assert(box.image.exists(_.isInstanceOf[TiledImage]), s"box image ${box.image}")
     assert(!bs.active && be.active, "Shrink starts inactive")
     be.doCallback()

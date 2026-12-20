@@ -10,6 +10,12 @@ import fltk.*
 
 /** fltk-rs examples/calculator2.rs: the dark-themed calculator (flat boxes,
   * hover colors via a handle hook, a Frame as display), driven by a channel.
+  *
+  * Deviation: as in [[Calculator]] (the loop is the same), `txt` restarts at
+  * "0" after an operator, "=" and a Back that empties it, a digit replaces a
+  * `txt` of "0", and "=" reads an empty operand as 0. Upstream's `txt` drifts
+  * from the display: a digit after "=" showed "04", 1 2 + . 5 = gave 24.5,
+  * and "=" after CE crashed parsing "".
   */
 object Calculator2 extends harness.Example:
   def source = harness.Source.fltkRs("fltk/examples/calculator2.rs")
@@ -52,13 +58,66 @@ object Calculator2 extends harness.Example:
   private var out: Frame                   = null
   private var buttons: Map[String, Button] = Map.empty
 
+  // The loop's variables: the pending operation, the number being typed and the left operand
+  private var operation = Ops.None
+  private var txt       = "0"
+  private var oldVal    = "0"
+
+  private val OpsByLabel = Map("+" -> Ops.Add, "-" -> Ops.Sub, "x" -> Ops.Mul, "/" -> Ops.Div, "=" -> Ops.Eq,
+    "CE" -> Ops.CE, "C" -> Ops.C, "@<-" -> Ops.Back)
+
+  /** The message a button labelled `l` sends. */
+  private def message(l: String): Message =
+    OpsByLabel.get(l).map(Message.Op(_)).getOrElse(if l == "." then Message.Dot else Message.Number(l.toInt))
+
+  /** The loop body: what a button's message does to the display. */
+  private def onMessage(msg: Message): Unit = msg match
+    case Message.Number(num) =>
+      if txt == "0" then txt = ""
+      txt += num.toString
+      out.label = txt
+    case Message.Dot =>
+      if operation == Ops.Eq then // as upstream: never true, "=" sets Ops.None
+        operation = Ops.None
+        out.label = "0."
+        txt = "0."
+      if !txt.contains('.') then
+        txt += "."
+        out.label = txt
+    case Message.Op(op) =>
+      op match
+        case Ops.Add | Ops.Sub | Ops.Div | Ops.Mul =>
+          oldVal = out.label
+          operation = op
+          txt = "0"
+          out.label = "0"
+        case Ops.Back =>
+          txt = txt.dropRight(1)
+          if txt.isEmpty then txt = "0"
+          out.label = txt
+        case Ops.CE =>
+          txt = "0"; oldVal = ""
+          out.label = txt
+        case Ops.C =>
+          txt = "0"
+          out.label = txt
+        case Ops.Eq =>
+          val (o, n) = (oldVal.toDoubleOption.getOrElse(0.0), out.label.toDoubleOption.getOrElse(0.0))
+          val v = operation match
+            case Ops.Div => o / n
+            case Ops.Mul => o * n
+            case Ops.Add => o + n
+            case Ops.Sub => o - n
+            case _       => n
+          operation = Ops.None
+          txt = "0"
+          out.label = v.toString
+        case _ => ()
+
   def run(): Unit =
     App.setVisibleFocus(false)
     App.background(0x42, 0x42, 0x42)
     val (winW, winH, butRow) = (400, 500, 160)
-    var operation = Ops.None
-    var txt       = "0"
-    var oldVal    = "0"
 
     val wind = Window().withLabel("FLTK Calc").withSize(winW, winH)
     wind.centerScreen()
@@ -87,58 +146,23 @@ object Calculator2 extends harness.Example:
     App.getSystemColors()
 
     val (s, r) = App.channel[Message]()
-    for d <- 0 to 9 do buttons(d.toString).emit(s, Message.Number(d))
-    val ops = Map("+" -> Ops.Add, "-" -> Ops.Sub, "x" -> Ops.Mul, "/" -> Ops.Div, "=" -> Ops.Eq,
-      "CE" -> Ops.CE, "C" -> Ops.C, "@<-" -> Ops.Back)
-    for (l, op) <- ops do buttons(l).emit(s, Message.Op(op))
-    buttons(".").emit(s, Message.Dot)
+    for (l, b) <- buttons do b.emit(s, message(l))
 
-    while App.waitEvent() do
-      r.recv().foreach {
-        case Message.Number(num) =>
-          if out.label == "0" then txt = ""
-          txt += num.toString
-          out.label = txt
-        case Message.Dot =>
-          if operation == Ops.Eq then
-            operation = Ops.None
-            out.label = "0."
-            txt = "0."
-          if !txt.contains('.') then
-            txt += "."
-            out.label = txt
-        case Message.Op(op) =>
-          op match
-            case Ops.Add | Ops.Sub | Ops.Div | Ops.Mul =>
-              oldVal = out.label
-              operation = op
-              out.label = "0"
-            case Ops.Back =>
-              val v = out.label
-              txt = txt.dropRight(1)
-              out.label = if v.length > 1 then txt else "0"
-            case Ops.CE =>
-              txt = "0"; oldVal = ""
-              out.label = txt
-            case Ops.C =>
-              txt = "0"
-              out.label = txt
-            case Ops.Eq =>
-              val (o, n) = (oldVal.toDouble, out.label.toDouble)
-              val v = operation match
-                case Ops.Div => o / n
-                case Ops.Mul => o * n
-                case Ops.Add => o + n
-                case Ops.Sub => o - n
-                case _       => n
-              operation = Ops.None
-              txt = "0"
-              out.label = v.toString
-            case _ => ()
-      }
+    while App.waitEvent() do r.recv().foreach(onMessage)
 
-  // 9 / 4 = 2.25, then "." starts a new number "0." after "=".
+  /** Runs the loop body on the messages of the buttons `labels`, returns the display. */
+  private def press(labels: String*): String =
+    labels.foreach(l => onMessage(message(l)))
+    out.label
+
   override def selfTest(): Unit =
+    // The display and `txt` stay in step (upstream: a crash, 24.5 and "04")
+    assert(press("CE", "=") == "0.0", s"CE = shows '${out.label}'")
+    assert(press("1", "2", "+", ".", "5", "=") == "12.5", s"12 + .5 = shows '${out.label}'")
+    assert(press("4") == "4", s"a digit after = shows '${out.label}'")
+    press("C")
+    // 9 / 4 = 2.25: these messages go through the channel, so the result
+    // shows up after the loop has run (checked in finalCheck).
     List("9", "/", "4", "=").foreach(buttons(_).doCallback())
 
   override def finalCheck(): Unit =

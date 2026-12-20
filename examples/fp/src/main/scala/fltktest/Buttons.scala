@@ -61,13 +61,13 @@ object Buttons extends harness.FpExample:
     for
       tips <- gui.exec(all.map(_.core.tooltip))
       _ <- Check(tips == Seq("Fl_Button", "Fl_Return_Button", "Fl_Repeat_Button", "Fl_Round_Button", "Fl_Light_Button", "Fl_Check_Button"), tips.toString)
-      _ <- Check(all.map(_.core.getClass.getSimpleName) == Seq("Button", "ReturnButton", "RepeatButton", "RoundButton", "LightButton", "CheckButton"),
-             all.map(_.core.getClass.getSimpleName).toString)
+      // FLTK's Fl_Light_Button constructor makes it a toggle button, and the round
+      // and check buttons inherit that; the other three are push buttons
+      types <- gui.exec(all.map(_.core.typeCode))
+      (push, toggle) = (fltk.ButtonType.Normal.code, fltk.ButtonType.Toggle.code)
+      _ <- Check(types == Seq(push, push, push, toggle, toggle, toggle), s"button types $types")
       k <- gui.exec(kp.forall(b => b.core.compact && b.core.selectionColor == Color.Selection))
       _ <- Check(k && kp.size == 11, "keypad not compact")
-      // the light and check buttons toggle
-      on <- all(4).exec { l => l.value = true; l.value }
-      _ <- Check(on)
       // the scheme choice shows the current scheme and changes it
       s0 <- shown
       _ <- Check(showsScheme(s0), s"scheme choice shows ${s0._1}, scheme is ${s0._2}")

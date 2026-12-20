@@ -10,6 +10,9 @@ import fltk.*
 
 /** FLTK test/button.cxx: three buttons with keyboard shortcuts in their
   * labels (`&`): Beep beeps, "no op" does nothing, Exit quits.
+  *
+  * Deviation: Exit calls `App.quit()` where the original calls `exit(0)`, so
+  * `App.run()` returns and the program ends normally.
   */
 object Button extends harness.Example:
   def source = harness.Source.fltk("test/button.cxx")
@@ -24,7 +27,7 @@ object Button extends harness.Example:
     beeps += 1
     Console.out.flush()
 
-  def exitcb(): Unit = scala.sys.exit(0)
+  def exitcb(): Unit = App.quit()
 
   def run(): Unit =
     val window = Window(320, 65, "button")

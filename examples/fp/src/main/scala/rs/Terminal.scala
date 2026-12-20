@@ -27,6 +27,9 @@ import harness.{Check, Logic}
   * test, the keys the terminal takes are a stream appended to it (handled
   * once the startup tests ran: the original installs its key handler at
   * their end), and the startup and test counts are the program's state.
+  *
+  * Deviation: the window is centered on the screen. Upstream places it at
+  * x = 2285, which is off-screen unless there is a second display.
   */
 object Terminal extends harness.FpExample:
   def name    = "rs/terminal"
@@ -53,6 +56,7 @@ object Terminal extends harness.FpExample:
     for
       built   <- PortKit.built(gui) {
                    val mainWin = Window(2285, 180, WinWidth, WinHeight, "FLTK/Terminal Rust wrapper test")
+                   mainWin.centerScreen() // upstream's x = 2285 is off-screen on one display
                    mainWin.typeCode = WindowType.Double.code
                    mainWin.makeResizable(true)
                    val menuBar = MenuBar(0, 0, WinWidth, 30)
@@ -62,7 +66,7 @@ object Terminal extends harness.FpExample:
                    term.labelType = LabelType.None
                    for n <- tests.indices do
                      val idx = menuBar.addChoice(s"Test&${n + 1}")
-                     menuBar.at(idx).get.setShortcut(Shortcut(0x80031 + n)) // Alt-1 .. Alt-5
+                     menuBar.at(idx).get.setShortcut(Shortcut.Alt | ('1' + n).toChar) // Alt-1 .. Alt-5 (upstream: 0x80031 + n)
                    mainWin.end()
                    (mainWin, (gui.wrap(menuBar), gui.wrap(term)))
                  }

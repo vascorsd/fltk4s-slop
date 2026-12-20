@@ -30,12 +30,13 @@ object Animated extends harness.FpExample:
   val frames = 48
 
   // GUI thread only: read by the window's draw hook.
-  private val img      = new Array[RgbImage](frames)
   private var curframe = 0
 
-  final case class Ui(win: Widget[fltk.DoubleWindow], ticks: Ref[IO, Int], logic: IO[Nothing])
+  final case class Ui(win: Widget[fltk.DoubleWindow], img: IndexedSeq[RgbImage], ticks: Ref[IO, Int], logic: IO[Nothing])
 
-  private def makeImages(): Unit =
+  /** The frames. GUI thread. */
+  private def makeImages(): IndexedSeq[RgbImage] =
+    val img = new Array[RgbImage](frames)
     for i <- 0 until frames do
       val size = dim * dim * 4
       val data = new Array[Byte](size)
@@ -76,11 +77,15 @@ object Animated extends harness.FpExample:
           data(y * dim * 4 + (x + xoffset) * 4 + 3) = 127.toByte
 
       img(i) = RgbImage(data, dim, dim, ColorDepth.Rgba8)
+    img.toIndexedSeq
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
+      // made before the window, so they are closed after it is deleted
+      img <- Resource.make(gui.exec(makeImages()))(img => gui.exec(img.foreach(_.close())))
       win <- gui.window(fltk.DoubleWindow(256, 256, "Alpha rendering benchmark, watch CPU use"))
       _   <- Resource.eval(gui.exec {
+               curframe = 0
                // Test both cx/cy offset and clipping. Both borders should have a 5-pixel edge,
                // and the upper-left black box should not be visible.
                win.core.draw { w =>
@@ -89,14 +94,13 @@ object Animated extends harness.FpExample:
                  }
                }
                win.core.color = Color.rgb(142, 0, 0)
-               makeImages()
              } >> win.show)
       ticks <- Resource.eval(Ref[IO].of(0))
       // the animation: a frame every 1/24 s
       logic <- Logic(Stream.fixedRate[IO]((1000000 / 24).micros)
                  .foreach(_ => gui.exec { win.core.redraw(); curframe = (curframe + 1) % frames } >> ticks.update(_ + 1))
                  .compile.drain)
-    yield Ui(win, ticks, logic)
+    yield Ui(win, img, ticks, logic)
 
   def awaitDone(ui: Ui): IO[Unit] = IO.race(ui.win.closeRequested, ui.logic).void
 
