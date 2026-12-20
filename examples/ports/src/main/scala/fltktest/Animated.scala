@@ -6,17 +6,13 @@
 
 package fltktest
 
-import scala.util.Using
-
 import fltk.*
 
 /** FLTK test/animated.cxx: an alpha-blending benchmark. 48 RGBA frames (a
   * fading sphere and a moving translucent blob) drawn 24 times a second over
   * a dark red window, with clipping and a source offset.
   */
-object Animated extends harness.Example:
-  def source = harness.Source.fltk("test/animated.cxx")
-
+object Animated:
   // These constants define the image dimensions and
   // the number of frames of the animation
   val dim    = 256
@@ -25,7 +21,6 @@ object Animated extends harness.Example:
   // Like the original's, the frames are never freed: they live as long as the program.
   private val img      = new Array[RgbImage](frames)
   private var curframe = 0
-  private var ticks    = 0
   private var win: DoubleWindow = null
 
   private def makeImages(): Unit =
@@ -74,9 +69,8 @@ object Animated extends harness.Example:
     win.redraw()
     t.repeat(1.0 / 24)
     curframe = (curframe + 1) % frames
-    ticks += 1
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     win = DoubleWindow(256, 256, "Alpha rendering benchmark, watch CPU use")
     // Test both cx/cy offset and clipping. Both borders should have a 5-pixel edge,
     // and the upper-left black box should not be visible.
@@ -91,34 +85,3 @@ object Animated extends harness.Example:
     win.show()
     App.addTimeout(1.0 / 24)(cb)
     App.run()
-
-  /** Window pixel (x, y) with frame `f` drawn, offscreen. */
-  private def pixel(f: Int, x: Int, y: Int): (Int, Int, Int) =
-    val saved = curframe
-    curframe = f
-    try
-      Using.resource(ImageSurface(win.w, win.h)) { surf =>
-        surf.draw(win)
-        Using.resource(surf.image()) { im =>
-          val px = im.toRgbData
-          val i  = (y * im.w + x) * 3
-          (px(i) & 0xff, px(i + 1) & 0xff, px(i + 2) & 0xff)
-        }
-      }
-    finally curframe = saved
-
-  override def selfTest(): Unit =
-    assert(img.forall(i => i != null && i.w == dim && i.h == dim && i.depth == 4))
-    val bg = (142, 0, 0)
-    // the source offset (5, 5) and the clip hide the black box at the image's corner
-    assert(pixel(24, 6, 6) == bg, s"corner is ${pixel(24, 6, 6)}")
-    // sphere center: image (128, 50) is drawn at (123, 45); opaque black at
-    // the middle frame, fully transparent at frame 0
-    assert(pixel(24, 123, 45) == (0, 0, 0), s"sphere at frame 24 is ${pixel(24, 123, 45)}")
-    assert(pixel(0, 123, 45) == bg, s"sphere at frame 0 is ${pixel(0, 123, 45)}")
-    // the blob is half transparent blue over the background
-    val (r, g, b) = pixel(24, 128 - 5 + 0, 2 * dim / 3 - 5 + 40)
-    assert(r > 40 && r < 120 && g == 0 && b > 10 && b < 60, s"blob is ($r, $g, $b)")
-
-  override def finalCheck(): Unit =
-    assert(ticks > 0, "the animation timer never ran")

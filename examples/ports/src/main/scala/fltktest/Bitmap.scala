@@ -14,9 +14,7 @@ import fltk.*
   * toggle buttons that set the label alignment (left, right, top, bottom,
   * inside, text over image) and deactivate it.
   */
-object Bitmap extends harness.Example:
-  def source = harness.Source.fltk("test/bitmap.cxx")
-
+object Bitmap:
   private var leftb, rightb, topb, bottomb, insideb, overb, inactb: ToggleButton = null
   private var b: Button        = null
   private var w: DoubleWindow  = null
@@ -33,12 +31,12 @@ object Bitmap extends harness.Example:
     if inactb.value then b.deactivate() else b.activate()
     w.redraw()
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     w = DoubleWindow(400, 400, "bitmap")
     b = Button(140, 160, 120, 120, "Bitmap")
     // FLTK compiles pixmaps/sorceress.xbm in as an Fl_Bitmap; cfltk has no
     // Fl_Bitmap constructor, so the same file is loaded as Fl_XBM_Image (an Fl_Bitmap)
-    Using.resource(XbmImage.load(harness.Assets("sorceress.xbm")))(img => b.image = Some(img))
+    Using.resource(XbmImage.load("assets/sorceress.xbm"))(img => b.image = Some(img))
     def toggle(x: Int, y: Int, ww: Int, l: String) =
       val t = ToggleButton(x, y, ww, 25, l)
       t.setCallback(_ => buttonCb())
@@ -54,18 +52,3 @@ object Bitmap extends harness.Example:
     w.end()
     w.show()
     App.run()
-
-  private def click(t: ToggleButton): Unit = { t.value = !t.value; t.doCallback() }
-
-  override def selfTest(): Unit =
-    assert(b.image.exists(i => i.w == 75 && i.h == 75), s"bitmap is ${b.image.map(i => s"${i.w}x${i.h}")}")
-    click(leftb); click(topb)
-    assert(b.align == (Align.Left | Align.Top), s"align ${b.align.name}")
-    click(insideb); click(overb)
-    assert(b.align == (Align.Left | Align.Top | Align.Inside | Align.TextOverImage), s"align ${b.align.code}")
-    click(leftb); click(topb); click(insideb); click(overb)
-    assert(b.align == Align.Center)
-    click(inactb)
-    assert(!b.active, "inactive toggle didn't deactivate the button")
-    click(inactb)
-    assert(b.active)

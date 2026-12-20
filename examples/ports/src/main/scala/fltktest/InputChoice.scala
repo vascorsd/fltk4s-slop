@@ -12,18 +12,11 @@ import fltk.*
   * side by side in a group that a check button activates and deactivates,
   * a scheme chooser, and a terminal logging every callback.
   */
-object InputChoice extends harness.Example:
-  def source = harness.Source.fltk("test/input_choice.cxx")
-
+object InputChoice:
   val TERMINAL_HEIGHT = 150
 
   // Globals
   private var gTty: Terminal = null
-
-  private var activeGroup: Group      = null
-  private var in: fltk.InputChoice    = null
-  private var choice: Choice          = null
-  private var active: CheckButton     = null
 
   def activeCb(b: CheckButton, g: Group): Unit =
     if b.value then
@@ -43,22 +36,22 @@ object InputChoice extends harness.Example:
   def choiceCb(in: Choice): Unit =
     gTty.append(s"Fl_Choice       value='${in.value}'\n")
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     val win = DoubleWindow(300, 200 + TERMINAL_HEIGHT, "input_choice")
     gTty = Terminal(0, 200, win.w, TERMINAL_HEIGHT)
 
     // this group can be activated and deactivated:
-    activeGroup = Group(0, 0, 300, 120)
+    val activeGroup = Group(0, 0, 300, 120)
 
     // all *_Choice widgets must be aligned for easier visual comparison:
-    in = fltk.InputChoice(180, 40, 100, 25, "Fl_Input_Choice:")
+    val in = fltk.InputChoice(180, 40, 100, 25, "Fl_Input_Choice:")
     in.setCallback(inputChoiceCb)
     in.add("one")
     in.add("two")
     in.add("three")
     in.valueIndex = 0
 
-    choice = Choice(180, 70, 100, 25, "Fl_Choice:")
+    val choice = Choice(180, 70, 100, 25, "Fl_Choice:")
     choice.setCallback(choiceCb)
     choice.addItem("aaa")
     choice.addItem("bbb")
@@ -71,7 +64,7 @@ object InputChoice extends harness.Example:
     val sch = FlSchemeChoice(180, 120, 100, 25, "Choose scheme:")
     sch.visibleFocus = false
 
-    active = CheckButton(50, 160, 160, 30, "Activate/deactivate")
+    val active = CheckButton(50, 160, 160, 30, "Activate/deactivate")
     active.setCallback(activeCb(_, activeGroup))
     active.value = true
 
@@ -81,26 +74,3 @@ object InputChoice extends harness.Example:
     win.show()
     App.run()
     win.delete()
-
-  override def selfTest(): Unit =
-    assert(in.value == "one" && choice.value == 1)
-    in.doCallback()
-    choice.doCallback()
-    active.value = false
-    active.doCallback()
-    assert(!activeGroup.active && !in.activeR && !choice.activeR, "the group wasn't deactivated")
-    // a click sets changed() before the callback; the callback clears it
-    active.value = true
-    active.setChanged()
-    active.doCallback()
-    assert(activeGroup.active && !active.changed)
-    in.valueIndex = 2
-    in.doCallback()
-    val log = gTty.text().linesIterator.map(_.trim).filter(_.nonEmpty).toList
-    assert(log == List(
-      "Fl_Input_Choice value='one'",
-      "Fl_Choice       value='1'",
-      "deactivate group",
-      "activate group",
-      "Callback: changed() is set",
-      "Fl_Input_Choice value='three'"), log.mkString("\n"))

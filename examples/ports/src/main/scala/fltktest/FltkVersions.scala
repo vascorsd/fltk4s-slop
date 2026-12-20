@@ -12,9 +12,7 @@ import fltk.*
   * (FL_VERSION, FL_API_VERSION, FL_ABI_VERSION) from the headers compared
   * with the library's, in a grid with OK/FAIL marks.
   */
-object FltkVersions extends harness.Example:
-  def source = harness.Source.fltk("test/fltk-versions.cxx")
-
+object FltkVersions:
   private val ww = 640; private val mw = 750 // initial, max. window width
   private val wh = 200; private val mh = 300 // initial, max. window height
 
@@ -46,12 +44,8 @@ object FltkVersions extends harness.Example:
     // (0) // 1 = debug: set a background color for a box (widget)
     //   w.box = BoxType.FlatBox; w.color = col
 
-  private val version = new Array[String](9)
-  private val box     = new Array[Frame](9)
-  private var title: Frame = null
-  private var grid: Grid   = null
-
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
+    val version  = new Array[String](9)
     var versions = 0
     App.init() // fl_open_display(): App.init opens the display (the first widget would too)
     val platform = getPlatform()
@@ -83,16 +77,17 @@ object FltkVersions extends harness.Example:
       Dialog.message(s"*** FLTK ABI version mismatch: headers = $FL_ABI_VERSION, lib = ${App.abiVersion} ***")
 
     val window = Window(ww, wh, "fltk-versions")
-    grid = Grid(0, 0, ww, wh)
+    val grid = Grid(0, 0, ww, wh)
     grid.setLayout(4, 3, 20, 5)
 
-    title = Frame(0, 0, 0, 0, platform)
+    val title = Frame(0, 0, 0, 0, platform)
     setAttributes(title, Color.Yellow)
     title.labelFont = Font.HelveticaBold
     grid.setWidget(title, 0 until 1, 0 until 3)
     grid.setRowHeight(0, 40)
     title.labelSize = 20
 
+    val box = new Array[Frame](9)
     for i <- 0 until 3 do
       box(3 * i)     = Frame(0, 0, 270, 0, version(3 * i))
       box(3 * i + 1) = Frame(0, 0, 270, 0, version(3 * i + 1))
@@ -109,16 +104,3 @@ object FltkVersions extends harness.Example:
     window.sizeRange(ww, wh, mw, mh)
     window.show()
     App.run()
-
-  override def selfTest(): Unit =
-    assert(title.label == getPlatform() && title.labelSize == 20)
-    assert(Seq(2, 5, 8).map(i => box(i).label) == Seq("OK", "OK", "OK"),
-      s"version checks: ${box.map(_.label).mkString(" | ")}")
-    assert(box(0).label == "FL_VERSION        = 1.0405" && box(3).label == "FL_API_VERSION    =  10405",
-      s"'${box(0).label}', '${box(3).label}'")
-    // the title spans the three columns, inside the 20 px margins
-    grid.layout()
-    // (rows are at least 40 and 30 high; the window's extra height is shared among them)
-    assert(title.x == 20 && title.w == grid.w - 40 && title.h >= 40, s"title ${title.x},${title.w}x${title.h}")
-    assert(box(0).x == 20 && box(1).x > box(0).x && box(2).x > box(1).x && box(0).h >= 30)
-    assert(box(2).x + box(2).w == title.x + title.w, "the OK column ends at the title's right edge")

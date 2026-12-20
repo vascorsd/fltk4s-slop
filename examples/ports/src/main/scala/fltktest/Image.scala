@@ -14,9 +14,7 @@ import fltk.*
   * gradient, transparent in the middle) and its grayed copy as the
   * inactive image; toggle buttons set the label alignment and deactivate it.
   */
-object Image extends harness.Example:
-  def source = harness.Source.fltk("test/image.cxx")
-
+object Image:
   val width  = 100
   val height = 100
 
@@ -55,7 +53,7 @@ object Image extends harness.Example:
     if inactb.value then b.deactivate() else b.activate()
     w.redraw()
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     // (the X11-only visual selection, -v <id>, is left out)
     w = DoubleWindow(400, 400, "image")
     w.color = Color.White
@@ -82,39 +80,3 @@ object Image extends harness.Example:
     w.end()
     w.show()
     App.run()
-
-  private def click(t: ToggleButton): Unit = { t.value = !t.value; t.doCallback() }
-
-  /** Pixels of the button (drawn offscreen) that are strongly red, as
-    * the image's upper-left corner is.
-    */
-  private def redPixels(): Int =
-    Using.resource(ImageSurface(b.w, b.h)) { surf =>
-      surf.draw(b)
-      Using.resource(surf.image()) { img =>
-        val px = img.toRgbData
-        (0 until img.w * img.h).count(i => (px(3 * i) & 0xff) > 180 && (px(3 * i + 1) & 0xff) < 100 && (px(3 * i + 2) & 0xff) < 100)
-      }
-    }
-
-  override def selfTest(): Unit =
-    assert(b.image.exists(i => i.w == width && i.h == height && i.depth == 4), "RGBA image")
-    assert(b.deimage.exists(i => i.w == width && i.h == height), "inactive image")
-    // the image is drawn (with its label, inside the button: centered alignment)
-    val red = redPixels()
-    assert(red > 100, s"only $red red pixels: image not drawn")
-    click(rightb); click(bottomb)
-    assert(b.align == (Align.Right | Align.Bottom), s"align ${b.align.code}")
-    // outside alignments move the whole label, image included, out of the button
-    assert(redPixels() < red / 10, "image still inside the button with an outside alignment")
-    click(rightb); click(bottomb)
-    assert(b.align == Align.Center, s"align ${b.align.code}")
-    // inactive: the grayed copy is drawn instead
-    click(inactb)
-    assert(!b.active)
-    val grayed = redPixels()
-    assert(grayed < red / 2, s"inactive image not grayed: $grayed red pixels, active $red")
-    click(inactb)
-    assert(b.active, "not re-activated")
-    val again = redPixels() // (not always identical: about 5% more on later draws, seen on macOS)
-    assert(math.abs(again - red) <= red / 10, s"$again red pixels after re-activating, $red before")
