@@ -306,6 +306,11 @@ itself, and help_dialog&#x27;s GIF no longer animates. Nine screenshots were ret
 examples left the screenshot comparison: their self-tests still reach the program&#x27;s state.</li>
 <li><code>App.setEventDispatch</code> (cfltk&#x27;s <code>Fl_event_dispatch</code>) was added first, as a typed wrapper for
 what cfltk does have.</li>
+<li>The library must also stay portable (macOS and Linux), so core lost its Objective-C call: the
+autorelease pool around each queued task (FINDINGS 1.11) became unnecessary once tasks run
+from an FLTK awake callback, inside <code>Fl::wait</code> and its pool. The tests&#x27; memory probes moved
+into one isolated test helper, <code>harness.NativeMemory</code>, linked only on macOS; both leak tests
+were rerun against the leaking code to see them still fail (48 MB, 406 MB).</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>

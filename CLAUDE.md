@@ -3,7 +3,7 @@
 FLTK 1.4.5 GUIs from Scala Native through cfltk 1.5.24's C API, modelled on Rust's fltk-rs 1.5.24.
 Layers: `modules/fltk-sys` (generated raw bindings) → `modules/fltk-core` (typed, synchronous,
 GUI-thread-confined) → `modules/fltk-effect` (cats-effect + fs2). Built and tested on macOS arm64;
-the code must stay portable to Linux.
+the code must stay portable to Linux (`native/fetch.sh` and `build.sbt` handle both; README, "Linux").
 
 Read [docs/HANDOFF.md](docs/HANDOFF.md) before changing anything: the purpose, the process, how to
 verify and the open work, in priority order. [docs/FINDINGS.md](docs/FINDINGS.md) lists every bug

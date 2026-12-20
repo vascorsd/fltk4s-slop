@@ -12,10 +12,6 @@ ThisBuild / scalacOptions ++= Seq("-deprecation", "-feature")
 val catsEffectVersion = "3.7.1"
 val fs2Version        = "3.16.0"
 
-// ---------------------------------------------------------------------------
-// Linking against the prebuilt cfltk static libraries (macOS / aarch64).
-// Mirrors fltk-sys' build/link.rs for target_os = "macos".
-// ---------------------------------------------------------------------------
 // Helpers used by both example binaries (screenshots, PNG writing, fltktest's
 // resize-rule oracle and arrows, the scheme chooser), kept once.
 lazy val sharedExamples = Seq(
@@ -30,15 +26,39 @@ lazy val commonExamples = Seq(
   Compile / unmanagedSourceDirectories += (ThisBuild / baseDirectory).value / "examples" / "common" / "src" / "main" / "scala"
 )
 
+// ---------------------------------------------------------------------------
+// Linking against the prebuilt cfltk static libraries that native/fetch.sh
+// downloads for this machine (or for FLTK_TARGET). Mirrors fltk-sys'
+// build/link.rs (static, bundled) for macOS and Linux.
+// ---------------------------------------------------------------------------
+lazy val fltkTarget: String = scala.sys.env.getOrElse("FLTK_TARGET", {
+  val os   = System.getProperty("os.name").toLowerCase
+  val arm  = Set("aarch64", "arm64").contains(System.getProperty("os.arch"))
+  if os.contains("mac") then (if arm then "aarch64-apple-darwin" else "x86_64-apple-darwin")
+  else if os.contains("linux") then (if arm then "aarch64-unknown-linux-gnu" else "x86_64-unknown-linux-gnu")
+  else scala.sys.error(s"no prebuilt cfltk libraries for $os (macOS and Linux only)")
+})
+
 lazy val fltkLinking = Def.setting {
-  val libDir = (ThisBuild / baseDirectory).value / "native/lib/static-aarch64-apple-darwin"
-  Seq(
-    s"-L$libDir",
-    "-lcfltk", "-lfltk_images", "-lfltk_png", "-lfltk_jpeg", "-lfltk_z", "-lfltk",
-    "-framework", "Carbon", "-framework", "Cocoa", "-framework", "ApplicationServices",
-    "-framework", "UniformTypeIdentifiers", "-framework", "ScreenCaptureKit",
-    "-lc++"
-  )
+  val libDir = (ThisBuild / baseDirectory).value / s"native/lib/static-$fltkTarget"
+  val fltk   = Seq("-lcfltk", "-lfltk_images", "-lfltk_png", "-lfltk_jpeg", "-lfltk_z", "-lfltk")
+  if fltkTarget.contains("apple-darwin") then
+    Seq(s"-L$libDir") ++ fltk ++ Seq(
+      "-framework", "Carbon", "-framework", "Cocoa", "-framework", "ApplicationServices",
+      "-framework", "UniformTypeIdentifiers", "-framework", "ScreenCaptureKit",
+      "-lc++"
+    )
+  else
+    // The Linux bundles are FLTK for X11, drawing with cairo and pango (no
+    // Wayland). --gc-sections drops unused functions, as Rust's linker does:
+    // cfltk's Fl_gc refers to fl_x11_gc(), which that build of FLTK doesn't
+    // define (docs/FINDINGS.md 9). The group lets the static libraries refer
+    // to each other in any order.
+    Seq(s"-L$libDir", "-Wl,--gc-sections", "-Wl,--start-group") ++ fltk ++ Seq("-Wl,--end-group",
+      "-lX11", "-lXcursor", "-lXinerama", "-lXfixes", "-lfontconfig",
+      "-lpangocairo-1.0", "-lpango-1.0", "-lcairo", "-lgobject-2.0",
+      "-ldl", "-lpthread", "-lm", "-lstdc++"
+    )
 }
 
 lazy val native = Seq(

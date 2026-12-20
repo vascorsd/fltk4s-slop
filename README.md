@@ -24,7 +24,7 @@ examples/ports (146 ports) + upstream (their checks, 89 tests)   examples/demo  
             |
   modules/fltk-sys      raw C bindings, generated from the cfltk headers  (package fltk.sys)
             |
-  native/lib/...        prebuilt cfltk + FLTK 1.4 static libraries (macOS arm64)
+  native/lib/...        prebuilt cfltk + FLTK 1.4 static libraries (macOS, Linux)
 ```
 
 Each layer depends only on the one below it, and sbt enforces this.
@@ -37,8 +37,10 @@ Each layer depends only on the one below it, and sbt enforces this.
 
 ## Run
 
+Built and tested on macOS (arm64). The build also targets Linux (x86_64, aarch64): see [Linux](#linux).
+
 ```sh
-native/fetch.sh   # once: prebuilt cfltk/FLTK libs + fltk-sys sources (pinned, sha256-checked)
+native/fetch.sh   # once: prebuilt cfltk/FLTK libs for this machine + fltk-sys sources (pinned, sha256-checked)
 
 sbt demo/run      # Elm-style app: streams -> Msg -> pure update -> view
 sbt plain/run     # the same kind of app with callbacks + mutable state
@@ -58,6 +60,27 @@ examples/upstream/smoke.sh 'rs/'    # ...or a subset (regex)
 ```
 
 Versions: Scala 3.10.1, Scala Native 0.5.13, sbt 2.1.3, JDK 25, cats-effect 3.7.1, fs2 3.16.0, FLTK 1.4 via cfltk/fltk-sys 1.5.24.
+
+## Linux
+
+`native/fetch.sh` downloads cfltk's prebuilt Linux libraries (`lib_x86_64-unknown-linux-gnu` or
+`lib_aarch64-unknown-linux-gnu` from the cfltk 1.5.24 release), and `build.sbt` links them like
+fltk-sys does. Those libraries are FLTK for X11, drawing with cairo and pango (no Wayland), so
+linking needs the system's development packages, besides what Scala Native needs (clang, and the
+C++ standard library):
+
+```sh
+# Debian, Ubuntu
+sudo apt install clang g++ libx11-dev libxcursor-dev libxinerama-dev libxfixes-dev \
+  libfontconfig-dev libpango1.0-dev libcairo2-dev
+# Fedora
+sudo dnf install clang libstdc++-devel libX11-devel libXcursor-devel libXinerama-devel \
+  libXfixes-devel fontconfig-devel pango-devel cairo-devel
+```
+
+The list comes from the symbols the libraries use (X11, Xcursor, Xinerama, Xfixes, fontconfig,
+cairo, pango, pangocairo, gobject, dl, pthread). On a Wayland desktop the programs run through
+XWayland. Not tested on Linux yet.
 
 ## A taste of fltk-core
 

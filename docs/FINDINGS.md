@@ -596,6 +596,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 ## 9. Missing from cfltk 1.5.24 (no C function)
 
+- `Fl_gc` in cfltk's Linux release libraries refers to `fl_x11_gc()` ([CF]/src/cfl_window.cpp#L333-L342), which their FLTK, built for X11 with cairo drawing, doesn't define (it lives in the Xlib graphics driver, [FL]/src/drivers/Xlib/Fl_Xlib_Graphics_Driver.cxx#L41). The libraries are compiled with a section per function, so the Linux link uses `--gc-sections` (as Rust's linker does) and the unused `Fl_gc` is dropped; calling `fltk.sys.window.Fl_gc` on Linux would fail to link. Found by reading the libraries' symbols (`nm`).
 - `Fl_Browser::show(int line)`, which shows a hidden line again ([FL]/FL/Fl_Browser.H#L189); cfltk has only `hide_line` ([CF]/include/cfltk/cfl_browser.h#L55). (`make_visible`, which scrolls a line into view, *is* in cfltk, [CF]/include/cfltk/cfl_browser.h#L41, and `Browser.makeVisible` uses it; an earlier version of this list said otherwise.)
 - Unchecking a single `Fl_Check_Browser` item (FLTK's `checked(int item, int b)`, [FL]/FL/Fl_Check_Browser.H#L98; cfltk has only `set_checked(item)`).
 - A menu item shortcut getter (`Fl_Menu_Item::shortcut()`, [FL]/FL/Fl_Menu_Item.H#L370).
