@@ -22,6 +22,14 @@ lazy val sharedExamples = Seq(
   Compile / unmanagedSourceDirectories += (ThisBuild / baseDirectory).value / "examples" / "shared" / "src" / "main" / "scala"
 )
 
+// Code ported once and used by both the ported programs and their fp
+// versions (FLTK's test helpers such as ResizeArrows, the terminal port's
+// checks). A source directory of both, not a dependency: ports and fp
+// define programs with the same names.
+lazy val commonExamples = Seq(
+  Compile / unmanagedSourceDirectories += (ThisBuild / baseDirectory).value / "examples" / "common" / "src" / "main" / "scala"
+)
+
 lazy val fltkLinking = Def.setting {
   val libDir = (ThisBuild / baseDirectory).value / "native/lib/static-aarch64-apple-darwin"
   Seq(
@@ -103,10 +111,11 @@ lazy val stress = project // threading/GC torture test
 lazy val fp = project
   .in(file("examples/fp"))
   .enablePlugins(ScalaNativePlugin)
-  .dependsOn(effect, ports)
+  .dependsOn(effect)
   .settings(
     native,
     sharedExamples,
+    commonExamples,
     publish / skip := true,
     // registers every `object X extends FpExample` (like `upstream` does)
     Compile / sourceGenerators += Def.task {
@@ -149,7 +158,7 @@ lazy val ports = project
   .in(file("examples/ports"))
   .enablePlugins(ScalaNativePlugin)
   .dependsOn(core)
-  .settings(native, publish / skip := true)
+  .settings(native, commonExamples, publish / skip := true)
 
 lazy val upstream = project
   .in(file("examples/upstream"))
