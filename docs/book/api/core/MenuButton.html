@@ -86,6 +86,22 @@
 <li><a href="../sys/families.html#WIDGET_DEFINE.new"><code>Fl_Menu_Button_new</code></a> → C++ <code>new Fl_Menu_Button</code> — cfltk: <code>new T_Derived(x, y, width, height, title)</code></li>
 </ul>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
+<h3 id="popupType"><a class="anchor" href="#popupType"><code>popupType</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> popupType: MenuButtonType</code></pre>
+<p>0 for a normal button that opens its menu when clicked. A popup type
+(<code>MenuButtonType.Popup3</code>: right click) makes the button invisible: it
+only opens its menu for those mouse buttons over its area
+(<code>Fl_Menu_Button::handle</code>).</p>
+<p><em>From <code>MenuButtonMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.get_type"><code>Fl_*_get_type</code></a> (one per widget type, e.g. <code>Fl_Menu_Button_get_type</code>) → C++ <code>T::type</code> — cfltk: <code>self-&gt;type()</code> <em>(via <code>typeCode</code>)</em></li>
+</ul>
+<h3 id="popupType_-eq"><a class="anchor" href="#popupType_-eq"><code>popupType_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> popupType_=(t: MenuButtonType): Unit</code></pre>
+<p><em>From <code>MenuButtonMethods</code>.</em></p>
+<ul>
+<li><a href="../sys/families.html#WIDGET_DEFINE.set_type"><code>Fl_*_set_type</code></a> (one per widget type, e.g. <code>Fl_Menu_Button_set_type</code>) → C++ <code>T::type</code> — cfltk: <code>self-&gt;type((decltype(self-&gt;type()))typ)</code> <em>(via <code>typeCode_=</code>)</em></li>
+</ul>
 <h3 id="popup"><a class="anchor" href="#popup"><code>popup</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> popup(): Option[MenuItem]</code></pre>
 <p>Pops the menu up at the mouse, as if clicked, and waits for a pick (a

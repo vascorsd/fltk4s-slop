@@ -902,9 +902,10 @@ cfltk binds neither <code>Fl_Menu_::picked</code> nor <code>Fl_Menu_Item::setonl
 data. The recipe checks reach the event data through FLTK&#x27;s C++ symbol names in the test harness
 (<code>harness.Find.key</code>, <code>click</code>, <code>drag</code>) and copy <code>picked</code>&#x27;s logic (<code>Find.pickMenuItem</code>); the library
 doesn&#x27;t.</li>
-<li><strong>API unevenness (binding, DX).</strong> <code>Spinner</code> has <code>step_=</code> but other valuators only <code>setStep(a, b)</code>;
-a menu button&#x27;s popup type is <code>typeCode = MenuButtonType.Popup3.code</code>; <code>Tile.sizeRangeByChild</code>
-requires a maximum size that FLTK ignores. Candidates for small typed additions.</li>
+<li><strong>API unevenness (binding, DX). Fixed.</strong> Valuators have <code>step = s</code> now, which stores the step as
+FLTK&#x27;s <code>step(double)</code> does (a fraction A / 10^n: a step of 0.1 rounds to exact tenths, which
+<code>setStep(0.1)</code> doesn&#x27;t); menu buttons have <code>popupType</code>; <code>Tile.sizeRangeByIndex/ByChild</code> default the
+maximum FLTK ignores (<code>regress/api_additions</code>, which fails with the plain <code>setStep</code>).</li>
 </ul>
 
 <nav class="pager"><a class="prev" href="fp-vs-core.html" title="fp and core side by side">&larr; fp and core side by side</a><a class="next" href="pending-examples.html" title="Examples not ported yet">Examples not ported yet &rarr;</a></nav>

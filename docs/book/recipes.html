@@ -540,7 +540,7 @@ redraw the editor, so <code>resizeText</code> calls <code>redraw()</code> itself
 
     <span class="c">// Minimum sizes, so a pane can&#x27;t be dragged away to nothing</span>
     <span class="c">// (maximum width and height: no limit)</span>
-    <span class="k">for</span> pane &lt;- List(left, right) <span class="k">do</span> tile.sizeRangeByChild(pane, 120, 50, Int.MaxValue, Int.MaxValue)
+    <span class="k">for</span> pane &lt;- List(left, right) <span class="k">do</span> tile.sizeRangeByChild(pane, 120, 50)
     tile.resizable(right)   <span class="c">// takes the change when the window is resized</span>
     window.resizable(tile)
     window.sizeRange(300, 150)
@@ -871,7 +871,7 @@ get it while that field has the focus. Setting <code>value</code> from code neve
     margin.value = <span class="s">&quot;2.5&quot;</span>
     scale.align = Align.Left <span class="c">// sliders put their label below by default</span>
     scale.setRange(25, 200)
-    scale.setStep(5)          <span class="c">// values are multiples of 5</span>
+    scale.step = 5            <span class="c">// values are multiples of 5</span>
     scale.value = 100
 
     <span class="k">def</span> update(): Unit =
@@ -892,7 +892,7 @@ get it while that field has the focus. Setting <code>value</code> from code neve
 <code>String</code>, and it can be half typed (&quot;-&quot;, &quot;1e&quot;). Parse it with <code>toIntOption</code> or <code>toDoubleOption</code> and
 decide what to show when that fails.</p>
 <p>A <code>Spinner</code> adds up and down arrows to a number field; set its range and <code>step</code>. A <code>HorValueSlider</code>
-shows its value next to the knob; <code>setStep(5)</code> makes it move in steps of 5. Sliders put their label
+shows its value next to the knob; <code>step = 5</code> makes it move in steps of 5. Sliders put their label
 below by default, hence <code>align = Align.Left</code>. Spinners and sliders hold a <code>Double</code>: use <code>.toInt</code> for
 whole numbers.</p>
 <h3 id="a-unit-converter-feet-to-metres"><a class="anchor" href="#a-unit-converter-feet-to-metres">A unit converter (feet to metres)</a></h3>
@@ -1247,7 +1247,7 @@ See <a href="tutorial-menus.html">Menus</a>.</p>
 
     <span class="c">// Created after the card, so it is on top and sees the clicks first.</span>
     <span class="k">val</span> menu = MenuButton(30, 30, 300, 180)
-    menu.typeCode = MenuButtonType.Popup3.code <span class="c">// opens on the right button only, draws nothing</span>
+    menu.popupType = MenuButtonType.Popup3 <span class="c">// opens on the right button only, draws nothing</span>
     window.end()
 
     <span class="k">def</span> paint(color: Color, name: String): Unit =

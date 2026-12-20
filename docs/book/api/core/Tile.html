@@ -94,13 +94,17 @@
 <li><a href="../sys/group.html#Fl_Tile_move_intersection"><code>Fl_Tile_move_intersection</code></a> → C++ <code>Fl_Tile::move_intersection</code> — cfltk: <code>self-&gt;move_intersection(oldx, oldy, newx, newy)</code></li>
 </ul>
 <h3 id="sizeRangeByIndex"><a class="anchor" href="#sizeRangeByIndex"><code>sizeRangeByIndex</code></a></h3>
-<pre><code class="language-scala"><span class="k">def</span> sizeRangeByIndex(index: Int, minW: Int, minH: Int, maxW: Int, maxH: Int): Unit</code></pre>
+<pre><code class="language-scala"><span class="k">def</span> sizeRangeByIndex(index: Int, minW: Int, minH: Int, maxW: Int = Int.MaxValue, maxH: Int = Int.MaxValue): Unit</code></pre>
+<p>The smallest (and largest) size of child <code>index</code> when borders are
+dragged. FLTK 1.4 ignores the maximum (FL/Fl_Tile.H); the defaults are
+FLTK&#x27;s.</p>
 <p><em>From <code>TileMethods</code>.</em></p>
 <ul>
 <li><a href="../sys/group.html#Fl_Tile_size_range_by_index"><code>Fl_Tile_size_range_by_index</code></a> → C++ <code>Fl_Tile::size_range</code> — cfltk: <code>self-&gt;size_range(index, minw, minh, maxw, maxh)</code></li>
 </ul>
 <h3 id="sizeRangeByChild"><a class="anchor" href="#sizeRangeByChild"><code>sizeRangeByChild</code></a></h3>
-<pre><code class="language-scala"><span class="k">def</span> sizeRangeByChild(w: Widget, minW: Int, minH: Int, maxW: Int, maxH: Int): Unit</code></pre>
+<pre><code class="language-scala"><span class="k">def</span> sizeRangeByChild(w: Widget, minW: Int, minH: Int, maxW: Int = Int.MaxValue, maxH: Int = Int.MaxValue): Unit</code></pre>
+<p>As <a href="Tile.html#sizeRangeByIndex"><code>sizeRangeByIndex</code></a>, for child <code>w</code>.</p>
 <p><em>From <code>TileMethods</code>.</em></p>
 <ul>
 <li><a href="../sys/group.html#Fl_Tile_size_range_by_child"><code>Fl_Tile_size_range_by_child</code></a> → C++ <code>Fl_Tile::size_range</code> — cfltk: <code>self-&gt;size_range(w, minw, minh, maxw, maxh)</code></li>

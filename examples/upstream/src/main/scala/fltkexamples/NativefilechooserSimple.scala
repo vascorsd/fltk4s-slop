@@ -61,7 +61,7 @@ object NativefilechooserSimple extends harness.Example:
     gWin.tooltip = "Use right-click for popup menu.."
     // Setup right-click menu for window..
     gMenu = MenuButton(0, 20, 640, 480, "Popup Menu")
-    gMenu.typeCode = MenuButtonType.Popup3.code
+    gMenu.popupType = MenuButtonType.Popup3
     gMenu.add("Open File Chooser..")(_ => menuCb("open"))
     gMenu.add("Quit")(_ => menuCb("quit"))
     gWin.end()
@@ -70,7 +70,7 @@ object NativefilechooserSimple extends harness.Example:
 
   override def selfTest(): Unit =
     assert(gWin.tooltip == "Use right-click for popup menu..")
-    assert(gMenu.typeCode == MenuButtonType.Popup3.code, s"menu type ${gMenu.typeCode}")
+    assert(gMenu.popupType == MenuButtonType.Popup3, s"menu type ${gMenu.popupType}")
     assert(gMenu.text(0).contains("Open File Chooser..") && gMenu.text(1).contains("Quit"), s"items ${gMenu.items.map(_.label)}")
     // the chooser's setup (showing it would open the native dialog)
     assert(gChooser == null, "chooser created before first use")

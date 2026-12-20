@@ -23,7 +23,7 @@ object SplitPanes:
 
     // Minimum sizes, so a pane can't be dragged away to nothing
     // (maximum width and height: no limit)
-    for pane <- List(left, right) do tile.sizeRangeByChild(pane, 120, 50, Int.MaxValue, Int.MaxValue)
+    for pane <- List(left, right) do tile.sizeRangeByChild(pane, 120, 50)
     tile.resizable(right)   // takes the change when the window is resized
     window.resizable(tile)
     window.sizeRange(300, 150)

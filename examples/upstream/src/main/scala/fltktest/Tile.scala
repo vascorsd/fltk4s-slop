@@ -58,7 +58,7 @@ object Tile extends harness.Example:
     box3b = pane(150, 150 + 70, 150, 80, "3b", 13)
 
     tile.end()
-    for i <- 0 until tile.childCount do tile.sizeRangeByIndex(i, 30, 30, Int.MaxValue, Int.MaxValue)
+    for i <- 0 until tile.childCount do tile.sizeRangeByIndex(i, 30, 30)
     window.end()
 
     w1.show()

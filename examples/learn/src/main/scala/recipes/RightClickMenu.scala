@@ -16,7 +16,7 @@ object RightClickMenu:
 
     // Created after the card, so it is on top and sees the clicks first.
     val menu = MenuButton(30, 30, 300, 180)
-    menu.typeCode = MenuButtonType.Popup3.code // opens on the right button only, draws nothing
+    menu.popupType = MenuButtonType.Popup3 // opens on the right button only, draws nothing
     window.end()
 
     def paint(color: Color, name: String): Unit =

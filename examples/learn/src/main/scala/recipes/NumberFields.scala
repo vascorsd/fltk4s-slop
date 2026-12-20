@@ -27,7 +27,7 @@ object NumberFields:
     margin.value = "2.5"
     scale.align = Align.Left // sliders put their label below by default
     scale.setRange(25, 200)
-    scale.setStep(5)          // values are multiples of 5
+    scale.step = 5            // values are multiples of 5
     scale.value = 100
 
     def update(): Unit =

@@ -39,7 +39,7 @@ object NumberFields extends harness.Example:
 
     copies.value = 3; copies.doCallback()
     assert(summary.label == "12 sheets at 100%, with 1.5 cm margins", summary.label)
-    // setStep(5): the slider rounds to multiples of 5 (Fl_Valuator::round).
+    // step = 5: the slider rounds to multiples of 5 (Fl_Valuator::round).
     assert(scale.round(88) == 90, s"round(88) = ${scale.round(88)}")
     scale.value = scale.round(88); scale.doCallback()
     assert(summary.label == "12 sheets at 90%, with 1.5 cm margins", summary.label)

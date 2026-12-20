@@ -96,6 +96,15 @@ trait ValuatorExt extends Widget:
   final def step: Double = valuatorOps.step(p)
   /** Values are rounded to multiples of `a / b`. */
   final def setStep(a: Double, b: Int = 1): Unit = valuatorOps.set_step(p, a, b)
+  /** Values are rounded to multiples of `s`. Like FLTK's `step(double)`
+    * (src/Fl_Valuator.cxx), `s` is stored as a fraction A / 10^n, so a step
+    * of 0.1 rounds exactly. cfltk binds only `step(a, b)`.
+    */
+  final def step_=(s: Double): Unit =
+    val v = math.abs(s)
+    var a = math.rint(v); var b = 1
+    while math.abs(v - a / b) > 4.66e-10 && b <= Int.MaxValue / 10 do { b *= 10; a = math.rint(v * b) }
+    setStep(a, b)
   /** Rounds to 10^-digits. */
   final def setPrecision(digits: Int): Unit = valuatorOps.set_precision(p, digits) // FLTK has no getter
   /** The value as text, as the widget would show it. */

@@ -210,9 +210,14 @@ trait TileMethods:
   /** Drags the border crossing at (oldX, oldY) to (newX, newY), as the user would. */
   def moveIntersection(oldX: Int, oldY: Int, newX: Int, newY: Int): Unit =
     G.Fl_Tile_move_intersection(tp, oldX, oldY, newX, newY)
-  def sizeRangeByIndex(index: Int, minW: Int, minH: Int, maxW: Int, maxH: Int): Unit =
+  /** The smallest (and largest) size of child `index` when borders are
+    * dragged. FLTK 1.4 ignores the maximum (FL/Fl_Tile.H); the defaults are
+    * FLTK's.
+    */
+  def sizeRangeByIndex(index: Int, minW: Int, minH: Int, maxW: Int = Int.MaxValue, maxH: Int = Int.MaxValue): Unit =
     G.Fl_Tile_size_range_by_index(tp, index, minW, minH, maxW, maxH)
-  def sizeRangeByChild(w: Widget, minW: Int, minH: Int, maxW: Int, maxH: Int): Unit =
+  /** As [[sizeRangeByIndex]], for child `w`. */
+  def sizeRangeByChild(w: Widget, minW: Int, minH: Int, maxW: Int = Int.MaxValue, maxH: Int = Int.MaxValue): Unit =
     G.Fl_Tile_size_range_by_child(tp, w.widgetPtr, minW, minH, maxW, maxH)
 
 // --------------------------------------------------------------- Wizard ----

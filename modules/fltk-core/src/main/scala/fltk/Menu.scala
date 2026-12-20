@@ -252,6 +252,13 @@ trait MenuExt extends Widget:
 /** Mixed into the generated `MenuButton`. */
 trait MenuButtonMethods:
   self: MenuButton =>
+  /** 0 for a normal button that opens its menu when clicked. A popup type
+    * (`MenuButtonType.Popup3`: right click) makes the button invisible: it
+    * only opens its menu for those mouse buttons over its area
+    * (`Fl_Menu_Button::handle`).
+    */
+  def popupType: MenuButtonType = MenuButtonType(typeCode)
+  def popupType_=(t: MenuButtonType): Unit = typeCode = t.code
   /** Pops the menu up at the mouse, as if clicked, and waits for a pick (a
     * nested event loop). Runs the picked item's callback. Returns the item,
     * None if dismissed. An empty menu returns None at once (FLTK would crash).

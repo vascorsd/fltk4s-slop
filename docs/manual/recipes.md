@@ -536,7 +536,7 @@ object SplitPanes:
 
     // Minimum sizes, so a pane can't be dragged away to nothing
     // (maximum width and height: no limit)
-    for pane <- List(left, right) do tile.sizeRangeByChild(pane, 120, 50, Int.MaxValue, Int.MaxValue)
+    for pane <- List(left, right) do tile.sizeRangeByChild(pane, 120, 50)
     tile.resizable(right)   // takes the change when the window is resized
     window.resizable(tile)
     window.sizeRange(300, 150)
@@ -923,7 +923,7 @@ object NumberFields:
     margin.value = "2.5"
     scale.align = Align.Left // sliders put their label below by default
     scale.setRange(25, 200)
-    scale.setStep(5)          // values are multiples of 5
+    scale.step = 5            // values are multiples of 5
     scale.value = 100
 
     def update(): Unit =
@@ -948,7 +948,7 @@ object NumberFields:
 decide what to show when that fails.
 
 A `Spinner` adds up and down arrows to a number field; set its range and `step`. A `HorValueSlider`
-shows its value next to the knob; `setStep(5)` makes it move in steps of 5. Sliders put their label
+shows its value next to the knob; `step = 5` makes it move in steps of 5. Sliders put their label
 below by default, hence `align = Align.Left`. Spinners and sliders hold a `Double`: use `.toInt` for
 whole numbers.
 
@@ -1381,7 +1381,7 @@ object RightClickMenu:
 
     // Created after the card, so it is on top and sees the clicks first.
     val menu = MenuButton(30, 30, 300, 180)
-    menu.typeCode = MenuButtonType.Popup3.code // opens on the right button only, draws nothing
+    menu.popupType = MenuButtonType.Popup3 // opens on the right button only, draws nothing
     window.end()
 
     def paint(color: Color, name: String): Unit =

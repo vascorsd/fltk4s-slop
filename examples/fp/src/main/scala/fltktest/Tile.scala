@@ -68,7 +68,7 @@ object Tile extends harness.FpExample:
                  val box3b = pane(150, 150 + 70, 150, 80, "3b", 13)
 
                  tile.end()
-                 for i <- 0 until tile.childCount do tile.sizeRangeByIndex(i, 30, 30, Int.MaxValue, Int.MaxValue)
+                 for i <- 0 until tile.childCount do tile.sizeRangeByIndex(i, 30, 30)
                  window.end()
                  (window, Parts(tile, box0, w1, box2a, box2b, box3a, box3b))
                }

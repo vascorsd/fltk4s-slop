@@ -71,7 +71,7 @@ object NativefilechooserSimple extends harness.FpExample:
       // Setup right-click menu for window..
       menu    <- win.child {
                    val m = fltk.MenuButton(0, 20, 640, 480, "Popup Menu")
-                   m.typeCode = MenuButtonType.Popup3.code
+                   m.popupType = MenuButtonType.Popup3
                    m.add("Open File Chooser..")(_ => picks.emit(Msg.Open))
                    m.add("Quit")(_ => picks.emit(Msg.Quit))
                    m
@@ -92,7 +92,7 @@ object NativefilechooserSimple extends harness.FpExample:
       _ <- gui.exec {
              val m = menu.core
              assert(win.core.tooltip == "Use right-click for popup menu..")
-             assert(m.typeCode == MenuButtonType.Popup3.code, s"menu type ${m.typeCode}")
+             assert(m.popupType == MenuButtonType.Popup3, s"menu type ${m.popupType}")
              assert(m.text(0).contains("Open File Chooser..") && m.text(1).contains("Quit"), s"items ${m.items.map(_.label)}")
            }
       // the chooser's setup (showing it would open the native dialog)

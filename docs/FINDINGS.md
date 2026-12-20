@@ -836,7 +836,7 @@ Each is shown by the recipe check named, in `examples/upstream/src/main/scala/le
   data. The recipe checks reach the event data through FLTK's C++ symbol names in the test harness
   (`harness.Find.key`, `click`, `drag`) and copy `picked`'s logic (`Find.pickMenuItem`); the library
   doesn't.
-- **API unevenness (binding, DX).** `Spinner` has `step_=` but other valuators only `setStep(a, b)`;
-  a menu button's popup type is `typeCode = MenuButtonType.Popup3.code`; `Tile.sizeRangeByChild`
-  requires a maximum size that FLTK ignores. Candidates for small typed additions.
-
+- **API unevenness (binding, DX). Fixed.** Valuators have `step = s` now, which stores the step as
+  FLTK's `step(double)` does (a fraction A / 10^n: a step of 0.1 rounds to exact tenths, which
+  `setStep(0.1)` doesn't); menu buttons have `popupType`; `Tile.sizeRangeByIndex/ByChild` default the
+  maximum FLTK ignores (`regress/api_additions`, which fails with the plain `setStep`).

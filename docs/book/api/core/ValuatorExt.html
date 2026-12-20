@@ -135,6 +135,14 @@ scrollbars, value inputs/outputs, adjusters.</p>
 <ul>
 <li><a href="../sys/families.html#VALUATOR_DEFINE.set_step"><code>Fl_*_set_step</code></a> (one per valuator type, e.g. <code>Fl_Slider_set_step</code>) → C++ <code>T::step</code> — cfltk: <code>self-&gt;step(a, b)</code></li>
 </ul>
+<h3 id="step_-eq"><a class="anchor" href="#step_-eq"><code>step_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> step_=(s: Double): Unit</code></pre>
+<p>Values are rounded to multiples of <code>s</code>. Like FLTK&#x27;s <code>step(double)</code>
+(src/Fl_Valuator.cxx), <code>s</code> is stored as a fraction A / 10^n, so a step
+of 0.1 rounds exactly. cfltk binds only <code>step(a, b)</code>.</p>
+<ul>
+<li><a href="../sys/families.html#VALUATOR_DEFINE.set_step"><code>Fl_*_set_step</code></a> (one per valuator type, e.g. <code>Fl_Slider_set_step</code>) → C++ <code>T::step</code> — cfltk: <code>self-&gt;step(a, b)</code> <em>(via <code>setStep</code>)</em></li>
+</ul>
 <h3 id="setPrecision"><a class="anchor" href="#setPrecision"><code>setPrecision</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> setPrecision(digits: Int): Unit</code></pre>
 <p>Rounds to 10^-digits.</p>
