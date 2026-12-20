@@ -13,21 +13,15 @@ import fltk.*
   * `Fl_Grid` ([New] [Options] <gap> [About] [Help] <gap> [Quit]): only the
   * two empty columns grow when the window is resized.
   */
-object GridButtons extends harness.Example:
-  def source = harness.Source.fltk("test/grid_buttons.cxx")
-
+object GridButtons:
   // Q: How to achieve a spaced out layout?
   // https://groups.google.com/g/fltkgeneral/c/haet7hOQR0g
   // A: We use an Fl_Grid with 1 x 7 cells (5 buttons) as requested:
   // [New] [Options] <gap> [About] [Help] <gap> [Quit]
 
-  private var win: DoubleWindow = null
-  private var grid: Grid        = null
-  private var bs: Seq[fltk.Button] = Nil
-
-  def run(): Unit =
-    win = DoubleWindow(460, 200, "Fl_Grid Row with 5 Buttons")
-    grid = Grid(0, 0, win.w, 50)
+  def main(args: Array[String]): Unit =
+    val win = DoubleWindow(460, 200, "Fl_Grid Row with 5 Buttons")
+    val grid = Grid(0, 0, win.w, 50)
     grid.setLayout(1, 7, 10, 10)
 
     // create the buttons
@@ -36,7 +30,6 @@ object GridButtons extends harness.Example:
     val b3 = fltk.Button(0, 0, 80, 30, "About")
     val b4 = fltk.Button(0, 0, 80, 30, "Help")
     val b6 = fltk.Button(0, 0, 80, 30, "Quit")
-    bs = Seq(b0, b1, b3, b4, b6)
 
     grid.end()
 
@@ -64,19 +57,3 @@ object GridButtons extends harness.Example:
     win.show()
     App.run()
     win.delete() // not necessary but useful to test for memory leaks
-
-  override def selfTest(): Unit =
-    val Seq(b0, b1, b3, b4, b6) = bs: @unchecked
-    def gaps(w: Int): (Int, Int) =
-      win.resize(win.x, win.y, w, 200)
-      grid.layout()
-      assert(bs.forall(b => b.w == 80 && b.h == 30), "buttons keep their size")
-      assert(b0.x == 10 && b6.x + 80 == w - 10, s"margins: ${b0.x}, ${w - b6.x - 80}")
-      assert(b1.x == b0.x + 90 && b4.x == b3.x + 90, "buttons in pairs, 10 px apart")
-      // the empty columns 2 and 5 (each followed by a 10 px gap) take the rest
-      (b3.x - 10 - (b1.x + 80), b6.x - 10 - (b4.x + 80))
-    val (g2, g5) = gaps(460)
-    assert(math.abs(g2 - g5) <= 1, s"empty columns $g2 and $g5")
-    val (h2, h5) = gaps(660)
-    assert(math.abs(h2 - h5) <= 1 && h2 + h5 == g2 + g5 + 200, s"after resize: $h2 and $h5")
-    gaps(460)

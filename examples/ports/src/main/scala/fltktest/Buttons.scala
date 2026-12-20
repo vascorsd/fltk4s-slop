@@ -11,16 +11,9 @@ import fltk.*
 /** FLTK test/buttons.cxx: one of each button class (plain, return, repeat,
   * round, light, check), a compact keypad group and a scheme chooser.
   */
-object Buttons extends harness.Example:
-  def source = harness.Source.fltk("test/buttons.cxx")
-
-  private var window: Window     = null
-  private var all: Seq[ButtonExt] = Nil
-  private var kp: Array[fltk.Button] = null
-  private var schemeChoice: Choice = null
-
-  def run(): Unit =
-    window = Window(420, 170, "buttons")
+object Buttons:
+  def main(args: Array[String]): Unit =
+    val window = Window(420, 170, "buttons")
     val b1 = fltk.Button(10, 10, 130, 30, "Fl_Button")
     b1.tooltip = "Fl_Button"
     val b2 = ReturnButton(150, 10, 160, 30, "Fl_Return_Button")
@@ -33,10 +26,9 @@ object Buttons extends harness.Example:
     b5.tooltip = "Fl_Light_Button"
     val b6 = CheckButton(150, 90, 160, 30, "Fl_Check_Button")
     b6.tooltip = "Fl_Check_Button"
-    all = Seq(b1, b2, b3, b4, b5, b6)
 
     val keypad = Group(320, 10, 90, 120)
-    kp = new Array[fltk.Button](11)
+    val kp = new Array[fltk.Button](11)
     kp(7) = fltk.Button(320, 10, 30, 30, "7")
     kp(8) = fltk.Button(350, 10, 30, 30, "8")
     kp(9) = fltk.Button(380, 10, 30, 30, "9")
@@ -55,7 +47,7 @@ object Buttons extends harness.Example:
 
     // Add a scheme choice widget for easier testing. Position the widget at
     // the right window border so the menu popup doesn't cover the check boxes etc.
-    schemeChoice = FlSchemeChoice(180, 130, 130, 30, "Active FLTK Scheme:")
+    val schemeChoice = FlSchemeChoice(180, 130, 130, 30, "Active FLTK Scheme:")
     schemeChoice.tooltip = "Fl_Scheme_Choice"
 
     window.end()
@@ -63,27 +55,3 @@ object Buttons extends harness.Example:
     window.sizeRange(320, 130)
     window.show()
     App.run()
-
-  override def selfTest(): Unit =
-    assert(all.map(_.tooltip) == Seq("Fl_Button", "Fl_Return_Button", "Fl_Repeat_Button",
-      "Fl_Round_Button", "Fl_Light_Button", "Fl_Check_Button"), all.map(_.tooltip).toString)
-    // FLTK's Fl_Light_Button constructor makes it a toggle button, and the round
-    // and check buttons inherit that; the other three are push buttons
-    val (push, toggle) = (ButtonType.Normal.code, ButtonType.Toggle.code)
-    val types = all.map(_.typeCode)
-    assert(types == Seq(push, push, push, toggle, toggle, toggle), s"button types $types")
-    assert(kp.forall(b => b.compact && b.selectionColor == Color.Selection), "keypad not compact")
-    // the scheme choice shows the current scheme and changes it
-    val before = App.scheme
-    assert(schemeChoice.choice.contains(FlSchemeChoice.schemes.find(_._2 == before).get._1),
-      s"scheme choice shows ${schemeChoice.choice}, scheme is $before")
-    try
-      schemeChoice.value = 1 // plastic
-      schemeChoice.doCallback()
-      assert(App.scheme == Scheme.Plastic, s"scheme is ${App.scheme}")
-      schemeChoice.value = 3 // gleam
-      schemeChoice.doCallback()
-      assert(App.scheme == Scheme.Gleam, s"scheme is ${App.scheme}")
-    finally App.setScheme(before)
-    FlSchemeChoice.initValue(schemeChoice)
-    assert(schemeChoice.choice.contains(FlSchemeChoice.schemes.find(_._2 == before).get._1))

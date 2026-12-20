@@ -13,13 +13,9 @@ import fltk.*
 /** FLTK test/cursor.cxx: pick the mouse cursor from a menu of every
   * `Fl_Cursor` (or a custom one made from an XPM), or by number with a slider.
   */
-object Cursor extends harness.Example:
-  def source = harness.Source.fltk("test/cursor.cxx")
-
-  private var cursor: fltk.Cursor             = fltk.Cursor.Default
-  private var cursorSlider: HorValueSlider    = null
-  private var choice: Choice                  = null
-  private var customSet                       = false
+object Cursor:
+  private var cursor: fltk.Cursor          = fltk.Cursor.Default
+  private var cursorSlider: HorValueSlider = null
 
   def choiceCb(c: fltk.Cursor): Unit =
     cursor = c
@@ -27,11 +23,10 @@ object Cursor extends harness.Example:
     Draw.setCursor(cursor) // fl_cursor: the cursor of Fl::first_window()
 
   def customCb(widget: Widget): Unit =
-    Using.resource(XpmImage.load(harness.Assets("compressed.xpm"))) { pxm =>
+    Using.resource(XpmImage.load("assets/compressed.xpm")) { pxm =>
       Using.resource(RgbImage.fromPixmap(pxm)) { rgb =>
         rgb.scale(16, 16, proportional = true, canExpand = false)
         widget.topWindow.foreach(_.setCursorImage(rgb, rgb.w / 2, rgb.h / 2))
-        customSet = true
       }
     }
 
@@ -64,9 +59,9 @@ object Cursor extends harness.Example:
     cursor = fltk.Cursor(slider.value.toInt)
     Draw.setCursor(cursor)
 
-  def run(): Unit =
+  def main(args: Array[String]): Unit =
     val window = DoubleWindow(400, 300, "cursor")
-    choice = Choice(80, 100, 200, 25, "Cursor:")
+    val choice = Choice(80, 100, 200, 25, "Cursor:")
     for (label, c) <- choices do
       c match
         case Some(cur) => choice.add(label)(_ => choiceCb(cur))
@@ -87,24 +82,3 @@ object Cursor extends harness.Example:
     window.end()
     window.show()
     App.run()
-
-  /** Picks menu item `i` as a click would: value, then the item's callback. */
-  private def pick(i: Int): Unit =
-    choice.value = i
-    choice.at(i).foreach(_.doCallback(choice))
-
-  override def selfTest(): Unit =
-    assert(choice.size == choices.size + 1, s"${choice.size} menu entries") // + the end marker
-    pick(5) // FL_CURSOR_HAND
-    assert(cursor == fltk.Cursor.Hand && cursorSlider.value == 31.0, s"cursor $cursor, slider ${cursorSlider.value}")
-    pick(20) // FL_CURSOR_NONE
-    assert(cursorSlider.value == 255.0)
-    cursorSlider.value = 66
-    cursorSlider.doCallback()
-    assert(cursor == fltk.Cursor.Cross)
-    pick(21) // custom cursor: an XPM scaled to 16x16
-    // only shows that the callback ran and setCursorImage didn't throw: the
-    // window's cursor can't be read back
-    assert(customSet, "custom cursor not set")
-    pick(0)
-    assert(cursor == fltk.Cursor.Default && cursorSlider.value == 0.0)

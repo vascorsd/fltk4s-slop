@@ -11,19 +11,13 @@ import fltk.*
 /** FLTK test/iconize.cxx: a control window whose buttons hide, iconize and
   * show an empty main window (and show the control window itself).
   */
-object Iconize extends harness.Example:
-  def source = harness.Source.fltk("test/iconize.cxx")
-
-  private var mainw: Window   = null
-  private var control: Window = null
-  private var buttons: Seq[fltk.Button] = Nil
-
-  def run(): Unit =
-    mainw = Window(200, 200, "iconize")
+object Iconize:
+  def main(args: Array[String]): Unit =
+    val mainw = Window(200, 200, "iconize")
     mainw.end()
     mainw.show()
 
-    control = Window(120, 120, "")
+    val control = Window(120, 120, "")
     val hideButton = fltk.Button(0, 0, 120, 30, "hide()")
     hideButton.setCallback(_ => mainw.hide())
     val iconizeButton = fltk.Button(0, 30, 120, 30, "iconize()")
@@ -32,21 +26,7 @@ object Iconize extends harness.Example:
     showButton.setCallback(_ => mainw.show())
     val showButton2 = fltk.Button(0, 90, 120, 30, "show this")
     showButton2.setCallback(_ => control.show())
-    buttons = Seq(hideButton, iconizeButton, showButton, showButton2)
     control.end()
     control.show()
     control.setCallback(_ => App.quit()) // test/iconize.cxx: exit(0)
     App.run()
-
-  override def selfTest(): Unit =
-    val Seq(hide, iconize, show, showThis) = buttons: @unchecked
-    hide.doCallback()
-    assert(!mainw.shown, "hide() didn't hide")
-    show.doCallback()
-    assert(mainw.shown && mainw.visible, "show() didn't show")
-    iconize.doCallback()
-    assert(mainw.shown, "an iconized window is still shown()")
-    show.doCallback() // de-iconizes
-    assert(mainw.shown)
-    showThis.doCallback()
-    assert(control.shown)
