@@ -35,8 +35,12 @@ object TableSpreadsheetCheck extends harness.Example:
       assert(shown.forall(drawn.contains) && !gone.exists(drawn.contains),
         s"totals: ${shown.filterNot(drawn.contains).mkString(",")} not drawn, ${gone.filter(drawn.contains).mkString(",")} still drawn")
 
-    assert(table.rows == 11 && table.cols == 11 && table.colWidth(10) == 70 && table.rowHeight(10) == 25)
-    assert(input.parent.exists(_.raw == table.raw) && !input.visible && input.maximumSize == 5)
+    assert(table.rows == 11 && table.cols == 11 && table.colWidth(10) == 70 && table.rowHeight(10) == 25,
+      s"table ${table.rows}x${table.cols}, last column ${table.colWidth(10)} wide, last row ${table.rowHeight(10)} high")
+    // Fl_Table keeps its children in an internal Fl_Scroll (Fl_Table::add, FL/Fl_Table.H)
+    assert(input.parent.exists(p => p.raw == table.raw || p.parent.exists(_.raw == table.raw)) &&
+      !input.visible && input.maximumSize == 5,
+      s"input: parent ${input.parent}, visible ${input.visible}, maximum size ${input.maximumSize}")
     // initial values c + r*10: row 2's total, column D's and all
     totals(Seq("23", "245", "480", "4950"), Nil)
 

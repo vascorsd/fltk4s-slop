@@ -17,6 +17,9 @@ import harness.Find
 object TableWithRightClickMenuCheck extends harness.Example:
   def source = harness.Source.fltk("examples/table-with-right-click-menu.cxx")
   def run(): Unit = _root_.fltkexamples.TableWithRightClickMenu.main(Array.empty)
+  // Four menus, each open 0.2 s in its own loop: the deadline (and its
+  // screenshot) must not come while one is still open.
+  override def minSmokeSeconds = 3.0
 
   /** The lines `f` prints to the console. */
   private def printed(f: => Unit): Vector[String] =
@@ -47,7 +50,11 @@ object TableWithRightClickMenuCheck extends harness.Example:
             val texts = Find.drawnTexts(menu)
             shown = Some(texts)
             val keys = try inMenu(texts) catch case NonFatal(e) => { problem = Some(e); Seq(Key.Escape) }
-            keys.foreach(k => Find.key(k, to = main))
+            keys.foreach(k => Find.key(k, to = menu))
+            // The menu's loop looks at its state only when `Fl::wait` returns,
+            // and on macOS a timer doesn't end that wait: without this the menu
+            // stays open until the next real event (FINDINGS §11, nested loops).
+            App.awake()
           case other => problem = Some(AssertionError(s"${other.size} windows besides the main one"))
       }
       val out = printed(Find.mouse(Event.Push, table, mx, my, button = 3))

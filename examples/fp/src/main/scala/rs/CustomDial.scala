@@ -3,7 +3,7 @@
 //   Copyright (c) 2021 The fltk-rs Authors. MIT: examples/ports/licenses/fltk-rs-MIT.txt
 // Translated to Scala mechanically by AI agents. No copyright is claimed on the translation;
 // the notices above apply. Anything original in it is CC0-1.0 (LICENSE). See NOTICE.md.
-// fp-style (cats-effect + fs2) version of the core-style port examples/upstream/src/main/scala/rs/CustomDial.scala,
+// fp-style (cats-effect + fs2) version of the core-style port examples/ports/src/main/scala/rs/CustomDial.scala,
 // with the same UI, behaviour and self-checks. Compare them in docs/FP-VS-CORE.md.
 
 package rs
@@ -21,7 +21,7 @@ import harness.Check
   */
 object CustomDial extends harness.FpExample:
   def name    = "rs/custom_dial"
-  def mirrors = Some("examples/upstream/src/main/scala/rs/CustomDial.scala")
+  def mirrors = Some("examples/ports/src/main/scala/rs/CustomDial.scala")
 
   /** The core widget (Rust's `MyDial`, `widget_extends!`). GUI thread only. */
   final class MyDial(x: Int, y: Int, w: Int, h: Int, label: String):
@@ -97,4 +97,7 @@ object CustomDial extends harness.FpExample:
       // redrawn with value 70: the arc covers the top
       after <- topOfDial(gui, win)
       _ <- Check(after.forall(_.forall(_ == 0xb0bf1a)), s"value 70: ${after.map(_.distinct.map(_.toHexString))}")
+      // back to 10, as the core check leaves it (it can't reach the program's
+      // dial), so that both screenshots show the same thing
+      _ <- dial.setValue(10)
     yield ()
