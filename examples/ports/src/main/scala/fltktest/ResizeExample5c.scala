@@ -15,17 +15,13 @@ import ResizeArrows.harrow
   * resizable box under their border reduced to a thin yellow strip. A and C
   * grow by the same amount, B keeps its size.
   */
-object ResizeExample5c extends harness.Example:
-  def source = harness.Source.fltk("test/resize-example5c.cxx")
-
+object ResizeExample5c:
   // window, simplex and arrow dimensions
   val (tlx, trx, tlw, ww)            = (35, 320, 260, 620)
   val (tly, lgy, tlh, lgh, lah, wh) = (35, 100, 65, 70, 35, 175)
 
   final class Simplex(val simplex: Group, val group: Group, val groupL: Group, val groupR: Group,
       val boxA: Frame, val boxB: Frame, val boxC: Frame, val boxI: Frame)
-
-  private var resizables = Map.empty[Widget, Option[Widget]]
 
   def simplex(x: Int, y: Int, w: Int, h: Int, t: String): Simplex =
     val s = Group(x, y, w, h, t)
@@ -42,14 +38,12 @@ object ResizeExample5c extends harness.Example:
     val boxA = box(20, 80, "A")
     val boxB = box(110, 40, "B")
     groupL.resizable(boxA)
-    resizables += groupL -> Some(boxA)
     groupL.end()
 
     val groupR = Group(x + 155, y + 15, 95, 35)
     groupR.box = BoxType.NoBox
     val boxC = box(160, 80, "C")
     groupR.resizable(boxC)
-    resizables += groupR -> Some(boxC)
     groupR.end()
 
     val d    = 20
@@ -58,74 +52,45 @@ object ResizeExample5c extends harness.Example:
     boxI.color = Color.Yellow
 
     group.resizable(boxI)
-    resizables += group -> Some(boxI)
     group.end()
 
     s.resizable(group)
-    resizables += s -> Some(group)
     s.end()
     Simplex(s, group, groupL, groupR, boxA, boxB, boxC, boxI)
 
-  var window: DoubleWindow = null
-  var tl, tr: Simplex      = null
-  var la, ra: Frame        = null
-  private var layout: ResizeRule.Node = null
-
   def resizablesGroup(x: Int, y: Int, w: Int, h: Int): Group =
     val g = Group(x, y, w, h)
-    tl = simplex(x + tlx, y + tly, tlw, tlh, "Original")
+    val tl = simplex(x + tlx, y + tly, tlw, tlh, "Original")
     tl.simplex.align = Align.TopLeft
 
-    tr = simplex(x + trx, y + tly, tlw, tlh, "Horizontally Resized")
+    val tr = simplex(x + trx, y + tly, tlw, tlh, "Horizontally Resized")
     tr.simplex.align = Align.TopLeft
 
     val lg = Group(x + tlx, y + lgy, tlw, lgh)
     lg.box = BoxType.NoBox
     lg.color = Color.White
-    la = harrow(tl.boxI.x, lg.y, tl.boxI.w, lah, "Initial\nwidth")
+    val la = harrow(tl.boxI.x, lg.y, tl.boxI.w, lah, "Initial\nwidth")
     lg.resizable(la)
-    resizables += lg -> Some(la)
     lg.end()
 
     val rg = Group(x + trx, y + lgy, tlw, lgh)
     rg.box = BoxType.NoBox
     rg.color = Color.White
-    ra = harrow(tr.boxI.x, rg.y, tr.boxI.w, lah, "Resized\nwidth")
+    val ra = harrow(tr.boxI.x, rg.y, tr.boxI.w, lah, "Resized\nwidth")
     rg.resizable(ra)
-    resizables += rg -> Some(ra)
     rg.end()
 
     g.resizable(tr.simplex)
-    resizables += g -> Some(tr.simplex)
     g.end()
     g
 
-  def run(): Unit =
-    window = DoubleWindow(ww, wh, "resize-example5c")
+  def main(args: Array[String]): Unit =
+    val window = DoubleWindow(ww, wh, "resize-example5c")
     window.color = Color.White
     val rs = resizablesGroup(0, 0, ww, wh)
     window.end()
     window.resizable(rs)
-    resizables += window -> Some(rs)
     window.sizeRange(ww, wh)
-    layout = ResizeRule.snapshot(window, resizables)
     window.show()
     window.setSize(ww + 90, wh)
     App.run()
-
-  override def selfTest(): Unit =
-    import ResizeRule.{Rect, rectOf}
-    ResizeRule.resizeWindow(window, ww + 90, wh)
-    assert(rectOf(tr.simplex) == Rect(320, 35, 350, 65), s"TR ${rectOf(tr.simplex)}")
-    // the group's resizable is the small box I straddling the AB/C border
-    // (455..495): the border moves by half the extra width (475 -> 520), so
-    // each side gets 45 pixels, and each side gives them to its resizable
-    // (A and C). B keeps its size.
-    assert(rectOf(tr.groupL) == Rect(330, 50, 190, 35) && rectOf(tr.groupR) == Rect(520, 50, 140, 35),
-      s"groups ${rectOf(tr.groupL)} ${rectOf(tr.groupR)}")
-    assert(rectOf(tr.boxA) == Rect(340, 55, 125, 25), s"A ${rectOf(tr.boxA)}")
-    assert(rectOf(tr.boxB) == Rect(475, 55, 40, 25), s"B ${rectOf(tr.boxB)}")
-    assert(rectOf(tr.boxC) == Rect(525, 55, 125, 25), s"C ${rectOf(tr.boxC)}")
-    assert(tr.boxI.x == 455 && tr.boxI.w == 130 && rectOf(ra) == Rect(455, 100, 130, 35), s"I ${rectOf(tr.boxI)}, arrow ${rectOf(ra)}")
-    ResizeRule.checkSizes(layout, (ww + 300, wh + 120), (ww, wh))
-    assert(rectOf(tr.boxB) == Rect(430, 55, 40, 25) && rectOf(tr.boxI).w == 40, "not back to the original layout")

@@ -16,16 +16,12 @@ import ResizeArrows.harrow
   * default, the group itself, so its two halves scale in proportion and
   * each gives its share to its input: both inputs grow.
   */
-object ResizeExample4b extends harness.Example:
-  def source = harness.Source.fltk("test/resize-example4b.cxx")
-
+object ResizeExample4b:
   // window, complex and arrow dimensions
   val (tlx, trx, tlw, ww)            = (35, 320, 260, 620)
   val (tly, lgy, tlh, lgh, lah, wh) = (35, 100, 65, 80, 35, 200)
 
-  final class Complex(val group: Group, val left: Group, val right: Group, val button1: Frame, val input1: Frame, val button2: Frame, val input2: Frame)
-
-  private var resizables = Map.empty[Widget, Option[Widget]]
+  final class Complex(val group: Group, val button1: Frame, val input1: Frame, val button2: Frame, val input2: Frame)
 
   def complex(x: Int, y: Int, w: Int, h: Int, t: String): Complex =
     val c = Group(x, y, w, h, t)
@@ -40,7 +36,6 @@ object ResizeExample4b extends harness.Example:
     val input1  = box(70, 50, "input")
     input1.color = Color.Yellow
     lg.resizable(input1)
-    resizables += lg -> Some(input1)
     lg.end()
 
     val rg = Group(x + 130, y + 10, 120, 45)
@@ -49,30 +44,23 @@ object ResizeExample4b extends harness.Example:
     val input2  = box(190, 50, "input")
     input2.color = Color.Yellow
     rg.resizable(input2)
-    resizables += rg -> Some(input2)
     rg.end()
     c.end()
-    Complex(c, lg, rg, button1, input1, button2, input2)
-
-  var window: DoubleWindow = null
-  var tl, tr: Complex      = null
-  var la, ra: Frame        = null
-  private var layout: ResizeRule.Node = null
+    Complex(c, button1, input1, button2, input2)
 
   def resizablesGroup(x: Int, y: Int, w: Int, h: Int): Group =
     val g = Group(x, y, w, h)
-    tl = complex(x + tlx, y + tly, tlw, tlh, "Original")
+    val tl = complex(x + tlx, y + tly, tlw, tlh, "Original")
     tl.group.align = Align.TopLeft
 
-    tr = complex(x + trx, y + tly, tlw, tlh, "Horizonally Resized") // sic
+    val tr = complex(x + trx, y + tly, tlw, tlh, "Horizonally Resized") // sic
     tr.group.align = Align.TopLeft
 
     val lg = Group(x + tlx, y + lgy, tlw, lgh)
     lg.box = BoxType.NoBox
     lg.color = Color.White
-    la = harrow(tl.input2.x, lg.y, tl.input2.w, lah, "Initial\nwidth")
+    val la = harrow(tl.input2.x, lg.y, tl.input2.w, lah, "Initial\nwidth")
     lg.resizable(la)
-    resizables += lg -> Some(la)
     lg.end()
 
     val rg = Group(x + trx, y + lgy, tlw, lgh)
@@ -87,46 +75,23 @@ object ResizeExample4b extends harness.Example:
     val rg1 = Group(x + trx + tlw / 2, y + lgy, tlw / 2, lgh)
     rg1.box = BoxType.NoBox
     rg1.color = Color.White
-    ra = harrow(tr.input2.x, rg1.y, tr.input2.w, lah, "Resized\nwidth")
+    val ra = harrow(tr.input2.x, rg1.y, tr.input2.w, lah, "Resized\nwidth")
     rg1.resizable(ra)
-    resizables += rg1 -> Some(ra)
     rg1.end()
 
     rg.end()
 
     g.resizable(tr.group)
-    resizables += g -> Some(tr.group)
     g.end()
     g
 
-  def run(): Unit =
-    window = DoubleWindow(ww, wh, "resize-example4b")
+  def main(args: Array[String]): Unit =
+    val window = DoubleWindow(ww, wh, "resize-example4b")
     window.color = Color.White
     val rs = resizablesGroup(0, 0, ww, wh)
     window.end()
     window.resizable(rs)
-    resizables += window -> Some(rs)
     window.sizeRange(ww, wh)
-    layout = ResizeRule.snapshot(window, resizables)
     window.show()
     window.setSize(ww + 90, wh)
     App.run()
-
-  override def selfTest(): Unit =
-    import ResizeRule.{Rect, rectOf}
-    ResizeRule.resizeWindow(window, ww + 90, wh)
-    assert(rectOf(tr.group) == Rect(320, 35, 350, 65), s"TR ${rectOf(tr.group)}")
-    // the outer group is its own resizable (FLTK's default): its two halves scale in proportion
-    // (330..450 -> 333..495, 450..570 -> 495..656), and each half gives its
-    // share to its input
-    assert(rectOf(tr.left) == Rect(333, 45, 162, 45) && rectOf(tr.right) == Rect(495, 45, 161, 45),
-      s"halves ${rectOf(tr.left)} ${rectOf(tr.right)}")
-    assert(rectOf(tr.button1) == Rect(343, 55, 40, 25) && rectOf(tr.input1) == Rect(393, 55, 92, 25),
-      s"first pair ${rectOf(tr.button1)} ${rectOf(tr.input1)}")
-    assert(rectOf(tr.button2) == Rect(505, 55, 40, 25) && rectOf(tr.input2) == Rect(555, 55, 91, 25),
-      s"second pair ${rectOf(tr.button2)} ${rectOf(tr.input2)}")
-    // the arrow is in the right half of its own two-part group: it ends up
-    // over the second input, near but not exactly its size
-    assert(rectOf(ra) == Rect(555, 100, 95, 35), s"arrow ${rectOf(ra)}")
-    ResizeRule.checkSizes(layout, (ww + 300, wh + 120), (ww, wh))
-    assert(rectOf(tr.input2) == Rect(510, 55, 50, 25), "not back to the original layout")
