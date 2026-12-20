@@ -152,3 +152,26 @@ object Find:
       "<text[^>]*>([^<]*)</text>".r.findAllMatchIn(svg).toList
         .map(_.group(1).replace("&lt;", "<").replace("&gt;", ">").replace("&amp;", "&"))
     finally { val _ = f.delete() }
+
+  /** Runs `program` (a program's `main`) keeping a copy of what it prints
+    * through Scala's `Console` (`println`), from threads it starts too, for
+    * checks of programs that report by printing: [[printed]] returns it. The
+    * text still goes to stdout. (`Console.withOut` holds a DynamicVariable,
+    * which threads started inside inherit.)
+    */
+  def keepingOutput(program: => Unit): Unit =
+    val out = Console.out
+    val both = java.io.PrintStream(
+      new java.io.OutputStream:
+        def write(b: Int): Unit = { out.write(b); kept.write(b) }
+        override def write(b: Array[Byte], off: Int, len: Int): Unit = { out.write(b, off, len); kept.write(b, off, len) }
+        override def flush(): Unit = out.flush()
+      ,
+      true,
+    )
+    Console.withOut(both)(program)
+
+  /** The lines printed so far inside [[keepingOutput]]. */
+  def printed: List[String] = kept.toString("UTF-8").linesIterator.toList
+
+  private val kept = java.io.ByteArrayOutputStream() // its methods are synchronized
