@@ -301,9 +301,12 @@ own code (section 4).
 
 ### T2. Beginner: a calculator
 
-> **Status (2026-12-19):** the finished calculator is a recipe, one complete program
-> (`examples/learn/src/main/scala/recipes/Calculator.scala`, "A calculator" in
-> [recipes.md](../manual/recipes.md)); the step-by-step tutorial is not written.
+> **Status (2026-12-21):** written as [tutorial-calculator.md](../manual/tutorial-calculator.md), in
+> the 6 steps planned (`examples/learn/src/main/scala/calculator/step1` to `step6`). Changes from
+> the plan: the display is a `Frame` (an `Output` can't align its text to the right), the window is
+> 240×320, there's no `%` key (the recipe has it), and the keyboard is checked through a pure
+> `keyFor` function, since a check can't type. The finished calculator is also a recipe
+> (`examples/learn/src/main/scala/recipes/Calculator.scala`).
 
 **End result.** A 240×320 window. An `Output` display at the top. A 4×5 grid of buttons: digits,
 `.`, `+ − × ÷`, `=`, `C`, `±`. The keyboard works (digits, operators, Enter, Esc, Backspace).

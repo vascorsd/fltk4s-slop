@@ -232,6 +232,9 @@ The tags and commits are listed in the README's "History" section.
       be claimed afterwards.
     - A draw hook that throws no longer leaves clip or matrix pushes behind: `Draw` counts them and
       the trampolines' guard pops them. Each fix has a test that was seen failing without it.
+    - Tutorial T2, a calculator in six steps (`tutorial-calculator.md`): a display and one key, a
+      `Grid` built from data, a pure `Calc` model, the keyboard through a `handle` hook, resizing,
+      a dark theme.
 
 ## Key decisions, and why
 

@@ -31,6 +31,7 @@ Chapter order of the book. `tools/gen-book.py` reads this file.
 - [Timers and threads](tutorial-timers-threads.md)
 - [The fp layer: IO, Resource, Stream](tutorial-fp.md)
 - [Tic-tac-toe, from nothing to a game](tutorial-tictactoe.md)
+- [A calculator, step by step](tutorial-calculator.md)
 
 # Concepts
 
