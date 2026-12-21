@@ -128,8 +128,8 @@ Smaller and provable first.
    standalone programs in `examples/learn` (one file, or one directory per tutorial step; only
    fltk-core; run with `examples/learn/run.sh`). Their checks are in upstream's `learn` package and
    find the widgets from outside (`harness.Find`), so the programs carry no test code. The manual
-   copies whole files (`<!-- snippet: path -->`). Done: 28 recipes (24 added on 2026-12-20, by category: buttons and input, layout, menus, dialogs, lists, drawing, timers and threads, keys, look and feel), T1 tic-tac-toe, T2 calculator (6 steps). The checks drive the widgets through their API (`harness.Find.press`, `enter`, `pickMenuItem`): cfltk can't set event data, so key and mouse handling isn't checked. Next: T3 7GUIs, then the larger ones; more recipes
-   from the catalog.
+   copies whole files (`<!-- snippet: path -->`). Done: 28 recipes (24 added on 2026-12-20, by category: buttons and input, layout, menus, dialogs, lists, drawing, timers and threads, keys, look and feel), T1 tic-tac-toe, T2 calculator (6 steps), T3 7GUIs (tasks 6 and 7 new, 1 to 5 ported earlier). The checks drive the widgets through their API (`harness.Find.press`, `enter`, `pickMenuItem`): cfltk can't set event data, so key and mouse handling isn't checked. Next: T4 address book, then the larger ones; more
+   recipes from the catalog.
 4. **Ideas for fltk-effect** in [research/fp-architectures.md](research/fp-architectures.md). (The
    other research items are done or upstream's: cfltk's tree open/close icon leak, FINDINGS 3.15,
    can't be fixed here.)

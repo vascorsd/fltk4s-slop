@@ -327,6 +327,12 @@ code may be adapted with notice), fltk-rs `calculator.rs` and `calculator2.rs` (
 
 ### T3. Intermediate: the 7GUIs, as a series
 
+> **Status (2026-12-21):** written as [tutorial-7guis.md](../manual/tutorial-7guis.md). Tasks 1 to 5
+> are the go-fltk ports, explained and linked (not copied: they carry go-fltk's notice). Tasks 6 and
+> 7 are new, CC0, written from the task descriptions: `examples/learn/src/main/scala/circledrawer`
+> and `cells`, checked by `learn/sevenguis/*`. They have no fp versions (`examples/learn` programs
+> use fltk-core only).
+
 **End result.** Seven programs, one per task, each in core and fp, each with screenshots and a
 self-test. Together they cover the usual GUI problems in order of difficulty.
 

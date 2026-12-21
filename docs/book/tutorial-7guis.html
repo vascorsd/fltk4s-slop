@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>The 7GUIs: seven classic tasks - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="chapter-item"><a href="tutorial-tictactoe.html"><strong>13.</strong> Tic-tac-toe, from nothing to a game</a></li>
+<li class="chapter-item"><a href="tutorial-calculator.html"><strong>14.</strong> A calculator, step by step</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-7guis.html"><strong>15.</strong> The 7GUIs: seven classic tasks</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="how-it-works.html"><strong>16.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>17.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>18.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>19.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>20.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>21.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>22.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>23.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>24.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>25.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>26.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>27.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>28.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>29.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>30.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>31.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>32.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>33.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>34.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>35.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>36.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>37.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>38.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>39.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>40.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>41.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="readme.html"><strong>42.</strong> Research notes</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>43.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="fltk-docs.html"><strong>44.</strong> The FLTK manual, checked</a></li>
+<li class="chapter-item"><a href="fltk-upstream-status.html"><strong>45.</strong> Upstream status of our findings</a></li>
+<li class="chapter-item"><a href="moalyousef-ecosystem.html"><strong>46.</strong> The cfltk/fltk-rs ecosystem</a></li>
+<li class="chapter-item"><a href="fp-architectures.html"><strong>47.</strong> Functional UI architectures</a></li>
+<li class="chapter-item"><a href="gc-cpp-interop.html"><strong>48.</strong> GC&#x27;d languages and C++ toolkits</a></li>
+<li class="chapter-item"><a href="recipe-catalog.html"><strong>49.</strong> Recipe and tutorial catalog</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>50.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="the-7guis-seven-classic-tasks"><a class="anchor" href="#the-7guis-seven-classic-tasks">The 7GUIs: seven classic tasks</a></h1>
+<p><a href="https://eugenkiss.github.io/7guis/tasks/">7GUIs</a> is a set of seven small programs, each built
+around a problem most GUIs run into: keeping state, two fields that update each other, constraints
+between widgets, a timer running while the user works, a list with a form, undo, and a spreadsheet.
+They come in order of difficulty, and every toolkit can be compared on the same seven.</p>
+<p>Tasks 1 to 5 were ported earlier from <a href="https://github.com/pwiecz/go-fltk/tree/main/examples/7GUIs">go-fltk</a>
+(MIT). This chapter says what each one teaches and links to its code rather than copying it: those
+files carry go-fltk&#x27;s notice. Tasks 6 and 7, the two hardest, were written for this tutorial from
+the task descriptions alone. They&#x27;re CC0, and shown whole below.</p>
+<pre><code class="language-sh">examples/ports/run.sh sevenguis.Counter          <span class="c"># also sevenguis.Temperature, sevenguis.FlightBooker,</span>
+                                                 <span class="c"># sevenguis.Timer, go.Crud</span>
+examples/learn/run.sh circledrawer.CircleDrawer
+examples/learn/run.sh cells.Cells</code></pre>
+<p>Their checks: <code>examples/upstream/smoke.sh &#x27;sevenguis|go/crud&#x27;</code>. Tasks 1 to 5 also have fp versions
+(<code>examples/fp</code>, see <a href="fp-vs-core.html">fp and core side by side</a>), which must draw exactly like the
+core ones.</p>
+<h2 id="1-counter"><a class="anchor" href="#1-counter">1. Counter</a></h2>
+<p>A text field showing a number, and a button that adds one.
+<a href="../../examples/ports/src/main/scala/sevenguis/Counter.scala">Code</a>,
+<a href="examples.html#sevenguis-counter">catalog entry</a>.</p>
+<ul>
+<li><strong>State is a plain <code>var</code></strong> captured by the button&#x27;s callback, and the callback writes it into the
+<code>Output</code>. Nothing else is needed for a single number.</li>
+<li>A <code>Flex</code> row places the two widgets, so they are created with zero sizes.</li>
+</ul>
+<h2 id="2-temperature-converter"><a class="anchor" href="#2-temperature-converter">2. Temperature converter</a></h2>
+<p>Two fields, Celsius and Fahrenheit. Typing in either converts into the other.
+<a href="../../examples/ports/src/main/scala/sevenguis/Temperature.scala">Code</a>,
+<a href="examples.html#sevenguis-temperature">catalog entry</a>.</p>
+<ul>
+<li><strong><code>when = CallbackTrigger.Changed</code></strong> runs a field&#x27;s callback on every keystroke, not only on Enter.</li>
+<li><strong>No feedback loop:</strong> setting <code>value</code> from code doesn&#x27;t run the other field&#x27;s callback, so the
+two fields can&#x27;t keep updating each other.</li>
+<li><strong>Invalid input</strong> (<code>value.toDoubleOption</code> is <code>None</code>) leaves the other field as it was.</li>
+</ul>
+<h2 id="3-flight-booker"><a class="anchor" href="#3-flight-booker">3. Flight booker</a></h2>
+<p>A one-way or return flight, with dates typed as <code>dd.MM.yyyy</code>. An invalid date turns red, and Book is
+active only for a booking that makes sense.
+<a href="../../examples/ports/src/main/scala/sevenguis/FlightBooker.scala">Code</a>,
+<a href="examples.html#sevenguis-flight-booker">catalog entry</a>.</p>
+<ul>
+<li><strong>One <code>update()</code> decides everything:</strong> which field is active, which is red, and whether Book can
+be clicked. Every callback calls it, so no combination of edits can leave the window
+inconsistent.</li>
+<li><code>active</code>, <code>color</code> (followed by <code>redraw()</code>), and a <code>Choice</code> whose items have no callbacks of their
+own, so picking one runs the <code>Choice</code>&#x27;s callback.</li>
+</ul>
+<h2 id="4-timer"><a class="anchor" href="#4-timer">4. Timer</a></h2>
+<p>A progress bar fills up over a duration set with a slider, and Reset starts it again. The timer
+must keep running while the user drags the slider.
+<a href="../../examples/ports/src/main/scala/sevenguis/Timer.scala">Code</a>,
+<a href="examples.html#sevenguis-timer">catalog entry</a>.</p>
+<ul>
+<li><strong>A thread ticks, and the GUI thread updates the widgets:</strong> the thread only measures time and
+hands each update to <code>App.awakeCallback</code>. <a href="tutorial-timers-threads.html">Timers and threads</a>
+explains why widgets must only be touched on the GUI thread.</li>
+<li>The elapsed time is added up between ticks and stops at the duration. Raising the duration
+resumes it from there.</li>
+</ul>
+<h2 id="5-crud"><a class="anchor" href="#5-crud">5. CRUD</a></h2>
+<p>A list of names with a filter, a form for one name, and Create, Update and Delete buttons.
+<a href="../../examples/ports/src/main/scala/go/Crud.scala">Code</a>,
+<a href="examples.html#go-crud">catalog entry</a>.</p>
+<ul>
+<li><strong>The data lives apart from the widgets</strong>, in a small <code>DataBase</code> class. The panel reads from it
+after every change and never stores names itself.</li>
+<li>A <code>HoldBrowser</code> shows the list. Nested <code>Flex</code> rows and columns lay out the panel and resize it.</li>
+</ul>
+<h2 id="6-circle-drawer"><a class="anchor" href="#6-circle-drawer">6. Circle drawer</a></h2>
+<p>Clicking an empty spot of the canvas adds a circle. The circle under the mouse is filled.
+Right-clicking it offers <em>Adjust diameter...</em>, which opens a small window with a slider. Undo and
+Redo walk through the changes, and a whole slider drag counts as one change.</p>
+<p>The model holds the circles and their history, and doesn&#x27;t know about widgets:</p>
+<pre><code class="language-scala"><span class="k">package</span> circledrawer
+
+<span class="c">/** A circle: its centre and diameter, in pixels from the canvas&#x27;s corner. */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Circle(x: Int, y: Int, diameter: Int):
+  <span class="k">def</span> distance(px: Int, py: Int): Double = math.hypot(px - x, py - y)
+  <span class="k">def</span> contains(px: Int, py: Int): Boolean = distance(px, py) &lt;= diameter / 2.0
+
+<span class="c">/** The circles and the history behind Undo and Redo, as plain data. Each
+  * history entry is the whole list as it was: simple, and cheap enough for a
+  * few hundred circles. No widgets here, so it can be tried on its own.
+  */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Circles(
+    all: Vector[Circle] = Vector.empty,
+    undos: List[Vector[Circle]] = Nil,
+    redos: List[Vector[Circle]] = Nil,
+):
+  <span class="c">/** The circle under (x, y) whose centre is nearest, if any. */</span>
+  <span class="k">def</span> at(x: Int, y: Int): Option[Int] =
+    all.indices.filter(all(_).contains(x, y)).minByOption(all(_).distance(x, y))
+
+  <span class="c">/** A new circle; one step of history. A change forgets what Redo would redo. */</span>
+  <span class="k">def</span> add(c: Circle): Circles = Circles(all :+ c, all :: undos, Nil)
+
+  <span class="c">/** Circle `i` with another diameter, and no history: a slider calls this on
+    * every move, and only the last diameter counts (see [[commit]]).
+    */</span>
+  <span class="k">def</span> resize(i: Int, diameter: Int): Circles = copy(all = all.updated(i, all(i).copy(diameter = diameter)))
+
+  <span class="c">/** Makes everything since `before` one step of history, if anything changed. */</span>
+  <span class="k">def</span> commit(before: Vector[Circle]): Circles =
+    <span class="k">if</span> before == all <span class="k">then</span> this <span class="k">else</span> Circles(all, before :: undos, Nil)
+
+  <span class="k">def</span> canUndo: Boolean = undos.nonEmpty
+  <span class="k">def</span> canRedo: Boolean = redos.nonEmpty
+
+  <span class="k">def</span> undo: Circles = undos <span class="k">match</span>
+    <span class="k">case</span> last :: older =&gt; Circles(last, older, all :: redos)
+    <span class="k">case</span> Nil           =&gt; this
+
+  <span class="k">def</span> redo: Circles = redos <span class="k">match</span>
+    <span class="k">case</span> next :: later =&gt; Circles(next, all :: undos, later)
+    <span class="k">case</span> Nil           =&gt; this</code></pre>
+<ul>
+<li><strong>The history is a list of snapshots.</strong> <code>Vector[Circle]</code> is immutable, so keeping the previous
+list costs one reference. Undo moves the current list to the redo stack, and any new change
+clears that stack.</li>
+<li><strong><code>resize</code> makes no history and <code>commit</code> does.</strong> The slider calls <code>resize</code> on every move. Closing
+the slider&#x27;s window calls <code>commit</code> with the list from before, so the whole adjustment is one
+step, and an unchanged diameter is none.</li>
+</ul>
+<p>The window:</p>
+<pre><code class="language-scala"><span class="k">package</span> circledrawer
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** The 7GUIs Circle Drawer. A left click on an empty spot of the canvas adds a
+  * circle; the circle under the mouse is filled; a right click on it offers to
+  * change its diameter with a slider. Undo and Redo walk the history.
+  *
+  * The window is a class so that what a click does is a method: the event
+  * handler only turns events into calls of `click`, `hover` and `adjust`.
+  */</span>
+<span class="k">final</span> <span class="k">class</span> CircleDrawer:
+  <span class="k">var</span> circles = Circles()
+  <span class="c">/** The circle under the mouse, drawn filled. */</span>
+  <span class="k">var</span> selected: Option[Int] = None
+  <span class="c">/** While its diameter is being adjusted, a circle stays filled. */</span>
+  <span class="k">private</span> <span class="k">var</span> adjusting = false
+
+  <span class="k">val</span> window = Window(400, 340, <span class="s">&quot;Circle Drawer&quot;</span>)
+  <span class="k">val</span> undo   = Button(110, 10, 80, 30, <span class="s">&quot;Undo&quot;</span>)
+  <span class="k">val</span> redo   = Button(210, 10, 80, 30, <span class="s">&quot;Redo&quot;</span>)
+  <span class="k">val</span> canvas = Frame(10, 50, 380, 280)
+  canvas.box = BoxType.DownBox
+  canvas.color = Color.White
+  window.end()
+
+  undo.setCallback(_ =&gt; change(circles.undo))
+  redo.setCallback(_ =&gt; change(circles.redo))
+  change(circles)
+
+  <span class="c">// The box first (FLTK draws it), then the circles, clipped to its inside.</span>
+  canvas.draw { c =&gt;
+    Draw.clipped(c.x + 2, c.y + 2, c.w - 4, c.h - 4) {
+      <span class="k">for</span> (circle, i) &lt;- circles.all.zipWithIndex <span class="k">do</span>
+        <span class="k">val</span> d      = circle.diameter
+        <span class="k">val</span> (x, y) = (c.x + circle.x - d / 2, c.y + circle.y - d / 2)
+        <span class="k">if</span> selected.contains(i) <span class="k">then</span>
+          Draw.setDrawColor(Color.Dark1)
+          Draw.pie(x, y, d, d, 0, 360)
+        Draw.setDrawColor(Color.Black)
+        Draw.arc(x, y, d, d, 0, 360)
+    }
+  }
+
+  <span class="c">// Positions relative to the canvas. Returning true from Enter asks FLTK</span>
+  <span class="c">// for the Move events that follow.</span>
+  canvas.handle { (c, event) =&gt;
+    <span class="k">val</span> (x, y) = (App.eventX - c.x, App.eventY - c.y)
+    event <span class="k">match</span>
+      <span class="k">case</span> Event.Enter | Event.Move   =&gt; hover(x, y); true
+      <span class="k">case</span> Event.Leave                =&gt; hover(-1, -1); true
+      <span class="k">case</span> Event.Push <span class="k">if</span> App.eventButton == 1 =&gt; click(x, y); true <span class="c">// left button</span>
+      <span class="k">case</span> Event.Push <span class="k">if</span> App.eventButton == 3 =&gt;                   <span class="c">// right button</span>
+        <span class="k">for</span> i &lt;- selected <span class="k">do</span>
+          <span class="k">val</span> menu = MenuItem(<span class="s">&quot;Adjust diameter...&quot;</span>)
+          <span class="k">try</span> <span class="k">if</span> menu.popup(App.eventX, App.eventY).isDefined <span class="k">then</span> adjust(i)
+          <span class="k">finally</span> menu.close()
+        true
+      <span class="k">case</span> _ =&gt; false
+  }
+
+  <span class="c">/** The circles become `next`: after Undo, Redo or a change. */</span>
+  <span class="k">private</span> <span class="k">def</span> change(next: Circles): Unit =
+    circles = next
+    selected = selected.filter(_ &lt; circles.all.size)
+    undo.active = circles.canUndo
+    redo.active = circles.canRedo
+    canvas.redraw()
+
+  <span class="c">/** The mouse is at (x, y): fill the circle under it. */</span>
+  <span class="k">def</span> hover(x: Int, y: Int): Unit =
+    <span class="k">val</span> under = circles.at(x, y)
+    <span class="k">if</span> !adjusting &amp;&amp; under != selected <span class="k">then</span>
+      selected = under
+      canvas.redraw()
+
+  <span class="c">/** A left click at (x, y): a new circle, unless one is already there. */</span>
+  <span class="k">def</span> click(x: Int, y: Int): Unit =
+    <span class="k">if</span> circles.at(x, y).isEmpty <span class="k">then</span>
+      change(circles.add(Circle(x, y, 30)))
+      selected = circles.at(x, y)
+
+  <span class="c">/** A window with a slider for circle `i`&#x27;s diameter. The circle follows the
+    * slider; closing the window makes the last diameter one step of history.
+    * It&#x27;s modal: the main window ignores clicks until it&#x27;s closed, and the
+    * mouse leaving the canvas for it doesn&#x27;t unfill the circle.
+    */</span>
+  <span class="k">def</span> adjust(i: Int): Window =
+    <span class="k">val</span> before = circles.all
+    <span class="k">val</span> circle = circles.all(i)
+    adjusting = true
+    selected = Some(i)
+    <span class="k">val</span> dialog = Window(320, 90, <span class="s">&quot;Adjust diameter&quot;</span>)
+    Frame(10, 10, 300, 25, s<span class="s">&quot;Adjust the diameter of the circle at (${circle.x}, ${circle.y}).&quot;</span>)
+    <span class="k">val</span> slider = HorValueSlider(10, 45, 300, 25)
+    slider.minimum = 4
+    slider.maximum = 200
+    slider.step = 1
+    slider.value = circle.diameter
+    slider.setCallback(s =&gt; change(circles.resize(i, s.value.toInt)))
+    dialog.end()
+    dialog.setCallback { d =&gt;
+      adjusting = false
+      change(circles.commit(before))
+      d.hide()
+      d.delete()
+    }
+    dialog.makeModal(true)
+    dialog.show()
+    dialog
+
+<span class="k">object</span> CircleDrawer:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    CircleDrawer().window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_sevenguis_circle_drawer.png" alt="Circle drawer"></p>
+<ul>
+<li><strong>The canvas is a <code>Frame</code> with two hooks.</strong> <code>draw</code> runs after FLTK has drawn the white box, and
+draws the circles clipped to its inside. <code>handle</code> receives the mouse events.</li>
+<li><strong><code>Event.Enter</code> must return <code>true</code>.</strong> FLTK only sends <code>Move</code> events to a widget that accepted the
+<code>Enter</code> before them. <code>App.eventX</code> and <code>App.eventY</code> are window coordinates, so the handler
+subtracts the canvas&#x27;s position.</li>
+<li><strong><code>App.eventButton</code></strong>: 1 is the left button and 3 the right one.</li>
+<li><strong>The popup menu</strong> is a standalone <code>MenuItem</code> array. <code>popup</code> returns the item picked, or <code>None</code>,
+and <code>close()</code> frees the array afterwards.</li>
+<li><strong>The slider&#x27;s window is modal</strong> (<code>makeModal(true)</code>), so the main window ignores clicks until it
+closes. Its callback runs when the user closes it, then hides and deletes it. Showing it sends
+the canvas mouse events as the mouse leaves for the new window. That&#x27;s why <code>hover</code> ignores the
+mouse while a circle is being adjusted, which keeps that circle filled.</li>
+<li><strong>The window is a class whose methods are the actions</strong> (<code>click</code>, <code>hover</code>, <code>adjust</code>). The event
+handler only translates events into those calls. The check calls the same methods, since it
+can&#x27;t move a mouse. It then draws the canvas into an <code>ImageSurface</code> and reads the pixels.</li>
+</ul>
+<h2 id="7-cells"><a class="anchor" href="#7-cells">7. Cells</a></h2>
+<p>A spreadsheet with columns A to Z and rows 0 to 99. Double-clicking a cell shows what was typed
+there. Enter stores the edit, and every cell that depends on it is recomputed. A cell holds a
+number, a text, or a formula after <code>=</code>:</p>
+<pre><code class="language-text">=A1 + 2*(B3 - 1)        =SUM(A0:A9)        =MAX(B1, C2:D4, 10)        =AVG(A0:A3)</code></pre>
+<p>The parser turns a cell&#x27;s text into a <code>Formula</code>, a tree:</p>
+<pre><code class="language-scala"><span class="k">package</span> cells
+
+<span class="c">/** A cell&#x27;s address: column 0-25 (A-Z), row 0-99. */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Cell(col: Int, row: Int):
+  <span class="k">def</span> name: String = s<span class="s">&quot;${(&#x27;A&#x27; + col).toChar}$row&quot;</span>
+
+<span class="k">object</span> Cell:
+  <span class="k">val</span> Cols = 26
+  <span class="k">val</span> Rows = 100
+
+<span class="c">/** What a cell holds, parsed. Anything that doesn&#x27;t start with &quot;=&quot; is a
+  * number or a text; after &quot;=&quot; comes an expression:
+  * `=A1 + 2*(B3 - 1)`, `=SUM(A0:A9)`, `=MAX(A1, B2:C4, 10)`.
+  */</span>
+<span class="k">enum</span> Formula:
+  <span class="k">case</span> Empty
+  <span class="k">case</span> Number(n: Double)
+  <span class="k">case</span> Text(s: String)
+  <span class="k">case</span> Ref(cell: Cell)
+  <span class="k">case</span> Range(from: Cell, to: Cell) <span class="c">// only as a function&#x27;s argument</span>
+  <span class="k">case</span> Neg(e: Formula)
+  <span class="k">case</span> Op(op: Char, left: Formula, right: Formula) <span class="c">// + - * /</span>
+  <span class="k">case</span> Call(fn: String, args: List[Formula])
+  <span class="k">case</span> Invalid(why: String)
+
+  <span class="c">/** The cells this formula reads. */</span>
+  <span class="k">def</span> refs: Set[Cell] = this <span class="k">match</span>
+    <span class="k">case</span> Ref(c)          =&gt; Set(c)
+    <span class="k">case</span> Range(a, b)     =&gt;
+      (<span class="k">for</span> col &lt;- a.col min b.col to (a.col max b.col); row &lt;- a.row min b.row to (a.row max b.row)
+       <span class="k">yield</span> Cell(col, row)).toSet
+    <span class="k">case</span> Neg(e)          =&gt; e.refs
+    <span class="k">case</span> Op(_, l, r)     =&gt; l.refs ++ r.refs
+    <span class="k">case</span> Call(_, args)   =&gt; args.flatMap(_.refs).toSet
+    <span class="k">case</span> _               =&gt; Set.empty
+
+<span class="k">object</span> Formula:
+  <span class="k">val</span> Functions = Set(<span class="s">&quot;SUM&quot;</span>, <span class="s">&quot;PROD&quot;</span>, <span class="s">&quot;AVG&quot;</span>, <span class="s">&quot;MIN&quot;</span>, <span class="s">&quot;MAX&quot;</span>)
+
+  <span class="k">def</span> parse(text: String): Formula =
+    <span class="k">val</span> t = text.trim
+    <span class="k">if</span> t.isEmpty <span class="k">then</span> Empty
+    <span class="k">else</span> <span class="k">if</span> t.startsWith(<span class="s">&quot;=&quot;</span>) <span class="k">then</span>
+      <span class="k">try</span>
+        <span class="k">val</span> p = Parser(t.drop(1).toUpperCase)
+        <span class="k">val</span> e = p.expr()
+        p.end()
+        e
+      <span class="k">catch</span> <span class="k">case</span> e: IllegalArgumentException =&gt; Invalid(e.getMessage)
+    <span class="k">else</span> t.toDoubleOption.fold(Text(text))(Number(_))
+
+  <span class="c">/** A recursive-descent parser: one method per rule, lowest precedence first.
+    * expr = term ((&quot;+&quot; | &quot;-&quot;) term)*; term = factor ((&quot;*&quot; | &quot;/&quot;) factor)*;
+    * factor = &quot;-&quot; factor | number | cell | cell &quot;:&quot; cell | NAME &quot;(&quot; args &quot;)&quot; | &quot;(&quot; expr &quot;)&quot;
+    */</span>
+  <span class="k">private</span> <span class="k">final</span> <span class="k">class</span> Parser(s: String):
+    <span class="k">private</span> <span class="k">var</span> i = 0
+    <span class="k">private</span> <span class="k">def</span> peek: Char = { <span class="k">while</span> i &lt; s.length &amp;&amp; s(i) == &#x27; &#x27; <span class="k">do</span> i += 1; <span class="k">if</span> i &lt; s.length <span class="k">then</span> s(i) <span class="k">else</span> &#x27;\u0000&#x27; }
+    <span class="k">private</span> <span class="k">def</span> fail(what: String) = <span class="k">throw</span> IllegalArgumentException(s<span class="s">&quot;$what at ${i + 2}&quot;</span>)
+    <span class="k">private</span> <span class="k">def</span> expect(c: Char): Unit = <span class="k">if</span> peek == c <span class="k">then</span> i += 1 <span class="k">else</span> fail(s<span class="s">&quot;&#x27;$c&#x27; expected&quot;</span>)
+    <span class="k">def</span> end(): Unit = <span class="k">if</span> peek != &#x27;\u0000&#x27; <span class="k">then</span> fail(s<span class="s">&quot;unexpected &#x27;$peek&#x27;&quot;</span>)
+
+    <span class="k">def</span> expr(): Formula =
+      <span class="k">var</span> e = term()
+      <span class="k">while</span> peek == &#x27;+&#x27; || peek == &#x27;-&#x27; <span class="k">do</span> { <span class="k">val</span> op = s(i); i += 1; e = Op(op, e, term()) }
+      e
+
+    <span class="k">private</span> <span class="k">def</span> term(): Formula =
+      <span class="k">var</span> e = factor(range = false)
+      <span class="k">while</span> peek == &#x27;*&#x27; || peek == &#x27;/&#x27; <span class="k">do</span> { <span class="k">val</span> op = s(i); i += 1; e = Op(op, e, factor(range = false)) }
+      e
+
+    <span class="k">private</span> <span class="k">def</span> factor(range: Boolean): Formula = peek <span class="k">match</span>
+      <span class="k">case</span> &#x27;-&#x27; =&gt; i += 1; Neg(factor(range = false))
+      <span class="k">case</span> &#x27;(&#x27; =&gt; i += 1; <span class="k">val</span> e = expr(); expect(&#x27;)&#x27;); e
+      <span class="k">case</span> c <span class="k">if</span> c.isDigit || c == &#x27;.&#x27; =&gt;
+        <span class="k">val</span> start = i
+        <span class="k">while</span> i &lt; s.length &amp;&amp; (s(i).isDigit || s(i) == &#x27;.&#x27;) <span class="k">do</span> i += 1
+        s.substring(start, i).toDoubleOption <span class="k">match</span>
+          <span class="k">case</span> Some(n) =&gt; Number(n)
+          <span class="k">case</span> None    =&gt; fail(<span class="s">&quot;bad number&quot;</span>)
+      <span class="k">case</span> c <span class="k">if</span> c.isLetter =&gt;
+        <span class="k">val</span> name = word()
+        <span class="k">if</span> peek == &#x27;(&#x27; <span class="k">then</span> call(name)
+        <span class="k">else</span>
+          <span class="k">val</span> from = cell(name)
+          <span class="k">if</span> range &amp;&amp; peek == &#x27;:&#x27; <span class="k">then</span> { i += 1; Range(from, cell(word())) } <span class="k">else</span> Ref(from)
+      <span class="k">case</span> _ =&gt; fail(<span class="s">&quot;a value expected&quot;</span>)
+
+    <span class="k">private</span> <span class="k">def</span> word(): String =
+      peek <span class="c">// skips spaces</span>
+      <span class="k">val</span> start = i
+      <span class="k">while</span> i &lt; s.length &amp;&amp; s(i).isLetterOrDigit <span class="k">do</span> i += 1
+      s.substring(start, i)
+
+    <span class="k">private</span> <span class="k">def</span> cell(word: String): Cell =
+      <span class="k">val</span> row = word.drop(1).toIntOption
+      <span class="k">if</span> word.length &gt;= 2 &amp;&amp; word(0) &gt;= &#x27;A&#x27; &amp;&amp; word(0) &lt;= &#x27;Z&#x27; &amp;&amp; row.exists(r =&gt; r &gt;= 0 &amp;&amp; r &lt; Cell.Rows) <span class="k">then</span>
+        Cell(word(0) - &#x27;A&#x27;, row.get)
+      <span class="k">else</span> fail(s<span class="s">&quot;no cell $word&quot;</span>)
+
+    <span class="k">private</span> <span class="k">def</span> call(fn: String): Formula =
+      <span class="k">if</span> !Functions(fn) <span class="k">then</span> fail(s<span class="s">&quot;no function $fn&quot;</span>)
+      expect(&#x27;(&#x27;)
+      <span class="k">val</span> args = List.newBuilder[Formula]
+      args += argument()
+      <span class="k">while</span> peek == &#x27;,&#x27; <span class="k">do</span> { i += 1; args += argument() }
+      expect(&#x27;)&#x27;)
+      Call(fn, args.result())
+
+    <span class="c">// An argument is a range or an expression; a range starts like a cell.</span>
+    <span class="k">private</span> <span class="k">def</span> argument(): Formula =
+      <span class="k">val</span> start = i
+      factor(range = true) <span class="k">match</span>
+        <span class="k">case</span> r: Range <span class="k">if</span> peek == &#x27;,&#x27; || peek == &#x27;)&#x27; =&gt; r
+        <span class="k">case</span> _ =&gt; i = start; expr()</code></pre>
+<ul>
+<li><strong>A recursive-descent parser has one method per grammar rule</strong>, lowest precedence first: <code>expr</code>
+handles <code>+</code> and <code>-</code> between <code>term</code>s, and <code>term</code> handles <code>*</code> and <code>/</code> between <code>factor</code>s. So
+<code>1+2*3</code> is <code>1+(2*3)</code>, and <code>1-2-3</code> is <code>(1-2)-3</code>.</li>
+<li>A mistake throws inside the parser and becomes <code>Invalid</code>, which the cell shows as <code>#ERROR</code>.</li>
+<li><code>refs</code> lists the cells a formula reads, which is what propagation needs.</li>
+</ul>
+<p>The sheet keeps each cell&#x27;s text, formula and value, and recomputes values when a cell changes:</p>
+<pre><code class="language-scala"><span class="k">package</span> cells
+
+<span class="k">import</span> java.math.MathContext
+
+<span class="k">import</span> scala.collection.mutable
+
+<span class="c">/** What a cell shows. */</span>
+<span class="k">enum</span> Value:
+  <span class="k">case</span> Empty
+  <span class="k">case</span> Number(n: Double)
+  <span class="k">case</span> Text(s: String)
+  <span class="k">case</span> Error(why: String)
+
+  <span class="k">def</span> show: String = this <span class="k">match</span>
+    <span class="k">case</span> Empty     =&gt; <span class="s">&quot;&quot;</span>
+    <span class="k">case</span> Number(n) =&gt;
+      <span class="k">if</span> n.isNaN || n.isInfinite <span class="k">then</span> <span class="s">&quot;#NUM&quot;</span>
+      <span class="k">else</span> <span class="k">if</span> n.isWhole &amp;&amp; n.abs &lt; 1e15 <span class="k">then</span> n.toLong.toString
+      <span class="k">else</span> BigDecimal(n).round(MathContext(10)).bigDecimal.stripTrailingZeros.toString <span class="c">// 10 digits</span>
+    <span class="k">case</span> Text(s)   =&gt; s
+    <span class="k">case</span> Error(w)  =&gt; w
+
+<span class="c">/** The spreadsheet as plain data: what was typed in each cell, its parsed
+  * formula and its value. `set` recomputes the changed cell and the cells that
+  * depend on it, directly or not, and nothing else.
+  */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Sheet(
+    texts: Map[Cell, String] = Map.empty,
+    formulas: Map[Cell, Formula] = Map.empty,
+    values: Map[Cell, Value] = Map.empty,
+):
+  <span class="k">def</span> text(c: Cell): String   = texts.getOrElse(c, <span class="s">&quot;&quot;</span>)
+  <span class="k">def</span> value(c: Cell): Value   = values.getOrElse(c, Value.Empty)
+
+  <span class="c">/** The cells whose formulas read `c`, and the cells that read those, and so on. */</span>
+  <span class="k">def</span> dependents(c: Cell): Set[Cell] =
+    <span class="k">val</span> readers = formulas.toList.flatMap((cell, f) =&gt; f.refs.map(_ -&gt; cell)).groupMap(_._1)(_._2)
+    <span class="k">val</span> found = mutable.Set.empty[Cell]
+    <span class="k">def</span> visit(x: Cell): Unit = <span class="k">for</span> r &lt;- readers.getOrElse(x, Nil) <span class="k">if</span> found.add(r) <span class="k">do</span> visit(r)
+    visit(c)
+    found.toSet
+
+  <span class="c">/** Cell `c` now holds `text`. */</span>
+  <span class="k">def</span> set(c: Cell, text: String): Sheet =
+    <span class="k">val</span> formula = Formula.parse(text)
+    <span class="k">val</span> next = Sheet(
+      <span class="k">if</span> text.isBlank <span class="k">then</span> texts - c <span class="k">else</span> texts.updated(c, text),
+      <span class="k">if</span> formula == Formula.Empty <span class="k">then</span> formulas - c <span class="k">else</span> formulas.updated(c, formula),
+      values,
+    )
+    next.recompute(next.dependents(c) + c)
+
+  <span class="k">private</span> <span class="k">def</span> recompute(stale: Set[Cell]): Sheet =
+    <span class="k">val</span> fresh = mutable.Map.empty[Cell, Value]
+    <span class="c">// `path`: the cells being computed, to catch a cell that reads itself.</span>
+    <span class="k">def</span> valueOf(c: Cell, path: Set[Cell]): Value =
+      <span class="k">if</span> !stale(c) <span class="k">then</span> value(c)
+      <span class="k">else</span> <span class="k">if</span> path(c) <span class="k">then</span> Value.Error(<span class="s">&quot;#CYCLE&quot;</span>)
+      <span class="k">else</span> fresh.getOrElseUpdate(c, eval(formulas.getOrElse(c, Formula.Empty), path + c))
+
+    <span class="k">def</span> eval(f: Formula, path: Set[Cell]): Value =
+      <span class="k">def</span> num(f: Formula): Either[Value, Double] = eval(f, path) <span class="k">match</span>
+        <span class="k">case</span> Value.Number(n) =&gt; Right(n)
+        <span class="k">case</span> Value.Empty     =&gt; Right(0)
+        <span class="k">case</span> e: Value.Error  =&gt; Left(e)
+        <span class="k">case</span> Value.Text(_)   =&gt; Left(Value.Error(<span class="s">&quot;#VALUE&quot;</span>))
+      f <span class="k">match</span>
+        <span class="k">case</span> Formula.Empty      =&gt; Value.Empty
+        <span class="k">case</span> Formula.Number(n)  =&gt; Value.Number(n)
+        <span class="k">case</span> Formula.Text(s)    =&gt; Value.Text(s)
+        <span class="k">case</span> Formula.Invalid(_) =&gt; Value.Error(<span class="s">&quot;#ERROR&quot;</span>)
+        <span class="k">case</span> Formula.Ref(c)     =&gt; valueOf(c, path)
+        <span class="k">case</span> Formula.Range(_, _) =&gt; Value.Error(<span class="s">&quot;#VALUE&quot;</span>) <span class="c">// a range outside a function</span>
+        <span class="k">case</span> Formula.Neg(e)     =&gt; num(e).fold(identity, n =&gt; Value.Number(-n))
+        <span class="k">case</span> Formula.Op(op, l, r) =&gt;
+          (<span class="k">for</span> a &lt;- num(l); b &lt;- num(r) <span class="k">yield</span> (a, b)).fold(identity, (a, b) =&gt; op <span class="k">match</span>
+            <span class="k">case</span> &#x27;+&#x27; =&gt; Value.Number(a + b)
+            <span class="k">case</span> &#x27;-&#x27; =&gt; Value.Number(a - b)
+            <span class="k">case</span> &#x27;*&#x27; =&gt; Value.Number(a * b)
+            <span class="k">case</span> _   =&gt; <span class="k">if</span> b == 0 <span class="k">then</span> Value.Error(<span class="s">&quot;#DIV/0&quot;</span>) <span class="k">else</span> Value.Number(a / b))
+        <span class="k">case</span> Formula.Call(fn, args) =&gt;
+          <span class="c">// A range gives the numbers in it (empty cells and texts are left</span>
+          <span class="c">// out); any other argument gives its value.</span>
+          <span class="k">val</span> values = args.flatMap {
+            <span class="k">case</span> r: Formula.Range =&gt; r.refs.toList.map(valueOf(_, path)).filter {
+                <span class="k">case</span> _: Value.Number | _: Value.Error =&gt; true
+                <span class="k">case</span> _                                =&gt; false
+              }
+            <span class="k">case</span> a                =&gt; List(eval(a, path))
+          }
+          values.collectFirst { <span class="k">case</span> e: Value.Error =&gt; e }.getOrElse {
+            <span class="k">val</span> ns = values.collect { <span class="k">case</span> Value.Number(n) =&gt; n }
+            fn <span class="k">match</span>
+              <span class="k">case</span> <span class="s">&quot;SUM&quot;</span>  =&gt; Value.Number(ns.sum)
+              <span class="k">case</span> <span class="s">&quot;PROD&quot;</span> =&gt; Value.Number(ns.product)
+              <span class="k">case</span> _ <span class="k">if</span> ns.isEmpty =&gt; Value.Error(<span class="s">&quot;#VALUE&quot;</span>)
+              <span class="k">case</span> <span class="s">&quot;AVG&quot;</span>  =&gt; Value.Number(ns.sum / ns.size)
+              <span class="k">case</span> <span class="s">&quot;MIN&quot;</span>  =&gt; Value.Number(ns.min)
+              <span class="k">case</span> _      =&gt; Value.Number(ns.max)
+          }
+
+    <span class="k">val</span> updated = stale.toList.map(c =&gt; c -&gt; valueOf(c, Set.empty))
+    copy(values = updated.foldLeft(values) {
+      <span class="k">case</span> (vs, (c, Value.Empty)) =&gt; vs - c
+      <span class="k">case</span> (vs, (c, v))           =&gt; vs.updated(c, v)
+    })</code></pre>
+<ul>
+<li><strong>Only what a change affects is recomputed:</strong> the changed cell, plus <code>dependents</code>, the cells
+that read it directly or through others. Every other cell keeps its value.</li>
+<li><strong>Order comes for free:</strong> <code>valueOf</code> computes a stale cell the first time something asks for it,
+and remembers it (<code>fresh</code>), so a cell&#x27;s inputs are always ready before the cell itself.</li>
+<li><strong>Cycles</strong> (<code>A0</code> reads <code>B0</code>, which reads <code>A0</code>) are caught by <code>path</code>, the cells being computed
+right now. A cell already on the path reads as <code>#CYCLE</code>. Changing any cell of the cycle
+recomputes all of them, so fixing one fixes all.</li>
+<li>Empty cells count as 0 in arithmetic. Ranges leave empty cells and texts out of a sum.</li>
+</ul>
+<p>The window is a <code>Table</code> that draws the values and an <code>Input</code> that edits them:</p>
+<pre><code class="language-scala"><span class="k">package</span> cells
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** The 7GUIs Cells: a spreadsheet of columns A-Z and rows 0-99. A double
+  * click on a cell puts an input field over it, holding what was typed there;
+  * Enter (or a click on another cell) stores it, and every cell that depends
+  * on it is recomputed. Escape gives up.
+  */</span>
+<span class="k">final</span> <span class="k">class</span> Cells:
+  <span class="k">var</span> sheet = Sheet()
+  <span class="k">private</span> <span class="k">var</span> editing: Option[Cell] = None
+
+  <span class="k">val</span> window = Window(640, 400, <span class="s">&quot;Cells&quot;</span>)
+  <span class="k">val</span> table  = Table(0, 0, 640, 400)
+  table.rows = Cell.Rows
+  table.cols = Cell.Cols
+  table.rowHeader = true
+  table.rowHeaderWidth = 40
+  table.colHeader = true
+  table.setColWidthAll(90)
+  table.setRowHeightAll(24)
+  <span class="c">// Made inside the table, so it scrolls with the cells.</span>
+  <span class="k">val</span> input = Input()
+  input.hide()
+  input.when = CallbackTrigger.EnterKeyAlways
+  input.setCallback(_ =&gt; commit())
+  input.handle { (_, event) =&gt;
+    event == Event.KeyDown &amp;&amp; App.eventKey == Key.Escape &amp;&amp; { cancel(); true }
+  }
+  table.end()
+  window.resizable(table)
+  window.end()
+
+  table.drawCell { (t, context, row, col, x, y, w, h) =&gt;
+    context <span class="k">match</span>
+      <span class="k">case</span> TableContext.StartPage =&gt; Draw.setFont(Font.Helvetica, 14)
+      <span class="k">case</span> TableContext.ColHeader =&gt; header(s<span class="s">&quot;${(&#x27;A&#x27; + col).toChar}&quot;</span>, x, y, w, h)
+      <span class="k">case</span> TableContext.RowHeader =&gt; header(row.toString, x, y, w, h)
+      <span class="k">case</span> TableContext.Cell      =&gt;
+        <span class="k">val</span> value = sheet.value(Cell(col, row))
+        Draw.clipped(x, y, w, h) {
+          Draw.setDrawColor(<span class="k">if</span> t.isSelected(row, col) <span class="k">then</span> Color.Light2 <span class="k">else</span> Color.White)
+          Draw.rectf(x, y, w, h)
+          Draw.setDrawColor(Color.Light1)
+          Draw.rect(x, y, w, h)
+          value <span class="k">match</span>
+            <span class="k">case</span> Value.Number(_) =&gt; Draw.setDrawColor(Color.Black); Draw.drawTextBox(value.show, x + 4, y, w - 8, h, Align.Right)
+            <span class="k">case</span> Value.Error(_)  =&gt; Draw.setDrawColor(Color.Red); Draw.drawTextBox(value.show, x + 4, y, w - 8, h, Align.Left)
+            <span class="k">case</span> _               =&gt; Draw.setDrawColor(Color.Black); Draw.drawTextBox(value.show, x + 4, y, w - 8, h, Align.Left)
+        }
+      <span class="k">case</span> _ =&gt; ()
+  }
+
+  <span class="c">// The table&#x27;s callback runs on every click on it. The second click of a</span>
+  <span class="c">// double click has `eventClicks` 1.</span>
+  table.setCallback { t =&gt;
+    <span class="k">if</span> t.callbackContext == TableContext.Cell &amp;&amp; App.event == Event.Push <span class="k">then</span>
+      commit()
+      <span class="k">if</span> App.eventClicks &gt; 0 <span class="k">then</span> edit(Cell(t.callbackCol, t.callbackRow))
+  }
+
+  <span class="k">private</span> <span class="k">def</span> header(s: String, x: Int, y: Int, w: Int, h: Int): Unit =
+    Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, table.colHeaderColor)
+    Draw.setDrawColor(Color.Black)
+    Draw.drawTextBox(s, x, y, w, h, Align.Center)
+
+  <span class="c">/** Shows the input field over `cell`, holding what was typed there. */</span>
+  <span class="k">def</span> edit(cell: Cell): Unit =
+    <span class="k">for</span> (x, y, w, h) &lt;- table.findCell(TableContext.Cell, cell.row, cell.col) <span class="k">do</span>
+      editing = Some(cell)
+      input.resize(x, y, w, h)
+      input.value = sheet.text(cell)
+      input.show()
+      input.takeFocus()
+
+  <span class="c">/** Stores what the input field holds, if a cell is being edited. */</span>
+  <span class="k">def</span> commit(): Unit =
+    <span class="k">for</span> cell &lt;- editing <span class="k">do</span>
+      sheet = sheet.set(cell, input.value)
+      cancel()
+
+  <span class="c">/** Hides the input field; the cell keeps what it had. */</span>
+  <span class="k">def</span> cancel(): Unit =
+    editing = None
+    input.hide()
+    table.redraw()
+
+<span class="k">object</span> Cells:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    Cells().window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_sevenguis_cells.png" alt="Cells"></p>
+<ul>
+<li><strong>A <code>Table</code> stores nothing.</strong> It asks <code>drawCell</code> for each visible cell and header, so 2,600 cells
+cost only what is on screen.</li>
+<li><strong>The table&#x27;s callback runs on every click</strong>, and <code>callbackRow</code> and <code>callbackCol</code> say where. The
+second click of a double-click has <code>App.eventClicks</code> at 1.</li>
+<li><strong>One <code>Input</code> does all the editing.</strong> It&#x27;s made inside the table, so it scrolls with the cells,
+and <code>findCell</code> gives the rectangle to move it to. <code>CallbackTrigger.EnterKeyAlways</code> runs its
+callback on Enter, even when nothing changed.</li>
+<li><strong>Escape</strong>: the input&#x27;s <code>handle</code> hook runs after the <code>Input</code>&#x27;s own handling (cfltk&#x27;s default), and
+returning <code>true</code> keeps the key from reaching the window, which would close it.</li>
+<li>The check tests the parser and the sheet on their own, then drives the window through <code>edit</code>,
+the input field and <code>commit</code>, and reads the texts the table draws.</li>
+</ul>
+<h3 id="things-to-try"><a class="anchor" href="#things-to-try">Things to try</a></h3>
+<ul>
+<li>Undo and Redo for the spreadsheet: <code>Sheet</code> is immutable, so the circle drawer&#x27;s snapshot history
+works unchanged.</li>
+<li>Keep the readers map in <code>Sheet</code> instead of rebuilding it in <code>dependents</code>, and update it in <code>set</code>.</li>
+<li>An fp version of either program: see <a href="tutorial-fp.html">The fp layer</a>.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="tutorial-calculator.html" title="A calculator, step by step">&larr; A calculator, step by step</a><a class="next" href="how-it-works.html" title="How it works, from first principles">How it works, from first principles &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

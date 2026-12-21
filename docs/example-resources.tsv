@@ -117,6 +117,8 @@ learn/recipes/theme_switcher	1.12	0.17	116228096	93766784
 learn/recipes/toolbar_and_status_bar	1.13	0.17	118964224	96846952
 learn/recipes/validated_form	1.12	0.17	115900416	93422720
 learn/recipes/wizard_pages	1.12	0.17	116752384	94585984
+learn/sevenguis/cells	1.14	0.22	126566400	109577320
+learn/sevenguis/circle_drawer	1.15	0.26	123502592	101762128
 learn/tictactoe/step1	1.12	0.15	109084672	36799544
 learn/tictactoe/step2	1.12	0.16	115720192	93652096
 learn/tictactoe/step3	1.13	0.17	115867648	93701248

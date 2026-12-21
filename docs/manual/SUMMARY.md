@@ -32,6 +32,7 @@ Chapter order of the book. `tools/gen-book.py` reads this file.
 - [The fp layer: IO, Resource, Stream](tutorial-fp.md)
 - [Tic-tac-toe, from nothing to a game](tutorial-tictactoe.md)
 - [A calculator, step by step](tutorial-calculator.md)
+- [The 7GUIs: seven classic tasks](tutorial-7guis.md)
 
 # Concepts
 

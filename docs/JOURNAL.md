@@ -235,6 +235,11 @@ The tags and commits are listed in the README's "History" section.
     - Tutorial T2, a calculator in six steps (`tutorial-calculator.md`): a display and one key, a
       `Grid` built from data, a pure `Calc` model, the keyboard through a `handle` hook, resizing,
       a dark theme.
+    - Tutorial T3, the 7GUIs (`tutorial-7guis.md`): tasks 1 to 5 were already ported from go-fltk
+      and are explained and linked; 6 (Circle Drawer: snapshot undo, a modal slider window) and 7
+      (Cells: a formula parser, recomputing only the dependents of a change, cycles) were written
+      from the task descriptions as `examples/learn` programs, as classes whose methods are the
+      actions, since a check can't click.
 
 ## Key decisions, and why
 
