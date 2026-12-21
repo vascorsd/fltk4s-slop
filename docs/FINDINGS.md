@@ -371,10 +371,13 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   ([drawing.html#drawing_fonts](https://www.fltk.org/doc-1.4/drawing.html#drawing_fonts)).
 - **Effect:** a draw hook that throws between a push and its pop leaves the stack unbalanced for
   every later draw.
-- **Here:** 8.5 catches exceptions in hooks but doesn't restore these stacks. `Draw.clipped` and
-  `Surface.drawing` use `try`/`finally` and are fine; raw `pushClip`/`popClip` pairs are not. The
-  examples now all use `Draw.clipped` (34 pairs in 20 files; their screenshots are byte-identical to
-  the baselines). The library doesn't restore the stacks after a throwing hook; no test.
+- **Here:** fixed. FLTK has no getter for these depths, so `Draw` counts the clip and matrix pushes
+  made through it and `SurfaceDevice` its drawing targets. When a hook throws, the trampoline's guard
+  (8.5) pops what that hook left pushed, back to the depths it started with, so nested draws restore
+  only their own. Pushes made through `fltk.sys` directly aren't counted. `Draw.clipped`,
+  `Draw.withMatrix` and `Surface.drawing` still pop in `finally`, and the examples use them.
+- **Test:** `regress/draw_stacks_after_throw` (a later draw on the same surface came out clipped and
+  scaled before the fix).
 - **Source:** [research/fltk-docs.md](research/fltk-docs.md) N11 (manual only).
 
 ---

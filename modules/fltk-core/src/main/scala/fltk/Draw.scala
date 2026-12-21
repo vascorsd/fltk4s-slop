@@ -18,6 +18,15 @@ import fltk.sys.{draw => d}
   * window-relative (a widget's own area is `w.x, w.y, w.w, w.h`).
   */
 object Draw:
+  // Pushes made through Draw and not popped yet. FLTK has no getter for its
+  // stacks' depth; Callbacks.guard uses these to pop what a throwing hook
+  // left pushed (FINDINGS 4.6).
+  private[fltk] var clipDepth   = 0
+  private[fltk] var matrixDepth = 0
+  /** Pops the clip and matrix pushes made since the depths were `clip` and `matrix`. */
+  private[fltk] def unwindTo(clip: Int, matrix: Int): Unit =
+    while clipDepth > clip do popClip()
+    while matrixDepth > matrix do popMatrix()
   // ------------------------------------------------------------- color ----
   def drawColor_=(c: Color): Unit = setDrawColor(c)
   def setDrawColor(c: Color): Unit                 = d.Fl_set_color_int(c.code.toUInt)
@@ -25,9 +34,9 @@ object Draw:
   def drawColor: Color                             = Color(d.Fl_get_color().toInt)
 
   // -------------------------------------------------------------- clip ----
-  def pushClip(x: Int, y: Int, w: Int, h: Int): Unit = d.Fl_push_clip(x, y, w, h)
-  def pushNoClip(): Unit                             = d.Fl_push_no_clip()
-  def popClip(): Unit                                = d.Fl_pop_clip()
+  def pushClip(x: Int, y: Int, w: Int, h: Int): Unit = { d.Fl_push_clip(x, y, w, h); clipDepth += 1 }
+  def pushNoClip(): Unit                             = { d.Fl_push_no_clip(); clipDepth += 1 }
+  def popClip(): Unit                                = { d.Fl_pop_clip(); if clipDepth > 0 then clipDepth -= 1 }
   /** Runs `body` with drawing clipped to the rectangle. */
   inline def clipped[A](x: Int, y: Int, w: Int, h: Int)(inline body: => A): A =
     pushClip(x, y, w, h)
@@ -105,8 +114,8 @@ object Draw:
   def endComplexPolygon(): Unit  = d.Fl_end_complex_polygon()
 
   // ---------------------------------------------------- transformations ----
-  def pushMatrix(): Unit                        = d.Fl_push_matrix()
-  def popMatrix(): Unit                         = d.Fl_pop_matrix()
+  def pushMatrix(): Unit                        = { d.Fl_push_matrix(); matrixDepth += 1 }
+  def popMatrix(): Unit                         = { d.Fl_pop_matrix(); if matrixDepth > 0 then matrixDepth -= 1 }
   /** Runs `body` with its own copy of the transformation matrix. */
   inline def withMatrix[A](inline body: => A): A =
     pushMatrix()

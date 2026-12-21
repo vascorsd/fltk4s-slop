@@ -133,6 +133,7 @@ regress/close_attached_buffer	1.12	0.16	114327552	92243048
 regress/delete_then_nested_loop	1.11	0.16	114163712	92095568
 regress/dialog_choice_empty	1.11	0.27	112771072	38913080
 regress/draw_hook_throws	1.13	0.17	114540544	92292176
+regress/draw_stacks_after_throw	1.09	0.14	108806144	36095056
 regress/empty_menu_popup	1.11	0.15	107413504	35177528
 regress/event_dispatch	1.09	0.13	105545728	33686608
 regress/gc_during_nested_loop	1.09	0.82	111968256	37897296

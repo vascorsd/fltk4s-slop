@@ -27,6 +27,9 @@ trait SurfaceDevice extends AutoCloseable:
 
 object SurfaceDevice:
   private var stack: List[SurfaceDevice] = Nil
+  private[fltk] def depth: Int = stack.length
+  /** Pops the drawing targets pushed since the depth was `n`. */
+  private[fltk] def unwindTo(n: Int): Unit = while stack.length > n do popCurrent()
 
   /** Makes `d` the drawing target until the matching [[popCurrent]]. */
   def pushCurrent(d: SurfaceDevice): Unit =

@@ -129,10 +129,9 @@ Smaller and provable first.
    find the widgets from outside (`harness.Find`), so the programs carry no test code. The manual
    copies whole files (`<!-- snippet: path -->`). Done: 28 recipes (24 added on 2026-12-20, by category: buttons and input, layout, menus, dialogs, lists, drawing, timers and threads, keys, look and feel), T1 tic-tac-toe. The checks drive the widgets through their API (`harness.Find.press`, `enter`, `pickMenuItem`): cfltk can't set event data, so key and mouse handling isn't checked. Next: T2
    calculator, T3 7GUIs, then the larger ones; more recipes from the catalog.
-4. **Open items from the research notes**: 4.6 (drawing stacks unbalanced when a draw hook throws
-   between a raw push and pop; the examples use `Draw.clipped`/`withMatrix`, which pop in `finally`), cfltk's tree
-   open/close icon leak (3.15, upstream; not fixable here). Ideas for fltk-effect in
-   [research/fp-architectures.md](research/fp-architectures.md).
+4. **Ideas for fltk-effect** in [research/fp-architectures.md](research/fp-architectures.md). (The
+   other research items are done or upstream's: cfltk's tree open/close icon leak, FINDINGS 3.15,
+   can't be fixed here.)
 5. **An intermittent failure to watch:** `go/timeout` once ended abnormally in a full core smoke
     run (2026-12-19); 86 reruns all passed. The likely cause, since fixed: the core harness counted
     the self-test's deadline from process start, so a slow start left it less time. If it recurs,

@@ -94,13 +94,21 @@ private[fltk] object Callbacks:
     }
 
   /** Never lets an exception unwind into C (undefined behaviour): non-fatal
-    * ones go to [[App.onError]], fatal ones abort the process.
+    * ones go to [[App.onError]], fatal ones abort the process. After a
+    * non-fatal one, the clip and matrix pushes (through `Draw`) and drawing
+    * targets (`SurfaceDevice.pushCurrent`) the hook left behind are popped:
+    * FLTK needs them balanced when a draw returns (FINDINGS 4.6).
     */
   def guard[A](fallback: A)(body: => A): A =
     depth += 1
+    val clip     = Draw.clipDepth
+    val matrix   = Draw.matrixDepth
+    val surfaces = SurfaceDevice.depth
     try body
     catch
       case NonFatal(t) =>
+        try { Draw.unwindTo(clip, matrix); SurfaceDevice.unwindTo(surfaces) }
+        catch case NonFatal(u) => t.addSuppressed(u)
         App.reportError(t)
         fallback
       case t: Throwable =>

@@ -442,10 +442,13 @@ must be balanced when a draw returns. The current font is not kept between draws
 (<a href="https://www.fltk.org/doc-1.4/drawing.html#drawing_fonts">drawing.html#drawing_fonts</a>).</li>
 <li><strong>Effect:</strong> a draw hook that throws between a push and its pop leaves the stack unbalanced for
 every later draw.</li>
-<li><strong>Here:</strong> 8.5 catches exceptions in hooks but doesn&#x27;t restore these stacks. <code>Draw.clipped</code> and
-<code>Surface.drawing</code> use <code>try</code>/<code>finally</code> and are fine; raw <code>pushClip</code>/<code>popClip</code> pairs are not. The
-examples now all use <code>Draw.clipped</code> (34 pairs in 20 files; their screenshots are byte-identical to
-the baselines). The library doesn&#x27;t restore the stacks after a throwing hook; no test.</li>
+<li><strong>Here:</strong> fixed. FLTK has no getter for these depths, so <code>Draw</code> counts the clip and matrix pushes
+made through it and <code>SurfaceDevice</code> its drawing targets. When a hook throws, the trampoline&#x27;s guard
+(8.5) pops what that hook left pushed, back to the depths it started with, so nested draws restore
+only their own. Pushes made through <code>fltk.sys</code> directly aren&#x27;t counted. <code>Draw.clipped</code>,
+<code>Draw.withMatrix</code> and <code>Surface.drawing</code> still pop in <code>finally</code>, and the examples use them.</li>
+<li><strong>Test:</strong> <code>regress/draw_stacks_after_throw</code> (a later draw on the same surface came out clipped and
+scaled before the fix).</li>
 <li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N11 (manual only).</li>
 </ul>
 <hr>
