@@ -324,6 +324,19 @@ for <code>bundled</code>, Arch Linux for <code>system</code>, with cfltk 1.5.24 
 their FLTK doesn&#x27;t have, which only <code>--exclude-libs</code> gets rid of, since Scala Native exports
 everything; and cfltk&#x27;s CMake links FLTK&#x27;s static targets even for a shared libcfltk.</li>
 </ul></li>
+<li><p><strong>Gaps and open items</strong> (2026-12-21)</p>
+<ul>
+<li>The examples&#x27; last raw calls that cfltk can serve got typed wrappers: custom box drawing
+(<code>App.setFrameTypeCb</code>, through 32 fixed C functions since FLTK passes the function nothing to
+tell box types apart), <code>setSystemScheme</code>, <code>setVisual</code>, <code>clearFocus</code>, <code>clearBelowMouse</code>,
+<code>Screen.scalingPerScreen</code>. Porting the box type showed that zfltk passed a negative border.</li>
+<li>A planned change turned out to rest on a wrong claim: fltk-rs doesn&#x27;t reject strings with a
+NUL, it cuts them as this binding does; its FAQ says otherwise. The docs now follow its code.</li>
+<li><code>events</code> gives a widget&#x27;s handle hook back when its last subscriber leaves, so the widget can
+be claimed afterwards.</li>
+<li>A draw hook that throws no longer leaves clip or matrix pushes behind: <code>Draw</code> counts them and
+the trampolines&#x27; guard pops them. Each fix has a test that was seen failing without it.</li>
+</ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
 <div class="table-wrap"><table>

@@ -56,9 +56,10 @@ target/out/native0.5/scala-3.10.1/fp/fp --soak     # 5 minutes, the same through
 git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"   # must print nothing
 ```
 
-Latest results (2026-12-20, after the checks stopped injecting input): clean build with no
-warnings, core smoke 236/236, fp smoke 151/151, fp-compare 130 identical, 0 different, 30 skipped
-(`compare-skip.txt`), stress passed, core and fp soaks passed (60 s each). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
+Latest results (2026-12-21, after the typed wrappers and the draw-stack fix): core smoke 238/238,
+fp smoke 151/151, fp-compare 130 identical, 0 different, 30 skipped (`compare-skip.txt`), stress
+passed. Earlier (2026-12-20): clean build with no warnings, core and fp soaks passed (60 s each).
+On Linux, in containers: 9 examples per build (`tools/linux/test.sh`). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
 included a clean build is in the message of commit `6edb57a`.
 
 ## How the tests work, and how to add one

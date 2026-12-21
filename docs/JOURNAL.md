@@ -221,6 +221,18 @@ The tags and commits are listed in the README's "History" section.
       their FLTK doesn't have, which only `--exclude-libs` gets rid of, since Scala Native exports
       everything; and cfltk's CMake links FLTK's static targets even for a shared libcfltk.
 
+21. **Gaps and open items** (2026-12-21)
+    - The examples' last raw calls that cfltk can serve got typed wrappers: custom box drawing
+      (`App.setFrameTypeCb`, through 32 fixed C functions since FLTK passes the function nothing to
+      tell box types apart), `setSystemScheme`, `setVisual`, `clearFocus`, `clearBelowMouse`,
+      `Screen.scalingPerScreen`. Porting the box type showed that zfltk passed a negative border.
+    - A planned change turned out to rest on a wrong claim: fltk-rs doesn't reject strings with a
+      NUL, it cuts them as this binding does; its FAQ says otherwise. The docs now follow its code.
+    - `events` gives a widget's handle hook back when its last subscriber leaves, so the widget can
+      be claimed afterwards.
+    - A draw hook that throws no longer leaves clip or matrix pushes behind: `Draw` counts them and
+      the trampolines' guard pops them. Each fix has a test that was seen failing without it.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |
