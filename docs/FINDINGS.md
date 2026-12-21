@@ -675,7 +675,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   over a label already drawn.
 - `Fl_Widget::draw_label()` (protected, [FL]/FL/Fl_Widget.H#L227), so a draw hook can't draw the
   label at a chosen point of its own drawing; `fltktest/RotatedText` lets the Frame's own draw
-  (box, then label) run first and draws over it.
+  (box, then label) run first and draws over it. A plain label and its image can be drawn the way
+  `fl_normal_label` does: label font and color, then `Draw.drawTextBox(..., image = w.image)`
+  (`fl_draw` with an image, cfltk's `Fl_draw5`), as `fltktest/Device`'s buttons do.
 - `Fl_Widget::horizontal_label_margin`, `vertical_label_margin` and `label_image_spacing`
   (new in FLTK 1.4, [FL]/FL/Fl_Widget.H#L700-L725): `fltktest/Label` shows their three sliders,
   which do nothing.
@@ -712,6 +714,12 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   tables ([FL]/src/xutf8/headers/case.h) are their own, so `fltktest/Utf8` changes case with Java's
   per-character mapping (the same result for its string; its check compares with FLTK's tables'
   result) and writes `fl_utf8decode` out, CP1252 fallback included ([FL]/src/fl_utf8.cxx#L724-L796).
+- `Fl_PostScript_File_Device` ([FL]/FL/Fl_PostScript.H#L78), `Fl_PDF_File_Surface`
+  ([FL]/FL/Fl_PDF_File_Surface.H#L31), `Fl_Image_Surface::mask` ([FL]/FL/Fl_Image_Surface.H#L85) and
+  `Fl_Window::default_icon` ([FL]/FL/Fl_Window.H#L383): `fltktest/Device` leaves those operations
+  out (their buttons are there, inactive) and sets the main window's own icon. Nor the result of
+  `Fl_SVG_File_Surface::close()` ([FL]/FL/Fl_SVG_File_Surface.H#L77): cfltk's `_delete` drops it,
+  so a failed write can't be reported.
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 
 Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1 (rechecked each entry

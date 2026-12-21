@@ -74,7 +74,7 @@ SAFETY_NOTES = {
     "test/handle_keys.cxx": "safety: a button copies the text to the clipboard; the self-test must not press it",
     "test/fonts.cxx": "safety: Save writes a file the user picks; the self-test must not save",
     "test/editor.cxx": "safety: Save writes a file the user picks; the self-test must not save",
-    "test/device.cxx": "safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not",
+    "test/device.cxx": "safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not. Its Fl_Copy_Surface operation copies to the clipboard; a port must leave it out",
     "test/pixmap_browser.cxx": "safety: prints, or writes an SVG file the user picks; the self-test must not",
     "test/mandelbrot.cxx": "safety: a button prints (`Fl_Printer`); the self-test must not press it",
     "test/tree.fl": "safety: a button reads an `Fl_Preferences` file the user picks (read only)",

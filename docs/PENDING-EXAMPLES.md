@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 106 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 4 pending, 7 pending (FLUID) (167 programs).
+Summary: 107 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 3 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -65,6 +65,7 @@ Summary: 106 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 4
 | [`test/coordinates.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/coordinates.cxx) | 126 | Coordinate demonstration program | ported | `fltktest/coordinates_check` |
 | [`test/cursor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/cursor.cxx) | 127 | Cursor test program | ported | `fltktest/cursor_check` |
 | [`test/curve.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/curve.cxx) | 100 | Curve test program | ported | `fltkhs/curve_check` |
+| [`test/device.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/device.cxx) | 786 | Device test program | ported | `fltktest/device_check` |
 | [`test/doublebuffer.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/doublebuffer.cxx) | 111 | Double-buffering test program | ported | `fltktest/doublebuffer_check` |
 | [`test/fast_slow.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fast_slow.fl) | 37 | Slider callbacks on every move vs. only on release | ported | `fltktest/fast_slow_check` |
 | [`test/file_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/file_chooser.cxx) | 412 | File chooser test program | ported | `fltktest/file_chooser_test_check` |
@@ -176,7 +177,6 @@ Summary: 106 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 4
 | [`test/demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/demo.cxx) | 659 | Main demo program | skip (safety) | runs the other test programs with `system()` |
 | [`test/terminal.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/terminal.fl) | 2186 | Fl_Terminal test program | skip (safety) | runs the commands typed in its command field (`popen`) |
 | [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | pending | safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
-| [`test/device.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/device.cxx) | 786 | Device test program | pending | safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not |
 | [`test/editor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/editor.cxx) | 1105 | A simple text editor program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/checkers.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/checkers.cxx) | 1363 | Checkers game | pending (FLUID) | UI in `checkers_pieces.fl`: translate it by hand |

@@ -165,13 +165,20 @@ object Draw:
   def drawText(s: String, x: Int, y: Int): Unit = Zone(d.Fl_draw(toCString(s), x, y))
   /** Rotated text (degrees counter-clockwise). */
   def drawTextAngled(angle: Int, s: String, x: Int, y: Int): Unit = Zone(d.Fl_draw2(angle, toCString(s), x, y))
-  /** Text aligned inside a box, with `@` symbols and line breaks (like labels). */
-  def drawTextBox(s: String, x: Int, y: Int, w: Int, h: Int, align: Align, drawSymbols: Boolean = true): Unit =
+  /** Text aligned inside a box, with `@` symbols and line breaks (like labels).
+    * With an `image`, the image is placed with the text as a label's would be
+    * (`fl_draw(str, x, y, w, h, align, img)`: by default above the text), which
+    * is how a draw hook can draw its widget's label and image: FLTK's
+    * `draw_label()` is protected (docs/FINDINGS.md §9).
+    */
+  def drawTextBox(s: String, x: Int, y: Int, w: Int, h: Int, align: Align, drawSymbols: Boolean = true,
+      image: Option[Image] = None): Unit =
     Zone {
       // cfltk reads the image through this pointer unconditionally (`*img`):
-      // it must point at a NULL image, not be NULL itself.
-      val noImage = alloc[Ptr[Byte]]()
-      d.Fl_draw5(toCString(s), x, y, w, h, align.code, noImage, if drawSymbols then 1 else 0)
+      // it must point at an image or NULL, not be NULL itself.
+      val img = alloc[Ptr[Byte]]()
+      image.foreach(i => !img = i.imagePtr.asInstanceOf[Ptr[Byte]])
+      d.Fl_draw5(toCString(s), x, y, w, h, align.code, img, if drawSymbols then 1 else 0)
     }
   def drawRtl(s: String, x: Int, y: Int): Unit =
     Zone(d.Fl_rtl_draw(toCString(s), strlenBytes(s), x, y))

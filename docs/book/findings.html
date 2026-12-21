@@ -743,7 +743,9 @@ them the same way from bound getters. cfltk&#x27;s custom items also run FLTK&#x
 over a label already drawn.</li>
 <li><code>Fl_Widget::draw_label()</code> (protected, [FL]/FL/Fl_Widget.H#L227), so a draw hook can&#x27;t draw the
 label at a chosen point of its own drawing; <code>fltktest/RotatedText</code> lets the Frame&#x27;s own draw
-(box, then label) run first and draws over it.</li>
+(box, then label) run first and draws over it. A plain label and its image can be drawn the way
+<code>fl_normal_label</code> does: label font and color, then <code>Draw.drawTextBox(..., image = w.image)</code>
+(<code>fl_draw</code> with an image, cfltk&#x27;s <code>Fl_draw5</code>), as <code>fltktest/Device</code>&#x27;s buttons do.</li>
 <li><code>Fl_Widget::horizontal_label_margin</code>, <code>vertical_label_margin</code> and <code>label_image_spacing</code>
 (new in FLTK 1.4, [FL]/FL/Fl_Widget.H#L700-L725): <code>fltktest/Label</code> shows their three sliders,
 which do nothing.</li>
@@ -780,6 +782,12 @@ cfltk&#x27;s <code>Fl_contrast</code> takes no <code>context</code> or <code>siz
 tables ([FL]/src/xutf8/headers/case.h) are their own, so <code>fltktest/Utf8</code> changes case with Java&#x27;s
 per-character mapping (the same result for its string; its check compares with FLTK&#x27;s tables&#x27;
 result) and writes <code>fl_utf8decode</code> out, CP1252 fallback included ([FL]/src/fl_utf8.cxx#L724-L796).</li>
+<li><code>Fl_PostScript_File_Device</code> ([FL]/FL/Fl_PostScript.H#L78), <code>Fl_PDF_File_Surface</code>
+([FL]/FL/Fl_PDF_File_Surface.H#L31), <code>Fl_Image_Surface::mask</code> ([FL]/FL/Fl_Image_Surface.H#L85) and
+<code>Fl_Window::default_icon</code> ([FL]/FL/Fl_Window.H#L383): <code>fltktest/Device</code> leaves those operations
+out (their buttons are there, inactive) and sets the main window&#x27;s own icon. Nor the result of
+<code>Fl_SVG_File_Surface::close()</code> ([FL]/FL/Fl_SVG_File_Surface.H#L77): cfltk&#x27;s <code>_delete</code> drops it,
+so a failed write can&#x27;t be reported.</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>
 <p>Sources: <a href="fltk-upstream-status.html">research/fltk-upstream-status.md</a> §1 (rechecked each entry

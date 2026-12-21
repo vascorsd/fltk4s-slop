@@ -475,8 +475,12 @@ window-relative (a widget&#x27;s own area is <code>w.x, w.y, w.w, w.h</code>).</
 <li><a href="../sys/draw.html#Fl_draw2"><code>Fl_draw2</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw</code> — cfltk: <code>if (!fl_graphics_driver) return; fl_open_display(); fl_draw(angle, str, x, y)</code></li>
 </ul>
 <h3 id="drawTextBox"><a class="anchor" href="#drawTextBox"><code>drawTextBox</code></a></h3>
-<pre><code class="language-scala"><span class="k">def</span> drawTextBox(s: String, x: Int, y: Int, w: Int, h: Int, align: Align, drawSymbols: Boolean = true): Unit</code></pre>
-<p>Text aligned inside a box, with <code>@</code> symbols and line breaks (like labels).</p>
+<pre><code class="language-scala"><span class="k">def</span> drawTextBox(s: String, x: Int, y: Int, w: Int, h: Int, align: Align, drawSymbols: Boolean = true, image: Option[Image] = None): Unit</code></pre>
+<p>Text aligned inside a box, with <code>@</code> symbols and line breaks (like labels).
+With an <code>image</code>, the image is placed with the text as a label&#x27;s would be
+(<code>fl_draw(str, x, y, w, h, align, img)</code>: by default above the text), which
+is how a draw hook can draw its widget&#x27;s label and image: FLTK&#x27;s
+<code>draw_label()</code> is protected (docs/FINDINGS.md §9).</p>
 <ul>
 <li><a href="../sys/draw.html#Fl_draw5"><code>Fl_draw5</code></a> → C++ <code>fl_open_display</code>, <code>fl_draw</code> — cfltk: 3-line body in <code>cfl_draw.cpp</code></li>
 </ul>

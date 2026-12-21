@@ -336,6 +336,10 @@ The tags and commits are listed in the README's "History" section.
       for each resized row or column (`CONTEXT_RC_RESIZE`, the table being `FL_WHEN_CHANGED`).
       utf8, without its command-line starting point (argv). cfltk has none of FLTK's UTF-8
       helpers; the port uses Scala's, checked against FLTK's own case tables for its string.
+      device, without its clipboard copy (safety) and its PostScript, PDF and mask operations
+      (not in cfltk). Core's `Draw.drawTextBox` takes an image, so a draw hook can draw its
+      widget's label and image as `draw_label()` would. The check reads the drawing back, opens and
+      closes the image windows, and writes the SVG to a temp dir; it never prints.
 
 ## Key decisions, and why
 
@@ -396,7 +400,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 11 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 10 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
