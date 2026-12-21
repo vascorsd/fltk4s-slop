@@ -352,6 +352,12 @@ no license stated, so we take the task, not any code) and
 
 ### T4. Intermediate: an address book (forms and CRUD)
 
+> **Status (2026-12-21):** written as [tutorial-address-book.md](../manual/tutorial-address-book.md),
+> in 8 steps (`examples/learn/src/main/scala/addressbook/step1` to `step8`). Changes from the plan:
+> Save/Reset/Defaults and the dirty `*` come in step 2 with the model; the menu is a `MenuBar` (a
+> `SysMenuBar` is mentioned); the list's columns are surname, name and category. The step 5 check
+> answers the real `Dialog.choice2` question from a timer.
+
 **End result.** A main window split by a `Tile`: on the left a filtered list of contacts with a search
 field; on the right a form (name, surname, e-mail, phone as text, birthday as text with
 validation, a "favourite" check box, a category `Choice`). Buttons: New, Save, Reset, Defaults,

@@ -33,6 +33,7 @@ Chapter order of the book. `tools/gen-book.py` reads this file.
 - [Tic-tac-toe, from nothing to a game](tutorial-tictactoe.md)
 - [A calculator, step by step](tutorial-calculator.md)
 - [The 7GUIs: seven classic tasks](tutorial-7guis.md)
+- [An address book: forms, lists and files](tutorial-address-book.md)
 
 # Concepts
 

@@ -240,6 +240,12 @@ The tags and commits are listed in the README's "History" section.
       (Cells: a formula parser, recomputing only the dependents of a change, cycles) were written
       from the task descriptions as `examples/learn` programs, as classes whose methods are the
       actions, since a check can't click.
+    - Tutorial T4, an address book in 8 steps (`tutorial-address-book.md`): a `Grid` form, a
+      `Contact` model with validation, a list with search in a `Tile`, questions before losing
+      changes, a menu bar, `Preferences` storage, a sortable `TableRow`. Writing it ran into two
+      guards and gotchas the library already documents (clearing a browser from its own callback is
+      refused; `@` in a label starts a symbol), and showed that a check can answer a real question
+      dialog by pressing its button from a timer.
 
 ## Key decisions, and why
 

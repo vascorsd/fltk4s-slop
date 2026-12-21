@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>An address book: forms, lists and files - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="chapter-item"><a href="tutorial-tictactoe.html"><strong>13.</strong> Tic-tac-toe, from nothing to a game</a></li>
+<li class="chapter-item"><a href="tutorial-calculator.html"><strong>14.</strong> A calculator, step by step</a></li>
+<li class="chapter-item"><a href="tutorial-7guis.html"><strong>15.</strong> The 7GUIs: seven classic tasks</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-address-book.html"><strong>16.</strong> An address book: forms, lists and files</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="how-it-works.html"><strong>17.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>18.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>19.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>20.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>21.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>22.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>23.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>24.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>25.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>26.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>27.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>28.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>29.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>30.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>31.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>32.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>33.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>34.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>35.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>36.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>37.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>38.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>39.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>40.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>41.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>42.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="readme.html"><strong>43.</strong> Research notes</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>44.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="fltk-docs.html"><strong>45.</strong> The FLTK manual, checked</a></li>
+<li class="chapter-item"><a href="fltk-upstream-status.html"><strong>46.</strong> Upstream status of our findings</a></li>
+<li class="chapter-item"><a href="moalyousef-ecosystem.html"><strong>47.</strong> The cfltk/fltk-rs ecosystem</a></li>
+<li class="chapter-item"><a href="fp-architectures.html"><strong>48.</strong> Functional UI architectures</a></li>
+<li class="chapter-item"><a href="gc-cpp-interop.html"><strong>49.</strong> GC&#x27;d languages and C++ toolkits</a></li>
+<li class="chapter-item"><a href="recipe-catalog.html"><strong>50.</strong> Recipe and tutorial catalog</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>51.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="an-address-book-forms-lists-and-files"><a class="anchor" href="#an-address-book-forms-lists-and-files">An address book: forms, lists and files</a></h1>
+<p>This chapter builds an address book in eight steps. It starts with a form, then reads and writes a
+<code>Contact</code> through it, checks the fields as they&#x27;re typed, and adds a searchable list. Then it asks
+before unsaved changes are lost, adds a menu bar, keeps the contacts in a file, and turns the list
+into a sortable table. It follows <a href="tutorial-7guis.html">the 7GUIs</a>, whose CRUD task is a smaller
+version of the same idea, but doesn&#x27;t need it.</p>
+<p>Each step is a directory in <code>examples/learn/src/main/scala/addressbook/</code> (<code>step1</code> to <code>step8</code>) that
+compiles with fltk-core alone. Run one with</p>
+<pre><code class="language-sh">examples/learn/run.sh addressbook.step8.AddressBook</code></pre>
+<p>The code below is copied from those files by <code>tools/gen-book.py</code>, which refuses to build the manual
+if they differ. From step 3 on, only the new parts are shown; each step&#x27;s directory has the whole
+program. <code>examples/upstream/smoke.sh learn/addressbook</code> checks every step. From step 2 on, the window
+is a class whose fields are its widgets, so a check can reach them and call what a click would.</p>
+<h2 id="step-1-the-form"><a class="anchor" href="#step-1-the-form">Step 1: the form</a></h2>
+<pre><code class="language-scala"><span class="k">package</span> addressbook.step1
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** Step 1: the form alone, laid out by a Grid. */</span>
+<span class="k">object</span> AddressBook:
+  <span class="k">val</span> categories = List(<span class="s">&quot;Family&quot;</span>, <span class="s">&quot;Friends&quot;</span>, <span class="s">&quot;Work&quot;</span>, <span class="s">&quot;Other&quot;</span>)
+
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(420, 290, <span class="s">&quot;Address book&quot;</span>)
+    <span class="k">val</span> grid   = Grid(0, 0, 420, 290)
+    grid.setLayout(rows = 8, cols = 2, margin = 10, gap = 6)
+
+    <span class="c">// One row of the form: a caption on the left, the field on the right.</span>
+    <span class="k">def</span> row[W &lt;: Widget](r: Int, caption: String, field: W): W =
+      <span class="k">val</span> label = Frame()
+      label.label = caption
+      label.align = Align.Right | Align.Inside
+      grid.setWidget(label, r, 0)
+      grid.setWidget(field, r, 1)
+      grid.setRowHeight(r, 28)
+      grid.setRowWeight(r, 0) <span class="c">// a fixed height: extra space goes to the last row</span>
+      field
+
+    <span class="k">val</span> name      = row(0, <span class="s">&quot;Name&quot;</span>, Input())
+    <span class="k">val</span> surname   = row(1, <span class="s">&quot;Surname&quot;</span>, Input())
+    <span class="k">val</span> email     = row(2, <span class="s">&quot;E-mail&quot;</span>, Input())
+    <span class="k">val</span> phone     = row(3, <span class="s">&quot;Phone&quot;</span>, Input())
+    <span class="k">val</span> birthday  = row(4, <span class="s">&quot;Birthday&quot;</span>, Input())
+    <span class="k">val</span> favourite = row(5, <span class="s">&quot;&quot;</span>, CheckButton())
+    <span class="k">val</span> category  = row(6, <span class="s">&quot;Category&quot;</span>, Choice())
+    favourite.label = <span class="s">&quot;Favourite&quot;</span>
+    birthday.tooltip = <span class="s">&quot;Year-month-day, like 1990-12-31&quot;</span>
+    category.addChoice(categories.mkString(<span class="s">&quot;|&quot;</span>))
+    category.value = 1
+
+    <span class="c">// The captions keep their width; the fields take the rest.</span>
+    grid.setColWidth(0, 80)
+    grid.setColWeight(0, 0)
+    grid.setColWeight(1, 1)
+    grid.end()
+
+    window.resizable(grid)
+    window.sizeRange(300, 290)
+    window.end()
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_addressbook_step1.png" alt="Step 1"></p>
+<ul>
+<li><strong>A <code>Grid</code> lines up captions and fields.</strong> <code>row</code> puts a caption in column 0 and a field in column
+1, then fixes the row&#x27;s height. A widget made while the grid is open becomes its child, and
+<code>setWidget</code> says which cell it goes in. Sizes given to the widgets don&#x27;t matter: the grid sets them.</li>
+<li><strong>Weights decide who gets the spare room.</strong> Column 0 has weight 0 and a width of 80, so the
+captions keep their size, and column 1 takes all the extra width. The field rows have weight 0
+too, so extra height goes to the empty last row, and the form stays at the top.</li>
+<li><code>sizeRange(300, 290)</code> stops the window from shrinking below what the form needs.</li>
+</ul>
+<h2 id="step-2-a-contact-in-and-out-of-the-form"><a class="anchor" href="#step-2-a-contact-in-and-out-of-the-form">Step 2: a Contact, in and out of the form</a></h2>
+<p>The form edits plain data:</p>
+<pre><code class="language-scala"><span class="k">package</span> addressbook.step2
+
+<span class="c">/** One person in the address book: the fields as typed, plain data. */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Contact(
+    name: String = <span class="s">&quot;&quot;</span>,
+    surname: String = <span class="s">&quot;&quot;</span>,
+    email: String = <span class="s">&quot;&quot;</span>,
+    phone: String = <span class="s">&quot;&quot;</span>,
+    birthday: String = <span class="s">&quot;&quot;</span>,
+    favourite: Boolean = false,
+    category: String = <span class="s">&quot;Friends&quot;</span>,
+):
+  <span class="c">/** &quot;Surname, Name&quot;, for titles and lists. */</span>
+  <span class="k">def</span> title: String = Seq(surname, name).map(_.trim).filter(_.nonEmpty).mkString(<span class="s">&quot;, &quot;</span>) <span class="k">match</span>
+    <span class="k">case</span> <span class="s">&quot;&quot;</span> =&gt; <span class="s">&quot;(no name)&quot;</span>
+    <span class="k">case</span> t  =&gt; t
+
+<span class="k">object</span> Contact:
+  <span class="k">val</span> categories = List(<span class="s">&quot;Family&quot;</span>, <span class="s">&quot;Friends&quot;</span>, <span class="s">&quot;Work&quot;</span>, <span class="s">&quot;Other&quot;</span>)</code></pre>
+<pre><code class="language-scala"><span class="k">package</span> addressbook.step2
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** Step 2: the form shows a Contact and reads one back. Save, Reset and
+  * Defaults; a `*` in the title while there are unsaved changes.
+  */</span>
+<span class="k">final</span> <span class="k">class</span> AddressBook:
+  <span class="c">/** The contact as last saved: Reset goes back to it. */</span>
+  <span class="k">var</span> saved = Contact(<span class="s">&quot;Jane&quot;</span>, <span class="s">&quot;Doe&quot;</span>, <span class="s">&quot;jane@example.org&quot;</span>, <span class="s">&quot;+1 555 0100&quot;</span>, <span class="s">&quot;1990-04-01&quot;</span>, favourite = true)
+
+  <span class="k">val</span> window = Window(420, 330, <span class="s">&quot;Address book&quot;</span>)
+  <span class="k">val</span> grid   = Grid(0, 0, 420, 330)
+  grid.setLayout(rows = 9, cols = 2, margin = 10, gap = 6)
+
+  <span class="k">private</span> <span class="k">def</span> row[W &lt;: Widget](r: Int, caption: String, field: W): W =
+    <span class="k">val</span> label = Frame()
+    label.label = caption
+    label.align = Align.Right | Align.Inside
+    grid.setWidget(label, r, 0)
+    grid.setWidget(field, r, 1)
+    grid.setRowHeight(r, 28)
+    grid.setRowWeight(r, 0)
+    field
+
+  <span class="k">val</span> name      = row(0, <span class="s">&quot;Name&quot;</span>, Input())
+  <span class="k">val</span> surname   = row(1, <span class="s">&quot;Surname&quot;</span>, Input())
+  <span class="k">val</span> email     = row(2, <span class="s">&quot;E-mail&quot;</span>, Input())
+  <span class="k">val</span> phone     = row(3, <span class="s">&quot;Phone&quot;</span>, Input())
+  <span class="k">val</span> birthday  = row(4, <span class="s">&quot;Birthday&quot;</span>, Input())
+  <span class="k">val</span> favourite = row(5, <span class="s">&quot;&quot;</span>, CheckButton())
+  <span class="k">val</span> category  = row(6, <span class="s">&quot;Category&quot;</span>, Choice())
+  favourite.label = <span class="s">&quot;Favourite&quot;</span>
+  birthday.tooltip = <span class="s">&quot;Year-month-day, like 1990-12-31&quot;</span>
+  category.addChoice(Contact.categories.mkString(<span class="s">&quot;|&quot;</span>))
+
+  <span class="c">// The buttons, in the last row, right-aligned by a spacer.</span>
+  <span class="k">val</span> buttons = Flex.row()
+  Frame()
+  <span class="k">val</span> defaults = Button(); defaults.label = <span class="s">&quot;Defaults&quot;</span>
+  <span class="k">val</span> reset    = Button(); reset.label = <span class="s">&quot;Reset&quot;</span>
+  <span class="k">val</span> save     = ReturnButton(); save.label = <span class="s">&quot;Save&quot;</span> <span class="c">// Enter presses it</span>
+  <span class="k">for</span> b &lt;- List(defaults, reset, save) <span class="k">do</span> buttons.fixed(b, 80)
+  buttons.end()
+  grid.setWidget(buttons, 8 to 8, 0 to 1)
+  grid.setRowHeight(8, 30)
+  grid.setRowWeight(8, 0)
+  grid.setColWidth(0, 80)
+  grid.setColWeight(0, 0)
+  grid.setColWeight(1, 1)
+  grid.end()
+  window.resizable(grid)
+  window.sizeRange(300, 330)
+  window.end()
+
+  <span class="c">/** What the form holds now. */</span>
+  <span class="k">def</span> read: Contact = Contact(name.value, surname.value, email.value, phone.value, birthday.value,
+    favourite.isChecked, category.choice.getOrElse(<span class="s">&quot;&quot;</span>))
+
+  <span class="c">/** Puts `c` in the form. Setting values from code runs no callbacks. */</span>
+  <span class="k">def</span> show(c: Contact): Unit =
+    name.value = c.name
+    surname.value = c.surname
+    email.value = c.email
+    phone.value = c.phone
+    birthday.value = c.birthday
+    favourite.setChecked(c.favourite)
+    category.value = Contact.categories.indexOf(c.category)
+    changed()
+
+  <span class="c">/** Something in the form changed: is it different from what&#x27;s saved? */</span>
+  <span class="k">def</span> changed(): Unit =
+    window.label = s<span class="s">&quot;${saved.title} - Address book${if read != saved then &quot;</span> *<span class="s">&quot; else &quot;</span><span class="s">&quot;}&quot;</span>
+
+  <span class="c">// Every keystroke in a field, not only Enter, counts as a change.</span>
+  <span class="k">for</span> f &lt;- List(name, surname, email, phone, birthday) <span class="k">do</span> f.when = CallbackTrigger.Changed
+  <span class="k">for</span> f &lt;- List(name, surname, email, phone, birthday, favourite, category) <span class="k">do</span> f.setCallback(_ =&gt; changed())
+
+  save.setCallback { _ =&gt; saved = read; changed() }
+  reset.setCallback(_ =&gt; show(saved))
+  defaults.setCallback(_ =&gt; show(Contact()))
+  show(saved)
+
+<span class="k">object</span> AddressBook:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    AddressBook().window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_addressbook_step2.png" alt="Step 2"></p>
+<ul>
+<li><strong><code>show</code> and <code>read</code> are the only bridge</strong> between the widgets and the data. Everything else
+compares <code>Contact</code>s, which are case classes, so <code>==</code> compares every field.</li>
+<li><strong>Setting a value from code runs no callback.</strong> <code>show</code> can fill the form without each field
+reporting a change. It calls <code>changed()</code> once at the end.</li>
+<li><strong><code>CallbackTrigger.Changed</code></strong> runs an input&#x27;s callback on every keystroke, so the <code>*</code> in the
+title appears and disappears as you type. Undoing an edit by hand removes the <code>*</code> again, because
+the form is compared with the saved contact, not flagged on the first change.</li>
+<li><strong><code>ReturnButton</code></strong> is a button that Enter presses, unless the focused widget uses Enter itself.
+An <code>Input</code> uses it only when its <code>when</code> includes <code>CallbackTrigger.EnterKey</code>.</li>
+<li>The buttons sit in a <code>Flex</code> row inside the grid&#x27;s last row. An empty <code>Frame</code> first takes the free
+space, which pushes the buttons to the right.</li>
+</ul>
+<h2 id="step-3-checking-as-you-type"><a class="anchor" href="#step-3-checking-as-you-type">Step 3: checking as you type</a></h2>
+<p><code>Contact</code> learns what&#x27;s wrong with it:</p>
+<pre><code class="language-scala"><span class="k">package</span> addressbook.step3
+
+<span class="k">import</span> java.time.LocalDate
+
+<span class="k">import</span> scala.util.Try
+
+<span class="c">/** One person in the address book: the fields as typed, plain data. */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Contact(
+    name: String = <span class="s">&quot;&quot;</span>,
+    surname: String = <span class="s">&quot;&quot;</span>,
+    email: String = <span class="s">&quot;&quot;</span>,
+    phone: String = <span class="s">&quot;&quot;</span>,
+    birthday: String = <span class="s">&quot;&quot;</span>,
+    favourite: Boolean = false,
+    category: String = <span class="s">&quot;Friends&quot;</span>,
+):
+  <span class="c">/** &quot;Surname, Name&quot;, for titles and lists. */</span>
+  <span class="k">def</span> title: String = Seq(surname, name).map(_.trim).filter(_.nonEmpty).mkString(<span class="s">&quot;, &quot;</span>) <span class="k">match</span>
+    <span class="k">case</span> <span class="s">&quot;&quot;</span> =&gt; <span class="s">&quot;(no name)&quot;</span>
+    <span class="k">case</span> t  =&gt; t
+
+  <span class="c">/** What&#x27;s wrong, by field; empty when the contact can be saved. */</span>
+  <span class="k">def</span> problems: Map[String, String] =
+    List(
+      Option.when(name.trim.isEmpty &amp;&amp; surname.trim.isEmpty)(<span class="s">&quot;name&quot;</span> -&gt; <span class="s">&quot;A name or a surname is needed.&quot;</span>),
+      Option.when(email.nonEmpty &amp;&amp; !email.matches(<span class="s">&quot;&quot;</span><span class="s">&quot;[^@\s]+@[^@\s]+\.[^@\s]+&quot;</span><span class="s">&quot;&quot;</span>))(
+        <span class="s">&quot;email&quot;</span> -&gt; <span class="s">&quot;An e-mail looks like jane@example.org.&quot;</span>),
+      Option.when(phone.nonEmpty &amp;&amp; !phone.matches(<span class="s">&quot;&quot;</span><span class="s">&quot;\+?[0-9 ()-]{3,}&quot;</span><span class="s">&quot;&quot;</span>))(
+        <span class="s">&quot;phone&quot;</span> -&gt; <span class="s">&quot;A phone number has digits, spaces and + ( ) - only.&quot;</span>),
+      Option.when(birthday.nonEmpty &amp;&amp; !Contact.isPastDate(birthday))(
+        <span class="s">&quot;birthday&quot;</span> -&gt; <span class="s">&quot;A birthday is a date like 1990-12-31, not in the future.&quot;</span>),
+    ).flatten.toMap
+
+<span class="k">object</span> Contact:
+  <span class="k">val</span> categories = List(<span class="s">&quot;Family&quot;</span>, <span class="s">&quot;Friends&quot;</span>, <span class="s">&quot;Work&quot;</span>, <span class="s">&quot;Other&quot;</span>)
+
+  <span class="c">/** A real date (no 30 February), today or before. */</span>
+  <span class="k">def</span> isPastDate(s: String): Boolean = Try(LocalDate.parse(s)).toOption.exists(!_.isAfter(LocalDate.now()))</code></pre>
+<p>The window marks the wrong fields and explains why, under the form:</p>
+<pre><code class="language-scala"><span class="c">/** The fields each problem is about. */</span>
+<span class="k">private</span> <span class="k">val</span> fieldsOf = Map(<span class="s">&quot;name&quot;</span> -&gt; List(name, surname), <span class="s">&quot;email&quot;</span> -&gt; List(email), <span class="s">&quot;phone&quot;</span> -&gt; List(phone),
+  <span class="s">&quot;birthday&quot;</span> -&gt; List(birthday))
+<span class="k">val</span> Wrong = Color.rgb(255, 215, 215)
+
+<span class="c">/** Something in the form changed: is it different from what&#x27;s saved, and
+  * is it right?
+  */</span>
+<span class="k">def</span> changed(): Unit =
+  <span class="k">val</span> now      = read
+  <span class="k">val</span> dirty    = now != saved
+  <span class="k">val</span> problems = now.problems
+  window.label = s<span class="s">&quot;${saved.title} - Address book${if dirty then &quot;</span> *<span class="s">&quot; else &quot;</span><span class="s">&quot;}&quot;</span>
+  <span class="k">for</span> (key, fields) &lt;- fieldsOf; f &lt;- fields <span class="k">do</span>
+    f.color = <span class="k">if</span> problems.contains(key) <span class="k">then</span> Wrong <span class="k">else</span> Color.Background2
+    f.redraw()
+  <span class="c">// Labels.escape: in a label, &quot;@&quot; starts a symbol (&quot;@-&gt;&quot; is an arrow).</span>
+  status.label = Labels.escape(problems.values.toList.sorted.mkString(<span class="s">&quot;\n&quot;</span>))
+  save.active = dirty &amp;&amp; problems.isEmpty
+  reset.active = dirty</code></pre>
+<p><img src="../screenshots/learn_addressbook_step3.png" alt="Step 3"></p>
+<ul>
+<li><strong>The rules live in the model.</strong> <code>problems</code> is a map from a field to a message, so the window
+only has to colour fields and show text. It is plain Scala, testable without a window.</li>
+<li><code>LocalDate.parse</code> refuses dates that don&#x27;t exist, like 30 February. A date in the future is
+refused too.</li>
+<li><strong><code>color</code> is the field&#x27;s background.</strong> Changing it doesn&#x27;t redraw the widget, so <code>redraw()</code>
+follows.</li>
+<li><strong><code>@</code> in a label starts a symbol.</strong> The status message contains <code>jane@example.org</code>, and without
+<code>Labels.escape</code> FLTK would draw &quot;An e-mail looks like jane&quot; and nothing after it. See
+<a href="gotchas.html">Gotchas</a>.</li>
+<li><strong>Save and Reset are inactive when they&#x27;d do nothing</strong>, and Save also while something is wrong.
+An inactive button is drawn grey and ignores clicks.</li>
+</ul>
+<h2 id="step-4-a-list-and-a-search-field"><a class="anchor" href="#step-4-a-list-and-a-search-field">Step 4: a list, and a search field</a></h2>
+<p>The window grows a left side: a search field, a list of the contacts, New and Delete. A <code>Tile</code>
+holds both sides, and dragging the border between them resizes both.</p>
+<pre><code class="language-scala"><span class="c">// The left side: search field, list, New and Delete.</span>
+<span class="k">val</span> left = Flex(0, 0, 250, 390).column()
+left.setMargin(10)
+<span class="k">val</span> caption = Frame()
+caption.label = <span class="s">&quot;Search&quot;</span>
+caption.align = Align.Left | Align.Inside
+left.fixed(caption, 20)
+<span class="k">val</span> search = Input()
+left.fixed(search, 28)
+<span class="k">val</span> list = HoldBrowser()
+<span class="k">val</span> listButtons = Flex.row()
+<span class="k">val</span> add    = Button(); add.label = <span class="s">&quot;New&quot;</span>
+<span class="k">val</span> delete = Button(); delete.label = <span class="s">&quot;Delete&quot;</span>
+listButtons.end()
+left.fixed(listButtons, 30)
+left.end()</code></pre>
+<p>The contacts are a <code>Vector</code>, and the form edits one of them (<code>current</code>), or a new one (<code>None</code>):</p>
+<pre><code class="language-scala"><span class="c">/** Refills the list from `contacts` and the search text. */</span>
+<span class="k">def</span> fillList(): Unit =
+  <span class="k">val</span> query = search.value.trim.toLowerCase
+  shown = contacts.indices.filter(i =&gt; contacts(i).title.toLowerCase.contains(query))
+    .sortBy(i =&gt; contacts(i).title.toLowerCase).toVector
+  list.clear()
+  shown.foreach(i =&gt; list.add(contacts(i).title))
+  selectCurrent()
+
+<span class="c">/** Selects the current contact&#x27;s line, or none if it isn&#x27;t shown. */</span>
+<span class="k">def</span> selectCurrent(): Unit =
+  current.map(shown.indexOf).filter(_ &gt;= 0) <span class="k">match</span>
+    <span class="k">case</span> Some(k) =&gt; list.select(k + 1)
+    <span class="k">case</span> None    =&gt; <span class="k">if</span> list.value &gt; 0 <span class="k">then</span> list.deselect(list.value)
+
+<span class="c">/** Puts contact `i` (None: a new one) in the form. The list&#x27;s lines stay. */</span>
+<span class="k">def</span> open(i: Option[Int]): Unit =
+  current = i
+  show(saved)
+  selectCurrent()
+
+<span class="k">def</span> saveForm(): Unit =
+  <span class="k">val</span> c = read
+  <span class="k">if</span> c.problems.isEmpty <span class="k">then</span>
+    current <span class="k">match</span>
+      <span class="k">case</span> Some(i) =&gt; contacts = contacts.updated(i, c)
+      <span class="k">case</span> None    =&gt;
+        contacts = contacts :+ c
+        current = Some(contacts.size - 1)
+    show(saved)
+    fillList() <span class="c">// the title may have changed, and with it the order</span>
+
+list.setCallback(l =&gt; <span class="k">if</span> l.value &gt; 0 <span class="k">then</span> open(Some(shown(l.value - 1))))
+search.when = CallbackTrigger.Changed
+search.setCallback(_ =&gt; fillList())
+add.setCallback(_ =&gt; open(None))
+delete.setCallback { _ =&gt;
+  <span class="k">for</span> i &lt;- current <span class="k">do</span>
+    contacts = contacts.patch(i, Nil, 1)
+    open(None)
+    fillList()
+}
+save.setCallback(_ =&gt; saveForm())</code></pre>
+<p><img src="../screenshots/learn_addressbook_step4.png" alt="Step 4"></p>
+<ul>
+<li><strong>The list shows <code>shown</code>, not <code>contacts</code>.</strong> <code>shown</code> holds the indices of the contacts that
+match the search, sorted by title. Line <code>k</code> of the list is <code>contacts(shown(k - 1))</code>, because
+browser lines start at 1.</li>
+<li><strong>Refill the list when its contents change, not on every click.</strong> Clicking a line only opens
+that contact and moves the selection. fltk-core refuses to <code>clear</code> a browser from inside that
+browser&#x27;s own callback: when the keyboard moves the selection, FLTK still uses the selected
+line after the callback returns (<a href="findings.html#11-bugs-found-in-this-repos-own-code-fixed">Findings §11</a>). Refilling on Save, Delete and search keeps the list in step
+with the data.</li>
+<li><strong>A <code>Tile</code>&#x27;s children must cover it exactly</strong>: here a <code>Flex</code> column on the left and the <code>Grid</code>
+on the right. The tile moves the border between them, and each lays out its own children.</li>
+</ul>
+<h2 id="step-5-dont-lose-changes"><a class="anchor" href="#step-5-dont-lose-changes">Step 5: don&#x27;t lose changes</a></h2>
+<p>Opening another contact, starting a new one, or closing the window now asks first:</p>
+<pre><code class="language-scala"><span class="c">// During the list&#x27;s callback FLTK still uses its lines, and fltk-core</span>
+<span class="c">// refuses to clear them: a refill asked for then (Save in the question</span>
+<span class="c">// below) waits until the callback is over.</span>
+<span class="k">private</span> <span class="k">var</span> inListCallback = false
+<span class="k">def</span> refillList(): Unit = <span class="k">if</span> inListCallback <span class="k">then</span> App.execute(() =&gt; fillList()) <span class="k">else</span> fillList()
+
+<span class="c">/** Whether the form may be left: nothing is unsaved, or the user says so.
+  * Closing the question (Esc, or its close button) is None: stay, as Cancel.
+  */</span>
+<span class="k">def</span> mayLeave(): Boolean =
+  read == saved || (Dialog.choice2(s<span class="s">&quot;Save the changes to ${read.title}?&quot;</span>, <span class="s">&quot;Cancel&quot;</span>, <span class="s">&quot;Discard&quot;</span>, <span class="s">&quot;Save&quot;</span>) <span class="k">match</span>
+    <span class="k">case</span> Some(1) =&gt; true       <span class="c">// Discard</span>
+    <span class="k">case</span> Some(2) =&gt; saveForm() <span class="c">// Save: leave only if it could be saved</span>
+    <span class="k">case</span> _       =&gt; false)
+
+list.setCallback { l =&gt;
+  <span class="c">// Which contact was clicked, before the question: saving refills the list.</span>
+  <span class="k">val</span> clicked = Option.when(l.value &gt; 0)(shown(l.value - 1))
+  inListCallback = true
+  <span class="k">try</span>
+    <span class="k">if</span> clicked.isDefined &amp;&amp; mayLeave() <span class="k">then</span> open(clicked)
+    <span class="k">else</span> selectCurrent() <span class="c">// back to the contact still in the form</span>
+  <span class="k">finally</span> inListCallback = false
+}
+search.when = CallbackTrigger.Changed
+search.setCallback(_ =&gt; fillList())
+add.setCallback(_ =&gt; <span class="k">if</span> mayLeave() <span class="k">then</span> open(None))
+<span class="c">// The close button and Esc run the window&#x27;s callback; by default it hides</span>
+<span class="c">// the window, which ends App.run with the last window.</span>
+window.setCallback(w =&gt; <span class="k">if</span> mayLeave() <span class="k">then</span> w.hide())</code></pre>
+<p><img src="../screenshots/learn_addressbook_step5.png" alt="Step 5"></p>
+<ul>
+<li><strong><code>Dialog.choice2</code> returns <code>None</code> when the question is closed</strong> with Escape or its close button,
+so closing it is never taken for one of the answers. <code>Dialog.choice</code> would return 0 then, the
+first button. Here that&#x27;s Cancel, the safe one, but <code>choice2</code> doesn&#x27;t depend on the order.</li>
+<li><strong>The dialog waits for an answer</strong>, running its own event loop, so <code>mayLeave</code> simply returns
+the decision.</li>
+<li><strong>Remember the click before asking.</strong> The list callback reads which contact was clicked first.
+Answering Save refills the list, and its line numbers can change.</li>
+<li><strong>Saving from inside the list&#x27;s callback</strong> must not clear the list (step 4), so <code>refillList</code>
+hands the refill to <code>App.execute</code>, which runs it once the callback is over.</li>
+<li><strong>The window&#x27;s callback</strong> runs for its close button and for Escape. Without one, FLTK hides the
+window, and <code>App.run</code> returns when the last window is hidden. With one, the window stays until
+the callback hides it.</li>
+<li>The check answers the real dialog: just before the action that asks, it starts a timer, and the
+timer presses the dialog&#x27;s button. Timers keep running inside the dialog&#x27;s event loop.</li>
+</ul>
+<h2 id="step-6-a-menu-bar"><a class="anchor" href="#step-6-a-menu-bar">Step 6: a menu bar</a></h2>
+<p>The window gets 25 pixels taller for a <code>MenuBar</code>, and everything else moves down. Its items call
+what the buttons do:</p>
+<pre><code class="language-scala"><span class="c">// &quot;&amp;&quot; underlines the next letter: Alt and that letter open the menu.</span>
+<span class="c">// Shortcut.Command is Cmd on a Mac and Ctrl elsewhere.</span>
+menu.add(<span class="s">&quot;&amp;File/&amp;New&quot;</span>, Shortcut.Command | &#x27;n&#x27;)(_ =&gt; add.doCallback())
+menu.add(<span class="s">&quot;&amp;File/&amp;Save&quot;</span>, Shortcut.Command | &#x27;s&#x27;)(_ =&gt; saveForm())
+menu.add(<span class="s">&quot;&amp;File/&amp;Delete&quot;</span>, Shortcut.None, MenuFlag.MenuDivider)(_ =&gt; delete.doCallback())
+menu.add(<span class="s">&quot;&amp;File/&amp;Quit&quot;</span>, Shortcut.Command | &#x27;q&#x27;)(_ =&gt; window.doCallback()) <span class="c">// asks, as the close button</span>
+menu.add(<span class="s">&quot;&amp;Edit/&amp;Reset&quot;</span>)(_ =&gt; reset.doCallback())
+menu.add(<span class="s">&quot;&amp;Edit/&amp;Defaults&quot;</span>, Shortcut.None, MenuFlag.MenuDivider)(_ =&gt; defaults.doCallback())
+menu.add(<span class="s">&quot;&amp;Edit/&amp;Find&quot;</span>, Shortcut.Command | &#x27;f&#x27;)(_ =&gt; search.takeFocus())</code></pre>
+<p><img src="../screenshots/learn_addressbook_step6.png" alt="Step 6"></p>
+<ul>
+<li><strong>The path is the menu structure</strong>: <code>&quot;&amp;File/&amp;Save&quot;</code> is the item Save in the menu File, made on
+first use.</li>
+<li><strong><code>Shortcut.Command | &#x27;s&#x27;</code></strong> is Cmd-S on macOS and Ctrl-S elsewhere.</li>
+<li><code>MenuFlag.MenuDivider</code> draws a line under the item.</li>
+<li><code>window.doCallback()</code> runs the window&#x27;s callback as the close button would, so Quit asks too.</li>
+<li>On macOS, <code>SysMenuBar</code> instead of <code>MenuBar</code> puts the menus in the screen&#x27;s menu bar. See
+<a href="tutorial-menus.html">Menus</a>.</li>
+</ul>
+<h2 id="step-7-keeping-the-contacts-in-a-file"><a class="anchor" href="#step-7-keeping-the-contacts-in-a-file">Step 7: keeping the contacts in a file</a></h2>
+<p>FLTK&#x27;s <code>Preferences</code> reads and writes a small text file of groups and entries. One group per
+contact is enough:</p>
+<pre><code class="language-scala"><span class="k">package</span> addressbook.step7
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** The contacts on disk, in an FLTK preferences file: `dir/contacts.prefs`,
+  * a text file with one group per contact. Each call opens the file and
+  * closes it again, and closing is what writes it.
+  */</span>
+<span class="k">final</span> <span class="k">class</span> Store(dir: String):
+  <span class="k">val</span> file = java.io.File(dir, <span class="s">&quot;contacts.prefs&quot;</span>)
+
+  <span class="k">private</span> <span class="k">def</span> open() = Preferences.fromPath(dir, <span class="s">&quot;scala-native-fltk&quot;</span>, <span class="s">&quot;contacts&quot;</span>)
+
+  <span class="k">def</span> load(): Vector[Contact] =
+    <span class="k">val</span> prefs = open()
+    <span class="k">try</span>
+      (0 until prefs.groupCount).toVector.map { i =&gt;
+        <span class="k">val</span> g = prefs.group(i)
+        Contact(g.getString(<span class="s">&quot;name&quot;</span>, <span class="s">&quot;&quot;</span>), g.getString(<span class="s">&quot;surname&quot;</span>, <span class="s">&quot;&quot;</span>), g.getString(<span class="s">&quot;email&quot;</span>, <span class="s">&quot;&quot;</span>),
+          g.getString(<span class="s">&quot;phone&quot;</span>, <span class="s">&quot;&quot;</span>), g.getString(<span class="s">&quot;birthday&quot;</span>, <span class="s">&quot;&quot;</span>), g.getInt(<span class="s">&quot;favourite&quot;</span>, 0) == 1,
+          g.getString(<span class="s">&quot;category&quot;</span>, <span class="s">&quot;Friends&quot;</span>))
+      }
+    <span class="k">finally</span> prefs.close()
+
+  <span class="k">def</span> save(contacts: Vector[Contact]): Unit =
+    <span class="k">val</span> prefs = open()
+    <span class="k">try</span>
+      prefs.deleteAllGroups()
+      <span class="k">for</span> (c, i) &lt;- contacts.zipWithIndex <span class="k">do</span>
+        <span class="k">val</span> g = prefs.group(f<span class="s">&quot;contact$i%04d&quot;</span>) <span class="c">// groups keep the order they&#x27;re made in</span>
+        g.setString(<span class="s">&quot;name&quot;</span>, c.name)
+        g.setString(<span class="s">&quot;surname&quot;</span>, c.surname)
+        g.setString(<span class="s">&quot;email&quot;</span>, c.email)
+        g.setString(<span class="s">&quot;phone&quot;</span>, c.phone)
+        g.setString(<span class="s">&quot;birthday&quot;</span>, c.birthday)
+        g.setInt(<span class="s">&quot;favourite&quot;</span>, <span class="k">if</span> c.favourite <span class="k">then</span> 1 <span class="k">else</span> 0)
+        g.setString(<span class="s">&quot;category&quot;</span>, c.category)
+    <span class="k">finally</span> prefs.close()</code></pre>
+<p>The address book takes a <code>Store</code>, loads from it, and saves to it after every Save and Delete:</p>
+<pre><code class="language-scala"><span class="c">// The examples only when there&#x27;s no file yet: deleting them all is kept.</span>
+<span class="k">var</span> contacts = <span class="k">if</span> store.file.exists <span class="k">then</span> store.load() <span class="k">else</span> AddressBook.examples</code></pre>
+<pre><code class="language-scala"><span class="k">def</span> main(args: Array[String]): Unit =
+  <span class="c">// In the temp directory, to keep the tutorial tidy; a real program would</span>
+  <span class="c">// use Preferences(PrefsRoot.User, vendor, application).userdataPath.</span>
+  <span class="k">val</span> dir = java.io.File(System.getProperty(<span class="s">&quot;java.io.tmpdir&quot;</span>), <span class="s">&quot;scala-native-fltk-address-book&quot;</span>)
+  dir.mkdirs()
+  AddressBook(Store(dir.getPath)).window.show()
+  App.run()</code></pre>
+<p><img src="../screenshots/learn_addressbook_step7.png" alt="Step 7"></p>
+<ul>
+<li><strong>Closing the <code>Preferences</code> writes the file.</strong> cfltk has no function for FLTK&#x27;s <code>flush</code>, so
+every load and save opens the file and closes it, in a <code>try</code>/<code>finally</code>.</li>
+<li><strong>Groups keep the order they&#x27;re made in</strong>, and <code>group(i)</code> reads them back in that order. The
+names (<code>contact0000</code>, …) only need to be distinct.</li>
+<li><strong>The store is a constructor parameter.</strong> <code>main</code> picks a directory in the temp directory, and the
+check gives each run its own empty one.</li>
+<li>The example contacts appear only when there&#x27;s no file yet. Deleting every contact leaves an
+empty file, which loads as an empty book.</li>
+</ul>
+<h2 id="step-8-a-sortable-table"><a class="anchor" href="#step-8-a-sortable-table">Step 8: a sortable table</a></h2>
+<p>The <code>HoldBrowser</code> becomes a <code>TableRow</code>: columns, a header, and whole-row selection. Clicking a
+header sorts by that column. Clicking it again reverses the order, and a triangle shows which
+column and which way:</p>
+<pre><code class="language-scala"><span class="k">val</span> columns = List(<span class="s">&quot;Surname&quot;</span>, <span class="s">&quot;Name&quot;</span>, <span class="s">&quot;Category&quot;</span>)
+<span class="c">/** The column the list is sorted by, and in which direction. */</span>
+<span class="k">var</span> sortColumn = 0
+<span class="k">var</span> ascending  = true
+<span class="k">def</span> cell(c: Contact, col: Int): String = col <span class="k">match</span>
+  <span class="k">case</span> 0 =&gt; c.surname
+  <span class="k">case</span> 1 =&gt; c.name
+  <span class="k">case</span> _ =&gt; c.category
+
+list.cols = columns.size
+list.colHeader = true
+list.colResize = true
+list.setColWidthAll(76)
+list.setRowHeightAll(24)
+list.selectMode = TableRowSelectMode.Single
+
+<span class="c">// The table stores no text: it asks for each cell it shows.</span>
+list.drawCell { (t, context, row, col, x, y, w, h) =&gt;
+  context <span class="k">match</span>
+    <span class="k">case</span> TableContext.StartPage =&gt; Draw.setFont(Font.Helvetica, 14)
+    <span class="k">case</span> TableContext.ColHeader =&gt;
+      <span class="k">val</span> arrow = <span class="k">if</span> col != sortColumn <span class="k">then</span> <span class="s">&quot;&quot;</span> <span class="k">else</span> <span class="k">if</span> ascending <span class="k">then</span> <span class="s">&quot; ▲&quot;</span> <span class="k">else</span> <span class="s">&quot; ▼&quot;</span>
+      Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, t.colHeaderColor)
+      Draw.setDrawColor(Color.Black)
+      Draw.clipped(x, y, w, h)(Draw.drawTextBox(columns(col) + arrow, x + 4, y, w - 8, h, Align.Left))
+    <span class="k">case</span> TableContext.Cell <span class="k">if</span> row &lt; shown.size =&gt;
+      <span class="k">val</span> selected = t.rowSelected(row)
+      Draw.setDrawColor(<span class="k">if</span> selected <span class="k">then</span> Color.Selection <span class="k">else</span> Color.White)
+      Draw.rectf(x, y, w, h)
+      Draw.setDrawColor(<span class="k">if</span> selected <span class="k">then</span> Color.White <span class="k">else</span> Color.Black)
+      Draw.clipped(x, y, w, h)(Draw.drawTextBox(cell(contacts(shown(row)), col), x + 4, y, w - 8, h, Align.Left))
+    <span class="k">case</span> _ =&gt; ()
+}
+
+<span class="c">/** Recomputes which contacts the table shows, and in which order. */</span>
+<span class="k">def</span> fillList(): Unit =
+  <span class="k">val</span> query = search.value.trim.toLowerCase
+  <span class="k">val</span> found = contacts.indices.filter(i =&gt; contacts(i).title.toLowerCase.contains(query))
+  <span class="k">val</span> order = found.sortBy(i =&gt; (cell(contacts(i), sortColumn).toLowerCase, contacts(i).title.toLowerCase))
+  shown = (<span class="k">if</span> ascending <span class="k">then</span> order <span class="k">else</span> order.reverse).toVector
+  list.rows = shown.size
+  selectCurrent()
+  list.redraw()
+
+<span class="c">/** Selects the current contact&#x27;s row, or none if it isn&#x27;t shown. */</span>
+<span class="k">def</span> selectCurrent(): Unit =
+  list.selectAllRows(TableRowSelectFlag.Deselect)
+  <span class="k">for</span> i &lt;- current; row = shown.indexOf(i) <span class="k">if</span> row &gt;= 0 <span class="k">do</span> list.selectRow(row)
+
+<span class="c">/** A click on column `col`&#x27;s header. */</span>
+<span class="k">def</span> sortBy(col: Int): Unit =
+  <span class="k">if</span> col == sortColumn <span class="k">then</span> ascending = !ascending
+  <span class="k">else</span>
+    sortColumn = col
+    ascending = true
+  fillList()
+
+<span class="c">/** A click on row `row`. */</span>
+<span class="k">def</span> clickRow(row: Int): Unit =
+  <span class="k">for</span> i &lt;- shown.lift(row) <span class="k">if</span> mayLeave() <span class="k">do</span> open(Some(i))
+  <span class="c">// FLTK selects the clicked row after the callback: put the selection</span>
+  <span class="c">// right once it has.</span>
+  App.execute(() =&gt; selectCurrent())
+
+<span class="c">// FLTK runs the table&#x27;s callback when it&#x27;s clicked, and says where.</span>
+list.setCallback { t =&gt;
+  t.callbackContext <span class="k">match</span>
+    <span class="k">case</span> TableContext.ColHeader =&gt; sortBy(t.callbackCol)
+    <span class="k">case</span> TableContext.Cell      =&gt; clickRow(t.callbackRow)
+    <span class="k">case</span> _                      =&gt; ()
+}</code></pre>
+<p><img src="../screenshots/learn_addressbook_step8.png" alt="Step 8"></p>
+<ul>
+<li><strong>A table stores no text.</strong> <code>rows</code> says how many rows there are, and <code>drawCell</code> draws each cell
+from <code>shown</code> when asked. Re-sorting is computing <code>shown</code> again and calling <code>redraw()</code>, and the
+list has no lines that could be freed under a callback.</li>
+<li><strong>The table&#x27;s callback runs on a click</strong>, and <code>callbackContext</code>, <code>callbackRow</code> and <code>callbackCol</code>
+say where: a header or a cell.</li>
+<li><strong>FLTK selects the clicked row after the callback.</strong> When the question is cancelled, the clicked
+row would end up selected while the form still holds the old contact. <code>App.execute</code> puts the
+selection right once FLTK is done.</li>
+<li>Sorting by a column, then by title, keeps the order stable when two contacts share a category.</li>
+</ul>
+<h3 id="things-to-try"><a class="anchor" href="#things-to-try">Things to try</a></h3>
+<ul>
+<li>Undo for deletions: the contacts are an immutable <code>Vector</code>, so keep the previous one.</li>
+<li>A favourites-only filter: a <code>CheckButton</code> next to the search field, and one more condition in
+<code>fillList</code>.</li>
+<li>The same program in the fp layer, with a model, messages and an <code>update</code> function: see
+<a href="tutorial-fp.html">The fp layer</a>.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="tutorial-7guis.html" title="The 7GUIs: seven classic tasks">&larr; The 7GUIs: seven classic tasks</a><a class="next" href="how-it-works.html" title="How it works, from first principles">How it works, from first principles &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>
