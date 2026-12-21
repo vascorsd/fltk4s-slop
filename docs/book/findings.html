@@ -939,6 +939,11 @@ calls <code>table_resized()</code> ([FL]/src/Fl_Table.cxx#L232-L249), which adds
 ([FL]/src/Fl_Table.cxx#L79-L92, [FL]/src/Fl_Table.cxx#L633-L634). With a million rows it doesn&#x27;t
 finish. New rows copy the last row&#x27;s height ([FL]/src/Fl_Table.cxx#L686-L702), so set the height
 on one row and then raise <code>rows</code> (<code>MillionRows</code>).</li>
+<li><strong>An <code>Fl_Pack</code> with a box hides its children (FLTK behaviour).</strong> On a full redraw it draws the
+children, then its own box over them ([FL]/src/Fl_Pack.cxx#L117-L118,
+[FL]/src/Fl_Pack.cxx#L155-L157); it also resizes itself to fit them
+([FL]/src/Fl_Pack.cxx#L148-L154). Leave its box <code>NoBox</code> and put the frame on a parent, typically
+a <code>Scroll</code> (fp <code>TodoList</code>; its check reads a row&#x27;s pixels, and failed with a boxed Pack).</li>
 <li><strong>A menu path for finding has no escapes (FLTK behaviour).</strong> <code>Fl_Menu_::add</code> reads <code>\</code> as an
 escape and <code>/</code> as a level ([FL]/src/Fl_Menu_add.cxx#L160-L164), but <code>find_index</code> compares the
 plain labels joined with <code>/</code> ([FL]/src/Fl_Menu_.cxx#L218-L245): an item added as <code>Recent/a\/b</code>

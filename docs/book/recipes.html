@@ -109,7 +109,7 @@ your own code write <code>val button = Button(...)</code>. Every example is desc
 <li><strong>Time and threads:</strong> <a href="#run-something-later-or-repeatedly">Run something later, or repeatedly</a> · <a href="#a-stopwatch-something-that-updates-on-a-timer">A stopwatch: something that updates on a timer</a> · <a href="#update-the-gui-from-a-worker-thread">Update the GUI from a worker thread</a> · <a href="#search-as-you-type-once-the-typing-pauses">Search as you type, once the typing pauses</a> · <a href="#a-long-task-with-a-progress-bar-and-cancel">A long task with a progress bar and Cancel</a> · <a href="#messages-from-workers-through-a-channel">Messages from workers through a channel</a></li>
 <li><strong>Look and feel:</strong> <a href="#a-modern-look-or-a-dark-theme">A modern look, or a dark theme</a></li>
 <li><strong>Settings:</strong> <a href="#save-preferences">Save preferences</a></li>
-<li><strong>The fp layer:</strong> <a href="#button-clicks-as-a-stream">Button clicks as a stream</a> · <a href="#confirm-before-quitting-without-blocking-the-app">Confirm before quitting, without blocking the app</a> · <a href="#a-text-buffer-that-is-closed-for-you">A text buffer that is closed for you</a></li>
+<li><strong>The fp layer:</strong> <a href="#search-as-you-type-once-the-typing-pauses-fp">Search as you type, once the typing pauses (fp)</a> · <a href="#a-stopwatch-a-timer-that-runs-only-while-its-needed">A stopwatch: a timer that runs only while it&#x27;s needed</a> · <a href="#dice-handle-a-click-inside-its-callback-and-run-an-effect">Dice: handle a click inside its callback, and run an effect</a> · <a href="#a-list-whose-rows-follow-the-model-fp">A list whose rows follow the model (fp)</a> · <a href="#button-clicks-as-a-stream">Button clicks as a stream</a> · <a href="#confirm-before-quitting-without-blocking-the-app">Confirm before quitting, without blocking the app</a> · <a href="#a-text-buffer-that-is-closed-for-you">A text buffer that is closed for you</a></li>
 </ul>
 <h2 id="complete-small-programs"><a class="anchor" href="#complete-small-programs">Complete small programs</a></h2>
 <p>Four programs to start from: the smallest one that reacts to a click, and three that combine several
@@ -2274,7 +2274,7 @@ From <a href="../../examples/ports/src/main/scala/zfltk/ThreadAwake.scala">zfltk
 callback cancels the search still waiting and schedules a new one 0.3 s later, so typing &quot;berry&quot;
 quickly searches once (this is called <em>debouncing</em>). The text is read when the key is typed and
 passed to the timer. Nothing here needs a thread: the timer runs on the GUI thread, like the
-callback. In the fp layer the same is <code>stream.debounce(300.millis)</code>.</p>
+callback. In the fp layer the same is fs2&#x27;s <code>debounce</code> (<a href="#search-as-you-type-once-the-typing-pauses-fp">the fp version</a>).</p>
 <h3 id="a-long-task-with-a-progress-bar-and-cancel"><a class="anchor" href="#a-long-task-with-a-progress-bar-and-cancel">A long task with a progress bar and Cancel</a></h3>
 <pre><code class="language-scala"><span class="k">package</span> recipes
 
@@ -2426,7 +2426,254 @@ opts.setString(<span class="s">&quot;wintitle&quot;</span>, <span class="s">&quo
 the root is closed (<a href="findings.html#10-preferences">Findings 10</a>).</p>
 <h2 id="the-fp-layer"><a class="anchor" href="#the-fp-layer">The fp layer</a></h2>
 <p>These use <code>import fltk.effect.*</code> inside a <code>FltkApp</code>. See <a href="tutorial-fp.html">The fp layer</a> and
-<a href="concepts-fp-rules.html">Rules of the fp layer</a>.</p>
+<a href="concepts-fp-rules.html">Rules of the fp layer</a>. The first four are whole programs in
+<code>examples/learn/src/main/scala/fprecipes/</code> (run one with <code>examples/learn/run.sh fprecipes.Stopwatch</code>),
+checked by <code>examples/fp/smoke.sh learn/fprecipes</code>; the others are excerpts.</p>
+<h3 id="search-as-you-type-once-the-typing-pauses-fp"><a class="anchor" href="#search-as-you-type-once-the-typing-pauses-fp">Search as you type, once the typing pauses (fp)</a></h3>
+<pre><code class="language-scala"><span class="k">package</span> fprecipes
+
+<span class="k">import</span> cats.effect.{IO, Ref, Resource}
+<span class="k">import</span> scala.concurrent.duration.*
+
+<span class="k">import</span> fltk.effect.*
+
+<span class="c">/** Search as you type, once the typing pauses, in the fp layer: the field&#x27;s
+  * edits are a stream, and fs2&#x27;s `debounce` passes on the last edit of a
+  * burst once 0.3 s have gone by without another.
+  */</span>
+<span class="k">object</span> DebouncedSearch <span class="k">extends</span> FltkApp.Simple:
+  <span class="k">val</span> fruit = Vector(<span class="s">&quot;apple&quot;</span>, <span class="s">&quot;apricot&quot;</span>, <span class="s">&quot;avocado&quot;</span>, <span class="s">&quot;banana&quot;</span>, <span class="s">&quot;blackberry&quot;</span>, <span class="s">&quot;blueberry&quot;</span>, <span class="s">&quot;cherry&quot;</span>,
+    <span class="s">&quot;clementine&quot;</span>, <span class="s">&quot;coconut&quot;</span>, <span class="s">&quot;cranberry&quot;</span>, <span class="s">&quot;date&quot;</span>, <span class="s">&quot;fig&quot;</span>, <span class="s">&quot;grape&quot;</span>, <span class="s">&quot;grapefruit&quot;</span>, <span class="s">&quot;guava&quot;</span>, <span class="s">&quot;kiwi&quot;</span>,
+    <span class="s">&quot;lemon&quot;</span>, <span class="s">&quot;lime&quot;</span>, <span class="s">&quot;lychee&quot;</span>, <span class="s">&quot;mango&quot;</span>, <span class="s">&quot;melon&quot;</span>, <span class="s">&quot;nectarine&quot;</span>, <span class="s">&quot;orange&quot;</span>, <span class="s">&quot;papaya&quot;</span>, <span class="s">&quot;passion fruit&quot;</span>,
+    <span class="s">&quot;peach&quot;</span>, <span class="s">&quot;pear&quot;</span>, <span class="s">&quot;pineapple&quot;</span>, <span class="s">&quot;plum&quot;</span>, <span class="s">&quot;pomegranate&quot;</span>, <span class="s">&quot;raspberry&quot;</span>, <span class="s">&quot;strawberry&quot;</span>, <span class="s">&quot;watermelon&quot;</span>)
+
+  <span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Ui(window: Window, query: Input, list: Widget[fltk.Browser], status: Frame)
+
+  <span class="k">def</span> ui(gui: Gui): Resource[IO, Ui] =
+    <span class="k">for</span>
+      window   &lt;- gui.window(300, 330, <span class="s">&quot;Search&quot;</span>)
+      query    &lt;- window.input(10, 10, 280, 28) <span class="c">// calls back on every edit</span>
+      list     &lt;- window.child(fltk.Browser(10, 46, 280, 240))
+      status   &lt;- window.frame(10, 292, 280, 28)
+      _        &lt;- Resource.eval(status.setAlign(fltk.Align.Left | fltk.Align.Inside))
+      searches &lt;- Resource.eval(Ref[IO].of(0))
+      search    = (text: String) =&gt;
+                    searches.updateAndGet(_ + 1).flatMap { n =&gt;
+                      <span class="k">val</span> found = fruit.filter(_.contains(text.trim.toLowerCase))
+                      list.exec { l =&gt; l.clear(); found.foreach(f =&gt; l.add(f)) } &gt;&gt;
+                        status.setLabel(s<span class="s">&quot;${found.size} found (searches so far: $n)&quot;</span>)
+                    }
+      _        &lt;- Resource.eval(search(<span class="s">&quot;&quot;</span>) &gt;&gt; window.show)
+      edits    &lt;- query.subscribeCallbacks(_.value)
+      _        &lt;- edits.debounce(300.millis).foreach(search).compile.drain.background
+    <span class="k">yield</span> Ui(window, query, list, status)
+
+  <span class="k">def</span> run(gui: Gui): IO[Unit] = ui(gui).use(_.window.closeRequested)</code></pre>
+<p><img src="../screenshots/learn_fprecipes_debounced_search.png" alt="The fruit list filtered by &quot;ber&quot;"></p>
+<p>The fp version of <a href="#search-as-you-type-once-the-typing-pauses">the core recipe</a>. <code>window.input</code> makes
+a field that calls back on every edit, and <code>subscribeCallbacks(_.value)</code> turns the edits into a
+stream of texts. fs2&#x27;s <code>debounce(300.millis)</code> waits after each text: a new one within 0.3 s replaces
+it, so only the last text of a burst of typing gets through. Each search runs in <code>IO</code> and writes the
+widgets through <code>exec</code>. The stream runs in the background for as long as the UI resource is in use.</p>
+<h3 id="a-stopwatch-a-timer-that-runs-only-while-its-needed"><a class="anchor" href="#a-stopwatch-a-timer-that-runs-only-while-its-needed">A stopwatch: a timer that runs only while it&#x27;s needed</a></h3>
+<pre><code class="language-scala"><span class="k">package</span> fprecipes
+
+<span class="k">import</span> cats.effect.{IO, Resource}
+<span class="k">import</span> fs2.Stream
+<span class="k">import</span> scala.concurrent.duration.*
+
+<span class="k">import</span> fltk.effect.*
+
+<span class="c">/** A stopwatch as model / update / view, with a timer that runs only while
+  * the model says so: `Mvu.withSubscriptions` starts the &quot;tick&quot; stream when
+  * the watch starts and cancels it when it stops.
+  */</span>
+<span class="k">object</span> Stopwatch <span class="k">extends</span> FltkApp.Simple:
+  <span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Model(running: Boolean = false, tenths: Long = 0)
+
+  <span class="k">enum</span> Msg:
+    <span class="k">case</span> StartStop, Reset, Tick
+
+  <span class="k">def</span> update(m: Model, msg: Msg): Model = msg <span class="k">match</span>
+    <span class="k">case</span> Msg.StartStop =&gt; m.copy(running = !m.running)
+    <span class="k">case</span> Msg.Reset     =&gt; m.copy(tenths = 0)
+    <span class="c">// A tick sent just before the watch stopped can arrive after: ignore it.</span>
+    <span class="k">case</span> Msg.Tick      =&gt; <span class="k">if</span> m.running <span class="k">then</span> m.copy(tenths = m.tenths + 1) <span class="k">else</span> m
+
+  <span class="c">/** The streams that should run for model `m`, by name. */</span>
+  <span class="k">def</span> subscriptions(m: Model): Map[String, Stream[IO, Msg]] =
+    <span class="k">if</span> m.running <span class="k">then</span> Map(<span class="s">&quot;tick&quot;</span> -&gt; Stream.fixedRate[IO](100.millis).as(Msg.Tick)) <span class="k">else</span> Map.empty
+
+  <span class="k">def</span> time(tenths: Long): String = f<span class="s">&quot;${tenths / 600}%02d:${tenths / 10 % 60}%02d.${tenths % 10}&quot;</span>
+
+  <span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Ui(window: Window, shown: Frame, startStop: Button, reset: Button, mvu: Mvu[Model])
+
+  <span class="k">def</span> ui(gui: Gui): Resource[IO, Ui] =
+    <span class="k">for</span>
+      window    &lt;- gui.window(260, 130, <span class="s">&quot;Stopwatch&quot;</span>)
+      shown     &lt;- window.frame(10, 10, 240, 60)
+      startStop &lt;- window.button(10, 80, 115, 36)
+      reset     &lt;- window.button(135, 80, 115, 36, <span class="s">&quot;Reset&quot;</span>)
+      _         &lt;- Resource.eval(shown.setLabelSize(36) &gt;&gt; window.show)
+      starts    &lt;- startStop.subscribeCallbacks(_ =&gt; Msg.StartStop)
+      resets    &lt;- reset.subscribeCallbacks(_ =&gt; Msg.Reset)
+      view       = (prev: Option[Model], m: Model) =&gt;
+                     View(gui)(
+                       View.field(prev, m)(_.tenths)(t =&gt; shown.core.label = time(t)),
+                       View.field(prev, m)(_.running)(r =&gt; startStop.core.label = <span class="k">if</span> r <span class="k">then</span> <span class="s">&quot;Stop&quot;</span> <span class="k">else</span> <span class="s">&quot;Start&quot;</span>),
+                     )
+      mvu       &lt;- Mvu.withSubscriptions(Model(), starts.merge(resets))(update)(view)(subscriptions)
+    <span class="k">yield</span> Ui(window, shown, startStop, reset, mvu)
+
+  <span class="k">def</span> run(gui: Gui): IO[Unit] =
+    ui(gui).use(ui =&gt; IO.race(ui.window.closeRequested, ui.mvu.failed).void)</code></pre>
+<p><img src="../screenshots/learn_fprecipes_stopwatch.png" alt="The stopwatch at zero"></p>
+<p><code>Mvu.withSubscriptions</code> is <code>Mvu</code> plus a function from the model to the streams that should be running,
+by name. After each view it starts the streams whose names are new and cancels those whose names
+are gone: the &quot;tick&quot; stream exists only while the watch runs, and stopping it stops the timer, with
+no <code>Timeout</code> to keep and cancel by hand. A tick sent just before the stop can still arrive after it,
+so <code>update</code> ignores ticks while stopped. Counting ticks is as accurate as the timer; for exact times,
+keep the start time (<code>IO.monotonic</code>) in the model instead.</p>
+<h3 id="dice-handle-a-click-inside-its-callback-and-run-an-effect"><a class="anchor" href="#dice-handle-a-click-inside-its-callback-and-run-an-effect">Dice: handle a click inside its callback, and run an effect</a></h3>
+<pre><code class="language-scala"><span class="k">package</span> fprecipes
+
+<span class="k">import</span> cats.effect.{IO, Resource}
+<span class="k">import</span> cats.effect.std.Random
+<span class="k">import</span> scala.concurrent.duration.*
+
+<span class="k">import</span> fltk.effect.*
+
+<span class="c">/** Model / update / view on the GUI thread (`Mvu.sync`): a click is handled
+  * inside its callback, so when the callback returns the Roll button is
+  * already inactive, and a second click can&#x27;t start a second roll. The roll
+  * itself is a command: an effect whose result comes back as a message.
+  */</span>
+<span class="k">object</span> DiceRoller <span class="k">extends</span> FltkApp.Simple:
+  <span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Model(rolling: Boolean = false, last: Option[Int] = None, history: List[Int] = Nil)
+
+  <span class="k">enum</span> Msg:
+    <span class="k">case</span> Roll
+    <span class="k">case</span> Rolled(n: Int)
+
+  <span class="k">def</span> update(random: Random[IO])(m: Model, msg: Msg): (Model, Cmd[Msg]) = msg <span class="k">match</span>
+    <span class="k">case</span> Msg.Roll <span class="k">if</span> m.rolling =&gt; (m, Cmd.none)
+    <span class="k">case</span> Msg.Roll              =&gt;
+      (m.copy(rolling = true), Cmd.perform(IO.sleep(400.millis) &gt;&gt; random.betweenInt(1, 7).map(Msg.Rolled(_))))
+    <span class="k">case</span> Msg.Rolled(n)         =&gt; (Model(rolling = false, Some(n), (n :: m.history).take(10)), Cmd.none)
+
+  <span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Ui(window: Window, face: Frame, roll: Button, history: Frame, mvu: SyncMvu[Model, Msg])
+
+  <span class="k">def</span> ui(gui: Gui): Resource[IO, Ui] =
+    <span class="k">for</span>
+      window  &lt;- gui.window(260, 170, <span class="s">&quot;Dice&quot;</span>)
+      face    &lt;- window.frame(10, 10, 240, 80)
+      roll    &lt;- window.button(80, 100, 100, 30, <span class="s">&quot;Roll&quot;</span>)
+      history &lt;- window.frame(10, 135, 240, 25)
+      _       &lt;- Resource.eval(face.setLabelSize(48) &gt;&gt; window.show)
+      random  &lt;- Resource.eval(Random.scalaUtilRandom[IO])
+      <span class="c">// The view is core code, run on the GUI thread right after update.</span>
+      view     = (prev: Option[Model], m: Model) =&gt;
+                   roll.core.active = !m.rolling
+                   face.core.label = <span class="k">if</span> m.rolling <span class="k">then</span> <span class="s">&quot;...&quot;</span> <span class="k">else</span> m.last.fold(<span class="s">&quot;?&quot;</span>)(_.toString)
+                   history.core.label = m.history.mkString(<span class="s">&quot; &quot;</span>)
+      mvu     &lt;- Mvu.sync(gui, Model())(update(random))(view)
+      _       &lt;- Resource.eval(roll.exec(_.setCallback(_ =&gt; mvu.dispatch(Msg.Roll))))
+    <span class="k">yield</span> Ui(window, face, roll, history, mvu)
+
+  <span class="k">def</span> run(gui: Gui): IO[Unit] =
+    ui(gui).use(ui =&gt; IO.race(ui.window.closeRequested, ui.mvu.failed).void)</code></pre>
+<p><img src="../screenshots/learn_fprecipes_dice_roller.png" alt="The dice after two rolls"></p>
+<p><code>Mvu</code> handles messages on a fiber, so for a moment after a click the window still shows the old
+model; a quick second click can come in that moment. <code>Mvu.sync</code> runs <code>update</code> and the view inside
+the callback, on the GUI thread, so when the click&#x27;s callback returns the button is already
+inactive. Its <code>update</code> returns the next model and a <code>Cmd</code>: effects to run afterwards (here a delay
+and a random number), whose results come back as messages. The view is core code (<code>roll.core</code>), since
+it runs on the GUI thread.</p>
+<h3 id="a-list-whose-rows-follow-the-model-fp"><a class="anchor" href="#a-list-whose-rows-follow-the-model-fp">A list whose rows follow the model (fp)</a></h3>
+<pre><code class="language-scala"><span class="k">package</span> fprecipes
+
+<span class="k">import</span> cats.effect.{IO, Resource}
+<span class="k">import</span> fs2.Stream
+<span class="k">import</span> fs2.concurrent.SignallingRef
+
+<span class="k">import</span> fltk.effect.*
+
+<span class="c">/** A to-do list with a check box per item, in the fp layer: the model is a
+  * list of to-dos, and `keyedChildren` keeps one row per to-do, by id. A row
+  * that stays keeps its widget (and so its tick and focus); a removed one is
+  * deleted; a new one is made.
+  */</span>
+<span class="k">object</span> TodoList <span class="k">extends</span> FltkApp.Simple:
+  <span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Todo(id: Int, text: String, done: Boolean = false)
+  <span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Model(todos: Vector[Todo], nextId: Int)
+
+  <span class="k">enum</span> Msg:
+    <span class="k">case</span> Add(text: String)
+    <span class="k">case</span> Toggle(id: Int, done: Boolean)
+    <span class="k">case</span> RemoveDone
+
+  <span class="k">val</span> start = Model(Vector(Todo(1, <span class="s">&quot;Buy bread&quot;</span>), Todo(2, <span class="s">&quot;Water the plants&quot;</span>), Todo(3, <span class="s">&quot;Call Ana&quot;</span>)), 4)
+
+  <span class="k">def</span> update(m: Model, msg: Msg): Model = msg <span class="k">match</span>
+    <span class="k">case</span> Msg.Add(text) <span class="k">if</span> text.trim.isEmpty =&gt; m
+    <span class="k">case</span> Msg.Add(text)       =&gt; Model(m.todos :+ Todo(m.nextId, text.trim), m.nextId + 1)
+    <span class="k">case</span> Msg.Toggle(id, d)   =&gt; m.copy(todos = m.todos.map(t =&gt; <span class="k">if</span> t.id == id <span class="k">then</span> t.copy(done = d) <span class="k">else</span> t))
+    <span class="k">case</span> Msg.RemoveDone      =&gt; m.copy(todos = m.todos.filterNot(_.done))
+
+  <span class="c">/** A row: a check box whose clicks become Toggle messages. */</span>
+  <span class="k">def</span> row(rows: Widget[fltk.Pack], toggles: Emitter[Msg])(id: Int, text: String): Resource[IO, Widget[fltk.CheckButton]] =
+    <span class="k">for</span>
+      box    &lt;- rows.child { <span class="k">val</span> b = fltk.CheckButton(0, 0, 280, 24); b.label = fltk.Labels.escape(text); b }
+      clicks &lt;- box.subscribeCallbacks(b =&gt; Msg.Toggle(id, b.value))
+      _      &lt;- clicks.foreach(toggles.send).compile.drain.background
+    <span class="k">yield</span> box
+
+  <span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Ui(window: Window, entry: Widget[fltk.Input], add: Widget[fltk.ReturnButton],
+      rows: Widget[fltk.Pack], status: Frame, removeDone: Button, shown: KeyedChildren[(Int, String)], mvu: Mvu[Model])
+
+  <span class="k">def</span> ui(gui: Gui): Resource[IO, Ui] =
+    <span class="k">for</span>
+      window     &lt;- gui.window(320, 300, <span class="s">&quot;To do&quot;</span>)
+      entry      &lt;- window.child(fltk.Input(10, 10, 220, 28))
+      add        &lt;- window.child(fltk.ReturnButton(240, 10, 70, 28, <span class="s">&quot;Add&quot;</span>))
+      <span class="c">// The rows: a Pack stacks them (and grows to fit them) in a Scroll,</span>
+      <span class="c">// which shows a scrollbar when they don&#x27;t fit. The frame is the</span>
+      <span class="c">// Scroll&#x27;s: a Pack draws its own box over its children.</span>
+      area       &lt;- window.child { <span class="k">val</span> s = fltk.Scroll(10, 48, 300, 170); s.box = fltk.BoxType.DownBox; s }
+      rows       &lt;- area.child(fltk.Pack(12, 50, 280, 166))
+      status     &lt;- window.frame(10, 224, 300, 24)
+      removeDone &lt;- window.button(10, 258, 140, 30, <span class="s">&quot;Remove done&quot;</span>)
+      _          &lt;- Resource.eval(status.setAlign(fltk.Align.Left | fltk.Align.Inside) &gt;&gt; window.show)
+      <span class="c">// The rows follow a list of keys: a to-do&#x27;s id, and its text (which</span>
+      <span class="c">// never changes). Its tick isn&#x27;t in the key: the check box has it.</span>
+      keys       &lt;- Resource.eval(SignallingRef[IO].of(List.empty[(Int, String)]))
+      toggles    &lt;- Emitter[Msg]
+      shown      &lt;- rows.keyedChildren(keys)((id, text) =&gt; row(rows, toggles)(id, text))
+      adds       &lt;- add.subscribeCallbacks(_ =&gt; Msg.Add(entry.core.value)) <span class="c">// read in the callback</span>
+      removes    &lt;- removeDone.subscribeCallbacks(_ =&gt; Msg.RemoveDone)
+      view        = (prev: Option[Model], m: Model) =&gt;
+                      keys.set(m.todos.map(t =&gt; (t.id, t.text)).toList) &gt;&gt;
+                        View(gui)(
+                          View.field(prev, m)(_.nextId)(_ =&gt; entry.core.value = <span class="s">&quot;&quot;</span>), <span class="c">// added: clear the field</span>
+                          View.field(prev, m)(_.todos) { todos =&gt;
+                            status.core.label = s<span class="s">&quot;${todos.count(_.done)} of ${todos.size} done&quot;</span>
+                            removeDone.core.active = todos.exists(_.done)
+                          },
+                        )
+      mvu        &lt;- Mvu(start, Stream(adds, removes, toggles.stream).parJoinUnbounded)(update)(view)
+    <span class="k">yield</span> Ui(window, entry, add, rows, status, removeDone, shown, mvu)
+
+  <span class="k">def</span> run(gui: Gui): IO[Unit] =
+    ui(gui).use(ui =&gt; IO.race(ui.window.closeRequested, IO.race(ui.mvu.failed, ui.shown.failed)).void)</code></pre>
+<p><img src="../screenshots/learn_fprecipes_todo_list.png" alt="The to-do list with one item ticked"></p>
+<p><code>keyedChildren</code> keeps one child of a group per key, in the order of a <code>Signal</code> of keys: a new key&#x27;s
+child is made with the function given, a gone key&#x27;s child is deleted, and a key that stays keeps its
+widget, moved if the order changed. Here the key is a to-do&#x27;s id and text, and the view sets the keys
+from the model; a row keeps its tick (and its focus) when other rows come and go, which rebuilding
+the list would lose. Each row&#x27;s clicks go to the update through an <code>Emitter</code>, merged with the other
+messages. The rows are stacked by a <code>Pack</code> in a <code>Scroll</code>; the frame is drawn by the Scroll, because a
+Pack draws its own box over its children
+(<a href="findings.html#14-seen-while-writing-the-recipes">FINDINGS §14</a>).</p>
 <h3 id="button-clicks-as-a-stream"><a class="anchor" href="#button-clicks-as-a-stream">Button clicks as a stream</a></h3>
 <pre><code class="language-scala">win    &lt;- gui.window(fltk.Window(100, 100, 400, 300, <span class="s">&quot;Hello from rust&quot;</span>))
 frame  &lt;- win.frame(0, 0, 400, 200)

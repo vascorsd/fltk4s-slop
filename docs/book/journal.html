@@ -375,6 +375,9 @@ million-row table, text that fits its box, the Game of Life, a debounced search.
 quirks came up (FINDINGS §14): <code>row_height_all</code> takes time proportional to rows² (the
 million-row table hung until it set one row&#x27;s height before raising <code>rows</code>), and a menu
 path given to <code>find_index</code> has no escapes.</li>
+<li>Four fp recipes, showing <code>debounce</code>, <code>Mvu.withSubscriptions</code>, <code>Mvu.sync</code> and
+<code>keyedChildren</code> in programs. The to-do list&#x27;s first version drew no rows: an <code>Fl_Pack</code> with a
+box draws it over its children (FINDINGS §14); its check now reads the pixels.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>

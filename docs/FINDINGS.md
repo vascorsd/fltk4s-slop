@@ -868,6 +868,11 @@ Each is shown by the recipe check named, in `examples/upstream/src/main/scala/le
   ([FL]/src/Fl_Table.cxx#L79-L92, [FL]/src/Fl_Table.cxx#L633-L634). With a million rows it doesn't
   finish. New rows copy the last row's height ([FL]/src/Fl_Table.cxx#L686-L702), so set the height
   on one row and then raise `rows` (`MillionRows`).
+- **An `Fl_Pack` with a box hides its children (FLTK behaviour).** On a full redraw it draws the
+  children, then its own box over them ([FL]/src/Fl_Pack.cxx#L117-L118,
+  [FL]/src/Fl_Pack.cxx#L155-L157); it also resizes itself to fit them
+  ([FL]/src/Fl_Pack.cxx#L148-L154). Leave its box `NoBox` and put the frame on a parent, typically
+  a `Scroll` (fp `TodoList`; its check reads a row's pixels, and failed with a boxed Pack).
 - **A menu path for finding has no escapes (FLTK behaviour).** `Fl_Menu_::add` reads `\` as an
   escape and `/` as a level ([FL]/src/Fl_Menu_add.cxx#L160-L164), but `find_index` compares the
   plain labels joined with `/` ([FL]/src/Fl_Menu_.cxx#L218-L245): an item added as `Recent/a\/b`

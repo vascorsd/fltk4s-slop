@@ -32,7 +32,7 @@ Snippets use `import fltk.*` unless they say otherwise.
 - **Time and threads:** [Run something later, or repeatedly](#run-something-later-or-repeatedly) · [A stopwatch: something that updates on a timer](#a-stopwatch-something-that-updates-on-a-timer) · [Update the GUI from a worker thread](#update-the-gui-from-a-worker-thread) · [Search as you type, once the typing pauses](#search-as-you-type-once-the-typing-pauses) · [A long task with a progress bar and Cancel](#a-long-task-with-a-progress-bar-and-cancel) · [Messages from workers through a channel](#messages-from-workers-through-a-channel)
 - **Look and feel:** [A modern look, or a dark theme](#a-modern-look-or-a-dark-theme)
 - **Settings:** [Save preferences](#save-preferences)
-- **The fp layer:** [Button clicks as a stream](#button-clicks-as-a-stream) · [Confirm before quitting, without blocking the app](#confirm-before-quitting-without-blocking-the-app) · [A text buffer that is closed for you](#a-text-buffer-that-is-closed-for-you)
+- **The fp layer:** [Search as you type, once the typing pauses (fp)](#search-as-you-type-once-the-typing-pauses-fp) · [A stopwatch: a timer that runs only while it's needed](#a-stopwatch-a-timer-that-runs-only-while-its-needed) · [Dice: handle a click inside its callback, and run an effect](#dice-handle-a-click-inside-its-callback-and-run-an-effect) · [A list whose rows follow the model (fp)](#a-list-whose-rows-follow-the-model-fp) · [Button clicks as a stream](#button-clicks-as-a-stream) · [Confirm before quitting, without blocking the app](#confirm-before-quitting-without-blocking-the-app) · [A text buffer that is closed for you](#a-text-buffer-that-is-closed-for-you)
 
 ## Complete small programs
 
@@ -2598,7 +2598,7 @@ With `CallbackTrigger.Changed` the field calls back on each keystroke. Instead o
 callback cancels the search still waiting and schedules a new one 0.3 s later, so typing "berry"
 quickly searches once (this is called *debouncing*). The text is read when the key is typed and
 passed to the timer. Nothing here needs a thread: the timer runs on the GUI thread, like the
-callback. In the fp layer the same is `stream.debounce(300.millis)`.
+callback. In the fp layer the same is fs2's `debounce` ([the fp version](#search-as-you-type-once-the-typing-pauses-fp)).
 
 ### A long task with a progress bar and Cancel
 
@@ -2780,7 +2780,282 @@ the root is closed ([Findings 10](../FINDINGS.md#10-preferences)).
 ## The fp layer
 
 These use `import fltk.effect.*` inside a `FltkApp`. See [The fp layer](tutorial-fp.md) and
-[Rules of the fp layer](concepts-fp-rules.md).
+[Rules of the fp layer](concepts-fp-rules.md). The first four are whole programs in
+`examples/learn/src/main/scala/fprecipes/` (run one with `examples/learn/run.sh fprecipes.Stopwatch`),
+checked by `examples/fp/smoke.sh learn/fprecipes`; the others are excerpts.
+
+### Search as you type, once the typing pauses (fp)
+
+<!-- snippet: ../../examples/learn/src/main/scala/fprecipes/DebouncedSearch.scala -->
+```scala
+package fprecipes
+
+import cats.effect.{IO, Ref, Resource}
+import scala.concurrent.duration.*
+
+import fltk.effect.*
+
+/** Search as you type, once the typing pauses, in the fp layer: the field's
+  * edits are a stream, and fs2's `debounce` passes on the last edit of a
+  * burst once 0.3 s have gone by without another.
+  */
+object DebouncedSearch extends FltkApp.Simple:
+  val fruit = Vector("apple", "apricot", "avocado", "banana", "blackberry", "blueberry", "cherry",
+    "clementine", "coconut", "cranberry", "date", "fig", "grape", "grapefruit", "guava", "kiwi",
+    "lemon", "lime", "lychee", "mango", "melon", "nectarine", "orange", "papaya", "passion fruit",
+    "peach", "pear", "pineapple", "plum", "pomegranate", "raspberry", "strawberry", "watermelon")
+
+  final case class Ui(window: Window, query: Input, list: Widget[fltk.Browser], status: Frame)
+
+  def ui(gui: Gui): Resource[IO, Ui] =
+    for
+      window   <- gui.window(300, 330, "Search")
+      query    <- window.input(10, 10, 280, 28) // calls back on every edit
+      list     <- window.child(fltk.Browser(10, 46, 280, 240))
+      status   <- window.frame(10, 292, 280, 28)
+      _        <- Resource.eval(status.setAlign(fltk.Align.Left | fltk.Align.Inside))
+      searches <- Resource.eval(Ref[IO].of(0))
+      search    = (text: String) =>
+                    searches.updateAndGet(_ + 1).flatMap { n =>
+                      val found = fruit.filter(_.contains(text.trim.toLowerCase))
+                      list.exec { l => l.clear(); found.foreach(f => l.add(f)) } >>
+                        status.setLabel(s"${found.size} found (searches so far: $n)")
+                    }
+      _        <- Resource.eval(search("") >> window.show)
+      edits    <- query.subscribeCallbacks(_.value)
+      _        <- edits.debounce(300.millis).foreach(search).compile.drain.background
+    yield Ui(window, query, list, status)
+
+  def run(gui: Gui): IO[Unit] = ui(gui).use(_.window.closeRequested)
+```
+
+![The fruit list filtered by "ber"](../screenshots/learn_fprecipes_debounced_search.png)
+
+The fp version of [the core recipe](#search-as-you-type-once-the-typing-pauses). `window.input` makes
+a field that calls back on every edit, and `subscribeCallbacks(_.value)` turns the edits into a
+stream of texts. fs2's `debounce(300.millis)` waits after each text: a new one within 0.3 s replaces
+it, so only the last text of a burst of typing gets through. Each search runs in `IO` and writes the
+widgets through `exec`. The stream runs in the background for as long as the UI resource is in use.
+
+### A stopwatch: a timer that runs only while it's needed
+
+<!-- snippet: ../../examples/learn/src/main/scala/fprecipes/Stopwatch.scala -->
+```scala
+package fprecipes
+
+import cats.effect.{IO, Resource}
+import fs2.Stream
+import scala.concurrent.duration.*
+
+import fltk.effect.*
+
+/** A stopwatch as model / update / view, with a timer that runs only while
+  * the model says so: `Mvu.withSubscriptions` starts the "tick" stream when
+  * the watch starts and cancels it when it stops.
+  */
+object Stopwatch extends FltkApp.Simple:
+  final case class Model(running: Boolean = false, tenths: Long = 0)
+
+  enum Msg:
+    case StartStop, Reset, Tick
+
+  def update(m: Model, msg: Msg): Model = msg match
+    case Msg.StartStop => m.copy(running = !m.running)
+    case Msg.Reset     => m.copy(tenths = 0)
+    // A tick sent just before the watch stopped can arrive after: ignore it.
+    case Msg.Tick      => if m.running then m.copy(tenths = m.tenths + 1) else m
+
+  /** The streams that should run for model `m`, by name. */
+  def subscriptions(m: Model): Map[String, Stream[IO, Msg]] =
+    if m.running then Map("tick" -> Stream.fixedRate[IO](100.millis).as(Msg.Tick)) else Map.empty
+
+  def time(tenths: Long): String = f"${tenths / 600}%02d:${tenths / 10 % 60}%02d.${tenths % 10}"
+
+  final case class Ui(window: Window, shown: Frame, startStop: Button, reset: Button, mvu: Mvu[Model])
+
+  def ui(gui: Gui): Resource[IO, Ui] =
+    for
+      window    <- gui.window(260, 130, "Stopwatch")
+      shown     <- window.frame(10, 10, 240, 60)
+      startStop <- window.button(10, 80, 115, 36)
+      reset     <- window.button(135, 80, 115, 36, "Reset")
+      _         <- Resource.eval(shown.setLabelSize(36) >> window.show)
+      starts    <- startStop.subscribeCallbacks(_ => Msg.StartStop)
+      resets    <- reset.subscribeCallbacks(_ => Msg.Reset)
+      view       = (prev: Option[Model], m: Model) =>
+                     View(gui)(
+                       View.field(prev, m)(_.tenths)(t => shown.core.label = time(t)),
+                       View.field(prev, m)(_.running)(r => startStop.core.label = if r then "Stop" else "Start"),
+                     )
+      mvu       <- Mvu.withSubscriptions(Model(), starts.merge(resets))(update)(view)(subscriptions)
+    yield Ui(window, shown, startStop, reset, mvu)
+
+  def run(gui: Gui): IO[Unit] =
+    ui(gui).use(ui => IO.race(ui.window.closeRequested, ui.mvu.failed).void)
+```
+
+![The stopwatch at zero](../screenshots/learn_fprecipes_stopwatch.png)
+
+`Mvu.withSubscriptions` is `Mvu` plus a function from the model to the streams that should be running,
+by name. After each view it starts the streams whose names are new and cancels those whose names
+are gone: the "tick" stream exists only while the watch runs, and stopping it stops the timer, with
+no `Timeout` to keep and cancel by hand. A tick sent just before the stop can still arrive after it,
+so `update` ignores ticks while stopped. Counting ticks is as accurate as the timer; for exact times,
+keep the start time (`IO.monotonic`) in the model instead.
+
+### Dice: handle a click inside its callback, and run an effect
+
+<!-- snippet: ../../examples/learn/src/main/scala/fprecipes/DiceRoller.scala -->
+```scala
+package fprecipes
+
+import cats.effect.{IO, Resource}
+import cats.effect.std.Random
+import scala.concurrent.duration.*
+
+import fltk.effect.*
+
+/** Model / update / view on the GUI thread (`Mvu.sync`): a click is handled
+  * inside its callback, so when the callback returns the Roll button is
+  * already inactive, and a second click can't start a second roll. The roll
+  * itself is a command: an effect whose result comes back as a message.
+  */
+object DiceRoller extends FltkApp.Simple:
+  final case class Model(rolling: Boolean = false, last: Option[Int] = None, history: List[Int] = Nil)
+
+  enum Msg:
+    case Roll
+    case Rolled(n: Int)
+
+  def update(random: Random[IO])(m: Model, msg: Msg): (Model, Cmd[Msg]) = msg match
+    case Msg.Roll if m.rolling => (m, Cmd.none)
+    case Msg.Roll              =>
+      (m.copy(rolling = true), Cmd.perform(IO.sleep(400.millis) >> random.betweenInt(1, 7).map(Msg.Rolled(_))))
+    case Msg.Rolled(n)         => (Model(rolling = false, Some(n), (n :: m.history).take(10)), Cmd.none)
+
+  final case class Ui(window: Window, face: Frame, roll: Button, history: Frame, mvu: SyncMvu[Model, Msg])
+
+  def ui(gui: Gui): Resource[IO, Ui] =
+    for
+      window  <- gui.window(260, 170, "Dice")
+      face    <- window.frame(10, 10, 240, 80)
+      roll    <- window.button(80, 100, 100, 30, "Roll")
+      history <- window.frame(10, 135, 240, 25)
+      _       <- Resource.eval(face.setLabelSize(48) >> window.show)
+      random  <- Resource.eval(Random.scalaUtilRandom[IO])
+      // The view is core code, run on the GUI thread right after update.
+      view     = (prev: Option[Model], m: Model) =>
+                   roll.core.active = !m.rolling
+                   face.core.label = if m.rolling then "..." else m.last.fold("?")(_.toString)
+                   history.core.label = m.history.mkString(" ")
+      mvu     <- Mvu.sync(gui, Model())(update(random))(view)
+      _       <- Resource.eval(roll.exec(_.setCallback(_ => mvu.dispatch(Msg.Roll))))
+    yield Ui(window, face, roll, history, mvu)
+
+  def run(gui: Gui): IO[Unit] =
+    ui(gui).use(ui => IO.race(ui.window.closeRequested, ui.mvu.failed).void)
+```
+
+![The dice after two rolls](../screenshots/learn_fprecipes_dice_roller.png)
+
+`Mvu` handles messages on a fiber, so for a moment after a click the window still shows the old
+model; a quick second click can come in that moment. `Mvu.sync` runs `update` and the view inside
+the callback, on the GUI thread, so when the click's callback returns the button is already
+inactive. Its `update` returns the next model and a `Cmd`: effects to run afterwards (here a delay
+and a random number), whose results come back as messages. The view is core code (`roll.core`), since
+it runs on the GUI thread.
+
+### A list whose rows follow the model (fp)
+
+<!-- snippet: ../../examples/learn/src/main/scala/fprecipes/TodoList.scala -->
+```scala
+package fprecipes
+
+import cats.effect.{IO, Resource}
+import fs2.Stream
+import fs2.concurrent.SignallingRef
+
+import fltk.effect.*
+
+/** A to-do list with a check box per item, in the fp layer: the model is a
+  * list of to-dos, and `keyedChildren` keeps one row per to-do, by id. A row
+  * that stays keeps its widget (and so its tick and focus); a removed one is
+  * deleted; a new one is made.
+  */
+object TodoList extends FltkApp.Simple:
+  final case class Todo(id: Int, text: String, done: Boolean = false)
+  final case class Model(todos: Vector[Todo], nextId: Int)
+
+  enum Msg:
+    case Add(text: String)
+    case Toggle(id: Int, done: Boolean)
+    case RemoveDone
+
+  val start = Model(Vector(Todo(1, "Buy bread"), Todo(2, "Water the plants"), Todo(3, "Call Ana")), 4)
+
+  def update(m: Model, msg: Msg): Model = msg match
+    case Msg.Add(text) if text.trim.isEmpty => m
+    case Msg.Add(text)       => Model(m.todos :+ Todo(m.nextId, text.trim), m.nextId + 1)
+    case Msg.Toggle(id, d)   => m.copy(todos = m.todos.map(t => if t.id == id then t.copy(done = d) else t))
+    case Msg.RemoveDone      => m.copy(todos = m.todos.filterNot(_.done))
+
+  /** A row: a check box whose clicks become Toggle messages. */
+  def row(rows: Widget[fltk.Pack], toggles: Emitter[Msg])(id: Int, text: String): Resource[IO, Widget[fltk.CheckButton]] =
+    for
+      box    <- rows.child { val b = fltk.CheckButton(0, 0, 280, 24); b.label = fltk.Labels.escape(text); b }
+      clicks <- box.subscribeCallbacks(b => Msg.Toggle(id, b.value))
+      _      <- clicks.foreach(toggles.send).compile.drain.background
+    yield box
+
+  final case class Ui(window: Window, entry: Widget[fltk.Input], add: Widget[fltk.ReturnButton],
+      rows: Widget[fltk.Pack], status: Frame, removeDone: Button, shown: KeyedChildren[(Int, String)], mvu: Mvu[Model])
+
+  def ui(gui: Gui): Resource[IO, Ui] =
+    for
+      window     <- gui.window(320, 300, "To do")
+      entry      <- window.child(fltk.Input(10, 10, 220, 28))
+      add        <- window.child(fltk.ReturnButton(240, 10, 70, 28, "Add"))
+      // The rows: a Pack stacks them (and grows to fit them) in a Scroll,
+      // which shows a scrollbar when they don't fit. The frame is the
+      // Scroll's: a Pack draws its own box over its children.
+      area       <- window.child { val s = fltk.Scroll(10, 48, 300, 170); s.box = fltk.BoxType.DownBox; s }
+      rows       <- area.child(fltk.Pack(12, 50, 280, 166))
+      status     <- window.frame(10, 224, 300, 24)
+      removeDone <- window.button(10, 258, 140, 30, "Remove done")
+      _          <- Resource.eval(status.setAlign(fltk.Align.Left | fltk.Align.Inside) >> window.show)
+      // The rows follow a list of keys: a to-do's id, and its text (which
+      // never changes). Its tick isn't in the key: the check box has it.
+      keys       <- Resource.eval(SignallingRef[IO].of(List.empty[(Int, String)]))
+      toggles    <- Emitter[Msg]
+      shown      <- rows.keyedChildren(keys)((id, text) => row(rows, toggles)(id, text))
+      adds       <- add.subscribeCallbacks(_ => Msg.Add(entry.core.value)) // read in the callback
+      removes    <- removeDone.subscribeCallbacks(_ => Msg.RemoveDone)
+      view        = (prev: Option[Model], m: Model) =>
+                      keys.set(m.todos.map(t => (t.id, t.text)).toList) >>
+                        View(gui)(
+                          View.field(prev, m)(_.nextId)(_ => entry.core.value = ""), // added: clear the field
+                          View.field(prev, m)(_.todos) { todos =>
+                            status.core.label = s"${todos.count(_.done)} of ${todos.size} done"
+                            removeDone.core.active = todos.exists(_.done)
+                          },
+                        )
+      mvu        <- Mvu(start, Stream(adds, removes, toggles.stream).parJoinUnbounded)(update)(view)
+    yield Ui(window, entry, add, rows, status, removeDone, shown, mvu)
+
+  def run(gui: Gui): IO[Unit] =
+    ui(gui).use(ui => IO.race(ui.window.closeRequested, IO.race(ui.mvu.failed, ui.shown.failed)).void)
+```
+
+![The to-do list with one item ticked](../screenshots/learn_fprecipes_todo_list.png)
+
+`keyedChildren` keeps one child of a group per key, in the order of a `Signal` of keys: a new key's
+child is made with the function given, a gone key's child is deleted, and a key that stays keeps its
+widget, moved if the order changed. Here the key is a to-do's id and text, and the view sets the keys
+from the model; a row keeps its tick (and its focus) when other rows come and go, which rebuilding
+the list would lose. Each row's clicks go to the update through an `Emitter`, merged with the other
+messages. The rows are stacked by a `Pack` in a `Scroll`; the frame is drawn by the Scroll, because a
+Pack draws its own box over its children
+([FINDINGS §14](../FINDINGS.md#14-seen-while-writing-the-recipes)).
 
 ### Button clicks as a stream
 

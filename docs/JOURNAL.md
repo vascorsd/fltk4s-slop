@@ -266,6 +266,9 @@ The tags and commits are listed in the README's "History" section.
       quirks came up (FINDINGS §14): `row_height_all` takes time proportional to rows² (the
       million-row table hung until it set one row's height before raising `rows`), and a menu
       path given to `find_index` has no escapes.
+    - Four fp recipes, showing `debounce`, `Mvu.withSubscriptions`, `Mvu.sync` and
+      `keyedChildren` in programs. The to-do list's first version drew no rows: an `Fl_Pack` with a
+      box draws it over its children (FINDINGS §14); its check now reads the pixels.
 
 ## Key decisions, and why
 
