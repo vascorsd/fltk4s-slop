@@ -41,6 +41,7 @@ BLOCKED = {
     "test/cairo_test.cxx": "needs Cairo, which the prebuilt cfltk libraries don't include",
     "examples/howto-add_fd-and-popen.cxx": "cfltk has no `Fl::add_fd`",
     "examples/howto-parse-args.cxx": "cfltk has no `Fl::args(argc, argv, i, cb)`, `Fl::arg` or `Fl::help`",
+    "test/list_visuals.cxx": "X11 only: lists the display's visuals with Xlib calls, and on other systems shows an alert saying so",
 }
 
 # Not standalone programs.

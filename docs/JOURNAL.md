@@ -286,6 +286,9 @@ The tags and commits are listed in the README's "History" section.
       callback's; the protected draw colors are computed in Scala (FINDINGS §9).
       grid_alignment (its check computes row heights by Fl_Grid's weight rule) and rotated_text
       (read from an SVG; `draw_label()` is protected, so the label is drawn first).
+      howto-menu-with-images, with a new `MenuItem.setImage` (cfltk's `Fl_Menu_Item_image`; FLTK
+      keeps the image, so it gets a copy). Finding a menu path reads image labels as text (FINDINGS
+      §14). `test/list_visuals.cxx` is X11-only Xlib code: now listed as blocked.
 
 ## Key decisions, and why
 
@@ -346,7 +349,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 33 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 31 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

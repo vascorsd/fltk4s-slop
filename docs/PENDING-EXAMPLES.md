@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 89 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 26 pending, 7 pending (FLUID) (167 programs).
+Summary: 90 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 24 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -26,6 +26,7 @@ Summary: 89 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 26
 | [`examples/fluid-callback.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/fluid-callback.fl) | 86 | A complete FLTK program written in FLUID: a button with a virtual callback method | ported | `fltkexamples/fluid_callback_check` |
 | [`examples/howto-browser-with-icons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-browser-with-icons.cxx) | 180 | Demonstrate creating an Fl_Browser with icons - Greg Ercolano 10/07/09 (STR#1739) | ported | `fltkexamples/howto_browser_with_icons_check` |
 | [`examples/howto-draw-an-x.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-draw-an-x.cxx) | 48 | Demonstrate how to draw an 'X' in fltk | ported | `fltkexamples/howto_draw_an_x_check` |
+| [`examples/howto-menu-with-images.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-menu-with-images.cxx) | 216 | How to use Fl_Multi_Label to make menu items with images and labels | ported | `fltkexamples/howto_menu_with_images_check` |
 | [`examples/howto-remap-numpad-keyboard-keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-remap-numpad-keyboard-keys.cxx) | 87 | Numeric keypad demo program | ported | `fltkexamples/howto_remap_numpad_keyboard_keys_check` |
 | [`examples/howto-text-over-image-button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-text-over-image-button.cxx) | 76 | Simple example of a button with text over an image | ported | `fltkexamples/howto_text_over_image_button_check` |
 | [`examples/menubar-add.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/menubar-add.cxx) | 78 | An example of using Fl_Menu_Bar's add() to dynamically create menubars | ported | `moonfltk/menubar_add_check` |
@@ -131,6 +132,7 @@ Summary: 89 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 26
 | [`test/glpuzzle.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/glpuzzle.cxx) | 1512 | OpenGL puzzle demo | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
 | [`test/glut_test.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/glut_test.cxx) | 172 | GLUT test program | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
 | [`test/handle_events.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_events.cxx) | 125 | Event test program | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
+| [`test/list_visuals.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/list_visuals.cxx) | 212 | Visual list utility | blocked | X11 only: lists the display's visuals with Xlib calls, and on other systems shows an alert saying so |
 | [`test/shape.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/shape.cxx) | 103 | Tiny OpenGL demo program | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
 | [`test/CubeMain.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/CubeMain.cxx) | 32 | main() of the CubeView demo | not a program | main() of the OpenGL cube demo (FLUID UI + OpenGL) |
 | [`test/resize-arrows.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-arrows.cxx) | 59 | Resize example for use in the Fast Light Tool Kit (FLTK) documentation | not a program | helper widgets for the resize examples; ported as `fltktest/ResizeArrows.scala` |
@@ -157,7 +159,6 @@ Summary: 89 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 26
 | [`examples/animgifimage-resize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-resize.cxx) | 185 | Test program for Fl_Anim_GIF_Image::copy() | pending |  |
 | [`examples/animgifimage.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage.cxx) | 303 | Test program for displaying animated GIF files using the | pending |  |
 | [`examples/howto-drag-and-drop.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-drag-and-drop.cxx) | 152 | A simple demo of 'drag and drop' with FLTK | pending | safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`) |
-| [`examples/howto-menu-with-images.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-menu-with-images.cxx) | 216 | How to use Fl_Multi_Label to make menu items with images and labels | pending |  |
 | [`examples/table-spreadsheet-with-keyboard-nav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet-with-keyboard-nav.cxx) | 338 | Simple example of an interactive spreadsheet using Fl_Table | pending |  |
 | [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | pending | safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/browser.cxx) | 231 | Browser test program | pending |  |
@@ -170,7 +171,6 @@ Summary: 89 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 26
 | [`test/forms.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/forms.cxx) | 193 | Another forms demo | pending |  |
 | [`test/handle_keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_keys.cxx) | 406 | Keyboard event test program | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
 | [`test/label.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/label.cxx) | 238 | Label test program | pending |  |
-| [`test/list_visuals.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/list_visuals.cxx) | 212 | Visual list utility | pending |  |
 | [`test/menubar.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx) | 308 | Menubar test program | pending |  |
 | [`test/native-filechooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/native-filechooser.cxx) | 169 | Simple test of the Fl_Native_File_Chooser | pending |  |
 | [`test/offscreen.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/offscreen.cxx) | 264 | Offscreen drawing test program | pending |  |

@@ -81,6 +81,17 @@ final class MenuItem private[fltk] (private[fltk] val ptr0: Ptr[Fl_Menu_Item], p
   /** Shows `img` (FLTK copies it) next to the label; None removes it. */
   def addImage(img: Option[Image], onLeft: Boolean): Unit =
     m.Fl_Menu_Item_add_image(p, img.fold(null)(_.raw.asInstanceOf[Ptr[Byte]]), if onLeft then 1 else 0)
+  /** Shows `img` instead of the label: FLTK's `Fl_Menu_Item::image`, an
+    * `FL_IMAGE_LABEL` (for an image and a text, see [[addImage]]). FLTK keeps
+    * the image's pointer and never frees it (`Fl_Menu_::clear` skips image
+    * labels, src/Fl_Menu_.cxx), so this gives it a copy that lives as long as
+    * the process: `img` can be closed. The replaced text isn't freed (FLTK's
+    * examples/howto-menu-with-images.cxx frees it first): as with `label_=`, a
+    * small leak per call.
+    */
+  def setImage(img: Image): Unit =
+    val kept = img.copy() // never closed: FLTK uses it for as long as the item exists
+    m.Fl_Menu_Item_image(p, kept.raw.asInstanceOf[Ptr[Byte]])
 
   // --- state -----------------------------------------------------------------
   /** On/off state of toggle and radio items. */

@@ -916,6 +916,14 @@ Each is shown by the recipe check named, in `examples/upstream/src/main/scala/le
   escape and `/` as a level ([FL]/src/Fl_Menu_add.cxx#L160-L164), but `find_index` compares the
   plain labels joined with `/` ([FL]/src/Fl_Menu_.cxx#L218-L245): an item added as `Recent/a\/b`
   is found as `Recent/a/b` (`OpenRecent`).
+- **Finding a menu path reads image and multi labels as text (FLTK behaviour).** An item whose label
+  is an image (`Fl_Menu_Item::image`) or an `Fl_Multi_Label` keeps that object in its `text`
+  field, and `find_index` joins `m->label()` into the path with `strlcat` whatever the label type
+  ([FL]/src/Fl_Menu_.cxx#L218-L245): it reads the object's bytes up to the first zero. No path
+  matches such an item, and `MenuItem.label` on it is garbage. Reach them by index
+  (`fltkexamples/HowtoMenuWithImages`'s check). `MenuItem.setImage` (new, cfltk's
+  `Fl_Menu_Item_image`) gives FLTK a copy kept for the life of the process: FLTK never frees image
+  labels ([FL]/src/Fl_Menu_.cxx#L571-L583).
 - **`App.eventClicks` stays set during later key events (FLTK behaviour).** On macOS only a mouse
   down changes `Fl::e_clicks` ([FL]/src/Fl_cocoa.mm#L1102-L1104), so a browser callback caused by an
   arrow key after a double click still sees it. Check `App.event == Event.Released` as well

@@ -394,7 +394,10 @@ plain <code>Fl_Browser</code> (FINDINGS §9).
 tree-custom-draw-items: cfltk&#x27;s custom tree items draw FLTK&#x27;s content first, then the
 callback&#x27;s; the protected draw colors are computed in Scala (FINDINGS §9).
 grid_alignment (its check computes row heights by Fl_Grid&#x27;s weight rule) and rotated_text
-(read from an SVG; <code>draw_label()</code> is protected, so the label is drawn first).</li>
+(read from an SVG; <code>draw_label()</code> is protected, so the label is drawn first).
+howto-menu-with-images, with a new <code>MenuItem.setImage</code> (cfltk&#x27;s <code>Fl_Menu_Item_image</code>; FLTK
+keeps the image, so it gets a copy). Finding a menu path reads image labels as text (FINDINGS
+§14). <code>test/list_visuals.cxx</code> is X11-only Xlib code: now listed as blocked.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -454,7 +457,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 33 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 31 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

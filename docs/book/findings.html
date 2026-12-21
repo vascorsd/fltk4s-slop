@@ -987,6 +987,14 @@ a <code>Scroll</code> (fp <code>TodoList</code>; its check reads a row&#x27;s pi
 escape and <code>/</code> as a level ([FL]/src/Fl_Menu_add.cxx#L160-L164), but <code>find_index</code> compares the
 plain labels joined with <code>/</code> ([FL]/src/Fl_Menu_.cxx#L218-L245): an item added as <code>Recent/a\/b</code>
 is found as <code>Recent/a/b</code> (<code>OpenRecent</code>).</li>
+<li><strong>Finding a menu path reads image and multi labels as text (FLTK behaviour).</strong> An item whose label
+is an image (<code>Fl_Menu_Item::image</code>) or an <code>Fl_Multi_Label</code> keeps that object in its <code>text</code>
+field, and <code>find_index</code> joins <code>m-&gt;label()</code> into the path with <code>strlcat</code> whatever the label type
+([FL]/src/Fl_Menu_.cxx#L218-L245): it reads the object&#x27;s bytes up to the first zero. No path
+matches such an item, and <code>MenuItem.label</code> on it is garbage. Reach them by index
+(<code>fltkexamples/HowtoMenuWithImages</code>&#x27;s check). <code>MenuItem.setImage</code> (new, cfltk&#x27;s
+<code>Fl_Menu_Item_image</code>) gives FLTK a copy kept for the life of the process: FLTK never frees image
+labels ([FL]/src/Fl_Menu_.cxx#L571-L583).</li>
 <li><strong><code>App.eventClicks</code> stays set during later key events (FLTK behaviour).</strong> On macOS only a mouse
 down changes <code>Fl::e_clicks</code> ([FL]/src/Fl_cocoa.mm#L1102-L1104), so a browser callback caused by an
 arrow key after a double click still sees it. Check <code>App.event == Event.Released</code> as well

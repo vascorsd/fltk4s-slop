@@ -186,6 +186,18 @@ not freed (as in Rust: small leak per relabel).</p>
 <ul>
 <li><a href="../sys/menu.html#Fl_Menu_Item_add_image"><code>Fl_Menu_Item_add_image</code></a> → C++ <code>Fl_Menu_Item::copy</code>, <code>Fl_Menu_Item::label</code> — cfltk: 12-line body in <code>cfl_menu.cpp</code></li>
 </ul>
+<h3 id="setImage"><a class="anchor" href="#setImage"><code>setImage</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setImage(img: Image): Unit</code></pre>
+<p>Shows <code>img</code> instead of the label: FLTK&#x27;s <code>Fl_Menu_Item::image</code>, an
+<code>FL_IMAGE_LABEL</code> (for an image and a text, see <a href="MenuItem.html#addImage"><code>addImage</code></a>). FLTK keeps
+the image&#x27;s pointer and never frees it (<code>Fl_Menu_::clear</code> skips image
+labels, src/Fl_Menu_.cxx), so this gives it a copy that lives as long as
+the process: <code>img</code> can be closed. The replaced text isn&#x27;t freed (FLTK&#x27;s
+examples/howto-menu-with-images.cxx frees it first): as with <code>label_=</code>, a
+small leak per call.</p>
+<ul>
+<li><a href="../sys/menu.html#Fl_Menu_Item_image"><code>Fl_Menu_Item_image</code></a> → C++ <code>Fl_Menu_Item::image</code> — cfltk: <code>self-&gt;image((Fl_Image *)image)</code></li>
+</ul>
 <h3 id="value"><a class="anchor" href="#value"><code>value</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> value: Boolean</code></pre>
 <p>On/off state of toggle and radio items.</p>
