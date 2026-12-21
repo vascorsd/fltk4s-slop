@@ -21,15 +21,15 @@ Snippets use `import fltk.*` unless they say otherwise.
 ## Find a recipe
 
 - **Complete small programs:** [A button that does something](#a-button-that-does-something) · [A window that opens maximized](#a-window-that-opens-maximized) · [A calculator](#a-calculator) · [A form with Save, Reset, Defaults and Back](#a-form-with-save-reset-defaults-and-back)
-- **Windows and layout:** [A window with a button that changes a label](#a-window-with-a-button-that-changes-a-label) · [Size and place widgets relative to each other](#size-and-place-widgets-relative-to-each-other) · [A column that fills the window, with a fixed-size row](#a-column-that-fills-the-window-with-a-fixed-size-row) · [A grid](#a-grid) · [Tabs](#tabs) · [A toolbar and a status bar around the main area](#a-toolbar-and-a-status-bar-around-the-main-area) · [Two panes with a border you can drag](#two-panes-with-a-border-you-can-drag) · [An area that scrolls](#an-area-that-scrolls) · [Pages with Back and Next](#pages-with-back-and-next)
+- **Windows and layout:** [A window with a button that changes a label](#a-window-with-a-button-that-changes-a-label) · [Size and place widgets relative to each other](#size-and-place-widgets-relative-to-each-other) · [A column that fills the window, with a fixed-size row](#a-column-that-fills-the-window-with-a-fixed-size-row) · [A grid](#a-grid) · [Tabs](#tabs) · [A toolbar and a status bar around the main area](#a-toolbar-and-a-status-bar-around-the-main-area) · [Two panes with a border you can drag](#two-panes-with-a-border-you-can-drag) · [An area that scrolls](#an-area-that-scrolls) · [Pages with Back and Next](#pages-with-back-and-next) · [A splash screen while the program starts](#a-splash-screen-while-the-program-starts)
 - **Buttons and input:** [Enter presses OK, Esc presses Cancel](#enter-presses-ok-esc-presses-cancel) · [Check boxes and radio buttons](#check-boxes-and-radio-buttons) · [A button enabled only while the form is valid](#a-button-enabled-only-while-the-form-is-valid) · [React on every keystroke, or only on Enter](#react-on-every-keystroke-or-only-on-enter) · [Fields that only take numbers](#fields-that-only-take-numbers) · [A unit converter (feet to metres)](#a-unit-converter-feet-to-metres) · [Grey hint text in an empty field](#grey-hint-text-in-an-empty-field) · [Keyboard shortcuts on buttons](#keyboard-shortcuts-on-buttons)
-- **Events:** [Ask before closing a window](#ask-before-closing-a-window) · [Handle keys in a window](#handle-keys-in-a-window) · [Move something with the arrow keys](#move-something-with-the-arrow-keys) · [Draw with the mouse](#draw-with-the-mouse) · [Find a widget by id](#find-a-widget-by-id)
-- **Menus:** [A menu bar with shortcuts, a check item and radio items](#a-menu-bar-with-shortcuts-a-check-item-and-radio-items) · [A menu that opens on a right click](#a-menu-that-opens-on-a-right-click)
+- **Events:** [Ask before closing a window](#ask-before-closing-a-window) · [Handle keys in a window](#handle-keys-in-a-window) · [Move something with the arrow keys](#move-something-with-the-arrow-keys) · [Draw with the mouse](#draw-with-the-mouse) · [Find a widget by id](#find-a-widget-by-id) · [Hover effects: a widget that changes under the mouse](#hover-effects-a-widget-that-changes-under-the-mouse)
+- **Menus:** [A menu bar with shortcuts, a check item and radio items](#a-menu-bar-with-shortcuts-a-check-item-and-radio-items) · [A menu that opens on a right click](#a-menu-that-opens-on-a-right-click) · [An Open Recent submenu](#an-open-recent-submenu)
 - **Dialogs:** [Message, question, input](#message-question-input) · [A dialog of your own, with OK and Cancel](#a-dialog-of-your-own-with-ok-and-cancel) · [Pick a file](#pick-a-file)
 - **Text:** [A text editor](#a-text-editor) · [Colored text](#colored-text) · [Show user text as a label](#show-user-text-as-a-label)
-- **Lists, tables and trees:** [A list to pick from](#a-list-to-pick-from) · [A list with columns: click for details, double-click to open](#a-list-with-columns-click-for-details-double-click-to-open) · [A table drawn cell by cell](#a-table-drawn-cell-by-cell) · [A table that sorts when a header is clicked](#a-table-that-sorts-when-a-header-is-clicked) · [A tree](#a-tree) · [A tree of folders](#a-tree-of-folders)
-- **Drawing and images:** [A widget that draws itself](#a-widget-that-draws-itself) · [A widget that draws a chart](#a-widget-that-draws-a-chart) · [Show an image file](#show-an-image-file) · [An SVG as an image or a window icon](#an-svg-as-an-image-or-a-window-icon) · [Pixels you compute every frame](#pixels-you-compute-every-frame) · [Render a widget to an image](#render-a-widget-to-an-image)
-- **Time and threads:** [Run something later, or repeatedly](#run-something-later-or-repeatedly) · [A stopwatch: something that updates on a timer](#a-stopwatch-something-that-updates-on-a-timer) · [Update the GUI from a worker thread](#update-the-gui-from-a-worker-thread) · [A long task with a progress bar and Cancel](#a-long-task-with-a-progress-bar-and-cancel) · [Messages from workers through a channel](#messages-from-workers-through-a-channel)
+- **Lists, tables and trees:** [A list to pick from](#a-list-to-pick-from) · [A to-do list with check boxes](#a-to-do-list-with-check-boxes) · [A list with columns: click for details, double-click to open](#a-list-with-columns-click-for-details-double-click-to-open) · [A table drawn cell by cell](#a-table-drawn-cell-by-cell) · [A table that sorts when a header is clicked](#a-table-that-sorts-when-a-header-is-clicked) · [A table with a million rows](#a-table-with-a-million-rows) · [A tree](#a-tree) · [A tree of folders](#a-tree-of-folders)
+- **Drawing and images:** [A widget that draws itself](#a-widget-that-draws-itself) · [A widget that draws a chart](#a-widget-that-draws-a-chart) · [Text that always fits its box](#text-that-always-fits-its-box) · [A grid of cells you can click: the Game of Life](#a-grid-of-cells-you-can-click-the-game-of-life) · [Show an image file](#show-an-image-file) · [An SVG as an image or a window icon](#an-svg-as-an-image-or-a-window-icon) · [Pixels you compute every frame](#pixels-you-compute-every-frame) · [Render a widget to an image](#render-a-widget-to-an-image)
+- **Time and threads:** [Run something later, or repeatedly](#run-something-later-or-repeatedly) · [A stopwatch: something that updates on a timer](#a-stopwatch-something-that-updates-on-a-timer) · [Update the GUI from a worker thread](#update-the-gui-from-a-worker-thread) · [Search as you type, once the typing pauses](#search-as-you-type-once-the-typing-pauses) · [A long task with a progress bar and Cancel](#a-long-task-with-a-progress-bar-and-cancel) · [Messages from workers through a channel](#messages-from-workers-through-a-channel)
 - **Look and feel:** [A modern look, or a dark theme](#a-modern-look-or-a-dark-theme)
 - **Settings:** [Save preferences](#save-preferences)
 - **The fp layer:** [Button clicks as a stream](#button-clicks-as-a-stream) · [Confirm before quitting, without blocking the app](#confirm-before-quitting-without-blocking-the-app) · [A text buffer that is closed for you](#a-text-buffer-that-is-closed-for-you)
@@ -672,6 +672,54 @@ page is shown. The buttons are outside the wizard, so they stay put while the pa
 `update()` keeps everything that depends on the page in one place: the step counter, Back greyed out
 on the first page, and Next turning into Finish on the last.
 
+### A splash screen while the program starts
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/SplashScreen.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A splash screen: a borderless window in the middle of the screen while
+  * the program starts, then the main window.
+  */
+object SplashScreen:
+  def main(args: Array[String]): Unit =
+    val main = Window(400, 260, "My program")
+    Frame(0, 0, 400, 260, "The program's window")
+    main.end()
+
+    val splash = Window(360, 180, "")
+    splash.border = false // before show(): no title bar, no close button
+    splash.color = Color.rgb(40, 60, 90)
+    val title = Frame(0, 40, 360, 60, "My program")
+    title.labelSize = 32
+    title.labelColor = Color.White
+    val note = Frame(0, 100, 360, 30, "Starting...")
+    note.labelColor = Color.rgb(200, 210, 230)
+    splash.end()
+    splash.centerScreen()
+    splash.show()
+
+    // The real start-up work would run here, or on a thread (see "Update
+    // the GUI from a worker thread"). Then the main window replaces the
+    // splash.
+    App.addTimeout(1.5) { _ =>
+      main.show()
+      splash.hide()
+    }
+    App.run()
+```
+
+![The splash screen: the program's name on a dark blue rectangle](../screenshots/learn_recipes_splash_screen.png)
+
+`border = false`, set before the window is shown, takes away the title bar and the close button: the
+window is a plain rectangle, which `centerScreen()` puts in the middle of the screen. The timer stands
+in for the start-up work; when that is done, the main window is shown and the splash hidden. Work
+that takes long belongs on a thread, so the splash keeps drawing: start it after `splash.show()` and
+switch the windows from `App.awake` (see
+[Update the GUI from a worker thread](#update-the-gui-from-a-worker-thread)).
+
 ## Buttons and input
 
 ### Enter presses OK, Esc presses Cancel
@@ -1284,6 +1332,63 @@ val frame = App.widgetFromId[Frame]("my_frame").get
 From [rs/WidgetId.scala](../../examples/ports/src/main/scala/rs/WidgetId.scala). The lookup checks
 the type: asking for a `Button` with a frame's id gives `None`.
 
+### Hover effects: a widget that changes under the mouse
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/HoverEffects.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Buttons that light up under the mouse. FLTK sends a widget Enter when
+  * the mouse comes in and Leave when it goes; the handle hook changes the
+  * colour there. It returns true for Enter: FLTK sends Leave only to a
+  * widget that took Enter. Buttons and frames take it anyway; the true makes
+  * the hook work on any widget.
+  */
+object HoverEffects:
+  val Normal = Color.rgb(225, 230, 240)
+  val Lit    = Color.rgb(180, 205, 245)
+
+  /** Lights `b` up while the mouse is over it. */
+  def hover(b: Button): Unit =
+    b.color = Normal
+    b.handle { (w, event) =>
+      if event == Event.Enter then
+        w.color = Lit
+        w.redraw()
+        true // "this widget wants Leave too"
+      else if event == Event.Leave then
+        w.color = Normal
+        w.redraw()
+        true
+      else false
+    }
+
+  def main(args: Array[String]): Unit =
+    val window = Window(300, 170, "Hover")
+    val pane   = Flex(20, 20, 260, 130).column()
+    pane.setPad(10)
+    for name <- List("New", "Open", "Save") do
+      val b = Button()
+      b.label = name
+      b.box = BoxType.FlatBox
+      hover(b)
+    pane.end()
+    window.end()
+    window.show()
+    App.run()
+```
+
+![Three flat buttons, the middle one lit](../screenshots/learn_recipes_hover_effects.png)
+
+FLTK sends `Event.Enter` to a widget when the mouse comes over it and `Event.Leave` when it goes. The
+handle hook runs after the widget's own handling, and the event counts as used if either returns
+`true`. For Enter that matters: FLTK sends Leave only to the widget that took Enter (otherwise
+`Fl_Group::handle` offers Enter to the widget behind). Buttons and frames take Enter by themselves;
+returning `true` makes the hook work on any widget. `BoxType.FlatBox` gives buttons without a border,
+so the colour is the only cue.
+
 ## Menus
 
 ### A menu bar with shortcuts, a check item and radio items
@@ -1408,6 +1513,75 @@ Mac, FLTK doesn't treat Ctrl-click as a right click
 Setting a widget's `color` doesn't redraw it, hence `card.redraw()`. Setting a `label` does.
 
 The same with fltk-rs's builder methods: [rs/MenuButton.scala](../../examples/ports/src/main/scala/rs/MenuButton.scala).
+
+### An Open Recent submenu
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/OpenRecent.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** An "Open Recent" submenu: the last five names opened, newest first,
+  * rebuilt after each open. Opening from the submenu itself happens after
+  * the menu's callback returns: FLTK still uses the menu's items during it,
+  * so they can't be changed there (fltk-core refuses).
+  */
+object OpenRecent:
+  val Recent = "&File/Open &Recent"
+
+  /** A name as a menu label: a backslash escapes the next character in a
+    * menu path (so "/" isn't a submenu), and "&" underlines unless doubled.
+    */
+  def menuText(name: String): String =
+    Labels.escape(name).replace("\\", "\\\\").replace("/", "\\/")
+
+  def main(args: Array[String]): Unit =
+    val window = Window(400, 160, "Open Recent")
+    val menu   = MenuBar(0, 0, 400, 25)
+    val name   = Input(70, 45, 220, 28, "Name")
+    val open   = ReturnButton(300, 45, 90, 28, "Open")
+    val shown  = Frame(10, 90, 380, 28, "Nothing open")
+    shown.align = Align.Left | Align.Inside
+    window.end()
+
+    var recent = List.empty[String]
+
+    def rebuild(): Unit =
+      menu.clearSubmenu(menu.findIndex(Recent))
+      for (n, k) <- recent.zipWithIndex do
+        // App.execute: open after this item's callback has returned.
+        menu.add(s"$Recent/${k + 1}  ${menuText(n)}")(_ => App.execute(() => openFile(n)))
+      menu.findItem(Recent).foreach(r => if recent.isEmpty then r.deactivate() else r.activate())
+    def openFile(n: String): Unit =
+      recent = (n :: recent.filterNot(_ == n)).take(5)
+      shown.label = Labels.escape(s"Open: $n")
+      rebuild()
+
+    menu.add("&File/&Open...", Shortcut.Command | 'o')(_ => name.takeFocus())
+    menu.add(Recent, Shortcut.None, MenuFlag.Submenu)(_ => ())
+    menu.add("&File/&Quit", Shortcut.Command | 'q')(_ => window.hide())
+    open.setCallback { _ =>
+      val n = name.value.trim
+      if n.nonEmpty then openFile(n)
+    }
+
+    rebuild()
+    window.show()
+    App.run()
+```
+
+![The window after opening a file whose name has a slash](../screenshots/learn_recipes_open_recent.png)
+
+The submenu is rebuilt after each open: `clearSubmenu` empties it and `add` puts the names back, newest
+first. Two things make a name safe as a menu label. In a menu path `/` separates levels and `\`
+escapes the next character, so `menuText` escapes both; and `&` underlines the next letter unless
+it's doubled, which `Labels.escape` does. Finding an item uses the plain path, without those escapes:
+`findIndex("&File/Open &Recent/3  a/b.txt")` ([FINDINGS §14](../FINDINGS.md#14-seen-while-writing-the-recipes)).
+
+Picking a recent name must not rebuild the menu while FLTK is still in the item's callback (fltk-core
+refuses: the items are in use), so the callback hands the work to `App.execute`, which runs it once the
+callback has returned.
 
 ## Dialogs
 
@@ -1584,6 +1758,72 @@ hold.select(1)
 
 and in the callback, `brow.value` is the picked line and `brow.text(line)` its text. Lines start at 1.
 From [fltkexamples/BrowserSimple.scala](../../examples/ports/src/main/scala/fltkexamples/BrowserSimple.scala).
+
+### A to-do list with check boxes
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/TodoList.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A to-do list with check boxes: add items, tick them, remove the done
+  * ones. The list is rebuilt from the program's own data whenever items
+  * are removed: cfltk can check one item of a CheckBrowser but not uncheck
+  * one, so the data, not the widget, is where the state lives.
+  */
+object TodoList:
+  final case class Todo(text: String, done: Boolean)
+
+  def main(args: Array[String]): Unit =
+    val window = Window(320, 300, "To do")
+    val entry  = Input(10, 10, 220, 28)
+    val add    = ReturnButton(240, 10, 70, 28, "Add")
+    val list   = CheckBrowser(10, 48, 300, 170)
+    val status = Frame(10, 224, 300, 24)
+    status.align = Align.Left | Align.Inside
+    val removeDone = Button(10, 258, 140, 30, "Remove done")
+    window.end()
+
+    var todos = Vector(Todo("Buy bread", false), Todo("Water the plants", true), Todo("Call Ana", false))
+
+    def showStatus(): Unit =
+      status.label = s"${todos.count(_.done)} of ${todos.size} done"
+      removeDone.active = todos.exists(_.done)
+    def refill(): Unit = // the list, from the data
+      list.clear()
+      for t <- todos do list.add(t.text, t.done)
+      showStatus()
+
+    // A tick (or untick) by the user changes the widget; read it back.
+    list.setCallback { l =>
+      todos = todos.zipWithIndex.map((t, i) => t.copy(done = l.checked(i + 1)))
+      showStatus()
+    }
+    add.setCallback { _ =>
+      val text = entry.value.trim
+      if text.nonEmpty then
+        todos :+= Todo(text, false)
+        list.add(text)
+        entry.value = ""
+        showStatus()
+    }
+    removeDone.setCallback { _ =>
+      todos = todos.filterNot(_.done)
+      refill()
+    }
+
+    refill()
+    window.show()
+    App.run()
+```
+
+![The to-do list with one of three items ticked](../screenshots/learn_recipes_todo_list.png)
+
+A `CheckBrowser` draws a check box before each line, and the user ticks them. The program keeps its
+own list of `Todo`s and reads the ticks back in the browser's callback. The data is the source of
+truth because cfltk can tick an item of a CheckBrowser but not untick one: removing the done items
+rebuilds the list from the data (`refill`).
 
 ### A list with columns: click for details, double-click to open
 
@@ -1763,6 +2003,86 @@ where, `callbackCol` which column, and `App.event` which event. React to the pus
 click sorts twice, the second time in reverse. A `TableRow` selects whole rows, by row number: clear the selection when the rows move.
 A table is a group, so call `end()` after creating it.
 
+### A table with a million rows
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/MillionRows.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** A table of a million rows that scrolls without delay: a Table holds no
+  * data, it asks for the cells it shows, so its cost depends on the window's
+  * size, not the data's. The cells are computed from the row number here; a
+  * real program would read them from its own collection.
+  */
+object MillionRows:
+  val Rows    = 1_000_000
+  val headers = Vector("n", "n squared", "hexadecimal", "binary digits")
+  def cell(row: Int, col: Int): String =
+    val n = row.toLong + 1
+    col match
+      case 0 => n.toString
+      case 1 => (n * n).toString
+      case 2 => "0x" + n.toHexString
+      case _ => java.lang.Long.toBinaryString(n).length.toString
+
+  /** Cells drawn so far, to show how few they are. */
+  var drawn = 0L
+
+  def main(args: Array[String]): Unit =
+    val window = Window(520, 320, "A million rows")
+    val table  = Table(10, 10, 500, 260)
+    // The row height first, on one row: new rows copy the last row's height
+    // (Fl_Table::rows). setRowHeightAll on a million rows would take hours:
+    // each row's change sums the heights of all of them.
+    table.rows = 1
+    table.setRowHeight(0, 22)
+    table.rows = Rows
+    table.cols = headers.size
+    table.colHeader = true
+    table.setColWidthAll(120)
+    table.end()
+    val jump = Button(10, 280, 160, 30, "Go to the end")
+    window.end()
+    window.resizable(table)
+
+    table.drawCell { (t, ctx, row, col, x, y, w, h) =>
+      ctx match
+        case TableContext.ColHeader =>
+          Draw.drawBox(BoxType.ThinUpBox, x, y, w, h, t.colHeaderColor)
+          Draw.setDrawColor(Color.Black)
+          Draw.setFont(Font.HelveticaBold, 13)
+          Draw.drawTextBox(headers(col), x, y, w, h, Align.Center)
+        case TableContext.Cell =>
+          drawn += 1
+          Draw.clipped(x, y, w, h) {
+            Draw.setDrawColor(if row % 2 == 0 then Color.White else Color.rgb(242, 245, 250))
+            Draw.rectf(x, y, w, h)
+            Draw.setDrawColor(Color.Black)
+            Draw.setFont(Font.Helvetica, 13)
+            Draw.drawTextBox(cell(row, col), x + 6, y, w - 12, h, Align.Right)
+          }
+        case _ => ()
+    }
+    jump.setCallback(_ => table.rowPosition = Rows - 1) // scrolls so the last row shows
+
+    window.show()
+    App.run()
+```
+
+![The first rows of the million-row table](../screenshots/learn_recipes_million_rows.png)
+
+A `Table` holds no data: it knows how many rows and columns there are and their sizes, and asks
+`drawCell` for each cell it shows. Scrolling to row 999 999 draws the dozen rows on screen and nothing
+else, so a million rows cost what twenty do; the check counts the cells drawn for one screen (at most
+60). `rowPosition` scrolls to a row.
+
+One trap with big tables is setting the row height. `setRowHeightAll` changes the rows one by one,
+and each change makes FLTK add up the heights of all of them: time proportional to rows², hours for
+a million ([FINDINGS §14](../FINDINGS.md#14-seen-while-writing-the-recipes)). New rows take the
+height of the last one, so the program sets the height on one row and then raises `rows`.
+
 ### A tree
 
 ```scala
@@ -1923,6 +2243,164 @@ The widget's `x` and `y` are in window coordinates, so draw relative to them. FL
 widget from drawing outside its area; `Draw.clipped` does, and puts the clip back even if the hook
 throws.
 
+### Text that always fits its box
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/FitText.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Text that always fits its box: measure it, and pick the largest font
+  * size (up to 48) at which it does. Draw.measure gives the size of a text
+  * in the current font, as drawText would lay it out.
+  */
+object FitText:
+  /** The largest size from 48 down to 8 at which `text` fits in w x h. */
+  def fittingSize(text: String, font: Font, w: Int, h: Int): Int =
+    (48 to 8 by -1).find { size =>
+      Draw.setFont(font, size)
+      val (tw, th) = Draw.measure(text)
+      tw <= w && th <= h
+    }.getOrElse(8)
+
+  def main(args: Array[String]): Unit =
+    val window = Window(360, 170, "Fit text")
+    val text   = Input(10, 10, 340, 28)
+    text.when = CallbackTrigger.Changed
+    text.value = "Hello"
+    val box = Frame(10, 50, 340, 80)
+    box.box = BoxType.DownBox
+    box.color = Color.White
+    val sizeShown = Frame(10, 136, 340, 24)
+    sizeShown.align = Align.Left | Align.Inside
+    window.end()
+
+    def fit(): Unit =
+      val label = Labels.escape(text.value)
+      val size  = fittingSize(label, box.labelFont, box.w - 16, box.h - 8)
+      box.label = label
+      box.labelSize = size
+      sizeShown.label = s"Font size $size"
+      window.redraw()
+
+    text.setCallback(_ => fit())
+    fit()
+    window.show()
+    App.run()
+```
+
+![A sentence drawn at the size that fits the white box](../screenshots/learn_recipes_fit_text.png)
+
+`Draw.measure` gives the width and height of a text in the current font (set with `Draw.setFont`), as
+it would be drawn, with lines broken at newlines. `fittingSize` tries sizes from large to small and
+keeps the first that fits; with 41 sizes to try that is cheap, and a binary search would do for more.
+The label is escaped first ([Show user text as a label](#show-user-text-as-a-label)), and the
+escaped text is what gets measured, since that is what will be drawn.
+
+### A grid of cells you can click: the Game of Life
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/GameOfLife.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Conway's Game of Life on a grid that wraps around at the edges. The rule
+  * is a pure function from one board to the next; a repeating timer runs it
+  * while the game runs, and a click flips a cell.
+  */
+object GameOfLife:
+  val Cols = 40
+  val Rows = 28
+  val Size = 12 // pixels per cell
+
+  /** The live cells, as (column, row). */
+  type Board = Set[(Int, Int)]
+
+  /** The next generation: a live cell with 2 or 3 live neighbours lives, an
+    * empty cell with exactly 3 comes alive.
+    */
+  def step(board: Board): Board =
+    val neighbours = board.toList
+      .flatMap((c, r) => for dc <- -1 to 1; dr <- -1 to 1 if dc != 0 || dr != 0 yield ((c + dc + Cols) % Cols, (r + dr + Rows) % Rows))
+      .groupMapReduce(identity)(_ => 1)(_ + _)
+    // .iterator: a Map's collect giving pairs would build a Map, one cell per column.
+    neighbours.iterator.collect { case (cell, 3) => cell; case (cell, 2) if board(cell) => cell }.toSet
+
+  val glider: Board = Set((1, 0), (2, 1), (0, 2), (1, 2), (2, 2))
+
+  def main(args: Array[String]): Unit =
+    val window = Window(Cols * Size, Rows * Size + 44, "Game of Life")
+    val canvas = CustomWidget(0, 0, Cols * Size, Rows * Size)
+    val run    = Button(8, Rows * Size + 8, 80, 28, "Start")
+    val next   = Button(96, Rows * Size + 8, 80, 28, "Step")
+    val clear  = Button(184, Rows * Size + 8, 80, 28, "Clear")
+    val seed   = Button(272, Rows * Size + 8, 80, 28, "Gliders")
+    val status = Frame(360, Rows * Size + 8, 115, 28)
+    status.align = Align.Left | Align.Inside
+    window.end()
+
+    val gliders    = glider ++ glider.map((c, r) => (c + 10, r + 8))
+    var board      = gliders
+    var generation = 0
+    var ticker: Option[Timeout] = None
+
+    def show(): Unit =
+      status.label = s"Gen. $generation, ${board.size} alive"
+      canvas.redraw()
+    def advance(): Unit =
+      board = step(board)
+      generation += 1
+      show()
+
+    canvas.draw({ c =>
+      Draw.setDrawColor(Color.White)
+      Draw.rectf(c.x, c.y, c.w, c.h)
+      Draw.setDrawColor(Color.rgb(30, 30, 30))
+      for (col, row) <- board do Draw.rectf(c.x + col * Size + 1, c.y + row * Size + 1, Size - 1, Size - 1)
+    }, superDraw = false)
+    canvas.handle { (c, event) =>
+      if event == Event.Push then
+        val cell = ((App.eventX - c.x) / Size, (App.eventY - c.y) / Size)
+        board = if board(cell) then board - cell else board + cell
+        show()
+        true
+      else false
+    }
+    run.setCallback { b =>
+      ticker match
+        case None =>
+          ticker = Some(App.repeat(0.1)(_ => advance()))
+          b.label = "Stop"
+        case Some(t) =>
+          t.cancel()
+          ticker = None
+          b.label = "Start"
+    }
+    next.setCallback(_ => advance())
+    clear.setCallback { _ =>
+      board = Set.empty
+      generation = 0
+      show()
+    }
+    seed.setCallback { _ =>
+      board ++= gliders
+      show()
+    }
+
+    show()
+    window.show()
+    App.run()
+```
+
+![Two gliders on the board after six steps](../screenshots/learn_recipes_game_of_life.png)
+
+The game is a pure function, `step`, from one set of live cells to the next; the window only shows
+the set and changes it. `draw` paints the cells (`superDraw = false`: the widget draws all of its
+area), and the handle hook turns a click into a cell by dividing the mouse position by the cell size.
+`App.repeat` runs the next generation every 0.1 s until its `Timeout` is cancelled.
+
 ### Show an image file
 
 ```scala
@@ -2061,6 +2539,66 @@ App.awakeCallback {
 
 `App.awakeCallback` (and `App.execute`) run the block on the GUI thread; any thread may call them.
 From [zfltk/ThreadAwake.scala](../../examples/ports/src/main/scala/zfltk/ThreadAwake.scala).
+
+### Search as you type, once the typing pauses
+
+<!-- snippet: ../../examples/learn/src/main/scala/recipes/DebouncedSearch.scala -->
+```scala
+package recipes
+
+import fltk.*
+
+/** Search as you type, but only once the typing pauses: each keystroke
+  * cancels the pending search and starts a new 0.3 s timer, so a word typed
+  * quickly is searched once. Worth it when a search is slow (a disk, a
+  * network, a big collection); here it filters a list of fruit.
+  */
+object DebouncedSearch:
+  val fruit = Vector("apple", "apricot", "avocado", "banana", "blackberry", "blueberry", "cherry",
+    "clementine", "coconut", "cranberry", "date", "fig", "grape", "grapefruit", "guava", "kiwi",
+    "lemon", "lime", "lychee", "mango", "melon", "nectarine", "orange", "papaya", "passion fruit",
+    "peach", "pear", "pineapple", "plum", "pomegranate", "raspberry", "strawberry", "watermelon")
+
+  def main(args: Array[String]): Unit =
+    val window = Window(300, 330, "Search")
+    val query  = Input(10, 10, 280, 28)
+    query.when = CallbackTrigger.Changed // a callback on every keystroke
+    val list   = Browser(10, 46, 280, 240)
+    val status = Frame(10, 292, 280, 28)
+    status.align = Align.Left | Align.Inside
+    window.end()
+
+    var pending: Option[Timeout] = None // the search waiting for the typing to pause
+    var searches = 0
+
+    def search(text: String): Unit =
+      searches += 1
+      val found = fruit.filter(_.contains(text.trim.toLowerCase))
+      list.clear()
+      found.foreach(list.add)
+      status.label = s"${found.size} found (searches so far: $searches)"
+
+    query.setCallback { q =>
+      pending.foreach(_.cancel())
+      val text = q.value // read now: by the time the timer runs it may have changed again
+      pending = Some(App.addTimeout(0.3) { _ =>
+        pending = None
+        search(text)
+      })
+    }
+
+    search("")
+    window.show()
+    App.run()
+```
+
+![The fruit list filtered by "ber", after two searches](../screenshots/learn_recipes_debounced_search.png)
+
+With `CallbackTrigger.Changed` the field calls back on each keystroke. Instead of searching there, the
+callback cancels the search still waiting and schedules a new one 0.3 s later, so typing "berry"
+quickly searches once (this is called *debouncing*). The text is read when the key is typed and
+passed to the timer. Nothing here needs a thread: the timer runs on the GUI thread, like the
+callback. In the fp layer the same is `stream.debounce(300.millis)`.
 
 ### A long task with a progress bar and Cancel
 

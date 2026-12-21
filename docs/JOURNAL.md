@@ -258,6 +258,14 @@ The tags and commits are listed in the README's "History" section.
       race in `syncValue`: a view written for every message put old text back over keystrokes
       still queued. `syncValue(prev, next)(select)` fixed it, with a check that failed before. A
       flaky dialog answer in the fp checks was fixed too (FINDINGS §11).
+    - The rest of the fp-architectures proposals: `Drawing.PerBatch`, `fltk-effect-testkit`,
+      `Buffering` for high-rate subscriptions, `Mvu.sync`, `Mvu.withSubscriptions`,
+      `keyedChildren`, each with a regression test.
+    - Eight more recipes: a splash screen, hover effects, an Open Recent submenu, a to-do list, a
+      million-row table, text that fits its box, the Game of Life, a debounced search. Two FLTK
+      quirks came up (FINDINGS §14): `row_height_all` takes time proportional to rows² (the
+      million-row table hung until it set one row's height before raising `rows`), and a menu
+      path given to `find_index` has no escapes.
 
 ## Key decisions, and why
 

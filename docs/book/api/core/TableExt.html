@@ -263,6 +263,9 @@ order: FLTK&#x27;s <code>visible_cells(r1, r2, c1, c2)</code> (FL/Fl_Table.H).</
 </ul>
 <h3 id="setRowHeightAll"><a class="anchor" href="#setRowHeightAll"><code>setRowHeightAll</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> setRowHeightAll(h: Int): Unit</code></pre>
+<p>Sets every row&#x27;s height. Each row that changes makes FLTK add up all the row heights, so on a
+big table this takes time proportional to rows² (a million rows never finish). New rows copy
+the last row&#x27;s height: set it on one row, then raise <code>rows</code> (docs/FINDINGS.md §14).</p>
 <ul>
 <li><a href="../sys/families.html#TABLE_DEFINE.set_row_height_all"><code>Fl_*_set_row_height_all</code></a> (one per table type, e.g. <code>Fl_Table_set_row_height_all</code>) → C++ <code>T::row_height_all</code> — cfltk: <code>self-&gt;row_height_all(height)</code></li>
 </ul>

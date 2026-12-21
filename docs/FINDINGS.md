@@ -862,6 +862,16 @@ Each is shown by the recipe check named, in `examples/upstream/src/main/scala/le
   push ([FL]/src/Fl_Table.cxx#L891-L893) and again on the release over the same row when `when`
   includes `FL_WHEN_RELEASE` ([FL]/src/Fl_Table.cxx#L1066-L1079). A header click that sorts must
   react to one of them (`PlanetTable` checks `App.event == Event.Push`; it sorts twice without it).
+- **`row_height_all` on a big table takes time proportional to rows² (FLTK behaviour).** It calls
+  `row_height(r, h)` for each row ([FL]/FL/Fl_Table.H#L689-L693); each change that isn't a no-op
+  calls `table_resized()` ([FL]/src/Fl_Table.cxx#L232-L249), which adds up the heights of all rows
+  ([FL]/src/Fl_Table.cxx#L79-L92, [FL]/src/Fl_Table.cxx#L633-L634). With a million rows it doesn't
+  finish. New rows copy the last row's height ([FL]/src/Fl_Table.cxx#L686-L702), so set the height
+  on one row and then raise `rows` (`MillionRows`).
+- **A menu path for finding has no escapes (FLTK behaviour).** `Fl_Menu_::add` reads `\` as an
+  escape and `/` as a level ([FL]/src/Fl_Menu_add.cxx#L160-L164), but `find_index` compares the
+  plain labels joined with `/` ([FL]/src/Fl_Menu_.cxx#L218-L245): an item added as `Recent/a\/b`
+  is found as `Recent/a/b` (`OpenRecent`).
 - **`App.eventClicks` stays set during later key events (FLTK behaviour).** On macOS only a mouse
   down changes `Fl::e_clicks` ([FL]/src/Fl_cocoa.mm#L1102-L1104), so a browser callback caused by an
   arrow key after a double click still sees it. Check `App.event == Event.Released` as well

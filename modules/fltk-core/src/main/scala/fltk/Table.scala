@@ -65,6 +65,10 @@ trait TableExt extends GroupExt:
   final def setRowHeight(row: Int, h: Int): Unit = tableOps.set_row_height(p, row, h)
   final def colWidth(col: Int): Int = tableOps.col_width(p, col)
   final def setColWidth(col: Int, w: Int): Unit = tableOps.set_col_width(p, col, w)
+  /** Sets every row's height. Each row that changes makes FLTK add up all the row heights, so on a
+    * big table this takes time proportional to rows² (a million rows never finish). New rows copy
+    * the last row's height: set it on one row, then raise `rows` (docs/FINDINGS.md §14).
+    */
   final def setRowHeightAll(h: Int): Unit = tableOps.set_row_height_all(p, h)
   final def setColWidthAll(w: Int): Unit = tableOps.set_col_width_all(p, w)
   /** The row scrolled to the top; setting it scrolls. */

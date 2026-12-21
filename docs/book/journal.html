@@ -367,6 +367,14 @@ menus as messages, saving in the background). The background saver&#x27;s messag
 race in <code>syncValue</code>: a view written for every message put old text back over keystrokes
 still queued. <code>syncValue(prev, next)(select)</code> fixed it, with a check that failed before. A
 flaky dialog answer in the fp checks was fixed too (FINDINGS §11).</li>
+<li>The rest of the fp-architectures proposals: <code>Drawing.PerBatch</code>, <code>fltk-effect-testkit</code>,
+<code>Buffering</code> for high-rate subscriptions, <code>Mvu.sync</code>, <code>Mvu.withSubscriptions</code>,
+<code>keyedChildren</code>, each with a regression test.</li>
+<li>Eight more recipes: a splash screen, hover effects, an Open Recent submenu, a to-do list, a
+million-row table, text that fits its box, the Game of Life, a debounced search. Two FLTK
+quirks came up (FINDINGS §14): <code>row_height_all</code> takes time proportional to rows² (the
+million-row table hung until it set one row&#x27;s height before raising <code>rows</code>), and a menu
+path given to <code>find_index</code> has no escapes.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>

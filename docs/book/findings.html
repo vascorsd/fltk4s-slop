@@ -933,6 +933,16 @@ puts the first child against the edge. Put the content in one <code>Group</code>
 push ([FL]/src/Fl_Table.cxx#L891-L893) and again on the release over the same row when <code>when</code>
 includes <code>FL_WHEN_RELEASE</code> ([FL]/src/Fl_Table.cxx#L1066-L1079). A header click that sorts must
 react to one of them (<code>PlanetTable</code> checks <code>App.event == Event.Push</code>; it sorts twice without it).</li>
+<li><strong><code>row_height_all</code> on a big table takes time proportional to rows² (FLTK behaviour).</strong> It calls
+<code>row_height(r, h)</code> for each row ([FL]/FL/Fl_Table.H#L689-L693); each change that isn&#x27;t a no-op
+calls <code>table_resized()</code> ([FL]/src/Fl_Table.cxx#L232-L249), which adds up the heights of all rows
+([FL]/src/Fl_Table.cxx#L79-L92, [FL]/src/Fl_Table.cxx#L633-L634). With a million rows it doesn&#x27;t
+finish. New rows copy the last row&#x27;s height ([FL]/src/Fl_Table.cxx#L686-L702), so set the height
+on one row and then raise <code>rows</code> (<code>MillionRows</code>).</li>
+<li><strong>A menu path for finding has no escapes (FLTK behaviour).</strong> <code>Fl_Menu_::add</code> reads <code>\</code> as an
+escape and <code>/</code> as a level ([FL]/src/Fl_Menu_add.cxx#L160-L164), but <code>find_index</code> compares the
+plain labels joined with <code>/</code> ([FL]/src/Fl_Menu_.cxx#L218-L245): an item added as <code>Recent/a\/b</code>
+is found as <code>Recent/a/b</code> (<code>OpenRecent</code>).</li>
 <li><strong><code>App.eventClicks</code> stays set during later key events (FLTK behaviour).</strong> On macOS only a mouse
 down changes <code>Fl::e_clicks</code> ([FL]/src/Fl_cocoa.mm#L1102-L1104), so a browser callback caused by an
 arrow key after a double click still sees it. Check <code>App.event == Event.Released</code> as well
