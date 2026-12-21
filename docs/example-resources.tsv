@@ -11,6 +11,7 @@ fltkexamples/browser_simple	1.12	0.16	114868224	92308608
 fltkexamples/callbacks	1.11	0.35	122470400	98960512
 fltkexamples/draggable_group	3.62	0.19	120979456	100893800
 fltkexamples/fluid_callback	1.10	0.18	111411200	37684280
+fltkexamples/howto_browser_with_icons	1.13	0.18	114753536	99484752
 fltkexamples/howto_draw_an_x	1.11	0.15	114016256	92636288
 fltkexamples/howto_remap_numpad_keyboard_keys	1.12	0.15	108183552	35554360
 fltkexamples/howto_text_over_image_button	1.12	0.16	106725376	33866784
@@ -21,6 +22,7 @@ fltkexamples/shapedwindow	0.39	0.11	101449728	30557216
 fltkexamples/simple_terminal	1.12	0.17	119177216	96650344
 fltkexamples/table_as_container	1.19	0.29	133332992	128517296
 fltkexamples/table_spreadsheet	1.13	0.26	147734528	126223440
+fltkexamples/table_with_keynav	1.18	0.24	119685120	106300520
 fltkexamples/table_with_right_click_menu	1.13	0.22	140214272	121341032
 fltkexamples/table_with_right_column_stretch_fit	1.12	0.17	119078912	101762152
 fltkexamples/texteditor_with_dynamic_colors	1.12	0.17	124813312	105809000
@@ -37,6 +39,7 @@ fltktest/adjuster	1.11	0.15	107233280	34849848
 fltktest/animated	2.63	0.49	152764416	123454592
 fltktest/ask	1.11	0.40	111001600	97436728
 fltktest/bitmap	1.13	0.17	118358016	96683136
+fltktest/boxtype	1.22	0.27	137035776	123503720
 fltktest/button	1.11	0.16	105971712	33342520
 fltktest/buttons	1.13	0.17	115785728	93062248
 fltktest/color_chooser	1.13	0.18	120930304	99615848

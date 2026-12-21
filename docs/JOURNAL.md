@@ -280,6 +280,8 @@ The tags and commits are listed in the README's "History" section.
     - ask, grid_dialog, subwindow. cfltk can't center a dialog over a window or limit a password
       dialog's length (FINDINGS §9). A cfltk handle hook can't see whether the base handler took an
       event; subwindow's window asks `Fl::pushed()` whether a child took the click.
+      table-with-keynav, howto-browser-with-icons, boxtype. cfltk has no text font setter for a
+      plain `Fl_Browser` (FINDINGS §9).
 
 ## Key decisions, and why
 
@@ -340,7 +342,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 39 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 36 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

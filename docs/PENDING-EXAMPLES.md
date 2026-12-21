@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 83 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 32 pending, 7 pending (FLUID) (167 programs).
+Summary: 86 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 29 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -24,6 +24,7 @@ Summary: 83 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 32
 | [`examples/callbacks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/callbacks.cxx) | 151 | Callback macros example program | ported | `fltkexamples/callbacks_check` |
 | [`examples/draggable-group.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/draggable-group.cxx) | 270 | Demonstrate deriving a class with draggable children | ported | `fltkexamples/draggable_group_check` |
 | [`examples/fluid-callback.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/fluid-callback.fl) | 86 | A complete FLTK program written in FLUID: a button with a virtual callback method | ported | `fltkexamples/fluid_callback_check` |
+| [`examples/howto-browser-with-icons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-browser-with-icons.cxx) | 180 | Demonstrate creating an Fl_Browser with icons - Greg Ercolano 10/07/09 (STR#1739) | ported | `fltkexamples/howto_browser_with_icons_check` |
 | [`examples/howto-draw-an-x.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-draw-an-x.cxx) | 48 | Demonstrate how to draw an 'X' in fltk | ported | `fltkexamples/howto_draw_an_x_check` |
 | [`examples/howto-remap-numpad-keyboard-keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-remap-numpad-keyboard-keys.cxx) | 87 | Numeric keypad demo program | ported | `fltkexamples/howto_remap_numpad_keyboard_keys_check` |
 | [`examples/howto-text-over-image-button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-text-over-image-button.cxx) | 76 | Simple example of a button with text over an image | ported | `fltkexamples/howto_text_over_image_button_check` |
@@ -35,6 +36,7 @@ Summary: 83 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 32
 | [`examples/simple-terminal.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/simple-terminal.cxx) | 54 | Simple Example app using Fl_Terminal | ported | `fltkexamples/simple_terminal_check` |
 | [`examples/table-as-container.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-as-container.cxx) | 157 | Show how FLTK widgets can be parented by Fl_Table | ported | `fltkexamples/table_as_container_check` |
 | [`examples/table-spreadsheet.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet.cxx) | 273 | Simple example of an interactive spreadsheet using Fl_Table | ported | `fltkexamples/table_spreadsheet_check` |
+| [`examples/table-with-keynav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-keynav.cxx) | 176 | Example of Fl_Table with keyboard selection navigation - Greg Ercolano 04/14/2012 | ported | `fltkexamples/table_with_keynav_check` |
 | [`examples/table-with-right-click-menu.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-click-menu.cxx) | 131 | Simple example of using Fl_Table with popup menus - Greg Ercolano 12/16/2023 | ported | `fltkexamples/table_with_right_click_menu_check` |
 | [`examples/table-with-right-column-stretch-fit.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-column-stretch-fit.cxx) | 147 | Demonstrate resizing Fl_Table_Row right column to fit window to avoid appearance of horiz scrollbar | ported | `fltkexamples/table_with_right_column_stretch_fit_check` |
 | [`examples/textdisplay-with-colors.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/textdisplay-with-colors.cxx) | 53 | How to use Fl_Text_Display with colors | ported | `moonfltk/textdisplay_with_colors_check` |
@@ -49,6 +51,7 @@ Summary: 83 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 32
 | [`test/arc.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/arc.cxx) | 82 | Arc drawing test program | ported | `fltkhs/arc_check` |
 | [`test/ask.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/ask.cxx) | 170 | Standard dialog test program | ported | `fltktest/ask_check` |
 | [`test/bitmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/bitmap.cxx) | 67 | Bitmap label test program | ported | `fltktest/bitmap_check` |
+| [`test/boxtype.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/boxtype.cxx) | 185 | Boxtype test program | ported | `fltktest/boxtype_check` |
 | [`test/button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/button.cxx) | 55 | Button/callback test program | ported | `fltktest/button_check` |
 | [`test/buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/buttons.cxx) | 71 | Another button test program | ported | `fltktest/buttons_check` |
 | [`test/color_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/color_chooser.cxx) | 143 | Color chooser test program | ported | `fltktest/color_chooser_check` |
@@ -150,14 +153,11 @@ Summary: 83 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 32
 | [`examples/animgifimage-play.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-play.cxx) | 237 | Demonstrates how to play an animated GIF file under application control frame by frame if this is needed | pending |  |
 | [`examples/animgifimage-resize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-resize.cxx) | 185 | Test program for Fl_Anim_GIF_Image::copy() | pending |  |
 | [`examples/animgifimage.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage.cxx) | 303 | Test program for displaying animated GIF files using the | pending |  |
-| [`examples/howto-browser-with-icons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-browser-with-icons.cxx) | 180 | Demonstrate creating an Fl_Browser with icons - Greg Ercolano 10/07/09 (STR#1739) | pending |  |
 | [`examples/howto-drag-and-drop.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-drag-and-drop.cxx) | 152 | A simple demo of 'drag and drop' with FLTK | pending | safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`) |
 | [`examples/howto-menu-with-images.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-menu-with-images.cxx) | 216 | How to use Fl_Multi_Label to make menu items with images and labels | pending |  |
 | [`examples/table-spreadsheet-with-keyboard-nav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet-with-keyboard-nav.cxx) | 338 | Simple example of an interactive spreadsheet using Fl_Table | pending |  |
-| [`examples/table-with-keynav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-keynav.cxx) | 176 | Example of Fl_Table with keyboard selection navigation - Greg Ercolano 04/14/2012 | pending |  |
 | [`examples/tree-custom-draw-items.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-draw-items.cxx) | 192 | Demonstrate Fl_Tree custom item draw callback | pending |  |
 | [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | pending | safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
-| [`test/boxtype.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/boxtype.cxx) | 185 | Boxtype test program | pending |  |
 | [`test/browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/browser.cxx) | 231 | Browser test program | pending |  |
 | [`test/colbrowser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/colbrowser.cxx) | 322 | X Color Browser demo program | pending |  |
 | [`test/contrast.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/contrast.cxx) | 494 | Contrast function test program | pending |  |

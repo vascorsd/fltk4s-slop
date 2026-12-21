@@ -702,6 +702,10 @@ can&#x27;t act as if the mouse button were down (<code>fltktest/FastSlow</code>&
 other than its label&#x27;s <code>&amp;</code> letter can&#x27;t be set, so <code>fltktest/InputTest</code> has no F1/F2. Nor
 <code>Fl_Input_::index(i)</code>, the character at a byte position ([FL]/src/Fl_Input_.cxx#L1560-L1564);
 the port decodes the value&#x27;s UTF-8 in Scala.</li>
+<li><code>Fl_Browser_::textfont</code> for the browsers other than <code>Fl_Check_Browser</code>
+([FL]/FL/Fl_Browser_.H#L318; cfltk has <code>text_size</code> only, [CF]/include/cfltk/cfl_browser.h#L25-L26),
+so <code>fltkexamples/HowtoBrowserWithIcons</code> shows its lines in the default font, not Courier. (A
+line&#x27;s <code>@f</code> format code would change the font, and the line&#x27;s text with it.)</li>
 <li><code>fl_message_position(widget)</code> and the <code>center</code> argument of <code>fl_message_position(x, y, center)</code>
 ([FL]/FL/fl_ask.H#L113-L114): cfltk&#x27;s positioned dialogs pass <code>center = 0</code>, so a dialog&#x27;s top
 left corner can be placed but a dialog can&#x27;t be centered over a window. Nor the <code>maxchar</code> forms

@@ -634,6 +634,10 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   other than its label's `&` letter can't be set, so `fltktest/InputTest` has no F1/F2. Nor
   `Fl_Input_::index(i)`, the character at a byte position ([FL]/src/Fl_Input_.cxx#L1560-L1564);
   the port decodes the value's UTF-8 in Scala.
+- `Fl_Browser_::textfont` for the browsers other than `Fl_Check_Browser`
+  ([FL]/FL/Fl_Browser_.H#L318; cfltk has `text_size` only, [CF]/include/cfltk/cfl_browser.h#L25-L26),
+  so `fltkexamples/HowtoBrowserWithIcons` shows its lines in the default font, not Courier. (A
+  line's `@f` format code would change the font, and the line's text with it.)
 - `fl_message_position(widget)` and the `center` argument of `fl_message_position(x, y, center)`
   ([FL]/FL/fl_ask.H#L113-L114): cfltk's positioned dialogs pass `center = 0`, so a dialog's top
   left corner can be placed but a dialog can't be centered over a window. Nor the `maxchar` forms
