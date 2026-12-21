@@ -280,6 +280,17 @@ sure FLTK is initialised. Idempotent.</p>
 <ul>
 <li><a href="../sys/image.html#Fl_register_images"><code>Fl_register_images</code></a> → C++ <code>fl_register_images</code> — cfltk: <code>fl_register_images()</code></li>
 </ul>
+<h3 id="loadSystemIcons"><a class="anchor" href="#loadSystemIcons"><code>loadSystemIcons</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> loadSystemIcons(): Unit</code></pre>
+<p>Sets up the file type icons of FLTK&#x27;s own file chooser and file browser
+(<code>Fl_File_Icon::load_system_icons</code>, src/Fl_File_Icon2.cxx:571-760, through
+cfltk&#x27;s <code>Fl_load_system_icons</code>): the desktop&#x27;s, from KDE&#x27;s <code>mimelnk</code>
+directory or a few older Unix icon directories, when they exist;
+otherwise FLTK&#x27;s own drawn icons. Once only. fltk-rs calls it with
+<code>register_images</code>.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_load_system_icons"><code>Fl_load_system_icons</code></a> → C++ <code>Fl_File_Icon::load_system_icons</code> — cfltk: <code>Fl_File_Icon::load_system_icons()</code></li>
+</ul>
 
 <nav class="pager"><a class="prev" href="IdleHandle.Kind.html" title="IdleHandle.Kind">&larr; IdleHandle.Kind</a><a class="next" href="ImageClosedException.html" title="ImageClosedException">ImageClosedException &rarr;</a></nav>
 </main>

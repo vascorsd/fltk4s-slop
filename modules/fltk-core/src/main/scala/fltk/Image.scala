@@ -4,7 +4,7 @@ import scala.scalanative.unsafe.*
 import scala.scalanative.unsigned.*
 
 import fltk.ops.{ImageOps, Raw}
-import fltk.sys.{Fl_Image, Fl_Pixmap, image as sysImage}
+import fltk.sys.{Fl_Image, Fl_Pixmap, fl, image as sysImage}
 
 final class ImageClosedException(what: String) extends IllegalStateException(s"$what was already closed")
 final class ImageLoadException(what: String) extends RuntimeException(what)
@@ -176,6 +176,14 @@ object Image:
     * sure FLTK is initialised. Idempotent.
     */
   def registerImages(): Unit = { App.checkThread(); sysImage.Fl_register_images() }
+  /** Sets up the file type icons of FLTK's own file chooser and file browser
+    * (`Fl_File_Icon::load_system_icons`, src/Fl_File_Icon2.cxx:571-760, through
+    * cfltk's `Fl_load_system_icons`): the desktop's, from KDE's `mimelnk`
+    * directory or a few older Unix icon directories, when they exist;
+    * otherwise FLTK's own drawn icons. Once only. fltk-rs calls it with
+    * `register_images`.
+    */
+  def loadSystemIcons(): Unit = { App.checkThread(); fl.Fl_load_system_icons() }
 
   private[fltk] def withPixmapRgb[A](img: Image)(f: RgbImage => A): A =
     val rgb = img.toRgb

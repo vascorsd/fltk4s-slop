@@ -401,7 +401,9 @@ keeps the image, so it gets a copy). Finding a menu path reads image labels as t
 label: cfltk has no label margins or image spacing (FINDINGS §9), so those sliders do nothing.
 browser (shows its own source; <code>topline()</code> only changes when the browser draws, so its check
 flushes first).
-<code>test/forms.cxx</code> is blocked: 4 of the 18 Forms objects it shows aren&#x27;t in cfltk.</li>
+<code>test/forms.cxx</code> is blocked: 4 of the 18 Forms objects it shows aren&#x27;t in cfltk.
+native-filechooser, with a new <code>Image.loadSystemIcons</code> (cfltk&#x27;s <code>Fl_load_system_icons</code>); its
+check tests the choosers&#x27; setup and the reports without opening the native dialog.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -461,7 +463,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 28 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 27 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>
