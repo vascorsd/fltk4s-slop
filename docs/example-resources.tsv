@@ -8,6 +8,7 @@ cfltk/hello	1.31	0.17	115474432	94078080
 cfltk/img	1.31	0.16	110444544	38487096
 fltkexamples/animgifimage_simple	1.11	0.19	120242176	98763976
 fltkexamples/browser_simple	1.12	0.16	114868224	92308608
+fltkexamples/callbacks	1.11	0.35	122470400	98960512
 fltkexamples/draggable_group	3.62	0.19	120979456	100893800
 fltkexamples/fluid_callback	1.10	0.18	111411200	37684280
 fltkexamples/howto_draw_an_x	1.11	0.15	114016256	92636288
@@ -50,7 +51,10 @@ fltktest/help_dialog	1.12	0.23	125124608	102155464
 fltktest/icon	1.13	0.16	117014528	94618752
 fltktest/iconize	1.12	0.20	110821376	38437968
 fltktest/image	1.13	0.17	120897536	98813056
+fltktest/inactive	1.15	0.21	123322368	101319760
 fltktest/input_choice	1.11	0.16	117817344	95028352
+fltktest/line_style_docs	1.18	0.24	129826816	111232104
+fltktest/line_style_test	1.18	0.23	124338176	105415784
 fltktest/message	0.61	0.22	112902144	39420984
 fltktest/minimum	1.13	0.17	116473856	97977472
 fltktest/navigation	1.13	0.19	123027456	102089880

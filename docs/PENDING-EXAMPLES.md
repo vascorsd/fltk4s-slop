@@ -15,12 +15,13 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 73 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 41 pending, 8 pending (FLUID) (167 programs).
+Summary: 77 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 38 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
 | [`examples/animgifimage-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-simple.cxx) | 40 | Minimal program for displaying an animated GIF file with the Fl_Anim_GIF_Image class | ported | `fltkexamples/animgifimage_simple_check` |
 | [`examples/browser-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/browser-simple.cxx) | 79 | Simple Fl_Browser widget example | ported | `fltkexamples/browser_simple_check` |
+| [`examples/callbacks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/callbacks.cxx) | 151 | Callback macros example program | ported | `fltkexamples/callbacks_check` |
 | [`examples/draggable-group.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/draggable-group.cxx) | 270 | Demonstrate deriving a class with draggable children | ported | `fltkexamples/draggable_group_check` |
 | [`examples/fluid-callback.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/fluid-callback.fl) | 86 | A complete FLTK program written in FLUID: a button with a virtual callback method | ported | `fltkexamples/fluid_callback_check` |
 | [`examples/howto-draw-an-x.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-draw-an-x.cxx) | 48 | Demonstrate how to draw an 'X' in fltk | ported | `fltkexamples/howto_draw_an_x_check` |
@@ -63,7 +64,10 @@ Summary: 73 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 41
 | [`test/icon.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/icon.cxx) | 61 | Window icon test program | ported | `fltktest/icon_check` |
 | [`test/iconize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/iconize.cxx) | 68 | Iconize test program | ported | `fltktest/iconize_check` |
 | [`test/image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/image.cxx) | 146 | Fl_Image test program | ported | `fltktest/image_check` |
+| [`test/inactive.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/inactive.fl) | 128 | activate() / deactivate() on a group of widgets | ported | `fltktest/inactive_check` |
 | [`test/input_choice.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input_choice.cxx) | 97 | Test program for Fl_Input_Choice and Fl_Choice | ported | `fltktest/input_choice_check` |
+| [`test/line_style.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style.cxx) | 162 | Line style demo | ported | `fltktest/line_style_test_check` |
+| [`test/line_style_docs.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style_docs.cxx) | 151 | Line style image (docs) | ported | `fltktest/line_style_docs_check` |
 | [`test/message.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/message.cxx) | 54 | Message test program | ported | `fltktest/message_check` |
 | [`test/minimum.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/minimum.cxx) | 67 | Minimal update test program | ported | `fltktest/minimum_check` |
 | [`test/navigation.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/navigation.cxx) | 68 | Navigation test program | ported | `fltktest/navigation_check` |
@@ -140,7 +144,6 @@ Summary: 73 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 41
 | [`examples/animgifimage-play.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-play.cxx) | 237 | Demonstrates how to play an animated GIF file under application control frame by frame if this is needed | pending |  |
 | [`examples/animgifimage-resize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-resize.cxx) | 185 | Test program for Fl_Anim_GIF_Image::copy() | pending |  |
 | [`examples/animgifimage.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage.cxx) | 303 | Test program for displaying animated GIF files using the | pending |  |
-| [`examples/callbacks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/callbacks.cxx) | 151 | Callback macros example program | pending |  |
 | [`examples/howto-browser-with-icons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-browser-with-icons.cxx) | 180 | Demonstrate creating an Fl_Browser with icons - Greg Ercolano 10/07/09 (STR#1739) | pending |  |
 | [`examples/howto-drag-and-drop.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-drag-and-drop.cxx) | 152 | A simple demo of 'drag and drop' with FLTK | pending | safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`) |
 | [`examples/howto-menu-with-images.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-menu-with-images.cxx) | 216 | How to use Fl_Multi_Label to make menu items with images and labels | pending |  |
@@ -165,8 +168,6 @@ Summary: 73 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 41
 | [`test/handle_keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_keys.cxx) | 406 | Keyboard event test program | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
 | [`test/input.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input.cxx) | 164 | Input field test program | pending |  |
 | [`test/label.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/label.cxx) | 238 | Label test program | pending |  |
-| [`test/line_style.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style.cxx) | 162 | Line style demo | pending |  |
-| [`test/line_style_docs.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style_docs.cxx) | 151 | Line style image (docs) | pending |  |
 | [`test/list_visuals.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/list_visuals.cxx) | 212 | Visual list utility | pending |  |
 | [`test/menubar.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx) | 308 | Menubar test program | pending |  |
 | [`test/native-filechooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/native-filechooser.cxx) | 169 | Simple test of the Fl_Native_File_Chooser | pending |  |
@@ -179,7 +180,6 @@ Summary: 73 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 41
 | [`test/threads.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/threads.cxx) | 194 | Threading example program | pending |  |
 | [`test/utf8.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/utf8.cxx) | 728 | UTF-8 test program | pending |  |
 | [`test/checkers.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/checkers.cxx) | 1363 | Checkers game | pending (FLUID) | UI in `checkers_pieces.fl`: translate it by hand |
-| [`test/inactive.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/inactive.fl) | 128 | activate() / deactivate() on a group of widgets | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand |
 | [`test/keyboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/keyboard.cxx) | 154 | Keyboard/event test program | pending (FLUID) | UI in `keyboard_ui.fl`: translate it by hand |
 | [`test/mandelbrot.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/mandelbrot.cxx) | 284 | Mandelbrot set demo | pending (FLUID) | UI in `mandelbrot_ui.fl`: translate it by hand; safety: a button prints (`Fl_Printer`); the self-test must not press it |
 | [`test/preferences.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/preferences.fl) | 481 | Fl_Preferences demo: settings kept between runs | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand; safety: writes `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
