@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 91 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 23 pending, 7 pending (FLUID) (167 programs).
+Summary: 92 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 22 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -54,6 +54,7 @@ Summary: 91 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 23
 | [`test/ask.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/ask.cxx) | 170 | Standard dialog test program | ported | `fltktest/ask_check` |
 | [`test/bitmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/bitmap.cxx) | 67 | Bitmap label test program | ported | `fltktest/bitmap_check` |
 | [`test/boxtype.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/boxtype.cxx) | 185 | Boxtype test program | ported | `fltktest/boxtype_check` |
+| [`test/browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/browser.cxx) | 231 | Browser test program | ported | `fltktest/browser_test_check` |
 | [`test/button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/button.cxx) | 55 | Button/callback test program | ported | `fltktest/button_check` |
 | [`test/buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/buttons.cxx) | 71 | Another button test program | ported | `fltktest/buttons_check` |
 | [`test/color_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/color_chooser.cxx) | 143 | Color chooser test program | ported | `fltktest/color_chooser_check` |
@@ -162,7 +163,6 @@ Summary: 91 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 23
 | [`examples/howto-drag-and-drop.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-drag-and-drop.cxx) | 152 | A simple demo of 'drag and drop' with FLTK | pending | safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`) |
 | [`examples/table-spreadsheet-with-keyboard-nav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet-with-keyboard-nav.cxx) | 338 | Simple example of an interactive spreadsheet using Fl_Table | pending |  |
 | [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | pending | safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
-| [`test/browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/browser.cxx) | 231 | Browser test program | pending |  |
 | [`test/colbrowser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/colbrowser.cxx) | 322 | X Color Browser demo program | pending |  |
 | [`test/contrast.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/contrast.cxx) | 494 | Contrast function test program | pending |  |
 | [`test/device.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/device.cxx) | 786 | Device test program | pending | safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not |

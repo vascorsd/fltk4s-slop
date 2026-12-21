@@ -591,6 +591,16 @@ to give the right text on macOS arm64 without the fix.</li>
 <ul>
 <li><strong>Test:</strong> <code>regress/table_draw_cell_throws</code>.</li>
 </ul>
+<h3 id="76-a-browsers-top-line-reads-back-stale-until-the-browser-draws-fltk"><a class="anchor" href="#76-a-browsers-top-line-reads-back-stale-until-the-browser-draws-fltk">7.6 A browser&#x27;s top line reads back stale until the browser draws (FLTK)</a></h3>
+<ul>
+<li><strong>Effect:</strong> after <code>topLine = n</code> (or <code>bottomLine</code>, <code>middleLine</code>, <code>makeVisible</code>, <code>position = p</code>),
+<code>topLine</code> still returns the old line. <code>position</code> returns the new pixel position at once.</li>
+<li><strong>Where:</strong> the setters only set <code>position_</code> ([FL]/src/Fl_Browser_.cxx#L195-L199); <code>topline()</code> is
+<code>lineno(top())</code> ([FL]/src/Fl_Browser.cxx#L645-L647), and <code>top_</code> follows <code>position_</code> only in
+<code>update_top()</code>, called from <code>draw()</code>, <code>display()</code> and <code>find_item()</code> (#L132, #L247, #L330, #L583).</li>
+<li><strong>Here:</strong> documented on <code>Browser.topLine</code>; call <code>App.flush()</code> (or let the loop draw) before reading it.</li>
+<li><strong>Test:</strong> <code>fltktest/browser_test</code>.</li>
+</ul>
 <hr>
 <h2 id="8-widget-lifecycle"><a class="anchor" href="#8-widget-lifecycle">8. Widget lifecycle</a></h2>
 <h3 id="81-widgets-deleted-by-their-parent-binding-pitfall-high"><a class="anchor" href="#81-widgets-deleted-by-their-parent-binding-pitfall-high">8.1 Widgets deleted by their parent (binding pitfall, HIGH)</a></h3>

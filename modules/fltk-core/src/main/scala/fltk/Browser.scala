@@ -156,7 +156,11 @@ trait BrowserExt extends Widget:
   /** True if the line is (at least partly) scrolled into view. */
   final def displayed(line: Int): Boolean = inRange(line) && browserOps.displayed(p, line) != 0
   final def makeVisible(line: Int): Unit = if inRange(line) then browserOps.make_visible(p, line)
-  /** The line shown at the top. Setting it scrolls. */
+  /** The line shown at the top. Setting it scrolls. FLTK updates the line it
+    * reads back only when the browser draws (`App.flush()`), so right after
+    * setting it, or any other scrolling, it still says the old one
+    * (docs/FINDINGS.md 7.6); `position` is current at once.
+    */
   final def topLine: Int = browserOps.is_topline(p)
   final def topLine_=(line: Int): Unit = browserOps.topline(p, line)
   final def bottomLine(line: Int): Unit = browserOps.bottomline(p, line)

@@ -521,6 +521,16 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 - **Test:** `regress/table_draw_cell_throws`.
 
+### 7.6 A browser's top line reads back stale until the browser draws (FLTK)
+
+- **Effect:** after `topLine = n` (or `bottomLine`, `middleLine`, `makeVisible`, `position = p`),
+  `topLine` still returns the old line. `position` returns the new pixel position at once.
+- **Where:** the setters only set `position_` ([FL]/src/Fl_Browser_.cxx#L195-L199); `topline()` is
+  `lineno(top())` ([FL]/src/Fl_Browser.cxx#L645-L647), and `top_` follows `position_` only in
+  `update_top()`, called from `draw()`, `display()` and `find_item()` (#L132, #L247, #L330, #L583).
+- **Here:** documented on `Browser.topLine`; call `App.flush()` (or let the loop draw) before reading it.
+- **Test:** `fltktest/browser_test`.
+
 ---
 
 ## 8. Widget lifecycle

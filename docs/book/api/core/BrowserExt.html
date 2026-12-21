@@ -274,7 +274,10 @@ can be closed afterwards. None removes it.</p>
 </ul>
 <h3 id="topLine"><a class="anchor" href="#topLine"><code>topLine</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> topLine: Int</code></pre>
-<p>The line shown at the top. Setting it scrolls.</p>
+<p>The line shown at the top. Setting it scrolls. FLTK updates the line it
+reads back only when the browser draws (<code>App.flush()</code>), so right after
+setting it, or any other scrolling, it still says the old one
+(docs/FINDINGS.md 7.6); <code>position</code> is current at once.</p>
 <ul>
 <li><a href="../sys/families.html#BROWSER_DEFINE.is_topline"><code>Fl_*_is_topline</code></a> (one per browser type, e.g. <code>Fl_Browser_is_topline</code>) → C++ <code>T::topline</code> — cfltk: <code>self-&gt;topline()</code></li>
 </ul>
