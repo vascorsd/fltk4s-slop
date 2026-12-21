@@ -12,7 +12,6 @@ import cats.effect.{IO, Ref, Resource}
 import cats.syntax.all.*
 import fs2.Stream
 import scala.concurrent.duration.*
-import scala.scalanative.unsafe.*
 
 import fltk.effect.*
 import fltk.{Draw, Event}
@@ -20,8 +19,7 @@ import harness.{Check, Mvu}
 
 /** zfltk examples/customwidget.zig (MIT, (c) 2021 Mohammed Alyousef): a
   * sliding switch built from boxes, one of them using a custom box type
-  * registered with `Fl::set_boxtype` (raw `fltk.sys` call with a static C
-  * callback). (Named CustomSwitch: `CustomWidget` is the fltk type.)
+  * registered with `Fl::set_boxtype` (`App.setFrameTypeCb`). (Named CustomSwitch: `CustomWidget` is the fltk type.)
   *
   * A push on any of a switch's boxes is a message (the handle hook emits it
   * and takes the event); the model is both switches' values. The knob slides
@@ -32,10 +30,12 @@ object CustomSwitch extends harness.FpExample:
   def name    = "zfltk/custom_switch"
   def mirrors = Some("examples/ports/src/main/scala/zfltk/CustomSwitch.scala")
 
-  // the custom box type: a down box inset into the free box area
-  private val drawBox: CFuncPtr5[CInt, CInt, CInt, CInt, CUnsignedInt, Unit] =
-    CFuncPtr5.fromScalaFunction { (x1: CInt, y1: CInt, x2: CInt, y2: CInt, col: CUnsignedInt) =>
-      Draw.drawBox(BoxType.DownBox, x1 + 4, y1 + 4, x2 - 12, y2 - 8, Color(col.toInt))
+  // The custom box type: a down box inset into the free box area. The Zig
+  // original passes the border as 4, 4, -8, -8; FLTK keeps it in unsigned
+  // bytes, so -8 became 248. FLTK's 8 (both sides) is meant.
+  private def setBoxType(): Unit =
+    fltk.App.setFrameTypeCb(BoxType.FreeBoxType, 4, 4, 8, 8) { (x, y, w, h, c) =>
+      Draw.drawBox(BoxType.DownBox, x + 4, y + 4, w - 12, h - 8, c)
     }
   private var boxTypeSet = false // GUI thread
 
@@ -74,7 +74,7 @@ object CustomSwitch extends harness.FpExample:
     for
       _        <- Resource.eval(win.gui.exec {
                     if !boxTypeSet then
-                      fltk.sys.fl.Fl_set_box_type_cb(BoxType.FreeBoxType.code, drawBox, 4, 4, -8, -8)
+                      setBoxType()
                       boxTypeSet = true
                   })
       box2     <- pushable { val b = fltk.Frame(x, y, h * 2 + 4, h); b.box = BoxType.FreeBoxType; b }
@@ -146,7 +146,7 @@ object CustomSwitch extends harness.FpExample:
       m  <- push(2)
       c  <- sw1.box1.exec(_.color)
       _  <- Check(!m.sw2 && !m.animated1 && c == Color.Background, "switch 2 callback")
-      // the custom box type draws through our C callback
+      // the custom box type draws through its Scala function
       _  <- sw1.box2.exec { b =>
               scala.util.Using.resource(fltk.ImageSurface(68, 32)) { surf =>
                 surf.draw(b)

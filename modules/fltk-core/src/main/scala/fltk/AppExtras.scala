@@ -297,7 +297,10 @@ trait AppExtras:
 
   // --- event extras (Rust's app::event_*) ---
   def eventInsideWidget(w: Widget): Boolean = App.eventInside(w.x, w.y, w.w, w.h)
-  def setBelowmouse(w: Widget): Unit = { App.checkThread(); fl.Fl_set_belowmouse(w.widgetPtr) }
+  /** Makes FLTK treat `w` as the widget under the mouse (`Fl::belowmouse`). */
+  def setBelowMouse(w: Widget): Unit = { App.checkThread(); fl.Fl_set_belowmouse(w.widgetPtr) }
+  /** No widget is under the mouse afterwards, as far as FLTK knows. */
+  def clearBelowMouse(): Unit = { App.checkThread(); fl.Fl_set_belowmouse(null) }
   /** The mouse position on the screen, right now. */
   def getMouse: (Int, Int) = { App.checkThread(); Zone { val a = alloc[CInt](2); fl.Fl_get_mouse(a, a + 1); (a(0), a(1)) } }
   /** In a key handler: Some(number of chars to delete before inserting the
@@ -378,6 +381,30 @@ trait AppExtras:
   def setMenuLinespacing(px: Int): Unit = { App.checkThread(); fl.Fl_set_menu_linespacing(px) }
   /** Makes box type `old` draw like `newType` everywhere (Rust's `set_frame_type2`). */
   def setFrameType2(old: BoxType, newType: BoxType): Unit = { App.checkThread(); fl.Fl_set_box_type(old.code, newType.code) }
+  /** Makes box type `box` draw with `draw(x, y, w, h, color)` everywhere
+    * (`Fl::set_boxtype`, Rust's `set_frame_type_cb`). Its border, what
+    * `box.dx`..`box.dh` report, is FLTK's: the inside starts `dx`, `dy` in
+    * and is `dw`, `dh` smaller (both sides), each 0 to 255. Use
+    * [[BoxType.FreeBoxType]] and the codes after it for new box types;
+    * standard ones can be redrawn too.
+    *
+    * FLTK keeps a plain C function per box type and passes it no data and
+    * not the box type, so each box type set here takes one of 32 fixed
+    * functions; setting the same box type again reuses its own. An
+    * exception in `draw` goes to [[onError]].
+    */
+  def setFrameTypeCb(box: BoxType, dx: Int, dy: Int, dw: Int, dh: Int)(draw: (Int, Int, Int, Int, Color) => Unit): Unit =
+    App.checkThread()
+    require(Seq(dx, dy, dw, dh).forall(v => v >= 0 && v <= 255), s"box border ($dx, $dy, $dw, $dh): each in 0..255")
+    val slot = AppExtras.boxSlotOf.getOrElse(box.code, {
+      val n = AppExtras.boxSlotOf.size
+      if n >= AppExtras.BoxSlots then
+        throw IllegalStateException(s"setFrameTypeCb: all ${AppExtras.BoxSlots} custom box types are in use")
+      AppExtras.boxSlotOf(box.code) = n
+      n
+    })
+    AppExtras.boxDraw(slot) = draw
+    fl.Fl_set_box_type_cb(box.code, AppExtras.boxTrampolines(slot), dx, dy, dw, dh)
   def frameBorderRadiusMax: Int = { App.checkThread(); fl.Fl_box_border_radius_max() }
   /** Max corner radius of the rounded box types. */
   def frameBorderRadiusMax_=(px: Int): Unit = setFrameBorderRadiusMax(px)
@@ -452,6 +479,47 @@ trait AppExtras:
     ids.get(id).filter(w => !w.isDeleted && ct.runtimeClass.isInstance(w)).map(_.asInstanceOf[T])
 
 private[fltk] object AppExtras:
+  /** How many box types [[AppExtras.setFrameTypeCb]] can set. */
+  final val BoxSlots = 32
+  val boxSlotOf = mutable.HashMap.empty[Int, Int]
+  val boxDraw   = new Array[(Int, Int, Int, Int, Color) => Unit](BoxSlots)
+  private def drawBox(slot: Int, x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt): Unit =
+    Callbacks.guard(())(boxDraw(slot)(x, y, w, h, Color(c.toInt)))
+  // One C function per slot: FLTK passes no data to a box drawing function.
+  val boxTrampolines: Array[CFuncPtr5[CInt, CInt, CInt, CInt, CUnsignedInt, Unit]] = Array(
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(0, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(1, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(2, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(3, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(4, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(5, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(6, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(7, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(8, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(9, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(10, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(11, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(12, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(13, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(14, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(15, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(16, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(17, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(18, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(19, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(20, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(21, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(22, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(23, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(24, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(25, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(26, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(27, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(28, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(29, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(30, x, y, w, h, c)),
+    CFuncPtr5.fromScalaFunction((x: CInt, y: CInt, w: CInt, h: CInt, c: CUnsignedInt) => drawBox(31, x, y, w, h, c)),
+  )
   val dispatchTrampoline: CFuncPtr2[CInt, Ptr[Byte], CInt] = CFuncPtr2.fromScalaFunction { (e: CInt, w: Ptr[Byte]) =>
     Callbacks.guard(0)(App.dispatch(e, w))
   }

@@ -52,9 +52,7 @@ object Pixmap extends harness.FpExample:
 
   def ui(gui: Gui): Resource[IO, Ui] =
     for
-      // Fl::visual(FL_RGB): only matters on X11. A deliberate raw call: there's
-      // no typed Fl::visual.
-      _ <- Resource.eval(gui.exec(fltk.sys.fl.Fl_visual(0)).void)
+      _ <- Resource.eval(gui.exec(fltk.App.setVisual(fltk.Mode.Rgb)).void) // Fl::visual(FL_RGB): only matters on X11
       w <- gui.window(fltk.DoubleWindow(400, 440, ""))
       b <- w.child(fltk.Button(130, 170, 140, 140, "Pixmap"))
       // Fl_Anim_GIF_Image::animate = true only affects GIFs loaded as plain

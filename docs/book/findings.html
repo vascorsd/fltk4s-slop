@@ -758,6 +758,17 @@ leaked these closures until 1.5.24. <code>fltktest/overlay</code> (core and fp) 
 <code>App.deliver</code> for <code>Fl::handle_</code> (cfltk&#x27;s <code>Fl_event_dispatch</code>, [CF]/include/cfltk/cfl.h#L317).
 An exception in the dispatcher is reported and the event still delivered.
 <code>regress/event_dispatch</code>; <code>fltkexamples/howto_remap_numpad_keyboard_keys</code> uses it.</li>
+<li><strong>Fixed:</strong> <code>Fl::set_boxtype</code> with a drawing function is <code>App.setFrameTypeCb(box, dx, dy, dw,
+dh)(draw)</code>. FLTK passes the C function no data and not the box type
+([FL]/src/fl_boxtype.cxx#L448-L459), so each box type set this way takes one of 32 fixed C
+functions (<code>AppExtras.boxTrampolines</code>). <code>zfltk/custom_switch</code> uses it; <code>regress/app_globals</code>
+fails if two box types share a function.</li>
+<li><strong>Fixed:</strong> <code>Fl::scheme(NULL)</code> is <code>App.setSystemScheme()</code>, <code>Fl::visual</code> is <code>App.setVisual(Mode)</code>,
+<code>Fl::screen_scaling_supported() == 2</code> is <code>Screen.scalingPerScreen</code>, and <code>Fl::focus(NULL)</code> /
+<code>Fl::belowmouse(NULL)</code> are <code>App.clearFocus()</code> / <code>App.clearBelowMouse()</code> (<code>regress/app_globals</code>).
+<code>Fl::scheme(NULL)</code> reads <code>$FLTK_SCHEME</code>, which FLTK writes on every scheme change
+([FL]/src/Fl_get_system_colors.cxx#L196-L217): after any <code>setScheme</code> it keeps the current
+scheme, so it is for startup only.</li>
 <li>Event data (<code>Fl::e_text</code>, <code>e_keysym</code>, <code>e_x</code>, …) can be read but not set. So
 <code>fltkexamples/howto_remap_numpad_keyboard_keys</code> types the digit into the focused input itself
 instead of rewriting the event, and no check can send a key or a mouse click (below).</li>
@@ -768,6 +779,10 @@ shows its GIF&#x27;s first frame.</li>
 binds FLTK&#x27;s C++ symbols or globals directly (it used to, for the two gaps above, the test
 harness&#x27;s input and <code>fl_sys_menu_bar</code>). A gap in cfltk stays a gap.</li>
 </ul></li>
+<li><strong>zfltk&#x27;s <code>examples/customwidget.zig</code> passes a negative box border (zfltk example bug).</strong> It
+sets its box type with <code>4, 4, -8, -8</code>, but FLTK keeps <code>dw</code>/<code>dh</code> as unsigned bytes holding the
+total of both sides ([FL]/src/fl_boxtype.cxx#L292-L302), so <code>Fl::box_dw</code> reports 248. Nothing in
+the example reads it. The port passes <code>8, 8</code>; <code>App.setFrameTypeCb</code> rejects values outside 0..255.</li>
 <li><strong>Harness gap (fixed).</strong> The harness ran <code>finalCheck</code> only from its deadline timer, inside the
 event loop. When <code>run()</code> returned earlier (5 examples: the example closed its own windows, or, like
 <code>fltktest/message</code>, only showed modal dialogs), <code>finalCheck</code> was silently skipped. It now runs right

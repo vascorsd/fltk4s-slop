@@ -17,8 +17,8 @@ object Screenshots:
     // on the desktop: which window is active, where the pointer is. Clear
     // both so screenshots depend only on the program. Captures run at the
     // end of a run, after the checks.
-    fltk.sys.fl.Fl_set_focus(null)
-    fltk.sys.fl.Fl_set_belowmouse(null)
+    App.clearFocus()
+    App.clearBelowMouse()
     Windows.all.filter(w => w.shown && w.w > 0 && w.h > 0).zipWithIndex.map { (w, i) =>
       val path = java.io.File(dir, fileName(example, i)).getPath
       val s    = ImageSurface(w.w, w.h)

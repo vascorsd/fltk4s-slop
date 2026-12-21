@@ -256,6 +256,18 @@ object App extends AppExtras:
   def setScheme(scheme: Scheme): Unit =
     checkThread()
     val _ = Zone(fl.Fl_set_scheme(toCString(scheme.name)))
+  /** The system's scheme (`Fl::scheme(NULL)`): `$FLTK_SCHEME`, or on X11 the
+    * `scheme` resource, else the plain look. FLTK writes `FLTK_SCHEME`
+    * whenever the scheme changes, so after [[setScheme]] this keeps the
+    * current one: it is for startup. [[setScheme]]`(Scheme.Base)` goes back
+    * to the plain look.
+    */
+  def setSystemScheme(): Unit = { checkThread(); val _ = fl.Fl_set_scheme(null) }
+  /** Asks for a display visual with these capabilities (`Fl::visual`), before
+    * the first window is shown. It matters only on X11; false if the display
+    * has no such visual.
+    */
+  def setVisual(mode: Mode): Boolean = { checkThread(); fl.Fl_visual(mode.code) != 0 }
 
   /** Default background (and so look) of widgets. */
   def setBackground(r: Int, g: Int, b: Int): Unit  = { checkThread(); fl.Fl_background(r.toUByte, g.toUByte, b.toUByte) }
@@ -308,6 +320,8 @@ object App extends AppExtras:
   def focus: Option[Widget]      = { checkThread(); Widget.fromRaw(fl.Fl_focus()) }
   def focus_=(w: Widget): Unit = setFocus(w)
   def setFocus(w: Widget): Unit  = { checkThread(); fl.Fl_set_focus(w.raw.asInstanceOf[Ptr[Byte]]) }
+  /** No widget has the keyboard focus afterwards. */
+  def clearFocus(): Unit         = { checkThread(); fl.Fl_set_focus(null) }
 
   /** Copies FLTK's current event state. Meaningful inside a handler/callback. */
   def eventInfo(): EventInfo =
@@ -398,7 +412,12 @@ object Screen extends ScreenExtras:
     Zone { val a = alloc[CFloat](2); fl.Fl_screen_dpi(a, a + 1, n); (a(0), a(1)) }
   /** FLTK's UI scale factor on screen `n`. */
   def scale(n: Int): Float = { App.checkThread(); fl.Fl_screen_scale(n) }
+  /** Whether FLTK can scale the UI (Cmd/Ctrl +/-/0, [[App.keyboardScreenScaling]]). */
   def scalingSupported: Boolean = { App.checkThread(); fl.Fl_screen_scaling_supported() != 0 }
+  /** Whether each screen has its own scale factor, rather than one for all
+    * (`Fl::screen_scaling_supported() == 2`).
+    */
+  def scalingPerScreen: Boolean = { App.checkThread(); fl.Fl_screen_scaling_supported() == 2 }
   private def xywh(f: (Ptr[CInt], Ptr[CInt], Ptr[CInt], Ptr[CInt]) => Unit) =
     App.checkThread()
     Zone { val a = alloc[CInt](4); f(a, a + 1, a + 2, a + 3); (a(0), a(1), a(2), a(3)) }

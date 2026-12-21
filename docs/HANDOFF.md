@@ -118,15 +118,14 @@ Smaller and provable first.
    events (`events`, `subscribeEvents`, `subscribeEventsWith`) installs the widget's handle hook for
    good, so the widget can never be claimed afterwards (`subscribeClaimedEvents` refuses). Removing
    the hook when the last observer leaves would lift that; it needs `Hub` to report it.
-2. **Typed wrappers for core gaps** (FINDINGS §12), where cfltk has the function: only cfltk's C
-   API may be called, by the library, the examples and the tests alike (no shims, no C++ symbols, no
-   OS APIs; the library must stay portable to Linux). Builds: `FLTK_LINK=bundled` (cfltk's static
-   release libraries, macOS or Linux) or `system` (a shared system libcfltk, e.g. an Arch package
-   built against the distribution's FLTK); README, "Three ways to build". On Linux both were built
-   and 9 examples run under Xvfb (`tools/linux/test.sh`): bundled on Ubuntu aarch64, system on Arch
-   x86_64 (emulated). The full smoke run on Linux hasn't been tried.
-   Settable event data and animated GIF loading have no cfltk function, so they stay gaps. Done: `Fl::option`, overlay drawing, box borders (`BoxType.dx`…), the
-   event dispatcher (`App.setEventDispatch`).
+2. **Typed wrappers for core gaps** (FINDINGS §12), where cfltk has the function. Only cfltk's C
+   API may be called, by the library, the examples and the tests alike: no shims, no C++ symbols, no
+   OS APIs. Done: `Fl::option`, overlay drawing, box borders, the event dispatcher, custom box types
+   (`App.setFrameTypeCb`), `setSystemScheme`, `setVisual`, `clearFocus`, `clearBelowMouse`,
+   `Screen.scalingPerScreen`. What's left has no cfltk function (settable event data, animated GIF
+   loading, `Fl_Scheme_Choice`) and stays a gap. The examples' remaining raw calls are in the
+   `cfltk/` ports and `rs/sys_simple` (raw on purpose: they show the C API), the harness's timers, and the regression
+   tests that exercise raw calls.
 3. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one
    checked conversion used by all ~128 call sites.
 4. **The manual** (sources in `docs/manual`, generated into `docs/book` by `tools/gen-book.py`): keep it generated from code where possible; extend recipes. It is
@@ -151,4 +150,7 @@ Smaller and provable first.
    37 lines), each after a safety read. Some are small (`test/fast_slow.fl`, `test/resize.fl`,
    `examples/fluid-callback.fl`, `test/radio.fl`); the notes say what a port must leave out. 4 are
    skipped for safety (processes, the clipboard).
-9. **Missing cfltk functions** (FINDINGS §9) need cfltk changes or a small C shim.
+9. **Missing cfltk functions** (FINDINGS §9) stay gaps until cfltk adds them: cfltk isn't ours, and
+   nothing here may go around it. Linux: both builds (`FLTK_LINK=bundled|system`, README "Three ways
+   to build") linked and ran 9 examples in containers (`tools/linux/test.sh`); the full smoke run on
+   Linux is still to do, after everything else.

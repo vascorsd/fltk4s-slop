@@ -35,8 +35,7 @@ object ScreensInfo extends harness.FpExample:
       s"Number of detected screens = ${screens.length}\n",
       "Is scaling supported:",
       s"- at all = ${Screen.scalingSupported}",
-      // raw: Screen.scalingSupported only says "not 0", and FLTK's 2 means per screen
-      s"- separately = ${fltk.sys.fl.Fl_screen_scaling_supported() == 2}",
+      s"- separately = ${Screen.scalingPerScreen}",
       "\nScreen found:",
       s"- at ($cx, $cy) = ${screens(Screen.num(cx, cy))}",
       s"- inside $rect = ${screens(Screen.numInside(100, 100, 100, 100))}",

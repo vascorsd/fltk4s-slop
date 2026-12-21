@@ -117,6 +117,14 @@
 </ul>
 <h3 id="scalingSupported"><a class="anchor" href="#scalingSupported"><code>scalingSupported</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> scalingSupported: Boolean</code></pre>
+<p>Whether FLTK can scale the UI (Cmd/Ctrl +/-/0, <a href="App.html#keyboardScreenScaling"><code>App.keyboardScreenScaling</code></a>).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_screen_scaling_supported"><code>Fl_screen_scaling_supported</code></a> → C++ <code>Fl::screen_scaling_supported</code> — cfltk: <code>return Fl::screen_scaling_supported()</code></li>
+</ul>
+<h3 id="scalingPerScreen"><a class="anchor" href="#scalingPerScreen"><code>scalingPerScreen</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> scalingPerScreen: Boolean</code></pre>
+<p>Whether each screen has its own scale factor, rather than one for all
+(<code>Fl::screen_scaling_supported() == 2</code>).</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_screen_scaling_supported"><code>Fl_screen_scaling_supported</code></a> → C++ <code>Fl::screen_scaling_supported</code> — cfltk: <code>return Fl::screen_scaling_supported()</code></li>
 </ul>

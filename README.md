@@ -151,7 +151,7 @@ Every example is a faithful port, a standalone program in `examples/ports/src/ma
 | `fltkhs/`, `zfltk/`, `moonfltk/`, `c3cfltk/` | Haskell, Zig, Lua and C3 bindings' examples | 16 |
 | `fltktest/` | FLTK's own `test/` programs (C++), ported directly | 42 |
 | `fltkexamples/` | FLTK's own `examples/` programs (C++), ported directly | 17 |
-| `regress/` | Regression tests for bugs other bindings hit, bugs found here, and the gotchas in FINDINGS §13 | 44 |
+| `regress/` | Regression tests for bugs other bindings hit, bugs found here, and the gotchas in FINDINGS §13 | 46 |
 | `learn/` | Checks for the standalone recipes and tutorial steps in `examples/learn` (they drive each program from outside) | 36 |
 | `upstreambugs/` | Upstream bugs from [docs/FINDINGS.md](docs/FINDINGS.md) shown to be still present, through the raw C API. Each fails once upstream fixes its bug | 9 |
 

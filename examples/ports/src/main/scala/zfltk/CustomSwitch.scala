@@ -6,29 +6,28 @@
 
 package zfltk
 
-import scala.scalanative.unsafe.*
-
 import fltk.*
 
 /** zfltk examples/customwidget.zig (MIT, (c) 2021 Mohammed Alyousef): a
   * sliding switch built from boxes, one of them using a custom box type
-  * registered with `Fl::set_boxtype` (raw `fltk.sys` call with a static C
-  * callback). (Named CustomSwitch: `CustomWidget` is the fltk type.)
+  * registered with `Fl::set_boxtype` (`App.setFrameTypeCb`). (Named CustomSwitch: `CustomWidget` is the fltk type.)
   *
   * The Zig original animates by sleeping and calling `app.check()` inside the
   * event handler; here a 16 ms timer moves the knob, so the UI isn't blocked.
   */
 object CustomSwitch:
-  // the custom box type: a down box inset into the free box area
-  private val drawBox: CFuncPtr5[CInt, CInt, CInt, CInt, CUnsignedInt, Unit] =
-    CFuncPtr5.fromScalaFunction { (x1: CInt, y1: CInt, x2: CInt, y2: CInt, col: CUnsignedInt) =>
-      Draw.drawBox(BoxType.DownBox, x1 + 4, y1 + 4, x2 - 12, y2 - 8, Color(col.toInt))
+  // The custom box type: a down box inset into the free box area. The Zig
+  // original passes the border as 4, 4, -8, -8; FLTK keeps it in unsigned
+  // bytes, so -8 became 248. FLTK's 8 (both sides) is meant.
+  private def setBoxType(): Unit =
+    App.setFrameTypeCb(BoxType.FreeBoxType, 4, 4, 8, 8) { (x, y, w, h, c) =>
+      Draw.drawBox(BoxType.DownBox, x + 4, y + 4, w - 12, h - 8, c)
     }
   private var boxTypeSet = false
 
   final class Switch(x: Int, y: Int, w: Int = 64, h: Int = 32, label: String = "") extends WidgetWrapper[Frame]:
     if !boxTypeSet then
-      fltk.sys.fl.Fl_set_box_type_cb(BoxType.FreeBoxType.code, drawBox, 4, 4, -8, -8)
+      setBoxType()
       boxTypeSet = true
     val box2 = Frame(x, y, h * 2 + 4, h)
     box2.box = BoxType.FreeBoxType

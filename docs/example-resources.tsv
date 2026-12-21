@@ -124,6 +124,7 @@ moonfltk/tiled_image_demo	0.39	0.13	113344512	40649808
 moonfltk/unittest_symbol	1.12	0.17	123715584	102909032
 regress/anim_gif_canvas	1.11	0.17	114786304	92767360
 regress/api_additions	1.13	0.17	114409472	92144792
+regress/app_globals	1.11	0.16	110821376	37471288
 regress/awake_burst	1.11	0.16	108969984	37045304
 regress/browser_data	1.12	0.16	116178944	93750400
 regress/browser_line_range	1.13	0.17	115671040	93668480

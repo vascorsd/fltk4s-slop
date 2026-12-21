@@ -696,6 +696,17 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
     `App.deliver` for `Fl::handle_` (cfltk's `Fl_event_dispatch`, [CF]/include/cfltk/cfl.h#L317).
     An exception in the dispatcher is reported and the event still delivered.
     `regress/event_dispatch`; `fltkexamples/howto_remap_numpad_keyboard_keys` uses it.
+  - **Fixed:** `Fl::set_boxtype` with a drawing function is `App.setFrameTypeCb(box, dx, dy, dw,
+    dh)(draw)`. FLTK passes the C function no data and not the box type
+    ([FL]/src/fl_boxtype.cxx#L448-L459), so each box type set this way takes one of 32 fixed C
+    functions (`AppExtras.boxTrampolines`). `zfltk/custom_switch` uses it; `regress/app_globals`
+    fails if two box types share a function.
+  - **Fixed:** `Fl::scheme(NULL)` is `App.setSystemScheme()`, `Fl::visual` is `App.setVisual(Mode)`,
+    `Fl::screen_scaling_supported() == 2` is `Screen.scalingPerScreen`, and `Fl::focus(NULL)` /
+    `Fl::belowmouse(NULL)` are `App.clearFocus()` / `App.clearBelowMouse()` (`regress/app_globals`).
+    `Fl::scheme(NULL)` reads `$FLTK_SCHEME`, which FLTK writes on every scheme change
+    ([FL]/src/Fl_get_system_colors.cxx#L196-L217): after any `setScheme` it keeps the current
+    scheme, so it is for startup only.
   - Event data (`Fl::e_text`, `e_keysym`, `e_x`, …) can be read but not set. So
     `fltkexamples/howto_remap_numpad_keyboard_keys` types the digit into the focused input itself
     instead of rewriting the event, and no check can send a key or a mouse click (below).
@@ -705,6 +716,10 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
   - Everything here calls FLTK only through cfltk's C API, examples and tests included: nothing
     binds FLTK's C++ symbols or globals directly (it used to, for the two gaps above, the test
     harness's input and `fl_sys_menu_bar`). A gap in cfltk stays a gap.
+- **zfltk's `examples/customwidget.zig` passes a negative box border (zfltk example bug).** It
+  sets its box type with `4, 4, -8, -8`, but FLTK keeps `dw`/`dh` as unsigned bytes holding the
+  total of both sides ([FL]/src/fl_boxtype.cxx#L292-L302), so `Fl::box_dw` reports 248. Nothing in
+  the example reads it. The port passes `8, 8`; `App.setFrameTypeCb` rejects values outside 0..255.
 - **Harness gap (fixed).** The harness ran `finalCheck` only from its deadline timer, inside the
   event loop. When `run()` returned earlier (5 examples: the example closed its own windows, or, like
   `fltktest/message`, only showed modal dialogs), `finalCheck` was silently skipped. It now runs right

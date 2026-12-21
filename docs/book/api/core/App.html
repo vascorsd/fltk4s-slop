@@ -251,6 +251,24 @@ only if FLTK reports an error, not when no window is left (check
 <ul>
 <li><a href="../sys/fl.html#Fl_set_scheme"><code>Fl_set_scheme</code></a> → C++ <code>Fl::scheme</code> — cfltk: <code>return Fl::scheme(scheme)</code></li>
 </ul>
+<h3 id="setSystemScheme"><a class="anchor" href="#setSystemScheme"><code>setSystemScheme</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setSystemScheme(): Unit</code></pre>
+<p>The system&#x27;s scheme (<code>Fl::scheme(NULL)</code>): <code>$FLTK_SCHEME</code>, or on X11 the
+<code>scheme</code> resource, else the plain look. FLTK writes <code>FLTK_SCHEME</code>
+whenever the scheme changes, so after <a href="App.html#setScheme"><code>setScheme</code></a> this keeps the
+current one: it is for startup. <a href="App.html#setScheme"><code>setScheme</code></a><code>(Scheme.Base)</code> goes back
+to the plain look.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_scheme"><code>Fl_set_scheme</code></a> → C++ <code>Fl::scheme</code> — cfltk: <code>return Fl::scheme(scheme)</code></li>
+</ul>
+<h3 id="setVisual"><a class="anchor" href="#setVisual"><code>setVisual</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setVisual(mode: Mode): Boolean</code></pre>
+<p>Asks for a display visual with these capabilities (<code>Fl::visual</code>), before
+the first window is shown. It matters only on X11; false if the display
+has no such visual.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_visual"><code>Fl_visual</code></a> → C++ <code>Fl::visual</code> — cfltk: <code>return Fl::visual(mode)</code></li>
+</ul>
 <h3 id="setBackground"><a class="anchor" href="#setBackground"><code>setBackground</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> setBackground(r: Int, g: Int, b: Int): Unit</code></pre>
 <p>Default background (and so look) of widgets.</p>
@@ -434,6 +452,12 @@ only if FLTK reports an error, not when no window is left (check
 <ul>
 <li><a href="../sys/fl.html#Fl_set_focus"><code>Fl_set_focus</code></a> → C++ <code>Fl::focus</code> — cfltk: <code>Fl::focus((Fl_Widget *)wid)</code></li>
 </ul>
+<h3 id="clearFocus"><a class="anchor" href="#clearFocus"><code>clearFocus</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearFocus(): Unit</code></pre>
+<p>No widget has the keyboard focus afterwards.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_focus"><code>Fl_set_focus</code></a> → C++ <code>Fl::focus</code> — cfltk: <code>Fl::focus((Fl_Widget *)wid)</code></li>
+</ul>
 <h3 id="eventInfo"><a class="anchor" href="#eventInfo"><code>eventInfo</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> eventInfo(): EventInfo</code></pre>
 <p>Copies FLTK&#x27;s current event state. Meaningful inside a handler/callback.</p>
@@ -582,8 +606,16 @@ function. True if a widget used it.</p>
 <h3 id="eventInsideWidget"><a class="anchor" href="#eventInsideWidget"><code>eventInsideWidget</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> eventInsideWidget(w: Widget): Boolean</code></pre>
 <p><em>From <code>AppExtras</code>.</em></p>
-<h3 id="setBelowmouse"><a class="anchor" href="#setBelowmouse"><code>setBelowmouse</code></a></h3>
-<pre><code class="language-scala"><span class="k">def</span> setBelowmouse(w: Widget): Unit</code></pre>
+<h3 id="setBelowMouse"><a class="anchor" href="#setBelowMouse"><code>setBelowMouse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBelowMouse(w: Widget): Unit</code></pre>
+<p>Makes FLTK treat <code>w</code> as the widget under the mouse (<code>Fl::belowmouse</code>).</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_belowmouse"><code>Fl_set_belowmouse</code></a> → C++ <code>Fl::belowmouse</code> — cfltk: <code>Fl::belowmouse(w)</code></li>
+</ul>
+<h3 id="clearBelowMouse"><a class="anchor" href="#clearBelowMouse"><code>clearBelowMouse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearBelowMouse(): Unit</code></pre>
+<p>No widget is under the mouse afterwards, as far as FLTK knows.</p>
 <p><em>From <code>AppExtras</code>.</em></p>
 <ul>
 <li><a href="../sys/fl.html#Fl_set_belowmouse"><code>Fl_set_belowmouse</code></a> → C++ <code>Fl::belowmouse</code> — cfltk: <code>Fl::belowmouse(w)</code></li>
@@ -810,6 +842,22 @@ the text in <a href="App.html#eventText"><code>eventText</code></a> (inputs inse
 <p><em>From <code>AppExtras</code>.</em></p>
 <ul>
 <li><a href="../sys/fl.html#Fl_set_box_type"><code>Fl_set_box_type</code></a> → C++ <code>Fl::set_boxtype</code> — cfltk: <code>Fl::set_boxtype((Fl_Boxtype)o, (Fl_Boxtype)n)</code></li>
+</ul>
+<h3 id="setFrameTypeCb"><a class="anchor" href="#setFrameTypeCb"><code>setFrameTypeCb</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFrameTypeCb(box: BoxType, dx: Int, dy: Int, dw: Int, dh: Int)(draw: (Int, Int, Int, Int, Color) =&gt; Unit): Unit</code></pre>
+<p>Makes box type <code>box</code> draw with <code>draw(x, y, w, h, color)</code> everywhere
+(<code>Fl::set_boxtype</code>, Rust&#x27;s <code>set_frame_type_cb</code>). Its border, what
+<code>box.dx</code>..<code>box.dh</code> report, is FLTK&#x27;s: the inside starts <code>dx</code>, <code>dy</code> in
+and is <code>dw</code>, <code>dh</code> smaller (both sides), each 0 to 255. Use
+<a href="../enums.html#BoxType.FreeBoxType"><code>BoxType.FreeBoxType</code></a> and the codes after it for new box types;
+standard ones can be redrawn too.</p>
+<p>FLTK keeps a plain C function per box type and passes it no data and
+not the box type, so each box type set here takes one of 32 fixed
+functions; setting the same box type again reuses its own. An
+exception in <code>draw</code> goes to <a href="App.html#onError"><code>onError</code></a>.</p>
+<p><em>From <code>AppExtras</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_box_type_cb"><code>Fl_set_box_type_cb</code></a> → C++ <code>Fl::set_boxtype</code> — cfltk: <code>Fl::set_boxtype((Fl_Boxtype)box, cb, x, y, w, h)</code></li>
 </ul>
 <h3 id="frameBorderRadiusMax"><a class="anchor" href="#frameBorderRadiusMax"><code>frameBorderRadiusMax</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> frameBorderRadiusMax: Int</code></pre>

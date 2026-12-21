@@ -284,9 +284,8 @@ Open ends:
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
-- Typed wrappers for the gaps in FINDINGS §12 (settable event data, animated GIF loading;
-  `Fl::option`, overlay drawing and box borders are done).
-- The missing cfltk functions (FINDINGS §9) need cfltk changes or a small C shim.
+- The gaps in FINDINGS §9 and §12 that cfltk has no function for (settable event data, animated
+  GIF loading, among others) stay gaps until cfltk adds them.
 - The fp layer covers what the 139 fp ports use. See [FP-VS-CORE.md](FP-VS-CORE.md) for its known
   limits: cancelling a dialog hides the topmost modal window, and `events` needs widgets created
   from Scala.

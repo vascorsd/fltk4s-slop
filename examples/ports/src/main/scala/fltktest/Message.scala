@@ -25,9 +25,7 @@ object Message:
   }
 
   def main(args: Array[String]): Unit =
-    // Fl::scheme(NULL): the default, or $FLTK_SCHEME. A deliberate raw call:
-    // App.setScheme takes a named Scheme and has no "default" to pass.
-    fltk.sys.fl.Fl_set_scheme(null)
+    fltk.App.setSystemScheme() // Fl::scheme(NULL): $FLTK_SCHEME, or the default
     // (Fl::args(argc, argv): no command line here)
     App.getSystemColors()
 

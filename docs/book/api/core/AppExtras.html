@@ -193,8 +193,15 @@ function. True if a widget used it.</p>
 </ul>
 <h3 id="eventInsideWidget"><a class="anchor" href="#eventInsideWidget"><code>eventInsideWidget</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> eventInsideWidget(w: Widget): Boolean</code></pre>
-<h3 id="setBelowmouse"><a class="anchor" href="#setBelowmouse"><code>setBelowmouse</code></a></h3>
-<pre><code class="language-scala"><span class="k">def</span> setBelowmouse(w: Widget): Unit</code></pre>
+<h3 id="setBelowMouse"><a class="anchor" href="#setBelowMouse"><code>setBelowMouse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setBelowMouse(w: Widget): Unit</code></pre>
+<p>Makes FLTK treat <code>w</code> as the widget under the mouse (<code>Fl::belowmouse</code>).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_belowmouse"><code>Fl_set_belowmouse</code></a> → C++ <code>Fl::belowmouse</code> — cfltk: <code>Fl::belowmouse(w)</code></li>
+</ul>
+<h3 id="clearBelowMouse"><a class="anchor" href="#clearBelowMouse"><code>clearBelowMouse</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> clearBelowMouse(): Unit</code></pre>
+<p>No widget is under the mouse afterwards, as far as FLTK knows.</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_set_belowmouse"><code>Fl_set_belowmouse</code></a> → C++ <code>Fl::belowmouse</code> — cfltk: <code>Fl::belowmouse(w)</code></li>
 </ul>
@@ -377,6 +384,21 @@ the text in <code>eventText</code> (inputs insert it themselves). May be async.<
 <p>Makes box type <code>old</code> draw like <code>newType</code> everywhere (Rust&#x27;s <code>set_frame_type2</code>).</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_set_box_type"><code>Fl_set_box_type</code></a> → C++ <code>Fl::set_boxtype</code> — cfltk: <code>Fl::set_boxtype((Fl_Boxtype)o, (Fl_Boxtype)n)</code></li>
+</ul>
+<h3 id="setFrameTypeCb"><a class="anchor" href="#setFrameTypeCb"><code>setFrameTypeCb</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setFrameTypeCb(box: BoxType, dx: Int, dy: Int, dw: Int, dh: Int)(draw: (Int, Int, Int, Int, Color) =&gt; Unit): Unit</code></pre>
+<p>Makes box type <code>box</code> draw with <code>draw(x, y, w, h, color)</code> everywhere
+(<code>Fl::set_boxtype</code>, Rust&#x27;s <code>set_frame_type_cb</code>). Its border, what
+<code>box.dx</code>..<code>box.dh</code> report, is FLTK&#x27;s: the inside starts <code>dx</code>, <code>dy</code> in
+and is <code>dw</code>, <code>dh</code> smaller (both sides), each 0 to 255. Use
+<a href="../enums.html#BoxType.FreeBoxType"><code>BoxType.FreeBoxType</code></a> and the codes after it for new box types;
+standard ones can be redrawn too.</p>
+<p>FLTK keeps a plain C function per box type and passes it no data and
+not the box type, so each box type set here takes one of 32 fixed
+functions; setting the same box type again reuses its own. An
+exception in <code>draw</code> goes to <code>onError</code>.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_box_type_cb"><code>Fl_set_box_type_cb</code></a> → C++ <code>Fl::set_boxtype</code> — cfltk: <code>Fl::set_boxtype((Fl_Boxtype)box, cb, x, y, w, h)</code></li>
 </ul>
 <h3 id="frameBorderRadiusMax"><a class="anchor" href="#frameBorderRadiusMax"><code>frameBorderRadiusMax</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> frameBorderRadiusMax: Int</code></pre>

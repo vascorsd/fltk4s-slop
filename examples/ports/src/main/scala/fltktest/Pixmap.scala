@@ -16,9 +16,7 @@ import fltk.*
   */
 object Pixmap:
   def main(args: Array[String]): Unit =
-    // Fl::visual(FL_RGB): only matters on X11. A deliberate raw call: there's
-    // no typed Fl::visual.
-    val _ = fltk.sys.fl.Fl_visual(0) // FL_RGB
+    val _ = App.setVisual(Mode.Rgb) // Fl::visual(FL_RGB): only matters on X11
 
     val w = DoubleWindow(400, 440, "")
     val b = Button(130, 170, 140, 140, "Pixmap")
