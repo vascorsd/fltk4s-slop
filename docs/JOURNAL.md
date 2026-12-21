@@ -320,6 +320,9 @@ The tags and commits are listed in the README's "History" section.
       output to a temp file without the dialog, and reads the editor's letter back from the screen:
       that needed an event-loop turn after showing the editor, or the read-back was empty and the
       pixel check silently skipped (a sabotage showed it).
+      handle_keys: its terminal subclass refuses key events; cfltk's hooks can't refuse one without
+      FLTK's handler running, so the port's terminal keeps the keys `Fl_Terminal` uses. Its check
+      sends events with no key data and never presses Copy (the clipboard).
 
 ## Key decisions, and why
 
@@ -380,7 +383,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 16 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 15 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
