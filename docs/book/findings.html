@@ -679,6 +679,11 @@ that parameter ([FL]/src/Fl.cxx#L1925-L1936). FLTK requires the address of a lon
 <li><code>FL_WHEN_CLOSED</code> (= 16, [FL]/FL/Enumerations.H#L444).</li>
 <li><code>Fl_Preferences::flush()</code> ([FL]/FL/Fl_Preferences.H#L270), so the file is written only when the root is deleted (section 10).</li>
 <li><code>Fl_Sys_Menu_Bar::update()</code> ([FL]/FL/Fl_Sys_Menu_Bar.H#L55; see 5.6).</li>
+<li><code>Fl_Widget::set_output()</code> / <code>clear_output()</code> / <code>output()</code> ([FL]/FL/Fl_Widget.H#L959-L969), and any
+setter of a widget&#x27;s flags. <code>fltktest/FastSlow</code> emulates an output-only slider with a handle hook
+that runs first and takes the input events, plus <code>visibleFocus = false</code>.</li>
+<li>A setter for <code>Fl::pushed()</code> (cfltk has the getter, [CF]/include/cfltk/cfl.h#L219), so a check
+can&#x27;t act as if the mouse button were down (<code>fltktest/FastSlow</code>&#x27;s drag branch).</li>
 <li><code>Fl::remove_next_timeout</code> (<a href="https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0">Fl</a>).</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>

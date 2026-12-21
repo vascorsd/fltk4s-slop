@@ -9,6 +9,7 @@ cfltk/img	1.31	0.16	110444544	38487096
 fltkexamples/animgifimage_simple	1.11	0.19	120242176	98763976
 fltkexamples/browser_simple	1.12	0.16	114868224	92308608
 fltkexamples/draggable_group	3.62	0.19	120979456	100893800
+fltkexamples/fluid_callback	1.10	0.18	111411200	37684280
 fltkexamples/howto_draw_an_x	1.11	0.15	114016256	92636288
 fltkexamples/howto_remap_numpad_keyboard_keys	1.12	0.15	108183552	35554360
 fltkexamples/howto_text_over_image_button	1.12	0.16	106725376	33866784
@@ -39,6 +40,7 @@ fltktest/color_chooser	1.13	0.18	120930304	99615848
 fltktest/coordinates	1.13	0.17	119914496	97191064
 fltktest/cursor	1.13	0.17	117145600	94700648
 fltktest/doublebuffer	1.14	0.28	178257920	160679088
+fltktest/fast_slow	1.18	0.21	122109952	100566168
 fltktest/flex_login	1.12	0.17	119898112	97993880
 fltktest/fltk_versions	1.13	0.17	117456896	94700672
 fltktest/grid_buttons	1.13	0.17	116424704	93963368
@@ -55,6 +57,8 @@ fltktest/navigation	1.13	0.19	123027456	102089880
 fltktest/output	1.13	0.17	118702080	96765080
 fltktest/overlay	1.12	0.26	186875904	156976256
 fltktest/pixmap	1.12	0.18	119455744	99648640
+fltktest/radio	1.15	0.19	120225792	97584256
+fltktest/resize	1.15	0.21	120913920	98796672
 fltktest/resize_box	1.12	0.16	114786304	92357736
 fltktest/resize_example1	1.13	0.18	125485056	105874584
 fltktest/resize_example2	1.12	0.17	125730816	106038376

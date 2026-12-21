@@ -611,6 +611,11 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - `FL_WHEN_CLOSED` (= 16, [FL]/FL/Enumerations.H#L444).
 - `Fl_Preferences::flush()` ([FL]/FL/Fl_Preferences.H#L270), so the file is written only when the root is deleted (section 10).
 - `Fl_Sys_Menu_Bar::update()` ([FL]/FL/Fl_Sys_Menu_Bar.H#L55; see 5.6).
+- `Fl_Widget::set_output()` / `clear_output()` / `output()` ([FL]/FL/Fl_Widget.H#L959-L969), and any
+  setter of a widget's flags. `fltktest/FastSlow` emulates an output-only slider with a handle hook
+  that runs first and takes the input events, plus `visibleFocus = false`.
+- A setter for `Fl::pushed()` (cfltk has the getter, [CF]/include/cfltk/cfl.h#L219), so a check
+  can't act as if the mouse button were down (`fltktest/FastSlow`'s drag branch).
 - `Fl::remove_next_timeout` ([Fl](https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0)).
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 

@@ -378,6 +378,9 @@ path given to <code>find_index</code> has no escapes.</li>
 <li>Four fp recipes, showing <code>debounce</code>, <code>Mvu.withSubscriptions</code>, <code>Mvu.sync</code> and
 <code>keyedChildren</code> in programs. The to-do list&#x27;s first version drew no rows: an <code>Fl_Pack</code> with a
 box draws it over its children (FINDINGS §14); its check now reads the pixels.</li>
+<li>The first FLTK programs ported from FLUID files, translated by hand (fast_slow, resize,
+radio, fluid-callback). cfltk has no <code>set_output()</code> and no setter for <code>Fl::pushed()</code>
+(FINDINGS §9); FastSlow emulates an output-only slider with a handle hook.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>

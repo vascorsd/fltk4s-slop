@@ -269,6 +269,9 @@ The tags and commits are listed in the README's "History" section.
     - Four fp recipes, showing `debounce`, `Mvu.withSubscriptions`, `Mvu.sync` and
       `keyedChildren` in programs. The to-do list's first version drew no rows: an `Fl_Pack` with a
       box draws it over its children (FINDINGS §14); its check now reads the pixels.
+    - The first FLTK programs ported from FLUID files, translated by hand (fast_slow, resize,
+      radio, fluid-callback). cfltk has no `set_output()` and no setter for `Fl::pushed()`
+      (FINDINGS §9); FastSlow emulates an output-only slider with a handle hook.
 
 ## Key decisions, and why
 

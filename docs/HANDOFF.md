@@ -11,7 +11,7 @@ A proper Scala Native binding for FLTK that people can rely on:
   reachable from Scala), every FLTK/cfltk quirk either fixed in code or documented with a test.
 - **fltk-effect**: a thin functional layer (IO, Resource, fs2 streams) over core, never a second
   implementation.
-- **Evidence for all of it**: about 210 self-checking programs (146 ported from upstream
+- **Evidence for all of it**: about 215 self-checking programs (150 ported from upstream
   projects), regression tests for every bug found here or reported elsewhere, fp versions of the
   examples that must behave and draw exactly like the core ones, a stress test and a 5-minute soak.
 
@@ -138,11 +138,11 @@ Smaller and provable first.
     run (2026-12-19); 86 reruns all passed. The likely cause, since fixed: the core harness counted
     the self-test's deadline from process start, so a slow start left it less time. If it recurs,
     smoke.sh now names the signal.
-6. **More FLTK programs** (53 pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md): 41 in C++, from
-   151 to 1,443 lines, and 12 whose UI is a FLUID `.fl` file to translate by hand, the smallest
-   37 lines), each after a safety read. Some are small (`test/fast_slow.fl`, `test/resize.fl`,
-   `examples/fluid-callback.fl`, `test/radio.fl`); the notes say what a port must leave out. 4 are
-   skipped for safety (processes, the clipboard).
+6. **More FLTK programs** (49 pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md): 41 in C++, from
+   151 to 1,443 lines, and 8 whose UI is a FLUID `.fl` file to translate by hand), each after a
+   safety read; the notes say what a port must leave out. 4 are skipped for safety (processes, the
+   clipboard). Ported from FLUID files so far (2026-12-21): `test/fast_slow.fl`, `test/resize.fl`,
+   `test/radio.fl`, `examples/fluid-callback.fl`, translated by hand with a header saying so.
 7. **Missing cfltk functions** (FINDINGS §9) stay gaps until cfltk adds them: cfltk isn't ours, and
    nothing here may go around it. Linux: both builds (`FLTK_LINK=bundled|system`, README "Three ways
    to build") linked and ran 9 examples in containers (`tools/linux/test.sh`); the full smoke run on
