@@ -630,6 +630,10 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   that runs first and takes the input events, plus `visibleFocus = false`.
 - A setter for `Fl::pushed()` (cfltk has the getter, [CF]/include/cfltk/cfl.h#L219), so a check
   can't act as if the mouse button were down (`fltktest/FastSlow`'s drag branch).
+- `Fl_Input_::shortcut` (getter and setter, [FL]/FL/Fl_Input_.H#L415-L423): an input's shortcut
+  other than its label's `&` letter can't be set, so `fltktest/InputTest` has no F1/F2. Nor
+  `Fl_Input_::index(i)`, the character at a byte position ([FL]/src/Fl_Input_.cxx#L1560-L1564);
+  the port decodes the value's UTF-8 in Scala.
 - `Fl::remove_next_timeout` ([Fl](https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0)).
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 

@@ -275,6 +275,8 @@ The tags and commits are listed in the README's "History" section.
     - Porting `test/line_style_docs.cxx` showed `LineStyle`'s cap and join values were cfltk's
       decimal ones, not FLTK's hex: round caps had never been round. The enum generator now
       checks `fl_draw.H` too (FINDINGS 4.7); the paint tutorial's screenshots were redrawn.
+    - More FLTK programs: inactive, callbacks, line_style, table-as-container, flex_demo, input.
+      cfltk has no setter for an input's own shortcut, so input's F1/F2 are left out (FINDINGS §9).
 
 ## Key decisions, and why
 
@@ -335,7 +337,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 53 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 42 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

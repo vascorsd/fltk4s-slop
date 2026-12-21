@@ -19,6 +19,7 @@ fltkexamples/nativefilechooser_simple_app	1.11	0.15	110018560	36783184
 fltkexamples/progress_simple	1.51	0.33	106790912	35046456
 fltkexamples/shapedwindow	0.39	0.11	101449728	30557216
 fltkexamples/simple_terminal	1.12	0.17	119177216	96650344
+fltkexamples/table_as_container	1.19	0.29	133332992	128517296
 fltkexamples/table_spreadsheet	1.13	0.26	147734528	126223440
 fltkexamples/table_with_right_click_menu	1.13	0.22	140214272	121341032
 fltkexamples/table_with_right_column_stretch_fit	1.12	0.17	119078912	101762152
@@ -42,6 +43,7 @@ fltktest/coordinates	1.13	0.17	119914496	97191064
 fltktest/cursor	1.13	0.17	117145600	94700648
 fltktest/doublebuffer	1.14	0.28	178257920	160679088
 fltktest/fast_slow	1.18	0.21	122109952	100566168
+fltktest/flex_demo	1.17	0.23	123355136	112428160
 fltktest/flex_login	1.12	0.17	119898112	97993880
 fltktest/fltk_versions	1.13	0.17	117456896	94700672
 fltktest/grid_buttons	1.13	0.17	116424704	93963368
@@ -53,6 +55,7 @@ fltktest/iconize	1.12	0.20	110821376	38437968
 fltktest/image	1.13	0.17	120897536	98813056
 fltktest/inactive	1.15	0.21	123322368	101319760
 fltktest/input_choice	1.11	0.16	117817344	95028352
+fltktest/input_test	1.21	0.22	128761856	107840616
 fltktest/line_style_docs	1.18	0.24	129826816	111232104
 fltktest/line_style_test	1.18	0.23	124338176	105415784
 fltktest/message	0.61	0.22	112902144	39420984

@@ -384,6 +384,8 @@ radio, fluid-callback). cfltk has no <code>set_output()</code> and no setter for
 <li>Porting <code>test/line_style_docs.cxx</code> showed <code>LineStyle</code>&#x27;s cap and join values were cfltk&#x27;s
 decimal ones, not FLTK&#x27;s hex: round caps had never been round. The enum generator now
 checks <code>fl_draw.H</code> too (FINDINGS 4.7); the paint tutorial&#x27;s screenshots were redrawn.</li>
+<li>More FLTK programs: inactive, callbacks, line_style, table-as-container, flex_demo, input.
+cfltk has no setter for an input&#x27;s own shortcut, so input&#x27;s F1/F2 are left out (FINDINGS §9).</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -443,7 +445,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 53 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 42 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

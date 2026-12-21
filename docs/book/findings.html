@@ -698,6 +698,10 @@ setter of a widget&#x27;s flags. <code>fltktest/FastSlow</code> emulates an outp
 that runs first and takes the input events, plus <code>visibleFocus = false</code>.</li>
 <li>A setter for <code>Fl::pushed()</code> (cfltk has the getter, [CF]/include/cfltk/cfl.h#L219), so a check
 can&#x27;t act as if the mouse button were down (<code>fltktest/FastSlow</code>&#x27;s drag branch).</li>
+<li><code>Fl_Input_::shortcut</code> (getter and setter, [FL]/FL/Fl_Input_.H#L415-L423): an input&#x27;s shortcut
+other than its label&#x27;s <code>&amp;</code> letter can&#x27;t be set, so <code>fltktest/InputTest</code> has no F1/F2. Nor
+<code>Fl_Input_::index(i)</code>, the character at a byte position ([FL]/src/Fl_Input_.cxx#L1560-L1564);
+the port decodes the value&#x27;s UTF-8 in Scala.</li>
 <li><code>Fl::remove_next_timeout</code> (<a href="https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0">Fl</a>).</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>

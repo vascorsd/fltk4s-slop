@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 77 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 38 pending, 7 pending (FLUID) (167 programs).
+Summary: 80 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 35 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -33,6 +33,7 @@ Summary: 77 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 38
 | [`examples/progress-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/progress-simple.cxx) | 72 | Demonstrate using the Fl_Progress widget in an application - erco 05/02/2005 | ported | `fltkexamples/progress_simple_check` |
 | [`examples/shapedwindow.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/shapedwindow.cxx) | 124 | shapedwindow example source file | ported | `fltkexamples/shapedwindow_check` |
 | [`examples/simple-terminal.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/simple-terminal.cxx) | 54 | Simple Example app using Fl_Terminal | ported | `fltkexamples/simple_terminal_check` |
+| [`examples/table-as-container.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-as-container.cxx) | 157 | Show how FLTK widgets can be parented by Fl_Table | ported | `fltkexamples/table_as_container_check` |
 | [`examples/table-spreadsheet.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet.cxx) | 273 | Simple example of an interactive spreadsheet using Fl_Table | ported | `fltkexamples/table_spreadsheet_check` |
 | [`examples/table-with-right-click-menu.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-click-menu.cxx) | 131 | Simple example of using Fl_Table with popup menus - Greg Ercolano 12/16/2023 | ported | `fltkexamples/table_with_right_click_menu_check` |
 | [`examples/table-with-right-column-stretch-fit.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-right-column-stretch-fit.cxx) | 147 | Demonstrate resizing Fl_Table_Row right column to fit window to avoid appearance of horiz scrollbar | ported | `fltkexamples/table_with_right_column_stretch_fit_check` |
@@ -55,6 +56,7 @@ Summary: 77 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 38
 | [`test/curve.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/curve.cxx) | 100 | Curve test program | ported | `fltkhs/curve_check` |
 | [`test/doublebuffer.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/doublebuffer.cxx) | 111 | Double-buffering test program | ported | `fltktest/doublebuffer_check` |
 | [`test/fast_slow.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fast_slow.fl) | 37 | Slider callbacks on every move vs. only on release | ported | `fltktest/fast_slow_check` |
+| [`test/flex_demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_demo.cxx) | 162 | Fl_Flex demo program | ported | `fltktest/flex_demo_check` |
 | [`test/flex_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_login.cxx) | 142 | Fl_Flex demo program | ported | `fltktest/flex_login_check` |
 | [`test/fltk-versions.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fltk-versions.cxx) | 142 | Library version test program | ported | `fltktest/fltk_versions_check` |
 | [`test/grid_buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_buttons.cxx) | 75 | Fl_Grid demo program | ported | `fltktest/grid_buttons_check` |
@@ -65,6 +67,7 @@ Summary: 77 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 38
 | [`test/iconize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/iconize.cxx) | 68 | Iconize test program | ported | `fltktest/iconize_check` |
 | [`test/image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/image.cxx) | 146 | Fl_Image test program | ported | `fltktest/image_check` |
 | [`test/inactive.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/inactive.fl) | 128 | activate() / deactivate() on a group of widgets | ported | `fltktest/inactive_check` |
+| [`test/input.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input.cxx) | 164 | Input field test program | ported | `fltktest/input_test_check` |
 | [`test/input_choice.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input_choice.cxx) | 97 | Test program for Fl_Input_Choice and Fl_Choice | ported | `fltktest/input_choice_check` |
 | [`test/line_style.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style.cxx) | 162 | Line style demo | ported | `fltktest/line_style_test_check` |
 | [`test/line_style_docs.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style_docs.cxx) | 151 | Line style image (docs) | ported | `fltktest/line_style_docs_check` |
@@ -147,7 +150,6 @@ Summary: 77 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 38
 | [`examples/howto-browser-with-icons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-browser-with-icons.cxx) | 180 | Demonstrate creating an Fl_Browser with icons - Greg Ercolano 10/07/09 (STR#1739) | pending |  |
 | [`examples/howto-drag-and-drop.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-drag-and-drop.cxx) | 152 | A simple demo of 'drag and drop' with FLTK | pending | safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`) |
 | [`examples/howto-menu-with-images.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-menu-with-images.cxx) | 216 | How to use Fl_Multi_Label to make menu items with images and labels | pending |  |
-| [`examples/table-as-container.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-as-container.cxx) | 157 | Show how FLTK widgets can be parented by Fl_Table | pending |  |
 | [`examples/table-spreadsheet-with-keyboard-nav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet-with-keyboard-nav.cxx) | 338 | Simple example of an interactive spreadsheet using Fl_Table | pending |  |
 | [`examples/table-with-keynav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-keynav.cxx) | 176 | Example of Fl_Table with keyboard selection navigation - Greg Ercolano 04/14/2012 | pending |  |
 | [`examples/tree-custom-draw-items.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-draw-items.cxx) | 192 | Demonstrate Fl_Tree custom item draw callback | pending |  |
@@ -160,13 +162,11 @@ Summary: 77 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 38
 | [`test/device.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/device.cxx) | 786 | Device test program | pending | safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not |
 | [`test/editor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/editor.cxx) | 1105 | A simple text editor program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/file_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/file_chooser.cxx) | 412 | File chooser test program | pending |  |
-| [`test/flex_demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_demo.cxx) | 162 | Fl_Flex demo program | pending |  |
 | [`test/fonts.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fonts.cxx) | 378 | Font demo program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/forms.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/forms.cxx) | 193 | Another forms demo | pending |  |
 | [`test/grid_alignment.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_alignment.cxx) | 203 | Fl_Grid demo program | pending |  |
 | [`test/grid_dialog.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_dialog.cxx) | 160 | Fl_Grid based dialog window | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
 | [`test/handle_keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_keys.cxx) | 406 | Keyboard event test program | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
-| [`test/input.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input.cxx) | 164 | Input field test program | pending |  |
 | [`test/label.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/label.cxx) | 238 | Label test program | pending |  |
 | [`test/list_visuals.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/list_visuals.cxx) | 212 | Visual list utility | pending |  |
 | [`test/menubar.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx) | 308 | Menubar test program | pending |  |
