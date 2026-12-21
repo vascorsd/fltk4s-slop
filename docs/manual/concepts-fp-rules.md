@@ -182,6 +182,11 @@ The layer has no timer streams. cats-effect's own timers (`Stream.awakeEvery`, `
 `view(previous, next)`, with each message drawn before the next is handled. `fltk.effect.Loop` is
 the same with an effectful step, `(S, Msg) => IO[S]`, for state machines whose reactions are
 dialogs or files.
+
+A view can use `fltk.effect.View`: `View.field(prev, next)(_.part)(write)` writes only when that part
+of the model changed, `input.syncValue(text)` sets an input's text only if it differs (setting it
+always clears the input's undo history), and `View(gui)(writes*)` applies them all in one
+`gui.exec`.
 [Demo.scala](../../examples/demo/src/main/scala/Demo.scala) does the same with an fs2
 `SignallingRef`.
 

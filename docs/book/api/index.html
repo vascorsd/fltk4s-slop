@@ -321,6 +321,7 @@
 <tr><td><a href="core/ValueOutput.html"><code>ValueOutput</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Value_Output</code>.</td></tr>
 <tr><td><a href="core/ValueSlider.html"><code>ValueSlider</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Value_Slider</code>.</td></tr>
 <tr><td><a href="core/ValueTextLike.html"><code>ValueTextLike</code></a></td><td>fltk-core</td><td>trait</td><td>Value sliders, value inputs and value outputs: they show their value as text.</td></tr>
+<tr><td><a href="effect/View.html"><code>View</code></a></td><td>fltk-effect</td><td>object</td><td>Helpers for the <code>view</code> of an <a href="effect/Mvu.html"><code>Mvu</code></a>: write only what changed, in one GUI-thread call.</td></tr>
 <tr><td><a href="core/Widget.html"><code>Widget</code></a></td><td>fltk-core</td><td>class</td><td>A safe handle to a C++ FLTK widget: the Scala version of the Rust fltk crate&#x27;s <code>WidgetExt</code>.</td></tr>
 <tr><td><a href="effect/Widget.html"><code>Widget</code></a></td><td>fltk-effect</td><td>class</td><td>Any <code>fltk</code> core widget <code>W</code>, for cats-effect code: every operation is an <code>IO</code>, every event source is an fs2 <code>Stream</code>.</td></tr>
 <tr><td><a href="core/WidgetCompanion.html"><code>WidgetCompanion</code></a></td><td>fltk-core</td><td>class</td><td>Companion helper for concrete widget types: <code>Button(x, y, w, h, &quot;label&quot;)</code> and <code>Button()</code> (zero-sized, for the builder helpers), like Rust&#x27;s <code>Button::new</code> and <code>Button::default</code>.</td></tr>
@@ -335,6 +336,7 @@
 <tr><td><a href="enums.html#WindowType"><code>WindowType</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_WindowType</code>.</td></tr>
 <tr><td><a href="core/Wizard.html"><code>Wizard</code></a></td><td>fltk-core</td><td>widget class</td><td>FLTK&#x27;s <code>Fl_Wizard</code>.</td></tr>
 <tr><td><a href="enums.html#WrapMode"><code>WrapMode</code></a></td><td>fltk-core</td><td>enum</td><td>FLTK&#x27;s <code>Fl_WrapMode</code>.</td></tr>
+<tr><td><a href="effect/Writes.html"><code>Writes</code></a></td><td>fltk-effect</td><td>class</td><td>Changes to widgets, collected by a view and applied together by <a href="effect/View.html#apply"><code>View.apply</code></a>: one hop to the GUI thread for the whole view, so FLTK never draws half of it.</td></tr>
 <tr><td><a href="core/XbmImage.html"><code>XbmImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_XBM_Image</code>.</td></tr>
 <tr><td><a href="core/XpmImage.html"><code>XpmImage</code></a></td><td>fltk-core</td><td>image class</td><td>FLTK&#x27;s <code>Fl_XPM_Image</code>.</td></tr>
 <tr><td><a href="enums.html#XtermColor"><code>XtermColor</code></a></td><td>fltk-core</td><td>enum</td><td>The 8 xterm colors (indexes for <code>setTextFgColorXterm</code>), and the colors Fl_Terminal uses for them (Rust&#x27;s <code>Color::Xterm*</code>).</td></tr>

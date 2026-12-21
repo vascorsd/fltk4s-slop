@@ -625,6 +625,12 @@ observer; the harness passes its error record. Tested by <code>regress/effect_mv
 48 examples compile against it unchanged; unit tests (no GUI) for ordering, &quot;one message, one
 view&quot;, and <code>after</code> failing when the loop fails.</p>
 <h3 id="3-view-helpers-memoised-writes-read-before-write-for-stateful-widgets-one-exec-per-view-high-value-small-to-medium"><a class="anchor" href="#3-view-helpers-memoised-writes-read-before-write-for-stateful-widgets-one-exec-per-view-high-value-small-to-medium">3. View helpers: memoised writes, read-before-write for stateful widgets, one <code>exec</code> per view. High value, small to medium.</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-21): done, without <code>bind</code>.</strong> <code>fltk.effect.View</code> (<code>field</code>, <code>apply</code>), <code>Writes</code>,
+and <code>syncValue</code> for inputs; tested by <code>regress/effect_view</code> (undo kept by <code>syncValue</code>, cleared by
+a plain <code>value =</code>; unchanged fields not written). <code>bind</code> (Calico-style signal binding) is not done:
+<code>Mvu</code> with <code>View.field</code> covers the examples.</p>
+</blockquote>
 <pre><code class="language-scala"><span class="c">/** Writes to widgets, collected and applied in one gui.exec. */</span>
 <span class="k">final</span> <span class="k">class</span> Writes <span class="k">private</span> (<span class="c">/* GUI-thread actions */</span>)
 <span class="k">object</span> View:

@@ -257,6 +257,16 @@ ends when the menu is deleted.</p>
 <ul>
 <li>core: <a href="../core/Widget.html#onDelete"><code>onDelete</code></a>, <a href="../core/MenuExt.html#add"><code>add</code></a>, <a href="../core/MenuExt.html#value"><code>value</code></a></li>
 </ul>
+<h3 id="syncValue"><a class="anchor" href="#syncValue"><code>syncValue</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> syncValue(s: String): Writes</code></pre>
+<p>Sets the input&#x27;s text only if it differs from what it holds. Setting it
+clears the input&#x27;s undo history even when the text is the same
+(<code>Fl_Input_::static_value</code>), so a view that writes back what the user
+typed would break Undo.</p>
+<p><em>Extension: <code>extension [I &lt;: fltk.InputExt](input: Widget[I])</code>, in View.scala.</em></p>
+<ul>
+<li>core: <a href="../core/InputExt.html#value"><code>value</code></a>, <a href="../core/InputExt.html#value_-eq"><code>value_=</code></a></li>
+</ul>
 <h3 id="child"><a class="anchor" href="#child"><code>child</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> child[C &lt;: fltk.Widget](create: =&gt; C): Resource[IO, Widget[C]]</code></pre>
 <p>A child made by <code>create</code> (any core widget), added to this group and
@@ -317,7 +327,7 @@ confirm, then end the program). With no listener it hides, as in FLTK.</p>
 <li>core: <a href="../core/InputExt.html#value_-eq"><code>value_=</code></a></li>
 </ul>
 
-<nav class="pager"><a class="prev" href="Mvu.html" title="Mvu">&larr; Mvu</a><a class="next" href="Window.html" title="Window">Window &rarr;</a></nav>
+<nav class="pager"><a class="prev" href="View.html" title="View">&larr; View</a><a class="next" href="Window.html" title="Window">Window &rarr;</a></nav>
 </main>
 </div>
 <script src="../../search-index.js"></script>

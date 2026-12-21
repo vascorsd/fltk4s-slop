@@ -108,7 +108,7 @@ that message has been handled and drawn. Returns the new model.</p>
 <h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> apply[M, Msg](init: M, messages: Stream[IO, Msg], onError: Throwable =&gt; IO[Unit] = _ =&gt; IO.unit)( update: (M, Msg) =&gt; M )(view: (Option[M], M) =&gt; IO[Unit]): Resource[IO, Mvu[M]]</code></pre>
 
-<nav class="pager"><a class="prev" href="MenuEntry.html" title="MenuEntry">&larr; MenuEntry</a><a class="next" href="Widget.html" title="Widget">Widget &rarr;</a></nav>
+<nav class="pager"><a class="prev" href="MenuEntry.html" title="MenuEntry">&larr; MenuEntry</a><a class="next" href="View.html" title="View">View &rarr;</a></nav>
 </main>
 </div>
 <script src="../../search-index.js"></script>

@@ -608,6 +608,11 @@ view", and `after` failing when the loop fails.
 
 ### 3. View helpers: memoised writes, read-before-write for stateful widgets, one `exec` per view. High value, small to medium.
 
+> **Status (2026-12-21): done, without `bind`.** `fltk.effect.View` (`field`, `apply`), `Writes`,
+> and `syncValue` for inputs; tested by `regress/effect_view` (undo kept by `syncValue`, cleared by
+> a plain `value =`; unchanged fields not written). `bind` (Calico-style signal binding) is not done:
+> `Mvu` with `View.field` covers the examples.
+
 ```scala
 /** Writes to widgets, collected and applied in one gui.exec. */
 final class Writes private (/* GUI-thread actions */)

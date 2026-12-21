@@ -221,7 +221,11 @@ one is hidden instead.</p>
 <p><code>fltk.effect.Mvu</code> is a small loop for model / update / view: messages, a pure <code>update</code>, then
 <code>view(previous, next)</code>, with each message drawn before the next is handled. <code>fltk.effect.Loop</code> is
 the same with an effectful step, <code>(S, Msg) =&gt; IO[S]</code>, for state machines whose reactions are
-dialogs or files.
+dialogs or files.</p>
+<p>A view can use <code>fltk.effect.View</code>: <code>View.field(prev, next)(_.part)(write)</code> writes only when that part
+of the model changed, <code>input.syncValue(text)</code> sets an input&#x27;s text only if it differs (setting it
+always clears the input&#x27;s undo history), and <code>View(gui)(writes*)</code> applies them all in one
+<code>gui.exec</code>.
 <a href="../../examples/demo/src/main/scala/Demo.scala">Demo.scala</a> does the same with an fs2
 <code>SignallingRef</code>.</p>
 <h2 id="summary"><a class="anchor" href="#summary">Summary</a></h2>
