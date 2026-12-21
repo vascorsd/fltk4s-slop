@@ -34,6 +34,7 @@ Chapter order of the book. `tools/gen-book.py` reads this file.
 - [A calculator, step by step](tutorial-calculator.md)
 - [The 7GUIs: seven classic tasks](tutorial-7guis.md)
 - [An address book: forms, lists and files](tutorial-address-book.md)
+- [A drawing program](tutorial-paint.md)
 
 # Concepts
 

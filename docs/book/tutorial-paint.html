@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try { var t = localStorage.getItem("fltk-book-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}</script>
+<title>A drawing program - scala-native-fltk</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%232b6cb0'/%3E%3Cpath d='M5 3h7v2H7v2h4v2H7v4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="book.css">
+</head>
+<body data-root="">
+<input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+<nav class="sidebar">
+<div class="sidebar-title"><a href="index.html">scala-native-fltk</a><span class="sub">FLTK 1.4 for Scala Native</span></div>
+<div class="search"><input id="search" type="search" placeholder="Search (s)" autocomplete="off" aria-label="Search"><ol id="search-results"></ol></div>
+<ol class="chapters">
+<li class="chapter-item"><a href="index.html">Introduction</a></li>
+<li class="part-title">Getting started</li>
+<li class="chapter-item"><a href="getting-started.html"><strong>1.</strong> Building and running</a></li>
+<li class="chapter-item"><a href="layers.html"><strong>2.</strong> The three layers</a></li>
+<li class="part-title">Tutorial</li>
+<li class="chapter-item"><a href="tutorial-first-window.html"><strong>3.</strong> A first window</a></li>
+<li class="chapter-item"><a href="tutorial-callbacks.html"><strong>4.</strong> Callbacks and events</a></li>
+<li class="chapter-item"><a href="tutorial-layouts.html"><strong>5.</strong> Layouts: Flex, Grid, Pack and by hand</a></li>
+<li class="chapter-item"><a href="tutorial-menus.html"><strong>6.</strong> Menus</a></li>
+<li class="chapter-item"><a href="tutorial-dialogs.html"><strong>7.</strong> Dialogs</a></li>
+<li class="chapter-item"><a href="tutorial-text-editor.html"><strong>8.</strong> A text editor</a></li>
+<li class="chapter-item"><a href="tutorial-drawing.html"><strong>9.</strong> Drawing and custom widgets</a></li>
+<li class="chapter-item"><a href="tutorial-images.html"><strong>10.</strong> Images</a></li>
+<li class="chapter-item"><a href="tutorial-timers-threads.html"><strong>11.</strong> Timers and threads</a></li>
+<li class="chapter-item"><a href="tutorial-fp.html"><strong>12.</strong> The fp layer: IO, Resource, Stream</a></li>
+<li class="chapter-item"><a href="tutorial-tictactoe.html"><strong>13.</strong> Tic-tac-toe, from nothing to a game</a></li>
+<li class="chapter-item"><a href="tutorial-calculator.html"><strong>14.</strong> A calculator, step by step</a></li>
+<li class="chapter-item"><a href="tutorial-7guis.html"><strong>15.</strong> The 7GUIs: seven classic tasks</a></li>
+<li class="chapter-item"><a href="tutorial-address-book.html"><strong>16.</strong> An address book: forms, lists and files</a></li>
+<li class="chapter-item"><a class="active" href="tutorial-paint.html"><strong>17.</strong> A drawing program</a></li>
+<li class="part-title">Concepts</li>
+<li class="chapter-item"><a href="how-it-works.html"><strong>18.</strong> How it works, from first principles</a></li>
+<li class="chapter-item"><a href="concepts-ownership.html"><strong>19.</strong> Ownership and deletion</a></li>
+<li class="chapter-item"><a href="concepts-threading.html"><strong>20.</strong> Threads and the event loop</a></li>
+<li class="chapter-item"><a href="concepts-strings-memory.html"><strong>21.</strong> Strings and C memory</a></li>
+<li class="chapter-item"><a href="concepts-images.html"><strong>22.</strong> Images and pixel buffers</a></li>
+<li class="chapter-item"><a href="concepts-drawing.html"><strong>23.</strong> Drawing and surfaces</a></li>
+<li class="chapter-item"><a href="concepts-fp-rules.html"><strong>24.</strong> Rules of the fp layer</a></li>
+<li class="chapter-item"><a href="concepts-names.html"><strong>25.</strong> Names: FLTK, cfltk, fltk-sys, fltk-core, fltk-rs</a></li>
+<li class="part-title">Gotchas and recipes</li>
+<li class="chapter-item"><a href="gotchas.html"><strong>26.</strong> Gotchas</a></li>
+<li class="chapter-item"><a href="recipes.html"><strong>27.</strong> Recipes</a></li>
+<li class="part-title">API reference (generated)</li>
+<li class="chapter-item"><a href="api-guide.html"><strong>28.</strong> How to read the reference</a></li>
+<li class="chapter-item"><a href="api/index.html"><strong>29.</strong> Type index</a></li>
+<li class="chapter-item"><a href="api/core/index.html"><strong>30.</strong> fltk-core</a></li>
+<li class="chapter-item"><a href="api/enums.html"><strong>31.</strong> Enums</a></li>
+<li class="chapter-item"><a href="api/effect/index.html"><strong>32.</strong> fltk-effect</a></li>
+<li class="chapter-item"><a href="api/sys/index.html"><strong>33.</strong> fltk-sys and cfltk</a></li>
+<li class="chapter-item"><a href="api/cfltk-index.html"><strong>34.</strong> cfltk function index</a></li>
+<li class="chapter-item"><a href="api/rs-names.html"><strong>35.</strong> fltk-rs names</a></li>
+<li class="part-title">Reference</li>
+<li class="chapter-item"><a href="versions.html"><strong>36.</strong> Versions and older documentation</a></li>
+<li class="chapter-item"><a href="glossary.html"><strong>37.</strong> Glossary</a></li>
+<li class="chapter-item"><a href="examples.html"><strong>38.</strong> Examples catalog</a></li>
+<li class="chapter-item"><a href="fp-vs-core.html"><strong>39.</strong> fp and core side by side</a></li>
+<li class="chapter-item"><a href="findings.html"><strong>40.</strong> Findings: bugs and quirks</a></li>
+<li class="chapter-item"><a href="pending-examples.html"><strong>41.</strong> Examples not ported yet</a></li>
+<li class="chapter-item"><a href="journal.html"><strong>42.</strong> Journal</a></li>
+<li class="chapter-item"><a href="upstream-reports.html"><strong>43.</strong> Draft upstream reports</a></li>
+<li class="chapter-item"><a href="readme.html"><strong>44.</strong> Research notes</a></li>
+<li class="chapter-item"><a href="other-bindings.html"><strong>45.</strong> Other FLTK bindings</a></li>
+<li class="chapter-item"><a href="fltk-docs.html"><strong>46.</strong> The FLTK manual, checked</a></li>
+<li class="chapter-item"><a href="fltk-upstream-status.html"><strong>47.</strong> Upstream status of our findings</a></li>
+<li class="chapter-item"><a href="moalyousef-ecosystem.html"><strong>48.</strong> The cfltk/fltk-rs ecosystem</a></li>
+<li class="chapter-item"><a href="fp-architectures.html"><strong>49.</strong> Functional UI architectures</a></li>
+<li class="chapter-item"><a href="gc-cpp-interop.html"><strong>50.</strong> GC&#x27;d languages and C++ toolkits</a></li>
+<li class="chapter-item"><a href="recipe-catalog.html"><strong>51.</strong> Recipe and tutorial catalog</a></li>
+<li class="chapter-item"><a href="notice.html"><strong>52.</strong> Licenses and notices</a></li>
+</ol>
+</nav>
+<div class="page">
+<header class="topbar"><label for="sidebar-toggle" class="menu" title="Toggle the sidebar">&#9776;</label><span class="book-title">scala-native-fltk manual</span><div class="theme"><button id="theme-button" type="button" aria-haspopup="true" aria-expanded="false" title="Change the theme">Theme</button><ul id="theme-list" role="menu" hidden><li><button type="button" role="menuitemradio" data-theme="auto">Auto (system)</button></li><li><button type="button" role="menuitemradio" data-theme="light">Light</button></li><li><button type="button" role="menuitemradio" data-theme="rust">Rust</button></li><li><button type="button" role="menuitemradio" data-theme="coal">Coal</button></li><li><button type="button" role="menuitemradio" data-theme="navy">Navy</button></li><li><button type="button" role="menuitemradio" data-theme="ayu">Ayu</button></li></ul></div></header>
+<main class="content">
+<h1 id="a-drawing-program"><a class="anchor" href="#a-drawing-program">A drawing program</a></h1>
+<p>This chapter builds a small paint program in eight steps. It starts with a canvas that takes
+clicks, then adds strokes, shapes and a tool bar, colours and line widths, undo, a status bar, an
+offscreen buffer, and export to SVG. It builds on <a href="tutorial-drawing.html">Drawing and custom widgets</a>;
+the <a href="tutorial-7guis.html#6-circle-drawer">circle drawer</a> is a smaller relative.</p>
+<p>Each step is a directory in <code>examples/learn/src/main/scala/paint/</code> (<code>step1</code> to <code>step8</code>) that
+compiles with fltk-core alone. Run one with</p>
+<pre><code class="language-sh">examples/learn/run.sh paint.step8.Paint</code></pre>
+<p>The code below is copied from those files by <code>tools/gen-book.py</code>, which refuses to build the manual
+if they differ. From step 4 on, only the new parts are shown. <code>examples/upstream/smoke.sh learn/paint</code>
+checks every step. From step 3 on, the window is a class whose methods (<code>press</code>, <code>drag</code>, <code>release</code>)
+are what the mouse does, so a check can call them, draw the canvas into an image, and read the pixels.</p>
+<h2 id="step-1-a-canvas"><a class="anchor" href="#step-1-a-canvas">Step 1: a canvas</a></h2>
+<pre><code class="language-scala"><span class="k">package</span> paint.step1
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** Step 1: a canvas. A click puts a dot where it was. */</span>
+<span class="k">object</span> Paint:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(640, 480, <span class="s">&quot;Paint&quot;</span>)
+    <span class="k">val</span> canvas = CustomWidget(0, 0, 640, 480)
+    window.end()
+    window.resizable(canvas)
+
+    <span class="c">// What the canvas shows, as data: the dots, relative to its corner.</span>
+    <span class="k">var</span> dots = Vector.empty[(Int, Int)]
+
+    <span class="c">// FLTK calls the draw hook whenever the canvas must be painted: when it</span>
+    <span class="c">// appears, when it&#x27;s uncovered, after redraw(). It paints everything.</span>
+    canvas.draw({ c =&gt;
+      Draw.setDrawColor(Color.White)
+      Draw.rectf(c.x, c.y, c.w, c.h)
+      Draw.setDrawColor(Color.Black)
+      <span class="k">for</span> (x, y) &lt;- dots <span class="k">do</span> Draw.pie(c.x + x - 4, c.y + y - 4, 9, 9, 0, 360)
+    }, superDraw = false) <span class="c">// a CustomWidget draws nothing of its own</span>
+
+    <span class="c">// The handle hook gets the events. It changes the data and asks for a</span>
+    <span class="c">// redraw; drawing happens later, in the draw hook.</span>
+    canvas.handle { (c, event) =&gt;
+      <span class="k">if</span> event == Event.Push <span class="k">then</span>
+        dots = dots :+ (App.eventX - c.x, App.eventY - c.y)
+        c.redraw()
+        true
+      <span class="k">else</span> false
+    }
+
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_paint_step1.png" alt="Step 1"></p>
+<ul>
+<li><strong>A <code>CustomWidget</code> is a blank widget</strong>: it draws nothing and ignores events until you give it a
+<code>draw</code> and a <code>handle</code> hook. <code>superDraw = false</code> says there is nothing of its own to draw first.</li>
+<li><strong>Events change data; drawing reads it.</strong> The handler adds a dot and calls <code>redraw()</code>, which only
+marks the canvas as needing paint. FLTK calls the draw hook soon after, and also whenever the
+window is uncovered or resized, so the draw hook must be able to paint everything from the data.</li>
+<li><code>App.eventX</code> and <code>App.eventY</code> are window coordinates. Subtracting the canvas&#x27;s position makes
+the dots relative to the canvas.</li>
+</ul>
+<h2 id="step-2-strokes"><a class="anchor" href="#step-2-strokes">Step 2: strokes</a></h2>
+<pre><code class="language-scala"><span class="k">package</span> paint.step2
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** Step 2: drawing with the mouse. Each press-drag-release is a stroke. */</span>
+<span class="k">object</span> Paint:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    <span class="k">val</span> window = Window(640, 480, <span class="s">&quot;Paint&quot;</span>)
+    <span class="k">val</span> canvas = CustomWidget(0, 0, 640, 480)
+    window.end()
+    window.resizable(canvas)
+
+    <span class="c">// The strokes, oldest first. A stroke is the points the mouse went through.</span>
+    <span class="k">var</span> strokes = Vector.empty[Vector[(Int, Int)]]
+
+    canvas.draw({ c =&gt;
+      Draw.setDrawColor(Color.White)
+      Draw.rectf(c.x, c.y, c.w, c.h)
+      Draw.setDrawColor(Color.Black)
+      <span class="c">// Round ends and corners, 3 pixels wide. The line style is global:</span>
+      <span class="c">// put the default back afterwards.</span>
+      Draw.setLineStyle(LineStyle.Solid | LineStyle.CapRound | LineStyle.JoinRound, 3)
+      <span class="k">for</span> stroke &lt;- strokes <span class="k">do</span>
+        <span class="k">if</span> stroke.size == 1 <span class="k">then</span> Draw.line(c.x + stroke(0)._1, c.y + stroke(0)._2, c.x + stroke(0)._1, c.y + stroke(0)._2)
+        <span class="k">for</span> ((x1, y1), (x2, y2)) &lt;- stroke.zip(stroke.tail) <span class="k">do</span> Draw.line(c.x + x1, c.y + y1, c.x + x2, c.y + y2)
+      Draw.setLineStyle(LineStyle.Solid)
+    }, superDraw = false)
+
+    canvas.handle { (c, event) =&gt;
+      <span class="k">val</span> here = (App.eventX - c.x, App.eventY - c.y)
+      event <span class="k">match</span>
+        <span class="c">// Returning true for Push is what makes FLTK send this widget the</span>
+        <span class="c">// Drag and Released events that follow, wherever the mouse goes.</span>
+        <span class="k">case</span> Event.Push =&gt; strokes = strokes :+ Vector(here); c.redraw(); true
+        <span class="k">case</span> Event.Drag =&gt; strokes = strokes.init :+ (strokes.last :+ here); c.redraw(); true
+        <span class="k">case</span> Event.Released =&gt; true
+        <span class="k">case</span> _ =&gt; false
+    }
+
+    window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_paint_step2.png" alt="Step 2"></p>
+<ul>
+<li><strong><code>Push</code> returning <code>true</code> claims the mouse.</strong> FLTK then sends this widget the <code>Drag</code> events and
+the final <code>Released</code>, even when the mouse leaves it.</li>
+<li><strong>The line style is global</strong> to FLTK&#x27;s drawing, like the colour. Set it, draw, and put
+<code>LineStyle.Solid</code> back, or the next widget FLTK draws inherits 3-pixel lines.</li>
+<li>A stroke of one point (a click without a drag) is drawn as a zero-length line, which round caps
+turn into a dot.</li>
+<li>The <a href="recipes.html">sketch pad recipe</a> is this step with a Clear button.</li>
+</ul>
+<h2 id="step-3-shapes-and-a-tool-bar"><a class="anchor" href="#step-3-shapes-and-a-tool-bar">Step 3: shapes and a tool bar</a></h2>
+<p>A shape is data: the tool that made it and the points of the drag.</p>
+<pre><code class="language-scala"><span class="k">package</span> paint.step3
+
+<span class="k">import</span> fltk.*
+
+<span class="k">enum</span> Tool:
+  <span class="k">case</span> Pen, Line, Rectangle, Ellipse
+
+<span class="c">/** A shape: the tool that made it and the points of the drag, relative to
+  * the canvas. A pen keeps every point; the others only need the first and
+  * the last, the corners of the box they fit in.
+  */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Shape(tool: Tool, points: Vector[(Int, Int)]):
+  <span class="c">/** The same shape, with the mouse now at (x, y). */</span>
+  <span class="k">def</span> to(x: Int, y: Int): Shape =
+    <span class="k">if</span> tool == Tool.Pen <span class="k">then</span> copy(points = points :+ (x, y)) <span class="k">else</span> copy(points = Vector(points.head, (x, y)))
+
+  <span class="c">/** Draws it on a canvas whose corner is at (ox, oy). */</span>
+  <span class="k">def</span> draw(ox: Int, oy: Int): Unit =
+    <span class="k">val</span> ((x1, y1), (x2, y2)) = (points.head, points.last)
+    <span class="k">val</span> (left, top, w, h) = (ox + (x1 min x2), oy + (y1 min y2), (x2 - x1).abs + 1, (y2 - y1).abs + 1)
+    tool <span class="k">match</span>
+      <span class="k">case</span> Tool.Pen =&gt;
+        <span class="k">if</span> points.size == 1 <span class="k">then</span> Draw.line(ox + x1, oy + y1, ox + x1, oy + y1) <span class="c">// a click: a dot</span>
+        <span class="k">for</span> ((a, b), (c, d)) &lt;- points.zip(points.tail) <span class="k">do</span> Draw.line(ox + a, oy + b, ox + c, oy + d)
+      <span class="k">case</span> Tool.Line      =&gt; Draw.line(ox + x1, oy + y1, ox + x2, oy + y2)
+      <span class="k">case</span> Tool.Rectangle =&gt; Draw.rect(left, top, w, h)
+      <span class="k">case</span> Tool.Ellipse   =&gt; Draw.arc(left, top, w, h, 0, 360)</code></pre>
+<pre><code class="language-scala"><span class="k">package</span> paint.step3
+
+<span class="k">import</span> fltk.*
+
+<span class="c">/** Step 3: shapes. A tool bar picks a pen, a line, a rectangle or an
+  * ellipse; the shape follows the mouse until it&#x27;s released.
+  */</span>
+<span class="k">final</span> <span class="k">class</span> Paint:
+  <span class="k">var</span> shapes = Vector.empty[Shape]
+  <span class="c">/** The shape being dragged out, drawn over the others until it&#x27;s done. */</span>
+  <span class="k">var</span> drawing: Option[Shape] = None
+  <span class="k">var</span> tool = Tool.Pen
+
+  <span class="k">val</span> window = Window(640, 480, <span class="s">&quot;Paint&quot;</span>)
+  <span class="c">// Radio buttons in the same group: pressing one releases the others.</span>
+  <span class="k">val</span> toolbar = Flex(0, 0, 640, 36).row()
+  toolbar.setMargin(4)
+  <span class="k">val</span> toolButtons = <span class="k">for</span> t &lt;- Tool.values.toList <span class="k">yield</span>
+    <span class="k">val</span> b = RadioButton()
+    b.label = t.toString
+    b.setCallback(_ =&gt; tool = t)
+    toolbar.fixed(b, 90)
+    b
+  Frame() <span class="c">// the rest of the row</span>
+  toolbar.end()
+  toolButtons.head.value = true
+  <span class="k">val</span> canvas = CustomWidget(0, 36, 640, 444)
+  window.end()
+  window.resizable(canvas)
+
+  canvas.draw({ c =&gt;
+    Draw.clipped(c.x, c.y, c.w, c.h) {
+      Draw.setDrawColor(Color.White)
+      Draw.rectf(c.x, c.y, c.w, c.h)
+      Draw.setDrawColor(Color.Black)
+      Draw.setLineStyle(LineStyle.Solid | LineStyle.CapRound | LineStyle.JoinRound, 3)
+      <span class="k">for</span> s &lt;- shapes ++ drawing <span class="k">do</span> s.draw(c.x, c.y)
+      Draw.setLineStyle(LineStyle.Solid)
+    }
+  }, superDraw = false)
+
+  <span class="c">// The handler turns events into calls; the calls are the program.</span>
+  canvas.handle { (c, event) =&gt;
+    <span class="k">val</span> (x, y) = (App.eventX - c.x, App.eventY - c.y)
+    event <span class="k">match</span>
+      <span class="k">case</span> Event.Push     =&gt; press(x, y); true
+      <span class="k">case</span> Event.Drag     =&gt; drag(x, y); true
+      <span class="k">case</span> Event.Released =&gt; release(); true
+      <span class="k">case</span> _              =&gt; false
+  }
+
+  <span class="k">def</span> press(x: Int, y: Int): Unit =
+    drawing = Some(Shape(tool, Vector((x, y))))
+    canvas.redraw()
+
+  <span class="k">def</span> drag(x: Int, y: Int): Unit =
+    drawing = drawing.map(_.to(x, y))
+    canvas.redraw()
+
+  <span class="k">def</span> release(): Unit =
+    shapes = shapes ++ drawing
+    drawing = None
+    canvas.redraw()
+
+<span class="k">object</span> Paint:
+  <span class="k">def</span> main(args: Array[String]): Unit =
+    Paint().window.show()
+    App.run()</code></pre>
+<p><img src="../screenshots/learn_paint_step3.png" alt="Step 3"></p>
+<ul>
+<li><strong><code>drawing</code> is the shape following the mouse.</strong> It&#x27;s drawn over the finished shapes and joins
+them on <code>release</code>. Until then nothing is final, so a rectangle can grow and shrink as you drag.</li>
+<li><strong>Each shape draws itself</strong> given the canvas&#x27;s corner. The canvas doesn&#x27;t know what a rectangle
+is, so adding a tool means adding a case to <code>Tool</code> and to <code>draw</code>.</li>
+<li><strong><code>RadioButton</code>s in one group exclude each other</strong>: pressing one releases the others. The tool
+bar is a <code>Flex</code> row, so they share one parent. <code>value = true</code> presses the first one from code.</li>
+<li><code>Draw.clipped</code> keeps a shape dragged past the canvas&#x27;s edge from drawing over the tool bar.</li>
+</ul>
+<h2 id="step-4-colour-width-and-an-eraser"><a class="anchor" href="#step-4-colour-width-and-an-eraser">Step 4: colour, width and an eraser</a></h2>
+<p>Each shape now carries its colour and width, and sets them before drawing:</p>
+<pre><code class="language-scala"><span class="k">package</span> paint.step4
+
+<span class="k">import</span> fltk.*
+
+<span class="k">enum</span> Tool:
+  <span class="k">case</span> Pen, Line, Rectangle, Ellipse, Eraser
+
+<span class="c">/** A shape: the tool that made it, the points of the drag (relative to the
+  * canvas), its colour and its line width. A pen or an eraser keeps every
+  * point; the others only need the first and the last.
+  */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> Shape(tool: Tool, points: Vector[(Int, Int)], color: Color = Color.Black, width: Int = 3):
+  <span class="c">/** The same shape, with the mouse now at (x, y). */</span>
+  <span class="k">def</span> to(x: Int, y: Int): Shape =
+    <span class="k">if</span> tool == Tool.Pen || tool == Tool.Eraser <span class="k">then</span> copy(points = points :+ (x, y)) <span class="k">else</span> copy(points = Vector(points.head, (x, y)))
+
+  <span class="c">/** Draws it on a canvas whose corner is at (ox, oy). */</span>
+  <span class="k">def</span> draw(ox: Int, oy: Int): Unit =
+    <span class="k">val</span> ((x1, y1), (x2, y2)) = (points.head, points.last)
+    <span class="k">val</span> (left, top, w, h) = (ox + (x1 min x2), oy + (y1 min y2), (x2 - x1).abs + 1, (y2 - y1).abs + 1)
+    <span class="c">// Each shape sets its own colour and width: the line style is global.</span>
+    Draw.setDrawColor(<span class="k">if</span> tool == Tool.Eraser <span class="k">then</span> Color.White <span class="k">else</span> color)
+    Draw.setLineStyle(LineStyle.Solid | LineStyle.CapRound | LineStyle.JoinRound, width)
+    tool <span class="k">match</span>
+      <span class="k">case</span> Tool.Pen | Tool.Eraser =&gt;
+        <span class="k">if</span> points.size == 1 <span class="k">then</span> Draw.line(ox + x1, oy + y1, ox + x1, oy + y1) <span class="c">// a click: a dot</span>
+        <span class="k">for</span> ((a, b), (c, d)) &lt;- points.zip(points.tail) <span class="k">do</span> Draw.line(ox + a, oy + b, ox + c, oy + d)
+      <span class="k">case</span> Tool.Line      =&gt; Draw.line(ox + x1, oy + y1, ox + x2, oy + y2)
+      <span class="k">case</span> Tool.Rectangle =&gt; Draw.rect(left, top, w, h)
+      <span class="k">case</span> Tool.Ellipse   =&gt; Draw.arc(left, top, w, h, 0, 360)</code></pre>
+<p>The tool bar gets a colour button and a width spinner:</p>
+<pre><code class="language-scala"><span class="c">// A button showing the colour: a click opens FLTK&#x27;s colour chooser.</span>
+<span class="k">val</span> colorButton = Button()
+colorButton.tooltip = <span class="s">&quot;Colour&quot;</span>
+toolbar.fixed(colorButton, 36)
+<span class="k">val</span> widthLabel = Frame()
+widthLabel.label = <span class="s">&quot;Width&quot;</span>
+widthLabel.align = Align.Right | Align.Inside
+toolbar.fixed(widthLabel, 50)
+<span class="k">val</span> widthSpinner = Spinner()
+widthSpinner.setRange(1, 40)
+widthSpinner.step = 1
+widthSpinner.value = width
+toolbar.fixed(widthSpinner, 60)
+Frame() <span class="c">// the rest of the row</span>
+toolbar.end()
+
+colorButton.setCallback { _ =&gt;
+  <span class="c">// Waits for the user; None if the chooser was cancelled.</span>
+  <span class="k">for</span> (r, g, b) &lt;- Dialog.colorChooser(<span class="s">&quot;Colour&quot;</span>, ColorMode.Rgb, color.toRgb) <span class="k">do</span> setColor(Color.rgb(r, g, b))
+}
+widthSpinner.setCallback(s =&gt; width = s.value.toInt)
+
+<span class="k">def</span> setColor(c: Color): Unit =
+  color = c
+  colorButton.color = c
+  colorButton.selectionColor = c <span class="c">// the colour while it&#x27;s pressed, too</span>
+  colorButton.redraw()
+setColor(color)</code></pre>
+<p><img src="../screenshots/learn_paint_step4.png" alt="Step 4"></p>
+<ul>
+<li><strong><code>Dialog.colorChooser</code> waits for the user</strong> and returns the colour picked, or <code>None</code> if the
+chooser was cancelled. <code>Color.toRgb</code> gives the starting colour, <code>Color.rgb</code> makes one from the
+answer.</li>
+<li><strong>A button&#x27;s <code>color</code> is its background</strong>, and <code>selectionColor</code> is the background while it&#x27;s
+pressed. Setting both makes the button a colour swatch.</li>
+<li><strong>The eraser is a pen that draws white.</strong> It doesn&#x27;t remove shapes, it covers them, which is
+also how undo will treat it: as one more shape.</li>
+<li>The <code>Spinner</code>&#x27;s callback runs when its value changes, by typing or with its arrows.</li>
+</ul>
+<h2 id="step-5-undo-and-redo"><a class="anchor" href="#step-5-undo-and-redo">Step 5: undo and redo</a></h2>
+<p>The history is a small generic class:</p>
+<pre><code class="language-scala"><span class="k">package</span> paint.step5
+
+<span class="c">/** A value with its past and its future, for Undo and Redo. Immutable
+  * values make this cheap: keeping the old one is keeping a reference.
+  */</span>
+<span class="k">final</span> <span class="k">case</span> <span class="k">class</span> History[A](now: A, past: List[A] = Nil, future: List[A] = Nil):
+  <span class="c">/** A new present. The future is forgotten: there is nothing left to redo. */</span>
+  <span class="k">def</span> set(next: A): History[A] = <span class="k">if</span> next == now <span class="k">then</span> this <span class="k">else</span> History(next, now :: past, Nil)
+  <span class="k">def</span> canUndo: Boolean = past.nonEmpty
+  <span class="k">def</span> canRedo: Boolean = future.nonEmpty
+  <span class="k">def</span> undo: History[A] = past <span class="k">match</span>
+    <span class="k">case</span> before :: older =&gt; History(before, older, now :: future)
+    <span class="k">case</span> Nil             =&gt; this
+  <span class="k">def</span> redo: History[A] = future <span class="k">match</span>
+    <span class="k">case</span> after :: later =&gt; History(after, now :: past, later)
+    <span class="k">case</span> Nil            =&gt; this</code></pre>
+<p>The picture is now the history&#x27;s present:</p>
+<pre><code class="language-scala"><span class="k">var</span> history = History(Vector.empty[Shape])
+<span class="k">def</span> shapes: Vector[Shape] = history.now</code></pre>
+<pre><code class="language-scala"><span class="k">def</span> release(): Unit =
+  <span class="k">val</span> finished = drawing
+  drawing = None
+  change(history.set(shapes ++ finished))
+
+<span class="c">/** Every change of the picture goes through here. */</span>
+<span class="k">def</span> change(next: History[Vector[Shape]]): Unit =
+  history = next
+  <span class="k">for</span> item &lt;- menu.findItem(<span class="s">&quot;&amp;Edit/&amp;Undo&quot;</span>) <span class="k">do</span> <span class="k">if</span> history.canUndo <span class="k">then</span> item.activate() <span class="k">else</span> item.deactivate()
+  <span class="k">for</span> item &lt;- menu.findItem(<span class="s">&quot;&amp;Edit/&amp;Redo&quot;</span>) <span class="k">do</span> <span class="k">if</span> history.canRedo <span class="k">then</span> item.activate() <span class="k">else</span> item.deactivate()
+  canvas.redraw()
+
+menu.add(<span class="s">&quot;&amp;File/&amp;Clear&quot;</span>, Shortcut.Command | &#x27;n&#x27;)(_ =&gt; change(history.set(Vector.empty)))
+menu.add(<span class="s">&quot;&amp;Edit/&amp;Undo&quot;</span>, Shortcut.Command | &#x27;z&#x27;)(_ =&gt; change(history.undo))
+menu.add(<span class="s">&quot;&amp;Edit/&amp;Redo&quot;</span>, Shortcut.Command | Shortcut.Shift | &#x27;z&#x27;)(_ =&gt; change(history.redo))
+change(history)</code></pre>
+<p><img src="../screenshots/learn_paint_step5.png" alt="Step 5"></p>
+<ul>
+<li><strong>Immutable values make undo cheap.</strong> <code>Vector[Shape]</code> is never changed in place, so keeping the
+previous picture is keeping a reference to it. Nothing is copied.</li>
+<li><strong>Every change goes through <code>change</code></strong>, which also updates what depends on the history: the menu
+items&#x27; active state and the canvas.</li>
+<li><strong>Clear is a change like any other</strong>, so it can be undone.</li>
+<li><code>Shortcut.Command | Shortcut.Shift | &#x27;z&#x27;</code> is Shift-Cmd-Z on macOS and Shift-Ctrl-Z elsewhere.</li>
+<li><code>menu.findItem(path)</code> finds an item by the path it was added with.</li>
+</ul>
+<h2 id="step-6-a-status-bar-and-a-cursor"><a class="anchor" href="#step-6-a-status-bar-and-a-cursor">Step 6: a status bar and a cursor</a></h2>
+<p>The window becomes a <code>Flex</code> column: the menu, tool bar and status bar keep their heights, and the
+canvas takes the rest when the window is resized.</p>
+<pre><code class="language-scala"><span class="c">// A column: the bars keep their height, the canvas takes the rest.</span>
+<span class="k">val</span> window = Window(640, 530, <span class="s">&quot;Paint&quot;</span>)
+<span class="k">val</span> column = Flex(0, 0, 640, 530).column()
+column.setPad(0)
+<span class="k">val</span> menu = MenuBar()
+column.fixed(menu, 25)
+<span class="c">// Radio buttons in the same group: pressing one releases the others.</span>
+<span class="k">val</span> toolbar = Flex.row()
+column.fixed(toolbar, 36)
+toolbar.setMargin(4)
+<span class="k">val</span> toolButtons = <span class="k">for</span> t &lt;- Tool.values.toList <span class="k">yield</span>
+  <span class="k">val</span> b = RadioButton()
+  b.label = t.toString
+  b.setCallback { _ =&gt; tool = t; showStatus(None) }
+  toolbar.fixed(b, 80)
+  b
+<span class="c">// A button showing the colour: a click opens FLTK&#x27;s colour chooser.</span>
+<span class="k">val</span> colorButton = Button()
+colorButton.tooltip = <span class="s">&quot;Colour&quot;</span>
+toolbar.fixed(colorButton, 36)
+<span class="k">val</span> widthLabel = Frame()
+widthLabel.label = <span class="s">&quot;Width&quot;</span>
+widthLabel.align = Align.Right | Align.Inside
+toolbar.fixed(widthLabel, 50)
+<span class="k">val</span> widthSpinner = Spinner()
+widthSpinner.setRange(1, 40)
+widthSpinner.step = 1
+widthSpinner.value = width
+toolbar.fixed(widthSpinner, 60)
+Frame() <span class="c">// the rest of the row</span>
+toolbar.end()
+
+colorButton.setCallback { _ =&gt;
+  <span class="c">// Waits for the user; None if the chooser was cancelled.</span>
+  <span class="k">for</span> (r, g, b) &lt;- Dialog.colorChooser(<span class="s">&quot;Colour&quot;</span>, ColorMode.Rgb, color.toRgb) <span class="k">do</span> setColor(Color.rgb(r, g, b))
+}
+widthSpinner.setCallback(s =&gt; width = s.value.toInt)
+
+<span class="k">def</span> setColor(c: Color): Unit =
+  color = c
+  colorButton.color = c
+  colorButton.selectionColor = c <span class="c">// the colour while it&#x27;s pressed, too</span>
+  colorButton.redraw()
+setColor(color)
+toolButtons.head.value = true
+<span class="k">val</span> canvas = CustomWidget()
+<span class="k">val</span> status = Frame()
+status.box = BoxType.ThinDownBox
+status.align = Align.Left | Align.Inside
+column.fixed(status, 24)
+column.end()
+window.end()
+window.resizable(column)</code></pre>
+<pre><code class="language-scala">canvas.handle { (c, event) =&gt;
+  <span class="k">val</span> (x, y) = (App.eventX - c.x, App.eventY - c.y)
+  event <span class="k">match</span>
+    <span class="k">case</span> Event.Push     =&gt; press(x, y); true
+    <span class="k">case</span> Event.Drag     =&gt; drag(x, y); showStatus(Some((x, y))); true
+    <span class="k">case</span> Event.Released =&gt; release(); true
+    <span class="c">// Accepting Enter brings the Move events; the cursor is the window&#x27;s.</span>
+    <span class="k">case</span> Event.Enter    =&gt; window.setCursor(Cursor.Cross); showStatus(Some((x, y))); true
+    <span class="k">case</span> Event.Move     =&gt; showStatus(Some((x, y))); true
+    <span class="k">case</span> Event.Leave    =&gt; window.setCursor(Cursor.Default); showStatus(None); true
+    <span class="k">case</span> _              =&gt; false
+}
+
+<span class="c">/** The mouse position (if over the canvas), the shape count and the tool. */</span>
+<span class="k">def</span> showStatus(mouse: Option[(Int, Int)]): Unit =
+  <span class="k">val</span> at = mouse.fold(<span class="s">&quot;&quot;</span>)((x, y) =&gt; s<span class="s">&quot;$x, $y&quot;</span>)
+  status.label = f<span class="s">&quot;  $at%-12s ${shapes.size} shapes    $tool&quot;</span></code></pre>
+<p><img src="../screenshots/learn_paint_step6.png" alt="Step 6"></p>
+<ul>
+<li><strong><code>Move</code> events only come after <code>Enter</code> was accepted</strong>, as in the circle drawer.</li>
+<li><strong>The cursor belongs to the window</strong>, not the widget: <code>window.setCursor</code> on <code>Enter</code>, and back to
+<code>Cursor.Default</code> on <code>Leave</code>. FLTK has no getter for it.</li>
+<li><code>column.setPad(0)</code> removes the gaps a <code>Flex</code> puts between children by default, so the bars touch.</li>
+</ul>
+<h2 id="step-7-an-offscreen-buffer"><a class="anchor" href="#step-7-an-offscreen-buffer">Step 7: an offscreen buffer</a></h2>
+<p>Up to step 6, every mouse move during a drag redraws every shape. With hundreds of strokes that
+adds up. An <code>Offscreen</code> is an image FLTK can draw into and copy from quickly, so the finished
+shapes are drawn into it once, and each redraw during a drag copies it, then draws only the shape
+being dragged:</p>
+<pre><code class="language-scala"><span class="c">/** The finished shapes, drawn, and the size they were drawn for. */</span>
+<span class="k">private</span> <span class="k">var</span> buffer: Option[(Offscreen, Int, Int)] = None
+<span class="c">/** Whether the buffer shows `shapes` as they are now. */</span>
+<span class="k">private</span> <span class="k">var</span> bufferIsCurrent = false
+<span class="c">/** How many times the finished shapes were drawn into the buffer. */</span>
+<span class="k">var</span> bufferDraws = 0
+
+<span class="c">/** White, then the finished shapes, with the canvas&#x27;s corner at (0, 0). */</span>
+<span class="k">def</span> paintShapes(): Unit =
+  Draw.setDrawColor(Color.White)
+  Draw.rectf(0, 0, canvas.w, canvas.h)
+  <span class="k">for</span> s &lt;- shapes <span class="k">do</span> s.draw(0, 0)
+  Draw.setLineStyle(LineStyle.Solid)
+
+canvas.draw({ c =&gt;
+  <span class="c">// A buffer of the canvas&#x27;s size: a new one after a resize.</span>
+  <span class="k">val</span> b = buffer <span class="k">match</span>
+    <span class="k">case</span> Some((b, w, h)) <span class="k">if</span> w == c.w &amp;&amp; h == c.h =&gt; b
+    <span class="k">case</span> old =&gt;
+      old.foreach(_._1.close())
+      <span class="k">val</span> b = Offscreen(c.w, c.h)
+      buffer = Some((b, c.w, c.h))
+      bufferIsCurrent = false
+      b
+  <span class="k">if</span> !bufferIsCurrent <span class="k">then</span>
+    b.drawing(paintShapes())
+    bufferIsCurrent = true
+    bufferDraws += 1
+  Draw.clipped(c.x, c.y, c.w, c.h) {
+    b.copy(c.x, c.y, c.w, c.h)
+    <span class="k">for</span> s &lt;- drawing <span class="k">do</span> s.draw(c.x, c.y)
+    Draw.setLineStyle(LineStyle.Solid)
+  }
+}, superDraw = false)</code></pre>
+<p><img src="../screenshots/learn_paint_step7.png" alt="Step 7"></p>
+<ul>
+<li><strong>The buffer is redrawn only when the picture changes</strong>: <code>change</code> sets <code>bufferIsCurrent</code> to
+false, and the next draw paints the shapes into the buffer again. The status bar shows how many
+times that happened. The check drags a shape over twenty strokes and verifies the buffer isn&#x27;t
+redrawn during the drag.</li>
+<li><strong><code>drawing { }</code> sends drawing into the buffer</strong> for the duration of the block. Inside it, the
+canvas&#x27;s corner is (0, 0), so <code>paintShapes</code> draws at 0, 0.</li>
+<li><strong>An <code>Offscreen</code> holds memory outside the Scala heap</strong> and must be closed. The draw hook closes
+the old one when the canvas changes size and makes a new one.</li>
+</ul>
+<h2 id="step-8-export-as-svg"><a class="anchor" href="#step-8-export-as-svg">Step 8: export as SVG</a></h2>
+<pre><code class="language-scala"><span class="c">/** Writes the picture to `file` as SVG: the same drawing code as for the
+  * screen, sent to another surface. Each shape becomes SVG elements.
+  */</span>
+<span class="k">def</span> exportSvg(file: java.io.File): Unit =
+  Using.resource(SvgFileSurface(canvas.w, canvas.h, file.getPath))(_.drawing(paintShapes()))
+
+menu.add(<span class="s">&quot;&amp;File/&amp;Export as SVG&quot;</span>, Shortcut.Command | &#x27;e&#x27;) { _ =&gt;
+  <span class="c">// The temp directory keeps the tutorial tidy; a real program would ask</span>
+  <span class="c">// where, with a NativeFileChooser.</span>
+  <span class="k">val</span> file = java.io.File(System.getProperty(<span class="s">&quot;java.io.tmpdir&quot;</span>), <span class="s">&quot;paint.svg&quot;</span>)
+  <span class="k">try</span>
+    exportSvg(file)
+    status.label = s<span class="s">&quot;  Exported ${file.getName}, in the temp directory&quot;</span>
+  <span class="k">catch</span> <span class="k">case</span> e: java.io.IOException =&gt; Dialog.alert(s<span class="s">&quot;Couldn&#x27;t export: ${e.getMessage}&quot;</span>)
+}</code></pre>
+<p><img src="../screenshots/learn_paint_step8.png" alt="Step 8"></p>
+<ul>
+<li><strong>The same drawing code works on any surface.</strong> <code>paintShapes</code> drew into the offscreen buffer in
+step 7. Here it draws into an <code>SvgFileSurface</code>, and FLTK turns each line, rectangle and arc into
+SVG elements, so the file stays sharp at any size.</li>
+<li><strong>Closing the surface finishes the file</strong>: <code>Using.resource</code> closes it even if drawing throws.</li>
+<li><code>ImageSurface</code> works the same way and gives an image. The checks of this chapter use one to read
+pixels.</li>
+</ul>
+<h3 id="things-to-try"><a class="anchor" href="#things-to-try">Things to try</a></h3>
+<ul>
+<li>Put the canvas in a <code>Scroll</code>, with a fixed picture size larger than the window.</li>
+<li>Select and move shapes: a hit test like the circle drawer&#x27;s, and a <code>Move</code> tool.</li>
+<li>Print the picture: <code>Printer</code> prints the canvas widget (<code>printWidget</code>) on a page (<code>beginJob</code>,
+<code>beginPage</code>, <code>endPage</code>, <code>endJob</code>). The print dialog is the system&#x27;s.</li>
+</ul>
+
+<nav class="pager"><a class="prev" href="tutorial-address-book.html" title="An address book: forms, lists and files">&larr; An address book: forms, lists and files</a><a class="next" href="how-it-works.html" title="How it works, from first principles">How it works, from first principles &rarr;</a></nav>
+</main>
+</div>
+<script src="search-index.js"></script>
+<script src="book.js"></script>
+</body>
+</html>

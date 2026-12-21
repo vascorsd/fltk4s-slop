@@ -246,6 +246,10 @@ The tags and commits are listed in the README's "History" section.
       guards and gotchas the library already documents (clearing a browser from its own callback is
       refused; `@` in a label starts a symbol), and showed that a check can answer a real question
       dialog by pressing its button from a timer.
+    - Tutorial T5, a drawing program in 8 steps (`tutorial-paint.md`): a `CustomWidget` canvas,
+      strokes, shapes as data with a tool bar, colour and width, a generic `History` for undo, a
+      status bar and cursor, an `Offscreen` buffer (the check proves it isn't redrawn during a
+      drag), SVG export with the same drawing code.
 
 ## Key decisions, and why
 

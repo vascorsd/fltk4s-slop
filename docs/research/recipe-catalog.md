@@ -383,6 +383,12 @@ Book" tutorial (Qt 5 docs; Qt 6 examples are BSD-3), [Elm "Forms"](https://guide
 
 ### T5. Intermediate to advanced: a drawing program
 
+> **Status (2026-12-21):** written as [tutorial-paint.md](../manual/tutorial-paint.md), in 8 steps
+> (`examples/learn/src/main/scala/paint/step1` to `step8`). Changes from the plan: shapes and the
+> tool bar are one step (a shape is a tool and the points of its drag); the tool bar is a `Flex` row
+> of `RadioButton`s; no `Scroll` (left as an exercise); export is SVG only (the library can't write
+> PNG: cfltk has no image writer).
+
 **End result.** A window with a toolbar (pen, line, rectangle, ellipse, eraser as radio toggle
 buttons; a colour button; a width `Spinner`), a canvas in a `Scroll`, a status bar with the mouse
 position, Undo/Redo (menu and Cmd-Z / Shift-Cmd-Z), and "Export as SVG" to a temp file.
