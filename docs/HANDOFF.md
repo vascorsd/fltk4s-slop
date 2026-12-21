@@ -11,7 +11,7 @@ A proper Scala Native binding for FLTK that people can rely on:
   reachable from Scala), every FLTK/cfltk quirk either fixed in code or documented with a test.
 - **fltk-effect**: a thin functional layer (IO, Resource, fs2 streams) over core, never a second
   implementation.
-- **Evidence for all of it**: about 220 self-checking programs (181 ported from upstream
+- **Evidence for all of it**: about 220 self-checking programs (182 ported from upstream
   projects), regression tests for every bug found here or reported elsewhere, fp versions of the
   examples that must behave and draw exactly like the core ones, a stress test and a 5-minute soak.
 
@@ -138,8 +138,8 @@ Smaller and provable first.
     run (2026-12-19); 86 reruns all passed. The likely cause, since fixed: the core harness counted
     the self-test's deadline from process start, so a slow start left it less time. If it recurs,
     smoke.sh now names the signal.
-6. **More FLTK programs** (13 pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md): 6 in C++, from
-   506 to 1,443 lines, and 7 whose UI is a FLUID `.fl` file to translate by hand), each after a
+6. **More FLTK programs** (12 pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md): 5 in C++, from
+   728 to 1,443 lines, and 7 whose UI is a FLUID `.fl` file to translate by hand), each after a
    safety read; the notes say what a port must leave out. 4 are skipped for safety (processes, the
    clipboard). Ported from FLUID files so far (2026-12-21): `test/fast_slow.fl`, `test/resize.fl`,
    `test/radio.fl`, `test/inactive.fl`, `examples/fluid-callback.fl`, translated by hand with a header saying so.

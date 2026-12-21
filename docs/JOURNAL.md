@@ -331,6 +331,9 @@ The tags and commits are listed in the README's "History" section.
       `Fl_set_contrast_mode`, `Fl_set_contrast_function`). Its check computes FLTK's CIELAB
       contrast independently and compares all 256 label colors in each mode; cfltk has no
       `fl_lightness`, so the port computes it in Scala.
+      table (test/table.cxx, exercisetablerow): its check drives every input, check button and
+      choice, reads the cells' colors back from the screen, and expects the callback FLTK runs
+      for each resized row or column (`CONTEXT_RC_RESIZE`, the table being `FL_WHEN_CHANGED`).
 
 ## Key decisions, and why
 
@@ -391,7 +394,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 13 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 12 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
