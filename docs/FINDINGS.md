@@ -664,7 +664,8 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   the port decodes the value's UTF-8 in Scala.
 - `Fl_Browser_::textfont` for the browsers other than `Fl_Check_Browser`
   ([FL]/FL/Fl_Browser_.H#L318; cfltk has `text_size` only, [CF]/include/cfltk/cfl_browser.h#L25-L26),
-  so `fltkexamples/HowtoBrowserWithIcons` shows its lines in the default font, not Courier. (A
+  so `fltkexamples/HowtoBrowserWithIcons` and `fltktest/Colbrowser` show their lines in the default
+  font, not Courier. (A
   line's `@f` format code would change the font, and the line's text with it.)
 - `Fl_Tree_Item::drawfgcolor()` / `drawbgcolor()`, the colors a custom `draw_item_content`
   should use ([FL]/src/Fl_Tree_Item.cxx#L839-L855). `fltkexamples/TreeCustomDrawItems` computes

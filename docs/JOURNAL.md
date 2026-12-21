@@ -310,6 +310,8 @@ The tags and commits are listed in the README's "History" section.
       callback, and crashed later: FLTK only queues a widget deleted in a callback, and a new
       `Fl_Sys_Menu_Bar` deletes the old one at once, so it was freed twice. `SysMenuBar(...)` now
       refuses while the old one is queued (FINDINGS 8.12, `regress/sys_menu_bar_recreate`).
+      colbrowser: reads FLTK's `rgb.txt` from `assets/` (the original takes the name from the
+      command line); cfltk has no `textfont` for its browser, so the lines aren't in Courier.
 
 ## Key decisions, and why
 
@@ -370,7 +372,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 19 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 18 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

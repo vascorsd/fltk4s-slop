@@ -35,6 +35,7 @@ Assets:
   - `compressed.xpm` (`fluid/pixmaps`)
   - `fltk_animated.gif` (`test/images`)
   - `browser.cxx` (`test`: `fltktest/BrowserTest` shows FLTK's own source, as the original does)
+  - `rgb.txt` (`test`: X.Org's color database, as FLTK ships it for `fltktest/Colbrowser`)
   - `help_dialog/help_dialog.html` (`test/help_dialog.html`) and `help_dialog/images/*` (`test/images`)
 
 Whatever copyright applies to AI-ported code is unclear; see the warning at the top of the main README.
