@@ -77,9 +77,12 @@ final class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, w: W):
 
   /** [[callbacks]], already subscribed once the resource is acquired, so no
     * callback is missed between subscribing and pulling from the stream.
+    * `buffering` says what's kept while the consumer is behind: everything
+    * (the default), or only the newest (`Buffering.Latest`, for a slider
+    * dragged faster than its values are used).
     */
-  def subscribeCallbacks[A](snapshot: W => A): Resource[IO, Stream[IO, A]] =
-    callbackHub.subscribe(_ => snapshot(w))(installCallback())
+  def subscribeCallbacks[A](snapshot: W => A, buffering: Buffering = Buffering.Unbounded): Resource[IO, Stream[IO, A]] =
+    callbackHub.subscribe(_ => snapshot(w), buffering)(installCallback())
 
   /** Runs the callback as if the user did it (FLTK's `do_callback`). */
   def trigger: IO[Unit] = exec(_.doCallback())
@@ -110,9 +113,14 @@ final class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, w: W):
   /** [[subscribeEvents]] with your own snapshot, run on the GUI thread when
     * the event arrives (like `callbacks`'s): read event state `EventInfo`
     * hasn't got there, e.g. `App.eventXRoot`. Later it has changed.
+    * `buffering` says what's kept while the consumer is behind: for mouse
+    * moves and drags, `Buffering.Latest` keeps memory flat and gives the
+    * consumer the current position. Each subscription has its own: a
+    * separate one for clicks still gets every click.
     */
-  def subscribeEventsWith[A](snapshot: EventInfo => A): Resource[IO, Stream[IO, A]] =
-    eventHub.subscribe(e => snapshot(snapshotEvent(e)))(installHandle())
+  def subscribeEventsWith[A](snapshot: EventInfo => A, buffering: Buffering = Buffering.Unbounded)
+      : Resource[IO, Stream[IO, A]] =
+    eventHub.subscribe(e => snapshot(snapshotEvent(e)), buffering)(installHandle())
 
   // The event number comes from the hook: FLTK's global `Fl::event()` is only
   // the event being dispatched, not one sent with `handle(e)` directly.

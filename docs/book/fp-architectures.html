@@ -705,6 +705,15 @@ flemish&#x27;s version never cancels, §2.1). Covers &quot;tick only while runni
 second case also releases the widget&#x27;s hook. Tests: a timer subscription present for exactly the
 models that ask for it (count ticks); the stream&#x27;s finaliser runs when its id disappears.</p>
 <h3 id="8-bounded-buffers-for-high-rate-event-streams-medium-value-medium"><a class="anchor" href="#8-bounded-buffers-for-high-rate-event-streams-medium-value-medium">8. Bounded buffers for high-rate event streams. Medium value, medium.</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-21): done</strong>, named <code>Buffering</code> (<code>Unbounded</code>, <code>Latest</code>, <code>DropOldest(n)</code>), a
+parameter of <code>subscribeCallbacks</code> and <code>subscribeEventsWith</code> (default <code>Unbounded</code>, as before).
+The bounded kinds keep a ring guarded by a lock, filled on the GUI thread without blocking, and a
+wake-up queue holding at most one pending signal; an error in a snapshot is kept apart and fails
+the stream after the values before it. <code>regress/effect_buffering</code>: 100 000 moves to consumers that
+don&#x27;t pull leave 1 (<code>Latest</code>) and the last 10 in order (<code>DropOldest(10)</code>); <code>Unbounded</code> delivers all;
+clicks on their own subscription all arrive. It failed with the ring&#x27;s capacity ignored.</p>
+</blockquote>
 <pre><code class="language-scala"><span class="k">enum</span> Buffer:
   <span class="k">case</span> Unbounded          <span class="c">// today</span>
   <span class="k">case</span> Latest             <span class="c">// keep only the newest (mouse moves, resizes)</span>

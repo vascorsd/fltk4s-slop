@@ -200,6 +200,8 @@ Added later (2026-12-21):
   for bursts (`regress/effect_mvu`).
 - **`fltk-effect-testkit`**, a module with the checks' helpers: `Check`, `Pixels`, `User`, and
   cats-effect's `TestControl` (`regress/effect_testkit`).
+- **`Buffering`** for `subscribeCallbacks` and `subscribeEventsWith`: `Latest` or `DropOldest(n)`
+  instead of an unbounded queue, for high-rate events (`regress/effect_buffering`).
 - **`gui.choice2`**: `fl_choice` that gives None when the dialog is closed, so Esc is never taken for
   an answer. Used, and its dialogs answered, by the checks of [tutorial T6](manual/tutorial-mvu.md).
 

@@ -90,8 +90,14 @@ changed, and a nested event loop (a dialog, a popup menu) may have changed FLTK'
 `events` does the same with [`EventInfo`](api:EventInfo), a copy of FLTK's event state taken before
 the widget's own handling runs.
 
-Each subscriber has its own unbounded queue, so a slow consumer doesn't slow the UI or the other
-subscribers. A snapshot that throws fails only that subscriber's stream. Every stream ends when its
+Each subscriber has its own queue, so a slow consumer doesn't slow the UI or the other
+subscribers. By default the queue is unbounded: nothing is lost, and memory grows while the consumer
+is behind. For events where only the current state matters (mouse moves, drags, a slider's value),
+`subscribeEventsWith(snapshot, Buffering.Latest)` and `subscribeCallbacks(snapshot, Buffering.Latest)`
+keep only the newest, and `Buffering.DropOldest(n)` the newest `n`
+([`regress/effect_buffering`](../FP-VS-CORE.md#changes-to-fltk-effect): 100 000 moves to a consumer
+that doesn't pull leave one). A separate subscription for clicks still gets every click. A snapshot
+that throws fails only that subscriber's stream. Every stream ends when its
 widget is deleted, by its resource, its parent or FLTK
 ([`regress/effect_stream_ends_on_delete`](../FP-VS-CORE.md#changes-to-fltk-effect)).
 

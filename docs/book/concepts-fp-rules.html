@@ -156,8 +156,14 @@ decide what to do, for example confirm and then end the program.</p>
 changed, and a nested event loop (a dialog, a popup menu) may have changed FLTK&#x27;s event data.
 <code>events</code> does the same with <a href="api/core/EventInfo.html"><code>EventInfo</code></a>, a copy of FLTK&#x27;s event state taken before
 the widget&#x27;s own handling runs.</p>
-<p>Each subscriber has its own unbounded queue, so a slow consumer doesn&#x27;t slow the UI or the other
-subscribers. A snapshot that throws fails only that subscriber&#x27;s stream. Every stream ends when its
+<p>Each subscriber has its own queue, so a slow consumer doesn&#x27;t slow the UI or the other
+subscribers. By default the queue is unbounded: nothing is lost, and memory grows while the consumer
+is behind. For events where only the current state matters (mouse moves, drags, a slider&#x27;s value),
+<code>subscribeEventsWith(snapshot, Buffering.Latest)</code> and <code>subscribeCallbacks(snapshot, Buffering.Latest)</code>
+keep only the newest, and <code>Buffering.DropOldest(n)</code> the newest <code>n</code>
+(<a href="fp-vs-core.html#changes-to-fltk-effect"><code>regress/effect_buffering</code></a>: 100 000 moves to a consumer
+that doesn&#x27;t pull leave one). A separate subscription for clicks still gets every click. A snapshot
+that throws fails only that subscriber&#x27;s stream. Every stream ends when its
 widget is deleted, by its resource, its parent or FLTK
 (<a href="fp-vs-core.html#changes-to-fltk-effect"><code>regress/effect_stream_ends_on_delete</code></a>).</p>
 <p><strong>Subscribe before acting.</strong> A plain <code>Stream</code> subscribes when it starts running, so callbacks fired

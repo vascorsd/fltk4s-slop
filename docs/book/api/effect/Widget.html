@@ -190,9 +190,12 @@ picked, window close requested...): <code>snapshot</code> runs on the GUI thread
 when the callback starts and its result is emitted. Read the state you
 need there, e.g. <code>slider.callbacks(_.value)</code>: later it may have changed.</p>
 <h3 id="subscribeCallbacks"><a class="anchor" href="#subscribeCallbacks"><code>subscribeCallbacks</code></a></h3>
-<pre><code class="language-scala"><span class="k">def</span> subscribeCallbacks[A](snapshot: W =&gt; A): Resource[IO, Stream[IO, A]]</code></pre>
+<pre><code class="language-scala"><span class="k">def</span> subscribeCallbacks[A](snapshot: W =&gt; A, buffering: Buffering = Buffering.Unbounded): Resource[IO, Stream[IO, A]]</code></pre>
 <p><a href="Widget.html#callbacks"><code>callbacks</code></a>, already subscribed once the resource is acquired, so no
-callback is missed between subscribing and pulling from the stream.</p>
+callback is missed between subscribing and pulling from the stream.
+<code>buffering</code> says what&#x27;s kept while the consumer is behind: everything
+(the default), or only the newest (<code>Buffering.Latest</code>, for a slider
+dragged faster than its values are used).</p>
 <h3 id="trigger"><a class="anchor" href="#trigger"><code>trigger</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> trigger: IO[Unit]</code></pre>
 <p>Runs the callback as if the user did it (FLTK&#x27;s <code>do_callback</code>).</p>
@@ -209,10 +212,14 @@ handles each event as usual. Widgets created from Scala only.</p>
 <pre><code class="language-scala"><span class="k">def</span> subscribeEvents: Resource[IO, Stream[IO, EventInfo]]</code></pre>
 <p><a href="Widget.html#events"><code>events</code></a>, already subscribed once the resource is acquired.</p>
 <h3 id="subscribeEventsWith"><a class="anchor" href="#subscribeEventsWith"><code>subscribeEventsWith</code></a></h3>
-<pre><code class="language-scala"><span class="k">def</span> subscribeEventsWith[A](snapshot: EventInfo =&gt; A): Resource[IO, Stream[IO, A]]</code></pre>
+<pre><code class="language-scala"><span class="k">def</span> subscribeEventsWith[A](snapshot: EventInfo =&gt; A, buffering: Buffering = Buffering.Unbounded)</code></pre>
 <p><a href="Widget.html#subscribeEvents"><code>subscribeEvents</code></a> with your own snapshot, run on the GUI thread when
 the event arrives (like <code>callbacks</code>&#x27;s): read event state <code>EventInfo</code>
-hasn&#x27;t got there, e.g. <code>App.eventXRoot</code>. Later it has changed.</p>
+hasn&#x27;t got there, e.g. <code>App.eventXRoot</code>. Later it has changed.
+<code>buffering</code> says what&#x27;s kept while the consumer is behind: for mouse
+moves and drags, <code>Buffering.Latest</code> keeps memory flat and gives the
+consumer the current position. Each subscription has its own: a
+separate one for clicks still gets every click.</p>
 <h3 id="toString"><a class="anchor" href="#toString"><code>toString</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> toString: String</code></pre>
 <h2 id="extension-methods"><a class="anchor" href="#extension-methods">Extension methods</a></h2>

@@ -708,6 +708,14 @@ models that ask for it (count ticks); the stream's finaliser runs when its id di
 
 ### 8. Bounded buffers for high-rate event streams. Medium value, medium.
 
+> **Status (2026-12-21): done**, named `Buffering` (`Unbounded`, `Latest`, `DropOldest(n)`), a
+> parameter of `subscribeCallbacks` and `subscribeEventsWith` (default `Unbounded`, as before).
+> The bounded kinds keep a ring guarded by a lock, filled on the GUI thread without blocking, and a
+> wake-up queue holding at most one pending signal; an error in a snapshot is kept apart and fails
+> the stream after the values before it. `regress/effect_buffering`: 100 000 moves to consumers that
+> don't pull leave 1 (`Latest`) and the last 10 in order (`DropOldest(10)`); `Unbounded` delivers all;
+> clicks on their own subscription all arrive. It failed with the ring's capacity ignored.
+
 ```scala
 enum Buffer:
   case Unbounded          // today
