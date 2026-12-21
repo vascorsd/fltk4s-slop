@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 93 ported, 8 covered, 18 blocked, 17 not a program, 4 skip (safety), 20 pending, 7 pending (FLUID) (167 programs).
+Summary: 93 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 17 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -122,6 +122,9 @@ Summary: 93 ported, 8 covered, 18 blocked, 17 not a program, 4 skip (safety), 20
 | [`test/clock.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/clock.cxx) | 57 | Clock test program | covered | `fltkhs/clock` |
 | [`examples/OpenGL3-glut-test.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/OpenGL3-glut-test.cxx) | 226 | Tiny OpenGL v3 + glut demo program | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
 | [`examples/OpenGL3test.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/OpenGL3test.cxx) | 265 | Tiny OpenGL v3 demo program | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
+| [`examples/animgifimage-play.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-play.cxx) | 237 | Demonstrates how to play an animated GIF file under application control frame by frame if this is needed | blocked | cfltk's `Fl_Anim_GIF_Image` has no `frames()`, `frame(n)` or `canvas()` setter, so frames can't be stepped to (FINDINGS §9); it also takes its GIF from the command line |
+| [`examples/animgifimage-resize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-resize.cxx) | 185 | Test program for Fl_Anim_GIF_Image::copy() | blocked | cfltk's `Fl_Anim_GIF_Image` has no `canvas()` setter, so a resized copy can't be animated, nor `frames()`, `frame_x/y`, `frame_uncache` or `min_delay` (FINDINGS §9); it also takes its GIF from the command line |
+| [`examples/animgifimage.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage.cxx) | 303 | Test program for displaying animated GIF files using the | blocked | cfltk's `Fl_Anim_GIF_Image` has no `frames()`, `image(frame)`, `frame_x/y`, `frame_uncache` or `canvas()` setter (FINDINGS §9); it also takes its GIF from the command line |
 | [`examples/cairo-draw-x.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/cairo-draw-x.cxx) | 65 | Simple demo of drawing an "X" in Cairo (antialiased lines) | blocked | needs Cairo, which the prebuilt cfltk libraries don't include |
 | [`examples/howto-add_fd-and-popen.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-add_fd-and-popen.cxx) | 71 | How to use popen() and Fl::add_fd() - erco 10/04/04 | blocked | cfltk has no `Fl::add_fd` |
 | [`examples/howto-parse-args.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-parse-args.cxx) | 106 | How to parse command line arguments - Duncan Gibson 2010-10-23 | blocked | cfltk has no `Fl::args(argc, argv, i, cb)`, `Fl::arg` or `Fl::help` |
@@ -159,9 +162,6 @@ Summary: 93 ported, 8 covered, 18 blocked, 17 not a program, 4 skip (safety), 20
 | [`test/clipboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/clipboard.cxx) | 223 | Clipboard display test application | skip (safety) | reads and follows the system clipboard: that is the program |
 | [`test/demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/demo.cxx) | 659 | Main demo program | skip (safety) | runs the other test programs with `system()` |
 | [`test/terminal.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/terminal.fl) | 2186 | Fl_Terminal test program | skip (safety) | runs the commands typed in its command field (`popen`) |
-| [`examples/animgifimage-play.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-play.cxx) | 237 | Demonstrates how to play an animated GIF file under application control frame by frame if this is needed | pending |  |
-| [`examples/animgifimage-resize.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage-resize.cxx) | 185 | Test program for Fl_Anim_GIF_Image::copy() | pending |  |
-| [`examples/animgifimage.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/animgifimage.cxx) | 303 | Test program for displaying animated GIF files using the | pending |  |
 | [`examples/howto-drag-and-drop.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-drag-and-drop.cxx) | 152 | A simple demo of 'drag and drop' with FLTK | pending | safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`) |
 | [`examples/table-spreadsheet-with-keyboard-nav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet-with-keyboard-nav.cxx) | 338 | Simple example of an interactive spreadsheet using Fl_Table | pending |  |
 | [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | pending | safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |

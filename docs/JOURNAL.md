@@ -295,6 +295,7 @@ The tags and commits are listed in the README's "History" section.
       `test/forms.cxx` is blocked: 4 of the 18 Forms objects it shows aren't in cfltk.
       native-filechooser, with a new `Image.loadSystemIcons` (cfltk's `Fl_load_system_icons`); its
       check tests the choosers' setup and the reports without opening the native dialog.
+      The three `examples/animgifimage*.cxx` are blocked: cfltk has no frame access or `canvas()` setter.
 
 ## Key decisions, and why
 
@@ -355,7 +356,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 27 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 24 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

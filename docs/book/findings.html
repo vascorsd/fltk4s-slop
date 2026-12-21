@@ -731,6 +731,12 @@ which do nothing.</li>
 ([FL]/FL/fl_ask.H#L113-L114): cfltk&#x27;s positioned dialogs pass <code>center = 0</code>, so a dialog&#x27;s top
 left corner can be placed but a dialog can&#x27;t be centered over a window. Nor the <code>maxchar</code> forms
 of <code>fl_input</code> and <code>fl_password</code> ([FL]/FL/fl_ask.H#L73-L76). Both are left out of <code>fltktest/Ask</code>.</li>
+<li>Most of <code>Fl_Anim_GIF_Image</code> ([FL]/FL/Fl_Anim_GIF_Image.H#L93-L164): cfltk has loading, <code>delay</code>,
+<code>speed</code>, <code>start</code>/<code>stop</code>/<code>next</code>, <code>playing</code> and <code>is_animated</code>
+([CF]/include/cfltk/cfl_image.h#L85-L115), but not <code>frames()</code>, <code>frame()</code>/<code>frame(n)</code>,
+<code>image(frame)</code>, <code>frame_x/y/w/h</code>, <code>frame_uncache</code>, the static <code>min_delay</code>, or <code>canvas()</code> to give
+an image (or a copy) a widget to animate. FLTK&#x27;s three <code>examples/animgifimage*.cxx</code> are left
+unported.</li>
 <li>The Forms compatibility widgets <code>Fl_FormsBitmap</code>, <code>Fl_FormsText</code> and <code>Fl_Timer</code>
 ([FL]/FL/forms.H#L389, #L812, #L815), and <code>Fl_Positioner</code> ([FL]/FL/Fl_Positioner.H): no
 functions for them in cfltk. FLTK&#x27;s <code>test/forms.cxx</code>, which shows them all, is left unported.</li>

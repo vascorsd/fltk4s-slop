@@ -42,6 +42,9 @@ BLOCKED = {
     "examples/howto-add_fd-and-popen.cxx": "cfltk has no `Fl::add_fd`",
     "examples/howto-parse-args.cxx": "cfltk has no `Fl::args(argc, argv, i, cb)`, `Fl::arg` or `Fl::help`",
     "test/list_visuals.cxx": "X11 only: lists the display's visuals with Xlib calls, and on other systems shows an alert saying so",
+    "examples/animgifimage.cxx": "cfltk's `Fl_Anim_GIF_Image` has no `frames()`, `image(frame)`, `frame_x/y`, `frame_uncache` or `canvas()` setter (FINDINGS §9); it also takes its GIF from the command line",
+    "examples/animgifimage-play.cxx": "cfltk's `Fl_Anim_GIF_Image` has no `frames()`, `frame(n)` or `canvas()` setter, so frames can't be stepped to (FINDINGS §9); it also takes its GIF from the command line",
+    "examples/animgifimage-resize.cxx": "cfltk's `Fl_Anim_GIF_Image` has no `canvas()` setter, so a resized copy can't be animated, nor `frames()`, `frame_x/y`, `frame_uncache` or `min_delay` (FINDINGS §9); it also takes its GIF from the command line",
     "test/forms.cxx": "shows all 18 Forms objects, and 4 of them are not in cfltk: `Fl_FormsBitmap`, `Fl_FormsText`, `Fl_Positioner`, `Fl_Timer` (FINDINGS §9)",
 }
 
