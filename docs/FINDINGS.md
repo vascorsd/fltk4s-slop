@@ -529,6 +529,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   `lineno(top())` ([FL]/src/Fl_Browser.cxx#L645-L647), and `top_` follows `position_` only in
   `update_top()`, called from `draw()`, `display()` and `find_item()` (#L132, #L247, #L330, #L583).
 - **Here:** documented on `Browser.topLine`; call `App.flush()` (or let the loop draw) before reading it.
+  A window shown a moment ago may not be drawn by `App.flush()` yet: let the loop turn (`fltktest/utf8`).
 - **Test:** `fltktest/browser_test`.
 
 ---
@@ -706,6 +707,11 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   chooser's own mode choice, as `mode()` does ([FL]/src/Fl_Color_Chooser.cxx#L460-L464).
   cfltk's `Fl_contrast` takes no `context` or `size`; FLTK 1.4's own algorithms ignore both
   ([FL]/src/fl_contrast.cxx#L328-L329, #L397-L398), so only a custom function would see the difference.
+- FLTK's UTF-8 helpers `fl_utf8decode`, `fl_utf8encode`, `fl_utf8fromwc`, `fl_utf_tolower` and
+  `fl_utf_toupper` ([FL]/FL/fl_utf8.h#L66-L154): Scala strings do the same work, but FLTK's case
+  tables ([FL]/src/xutf8/headers/case.h) are their own, so `fltktest/Utf8` changes case with Java's
+  per-character mapping (the same result for its string; its check compares with FLTK's tables'
+  result) and writes `fl_utf8decode` out, CP1252 fallback included ([FL]/src/fl_utf8.cxx#L724-L796).
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 
 Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1 (rechecked each entry

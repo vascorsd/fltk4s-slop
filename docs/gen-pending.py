@@ -79,6 +79,7 @@ SAFETY_NOTES = {
     "test/mandelbrot.cxx": "safety: a button prints (`Fl_Printer`); the self-test must not press it",
     "test/tree.fl": "safety: a button reads an `Fl_Preferences` file the user picks (read only)",
     "test/file_chooser.cxx": "safety: its PDF and PostScript previews run Ghostscript (`fl_system`) and write files in the home directory; a port must leave them out",
+    "test/utf8.cxx": "safety: reads a starting code point from the command line (argv); a port must not",
     "examples/howto-drag-and-drop.cxx": "safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`)",
 }
 # A pending program that matches one of these and isn't listed above gets a

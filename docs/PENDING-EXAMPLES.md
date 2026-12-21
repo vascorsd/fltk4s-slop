@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 105 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 5 pending, 7 pending (FLUID) (167 programs).
+Summary: 106 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 4 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -122,6 +122,7 @@ Summary: 105 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 5
 | [`test/tiled_image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tiled_image.cxx) | 87 | Fl_Tiled_Image test program | ported | `moonfltk/tiled_image_demo_check` |
 | [`test/twowin.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/twowin.cxx) | 54 | Cross-window focus test program | ported | `fltktest/two_win_check` |
 | [`test/unittest_symbol.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/unittest_symbol.cxx) | 93 | Unit tests | ported | `moonfltk/unittest_symbol_check` |
+| [`test/utf8.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/utf8.cxx) | 728 | UTF-8 test program | ported | `fltktest/utf8_check` |
 | [`test/windowfocus.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/windowfocus.cxx) | 58 | Cross-window show/focus test program | ported | `fltktest/window_focus_check` |
 | [`test/wizard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/wizard.cxx) | 66 | (no description line) | ported | `fltktest/wizard_check` |
 | [`examples/chart-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/chart-simple.cxx) | 66 | Demonstrate how to use Fl_Chart in fltk | covered | `rs/charts` (a chart and a choice switching its type) |
@@ -178,7 +179,6 @@ Summary: 105 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 5
 | [`test/device.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/device.cxx) | 786 | Device test program | pending | safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not |
 | [`test/editor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/editor.cxx) | 1105 | A simple text editor program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
-| [`test/utf8.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/utf8.cxx) | 728 | UTF-8 test program | pending |  |
 | [`test/checkers.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/checkers.cxx) | 1363 | Checkers game | pending (FLUID) | UI in `checkers_pieces.fl`: translate it by hand |
 | [`test/keyboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/keyboard.cxx) | 154 | Keyboard/event test program | pending (FLUID) | UI in `keyboard_ui.fl`: translate it by hand |
 | [`test/mandelbrot.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/mandelbrot.cxx) | 284 | Mandelbrot set demo | pending (FLUID) | UI in `mandelbrot_ui.fl`: translate it by hand; safety: a button prints (`Fl_Printer`); the self-test must not press it |

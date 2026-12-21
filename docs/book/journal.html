@@ -442,7 +442,9 @@ contrast independently and compares all 256 label colors in each mode; cfltk has
 <code>fl_lightness</code>, so the port computes it in Scala.
 table (test/table.cxx, exercisetablerow): its check drives every input, check button and
 choice, reads the cells&#x27; colors back from the screen, and expects the callback FLTK runs
-for each resized row or column (<code>CONTEXT_RC_RESIZE</code>, the table being <code>FL_WHEN_CHANGED</code>).</li>
+for each resized row or column (<code>CONTEXT_RC_RESIZE</code>, the table being <code>FL_WHEN_CHANGED</code>).
+utf8, without its command-line starting point (argv). cfltk has none of FLTK&#x27;s UTF-8
+helpers; the port uses Scala&#x27;s, checked against FLTK&#x27;s own case tables for its string.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -502,7 +504,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 12 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 11 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>
