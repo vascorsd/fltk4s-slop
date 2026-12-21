@@ -404,7 +404,9 @@ flushes first).
 <code>test/forms.cxx</code> is blocked: 4 of the 18 Forms objects it shows aren&#x27;t in cfltk.
 native-filechooser, with a new <code>Image.loadSystemIcons</code> (cfltk&#x27;s <code>Fl_load_system_icons</code>); its
 check tests the choosers&#x27; setup and the reports without opening the native dialog.
-The three <code>examples/animgifimage*.cxx</code> are blocked: cfltk has no frame access or <code>canvas()</code> setter.</li>
+The three <code>examples/animgifimage*.cxx</code> are blocked: cfltk has no frame access or <code>canvas()</code> setter.
+offscreen: its check reads the offscreen and the window back; line edges are antialiased, so
+only the lines&#x27; solid middles are compared with the color map.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -464,7 +466,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 24 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 23 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>
