@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 92 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 22 pending, 7 pending (FLUID) (167 programs).
+Summary: 92 ported, 8 covered, 18 blocked, 17 not a program, 4 skip (safety), 21 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -127,6 +127,7 @@ Summary: 92 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 22
 | [`test/CubeView.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/CubeView.cxx) | 167 | CubeView class implementation | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
 | [`test/cairo_test.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/cairo_test.cxx) | 219 | Cairo drawing test program | blocked | needs Cairo, which the prebuilt cfltk libraries don't include |
 | [`test/cube.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/cube.cxx) | 441 | OpenGL test program | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
+| [`test/forms.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/forms.cxx) | 193 | Another forms demo | blocked | shows all 18 Forms objects, and 4 of them are not in cfltk: `Fl_FormsBitmap`, `Fl_FormsText`, `Fl_Positioner`, `Fl_Timer` (FINDINGS §9) |
 | [`test/fractals.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fractals.cxx) | 826 | Fractal drawing demo | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
 | [`test/fracviewer.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fracviewer.cxx) | 534 | (no description line) | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
 | [`test/fullscreen.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fullscreen.cxx) | 363 | (no description line) | blocked | OpenGL: the prebuilt cfltk libraries have no GL support |
@@ -169,7 +170,6 @@ Summary: 92 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 22
 | [`test/editor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/editor.cxx) | 1105 | A simple text editor program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/file_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/file_chooser.cxx) | 412 | File chooser test program | pending |  |
 | [`test/fonts.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fonts.cxx) | 378 | Font demo program | pending | safety: Save writes a file the user picks; the self-test must not save |
-| [`test/forms.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/forms.cxx) | 193 | Another forms demo | pending |  |
 | [`test/handle_keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_keys.cxx) | 406 | Keyboard event test program | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
 | [`test/menubar.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx) | 308 | Menubar test program | pending |  |
 | [`test/native-filechooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/native-filechooser.cxx) | 169 | Simple test of the Fl_Native_File_Chooser | pending |  |

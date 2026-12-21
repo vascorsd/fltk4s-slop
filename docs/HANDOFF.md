@@ -138,7 +138,7 @@ Smaller and provable first.
     run (2026-12-19); 86 reruns all passed. The likely cause, since fixed: the core harness counted
     the self-test's deadline from process start, so a slow start left it less time. If it recurs,
     smoke.sh now names the signal.
-6. **More FLTK programs** (29 pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md): 22 in C++, from
+6. **More FLTK programs** (28 pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md): 21 in C++, from
    152 to 1,443 lines, and 7 whose UI is a FLUID `.fl` file to translate by hand), each after a
    safety read; the notes say what a port must leave out. 4 are skipped for safety (processes, the
    clipboard). Ported from FLUID files so far (2026-12-21): `test/fast_slow.fl`, `test/resize.fl`,

@@ -731,6 +731,9 @@ which do nothing.</li>
 ([FL]/FL/fl_ask.H#L113-L114): cfltk&#x27;s positioned dialogs pass <code>center = 0</code>, so a dialog&#x27;s top
 left corner can be placed but a dialog can&#x27;t be centered over a window. Nor the <code>maxchar</code> forms
 of <code>fl_input</code> and <code>fl_password</code> ([FL]/FL/fl_ask.H#L73-L76). Both are left out of <code>fltktest/Ask</code>.</li>
+<li>The Forms compatibility widgets <code>Fl_FormsBitmap</code>, <code>Fl_FormsText</code> and <code>Fl_Timer</code>
+([FL]/FL/forms.H#L389, #L812, #L815), and <code>Fl_Positioner</code> ([FL]/FL/Fl_Positioner.H): no
+functions for them in cfltk. FLTK&#x27;s <code>test/forms.cxx</code>, which shows them all, is left unported.</li>
 <li><code>Fl::remove_next_timeout</code> (<a href="https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0">Fl</a>).</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>

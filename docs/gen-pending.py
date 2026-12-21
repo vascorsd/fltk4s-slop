@@ -42,6 +42,7 @@ BLOCKED = {
     "examples/howto-add_fd-and-popen.cxx": "cfltk has no `Fl::add_fd`",
     "examples/howto-parse-args.cxx": "cfltk has no `Fl::args(argc, argv, i, cb)`, `Fl::arg` or `Fl::help`",
     "test/list_visuals.cxx": "X11 only: lists the display's visuals with Xlib calls, and on other systems shows an alert saying so",
+    "test/forms.cxx": "shows all 18 Forms objects, and 4 of them are not in cfltk: `Fl_FormsBitmap`, `Fl_FormsText`, `Fl_Positioner`, `Fl_Timer` (FINDINGS §9)",
 }
 
 # Not standalone programs.
