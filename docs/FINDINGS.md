@@ -643,6 +643,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   them the same way from bound getters. cfltk's custom items also run FLTK's own
   `draw_item_content` before the callback ([CF]/src/cfl_tree.cpp#L631-L638), so the callback draws
   over a label already drawn.
+- `Fl_Widget::draw_label()` (protected, [FL]/FL/Fl_Widget.H#L227), so a draw hook can't draw the
+  label at a chosen point of its own drawing; `fltktest/RotatedText` lets the Frame's own draw
+  (box, then label) run first and draws over it.
 - `fl_message_position(widget)` and the `center` argument of `fl_message_position(x, y, center)`
   ([FL]/FL/fl_ask.H#L113-L114): cfltk's positioned dialogs pass `center = 0`, so a dialog's top
   left corner can be placed but a dialog can't be centered over a window. Nor the `maxchar` forms
