@@ -315,6 +315,11 @@ The tags and commits are listed in the README's "History" section.
       table-spreadsheet-with-keyboard-nav: its check reads the cells' colors back from the window
       (the selection yellow, totals included); clicks and keys on cells stay unchecked, as for
       table-spreadsheet (cfltk can't set event data).
+      fonts, with a new `Font.fontNameAndStyle` (cfltk's `Fl_get_font_name2`, the bold and italic
+      flags). Its check reads the sample's font and size from an SVG drawing of it, writes Save's
+      output to a temp file without the dialog, and reads the editor's letter back from the screen:
+      that needed an event-loop turn after showing the editor, or the read-back was empty and the
+      pixel check silently skipped (a sabotage showed it).
 
 ## Key decisions, and why
 
@@ -375,7 +380,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 17 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 16 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

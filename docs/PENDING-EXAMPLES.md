@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 100 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 10 pending, 7 pending (FLUID) (167 programs).
+Summary: 101 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 9 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -69,6 +69,7 @@ Summary: 100 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 1
 | [`test/flex_demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_demo.cxx) | 162 | Fl_Flex demo program | ported | `fltktest/flex_demo_check` |
 | [`test/flex_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_login.cxx) | 142 | Fl_Flex demo program | ported | `fltktest/flex_login_check` |
 | [`test/fltk-versions.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fltk-versions.cxx) | 142 | Library version test program | ported | `fltktest/fltk_versions_check` |
+| [`test/fonts.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fonts.cxx) | 378 | Font demo program | ported | `fltktest/fonts_check` |
 | [`test/grid_alignment.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_alignment.cxx) | 203 | Fl_Grid demo program | ported | `fltktest/grid_alignment_check` |
 | [`test/grid_buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_buttons.cxx) | 75 | Fl_Grid demo program | ported | `fltktest/grid_buttons_check` |
 | [`test/grid_dialog.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_dialog.cxx) | 160 | Fl_Grid based dialog window | ported | `fltktest/grid_dialog_check` |
@@ -174,7 +175,6 @@ Summary: 100 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 1
 | [`test/device.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/device.cxx) | 786 | Device test program | pending | safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not |
 | [`test/editor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/editor.cxx) | 1105 | A simple text editor program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/file_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/file_chooser.cxx) | 412 | File chooser test program | pending |  |
-| [`test/fonts.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fonts.cxx) | 378 | Font demo program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/handle_keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_keys.cxx) | 406 | Keyboard event test program | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/table.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/table.cxx) | 506 | Exercise all aspects of the Fl_Table_Row widget | pending |  |

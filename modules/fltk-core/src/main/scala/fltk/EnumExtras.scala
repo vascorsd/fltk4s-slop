@@ -90,6 +90,18 @@ trait FontExtras:
   extension (f: Font)
     /** FLTK's name for it. */
     def fontName: String = { App.checkThread(); val n = fl.Fl_get_font_name(f.code); if n == null then "" else fromCString(n) }
+    /** FLTK's readable name, and whether the font is bold and italic
+      * (`Fl::get_font_name(f, &attributes)`). Each platform decides: on macOS
+      * from "Bold", "Italic" or "Oblique" in the font's name
+      * (`src/drivers/Quartz/Fl_Quartz_Graphics_Driver_font.cxx:148-162`).
+      */
+    def fontNameAndStyle: (String, Boolean, Boolean) =
+      App.checkThread()
+      Zone {
+        val attrs = alloc[CInt](1)
+        val n     = fl.Fl_get_font_name2(f.code, attrs)
+        (if n == null then "" else fromCString(n), (!attrs & 1) != 0, (!attrs & 2) != 0) // FL_BOLD, FL_ITALIC
+      }
 
 trait EventExtras
 

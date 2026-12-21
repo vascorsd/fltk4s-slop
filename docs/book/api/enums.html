@@ -925,6 +925,7 @@ Values come straight from FLTK. An opaque Int, so unknown values pass through.</
 <li><span class="target" id="Font.byName"></span><code>def byName(name: String): Option[Font]</code>: The font with that name (as in <code>all</code>), if loaded.</li>
 <li><span class="target" id="Font.set"></span><code>def set(slot: Font, name: String): Unit</code>: Replaces font <code>slot</code> with a system font by name (e.g.</li>
 <li><span class="target" id="Font.fontName"></span><code>def fontName: String</code>: FLTK&#x27;s name for it.</li>
+<li><span class="target" id="Font.fontNameAndStyle"></span><code>def fontNameAndStyle: (String, Boolean, Boolean)</code>: FLTK&#x27;s readable name, and whether the font is bold and italic (<code>Fl::get_font_name(f, &amp;attributes)</code>).</li>
 <li><span class="target" id="Font.code"></span><code>def code: Int</code></li>
 <li><span class="target" id="Font.bar"></span><code>def |(o: Font): Font</code></li>
 <li><span class="target" id="Font.amp"></span><code>def &amp;(o: Font): Font</code></li>
