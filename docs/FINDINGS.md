@@ -622,6 +622,24 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   `Fl_Widget_Tracker_new` instead (8.1).
 - **Source:** [research/fltk-docs.md](research/fltk-docs.md) N1 (read in the source, not run).
 
+### 8.12 A new `SysMenuBar` while the deleted one is queued for deletion (binding pitfall, HIGH)
+
+- **Where:** FLTK keeps one system menu bar: on macOS the `Fl_Sys_Menu_Bar` constructor deletes the
+  previous one ([FL]/src/Fl_Sys_Menu_Bar.cxx#L30-L42). Deleting one in a callback (8.7), or one FLTK
+  created, goes through `Fl::delete_widget`, which only queues it until the event loop runs
+  ([FL]/src/Fl.cxx#L1823-L1851, [FL]/src/Fl_System_Driver.cxx#L357) and doesn't notice that it was
+  deleted in between.
+- **Effect:** deleting the system menu bar and creating a new one in the same callback deletes the old
+  one twice: the program crashed with signal 11 at the next event-loop turn (seen as a crash after
+  showing a window again). FLTK's `test/menubar.cxx` does it in two callbacks (its "Use:" choice),
+  which is fine; its port's check switched both ways in one.
+- **Here:** `SysMenuBar(...)` throws `IllegalStateException` while an earlier one is still queued
+  (tracked with `Fl_Widget_Tracker`): create the new one from a later callback, `App.addTimeout(0)`.
+  The check is the same on every platform, though only macOS has the driver that deletes
+  ([FL]/src/Fl_System_Driver.H#L218).
+- **Test:** `regress/sys_menu_bar_recreate`; `fltktest/menubar` switches to the window menu bar and
+  back.
+
 ## 9. Missing from cfltk 1.5.24 (no C function)
 
 - `Fl_gc` on Linux: see 15.1.

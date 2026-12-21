@@ -306,6 +306,10 @@ The tags and commits are listed in the README's "History" section.
       the GUI empties the queues in batches. It peaks at about 370 MB and stays there (sampled for 30 s):
       about 90 MB with no threads started, about 230 MB with the threads not allocating, and the
       48 MB heap cap changes nothing; the per-thread cost wasn't looked into further.
+      menubar: its check switched to the window's menu bar and back to the system one in one
+      callback, and crashed later: FLTK only queues a widget deleted in a callback, and a new
+      `Fl_Sys_Menu_Bar` deletes the old one at once, so it was freed twice. `SysMenuBar(...)` now
+      refuses while the old one is queued (FINDINGS 8.12, `regress/sys_menu_bar_recreate`).
 
 ## Key decisions, and why
 
@@ -366,7 +370,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 20 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 19 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

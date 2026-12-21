@@ -130,3 +130,50 @@ object RebuildSubmenu extends harness.Example:
     assert(log.toList == List("file1-20"), s"log $log")
     assert(bar.findItem("Recent/one").isEmpty)
     assert(bar.findItem("File/Quit").isDefined)
+
+/** A system menu bar deleted in a callback, then a new one in the same
+  * callback. The deletion is only queued (`Fl::delete_widget`) and the new
+  * one's constructor deletes the old one at once (FLTK keeps one), so the
+  * queue would free it a second time: a crash once the event loop runs.
+  * `SysMenuBar(...)` throws instead; after an event-loop turn it works.
+  * Found porting `test/menubar.cxx` (FINDINGS 8.12).
+  */
+object SysMenuBarRecreate extends harness.Example:
+  def source = harness.Source.regression(
+    "a new SysMenuBar while the deleted one is queued",
+    harness.Ref("Fl_Sys_Menu_Bar's constructor deletes the previous one", harness.Project.Fltk.url("src/Fl_Sys_Menu_Bar.cxx#L30-L42")),
+    harness.Ref("Fl::delete_widget only queues the widget", harness.Project.Fltk.url("src/Fl.cxx#L1823-L1851")),
+    harness.Ref("our guard", "modules/fltk-core/src/main/scala/fltk/Menu.scala"),
+  )
+
+  private var win: Window       = null
+  private var button: Button    = null
+  private var first: SysMenuBar = null
+  private var refused           = ""
+
+  def run(): Unit =
+    win = Window(100, 100, 300, 200, "sys menu bar again")
+    button = Button(10, 10, 200, 30, "replace the menu bar")
+    // in a callback, delete() is only queued
+    button.setCallback { _ =>
+      first.delete()
+      try { SysMenuBar(0, 0, 0, 30); refused = "no" }
+      catch case e: IllegalStateException => refused = e.getMessage
+    }
+    win.end()
+    win.show()
+    App.run()
+
+  override def selfTest(): Unit =
+    first = SysMenuBar(0, 0, 0, 30)
+    first.add("First/one")(_ => ())
+    button.doCallback()
+    assert(first.isDeleted)
+    assert(refused.contains("queued"), s"a new SysMenuBar while the old one is queued must throw: $refused")
+    App.waitFor(0.05) // an event-loop turn: FLTK deletes the queued widgets
+    val second = SysMenuBar(0, 0, 0, 30)
+    second.add("Second/two")(_ => ())
+    assert(second.findIndex("Second/two") > 0)
+    // the window still hides and shows (where the crash showed up)
+    win.hide(); App.waitFor(0.05); win.show(); App.waitFor(0.05)
+    second.delete()

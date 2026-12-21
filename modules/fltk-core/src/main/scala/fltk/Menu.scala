@@ -4,7 +4,7 @@ import scala.collection.mutable
 import scala.scalanative.unsafe.*
 import scala.scalanative.unsigned.*
 
-import fltk.ops.MenuOps
+import fltk.ops.{MenuOps, Raw}
 import fltk.sys.{fl, menu as sysMenu, Fl_Menu_Item}
 
 /** Menus (Rust's `MenuExt`): MenuBar, MenuButton, Choice, SysMenuBar.
@@ -285,7 +285,34 @@ trait SysMenuBarMethods:
     val data = MenuCallbacks.register(key, _ => f(self))
     sysMenu.Fl_Sys_Menu_Bar_about(q.asInstanceOf[Ptr[fltk.sys.Fl_Sys_Menu_Bar]], MenuCallbacks.trampoline, data)
 
-trait SysMenuBarStatics:
+trait SysMenuBarStatics extends WidgetCompanion[SysMenuBar]:
+  // Trackers of system menu bars handed to Fl::delete_widget and not yet deleted.
+  private var queued: List[Ptr[fltk.sys.Fl_Widget_Tracker]] = Nil
+
+  private[fltk] def deletionQueued(q: Raw): Unit =
+    queued ::= fl.Fl_Widget_Tracker_new(q.asInstanceOf[Ptr[fltk.sys.Fl_Widget]])
+
+  /** Creates the system menu bar. FLTK keeps one: the constructor deletes the
+    * previous one (`src/Fl_Sys_Menu_Bar.cxx:30-42`). A system menu bar deleted
+    * in a callback (or created by FLTK) is only queued for deletion
+    * (`Fl::delete_widget`), until the event loop runs: the constructor would
+    * delete it now and the queue a second time, crashing the program. That
+    * case throws `IllegalStateException`: create the new one from a later
+    * callback (`App.addTimeout(0)`) (FINDINGS 8.12).
+    */
+  override def apply(x: Int, y: Int, w: Int, h: Int, label: String): SysMenuBar =
+    App.checkThread()
+    queued = queued.filter { t =>
+      val gone = fl.Fl_Widget_Tracker_deleted(t) != 0
+      if gone then fl.Fl_Widget_Tracker_delete(t)
+      !gone
+    }
+    if queued.nonEmpty then
+      throw IllegalStateException(
+        "a deleted SysMenuBar is still queued for deletion; FLTK would delete it twice. " +
+          "Create the new one after the event loop ran (App.addTimeout(0))")
+    super.apply(x, y, w, h, label)
+
   /** macOS: whether windows get a Window menu and tabs. */
   def setWindowMenuStyle(style: WindowMenuStyle): Unit =
     App.checkThread(); sysMenu.Fl_Sys_Menu_Bar_set_window_menu_style(style.code)

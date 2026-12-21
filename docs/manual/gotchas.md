@@ -178,6 +178,15 @@ In one callback, `group.delete()` then `child.delete()`: the group's deletion is
 child with it, so the second call only kills the child's handle. **Fixed in code.**
 [Findings 8.10](../FINDINGS.md#810-deleting-a-parent-and-then-its-child-in-the-same-callback-binding-pitfall-med). Test: [`regress/research_fixes`](../EXAMPLES.md#regress-research-fixes).
 
+### Replacing the system menu bar in one callback
+
+FLTK keeps one system menu bar, and on macOS a new `SysMenuBar` deletes the previous one. If that
+one was deleted in the same callback, its deferred deletion would free it a second time and crash.
+`SysMenuBar(...)` throws `IllegalStateException` while the old one is still queued: create the new
+one from a later callback (`App.addTimeout(0)`). **Guarded.**
+[Findings 8.12](../FINDINGS.md#812-a-new-sysmenubar-while-the-deleted-one-is-queued-for-deletion-binding-pitfall-high).
+Test: [`regress/sys_menu_bar_recreate`](../EXAMPLES.md#regress-sys-menu-bar-recreate).
+
 ### `show()` inside `within`
 
 Showing a window for the first time makes FLTK forget the current group, so widgets created after

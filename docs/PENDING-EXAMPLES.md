@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 97 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 13 pending, 7 pending (FLUID) (167 programs).
+Summary: 98 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 12 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -82,6 +82,7 @@ Summary: 97 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 13
 | [`test/label.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/label.cxx) | 238 | Label test program | ported | `fltktest/label_check` |
 | [`test/line_style.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style.cxx) | 162 | Line style demo | ported | `fltktest/line_style_test_check` |
 | [`test/line_style_docs.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style_docs.cxx) | 151 | Line style image (docs) | ported | `fltktest/line_style_docs_check` |
+| [`test/menubar.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx) | 308 | Menubar test program | ported | `fltktest/menubar_check` |
 | [`test/message.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/message.cxx) | 54 | Message test program | ported | `fltktest/message_check` |
 | [`test/minimum.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/minimum.cxx) | 67 | Minimal update test program | ported | `fltktest/minimum_check` |
 | [`test/native-filechooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/native-filechooser.cxx) | 169 | Simple test of the Fl_Native_File_Chooser | ported | `fltktest/native_filechooser_check` |
@@ -175,7 +176,6 @@ Summary: 97 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 13
 | [`test/file_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/file_chooser.cxx) | 412 | File chooser test program | pending |  |
 | [`test/fonts.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fonts.cxx) | 378 | Font demo program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/handle_keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_keys.cxx) | 406 | Keyboard event test program | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
-| [`test/menubar.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx) | 308 | Menubar test program | pending |  |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/table.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/table.cxx) | 506 | Exercise all aspects of the Fl_Table_Row widget | pending |  |
 | [`test/utf8.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/utf8.cxx) | 728 | UTF-8 test program | pending |  |

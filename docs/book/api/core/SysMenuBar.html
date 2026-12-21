@@ -99,6 +99,20 @@
 <li><a href="../sys/menu.html#Fl_Sys_Menu_Bar_about"><code>Fl_Sys_Menu_Bar_about</code></a> → C++ <code>Fl_Sys_Menu_Bar::about</code> — cfltk: <code>self-&gt;about(cb, data)</code></li>
 </ul>
 <h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
+<h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> apply(x: Int, y: Int, w: Int, h: Int, label: String): SysMenuBar</code></pre>
+<p>Creates the system menu bar. FLTK keeps one: the constructor deletes the
+previous one (<code>src/Fl_Sys_Menu_Bar.cxx:30-42</code>). A system menu bar deleted
+in a callback (or created by FLTK) is only queued for deletion
+(<code>Fl::delete_widget</code>), until the event loop runs: the constructor would
+delete it now and the queue a second time, crashing the program. That
+case throws <code>IllegalStateException</code>: create the new one from a later
+callback (<code>App.addTimeout(0)</code>) (FINDINGS 8.12).</p>
+<p><em>From <code>SysMenuBarStatics</code>.</em></p>
+<ul>
+<li><a href="../sys/fl.html#Fl_Widget_Tracker_deleted"><code>Fl_Widget_Tracker_deleted</code></a> → C++ <code>Fl_Widget_Tracker::deleted</code> — cfltk: <code>self-&gt;deleted()</code></li>
+<li><a href="../sys/fl.html#Fl_Widget_Tracker_delete"><code>Fl_Widget_Tracker_delete</code></a> → C++ cfltk: <code>delete self</code></li>
+</ul>
 <h3 id="setWindowMenuStyle"><a class="anchor" href="#setWindowMenuStyle"><code>setWindowMenuStyle</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> setWindowMenuStyle(style: WindowMenuStyle): Unit</code></pre>
 <p>macOS: whether windows get a Window menu and tabs.</p>

@@ -16,7 +16,7 @@
 FLTK GUIs from Scala Native, in three layers that mirror Rust's `fltk-sys` / `fltk`, plus a cats-effect + fs2 layer on top.
 
 ```
-examples/ports (174 ports) + upstream (their checks, 89 tests)   examples/demo  examples/stress  examples/plain  examples/soak
+examples/ports (175 ports) + upstream (their checks, 58 tests)   examples/demo  examples/stress  examples/plain  examples/soak
                      \                                      |               |              |
   modules/fltk-effect   cats-effect + fs2: IO, Resource, Streams          (package fltk.effect)
             |
@@ -150,9 +150,9 @@ Every example is a faithful port, a standalone program in `examples/ports/src/ma
 | `cfltk/` | cfltk's own C examples (hello, counter, deleter, handler, handler2, cthreads, img), ported at the `fltk.sys` level | 7 |
 | `go/`, `sevenguis/` | go-fltk examples and its 7GUIs (counter, temperature, flight booker, timer, CRUD) | 14 |
 | `fltkhs/`, `zfltk/`, `moonfltk/`, `c3cfltk/` | Haskell, Zig, Lua and C3 bindings' examples | 16 |
-| `fltktest/` | FLTK's own `test/` programs (C++ or FLUID), ported directly | 62 |
+| `fltktest/` | FLTK's own `test/` programs (C++ or FLUID), ported directly | 63 |
 | `fltkexamples/` | FLTK's own `examples/` programs (C++ or FLUID), ported directly | 25 |
-| `regress/` | Regression tests for bugs other bindings hit, bugs found here, and the gotchas in FINDINGS §13 | 47 |
+| `regress/` | Regression tests for bugs other bindings hit, bugs found here, and the gotchas in FINDINGS §13 | 49 |
 | `learn/` | Checks for the standalone recipes and tutorial steps in `examples/learn` (they drive each program from outside) | 68 |
 | `upstreambugs/` | Upstream bugs from [docs/FINDINGS.md](docs/FINDINGS.md) shown to be still present, through the raw C API. Each fails once upstream fixes its bug | 9 |
 

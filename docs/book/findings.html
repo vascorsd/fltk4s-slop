@@ -690,6 +690,24 @@ that parameter ([FL]/src/Fl.cxx#L1925-L1936). FLTK requires the address of a lon
 <code>Fl_Widget_Tracker_new</code> instead (8.1).</li>
 <li><strong>Source:</strong> <a href="fltk-docs.html">research/fltk-docs.md</a> N1 (read in the source, not run).</li>
 </ul>
+<h3 id="812-a-new-sysmenubar-while-the-deleted-one-is-queued-for-deletion-binding-pitfall-high"><a class="anchor" href="#812-a-new-sysmenubar-while-the-deleted-one-is-queued-for-deletion-binding-pitfall-high">8.12 A new <code>SysMenuBar</code> while the deleted one is queued for deletion (binding pitfall, HIGH)</a></h3>
+<ul>
+<li><strong>Where:</strong> FLTK keeps one system menu bar: on macOS the <code>Fl_Sys_Menu_Bar</code> constructor deletes the
+previous one ([FL]/src/Fl_Sys_Menu_Bar.cxx#L30-L42). Deleting one in a callback (8.7), or one FLTK
+created, goes through <code>Fl::delete_widget</code>, which only queues it until the event loop runs
+([FL]/src/Fl.cxx#L1823-L1851, [FL]/src/Fl_System_Driver.cxx#L357) and doesn&#x27;t notice that it was
+deleted in between.</li>
+<li><strong>Effect:</strong> deleting the system menu bar and creating a new one in the same callback deletes the old
+one twice: the program crashed with signal 11 at the next event-loop turn (seen as a crash after
+showing a window again). FLTK&#x27;s <code>test/menubar.cxx</code> does it in two callbacks (its &quot;Use:&quot; choice),
+which is fine; its port&#x27;s check switched both ways in one.</li>
+<li><strong>Here:</strong> <code>SysMenuBar(...)</code> throws <code>IllegalStateException</code> while an earlier one is still queued
+(tracked with <code>Fl_Widget_Tracker</code>): create the new one from a later callback, <code>App.addTimeout(0)</code>.
+The check is the same on every platform, though only macOS has the driver that deletes
+([FL]/src/Fl_System_Driver.H#L218).</li>
+<li><strong>Test:</strong> <code>regress/sys_menu_bar_recreate</code>; <code>fltktest/menubar</code> switches to the window menu bar and
+back.</li>
+</ul>
 <h2 id="9-missing-from-cfltk-1524-no-c-function"><a class="anchor" href="#9-missing-from-cfltk-1524-no-c-function">9. Missing from cfltk 1.5.24 (no C function)</a></h2>
 <ul>
 <li><code>Fl_gc</code> on Linux: see 15.1.</li>

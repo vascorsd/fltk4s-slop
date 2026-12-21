@@ -288,13 +288,12 @@ abstract class Widget private[fltk] (private[fltk] val ptr0: Raw, private[fltk] 
     if parent.exists(_.isDeleted) then { markDeleted(); return }
     parent.foreach(_.remove(this))
     val q = ptr0
-    if Callbacks.depth > 0 then
+    if Callbacks.depth > 0 || !isDerived then
       markDeleted()
+      // Fl::delete_widget only queues it: the event loop deletes it later
+      if ops eq fltk.ops.Fl_Sys_Menu_Bar then SysMenuBar.deletionQueued(q)
       fl.Fl_delete_widget(q.asInstanceOf[Ptr[Fl_Widget]])
-    else if isDerived then ops.delete(q) // our deletion callback marks it
-    else
-      markDeleted()
-      fl.Fl_delete_widget(q.asInstanceOf[Ptr[Fl_Widget]])
+    else ops.delete(q) // our deletion callback marks it
     App.wakeIfNoWindows()
 
   /** The C++ object is gone or going: forget it, notify listeners. */

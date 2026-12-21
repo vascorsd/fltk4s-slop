@@ -220,6 +220,13 @@ Test: <a href="examples.html#regress-delete-then-nested-loop"><code>regress/dele
 <p>In one callback, <code>group.delete()</code> then <code>child.delete()</code>: the group&#x27;s deletion is deferred and takes the
 child with it, so the second call only kills the child&#x27;s handle. <strong>Fixed in code.</strong>
 <a href="findings.html#810-deleting-a-parent-and-then-its-child-in-the-same-callback-binding-pitfall-med">Findings 8.10</a>. Test: <a href="examples.html#regress-research-fixes"><code>regress/research_fixes</code></a>.</p>
+<h3 id="replacing-the-system-menu-bar-in-one-callback"><a class="anchor" href="#replacing-the-system-menu-bar-in-one-callback">Replacing the system menu bar in one callback</a></h3>
+<p>FLTK keeps one system menu bar, and on macOS a new <code>SysMenuBar</code> deletes the previous one. If that
+one was deleted in the same callback, its deferred deletion would free it a second time and crash.
+<code>SysMenuBar(...)</code> throws <code>IllegalStateException</code> while the old one is still queued: create the new
+one from a later callback (<code>App.addTimeout(0)</code>). <strong>Guarded.</strong>
+<a href="findings.html#812-a-new-sysmenubar-while-the-deleted-one-is-queued-for-deletion-binding-pitfall-high">Findings 8.12</a>.
+Test: <a href="examples.html#regress-sys-menu-bar-recreate"><code>regress/sys_menu_bar_recreate</code></a>.</p>
 <h3 id="show-inside-within"><a class="anchor" href="#show-inside-within"><code>show()</code> inside <code>within</code></a></h3>
 <p>Showing a window for the first time makes FLTK forget the current group, so widgets created after
 it inside <code>group.within { }</code> had no parent. <code>show()</code> puts the group back. <strong>Fixed in code.</strong>

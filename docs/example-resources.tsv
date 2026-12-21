@@ -69,6 +69,7 @@ fltktest/input_test	1.21	0.22	128761856	107840616
 fltktest/label	1.14	0.27	139411456	117081192
 fltktest/line_style_docs	1.18	0.24	129826816	111232104
 fltktest/line_style_test	1.18	0.23	124338176	105415784
+fltktest/menubar	1.14	0.51	182681600	159466624
 fltktest/message	0.61	0.22	112902144	39420984
 fltktest/minimum	1.13	0.17	116473856	97977472
 fltktest/native_filechooser	1.13	0.21	123142144	113919080
@@ -222,6 +223,7 @@ regress/rgb_data_lifetime	1.11	0.15	105758720	32949328
 regress/scroll_clear	1.12	0.17	116260864	93750376
 regress/set_image_copies	1.12	0.19	119603200	95618152
 regress/shortcut_command	1.11	0.15	104562688	32752720
+regress/sys_menu_bar_recreate	1.12	0.20	115474432	41124944
 regress/table_draw_cell_throws	1.13	0.17	116834304	94340224
 regress/text_buffer_text_freed	3.01	2.93	233537536	211371184
 regress/tree_item_after_remove	1.13	0.18	116359168	93881448
