@@ -272,6 +272,9 @@ The tags and commits are listed in the README's "History" section.
     - The first FLTK programs ported from FLUID files, translated by hand (fast_slow, resize,
       radio, fluid-callback). cfltk has no `set_output()` and no setter for `Fl::pushed()`
       (FINDINGS §9); FastSlow emulates an output-only slider with a handle hook.
+    - Porting `test/line_style_docs.cxx` showed `LineStyle`'s cap and join values were cfltk's
+      decimal ones, not FLTK's hex: round caps had never been round. The enum generator now
+      checks `fl_draw.H` too (FINDINGS 4.7); the paint tutorial's screenshots were redrawn.
 
 ## Key decisions, and why
 

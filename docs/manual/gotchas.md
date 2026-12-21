@@ -458,6 +458,14 @@ The enums here are generated from FLTK 1.4's `Enumerations.H` and checked agains
 code.** [Findings 4.4](../FINDINGS.md#44-box-types-stop-at-fltk-13-in-cfltk-and-fltk-rs). See
 [Versions](versions.md).
 
+### Line cap and join styles
+
+cfltk's enum gives the cap and join styles in decimal (`CapRound = 200`), but FLTK's are hex
+(`FL_CAP_ROUND = 0x200`), so with cfltk's values a line gets another cap or join. `LineStyle` here
+has FLTK's values, checked against `fl_draw.H`. **Fixed in code.**
+[Findings 4.7](../FINDINGS.md#47-line-cap-and-join-styles-have-the-wrong-values-in-cfltks-enum-cfltk-bug-fixed-here).
+Test: [`regress/line_style_values`](../EXAMPLES.md#regress-line-style-values).
+
 ## Menus
 
 ### Setting a menu item's mode by index does nothing

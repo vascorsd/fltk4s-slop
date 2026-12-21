@@ -381,6 +381,9 @@ box draws it over its children (FINDINGS §14); its check now reads the pixels.<
 <li>The first FLTK programs ported from FLUID files, translated by hand (fast_slow, resize,
 radio, fluid-callback). cfltk has no <code>set_output()</code> and no setter for <code>Fl::pushed()</code>
 (FINDINGS §9); FastSlow emulates an output-only slider with a handle hook.</li>
+<li>Porting <code>test/line_style_docs.cxx</code> showed <code>LineStyle</code>&#x27;s cap and join values were cfltk&#x27;s
+decimal ones, not FLTK&#x27;s hex: round caps had never been round. The enum generator now
+checks <code>fl_draw.H</code> too (FINDINGS 4.7); the paint tutorial&#x27;s screenshots were redrawn.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>

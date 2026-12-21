@@ -349,7 +349,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 ### 4.4 Box types stop at FLTK 1.3 in cfltk and fltk-rs
 
 - FLTK 1.4 box types (`FL_OXY_*`, `FL_ROUNDED_FRAME` variants, …) are reachable only by number.
-- **Here:** enum values are generated from FLTK's `Enumerations.H` through clang and checked against it.
+- **Here:** enum values are generated from FLTK's `Enumerations.H` (and `fl_draw.H`, 4.7) through clang and checked against it.
 
 ### 4.5 Measuring text before any font is set crashes on macOS (FLTK bug, fixed on master, HIGH)
 
@@ -379,6 +379,20 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - **Test:** `regress/draw_stacks_after_throw` (a later draw on the same surface came out clipped and
   scaled before the fix).
 - **Source:** [research/fltk-docs.md](research/fltk-docs.md) N11 (manual only).
+
+### 4.7 Line cap and join styles have the wrong values in cfltk's enum (cfltk bug, fixed here)
+
+- **Where:** cfltk's `Fl_LineStyle` gives `CapFlat = 100`, `CapRound = 200`, `CapSquare = 300`,
+  `JoinMiter = 1000`, `JoinRound = 2000`, `JoinBevel = 3000`, in decimal
+  ([CF]/include/cfltk/cfl_enums.h#L99-L111). FLTK's are hex, `0x100` to `0x3000`
+  ([FL]/FL/fl_draw.H#L262-L274), and `fl_line_style` reads them as bit fields.
+- **Effect:** a cap or join asked for with cfltk's values is another one, sometimes with stray dash
+  bits: `CapSquare` (300 = 0x12C) draws a flat cap. fltk-core had cfltk's values until
+  2026-12-21, so `LineStyle.CapRound | LineStyle.JoinRound` in the paint tutorial and the sketch pad
+  recipe didn't give round ends. (fltk-rs not checked.)
+- **Fixed here:** the enum generator (`tools/bindgen/Enums.scala`) also reads `FL/fl_draw.H` and
+  replaces the six values with FLTK's. **Test:** `regress/line_style_values` draws a thick line with
+  a square and a flat cap and reads the pixels past its end; with the old values it fails.
 
 ---
 

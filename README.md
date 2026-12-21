@@ -176,9 +176,10 @@ scala-cli run tools/bindgen -- native/fltk-sys-1.5.24/cfltk/include \
 - **`fltk-sys`:** `clang -E` expands cfltk's macros into C prototypes, and each one becomes an `@extern` method. Functions that can block are marked `@blocking`: event loops, modal dialogs, menu popups, drag and drop, and `Fl_lock` (see below).
 - **`fltk-core/ops`:** one object per cfltk type, implementing the family traits parsed from cfltk's `X_DECLARE` macros. Every call goes to the type's own symbol.
 - **`widgets.scala`, `images.scala`:** one class per type, with the families mixed in. Hand-written `trait <Class>Methods` / `<Class>Statics` traits in core are mixed in automatically.
-- **`enums.scala`:** every `cfl_enums.h` enum. Values are checked against FLTK 1.4's `Enumerations.H`, compiled with clang. The check found and fixed these upstream errors, which are also in Rust's crate:
+- **`enums.scala`:** every `cfl_enums.h` enum. Values are checked against FLTK 1.4's `Enumerations.H` and `fl_draw.H`, compiled with clang. The check found and fixed these upstream errors (the first two are also in Rust's crate):
   - Box types stop at FLTK 1.3. In 1.4, 56 is `_FL_OXY_UP_BOX` and `FL_FREE_BOXTYPE` is 68, not 56.
   - `Shortcut.Buttons` is `0x1f000000` in 1.4, not `0x7f000000`.
+  - Line cap and join styles are hex in FLTK (`FL_CAP_ROUND = 0x200`), decimal in cfltk (200), so cfltk's ask for another style (FINDINGS 4.7).
   - Name fixes: the `EngraveBox` typo, and `GtkRoundUp/DownBox`.
 - **No OpenGL:** the prebuilt libs have no GL, so `GlWindow`/`GlutWindow` (343 functions) are left out.
 

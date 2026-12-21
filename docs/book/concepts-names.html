@@ -207,8 +207,8 @@ in <code>cfl_enums.h</code> as <code>Fl_Color_Red</code>, and fltk-rs as <code>C
 <code>Int</code> with named constants: <a href="api/enums.html#Color.Red"><code>Color.Red</code></a>, <code>Event.Push</code>, <code>Align.Left | Align.Inside</code>,
 <code>Shortcut.Command | &#x27;s&#x27;</code> (Cmd-S on a Mac, Ctrl-S elsewhere). Any value FLTK returns is accepted, named or not, and <code>.name</code> shows the constant&#x27;s
 name or <code>Event(28)</code> for an unnamed one. The values were checked against FLTK 1.4&#x27;s own
-<code>Enumerations.H</code>, which fixed cfltk&#x27;s out-of-date box types
-(<a href="versions.html">Versions</a>).</p>
+<code>Enumerations.H</code> and <code>fl_draw.H</code>, which fixed cfltk&#x27;s out-of-date box types
+(<a href="versions.html">Versions</a>) and its line cap and join styles.</p>
 <h2 id="package-names"><a class="anchor" href="#package-names">Package names</a></h2>
 <p><code>import fltk.*</code> brings the core API into scope, and with it the raw package <code>fltk.sys</code>, which shadows
 Scala&#x27;s <code>sys</code>. Write <code>scala.sys.exit</code> after that import.</p>

@@ -77,6 +77,11 @@ object Step3 extends harness.Example:
     app.press(200, 20); app.drag(300, 120); app.release()
     val List(left, middle) = Canvas.pixels(app.canvas, (200, 70), (250, 70))
     assert(Canvas.dark(left) && middle == Canvas.White, s"ellipse: left $left, middle $middle")
+    // A click without a drag: a zero-length line, which the round cap makes a dot.
+    Find.press(app.toolButtons(0))
+    app.press(400, 300); app.release()
+    val List(dot, beside) = Canvas.pixels(app.canvas, (400, 300), (401, 300))
+    assert(Canvas.dark(dot) && Canvas.dark(beside), s"a click drew no dot: $dot, $beside")
 
 /** Paint, step 4: colour, width, eraser. */
 object Step4 extends harness.Example:

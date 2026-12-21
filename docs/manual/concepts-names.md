@@ -141,8 +141,8 @@ in `cfl_enums.h` as `Fl_Color_Red`, and fltk-rs as `Color::Red`. In `fltk-core` 
 `Int` with named constants: [`Color.Red`](api:Color.Red), `Event.Push`, `Align.Left | Align.Inside`,
 `Shortcut.Command | 's'` (Cmd-S on a Mac, Ctrl-S elsewhere). Any value FLTK returns is accepted, named or not, and `.name` shows the constant's
 name or `Event(28)` for an unnamed one. The values were checked against FLTK 1.4's own
-`Enumerations.H`, which fixed cfltk's out-of-date box types
-([Versions](versions.md)).
+`Enumerations.H` and `fl_draw.H`, which fixed cfltk's out-of-date box types
+([Versions](versions.md)) and its line cap and join styles.
 
 ## Package names
 

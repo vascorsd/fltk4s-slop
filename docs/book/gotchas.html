@@ -430,6 +430,12 @@ Test: <a href="examples.html#upstreambugs-pop-current-returns-null"><code>upstre
 The enums here are generated from FLTK 1.4&#x27;s <code>Enumerations.H</code> and checked against it. <strong>Fixed in
 code.</strong> <a href="findings.html#44-box-types-stop-at-fltk-13-in-cfltk-and-fltk-rs">Findings 4.4</a>. See
 <a href="versions.html">Versions</a>.</p>
+<h3 id="line-cap-and-join-styles"><a class="anchor" href="#line-cap-and-join-styles">Line cap and join styles</a></h3>
+<p>cfltk&#x27;s enum gives the cap and join styles in decimal (<code>CapRound = 200</code>), but FLTK&#x27;s are hex
+(<code>FL_CAP_ROUND = 0x200</code>), so with cfltk&#x27;s values a line gets another cap or join. <code>LineStyle</code> here
+has FLTK&#x27;s values, checked against <code>fl_draw.H</code>. <strong>Fixed in code.</strong>
+<a href="findings.html#47-line-cap-and-join-styles-have-the-wrong-values-in-cfltks-enum-cfltk-bug-fixed-here">Findings 4.7</a>.
+Test: <a href="examples.html#regress-line-style-values"><code>regress/line_style_values</code></a>.</p>
 <h2 id="menus"><a class="anchor" href="#menus">Menus</a></h2>
 <h3 id="setting-a-menu-items-mode-by-index-does-nothing"><a class="anchor" href="#setting-a-menu-items-mode-by-index-does-nothing">Setting a menu item&#x27;s mode by index does nothing</a></h3>
 <p>cfltk&#x27;s <code>Fl_Menu_X_set_mode</code> calls the getter <code>mode(i)</code> instead of the setter. Item flags are set
