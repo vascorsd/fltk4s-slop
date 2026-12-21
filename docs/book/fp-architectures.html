@@ -671,6 +671,13 @@ Tests: the flight booker &quot;Book is still active right after an invalid edit&
 inactive, with no waiting; the temperature race (<code>:67-71</code>) can&#x27;t be produced by two
 back-to-back <code>handleEvent</code> calls.</p>
 <h3 id="5-conflated-drawing-for-mvu-medium-value-small"><a class="anchor" href="#5-conflated-drawing-for-mvu-medium-value-small">5. Conflated drawing for <code>Mvu</code>. Medium value, small.</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-21): done.</strong> <code>Mvu(..., drawing = Drawing.PerBatch)</code>: the messages a stream has
+ready (<code>chunks</code>) are updated together, then drawn once; a batch counts as its messages, so
+<code>after</code> and the new <code>Mvu.handled</code> are unchanged. <code>regress/effect_mvu</code>: 10 000 messages sent at
+once with a 5 ms view are all updated, drawn a handful of times, then one message gives one view.
+Named <code>Drawing</code> rather than <code>Draw</code>, which is core&#x27;s drawing API.</p>
+</blockquote>
 <pre><code class="language-scala"><span class="k">enum</span> Draw:
   <span class="k">case</span> EveryMessage   <span class="c">// today: each message drawn before the next</span>
   <span class="k">case</span> PerBatch       <span class="c">// update every queued message, then one view (HeroUI, Tyrian)</span>

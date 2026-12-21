@@ -181,7 +181,8 @@ The layer has no timer streams. cats-effect's own timers (`Stream.awakeEvery`, `
 `fltk.effect.Mvu` is a small loop for model / update / view: messages, a pure `update`, then
 `view(previous, next)`, with each message drawn before the next is handled. `fltk.effect.Loop` is
 the same with an effectful step, `(S, Msg) => IO[S]`, for state machines whose reactions are
-dialogs or files.
+dialogs or files. For bursts of messages (a drag, a timer that fell behind, a stream of results),
+`Mvu(..., drawing = Drawing.PerBatch)` updates every message already waiting, then draws once.
 
 A view can use `fltk.effect.View`: `View.field(prev, next)(_.part)(write)` writes only when that part
 of the model changed, `input.syncValue(prev, next)(_.text)` sets an input's text only when that

@@ -262,6 +262,8 @@ GUI-specific&quot;. But every fp program with state needed them, so each user wo
 <code>onError</code> observes a failure nothing awaits (<code>regress/effect_mvu</code>).</li>
 <li><strong><code>View</code>, <code>Writes</code>, <code>syncValue</code></strong>: a view writes only what changed, in one <code>gui.exec</code>
 (<code>regress/effect_view</code>).</li>
+<li><strong><code>Drawing.PerBatch</code></strong> for <code>Mvu</code>: the messages already waiting are updated together and drawn once,
+for bursts (<code>regress/effect_mvu</code>).</li>
 <li><strong><code>gui.choice2</code></strong>: <code>fl_choice</code> that gives None when the dialog is closed, so Esc is never taken for
 an answer. Used, and its dialogs answered, by the checks of <a href="tutorial-mvu.html">tutorial T6</a>.</li>
 </ul>

@@ -92,12 +92,17 @@ messages --&gt; update(model, msg): pure --&gt; view(previous, model): IO
 only what changed. An Elm-style view over stateful widgets must not write
 back what the user is typing: a value written back would be one keystroke
 behind, and an <code>Input</code> loses its undo and cursor when its value is set.</p>
-<p>Messages are handled one at a time, and each one is drawn before the next
-(no state is skipped), so a test can wait for &quot;this message is on screen&quot;
-with <a href="Mvu.html#after"><code>after</code></a>. The first view runs before any message.</p>
+<p>Messages are handled one at a time, and by default each one is drawn
+before the next (no state is skipped), so a test can wait for &quot;this
+message is on screen&quot; with <a href="Mvu.html#after"><code>after</code></a>. With <code>Drawing.PerBatch</code>, the
+messages already waiting are updated together and drawn once; <a href="Mvu.html#after"><code>after</code></a>
+still waits for its message. The first view runs before any message.</p>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="model"><a class="anchor" href="#model"><code>model</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> model: IO[M]</code></pre>
+<h3 id="handled"><a class="anchor" href="#handled"><code>handled</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> handled: IO[Long]</code></pre>
+<p>How many messages have been handled (and drawn).</p>
 <h3 id="failed"><a class="anchor" href="#failed"><code>failed</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> failed: IO[Nothing]</code></pre>
 <p>Fails with the loop&#x27;s error if it fails; never completes otherwise.</p>
@@ -107,7 +112,7 @@ with <a href="Mvu.html#after"><code>after</code></a>. The first view runs before
 that message has been handled and drawn. Returns the new model.</p>
 <h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
 <h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
-<pre><code class="language-scala"><span class="k">def</span> apply[M, Msg](init: M, messages: Stream[IO, Msg], onError: Throwable =&gt; IO[Unit] = _ =&gt; IO.unit)( update: (M, Msg) =&gt; M )(view: (Option[M], M) =&gt; IO[Unit]): Resource[IO, Mvu[M]]</code></pre>
+<pre><code class="language-scala"><span class="k">def</span> apply[M, Msg](init: M, messages: Stream[IO, Msg], onError: Throwable =&gt; IO[Unit] = _ =&gt; IO.unit, drawing: Drawing = Drawing.EveryMessage)( update: (M, Msg) =&gt; M )(view: (Option[M], M) =&gt; IO[Unit]): Resource[IO, Mvu[M]]</code></pre>
 
 <nav class="pager"><a class="prev" href="MenuEntry.html" title="MenuEntry">&larr; MenuEntry</a><a class="next" href="View.html" title="View">View &rarr;</a></nav>
 </main>

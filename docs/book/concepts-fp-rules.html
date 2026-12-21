@@ -222,7 +222,8 @@ one is hidden instead.</p>
 <p><code>fltk.effect.Mvu</code> is a small loop for model / update / view: messages, a pure <code>update</code>, then
 <code>view(previous, next)</code>, with each message drawn before the next is handled. <code>fltk.effect.Loop</code> is
 the same with an effectful step, <code>(S, Msg) =&gt; IO[S]</code>, for state machines whose reactions are
-dialogs or files.</p>
+dialogs or files. For bursts of messages (a drag, a timer that fell behind, a stream of results),
+<code>Mvu(..., drawing = Drawing.PerBatch)</code> updates every message already waiting, then draws once.</p>
 <p>A view can use <code>fltk.effect.View</code>: <code>View.field(prev, next)(_.part)(write)</code> writes only when that part
 of the model changed, <code>input.syncValue(prev, next)(_.text)</code> sets an input&#x27;s text only when that
 part changed and the input shows something else, and <code>View(gui)(writes*)</code> applies them all in one

@@ -14,6 +14,8 @@ import harness.Check
   * library: messages in order, one view per message with the previous model,
   * `after` waiting for exactly its message, and a failing step or update
   * reaching `onError` once and failing `failed` and `after` instead of hanging.
+  * `Drawing.PerBatch`: a burst of messages is updated in full but drawn a few
+  * times, counted as its messages, and `after` still waits for its own.
   */
 object EffectMvu extends EffectRegression:
   def name = "regress/effect_mvu"
@@ -52,4 +54,24 @@ object EffectMvu extends EffectRegression:
       thrown <- fltk.effect.Mvu(0, Stream(1))((_, _) => throw ArithmeticException("update"))((_, _) => IO.unit)
                   .use(_.failed.attempt.timeout(3.seconds))
       _     <- Check(thrown.left.toOption.exists(_.getMessage == "update"), s"throwing update: $thrown")
+      // PerBatch: 10 000 messages sent at once, with a view that takes 5 ms.
+      // Every one is updated; the views are a handful, not 10 000.
+      burst <- Emitter[Int].use { em =>
+                 Ref[IO].of(0).flatMap { drawn =>
+                   val view = (_: Option[Int], _: Int) => drawn.update(_ + 1) >> IO.sleep(5.millis)
+                   fltk.effect.Mvu(0, em.stream, drawing = fltk.effect.Drawing.PerBatch)(_ + _)(view).use { mvu =>
+                     for
+                       _       <- IO((1 to 10000).foreach(em.emit))
+                       _       <- mvu.handled.iterateUntil(_ == 10000).timeout(10.seconds)
+                       sum     <- mvu.model
+                       views   <- drawn.get
+                       // Quiet again: one message, one view, and after waits for it.
+                       one     <- mvu.after(em.send(7))
+                       views2  <- drawn.get
+                     yield (sum, views, one, views2 - views)
+                   }
+                 }
+               }
+      _     <- Check(burst._1 == 50005000 && burst._3 == 50005007 && burst._4 == 1, s"PerBatch: $burst")
+      _     <- Check(burst._2 > 1 && burst._2 < 100, s"PerBatch drew ${burst._2} times for 10 000 messages")
     yield ()

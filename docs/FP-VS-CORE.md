@@ -196,6 +196,8 @@ Added later (2026-12-21):
   `onError` observes a failure nothing awaits (`regress/effect_mvu`).
 - **`View`, `Writes`, `syncValue`**: a view writes only what changed, in one `gui.exec`
   (`regress/effect_view`).
+- **`Drawing.PerBatch`** for `Mvu`: the messages already waiting are updated together and drawn once,
+  for bursts (`regress/effect_mvu`).
 - **`gui.choice2`**: `fl_choice` that gives None when the dialog is closed, so Esc is never taken for
   an answer. Used, and its dialogs answered, by the checks of [tutorial T6](manual/tutorial-mvu.md).
 

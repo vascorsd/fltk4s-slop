@@ -660,6 +660,12 @@ back-to-back `handleEvent` calls.
 
 ### 5. Conflated drawing for `Mvu`. Medium value, small.
 
+> **Status (2026-12-21): done.** `Mvu(..., drawing = Drawing.PerBatch)`: the messages a stream has
+> ready (`chunks`) are updated together, then drawn once; a batch counts as its messages, so
+> `after` and the new `Mvu.handled` are unchanged. `regress/effect_mvu`: 10 000 messages sent at
+> once with a 5 ms view are all updated, drawn a handful of times, then one message gives one view.
+> Named `Drawing` rather than `Draw`, which is core's drawing API.
+
 ```scala
 enum Draw:
   case EveryMessage   // today: each message drawn before the next
