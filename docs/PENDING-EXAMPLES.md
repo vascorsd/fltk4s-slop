@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 96 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 14 pending, 7 pending (FLUID) (167 programs).
+Summary: 97 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 13 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -109,6 +109,7 @@ Summary: 96 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 14
 | [`test/scroll.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/scroll.cxx) | 129 | Fl_Scroll test program | ported | `fltktest/scroll_check` |
 | [`test/subwindow.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/subwindow.cxx) | 177 | Nested window test program | ported | `fltktest/subwindow_check` |
 | [`test/symbols.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/symbols.cxx) | 146 | Symbol test program | ported | `fltktest/symbols_check` |
+| [`test/threads.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/threads.cxx) | 194 | Threading example program | ported | `fltktest/threads_check` |
 | [`test/tile.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tile.cxx) | 134 | Fl_Tile test program | ported | `fltktest/tile_check` |
 | [`test/tiled_image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tiled_image.cxx) | 87 | Fl_Tiled_Image test program | ported | `moonfltk/tiled_image_demo_check` |
 | [`test/twowin.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/twowin.cxx) | 54 | Cross-window focus test program | ported | `fltktest/two_win_check` |
@@ -177,7 +178,6 @@ Summary: 96 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 14
 | [`test/menubar.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx) | 308 | Menubar test program | pending |  |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/table.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/table.cxx) | 506 | Exercise all aspects of the Fl_Table_Row widget | pending |  |
-| [`test/threads.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/threads.cxx) | 194 | Threading example program | pending |  |
 | [`test/utf8.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/utf8.cxx) | 728 | UTF-8 test program | pending |  |
 | [`test/checkers.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/checkers.cxx) | 1363 | Checkers game | pending (FLUID) | UI in `checkers_pieces.fl`: translate it by hand |
 | [`test/keyboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/keyboard.cxx) | 154 | Keyboard/event test program | pending (FLUID) | UI in `keyboard_ui.fl`: translate it by hand |
