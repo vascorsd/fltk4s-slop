@@ -87,13 +87,11 @@
 Flex, Grid, Pack, Scroll, Tabs, Tile, Wizard, Table, Terminal...</p>
 <p>FLTK&#x27;s implicit parenting: creating a group makes it the <em>current group</em>,
 and every widget created afterwards is added to the current group, until
-<code>end()</code>. Like in C++ and Rust:
-{{{
-val win = Window(100, 100, 400, 300, &quot;Hi&quot;)
-val btn = Button(160, 210, 80, 40, &quot;Click&quot;) // added to win
+<code>end()</code>. Like in C++ and Rust:</p>
+<pre><code class="language-scala"><span class="k">val</span> win = Window(100, 100, 400, 300, <span class="s">&quot;Hi&quot;</span>)
+<span class="k">val</span> btn = Button(160, 210, 80, 40, <span class="s">&quot;Click&quot;</span>) <span class="c">// added to win</span>
 win.end()
-win.show()
-}}}</p>
+win.show()</code></pre>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="begin"><a class="anchor" href="#begin"><code>begin</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> begin(): Unit</code></pre>

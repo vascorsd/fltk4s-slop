@@ -86,13 +86,11 @@
 <pre><code class="language-scala"><span class="k">object</span> Channel</code></pre>
 <p>A message queue from any thread to the GUI thread (Rust&#x27;s <code>app::channel</code>).</p>
 <p><code>send</code> is thread-safe and wakes the event loop; the GUI thread takes
-messages with <code>recv</code> (non-blocking), typically in a hand-written loop:
-{{{
-val (s, r) = App.channel[Msg]()
-button.emit(s, Msg.Clicked)                // or s.send(...) from any thread
-while App.waitEvent() do
-r.recv().foreach { case Msg.Clicked =&gt; ... }
-}}}</p>
+messages with <code>recv</code> (non-blocking), typically in a hand-written loop:</p>
+<pre><code class="language-scala"><span class="k">val</span> (s, r) = App.channel[Msg]()
+button.emit(s, Msg.Clicked)                <span class="c">// or s.send(...) from any thread</span>
+<span class="k">while</span> App.waitEvent() <span class="k">do</span>
+  r.recv().foreach { <span class="k">case</span> Msg.Clicked =&gt; ... }</code></pre>
 <p>Unlike Rust&#x27;s (one global queue shared by all channels), each channel has
 its own unbounded queue: no message is lost or mixed up, whatever the
 number of senders. FLTK&#x27;s own message mechanisms aren&#x27;t used (its awake

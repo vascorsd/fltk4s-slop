@@ -85,9 +85,7 @@
 <pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Mvu[M] <span class="k">private</span> (loop: Loop[M])</code></pre>
 <pre><code class="language-scala"><span class="k">object</span> Mvu</code></pre>
 <p>Model / update / view, the Elm architecture, as a small fs2 loop:</p>
-<p>{{{
-messages --&gt; update(model, msg): pure --&gt; view(previous, model): IO
-}}}</p>
+<pre><code class="language-scala">messages --&gt; update(model, msg): pure --&gt; view(previous, model): IO</code></pre>
 <p><code>view</code> gets the previous model too (None the first time), so it can touch
 only what changed. An Elm-style view over stateful widgets must not write
 back what the user is typing: a value written back would be one keystroke
@@ -119,6 +117,20 @@ run on the GUI thread right after it. Wire the widgets&#x27; callbacks to
 <code>dispatch</code>, in core code.</p>
 <h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> apply[M, Msg](init: M, messages: Stream[IO, Msg], onError: Throwable =&gt; IO[Unit] = _ =&gt; IO.unit, drawing: Drawing = Drawing.EveryMessage)( update: (M, Msg) =&gt; M )(view: (Option[M], M) =&gt; IO[Unit]): Resource[IO, Mvu[M]]</code></pre>
+<h3 id="withSubscriptions"><a class="anchor" href="#withSubscriptions"><code>withSubscriptions</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> withSubscriptions[M, Msg](init: M, messages: Stream[IO, Msg], onError: Throwable =&gt; IO[Unit] = _ =&gt; IO.unit, drawing: Drawing = Drawing.EveryMessage)(update: (M, Msg) =&gt; M)(view: (Option[M], M) =&gt; IO[Unit])( subscriptions: M =&gt; Map[String, Stream[IO, Msg]] ): Resource[IO, Mvu[M]]</code></pre>
+<p><a href="Mvu.html#apply"><code>apply</code></a>, plus streams that run while the model asks for them:
+<code>subscriptions(model)</code> names the streams that should be running, by
+key. After each view, the streams of new keys start, and those whose
+key is gone are cancelled (their finalisers run before the next
+message). Their elements are messages, like the widgets&#x27;. A key names
+a subscription: a key that stays keeps its running stream, even if
+<code>subscriptions</code> gives a different one, so to change one, change its
+key. A stream that fails fails the loop. Releasing the Mvu cancels
+them all. A message a stream sent just before it was cancelled can
+still arrive after the message that stopped it: the update should
+ignore it (a tick while stopped).</p>
+<pre><code class="language-scala">(m: Model) =&gt; <span class="k">if</span> m.running <span class="k">then</span> Map(<span class="s">&quot;tick&quot;</span> -&gt; Stream.fixedRate[IO](100.millis).as(Msg.Tick)) <span class="k">else</span> Map.empty</code></pre>
 
 <nav class="pager"><a class="prev" href="MenuEntry.html" title="MenuEntry">&larr; MenuEntry</a><a class="next" href="SyncMvu.html" title="SyncMvu">SyncMvu &rarr;</a></nav>
 </main>

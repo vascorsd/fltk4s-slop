@@ -1,6 +1,8 @@
 package fltk.effect
 
-import cats.effect.{FiberIO, IO, Outcome, Resource}
+import cats.effect.{FiberIO, IO, Outcome, Ref, Resource}
+import cats.effect.std.Queue
+import cats.syntax.all.*
 import fs2.{Chunk, Stream}
 import fs2.concurrent.SignallingRef
 
@@ -136,3 +138,49 @@ object Mvu:
           IO(batch.foldLeft(m)(update)).flatMap(next => view(Some(m), next).as(next))
         }
     loop.map(new Mvu(_))
+
+  /** [[apply]], plus streams that run while the model asks for them:
+    * `subscriptions(model)` names the streams that should be running, by
+    * key. After each view, the streams of new keys start, and those whose
+    * key is gone are cancelled (their finalisers run before the next
+    * message). Their elements are messages, like the widgets'. A key names
+    * a subscription: a key that stays keeps its running stream, even if
+    * `subscriptions` gives a different one, so to change one, change its
+    * key. A stream that fails fails the loop. Releasing the Mvu cancels
+    * them all. A message a stream sent just before it was cancelled can
+    * still arrive after the message that stopped it: the update should
+    * ignore it (a tick while stopped).
+    *
+    * {{{
+    * (m: Model) => if m.running then Map("tick" -> Stream.fixedRate[IO](100.millis).as(Msg.Tick)) else Map.empty
+    * }}}
+    */
+  def withSubscriptions[M, Msg](init: M, messages: Stream[IO, Msg], onError: Throwable => IO[Unit] = _ => IO.unit,
+      drawing: Drawing = Drawing.EveryMessage)(update: (M, Msg) => M)(view: (Option[M], M) => IO[Unit])(
+      subscriptions: M => Map[String, Stream[IO, Msg]]
+  ): Resource[IO, Mvu[M]] =
+    for
+      queue   <- Resource.eval(Queue.unsafeUnbounded[IO, Either[Throwable, Msg]])
+      running <- Resource.make(Ref[IO].of(Map.empty[String, FiberIO[Unit]]))(
+                   _.get.flatMap(_.values.toList.traverse_(_.cancel)))
+      start    = (s: Stream[IO, Msg]) =>
+                   s.foreach(msg => IO(queue.unsafeOffer(Right(msg))))
+                     .compile.drain
+                     .handleErrorWith(e => IO(queue.unsafeOffer(Left(e))))
+                     .start
+      // Uncancelable, so a fiber started here is always recorded, and so
+      // cancelled on release.
+      sync     = (m: M) => IO.uncancelable { _ =>
+                   running.get.flatMap { now =>
+                     val wanted = subscriptions(m)
+                     val gone   = now.keySet -- wanted.keySet
+                     for
+                       _       <- gone.toList.traverse_(k => now(k).cancel)
+                       started <- wanted.removedAll(now.keySet).toList.traverse((k, s) => start(s).map(k -> _))
+                       _       <- running.set(now -- gone ++ started)
+                     yield ()
+                   }
+                 }
+      all      = messages.merge(Stream.fromQueueUnterminated(queue).rethrow)
+      mvu     <- apply(init, all, onError, drawing)(update)((prev, m) => view(prev, m) >> sync(m))
+    yield mvu

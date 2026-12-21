@@ -703,6 +703,14 @@ reordering keeps each key's core widget (same pointer) and its focus; removed ke
 
 ### 7. Subscriptions as a function of the model. Medium value, medium.
 
+> **Status (2026-12-21): done**, as `Mvu.withSubscriptions(init, messages, onError, drawing)(update)(view)(subscriptions)`.
+> After each view the keys are compared: new keys' streams start as fibers, gone keys' fibers are
+> cancelled (uncancelably recorded, so release cancels every one). A key that stays keeps its
+> stream. A failing stream fails the loop. A message sent just before a cancel can still arrive
+> after the message that stopped it, as in Elm and iced, so the update should ignore it.
+> `regress/effect_subscriptions`: a 20 ms timer ticks only while running, its finaliser runs on
+> Stop and on release, nothing is emitted after Stop (it kept emitting with the cancel removed).
+
 ```scala
 object Mvu:
   def withSubscriptions[M, Msg](init: M, messages: Stream[IO, Msg])(update: (M, Msg) => M)(

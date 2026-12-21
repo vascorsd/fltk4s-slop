@@ -189,6 +189,11 @@ The layer has no timer streams. cats-effect's own timers (`Stream.awakeEvery`, `
 the same with an effectful step, `(S, Msg) => IO[S]`, for state machines whose reactions are
 dialogs or files. For bursts of messages (a drag, a timer that fell behind, a stream of results),
 `Mvu(..., drawing = Drawing.PerBatch)` updates every message already waiting, then draws once.
+Streams that should run only in some states (a timer while a stopwatch runs, mouse moves while
+dragging) can be a function of the model: `Mvu.withSubscriptions(...)(update)(view)(subscriptions)`,
+where `subscriptions(model)` maps keys to streams of messages. After each view, new keys' streams
+start and gone keys' streams are cancelled
+([`regress/effect_subscriptions`](../FP-VS-CORE.md#changes-to-fltk-effect)).
 
 `Mvu` and `Loop` run on a fiber: a callback sends a message, and the window shows its result one hop
 later. That's well under a frame, but it's a window in which the user can act on the old state (a

@@ -88,9 +88,9 @@
 <h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
 <h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> apply(data: Seq[String]): Pixmap</code></pre>
-<p>An image from XPM lines (like a C <code>static const char *xpm[]</code>), e.g.
-{{{ Pixmap(Seq(&quot;2 1 2 1&quot;, &quot;a c #ff0000&quot;, &quot;b c None&quot;, &quot;ab&quot;)) }}}
-The lines are checked against their header, and copied.</p>
+<p>An image from XPM lines (like a C <code>static const char *xpm[]</code>), e.g.</p>
+<pre><code class="language-scala"> Pixmap(Seq(<span class="s">&quot;2 1 2 1&quot;</span>, <span class="s">&quot;a c #ff0000&quot;</span>, <span class="s">&quot;b c None&quot;</span>, <span class="s">&quot;ab&quot;</span>)) </code></pre>
+<p>The lines are checked against their header, and copied.</p>
 <p><em>From <code>PixmapStatics</code>.</em></p>
 <ul>
 <li><a href="../sys/image.html#Fl_Pixmap_new"><code>Fl_Pixmap_new</code></a> → C++ cfltk: <code>Fl_Pixmap temp(D); temp.copy(temp.w(), temp.h())); return (Fl_Pixmap *ret</code></li>

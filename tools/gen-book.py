@@ -1540,12 +1540,23 @@ class Book:
                 if layer == "effect" and self.api_target("api:" + c) is not None:
                     return "[`%s`](api:%s)" % (label, c)
             return "`%s`" % label
-        d = re.sub(r"\[\[([^\]]+)\]\]", link, doc)
-        d = re.sub(r"^@(param|return|throws|note|see)\b", r"*@\1*", d, flags=re.M)
-        # scaladoc list items are often indented by one space
-        d = re.sub(r"^ (-|\d+\.) ", r"\1 ", d, flags=re.M)
-        d = re.sub(r"^(#+ )", r"\\\1", d, flags=re.M)
-        return d
+        def prose(t):
+            t = re.sub(r"\[\[([^\]]+)\]\]", link, t)
+            t = re.sub(r"^@(param|return|throws|note|see)\b", r"*@\1*", t, flags=re.M)
+            # scaladoc list items are often indented by one space
+            t = re.sub(r"^ (-|\d+\.) ", r"\1 ", t, flags=re.M)
+            t = re.sub(r"^(#+ )", r"\\\1", t, flags=re.M)
+            return t
+        # {{{ ... }}} is scaladoc's code block: a scala fence, left as written
+        # (a `[IO](d)` in it isn't a link).
+        parts = re.split(r"\{\{\{(.*?)\}\}\}", doc, flags=re.S)
+        out = []
+        for i, part in enumerate(parts):
+            if i % 2 == 0:
+                out.append(prose(part))
+            else:
+                out.append("\n```scala\n" + part.strip("\n") + "\n```\n")
+        return "".join(out)
 
     def sig_clean(self, sig):
         s = re.sub(r"\b(final|override|inline|transparent)\s+", "", sig)

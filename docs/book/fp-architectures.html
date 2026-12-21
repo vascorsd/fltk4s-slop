@@ -706,6 +706,15 @@ No FLTK layer found does this (HeroUI rebuilds, flemish and reactif diff by posi
 reordering keeps each key&#x27;s core widget (same pointer) and its focus; removed keys are deleted
 (<code>Widget.liveCount</code>); a <code>Flex</code> parent is laid out once per change.</p>
 <h3 id="7-subscriptions-as-a-function-of-the-model-medium-value-medium"><a class="anchor" href="#7-subscriptions-as-a-function-of-the-model-medium-value-medium">7. Subscriptions as a function of the model. Medium value, medium.</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-21): done</strong>, as <code>Mvu.withSubscriptions(init, messages, onError, drawing)(update)(view)(subscriptions)</code>.
+After each view the keys are compared: new keys&#x27; streams start as fibers, gone keys&#x27; fibers are
+cancelled (uncancelably recorded, so release cancels every one). A key that stays keeps its
+stream. A failing stream fails the loop. A message sent just before a cancel can still arrive
+after the message that stopped it, as in Elm and iced, so the update should ignore it.
+<code>regress/effect_subscriptions</code>: a 20 ms timer ticks only while running, its finaliser runs on
+Stop and on release, nothing is emitted after Stop (it kept emitting with the cancel removed).</p>
+</blockquote>
 <pre><code class="language-scala"><span class="k">object</span> Mvu:
   <span class="k">def</span> withSubscriptions[M, Msg](init: M, messages: Stream[IO, Msg])(update: (M, Msg) =&gt; M)(
       view: (Option[M], M) =&gt; IO[Unit])(subscriptions: M =&gt; Map[String, Stream[IO, Msg]]): Resource[IO, Mvu[M]]</code></pre>

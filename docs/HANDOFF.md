@@ -131,7 +131,7 @@ Smaller and provable first.
    copies whole files (`<!-- snippet: path -->`). Done: 28 recipes (24 added on 2026-12-20, by category: buttons and input, layout, menus, dialogs, lists, drawing, timers and threads, keys, look and feel), T1 tic-tac-toe, T2 calculator (6 steps), T3 7GUIs (tasks 6 and 7 new, 1 to 5 ported earlier), T4 address book (8 steps), T5 drawing program (8 steps), T6 model / update / view in fp (tic-tac-toe in 4 steps, the address book in 3; `fltk-effect` programs, checked by `examples/fp/smoke.sh learn/`). The checks drive the widgets through their API (`harness.Find.press`, `enter`, `pickMenuItem`): cfltk can't set event data, so key and mouse handling isn't checked. Next: more
    recipes from the catalog.
 4. **Ideas for fltk-effect** in [research/fp-architectures.md](research/fp-architectures.md), section 5.
-   Done: 1 (handle hook released), 2 (`Loop` and `Mvu` in the library), 3 (`View`, `syncValue`), 4 (`Mvu.sync`), 5 (`Drawing.PerBatch`), 8 (`Buffering`), 9 (`fltk-effect-testkit`). (The
+   Done: 1 (handle hook released), 2 (`Loop` and `Mvu` in the library), 3 (`View`, `syncValue`), 4 (`Mvu.sync`), 5 (`Drawing.PerBatch`), 7 (`Mvu.withSubscriptions`), 8 (`Buffering`), 9 (`fltk-effect-testkit`). (The
    other research items are done or upstream's: cfltk's tree open/close icon leak, FINDINGS 3.15,
    can't be fixed here.)
 5. **An intermittent failure to watch:** `go/timeout` once ended abnormally in a full core smoke

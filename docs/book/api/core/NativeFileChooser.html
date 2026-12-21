@@ -85,14 +85,12 @@
 <pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> NativeFileChooser <span class="k">private</span> (ptr0: Ptr[Fl_Native_File_Chooser]) <span class="k">extends</span> AutoCloseable</code></pre>
 <pre><code class="language-scala"><span class="k">object</span> NativeFileChooser</code></pre>
 <p>The platform&#x27;s file dialog (FLTK&#x27;s <code>Fl_Native_File_Chooser</code>, Rust&#x27;s
-<code>dialog::NativeFileChooser</code>): GTK/zenity/kdialog, Cocoa or Win32.
-{{{
-Using(NativeFileChooser(FileDialogType.BrowseFile)) { fc =&gt;
-fc.filter = &quot;*.{txt,md}&quot;
-if fc.show() == NativeFileChooser.Result.Picked then println(fc.filename)
-}
-}}}
-Not a widget: <code>close()</code> it. FLTK copies every string given to it.</p>
+<code>dialog::NativeFileChooser</code>): GTK/zenity/kdialog, Cocoa or Win32.</p>
+<pre><code class="language-scala">Using(NativeFileChooser(FileDialogType.BrowseFile)) { fc =&gt;
+  fc.filter = <span class="s">&quot;*.{txt,md}&quot;</span>
+  <span class="k">if</span> fc.show() == NativeFileChooser.Result.Picked <span class="k">then</span> println(fc.filename)
+}</code></pre>
+<p>Not a widget: <code>close()</code> it. FLTK copies every string given to it.</p>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="show"><a class="anchor" href="#show"><code>show</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> show(): NativeFileChooser.Result</code></pre>

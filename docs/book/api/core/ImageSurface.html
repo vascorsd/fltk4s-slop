@@ -85,13 +85,11 @@
 <pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> ImageSurface(<span class="k">val</span> width: Int, <span class="k">val</span> height: Int, highRes: Boolean = false) <span class="k">extends</span> SurfaceDevice</code></pre>
 <p>Draws into an image instead of the screen (FLTK&#x27;s <code>Fl_Image_Surface</code>).
 Coordinates start at (0, 0). <code>highRes</code>: use the screen&#x27;s pixel density
-(more pixels than units on HiDPI screens), see <a href="ImageSurface.html#highresImage"><code>highresImage</code></a>.
-{{{
-Using.resource(ImageSurface(100, 100)) { surf =&gt;
-surf.drawing { Draw.rectfWithColor(0, 0, 100, 100, Color.White); surf.draw(button, 0, 0) }
-surf.image() // an RgbImage to keep
-}
-}}}</p>
+(more pixels than units on HiDPI screens), see <a href="ImageSurface.html#highresImage"><code>highresImage</code></a>.</p>
+<pre><code class="language-scala">Using.resource(ImageSurface(100, 100)) { surf =&gt;
+  surf.drawing { Draw.rectfWithColor(0, 0, 100, 100, Color.White); surf.draw(button, 0, 0) }
+  surf.image() <span class="c">// an RgbImage to keep</span>
+}</code></pre>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="width"><a class="anchor" href="#width"><code>width</code></a></h3>
 <pre><code class="language-scala"><span class="k">val</span> width: Int</code></pre>

@@ -85,14 +85,12 @@
 <pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Printer <span class="k">private</span> (ptr0: Ptr[Fl_Printer]) <span class="k">extends</span> AutoCloseable</code></pre>
 <pre><code class="language-scala"><span class="k">object</span> Printer</code></pre>
 <p>Prints widgets (FLTK&#x27;s <code>Fl_Printer</code>, Rust&#x27;s <code>printer::Printer</code>): while a
-page is open, drawing (and <code>printWidget</code>) goes to the printer.
-{{{
-Using(Printer()) { p =&gt;
-if p.beginJob(1).isDefined then
-p.beginPage(); p.printWidget(w, 20, 20); p.endPage(); p.endJob()
-}
-}}}
-Not a widget: <code>close()</code> it. GUI thread only.</p>
+page is open, drawing (and <code>printWidget</code>) goes to the printer.</p>
+<pre><code class="language-scala">Using(Printer()) { p =&gt;
+  <span class="k">if</span> p.beginJob(1).isDefined <span class="k">then</span>
+    p.beginPage(); p.printWidget(w, 20, 20); p.endPage(); p.endJob()
+}</code></pre>
+<p>Not a widget: <code>close()</code> it. GUI thread only.</p>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="raw"><a class="anchor" href="#raw"><code>raw</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> raw: Ptr[Fl_Printer]</code></pre>

@@ -99,10 +99,8 @@ again after <code>add</code>/<code>insert</code>/<code>remove</code>/<code>clear
 <p>Adds an item (or replaces the one with the same path) and returns its
 index. <code>cb</code> gets this menu when the item is picked. Not from one of this
 menu&#x27;s own callbacks (throws <code>IllegalStateException</code>): use
-<code>App.execute(() =&gt; menu.add(...))</code> there.
-{{{
-menu.add(&quot;&amp;File/&amp;Open...\t&quot;, Shortcut.Command | &#x27;o&#x27;, MenuFlag.Normal)(m =&gt; open())
-}}}</p>
+<code>App.execute(() =&gt; menu.add(...))</code> there.</p>
+<pre><code class="language-scala">menu.add(<span class="s">&quot;&amp;File/&amp;Open...\t&quot;</span>, Shortcut.Command | &#x27;o&#x27;, MenuFlag.Normal)(m =&gt; open())</code></pre>
 <ul>
 <li><a href="../sys/families.html#MENU_DEFINE.size"><code>Fl_*_size</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_size</code>) → C++ <code>T::size</code> — cfltk: <code>self-&gt;size()</code></li>
 <li><a href="../sys/families.html#MENU_DEFINE.add"><code>Fl_*_add</code></a> (one per menu type, e.g. <code>Fl_Menu_Bar_add</code>) → C++ <code>T::add</code> — cfltk: <code>self-&gt;add(name, shortcut, cb, data, flag)</code></li>

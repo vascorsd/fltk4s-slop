@@ -91,13 +91,11 @@ groups, written to a text file.</p>
 <code>flush()</code>). Closing the root closes its groups too; using a closed
 object throws. Thread-safe: calls on a database and its groups are
 serialised (it doesn&#x27;t touch the GUI).</p>
-<p>{{{
-val prefs = Preferences(PrefsRoot.UserL, &quot;example.org&quot;, &quot;myapp&quot;)
-val opts  = prefs.group(&quot;Options&quot;)
-opts.setInt(&quot;winsize&quot;, 400)
-val size  = opts.getInt(&quot;winsize&quot;, 300)
-prefs.close()   // writes ~/.../example.org/myapp.prefs
-}}}</p>
+<pre><code class="language-scala"><span class="k">val</span> prefs = Preferences(PrefsRoot.UserL, <span class="s">&quot;example.org&quot;</span>, <span class="s">&quot;myapp&quot;</span>)
+<span class="k">val</span> opts  = prefs.group(<span class="s">&quot;Options&quot;</span>)
+opts.setInt(<span class="s">&quot;winsize&quot;</span>, 400)
+<span class="k">val</span> size  = opts.getInt(<span class="s">&quot;winsize&quot;</span>, 300)
+prefs.close()   <span class="c">// writes ~/.../example.org/myapp.prefs</span></code></pre>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="group"><a class="anchor" href="#group"><code>group</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> group(name: String): Preferences</code></pre>

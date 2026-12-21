@@ -229,7 +229,12 @@ one is hidden instead.</p>
 <code>view(previous, next)</code>, with each message drawn before the next is handled. <code>fltk.effect.Loop</code> is
 the same with an effectful step, <code>(S, Msg) =&gt; IO[S]</code>, for state machines whose reactions are
 dialogs or files. For bursts of messages (a drag, a timer that fell behind, a stream of results),
-<code>Mvu(..., drawing = Drawing.PerBatch)</code> updates every message already waiting, then draws once.</p>
+<code>Mvu(..., drawing = Drawing.PerBatch)</code> updates every message already waiting, then draws once.
+Streams that should run only in some states (a timer while a stopwatch runs, mouse moves while
+dragging) can be a function of the model: <code>Mvu.withSubscriptions(...)(update)(view)(subscriptions)</code>,
+where <code>subscriptions(model)</code> maps keys to streams of messages. After each view, new keys&#x27; streams
+start and gone keys&#x27; streams are cancelled
+(<a href="fp-vs-core.html#changes-to-fltk-effect"><code>regress/effect_subscriptions</code></a>).</p>
 <p><code>Mvu</code> and <code>Loop</code> run on a fiber: a callback sends a message, and the window shows its result one hop
 later. That&#x27;s well under a frame, but it&#x27;s a window in which the user can act on the old state (a
 button still active right after an invalid edit), and in which a value written to one field can land

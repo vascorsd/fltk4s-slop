@@ -87,17 +87,15 @@
 subclassed from Scala, so a custom widget is a plain class that <em>wraps</em>
 a widget (a <a href="CustomWidget.html"><code>CustomWidget</code></a> for a blank one, a <a href="Group.html"><code>Group</code></a> for a composite
 one, or any widget) and gives it behaviour with the <code>draw</code>, <code>handle</code>,
-<code>resizeCallback</code> and <code>setCallback</code> hooks:
-{{{
-final class Dial(x: Int, y: Int, w: Int, h: Int, label: String) extends WidgetWrapper[Group]:
-val widget = Group(x, y, w, h, label)
-private val value = Frame(x, y + 80, w, 40, &quot;0&quot;)
-widget.end()
-widget.draw { g =&gt; Draw.pie(g.x, g.y, g.w, g.h, 0, 180); g.drawChildren() }
-export widget.{labelSize, labelSize_=, redraw} // the wrapped widget&#x27;s API, as members
-def setValue(v: Int): Unit = { value.label = v.toString; widget.redraw() }
-}}}
-Where a widget is expected, pass <code>dial.widget</code> (Rust&#x27;s <code>Deref</code>). There is
+<code>resizeCallback</code> and <code>setCallback</code> hooks:</p>
+<pre><code class="language-scala"><span class="k">final</span> <span class="k">class</span> Dial(x: Int, y: Int, w: Int, h: Int, label: String) <span class="k">extends</span> WidgetWrapper[Group]:
+  <span class="k">val</span> widget = Group(x, y, w, h, label)
+  <span class="k">private</span> <span class="k">val</span> value = Frame(x, y + 80, w, 40, <span class="s">&quot;0&quot;</span>)
+  widget.end()
+  widget.draw { g =&gt; Draw.pie(g.x, g.y, g.w, g.h, 0, 180); g.drawChildren() }
+  <span class="k">export</span> widget.{labelSize, labelSize_=, redraw} <span class="c">// the wrapped widget&#x27;s API, as members</span>
+  <span class="k">def</span> setValue(v: Int): Unit = { value.label = v.toString; widget.redraw() }</code></pre>
+<p>Where a widget is expected, pass <code>dial.widget</code> (Rust&#x27;s <code>Deref</code>). There is
 deliberately no implicit conversion: Scala 3 wants a language import at
 every use of one. The C++ widget is owned by its parent group as usual;
 the wrapper is a Scala object holding state, reachable from the hooks.</p>

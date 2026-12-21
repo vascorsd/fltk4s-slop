@@ -85,12 +85,10 @@
 <pre><code class="language-scala"><span class="k">object</span> View</code></pre>
 <p>Helpers for the <code>view</code> of an <a href="Mvu.html"><code>Mvu</code></a>: write only what changed, in one
 GUI-thread call.</p>
-<p>{{{
-(prev, m) =&gt; View(gui)(
-View.field(prev, m)(_.count)(n =&gt; label.core.label = n.toString),
-input.syncValue(prev, m)(_.name),
-)
-}}}</p>
+<pre><code class="language-scala">(prev, m) =&gt; View(gui)(
+  View.field(prev, m)(_.count)(n =&gt; label.core.label = n.toString),
+  input.syncValue(prev, m)(_.name),
+)</code></pre>
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="field"><a class="anchor" href="#field"><code>field</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> field[M, A](prev: Option[M], next: M)(select: M =&gt; A)(write: A =&gt; Unit): Writes</code></pre>
