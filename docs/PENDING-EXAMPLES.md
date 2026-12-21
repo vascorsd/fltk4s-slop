@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 103 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 7 pending, 7 pending (FLUID) (167 programs).
+Summary: 104 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 6 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -61,6 +61,7 @@ Summary: 103 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 7
 | [`test/buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/buttons.cxx) | 71 | Another button test program | ported | `fltktest/buttons_check` |
 | [`test/colbrowser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/colbrowser.cxx) | 322 | X Color Browser demo program | ported | `fltktest/colbrowser_check` |
 | [`test/color_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/color_chooser.cxx) | 143 | Color chooser test program | ported | `fltktest/color_chooser_check` |
+| [`test/contrast.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/contrast.cxx) | 494 | Contrast function test program | ported | `fltktest/contrast_check` |
 | [`test/coordinates.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/coordinates.cxx) | 126 | Coordinate demonstration program | ported | `fltktest/coordinates_check` |
 | [`test/cursor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/cursor.cxx) | 127 | Cursor test program | ported | `fltktest/cursor_check` |
 | [`test/curve.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/curve.cxx) | 100 | Curve test program | ported | `fltkhs/curve_check` |
@@ -173,7 +174,6 @@ Summary: 103 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 7
 | [`test/demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/demo.cxx) | 659 | Main demo program | skip (safety) | runs the other test programs with `system()` |
 | [`test/terminal.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/terminal.fl) | 2186 | Fl_Terminal test program | skip (safety) | runs the commands typed in its command field (`popen`) |
 | [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | pending | safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
-| [`test/contrast.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/contrast.cxx) | 494 | Contrast function test program | pending |  |
 | [`test/device.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/device.cxx) | 786 | Device test program | pending | safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not |
 | [`test/editor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/editor.cxx) | 1105 | A simple text editor program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |

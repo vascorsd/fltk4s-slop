@@ -700,6 +700,12 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   Nor `Fl_File_Icon` ([FL]/FL/Fl_File_Icon.H#L45; its `find` and `label`), so its browse button
   shows "..", the original's fallback, and the files listed have no icons; nor
   `fl_filename_relative` ([FL]/FL/filename.H#L66), computed in Scala there.
+- `fl_lightness` and `fl_luminance` ([FL]/FL/Enumerations.H#L1220-L1221): `fltktest/Contrast` logs
+  the lightness computed in Scala with FLTK's formula ([FL]/src/fl_contrast.cxx#L89-L135). Nor
+  `Fl_Color_Chooser::mode` ([FL]/FL/Fl_Color_Chooser.H#L139): the port picks "byte" in the
+  chooser's own mode choice, as `mode()` does ([FL]/src/Fl_Color_Chooser.cxx#L460-L464).
+  cfltk's `Fl_contrast` takes no `context` or `size`; FLTK 1.4's own algorithms ignore both
+  ([FL]/src/fl_contrast.cxx#L328-L329, #L397-L398), so only a custom function would see the difference.
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 
 Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1 (rechecked each entry

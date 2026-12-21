@@ -451,6 +451,34 @@ exception in <code>draw</code> goes to <code>onError</code>.</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_set_contrast_level"><code>Fl_set_contrast_level</code></a> → C++ <code>fl_contrast_level</code> — cfltk: <code>fl_contrast_level(level)</code></li>
 </ul>
+<h3 id="contrastMode"><a class="anchor" href="#contrastMode"><code>contrastMode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> contrastMode: ContrastMode</code></pre>
+<p>The algorithm <code>Color.contrast</code> and FLTK&#x27;s own label colors use
+(<code>fl_contrast_mode</code>). Each mode keeps its own <a href="AppExtras.html#contrastLevel"><code>contrastLevel</code></a>: set the
+mode first.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_contrast_mode"><code>Fl_contrast_mode</code></a> → C++ <code>fl_contrast_mode</code> — cfltk: <code>return fl_contrast_mode()</code></li>
+</ul>
+<h3 id="contrastMode_-eq"><a class="anchor" href="#contrastMode_-eq"><code>contrastMode_=</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> contrastMode_=(m: ContrastMode): Unit</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_contrast_mode"><code>Fl_set_contrast_mode</code></a> → C++ <code>fl_contrast_mode</code> — cfltk: <code>fl_contrast_mode(mode)</code> <em>(via <code>setContrastMode</code>)</em></li>
+</ul>
+<h3 id="setContrastMode"><a class="anchor" href="#setContrastMode"><code>setContrastMode</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setContrastMode(m: ContrastMode): Unit</code></pre>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_contrast_mode"><code>Fl_set_contrast_mode</code></a> → C++ <code>fl_contrast_mode</code> — cfltk: <code>fl_contrast_mode(mode)</code></li>
+</ul>
+<h3 id="setContrastFunction"><a class="anchor" href="#setContrastFunction"><code>setContrastFunction</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> setContrastFunction(f: (Color, Color, Int, Int) =&gt; Color): Unit</code></pre>
+<p>The function <code>ContrastMode.Custom</code> uses, <code>(fg, bg, context, size) =&gt; color</code>
+(<code>fl_contrast_function</code>); one for the program. FLTK 1.4 passes 0 for
+<code>context</code> and <code>size</code> from its own calls, and so does <code>Color.contrast</code>
+(cfltk&#x27;s <code>Fl_contrast</code> has no such arguments). If <code>f</code> throws, the error is
+reported and <code>fg</code> used.</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_set_contrast_function"><code>Fl_set_contrast_function</code></a> → C++ <code>fl_contrast_function</code> — cfltk: <code>fl_contrast_function(f)</code></li>
+</ul>
 <h3 id="setFont"><a class="anchor" href="#setFont"><code>setFont</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> setFont(f: Font): Unit</code></pre>
 <p>Makes <code>f</code> the default font: font 0 (<code>Font.Helvetica</code>, which labels and

@@ -435,7 +435,11 @@ sends events with no key data and never presses Copy (the clipboard).
 file_chooser, without its PDF and PostScript previews (they run Ghostscript). The pending
 list&#x27;s safety scan missed that: its pattern for <code>system(</code> didn&#x27;t match <code>fl_system(</code>; fixed.
 Its &quot;Extra Group&quot; choice and browse icon need <code>add_extra</code> and <code>Fl_File_Icon</code>, not in cfltk.
-The check answers the chooser with its own Cancel and OK buttons.</li>
+The check answers the chooser with its own Cancel and OK buttons.
+contrast, with new core <code>App.contrastMode</code> and <code>App.setContrastFunction</code> (cfltk&#x27;s
+<code>Fl_set_contrast_mode</code>, <code>Fl_set_contrast_function</code>). Its check computes FLTK&#x27;s CIELAB
+contrast independently and compares all 256 label colors in each mode; cfltk has no
+<code>fl_lightness</code>, so the port computes it in Scala.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -495,7 +499,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 14 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 13 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

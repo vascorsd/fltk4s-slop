@@ -102,6 +102,7 @@
 <tr><td><a href="enums.html#Color"><code>Color</code></a></td><td style="text-align:right">30</td><td>FLTK&#x27;s <code>Fl_Color</code>.</td></tr>
 <tr><td><a href="enums.html#ColorDepth"><code>ColorDepth</code></a></td><td style="text-align:right">4</td><td>Bytes per pixel of raw image data (Rust&#x27;s <code>ColorDepth</code>).</td></tr>
 <tr><td><a href="enums.html#ColorMode"><code>ColorMode</code></a></td><td style="text-align:right">4</td><td>Mode of <a href="core/Dialog.html#colorChooser"><code>Dialog.colorChooser</code></a>&#x27;s value fields.</td></tr>
+<tr><td><a href="enums.html#ContrastMode"><code>ContrastMode</code></a></td><td style="text-align:right">4</td><td>FLTK&#x27;s contrast algorithms (<code>FL_CONTRAST_*</code>, FL/Enumerations.H).</td></tr>
 <tr><td><a href="enums.html#CounterType"><code>CounterType</code></a></td><td style="text-align:right">2</td><td>FLTK&#x27;s <code>Fl_CounterType</code>.</td></tr>
 <tr><td><a href="enums.html#Cursor"><code>Cursor</code></a></td><td style="text-align:right">21</td><td>FLTK&#x27;s <code>Fl_Cursor</code>.</td></tr>
 <tr><td><a href="enums.html#Damage"><code>Damage</code></a></td><td style="text-align:right">7</td><td>FLTK&#x27;s <code>Fl_Damage</code>.</td></tr>
@@ -629,6 +630,22 @@ Values come straight from FLTK. An opaque Int, so unknown values pass through.</
 <ul>
 <li><span class="target" id="ColorMode.apply"></span><code>def apply(code: Int): ColorMode</code></li>
 <li><span class="target" id="ColorMode.code"></span><code>def code: Int</code></li>
+</ul>
+<h2 id="ContrastMode"><a class="anchor" href="#ContrastMode"><code>ContrastMode</code></a></h2>
+<p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/AppExtras.scala"><code>AppExtras.scala</code></a></p>
+<p>FLTK&#x27;s contrast algorithms (<code>FL_CONTRAST_*</code>, FL/Enumerations.H).</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Constant</th><th>Value</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><span class="target" id="ContrastMode.None"></span><code>None</code></td><td><code>0</code></td><td>Always the foreground color.</td></tr>
+<tr><td><span class="target" id="ContrastMode.Legacy"></span><code>Legacy</code></td><td><code>1</code></td><td>FLTK 1.3&#x27;s function.</td></tr>
+<tr><td><span class="target" id="ContrastMode.Cielab"></span><code>Cielab</code></td><td><code>2</code></td><td>Perceived lightness (CIELAB L*): FLTK 1.4&#x27;s default.</td></tr>
+<tr><td><span class="target" id="ContrastMode.Custom"></span><code>Custom</code></td><td><code>3</code></td><td>The function given to <code>App.setContrastFunction</code>.</td></tr>
+</tbody></table></div>
+<p>Other members:</p>
+<ul>
+<li><span class="target" id="ContrastMode.apply"></span><code>def apply(code: Int): ContrastMode</code></li>
+<li><span class="target" id="ContrastMode.code"></span><code>def code: Int</code></li>
 </ul>
 <h2 id="CounterType"><a class="anchor" href="#CounterType"><code>CounterType</code></a></h2>
 <p>Source: <a href="../../../modules/fltk-core/src/main/scala/fltk/enums.scala"><code>enums.scala</code></a></p>

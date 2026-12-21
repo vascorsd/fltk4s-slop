@@ -88,6 +88,20 @@ object Channel:
     def recvAll(): List[T] = ch.recvAll()
     def pending: Int = ch.pending
 
+/** FLTK's contrast algorithms (`FL_CONTRAST_*`, FL/Enumerations.H). */
+opaque type ContrastMode = Int
+object ContrastMode:
+  inline def apply(code: Int): ContrastMode = code
+  /** Always the foreground color. */
+  val None: ContrastMode = 0
+  /** FLTK 1.3's function. */
+  val Legacy: ContrastMode = 1
+  /** Perceived lightness (CIELAB L*): FLTK 1.4's default. */
+  val Cielab: ContrastMode = 2
+  /** The function given to `App.setContrastFunction`. */
+  val Custom: ContrastMode = 3
+  extension (m: ContrastMode) inline def code: Int = m
+
 /** Global data reachable from anywhere by its type (Rust's
   * `app::GlobalState`). Thread-safe (calls are serialised).
   */
@@ -415,6 +429,23 @@ trait AppExtras:
   def contrastLevel: Int = { App.checkThread(); fl.Fl_contrast_level() }
   def contrastLevel_=(level: Int): Unit = setContrastLevel(level)
   def setContrastLevel(level: Int): Unit = { App.checkThread(); fl.Fl_set_contrast_level(level) }
+  /** The algorithm `Color.contrast` and FLTK's own label colors use
+    * (`fl_contrast_mode`). Each mode keeps its own [[contrastLevel]]: set the
+    * mode first.
+    */
+  def contrastMode: ContrastMode = { App.checkThread(); ContrastMode(fl.Fl_contrast_mode()) }
+  def contrastMode_=(m: ContrastMode): Unit = setContrastMode(m)
+  def setContrastMode(m: ContrastMode): Unit = { App.checkThread(); fl.Fl_set_contrast_mode(m.code) }
+  /** The function `ContrastMode.Custom` uses, `(fg, bg, context, size) => color`
+    * (`fl_contrast_function`); one for the program. FLTK 1.4 passes 0 for
+    * `context` and `size` from its own calls, and so does `Color.contrast`
+    * (cfltk's `Fl_contrast` has no such arguments). If `f` throws, the error is
+    * reported and `fg` used.
+    */
+  def setContrastFunction(f: (Color, Color, Int, Int) => Color): Unit =
+    App.checkThread()
+    AppExtras.contrastFn = f
+    fl.Fl_set_contrast_function(AppExtras.contrastTrampoline)
 
   // --- fonts ---
   private var defaultFace: CString = null // font 0's own face, before any setFont
@@ -479,6 +510,11 @@ trait AppExtras:
     ids.get(id).filter(w => !w.isDeleted && ct.runtimeClass.isInstance(w)).map(_.asInstanceOf[T])
 
 private[fltk] object AppExtras:
+  var contrastFn: (Color, Color, Int, Int) => Color = (fg, _, _, _) => fg
+  val contrastTrampoline: CFuncPtr4[CUnsignedInt, CUnsignedInt, CInt, CInt, CUnsignedInt] =
+    CFuncPtr4.fromScalaFunction { (fg: CUnsignedInt, bg: CUnsignedInt, context: CInt, size: CInt) =>
+      Callbacks.guard(fg)(contrastFn(Color(fg.toInt), Color(bg.toInt), context, size).code.toUInt)
+    }
   /** How many box types [[AppExtras.setFrameTypeCb]] can set. */
   final val BoxSlots = 32
   val boxSlotOf = mutable.HashMap.empty[Int, Int]

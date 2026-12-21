@@ -327,6 +327,10 @@ The tags and commits are listed in the README's "History" section.
       list's safety scan missed that: its pattern for `system(` didn't match `fl_system(`; fixed.
       Its "Extra Group" choice and browse icon need `add_extra` and `Fl_File_Icon`, not in cfltk.
       The check answers the chooser with its own Cancel and OK buttons.
+      contrast, with new core `App.contrastMode` and `App.setContrastFunction` (cfltk's
+      `Fl_set_contrast_mode`, `Fl_set_contrast_function`). Its check computes FLTK's CIELAB
+      contrast independently and compares all 256 label colors in each mode; cfltk has no
+      `fl_lightness`, so the port computes it in Scala.
 
 ## Key decisions, and why
 
@@ -387,7 +391,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 14 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 13 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

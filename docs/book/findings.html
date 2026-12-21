@@ -768,6 +768,12 @@ chooser: <code>fltktest/FileChooserTest</code>&#x27;s &quot;Extra Group&quot; ch
 Nor <code>Fl_File_Icon</code> ([FL]/FL/Fl_File_Icon.H#L45; its <code>find</code> and <code>label</code>), so its browse button
 shows &quot;..&quot;, the original&#x27;s fallback, and the files listed have no icons; nor
 <code>fl_filename_relative</code> ([FL]/FL/filename.H#L66), computed in Scala there.</li>
+<li><code>fl_lightness</code> and <code>fl_luminance</code> ([FL]/FL/Enumerations.H#L1220-L1221): <code>fltktest/Contrast</code> logs
+the lightness computed in Scala with FLTK&#x27;s formula ([FL]/src/fl_contrast.cxx#L89-L135). Nor
+<code>Fl_Color_Chooser::mode</code> ([FL]/FL/Fl_Color_Chooser.H#L139): the port picks &quot;byte&quot; in the
+chooser&#x27;s own mode choice, as <code>mode()</code> does ([FL]/src/Fl_Color_Chooser.cxx#L460-L464).
+cfltk&#x27;s <code>Fl_contrast</code> takes no <code>context</code> or <code>size</code>; FLTK 1.4&#x27;s own algorithms ignore both
+([FL]/src/fl_contrast.cxx#L328-L329, #L397-L398), so only a custom function would see the difference.</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>
 <p>Sources: <a href="fltk-upstream-status.html">research/fltk-upstream-status.md</a> §1 (rechecked each entry
