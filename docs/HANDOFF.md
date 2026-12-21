@@ -120,9 +120,11 @@ Smaller and provable first.
    the hook when the last observer leaves would lift that; it needs `Hub` to report it.
 2. **Typed wrappers for core gaps** (FINDINGS §12), where cfltk has the function: only cfltk's C
    API may be called, by the library, the examples and the tests alike (no shims, no C++ symbols, no
-   OS APIs; the library must stay portable to Linux). `native/fetch.sh` and `build.sbt` (`fltkTarget`,
-   `fltkLinking`) handle macOS and Linux (x86_64, aarch64), following fltk-sys' `build/link.rs`; the
-   Linux side is untested (README, "Linux").
+   OS APIs; the library must stay portable to Linux). Builds: `FLTK_LINK=bundled` (cfltk's static
+   release libraries, macOS or Linux) or `system` (a shared system libcfltk, e.g. an Arch package
+   built against the distribution's FLTK); README, "Three ways to build". On Linux both were built
+   and 9 examples run under Xvfb (`tools/linux/test.sh`): bundled on Ubuntu aarch64, system on Arch
+   x86_64 (emulated). The full smoke run on Linux hasn't been tried.
    Settable event data and animated GIF loading have no cfltk function, so they stay gaps. Done: `Fl::option`, overlay drawing, box borders (`BoxType.dx`…), the
    event dispatcher (`App.setEventDispatch`).
 3. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one

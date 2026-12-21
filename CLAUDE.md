@@ -3,7 +3,9 @@
 FLTK 1.4.5 GUIs from Scala Native through cfltk 1.5.24's C API, modelled on Rust's fltk-rs 1.5.24.
 Layers: `modules/fltk-sys` (generated raw bindings) → `modules/fltk-core` (typed, synchronous,
 GUI-thread-confined) → `modules/fltk-effect` (cats-effect + fs2). Built and tested on macOS arm64;
-the code must stay portable to Linux (`native/fetch.sh` and `build.sbt` handle both; README, "Linux").
+the code must stay portable to Linux. `FLTK_LINK` picks the build: `bundled` (default; cfltk's
+prebuilt static libraries from `native/fetch.sh`, macOS or Linux) or `system` (a shared system
+`libcfltk`); README, "Three ways to build". `tools/linux/test.sh [bundled|system]` checks Linux in a container.
 
 Read [docs/HANDOFF.md](docs/HANDOFF.md) before changing anything: the purpose, the process, how to
 verify and the open work, in priority order. [docs/FINDINGS.md](docs/FINDINGS.md) lists every bug
@@ -29,7 +31,7 @@ and quirk known, [docs/JOURNAL.md](docs/JOURNAL.md) how it got here.
   outside a temp dir. When in doubt, don't port it.
 - **Commits**: when asked, with a message explaining why; end with the `Co-Authored-By` line
   requested in the session. Never push. Don't commit secrets.
-- Out of scope unless the user says otherwise: running on Linux/Windows, CI, publishing, filing upstream
+- Out of scope unless the user says otherwise: Windows, CI, publishing, filing upstream
   reports. The code must still stay portable (above).
 
 ## Commands

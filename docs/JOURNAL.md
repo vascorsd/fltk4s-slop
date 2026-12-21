@@ -210,6 +210,17 @@ The tags and commits are listed in the README's "History" section.
       into one isolated test helper, `harness.NativeMemory`, linked only on macOS; both leak tests
       were rerun against the leaking code to see them still fail (48 MB, 406 MB).
 
+20. **Three builds** (2026-12-20)
+    - `FLTK_LINK` picks how cfltk gets into a program: `bundled` links cfltk's static release
+      libraries (macOS, or Linux x86_64/aarch64, fetched and sha256-checked by `native/fetch.sh`),
+      `system` links a shared libcfltk found with pkg-config, such as a distribution package built
+      against its own FLTK.
+    - `tools/linux/test.sh` builds the repo in a container and runs examples under Xvfb: Ubuntu
+      for `bundled`, Arch Linux for `system`, with cfltk 1.5.24 built from source against Arch's FLTK.
+    - Two build quirks came out (FINDINGS §15): the Linux release libraries reference a function
+      their FLTK doesn't have, which only `--exclude-libs` gets rid of, since Scala Native exports
+      everything; and cfltk's CMake links FLTK's static targets even for a shared libcfltk.
+
 ## Key decisions, and why
 
 | Decision | Why | Alternatives rejected |
@@ -262,8 +273,8 @@ A fresh clone was tested the same way, and regenerating the bindings gave no dif
 ## Picking this up later
 
 Decided out of scope for now:
-- Linux and Windows. Only macOS arm64 has been built and run. `fetch.sh` and `build.sbt` would
-  need the other cfltk release archives.
+- Windows. Linux is built and partly run in containers (phase 20); macOS arm64 is the one
+  platform everything runs on.
 - CI.
 - Publishing.
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.

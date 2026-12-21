@@ -16,7 +16,8 @@ Pinned sources:
 - fltk-rs 1.5.24 = [`fbc13b49`](https://github.com/fltk-rs/fltk-rs/tree/fbc13b491ac5a4d2030cefde61d6659f714cedc4).
 
 Every entry was verified by reading those sources. Behaviour notes were also verified by running code
-on macOS 15/arm64. Nothing was checked on Linux or Windows.
+on macOS 15/arm64. On Linux, only the builds (§15) and a few examples were run, in containers
+(`tools/linux/test.sh`); nothing was checked on Windows.
 
 For the survey of other bindings behind the **Others** lines (zfltk, go-fltk, fltkhs, pyFltk, MoonFLTK,
 FLTK.jl, Lightfast, …), with links to their issues, see
@@ -596,7 +597,7 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 
 ## 9. Missing from cfltk 1.5.24 (no C function)
 
-- `Fl_gc` in cfltk's Linux release libraries refers to `fl_x11_gc()` ([CF]/src/cfl_window.cpp#L333-L342), which their FLTK, built for X11 with cairo drawing, doesn't define (it lives in the Xlib graphics driver, [FL]/src/drivers/Xlib/Fl_Xlib_Graphics_Driver.cxx#L41). The libraries are compiled with a section per function, so the Linux link uses `--gc-sections` (as Rust's linker does) and the unused `Fl_gc` is dropped; calling `fltk.sys.window.Fl_gc` on Linux would fail to link. Found by reading the libraries' symbols (`nm`).
+- `Fl_gc` on Linux: see 15.1.
 - `Fl_Browser::show(int line)`, which shows a hidden line again ([FL]/FL/Fl_Browser.H#L189); cfltk has only `hide_line` ([CF]/include/cfltk/cfl_browser.h#L55). (`make_visible`, which scrolls a line into view, *is* in cfltk, [CF]/include/cfltk/cfl_browser.h#L41, and `Browser.makeVisible` uses it; an earlier version of this list said otherwise.)
 - Unchecking a single `Fl_Check_Browser` item (FLTK's `checked(int item, int b)`, [FL]/FL/Fl_Check_Browser.H#L98; cfltk has only `set_checked(item)`).
 - A menu item shortcut getter (`Fl_Menu_Item::shortcut()`, [FL]/FL/Fl_Menu_Item.H#L370).
@@ -856,3 +857,32 @@ Each is shown by the recipe check named, in `examples/upstream/src/main/scala/le
   FLTK's `step(double)` does (a fraction A / 10^n: a step of 0.1 rounds to exact tenths, which
   `setStep(0.1)` doesn't); menu buttons have `popupType`; `Tile.sizeRangeByIndex/ByChild` default the
   maximum FLTK ignores (`regress/api_additions`, which fails with the plain `setStep`).
+
+## 15. Building on Linux
+
+### 15.1 cfltk's Linux release libraries reference an undefined `fl_x11_gc()` (cfltk build quirk)
+
+- **Where:** `Fl_gc` calls `fl_x11_gc()` ([CF]/src/cfl_window.cpp#L333-L342). The FLTK in cfltk's
+  `lib_*-unknown-linux-gnu` archives is built for X11 drawing with cairo, which doesn't define it
+  (it lives in the Xlib graphics driver, [FL]/src/drivers/Xlib/Fl_Xlib_Graphics_Driver.cxx#L41).
+- **Effect:** linking any program against the archives fails with an undefined reference, unless
+  the unused `Fl_gc` is dropped. The archives have a section per function, so `--gc-sections` can
+  drop it, as Rust's linker does. Scala Native, though, links with `-rdynamic`, which exports and
+  so keeps every global function of the archives.
+- **Here:** the Linux link adds `-Wl,--gc-sections -Wl,--exclude-libs,ALL` (`build.sbt`,
+  `bundledCfltk`): the archives' symbols become local, so they aren't exported and the unused ones
+  are dropped. Calling `fltk.sys.window.Fl_gc` on Linux would still fail to link. Found by reading
+  the libraries' symbols (`nm`); checked by `tools/linux/test.sh bundled`.
+
+### 15.2 A shared cfltk built against a distribution's FLTK links FLTK's static targets (cfltk build quirk)
+
+- **Where:** cfltk's `CMakeLists.txt` links `fltk::fltk` and `fltk::images` (cfltk 1.5.24,
+  `USE_SYSTEM_FLTK`). FLTK's CMake package names its static libraries that way; the shared ones
+  are `fltk::fltk-shared` and `fltk::images-shared`. Arch Linux's `fltk` package installs both.
+- **Effect:** `-DCFLTK_BUILD_SHARED=ON -DUSE_SYSTEM_FLTK=ON` fails to link `libcfltk.so`
+  (`libfltk.a` isn't position-independent: `relocation R_X86_64_PC32 ... recompile with -fPIC`), or,
+  with a PIC `libfltk.a`, would copy FLTK into libcfltk instead of using the system's.
+- **Here:** the README's recipe and `tools/linux/Containerfile.system` replace the two target names
+  with `sed` before configuring. Checked by `tools/linux/test.sh system` (`ldd` shows
+  `libcfltk.so` using the system's `libfltk.so.1.4`).
+

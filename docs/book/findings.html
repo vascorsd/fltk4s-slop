@@ -93,7 +93,8 @@ language, not only for this repo. Each entry gives:</p>
 <li>fltk-rs 1.5.24 = <a href="https://github.com/fltk-rs/fltk-rs/tree/fbc13b491ac5a4d2030cefde61d6659f714cedc4"><code>fbc13b49</code></a>.</li>
 </ul>
 <p>Every entry was verified by reading those sources. Behaviour notes were also verified by running code
-on macOS 15/arm64. Nothing was checked on Linux or Windows.</p>
+on macOS 15/arm64. On Linux, only the builds (§15) and a few examples were run, in containers
+(<code>tools/linux/test.sh</code>); nothing was checked on Windows.</p>
 <p>For the survey of other bindings behind the <strong>Others</strong> lines (zfltk, go-fltk, fltkhs, pyFltk, MoonFLTK,
 FLTK.jl, Lightfast, …), with links to their issues, see
 <a href="other-bindings.html">research/other-bindings.md</a>.</p>
@@ -659,7 +660,7 @@ that parameter ([FL]/src/Fl.cxx#L1925-L1936). FLTK requires the address of a lon
 </ul>
 <h2 id="9-missing-from-cfltk-1524-no-c-function"><a class="anchor" href="#9-missing-from-cfltk-1524-no-c-function">9. Missing from cfltk 1.5.24 (no C function)</a></h2>
 <ul>
-<li><code>Fl_gc</code> in cfltk&#x27;s Linux release libraries refers to <code>fl_x11_gc()</code> ([CF]/src/cfl_window.cpp#L333-L342), which their FLTK, built for X11 with cairo drawing, doesn&#x27;t define (it lives in the Xlib graphics driver, [FL]/src/drivers/Xlib/Fl_Xlib_Graphics_Driver.cxx#L41). The libraries are compiled with a section per function, so the Linux link uses <code>--gc-sections</code> (as Rust&#x27;s linker does) and the unused <code>Fl_gc</code> is dropped; calling <code>fltk.sys.window.Fl_gc</code> on Linux would fail to link. Found by reading the libraries&#x27; symbols (<code>nm</code>).</li>
+<li><code>Fl_gc</code> on Linux: see 15.1.</li>
 <li><code>Fl_Browser::show(int line)</code>, which shows a hidden line again ([FL]/FL/Fl_Browser.H#L189); cfltk has only <code>hide_line</code> ([CF]/include/cfltk/cfl_browser.h#L55). (<code>make_visible</code>, which scrolls a line into view, <em>is</em> in cfltk, [CF]/include/cfltk/cfl_browser.h#L41, and <code>Browser.makeVisible</code> uses it; an earlier version of this list said otherwise.)</li>
 <li>Unchecking a single <code>Fl_Check_Browser</code> item (FLTK&#x27;s <code>checked(int item, int b)</code>, [FL]/FL/Fl_Check_Browser.H#L98; cfltk has only <code>set_checked(item)</code>).</li>
 <li>A menu item shortcut getter (<code>Fl_Menu_Item::shortcut()</code>, [FL]/FL/Fl_Menu_Item.H#L370).</li>
@@ -922,6 +923,33 @@ which FLTK takes out of its window, can&#x27;t be found by a check.</li>
 FLTK&#x27;s <code>step(double)</code> does (a fraction A / 10^n: a step of 0.1 rounds to exact tenths, which
 <code>setStep(0.1)</code> doesn&#x27;t); menu buttons have <code>popupType</code>; <code>Tile.sizeRangeByIndex/ByChild</code> default the
 maximum FLTK ignores (<code>regress/api_additions</code>, which fails with the plain <code>setStep</code>).</li>
+</ul>
+<h2 id="15-building-on-linux"><a class="anchor" href="#15-building-on-linux">15. Building on Linux</a></h2>
+<h3 id="151-cfltks-linux-release-libraries-reference-an-undefined-fl_x11_gc-cfltk-build-quirk"><a class="anchor" href="#151-cfltks-linux-release-libraries-reference-an-undefined-fl_x11_gc-cfltk-build-quirk">15.1 cfltk&#x27;s Linux release libraries reference an undefined <code>fl_x11_gc()</code> (cfltk build quirk)</a></h3>
+<ul>
+<li><strong>Where:</strong> <code>Fl_gc</code> calls <code>fl_x11_gc()</code> ([CF]/src/cfl_window.cpp#L333-L342). The FLTK in cfltk&#x27;s
+<code>lib_*-unknown-linux-gnu</code> archives is built for X11 drawing with cairo, which doesn&#x27;t define it
+(it lives in the Xlib graphics driver, [FL]/src/drivers/Xlib/Fl_Xlib_Graphics_Driver.cxx#L41).</li>
+<li><strong>Effect:</strong> linking any program against the archives fails with an undefined reference, unless
+the unused <code>Fl_gc</code> is dropped. The archives have a section per function, so <code>--gc-sections</code> can
+drop it, as Rust&#x27;s linker does. Scala Native, though, links with <code>-rdynamic</code>, which exports and
+so keeps every global function of the archives.</li>
+<li><strong>Here:</strong> the Linux link adds <code>-Wl,--gc-sections -Wl,--exclude-libs,ALL</code> (<code>build.sbt</code>,
+<code>bundledCfltk</code>): the archives&#x27; symbols become local, so they aren&#x27;t exported and the unused ones
+are dropped. Calling <code>fltk.sys.window.Fl_gc</code> on Linux would still fail to link. Found by reading
+the libraries&#x27; symbols (<code>nm</code>); checked by <code>tools/linux/test.sh bundled</code>.</li>
+</ul>
+<h3 id="152-a-shared-cfltk-built-against-a-distributions-fltk-links-fltks-static-targets-cfltk-build-quirk"><a class="anchor" href="#152-a-shared-cfltk-built-against-a-distributions-fltk-links-fltks-static-targets-cfltk-build-quirk">15.2 A shared cfltk built against a distribution&#x27;s FLTK links FLTK&#x27;s static targets (cfltk build quirk)</a></h3>
+<ul>
+<li><strong>Where:</strong> cfltk&#x27;s <code>CMakeLists.txt</code> links <code>fltk::fltk</code> and <code>fltk::images</code> (cfltk 1.5.24,
+<code>USE_SYSTEM_FLTK</code>). FLTK&#x27;s CMake package names its static libraries that way; the shared ones
+are <code>fltk::fltk-shared</code> and <code>fltk::images-shared</code>. Arch Linux&#x27;s <code>fltk</code> package installs both.</li>
+<li><strong>Effect:</strong> <code>-DCFLTK_BUILD_SHARED=ON -DUSE_SYSTEM_FLTK=ON</code> fails to link <code>libcfltk.so</code>
+(<code>libfltk.a</code> isn&#x27;t position-independent: <code>relocation R_X86_64_PC32 ... recompile with -fPIC</code>), or,
+with a PIC <code>libfltk.a</code>, would copy FLTK into libcfltk instead of using the system&#x27;s.</li>
+<li><strong>Here:</strong> the README&#x27;s recipe and <code>tools/linux/Containerfile.system</code> replace the two target names
+with <code>sed</code> before configuring. Checked by <code>tools/linux/test.sh system</code> (<code>ldd</code> shows
+<code>libcfltk.so</code> using the system&#x27;s <code>libfltk.so.1.4</code>).</li>
 </ul>
 
 <nav class="pager"><a class="prev" href="fp-vs-core.html" title="fp and core side by side">&larr; fp and core side by side</a><a class="next" href="pending-examples.html" title="Examples not ported yet">Examples not ported yet &rarr;</a></nav>
