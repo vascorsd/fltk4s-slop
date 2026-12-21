@@ -672,6 +672,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - The Forms compatibility widgets `Fl_FormsBitmap`, `Fl_FormsText` and `Fl_Timer`
   ([FL]/FL/forms.H#L389, #L812, #L815), and `Fl_Positioner` ([FL]/FL/Fl_Positioner.H): no
   functions for them in cfltk. FLTK's `test/forms.cxx`, which shows them all, is left unported.
+- `fl_file_chooser_callback` ([FL]/FL/Fl_File_Chooser.H#L255), which `fl_file_chooser` calls for
+  each file selected while it is open: `fltktest/PixmapBrowser` shows the picked file only once the
+  chooser closes.
 - `Fl::remove_next_timeout` ([Fl](https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0)).
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 
@@ -777,7 +780,7 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
     `fltkexamples/howto_remap_numpad_keyboard_keys` types the digit into the focused input itself
     instead of rewriting the event, and no check can send a key or a mouse click (below).
   - `Fl_GIF_Image::animate` (load GIFs as animated) has no cfltk setter: `fltktest/help_dialog`
-    shows its GIF's first frame.
+    and `fltktest/pixmap_browser` show a GIF's first frame.
   - No `Fl_Scheme_Choice` in cfltk. `examples/common/src/main/scala/fltktest/FlSchemeChoice.scala` rebuilds it from a `Choice`.
   - Everything here calls FLTK only through cfltk's C API, examples and tests included: nothing
     binds FLTK's C++ symbols or globals directly (it used to, for the two gaps above, the test

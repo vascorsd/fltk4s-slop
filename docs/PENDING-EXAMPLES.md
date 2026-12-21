@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 94 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 16 pending, 7 pending (FLUID) (167 programs).
+Summary: 95 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 15 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -90,6 +90,7 @@ Summary: 94 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 16
 | [`test/overlay.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/overlay.cxx) | 71 | Overlay window test program | ported | `fltktest/overlay_check` |
 | [`test/pack.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pack.cxx) | 142 | Fl_Pack or Fl_Flex test program | ported | `fltkhs/pack_check` |
 | [`test/pixmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pixmap.cxx) | 124 | Pixmap label test program | ported | `fltktest/pixmap_check` |
+| [`test/pixmap_browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pixmap_browser.cxx) | 168 | A shared image test program | ported | `fltktest/pixmap_browser_check` |
 | [`test/radio.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/radio.fl) | 101 | Button types: radio, round, check, light and return buttons | ported | `fltktest/radio_check` |
 | [`test/resize-example1.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example1.cxx) | 128 | Resize example for use in the Fast Light Tool Kit (FLTK) documentation | ported | `fltktest/resize_example1_check` |
 | [`test/resize-example2.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example2.cxx) | 132 | Resize example for use in the Fast Light Tool Kit (FLTK) documentation | ported | `fltktest/resize_example2_check` |
@@ -174,7 +175,6 @@ Summary: 94 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 16
 | [`test/fonts.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fonts.cxx) | 378 | Font demo program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/handle_keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_keys.cxx) | 406 | Keyboard event test program | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
 | [`test/menubar.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx) | 308 | Menubar test program | pending |  |
-| [`test/pixmap_browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pixmap_browser.cxx) | 168 | A shared image test program | pending | safety: prints, or writes an SVG file the user picks; the self-test must not |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/table.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/table.cxx) | 506 | Exercise all aspects of the Fl_Table_Row widget | pending |  |
 | [`test/threads.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/threads.cxx) | 194 | Threading example program | pending |  |

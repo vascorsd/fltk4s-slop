@@ -740,6 +740,9 @@ unported.</li>
 <li>The Forms compatibility widgets <code>Fl_FormsBitmap</code>, <code>Fl_FormsText</code> and <code>Fl_Timer</code>
 ([FL]/FL/forms.H#L389, #L812, #L815), and <code>Fl_Positioner</code> ([FL]/FL/Fl_Positioner.H): no
 functions for them in cfltk. FLTK&#x27;s <code>test/forms.cxx</code>, which shows them all, is left unported.</li>
+<li><code>fl_file_chooser_callback</code> ([FL]/FL/Fl_File_Chooser.H#L255), which <code>fl_file_chooser</code> calls for
+each file selected while it is open: <code>fltktest/PixmapBrowser</code> shows the picked file only once the
+chooser closes.</li>
 <li><code>Fl::remove_next_timeout</code> (<a href="https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0">Fl</a>).</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>
@@ -844,7 +847,7 @@ scheme, so it is for startup only.</li>
 <code>fltkexamples/howto_remap_numpad_keyboard_keys</code> types the digit into the focused input itself
 instead of rewriting the event, and no check can send a key or a mouse click (below).</li>
 <li><code>Fl_GIF_Image::animate</code> (load GIFs as animated) has no cfltk setter: <code>fltktest/help_dialog</code>
-shows its GIF&#x27;s first frame.</li>
+and <code>fltktest/pixmap_browser</code> show a GIF&#x27;s first frame.</li>
 <li>No <code>Fl_Scheme_Choice</code> in cfltk. <code>examples/common/src/main/scala/fltktest/FlSchemeChoice.scala</code> rebuilds it from a <code>Choice</code>.</li>
 <li>Everything here calls FLTK only through cfltk&#x27;s C API, examples and tests included: nothing
 binds FLTK&#x27;s C++ symbols or globals directly (it used to, for the two gaps above, the test
