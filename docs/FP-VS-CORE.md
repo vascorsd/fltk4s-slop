@@ -85,7 +85,8 @@ differences.
 - **Booking:** like core, clicking "Book" reads the three widgets in its snapshot.
 - **Behaviour difference:** the Book button's active state follows the model, one async hop behind
   the typing. Right after an invalid edit there is a moment (well under a frame) when "Book" is
-  still active. In core it is deactivated in the same callback.
+  still active. In core it is deactivated in the same callback, and so it is with `Mvu.sync`
+  (below).
 
 ### 7GUIs Timer: `sevenguis/timer`
 
@@ -202,6 +203,9 @@ Added later (2026-12-21):
   cats-effect's `TestControl` (`regress/effect_testkit`).
 - **`Buffering`** for `subscribeCallbacks` and `subscribeEventsWith`: `Latest` or `DropOldest(n)`
   instead of an unbounded queue, for high-rate events (`regress/effect_buffering`).
+- **`Mvu.sync`**: update and view on the GUI thread, inside the callback, with effects as `Cmd`s on
+  fibers. It removes the one-hop delays noted for the temperature converter and the flight booker
+  above (`regress/effect_sync_mvu`); those ports still use the async `Mvu`.
 - **`gui.choice2`**: `fl_choice` that gives None when the dialog is closed, so Esc is never taken for
   an answer. Used, and its dialogs answered, by the checks of [tutorial T6](manual/tutorial-mvu.md).
 

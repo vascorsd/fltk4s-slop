@@ -111,10 +111,16 @@ still waits for its message. The first view runs before any message.</p>
 <p>Runs <code>action</code>, which must lead to exactly one message, and waits until
 that message has been handled and drawn. Returns the new model.</p>
 <h2 id="companion-object"><a class="anchor" href="#companion-object">Companion object</a></h2>
+<h3 id="sync"><a class="anchor" href="#sync"><code>sync</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> sync[M, Msg](gui: Gui, init: M, onError: Throwable =&gt; IO[Unit] = _ =&gt; IO.unit)( update: (M, Msg) =&gt; (M, Cmd[Msg]) )(view: (Option[M], M) =&gt; Unit): Resource[IO, SyncMvu[M, Msg]]</code></pre>
+<p>Model / update / view on the GUI thread: <a href="SyncMvu.html"><code>SyncMvu</code></a>. <code>update</code> gives
+the next model and the effects to run (<a href="Cmd.html"><code>Cmd</code></a>); <code>view</code> is core code,
+run on the GUI thread right after it. Wire the widgets&#x27; callbacks to
+<code>dispatch</code>, in core code.</p>
 <h3 id="apply"><a class="anchor" href="#apply"><code>apply</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> apply[M, Msg](init: M, messages: Stream[IO, Msg], onError: Throwable =&gt; IO[Unit] = _ =&gt; IO.unit, drawing: Drawing = Drawing.EveryMessage)( update: (M, Msg) =&gt; M )(view: (Option[M], M) =&gt; IO[Unit]): Resource[IO, Mvu[M]]</code></pre>
 
-<nav class="pager"><a class="prev" href="MenuEntry.html" title="MenuEntry">&larr; MenuEntry</a><a class="next" href="View.html" title="View">View &rarr;</a></nav>
+<nav class="pager"><a class="prev" href="MenuEntry.html" title="MenuEntry">&larr; MenuEntry</a><a class="next" href="SyncMvu.html" title="SyncMvu">SyncMvu &rarr;</a></nav>
 </main>
 </div>
 <script src="../../search-index.js"></script>

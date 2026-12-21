@@ -105,6 +105,16 @@ final class Mvu[M] private (loop: Loop[M]):
   def after(action: IO[Unit]): IO[M] = loop.after(action)
 
 object Mvu:
+  /** Model / update / view on the GUI thread: [[SyncMvu]]. `update` gives
+    * the next model and the effects to run ([[Cmd]]); `view` is core code,
+    * run on the GUI thread right after it. Wire the widgets' callbacks to
+    * `dispatch`, in core code.
+    */
+  def sync[M, Msg](gui: Gui, init: M, onError: Throwable => IO[Unit] = _ => IO.unit)(
+      update: (M, Msg) => (M, Cmd[Msg])
+  )(view: (Option[M], M) => Unit): Resource[IO, SyncMvu[M, Msg]] =
+    SyncMvu(gui, init, onError)(update)(view)
+
   def apply[M, Msg](init: M, messages: Stream[IO, Msg], onError: Throwable => IO[Unit] = _ => IO.unit,
       drawing: Drawing = Drawing.EveryMessage)(
       update: (M, Msg) => M

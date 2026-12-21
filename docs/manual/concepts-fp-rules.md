@@ -190,6 +190,17 @@ the same with an effectful step, `(S, Msg) => IO[S]`, for state machines whose r
 dialogs or files. For bursts of messages (a drag, a timer that fell behind, a stream of results),
 `Mvu(..., drawing = Drawing.PerBatch)` updates every message already waiting, then draws once.
 
+`Mvu` and `Loop` run on a fiber: a callback sends a message, and the window shows its result one hop
+later. That's well under a frame, but it's a window in which the user can act on the old state (a
+button still active right after an invalid edit), and in which a value written to one field can land
+after the user started typing in another. `Mvu.sync(gui, init)(update)(view)` closes it. `update`
+and the view run on the GUI thread, inside the callback that calls `mvu.dispatch(msg)`, so the window
+is up to date when the callback returns. The view is core code. `update` returns the next model and
+a `Cmd`, effects that run as fibers afterwards (`Cmd.perform(io)` sends `io`'s result as the next
+message). A message sent while another is handled, by a callback the view triggered, waits its turn
+([`regress/effect_sync_mvu`](../FP-VS-CORE.md#changes-to-fltk-effect)). Wire the widgets in core
+code: `button.setCallback(_ => mvu.dispatch(Msg.Save))`.
+
 A view can use `fltk.effect.View`: `View.field(prev, next)(_.part)(write)` writes only when that part
 of the model changed, `input.syncValue(prev, next)(_.text)` sets an input's text only when that
 part changed and the input shows something else, and `View(gui)(writes*)` applies them all in one

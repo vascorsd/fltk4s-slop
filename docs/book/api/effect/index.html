@@ -92,11 +92,13 @@
 <div class="table-wrap"><table>
 <thead><tr><th>Type</th><th>Summary</th></tr></thead>
 <tbody>
+<tr><td><a href="Cmd.html"><code>Cmd</code></a></td><td>What an update of a <a href="SyncMvu.html"><code>SyncMvu</code></a> asks for besides the next model: effects, run as fibers once the view is done.</td></tr>
 <tr><td><a href="Emitter.html"><code>Emitter</code></a></td><td>A stream fed by plain callbacks, for the event sources fltk-effect has no stream of its own for: menu items, tree / table / text-buffer callbacks, handle and draw hooks, FLTK timeouts.</td></tr>
 <tr><td><a href="Gui.html"><code>Gui</code></a></td><td>Capability to use the GUI from cats-effect.</td></tr>
 <tr><td><a href="Loop.html"><code>Loop</code></a></td><td>A state machine driven by a stream of messages: <code>step(state, msg)</code> is an <code>IO</code> giving the next state, for programs whose reactions are effects (files, dialogs, widget edits that aren&#x27;t a view of the state).</td></tr>
 <tr><td><a href="MenuEntry.html"><code>MenuEntry</code></a></td><td>A menu item to add with <code>subscribeItems</code>: picking it emits <code>value</code>.</td></tr>
 <tr><td><a href="Mvu.html"><code>Mvu</code></a></td><td>Model / update / view, the Elm architecture, as a small fs2 loop:</td></tr>
+<tr><td><a href="SyncMvu.html"><code>SyncMvu</code></a></td><td>Model / update / view on the GUI thread, made by <a href="Mvu.html#sync"><code>Mvu.sync</code></a>.</td></tr>
 <tr><td><a href="Widget.html"><code>Widget</code></a></td><td>Any <code>fltk</code> core widget <code>W</code>, for cats-effect code: every operation is an <code>IO</code>, every event source is an fs2 <code>Stream</code>.</td></tr>
 <tr><td><a href="Writes.html"><code>Writes</code></a></td><td>Changes to widgets, collected by a view and applied together by <a href="View.html#apply"><code>View.apply</code></a>: one hop to the GUI thread for the whole view, so FLTK never draws half of it.</td></tr>
 </tbody></table></div>

@@ -654,6 +654,16 @@ still restores the previous text (it doesn&#x27;t after a plain <code>value = â€
 <li>the demo&#x27;s view as one <code>View(gui)(â€¦)</code> makes one <code>exec</code> (count tasks run by <code>App.drain</code>).</li>
 </ul>
 <h3 id="4-a-gui-thread-mvu-update-and-view-inside-the-callback-effects-on-fibers-high-value-medium"><a class="anchor" href="#4-a-gui-thread-mvu-update-and-view-inside-the-callback-effects-on-fibers-high-value-medium">4. A GUI-thread MVU: update and view inside the callback, effects on fibers. High value, medium.</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-21): done</strong>, as <code>Mvu.sync(gui, init, onError)(update)(view)</code> giving a
+<code>SyncMvu</code> (<code>dispatch</code> on the GUI thread, <code>send</code> from fibers, <code>model</code>, <code>handled</code>, <code>failed</code>), and
+<code>Cmd</code> (<code>none</code>, <code>perform</code>, <code>run</code>, <code>batch</code>, <code>++</code>). Messages dispatched while one is handled are
+queued and handled after it, so views never nest. A throwing update, view or effect stops the
+loop. <code>regress/effect_sync_mvu</code>: a button is inactive when the invalid edit&#x27;s callback returns;
+a view that calls a callback doesn&#x27;t nest (it failed, 2 deep, without the queue); effects&#x27; messages
+come back; a failure runs <code>onError</code> once and later messages are ignored; <code>dispatch</code> after release
+does nothing. No example uses it yet.</p>
+</blockquote>
 <pre><code class="language-scala"><span class="k">object</span> Mvu:
   <span class="c">/** `update` and `view` run on the GUI thread, in the callback that produced the message,
     * before FLTK draws: no async hop. `Cmd`s run as fibers; their messages come back the same way. */</span>

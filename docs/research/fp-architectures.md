@@ -638,6 +638,15 @@ Tests:
 
 ### 4. A GUI-thread MVU: update and view inside the callback, effects on fibers. High value, medium.
 
+> **Status (2026-12-21): done**, as `Mvu.sync(gui, init, onError)(update)(view)` giving a
+> `SyncMvu` (`dispatch` on the GUI thread, `send` from fibers, `model`, `handled`, `failed`), and
+> `Cmd` (`none`, `perform`, `run`, `batch`, `++`). Messages dispatched while one is handled are
+> queued and handled after it, so views never nest. A throwing update, view or effect stops the
+> loop. `regress/effect_sync_mvu`: a button is inactive when the invalid edit's callback returns;
+> a view that calls a callback doesn't nest (it failed, 2 deep, without the queue); effects' messages
+> come back; a failure runs `onError` once and later messages are ignored; `dispatch` after release
+> does nothing. No example uses it yet.
+
 ```scala
 object Mvu:
   /** `update` and `view` run on the GUI thread, in the callback that produced the message,

@@ -153,7 +153,8 @@ closes the dialog. This was only possible after making dialogs cancelable (below
 <li><strong>Booking:</strong> like core, clicking &quot;Book&quot; reads the three widgets in its snapshot.</li>
 <li><strong>Behaviour difference:</strong> the Book button&#x27;s active state follows the model, one async hop behind
 the typing. Right after an invalid edit there is a moment (well under a frame) when &quot;Book&quot; is
-still active. In core it is deactivated in the same callback.</li>
+still active. In core it is deactivated in the same callback, and so it is with <code>Mvu.sync</code>
+(below).</li>
 </ul>
 <h3 id="7guis-timer-sevenguistimer"><a class="anchor" href="#7guis-timer-sevenguistimer">7GUIs Timer: <code>sevenguis/timer</code></a></h3>
 <p><a href="../../examples/ports/src/main/scala/sevenguis/Timer.scala">core</a> 94 (89) ·
@@ -268,6 +269,9 @@ for bursts (<code>regress/effect_mvu</code>).</li>
 cats-effect&#x27;s <code>TestControl</code> (<code>regress/effect_testkit</code>).</li>
 <li><strong><code>Buffering</code></strong> for <code>subscribeCallbacks</code> and <code>subscribeEventsWith</code>: <code>Latest</code> or <code>DropOldest(n)</code>
 instead of an unbounded queue, for high-rate events (<code>regress/effect_buffering</code>).</li>
+<li><strong><code>Mvu.sync</code></strong>: update and view on the GUI thread, inside the callback, with effects as <code>Cmd</code>s on
+fibers. It removes the one-hop delays noted for the temperature converter and the flight booker
+above (<code>regress/effect_sync_mvu</code>); those ports still use the async <code>Mvu</code>.</li>
 <li><strong><code>gui.choice2</code></strong>: <code>fl_choice</code> that gives None when the dialog is closed, so Esc is never taken for
 an answer. Used, and its dialogs answered, by the checks of <a href="tutorial-mvu.html">tutorial T6</a>.</li>
 </ul>
