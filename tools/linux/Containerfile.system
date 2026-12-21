@@ -1,0 +1,41 @@
+# Linux build and test image for FLTK_LINK=system: Arch Linux's own FLTK
+# (extra/fltk, shared) and a shared libcfltk built against it, installed in
+# /usr the way a distribution package would. The cfltk build is what such
+# a package does; the image only stands in for it. cfltk links FLTK's CMake
+# targets fltk::fltk and fltk::images, which FLTK exports as its static
+# libraries (not built for a shared object); the shared ones are
+# fltk::fltk-shared and fltk::images-shared, hence the sed.
+#
+# The official Arch image is x86_64 only (emulated on arm64 hosts; pacman's
+# download sandbox doesn't work there, hence --disable-sandbox).
+FROM --platform=linux/amd64 docker.io/library/archlinux:latest
+
+RUN pacman -Syu --noconfirm --disable-sandbox \
+      jdk-openjdk clang gcc cmake make pkgconf fltk \
+      xorg-server-xvfb xorg-xauth ttf-dejavu which curl python perl \
+ && pacman -Scc --noconfirm
+
+# cfltk 1.5.24, the C API fltk-sys (and so this repo) is generated from.
+ARG CFLTK_VERSION=1.5.24
+ARG CFLTK_SHA256=13c3e33511177b2ada4da18025cc4286b6b64513da842ce23427e19b6e64616a
+RUN curl -fsSL --proto '=https' -o /tmp/cfltk.tgz \
+      "https://github.com/MoAlyousef/cfltk/archive/refs/tags/${CFLTK_VERSION}.tar.gz" \
+ && echo "${CFLTK_SHA256}  /tmp/cfltk.tgz" | sha256sum -c - \
+ && tar -xzf /tmp/cfltk.tgz -C /tmp \
+ && sed -i -e 's/set(CFLTK_LIBS fltk::fltk)/set(CFLTK_LIBS fltk::fltk-shared)/' \
+           -e 's/list(APPEND CFLTK_LIBS fltk::images)/list(APPEND CFLTK_LIBS fltk::images-shared)/' \
+      /tmp/cfltk-${CFLTK_VERSION}/CMakeLists.txt \
+ && cmake -S /tmp/cfltk-${CFLTK_VERSION} -B /tmp/cfltk-build -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_INSTALL_PREFIX=/usr -DCFLTK_BUILD_SHARED=ON -DUSE_SYSTEM_FLTK=ON \
+      -DCFLTK_SYSTEM_JPEG=ON -DCFLTK_SYSTEM_PNG=ON -DCFLTK_SYSTEM_ZLIB=ON \
+ && cmake --build /tmp/cfltk-build -j"$(nproc)" \
+ && cmake --install /tmp/cfltk-build \
+ && rm -rf /tmp/cfltk*
+
+ARG SBT_VERSION=2.1.3
+RUN curl -fsSL --proto '=https' \
+      "https://github.com/sbt/sbt/releases/download/v${SBT_VERSION}/sbt-${SBT_VERSION}.tgz" \
+    | tar -xz -C /opt \
+ && ln -s /opt/sbt/bin/sbt /usr/local/bin/sbt
+
+WORKDIR /work

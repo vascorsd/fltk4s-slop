@@ -1,0 +1,19 @@
+# Linux build and test image for FLTK_LINK=bundled: cfltk's prebuilt static
+# libraries (native/fetch.sh) linked into the binaries. Ubuntu with the JDK
+# sbt runs on, clang for Scala Native, the X11/cairo/pango development
+# packages README.md lists, and Xvfb to run the programs without a display.
+FROM docker.io/library/eclipse-temurin:25-jdk-noble
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      clang g++ libx11-dev libxcursor-dev libxinerama-dev libxfixes-dev \
+      libfontconfig-dev libpango1.0-dev libcairo2-dev \
+      xvfb xauth fonts-dejavu-core curl ca-certificates python3 perl \
+ && rm -rf /var/lib/apt/lists/*
+
+ARG SBT_VERSION=2.1.3
+RUN curl -fsSL --proto '=https' \
+      "https://github.com/sbt/sbt/releases/download/v${SBT_VERSION}/sbt-${SBT_VERSION}.tgz" \
+    | tar -xz -C /opt \
+ && ln -s /opt/sbt/bin/sbt /usr/local/bin/sbt
+
+WORKDIR /work
