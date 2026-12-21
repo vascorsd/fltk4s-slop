@@ -64,8 +64,11 @@ object Check:
 object BackgroundErrors:
   private val errors = cats.effect.Ref.unsafe[IO, List[Throwable]](Nil)
 
+  /** Records `e`. */
+  def record(e: Throwable): IO[Unit] = errors.update(e :: _)
+
   /** Records `e` and fails with it again. */
-  def recordAndRethrow[A](e: Throwable): IO[A] = errors.update(e :: _) >> IO.raiseError(e)
+  def recordAndRethrow[A](e: Throwable): IO[A] = record(e) >> IO.raiseError(e)
 
   /** Every error recorded so far, oldest first. */
   def all: IO[List[Throwable]] = errors.get.map(_.reverse)

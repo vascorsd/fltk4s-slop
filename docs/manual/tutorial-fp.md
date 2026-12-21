@@ -164,9 +164,8 @@ def update(m: Model, msg: Msg): Model = msg match
 `model.discrete` only yields the latest model. If updates arrive faster than they can be drawn, the
 intermediate states are skipped.
 
-The fp examples use a slightly stricter version of this loop,
-[harness/Mvu.scala](../../examples/fp/src/main/scala/harness/Mvu.scala). It is part of the examples,
-not of the library: copy it if you like it. `view` also gets the *previous* model, so it can update only
+The library has a slightly stricter version of this loop, `fltk.effect.Mvu`
+([Mvu.scala](../../modules/fltk-effect/src/main/scala/fltk/effect/Mvu.scala)). `view` also gets the *previous* model, so it can update only
 what changed, and never writes back text the user is typing. Each message is drawn before the next one
 is handled. The 7GUIs counter
 ([examples/fp/src/main/scala/sevenguis/Counter.scala](../../examples/fp/src/main/scala/sevenguis/Counter.scala)):

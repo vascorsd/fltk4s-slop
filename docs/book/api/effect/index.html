@@ -93,7 +93,9 @@
 <tbody>
 <tr><td><a href="Emitter.html"><code>Emitter</code></a></td><td>A stream fed by plain callbacks, for the event sources fltk-effect has no stream of its own for: menu items, tree / table / text-buffer callbacks, handle and draw hooks, FLTK timeouts.</td></tr>
 <tr><td><a href="Gui.html"><code>Gui</code></a></td><td>Capability to use the GUI from cats-effect.</td></tr>
+<tr><td><a href="Loop.html"><code>Loop</code></a></td><td>A state machine driven by a stream of messages: <code>step(state, msg)</code> is an <code>IO</code> giving the next state, for programs whose reactions are effects (files, dialogs, widget edits that aren&#x27;t a view of the state).</td></tr>
 <tr><td><a href="MenuEntry.html"><code>MenuEntry</code></a></td><td>A menu item to add with <code>subscribeItems</code>: picking it emits <code>value</code>.</td></tr>
+<tr><td><a href="Mvu.html"><code>Mvu</code></a></td><td>Model / update / view, the Elm architecture, as a small fs2 loop:</td></tr>
 <tr><td><a href="Widget.html"><code>Widget</code></a></td><td>Any <code>fltk</code> core widget <code>W</code>, for cats-effect code: every operation is an <code>IO</code>, every event source is an fs2 <code>Stream</code>.</td></tr>
 </tbody></table></div>
 <h2 id="type-aliases"><a class="anchor" href="#type-aliases">Type aliases</a></h2>

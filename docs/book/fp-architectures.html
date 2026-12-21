@@ -583,6 +583,10 @@ because its layout is a pure function; Airstream&#x27;s deterministic glitch spe
 <h2 id="5-proposals-ranked-by-value-and-effort"><a class="anchor" href="#5-proposals-ranked-by-value-and-effort">5. Proposals, ranked by value and effort</a></h2>
 <p>Each has a sketch (types only) and the test that would prove it. &quot;Small&quot; is under a day.</p>
 <h3 id="1-release-the-handle-hook-when-the-last-observer-leaves-handoff-item-1-high-value-small"><a class="anchor" href="#1-release-the-handle-hook-when-the-last-observer-leaves-handoff-item-1-high-value-small">1. Release the <code>handle</code> hook when the last observer leaves (HANDOFF item 1). High value, small.</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-21): done</strong> (commit cb95dcf): <code>Hub.whenEmpty</code> gives the hook back; tested by
+<code>regress/effect_handle_hook_owner</code>.</p>
+</blockquote>
 <pre><code class="language-scala"><span class="k">private</span>[effect] <span class="k">final</span> <span class="k">class</span> Hub[E](gui: Gui, onIdle: () =&gt; Unit = () =&gt; ()):
   <span class="c">// release: gui.exec { subs -= s; s.end(); if subs.isEmpty &amp;&amp; !closed then onIdle() }</span>
   <span class="k">def</span> subscribe[A](snapshot: E =&gt; A)(install: =&gt; Unit): Resource[IO, Stream[IO, A]]
@@ -602,6 +606,11 @@ widget that was never observed;</li>
 crash.</li>
 </ul>
 <h3 id="2-put-loop-and-mvu-in-the-library-high-value-small"><a class="anchor" href="#2-put-loop-and-mvu-in-the-library-high-value-small">2. Put <code>Loop</code> and <code>Mvu</code> in the library. High value, small.</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-21): done.</strong> <code>fltk.effect.Loop</code> and <code>fltk.effect.Mvu</code>, with an <code>onError</code>
+observer; the harness passes its error record. Tested by <code>regress/effect_mvu</code>; the fp smoke run
+(152) passes unchanged.</p>
+</blockquote>
 <pre><code class="language-scala"><span class="k">package</span> fltk.effect.mvu
 <span class="k">final</span> <span class="k">class</span> Loop[S]:
   <span class="k">def</span> state: IO[S]

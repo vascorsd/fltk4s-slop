@@ -218,10 +218,10 @@ one is hidden instead.</p>
 <code>gui.exec</code> per tick are enough. If something must run on the GUI thread at exact times, use a core
 <code>App.addTimeout</code> and an <code>Emitter</code>.</p>
 <h2 id="model--update--view"><a class="anchor" href="#model--update--view">Model / update / view</a></h2>
-<p>The examples use a small loop for model / update / view in
-<a href="../../examples/fp/src/main/scala/harness/Mvu.scala">harness/Mvu.scala</a>: messages, a pure <code>update</code>,
-then <code>view(previous, next)</code>, with each message drawn before the next is handled. It lives in the
-examples, not the library, because it isn&#x27;t GUI-specific.
+<p><code>fltk.effect.Mvu</code> is a small loop for model / update / view: messages, a pure <code>update</code>, then
+<code>view(previous, next)</code>, with each message drawn before the next is handled. <code>fltk.effect.Loop</code> is
+the same with an effectful step, <code>(S, Msg) =&gt; IO[S]</code>, for state machines whose reactions are
+dialogs or files.
 <a href="../../examples/demo/src/main/scala/Demo.scala">Demo.scala</a> does the same with an fs2
 <code>SignallingRef</code>.</p>
 <h2 id="summary"><a class="anchor" href="#summary">Summary</a></h2>

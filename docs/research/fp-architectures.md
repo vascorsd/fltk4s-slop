@@ -560,6 +560,9 @@ Each has a sketch (types only) and the test that would prove it. "Small" is unde
 
 ### 1. Release the `handle` hook when the last observer leaves (HANDOFF item 1). High value, small.
 
+> **Status (2026-12-21): done** (commit cb95dcf): `Hub.whenEmpty` gives the hook back; tested by
+> `regress/effect_handle_hook_owner`.
+
 ```scala
 private[effect] final class Hub[E](gui: Gui, onIdle: () => Unit = () => ()):
   // release: gui.exec { subs -= s; s.end(); if subs.isEmpty && !closed then onIdle() }
@@ -581,6 +584,10 @@ Tests (new `regress/effect_events_release`):
   crash.
 
 ### 2. Put `Loop` and `Mvu` in the library. High value, small.
+
+> **Status (2026-12-21): done.** `fltk.effect.Loop` and `fltk.effect.Mvu`, with an `onError`
+> observer; the harness passes its error record. Tested by `regress/effect_mvu`; the fp smoke run
+> (152) passes unchanged.
 
 ```scala
 package fltk.effect.mvu

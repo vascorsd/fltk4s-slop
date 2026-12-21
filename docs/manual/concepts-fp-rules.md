@@ -178,10 +178,10 @@ The layer has no timer streams. cats-effect's own timers (`Stream.awakeEvery`, `
 
 ## Model / update / view
 
-The examples use a small loop for model / update / view in
-[harness/Mvu.scala](../../examples/fp/src/main/scala/harness/Mvu.scala): messages, a pure `update`,
-then `view(previous, next)`, with each message drawn before the next is handled. It lives in the
-examples, not the library, because it isn't GUI-specific.
+`fltk.effect.Mvu` is a small loop for model / update / view: messages, a pure `update`, then
+`view(previous, next)`, with each message drawn before the next is handled. `fltk.effect.Loop` is
+the same with an effectful step, `(S, Msg) => IO[S]`, for state machines whose reactions are
+dialogs or files.
 [Demo.scala](../../examples/demo/src/main/scala/Demo.scala) does the same with an fs2
 `SignallingRef`.
 

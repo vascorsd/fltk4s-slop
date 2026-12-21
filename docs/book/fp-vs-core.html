@@ -103,8 +103,9 @@ resources (<code>win.child(...)</code>, <code>gui.window(...)</code>). It subscr
 starts the logic in the background. Releasing the resource stops the logic and deletes the
 windows. The smoke test checks that <code>Widget.liveCount</code> is back to 0 afterwards.</li>
 <li><strong>Model / update / view</strong> where it fits (counters, flight booker, timer, CRUD). It is a small loop
-in <a href="../../examples/fp/src/main/scala/harness/Mvu.scala"><code>harness/Mvu.scala</code></a>: messages, then a pure
-<code>update</code>, then <code>view(previous, next)</code>. Each message is drawn before the next one is handled.
+in the library, <code>fltk.effect.Mvu</code>
+(<a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Mvu.scala"><code>Mvu.scala</code></a>): messages, then a pure
+<code>update</code>, then <code>view(previous, next)</code>. The harness&#x27;s <code>Mvu</code> adds only the smoke run&#x27;s error record. Each message is drawn before the next one is handled.
 Temperature and HelloButton are plain stream pipelines.</li>
 <li><strong>Snapshots.</strong> <code>widget.callbacks(f)</code> / <code>subscribeCallbacks(f)</code> run <code>f</code> on the GUI thread when the
 callback starts, so <code>f</code> reads widget state at the same moment a core callback would
@@ -257,7 +258,9 @@ flight booker test, which reads the GUI while the dialog&#x27;s loop runs).</li>
 <li><strong>Timers as streams.</strong> cats-effect&#x27;s timers plus one <code>gui.exec</code> per tick are enough (see the
 Timer port), and they keep the layer thin. FLTK timers would only matter for work that must run
 on the GUI thread at exact times.</li>
-<li><strong>The <code>Mvu</code> loop</strong> stays in the examples&#x27; harness, not the library. It isn&#x27;t GUI-specific.</li>
+<li><strong><code>Mvu</code> and <code>Loop</code> are in the library</strong> (2026-12-21; they started in the examples&#x27; harness, kept
+out as &quot;not GUI-specific&quot;). Every fp program with state needed them, so each user would have copied
+them. <code>onError</code> observes a failure nothing awaits (<code>regress/effect_mvu</code>).</li>
 </ul>
 <p>Known limits:</p>
 <ul>
@@ -313,7 +316,7 @@ check ported, screenshots compared with a fresh core run.</p>
 <li><strong>Static layouts</strong> (the 10 FLTK resize demos, coordinates, tile, flex_login, the table and tree
 demos) are built with core code inside <code>gui.exec</code>. They have no program logic to make fp.</li>
 <li><strong>State machines with effects</strong> (dialogs, file I/O) use an effectful step <code>(S, Msg) =&gt; IO[S]</code>
-(<code>harness/Loop.scala</code>; <code>harness/Mvu.scala</code> is the same loop with a pure update and a view). Messages that arrive while a dialog step
+(<code>fltk.effect.Loop</code>; <code>Mvu</code> is the same loop with a pure update and a view). Messages that arrive while a dialog step
 is open wait until it closes. In core, other callbacks still run inside the dialog&#x27;s nested loop.</li>
 <li><strong>Handle hooks that must answer FLTK at once</strong> (draggable_group, custom_switch, shapedwindow, the
 numpad remapper) stay thin core shells that emit into streams. draggable_group&#x27;s decision logic is
