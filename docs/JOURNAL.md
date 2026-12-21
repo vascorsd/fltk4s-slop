@@ -300,6 +300,8 @@ The tags and commits are listed in the README's "History" section.
       only the lines' solid middles are compared with the color map.
       pixmap_browser: cfltk has no `fl_file_chooser_callback`, so the picked file shows when the
       chooser closes (FINDINGS §9); the check saves the SVG to a temp file, never through the dialog.
+      howto-drag-and-drop: the check sends the receiver the drag events, which carry no data, and
+      never presses the sender (that would start a real drag).
 
 ## Key decisions, and why
 
@@ -360,7 +362,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 22 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 21 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
