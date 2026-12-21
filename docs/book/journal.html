@@ -420,7 +420,10 @@ callback, and crashed later: FLTK only queues a widget deleted in a callback, an
 <code>Fl_Sys_Menu_Bar</code> deletes the old one at once, so it was freed twice. <code>SysMenuBar(...)</code> now
 refuses while the old one is queued (FINDINGS 8.12, <code>regress/sys_menu_bar_recreate</code>).
 colbrowser: reads FLTK&#x27;s <code>rgb.txt</code> from <code>assets/</code> (the original takes the name from the
-command line); cfltk has no <code>textfont</code> for its browser, so the lines aren&#x27;t in Courier.</li>
+command line); cfltk has no <code>textfont</code> for its browser, so the lines aren&#x27;t in Courier.
+table-spreadsheet-with-keyboard-nav: its check reads the cells&#x27; colors back from the window
+(the selection yellow, totals included); clicks and keys on cells stay unchecked, as for
+table-spreadsheet (cfltk can&#x27;t set event data).</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -480,7 +483,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 18 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 17 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

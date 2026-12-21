@@ -24,6 +24,7 @@ fltkexamples/shapedwindow	0.39	0.11	101449728	30557216
 fltkexamples/simple_terminal	1.12	0.17	119177216	96650344
 fltkexamples/table_as_container	1.19	0.29	133332992	128517296
 fltkexamples/table_spreadsheet	1.13	0.26	147734528	126223440
+fltkexamples/table_spreadsheet_with_keyboard_nav	1.17	0.39	163233792	142427312
 fltkexamples/table_with_keynav	1.18	0.24	119685120	106300520
 fltkexamples/table_with_right_click_menu	1.13	0.22	140214272	121341032
 fltkexamples/table_with_right_column_stretch_fit	1.12	0.17	119078912	101762152

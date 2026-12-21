@@ -312,6 +312,9 @@ The tags and commits are listed in the README's "History" section.
       refuses while the old one is queued (FINDINGS 8.12, `regress/sys_menu_bar_recreate`).
       colbrowser: reads FLTK's `rgb.txt` from `assets/` (the original takes the name from the
       command line); cfltk has no `textfont` for its browser, so the lines aren't in Courier.
+      table-spreadsheet-with-keyboard-nav: its check reads the cells' colors back from the window
+      (the selection yellow, totals included); clicks and keys on cells stay unchecked, as for
+      table-spreadsheet (cfltk can't set event data).
 
 ## Key decisions, and why
 
@@ -372,7 +375,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 18 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 17 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
