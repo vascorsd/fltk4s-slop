@@ -763,6 +763,11 @@ functions for them in cfltk. FLTK&#x27;s <code>test/forms.cxx</code>, which show
 each file selected while it is open: <code>fltktest/PixmapBrowser</code> shows the picked file only once the
 chooser closes.</li>
 <li><code>Fl::remove_next_timeout</code> (<a href="https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0">Fl</a>).</li>
+<li><code>Fl_File_Chooser::add_extra</code> ([FL]/FL/Fl_File_Chooser.H#L249), the extra widgets shown in the
+chooser: <code>fltktest/FileChooserTest</code>&#x27;s &quot;Extra Group&quot; choice makes them, but they don&#x27;t appear.
+Nor <code>Fl_File_Icon</code> ([FL]/FL/Fl_File_Icon.H#L45; its <code>find</code> and <code>label</code>), so its browse button
+shows &quot;..&quot;, the original&#x27;s fallback, and the files listed have no icons; nor
+<code>fl_filename_relative</code> ([FL]/FL/filename.H#L66), computed in Scala there.</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>
 <p>Sources: <a href="fltk-upstream-status.html">research/fltk-upstream-status.md</a> §1 (rechecked each entry

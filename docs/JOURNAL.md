@@ -323,6 +323,10 @@ The tags and commits are listed in the README's "History" section.
       handle_keys: its terminal subclass refuses key events; cfltk's hooks can't refuse one without
       FLTK's handler running, so the port's terminal keeps the keys `Fl_Terminal` uses. Its check
       sends events with no key data and never presses Copy (the clipboard).
+      file_chooser, without its PDF and PostScript previews (they run Ghostscript). The pending
+      list's safety scan missed that: its pattern for `system(` didn't match `fl_system(`; fixed.
+      Its "Extra Group" choice and browse icon need `add_extra` and `Fl_File_Icon`, not in cfltk.
+      The check answers the chooser with its own Cancel and OK buttons.
 
 ## Key decisions, and why
 
@@ -383,7 +387,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 15 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 14 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

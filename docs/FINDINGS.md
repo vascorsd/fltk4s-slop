@@ -695,6 +695,11 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   each file selected while it is open: `fltktest/PixmapBrowser` shows the picked file only once the
   chooser closes.
 - `Fl::remove_next_timeout` ([Fl](https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0)).
+- `Fl_File_Chooser::add_extra` ([FL]/FL/Fl_File_Chooser.H#L249), the extra widgets shown in the
+  chooser: `fltktest/FileChooserTest`'s "Extra Group" choice makes them, but they don't appear.
+  Nor `Fl_File_Icon` ([FL]/FL/Fl_File_Icon.H#L45; its `find` and `label`), so its browse button
+  shows "..", the original's fallback, and the files listed have no icons; nor
+  `fl_filename_relative` ([FL]/FL/filename.H#L66), computed in Scala there.
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 
 Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1 (rechecked each entry

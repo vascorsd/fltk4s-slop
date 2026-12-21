@@ -78,11 +78,13 @@ SAFETY_NOTES = {
     "test/pixmap_browser.cxx": "safety: prints, or writes an SVG file the user picks; the self-test must not",
     "test/mandelbrot.cxx": "safety: a button prints (`Fl_Printer`); the self-test must not press it",
     "test/tree.fl": "safety: a button reads an `Fl_Preferences` file the user picks (read only)",
+    "test/file_chooser.cxx": "safety: its PDF and PostScript previews run Ghostscript (`fl_system`) and write files in the home directory; a port must leave them out",
     "examples/howto-drag-and-drop.cxx": "safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`)",
 }
 # A pending program that matches one of these and isn't listed above gets a
 # "check" note, so a new FLTK version can't add an unsafe program silently.
-UNSAFE = re.compile(r"\bsystem\(|\bpopen\(|\bfork\(|\bexec[lv]p?e?\(|Fl::copy\(|Fl::paste\(|\bsocket\(|Fl_Preferences|\bfopen\(|savefile|Fl_Printer|Fl_PostScript|Fl_SVG_File_Surface")
+# `(?:fl_)?`: FLTK's wrappers (`fl_system`, `fl_fopen`) too; `\b` alone misses them.
+UNSAFE = re.compile(r"\b(?:fl_)?system\(|\bpopen\(|\bfork\(|\bexec[lv]p?e?\(|Fl::copy\(|Fl::paste\(|\bsocket\(|Fl_Preferences|\b(?:fl_)?fopen\(|savefile|Fl_Printer|Fl_PostScript|Fl_SVG_File_Surface")
 
 # The header's first sentence, where it says little or is wrong.
 DESCRIPTIONS = {
