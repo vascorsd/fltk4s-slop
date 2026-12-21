@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 86 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 29 pending, 7 pending (FLUID) (167 programs).
+Summary: 87 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 28 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -43,6 +43,7 @@ Summary: 86 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 29
 | [`examples/texteditor-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/texteditor-simple.cxx) | 47 | A simple example of Fl_Text_Editor | ported | `fltkhs/texteditor_simple_check` |
 | [`examples/texteditor-with-dynamic-colors.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/texteditor-with-dynamic-colors.cxx) | 132 | How to use Fl_Text_Editor with dynamic colors | ported | `fltkexamples/texteditor_with_dynamic_colors_check` |
 | [`examples/tree-as-container.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-as-container.cxx) | 84 | Fl_Tree as a container of FLTK widgets | ported | `fltkexamples/tree_as_container_check` |
+| [`examples/tree-custom-draw-items.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-draw-items.cxx) | 192 | Demonstrate Fl_Tree custom item draw callback | ported | `fltkexamples/tree_custom_draw_items_check` |
 | [`examples/tree-custom-sort.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-sort.cxx) | 75 | Simple Fl_Tree custom (numeric) sort example | ported | `fltkexamples/tree_custom_sort_check` |
 | [`examples/tree-of-tables.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-of-tables.cxx) | 141 | Fl_Tree as a container of Fl_Table's | ported | `fltkhs/tree_of_tables_check` |
 | [`examples/tree-simple.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-simple.cxx) | 85 | Simple Fl_Tree widget example | ported | `fltkhs/tree_simple_check` |
@@ -156,7 +157,6 @@ Summary: 86 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 29
 | [`examples/howto-drag-and-drop.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-drag-and-drop.cxx) | 152 | A simple demo of 'drag and drop' with FLTK | pending | safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`) |
 | [`examples/howto-menu-with-images.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/howto-menu-with-images.cxx) | 216 | How to use Fl_Multi_Label to make menu items with images and labels | pending |  |
 | [`examples/table-spreadsheet-with-keyboard-nav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet-with-keyboard-nav.cxx) | 338 | Simple example of an interactive spreadsheet using Fl_Table | pending |  |
-| [`examples/tree-custom-draw-items.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-draw-items.cxx) | 192 | Demonstrate Fl_Tree custom item draw callback | pending |  |
 | [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | pending | safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/browser.cxx) | 231 | Browser test program | pending |  |
 | [`test/colbrowser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/colbrowser.cxx) | 322 | X Color Browser demo program | pending |  |

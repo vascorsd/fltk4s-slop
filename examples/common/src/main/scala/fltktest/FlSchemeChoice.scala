@@ -11,9 +11,9 @@ import fltk.*
 /** FLTK's `Fl_Scheme_Choice` (src/Fl_Scheme_Choice.cxx), which cfltk doesn't
   * bind: a Choice listing the scheme names that sets `Fl::scheme()` when one
   * is picked, and shows the current scheme when it's shown, entered or
-  * pushed. Used by the test/ ports that have one.
+  * pushed. Used by the ports that have one.
   */
-private[fltktest] object FlSchemeChoice:
+object FlSchemeChoice:
   /** `Fl_Scheme::names()`, in its order. */
   val schemes: Seq[(String, Scheme)] =
     Seq("base" -> Scheme.Base, "plastic" -> Scheme.Plastic, "gtk+" -> Scheme.Gtk, "gleam" -> Scheme.Gleam, "oxy" -> Scheme.Oxy)

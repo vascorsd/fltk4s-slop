@@ -282,6 +282,8 @@ The tags and commits are listed in the README's "History" section.
       event; subwindow's window asks `Fl::pushed()` whether a child took the click.
       table-with-keynav, howto-browser-with-icons, boxtype. cfltk has no text font setter for a
       plain `Fl_Browser` (FINDINGS §9).
+      tree-custom-draw-items: cfltk's custom tree items draw FLTK's content first, then the
+      callback's; the protected draw colors are computed in Scala (FINDINGS §9).
 
 ## Key decisions, and why
 
@@ -342,7 +344,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 36 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 35 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

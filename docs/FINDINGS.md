@@ -638,6 +638,11 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   ([FL]/FL/Fl_Browser_.H#L318; cfltk has `text_size` only, [CF]/include/cfltk/cfl_browser.h#L25-L26),
   so `fltkexamples/HowtoBrowserWithIcons` shows its lines in the default font, not Courier. (A
   line's `@f` format code would change the font, and the line's text with it.)
+- `Fl_Tree_Item::drawfgcolor()` / `drawbgcolor()`, the colors a custom `draw_item_content`
+  should use ([FL]/src/Fl_Tree_Item.cxx#L839-L855). `fltkexamples/TreeCustomDrawItems` computes
+  them the same way from bound getters. cfltk's custom items also run FLTK's own
+  `draw_item_content` before the callback ([CF]/src/cfl_tree.cpp#L631-L638), so the callback draws
+  over a label already drawn.
 - `fl_message_position(widget)` and the `center` argument of `fl_message_position(x, y, center)`
   ([FL]/FL/fl_ask.H#L113-L114): cfltk's positioned dialogs pass `center = 0`, so a dialog's top
   left corner can be placed but a dialog can't be centered over a window. Nor the `maxchar` forms

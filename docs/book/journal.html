@@ -390,7 +390,9 @@ cfltk has no setter for an input&#x27;s own shortcut, so input&#x27;s F1/F2 are 
 dialog&#x27;s length (FINDINGS §9). A cfltk handle hook can&#x27;t see whether the base handler took an
 event; subwindow&#x27;s window asks <code>Fl::pushed()</code> whether a child took the click.
 table-with-keynav, howto-browser-with-icons, boxtype. cfltk has no text font setter for a
-plain <code>Fl_Browser</code> (FINDINGS §9).</li>
+plain <code>Fl_Browser</code> (FINDINGS §9).
+tree-custom-draw-items: cfltk&#x27;s custom tree items draw FLTK&#x27;s content first, then the
+callback&#x27;s; the protected draw colors are computed in Scala (FINDINGS §9).</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -450,7 +452,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 36 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 35 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

@@ -706,6 +706,11 @@ the port decodes the value&#x27;s UTF-8 in Scala.</li>
 ([FL]/FL/Fl_Browser_.H#L318; cfltk has <code>text_size</code> only, [CF]/include/cfltk/cfl_browser.h#L25-L26),
 so <code>fltkexamples/HowtoBrowserWithIcons</code> shows its lines in the default font, not Courier. (A
 line&#x27;s <code>@f</code> format code would change the font, and the line&#x27;s text with it.)</li>
+<li><code>Fl_Tree_Item::drawfgcolor()</code> / <code>drawbgcolor()</code>, the colors a custom <code>draw_item_content</code>
+should use ([FL]/src/Fl_Tree_Item.cxx#L839-L855). <code>fltkexamples/TreeCustomDrawItems</code> computes
+them the same way from bound getters. cfltk&#x27;s custom items also run FLTK&#x27;s own
+<code>draw_item_content</code> before the callback ([CF]/src/cfl_tree.cpp#L631-L638), so the callback draws
+over a label already drawn.</li>
 <li><code>fl_message_position(widget)</code> and the <code>center</code> argument of <code>fl_message_position(x, y, center)</code>
 ([FL]/FL/fl_ask.H#L113-L114): cfltk&#x27;s positioned dialogs pass <code>center = 0</code>, so a dialog&#x27;s top
 left corner can be placed but a dialog can&#x27;t be centered over a window. Nor the <code>maxchar</code> forms

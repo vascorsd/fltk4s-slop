@@ -27,6 +27,7 @@ fltkexamples/table_with_right_click_menu	1.13	0.22	140214272	121341032
 fltkexamples/table_with_right_column_stretch_fit	1.12	0.17	119078912	101762152
 fltkexamples/texteditor_with_dynamic_colors	1.12	0.17	124813312	105809000
 fltkexamples/tree_as_container	1.52	0.84	268894208	196117680
+fltkexamples/tree_custom_draw_items	1.13	0.24	119324672	105137304
 fltkexamples/tree_custom_sort	1.12	0.27	152502272	130450584
 fltkhs/arc	1.12	0.16	118276096	96781464
 fltkhs/clock	1.13	0.19	117014528	100041856
