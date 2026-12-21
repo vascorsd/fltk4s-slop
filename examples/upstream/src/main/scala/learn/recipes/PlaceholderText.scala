@@ -34,6 +34,8 @@ object PlaceholderText extends harness.Example:
     search.takeFocus() // no text cursor in the email field
     def inked(px: Array[Int]) = px.count(_ < 200)
 
+    // macOS can always read the screen back: there, a failed read-back must not skip the checks
+    assert(brightness(email).isDefined || !scala.scalanative.meta.LinktimeInfo.isMac, "can't read the window back")
     brightness(email).foreach { hint =>
       assert(inked(hint) > 40, s"no hint drawn: ${inked(hint)} dark pixels")
       // The same text as a value is drawn in the text colour, darker.

@@ -31,6 +31,8 @@ object CustomDialCheck extends harness.Example:
     val valueFrame = Find.all[Frame].head
     assert(valueFrame.label == "10", s"value '${valueFrame.label}'")
     // the draw hook ran with value 10: no arc at the top yet
+    // macOS can always read the screen back: there, a failed read-back must not skip the checks
+    assert(topOfDial(win).isDefined || !scala.scalanative.meta.LinktimeInfo.isMac, "can't read the window back")
     topOfDial(win).foreach(px => assert(px.forall(_ == 0xe6e6e6), s"value 10: ${px.distinct.map(_.toHexString)}"))
 
     // The program's dial isn't reachable from outside (only its Group is):
