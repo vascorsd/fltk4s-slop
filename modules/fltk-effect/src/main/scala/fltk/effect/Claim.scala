@@ -23,8 +23,8 @@ extension [W <: fltk.Widget](w: Widget[W])
     * core `handle` hook.
     *
     * Owns the widget's `handle` hook while the resource is in use: acquiring
-    * it fails with IllegalStateException if [[Widget.events]] was ever
-    * subscribed on the widget or another claimed-events subscription is in
+    * it fails with IllegalStateException while [[Widget.events]] has a
+    * subscriber on the widget or another claimed-events subscription is in
     * use. The hook is removed on release. The stream ends on release or when
     * the widget is deleted.
     */

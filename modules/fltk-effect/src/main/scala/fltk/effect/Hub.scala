@@ -34,8 +34,15 @@ private[effect] final class Hub[E](gui: Gui):
 
   private val subs   = mutable.ArrayBuffer.empty[Sub[?]]
   private var closed = false
+  private var onEmpty: () => Unit = () => ()
 
   def hasSubscribers: Boolean = subs.nonEmpty
+
+  /** GUI thread. Runs `f` (on the GUI thread) whenever a released
+    * subscription leaves no subscriber, so a lazily installed hook can be
+    * removed. Not when the hub is closed.
+    */
+  def whenEmpty(f: => Unit): Unit = onEmpty = () => f
 
   /** GUI thread. */
   def publish(e: E): Unit = subs.toArray.foreach(_.offer(e)) // a copy: snapshots may run GUI code
@@ -68,7 +75,11 @@ private[effect] final class Hub[E](gui: Gui):
         // Unsubscribe, and end the stream: a consumer still pulling from it
         // after release would otherwise wait forever. A dead GUI has no
         // subscribers left; end the stream anyway.
-        gui.exec { subs -= s; s.end() }.void.handleError(_ => s.end()))
+        gui.exec {
+          subs -= s
+          s.end()
+          if subs.isEmpty && !closed then onEmpty()
+        }.void.handleError(_ => s.end()))
       .map(s => Stream.fromQueueNoneTerminated(s.q).rethrow)
 
   /** A hot stream: events from the moment it has subscribed. */

@@ -132,9 +132,10 @@ items in the system menu bar.</p>
 <li>The <strong>callback</strong> belongs to the layer once anything subscribes to
 <a href="api/effect/Widget.html#callbacks"><code>callbacks</code></a> (or <code>clicks</code>, <code>changes</code>, <code>closeRequests</code>, which are
 built on it).</li>
-<li>The <strong><code>handle</code> hook</strong> belongs to the layer once anything subscribes to
-<a href="api/effect/Widget.html#events"><code>events</code></a>, or while a
-<a href="api/effect/Widget.html#subscribeClaimedEvents"><code>subscribeClaimedEvents</code></a> resource is in use.</li>
+<li>The <strong><code>handle</code> hook</strong> belongs to the layer while <a href="api/effect/Widget.html#events"><code>events</code></a> has a
+subscriber (it is removed when the last one is released), or while a
+<a href="api/effect/Widget.html#subscribeClaimedEvents"><code>subscribeClaimedEvents</code></a> resource is in use. The two
+can follow each other on a widget, but not overlap.</li>
 </ul>
 <p>Don&#x27;t set those yourself with <code>exec(_.setCallback(...))</code> or <code>exec(_.handle(...))</code> on a widget whose
 streams you use: the two would replace each other silently. Hooks are installed lazily, on the first

@@ -38,7 +38,9 @@ object EffectClaimedEvents extends EffectRegression:
   * to replace each other's hook silently (and a claimed-events hook inherited
   * the "our hook first" order `events` leaves behind). Now the second one
   * fails with IllegalStateException; a claimed-events subscription can be
-  * taken again after release, and its stream ends on release.
+  * taken again after release, and its stream ends on release. `events`
+  * gives the hook back when its last subscription is released (it used to
+  * keep it for good).
   */
 object EffectHandleHookOwner extends EffectRegression:
   def name = "regress/effect_handle_hook_owner"
@@ -57,8 +59,17 @@ object EffectHandleHookOwner extends EffectRegression:
       // released: it can be claimed again, and its stream ends on release
       ended <- ui.group.subscribeClaimedEvents(claimPush).use(s => IO.pure(s)).flatMap(_.compile.drain.timeout(3.seconds).as(true))
       _    <- Check(ended, "claimed stream didn't end on release")
-      // the button's events were subscribed (that hook stays): claiming it is refused
-      _    <- ui.button.subscribeEvents.use(_ => IO.unit)
-      late <- refused(ui.button.subscribeClaimedEvents(claimPush))
-      _    <- Check(late, "claimed events accepted on a widget whose events hook is installed")
+      // while the button's events are subscribed (twice), claiming it is refused
+      busy <- (ui.button.subscribeEvents, ui.button.subscribeEvents).tupled.use { _ =>
+                refused(ui.button.subscribeClaimedEvents(claimPush))
+              }
+      _    <- Check(busy, "claimed events accepted on a widget whose events have subscribers")
+      // once the last events subscription is released, the hook is free again
+      free <- ui.button.subscribeClaimedEvents(claimPush).use(_ => IO.pure(true)).recover { case _: IllegalStateException => false }
+      _    <- Check(free, "claiming refused after the last events subscription was released")
+      // and events can be subscribed again after the claim is released, and see events
+      seen <- ui.button.subscribeEvents.use { s =>
+                ui.button.exec(_.handleEvent(Event.Enter)) >> s.take(1).compile.toList.timeout(3.seconds)
+              }
+      _    <- Check(seen.map(_.event) == List(Event.Enter), s"events after a claim: ${seen.map(_.event)}")
     yield ()

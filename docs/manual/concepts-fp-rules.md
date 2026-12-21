@@ -67,9 +67,10 @@ FLTK gives each widget one callback and one `handle` hook. The layer takes them 
 - The **callback** belongs to the layer once anything subscribes to
   [`callbacks`](api:effect.Widget.callbacks) (or `clicks`, `changes`, `closeRequests`, which are
   built on it).
-- The **`handle` hook** belongs to the layer once anything subscribes to
-  [`events`](api:effect.Widget.events), or while a
-  [`subscribeClaimedEvents`](api:effect.Widget.subscribeClaimedEvents) resource is in use.
+- The **`handle` hook** belongs to the layer while [`events`](api:effect.Widget.events) has a
+  subscriber (it is removed when the last one is released), or while a
+  [`subscribeClaimedEvents`](api:effect.Widget.subscribeClaimedEvents) resource is in use. The two
+  can follow each other on a widget, but not overlap.
 
 Don't set those yourself with `exec(_.setCallback(...))` or `exec(_.handle(...))` on a widget whose
 streams you use: the two would replace each other silently. Hooks are installed lazily, on the first

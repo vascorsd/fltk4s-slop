@@ -22,17 +22,19 @@ import fltk.{App, CallbackTrigger, Event, EventInfo}
   * `subscribeHandledEvents`): don't set those two on the core widget
   * yourself. `events` and claimed events can't share a widget: subscribing
   * to one while the other has the hook fails with IllegalStateException.
+  * `events` gives the hook back when its last subscription is released.
   */
 final class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, w: W):
   // Constructed on the GUI thread (by Gui.wrap), so wiring is safe here.
   private val callbackHub = Hub[Unit](gui)
   private val eventHub    = Hub[Event](gui)
   private var callbackSet = false // GUI thread
-  // GUI thread. The `handle` hook has one owner: `events` (for good, once
-  // installed) or a claimed-events subscription (while acquired).
+  // GUI thread. The `handle` hook has one owner: `events` (while it has
+  // subscribers) or a claimed-events subscription (while acquired).
   private[effect] var handleSet = false
   private[effect] var claimed   = false
   w.onDelete { () => callbackHub.close(); eventHub.close() }
+  eventHub.whenEmpty(removeHandle())
 
   /** The core widget. Every core call checks that it runs on the GUI thread,
     * so only use it inside `exec` (yours or another widget's), e.g.
@@ -128,6 +130,13 @@ final class Widget[+W <: fltk.Widget] private[effect] (val gui: Gui, w: W):
         if eventHub.hasSubscribers then eventHub.publish(e)
         false
       }
+
+  // The last `events` subscriber left: FLTK handles the widget's events
+  // alone again, and the hook is free for a claimed-events subscription.
+  private def removeHandle(): Unit =
+    if handleSet then
+      handleSet = false
+      if !w.isDeleted then w.clearHandle()
 
   private[effect] def delete: IO[Unit] = exec(x => if !x.isDeleted then x.delete())
 

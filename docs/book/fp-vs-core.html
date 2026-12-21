@@ -324,8 +324,9 @@ Only the program around them is fp.</li>
 <code>subscribeHandledEvents(snapshot)(claim)</code> and <code>subscribeClaimedEvents(claim)</code>. <code>events</code> only
 observes (its hook returns false), but FLTK sends Drag, Release and key events only to a widget that
 claimed the Push or Focus before. paint, pong, spreadsheet, tree and terminal need it. It owns the
-widget&#x27;s handle hook while in use, so it can&#x27;t be combined with <code>events</code> on the same widget
-(<code>regress/effect_claimed_events</code>).</li>
+widget&#x27;s handle hook while in use, so it can&#x27;t overlap with <code>events</code> on the same widget; <code>events</code>
+releases the hook when its last subscription is released (<code>regress/effect_claimed_events</code>,
+<code>regress/effect_handle_hook_owner</code>).</li>
 <li><a href="../../modules/fltk-effect/src/main/scala/fltk/effect/Emitter.scala"><code>Emitter.scala</code></a>: turns plain
 core callbacks (menu items, tree, table and text-buffer callbacks, draw and handle hooks) into a
 stream. <code>emit</code> doesn&#x27;t block, works from any thread, keeps order and loses nothing; the stream ends
