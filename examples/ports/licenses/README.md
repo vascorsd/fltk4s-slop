@@ -31,7 +31,7 @@ Assets:
   - `fluid.animated.gif` (`fluid/icons`)
   - `sudoku.ico` (`test`)
   - `ew.xbm` (`src`)
-  - `tile.xpm`, `porsche.xpm` and `sorceress.xbm` (`test/pixmaps`)
+  - `tile.xpm`, `porsche.xpm`, `blast.xpm` and `sorceress.xbm` (`test/pixmaps`)
   - `compressed.xpm` (`fluid/pixmaps`)
   - `fltk_animated.gif` (`test/images`)
   - `help_dialog/help_dialog.html` (`test/help_dialog.html`) and `help_dialog/images/*` (`test/images`)

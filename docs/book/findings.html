@@ -714,6 +714,9 @@ over a label already drawn.</li>
 <li><code>Fl_Widget::draw_label()</code> (protected, [FL]/FL/Fl_Widget.H#L227), so a draw hook can&#x27;t draw the
 label at a chosen point of its own drawing; <code>fltktest/RotatedText</code> lets the Frame&#x27;s own draw
 (box, then label) run first and draws over it.</li>
+<li><code>Fl_Widget::horizontal_label_margin</code>, <code>vertical_label_margin</code> and <code>label_image_spacing</code>
+(new in FLTK 1.4, [FL]/FL/Fl_Widget.H#L700-L725): <code>fltktest/Label</code> shows their three sliders,
+which do nothing.</li>
 <li><code>fl_message_position(widget)</code> and the <code>center</code> argument of <code>fl_message_position(x, y, center)</code>
 ([FL]/FL/fl_ask.H#L113-L114): cfltk&#x27;s positioned dialogs pass <code>center = 0</code>, so a dialog&#x27;s top
 left corner can be placed but a dialog can&#x27;t be centered over a window. Nor the <code>maxchar</code> forms

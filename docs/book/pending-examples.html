@@ -95,7 +95,7 @@ what a port must leave out or redirect.</li>
 <li><strong>pending (FLUID)</strong>: not done yet, and the UI (or the whole program) is a FLUID <code>.fl</code> file to translate by hand.</li>
 </ul>
 <p>All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).</p>
-<p>Summary: 90 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 24 pending, 7 pending (FLUID) (167 programs).</p>
+<p>Summary: 91 ported, 8 covered, 17 blocked, 17 not a program, 4 skip (safety), 23 pending, 7 pending (FLUID) (167 programs).</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Program</th><th style="text-align:right">Lines</th><th>What it is</th><th>Status</th><th>Notes</th></tr></thead>
 <tbody>
@@ -157,6 +157,7 @@ what a port must leave out or redirect.</li>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/inactive.fl"><code>test/inactive.fl</code></a></td><td style="text-align:right">128</td><td>activate() / deactivate() on a group of widgets</td><td>ported</td><td><code>fltktest/inactive_check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input.cxx"><code>test/input.cxx</code></a></td><td style="text-align:right">164</td><td>Input field test program</td><td>ported</td><td><code>fltktest/<wbr>input_<wbr>test_<wbr>check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input_choice.cxx"><code>test/input_choice.cxx</code></a></td><td style="text-align:right">97</td><td>Test program for Fl_Input_Choice and Fl_Choice</td><td>ported</td><td><code>fltktest/<wbr>input_<wbr>choice_<wbr>check</code></td></tr>
+<tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/label.cxx"><code>test/label.cxx</code></a></td><td style="text-align:right">238</td><td>Label test program</td><td>ported</td><td><code>fltktest/label_check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style.cxx"><code>test/line_style.cxx</code></a></td><td style="text-align:right">162</td><td>Line style demo</td><td>ported</td><td><code>fltktest/<wbr>line_<wbr>style_<wbr>test_<wbr>check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style_docs.cxx"><code>test/line_style_docs.cxx</code></a></td><td style="text-align:right">151</td><td>Line style image (docs)</td><td>ported</td><td><code>fltktest/<wbr>line_<wbr>style_<wbr>docs_<wbr>check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/message.cxx"><code>test/message.cxx</code></a></td><td style="text-align:right">54</td><td>Message test program</td><td>ported</td><td><code>fltktest/message_check</code></td></tr>
@@ -250,7 +251,6 @@ what a port must leave out or redirect.</li>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fonts.cxx"><code>test/fonts.cxx</code></a></td><td style="text-align:right">378</td><td>Font demo program</td><td>pending</td><td>safety: Save writes a file the user picks; the self-test must not save</td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/forms.cxx"><code>test/forms.cxx</code></a></td><td style="text-align:right">193</td><td>Another forms demo</td><td>pending</td><td></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_keys.cxx"><code>test/handle_keys.cxx</code></a></td><td style="text-align:right">406</td><td>Keyboard event test program</td><td>pending</td><td>safety: a button copies the text to the clipboard; the self-test must not press it</td></tr>
-<tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/label.cxx"><code>test/label.cxx</code></a></td><td style="text-align:right">238</td><td>Label test program</td><td>pending</td><td></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx"><code>test/menubar.cxx</code></a></td><td style="text-align:right">308</td><td>Menubar test program</td><td>pending</td><td></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/native-filechooser.cxx"><code>test/<wbr>native-<wbr>filechooser.<wbr>cxx</code></a></td><td style="text-align:right">169</td><td>Simple test of the Fl_Native_File_Chooser</td><td>pending</td><td></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/offscreen.cxx"><code>test/offscreen.cxx</code></a></td><td style="text-align:right">264</td><td>Offscreen drawing test program</td><td>pending</td><td></td></tr>
