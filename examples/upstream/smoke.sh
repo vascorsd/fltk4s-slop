@@ -33,10 +33,12 @@ for name in $("$bin" --list | grep -E "$filter"); do
   shots=${FLTK_SCREENSHOTS:-}
   if [[ -n "$shots" && -n "${SHOTS_MISSING_ONLY:-}" && -e "$shots/${name//\//_}.png" ]]; then shots=""; fi
   tf=$(mktemp)
-  out=$(FLTK_SCREENSHOTS=$shots FLTK_SMOKE=$secs /usr/bin/time -l -o "$tf" \
+  # macOS: BSD time measures each run (FLTK_RESOURCES); elsewhere no measuring
+  timer=(); [[ "$(uname -s)" == Darwin ]] && timer=(/usr/bin/time -l -o "$tf")
+  out=$(FLTK_SCREENSHOTS=$shots FLTK_SMOKE=$secs "${timer[@]}" \
         env -u FLTK_SCHEME -u FLTK_SCALING_FACTOR perl -e 'alarm shift; exec @ARGV' 60 "$bin" "$name" 2>&1)
   code=$?
-  if [[ -n "${FLTK_RESOURCES:-}" && $code -eq 0 ]]; then
+  if [[ -n "${FLTK_RESOURCES:-}" && $code -eq 0 && ${#timer[@]} -gt 0 ]]; then
     awk -v n="$name" '
       /real/ && /user/ { wall=$1; cpu=$3+$5 }
       /maximum resident set size/ { rss=$1 }

@@ -37,7 +37,7 @@ Each layer depends only on the one below it, and sbt enforces this.
 
 ## Run
 
-Built and tested on macOS (arm64). The build also targets Linux (x86_64, aarch64): see [Linux](#linux).
+Built and tested on macOS (arm64). The build also targets Linux (x86_64, aarch64): see [Three ways to build](#three-ways-to-build-macos-linux-linux-with-a-system-cfltk).
 
 ```sh
 native/fetch.sh   # once: prebuilt cfltk/FLTK libs for this machine + fltk-sys sources (pinned, sha256-checked)
@@ -61,26 +61,61 @@ examples/upstream/smoke.sh 'rs/'    # ...or a subset (regex)
 
 Versions: Scala 3.10.1, Scala Native 0.5.13, sbt 2.1.3, JDK 25, cats-effect 3.7.1, fs2 3.16.0, FLTK 1.4 via cfltk/fltk-sys 1.5.24.
 
-## Linux
+## Three ways to build: macOS, Linux, Linux with a system cfltk
 
-`native/fetch.sh` downloads cfltk's prebuilt Linux libraries (`lib_x86_64-unknown-linux-gnu` or
-`lib_aarch64-unknown-linux-gnu` from the cfltk 1.5.24 release), and `build.sbt` links them like
-fltk-sys does. Those libraries are FLTK for X11, drawing with cairo and pango (no Wayland), so
-linking needs the system's development packages, besides what Scala Native needs (clang, and the
-C++ standard library):
+`FLTK_LINK` picks how cfltk and FLTK get into a program (`build.sbt`, `fltkLinking`):
+
+| | `FLTK_LINK` | cfltk and FLTK | The program needs where it runs |
+|---|---|---|---|
+| macOS | `bundled` (default) | cfltk's prebuilt static libraries (`native/fetch.sh`), linked in | macOS only |
+| Linux, self-contained | `bundled` (default) | the same, Linux build (x86_64 or aarch64, glibc) | the desktop's libraries: libc, X11, cairo, pango, fontconfig, glib |
+| Linux, system cfltk | `system` | a shared `libcfltk` installed on the system (a distribution package built against the system's FLTK) | that package and its FLTK |
+
+**macOS.** `native/fetch.sh`, then build as usual.
+
+**Linux, self-contained.** `native/fetch.sh` downloads `lib_<arch>-unknown-linux-gnu` from the cfltk
+1.5.24 release. cfltk, FLTK and the C++ runtime are linked into the binary. FLTK there is built for
+X11, drawing with cairo and pango (no Wayland: on a Wayland desktop programs run through XWayland).
+The system libraries stay shared, as for any Linux GUI program: X11, cairo and pango aren't made to
+be linked statically. Building needs clang (for Scala Native) and their development packages:
 
 ```sh
 # Debian, Ubuntu
 sudo apt install clang g++ libx11-dev libxcursor-dev libxinerama-dev libxfixes-dev \
   libfontconfig-dev libpango1.0-dev libcairo2-dev
 # Fedora
-sudo dnf install clang libstdc++-devel libX11-devel libXcursor-devel libXinerama-devel \
+sudo dnf install clang libstdc++-devel libstdc++-static libX11-devel libXcursor-devel libXinerama-devel \
   libXfixes-devel fontconfig-devel pango-devel cairo-devel
 ```
 
 The list comes from the symbols the libraries use (X11, Xcursor, Xinerama, Xfixes, fontconfig,
-cairo, pango, pangocairo, gobject, dl, pthread). On a Wayland desktop the programs run through
-XWayland. Not tested on Linux yet.
+cairo, pango, pangocairo, gobject, dl, pthread).
+
+**Linux, system cfltk.** `FLTK_LINK=system sbt ...` links `-lcfltk` and nothing else: the shared
+library brings its FLTK. It is found with `pkg-config cfltk` (cfltk's CMake build installs
+`cfltk.pc`), or in `CFLTK_LIB_DIR`. No `native/fetch.sh` needed. It must be cfltk 1.5.24, whose C
+API `fltk-sys` is generated from. Built from cfltk's sources against the system FLTK (Arch Linux:
+`extra/fltk`, FLTK 1.4.5):
+
+```sh
+# cfltk links FLTK's static CMake targets; a shared libcfltk needs the shared ones
+sed -i -e 's/set(CFLTK_LIBS fltk::fltk)/set(CFLTK_LIBS fltk::fltk-shared)/' \
+       -e 's/list(APPEND CFLTK_LIBS fltk::images)/list(APPEND CFLTK_LIBS fltk::images-shared)/' \
+       cfltk-1.5.24/CMakeLists.txt
+cmake -S cfltk-1.5.24 -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr \
+  -DCFLTK_BUILD_SHARED=ON -DUSE_SYSTEM_FLTK=ON \
+  -DCFLTK_SYSTEM_JPEG=ON -DCFLTK_SYSTEM_PNG=ON -DCFLTK_SYSTEM_ZLIB=ON
+cmake --build build && cmake --install build
+```
+
+(`CFLTK_SYSTEM_*`: the system FLTK uses the system's image libraries, not FLTK's bundled copies.)
+Building a program then needs, on Arch: `pacman -S fltk clang which pkgconf jdk-openjdk` (Scala
+Native looks clang up with `which`), and sbt.
+A system FLTK may use Wayland as well as X11; nothing in this library depends on which.
+
+**Testing on Linux.** `tools/linux/test.sh [bundled|system] [regex]` builds this repo in a
+container (podman or docker) from a copy of the working tree, prints what the binary links to, and
+runs examples under Xvfb: `bundled` on Ubuntu, `system` on Arch Linux with cfltk built as above.
 
 ## A taste of fltk-core
 

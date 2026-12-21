@@ -27,10 +27,22 @@ lazy val commonExamples = Seq(
 )
 
 // ---------------------------------------------------------------------------
-// Linking against the prebuilt cfltk static libraries that native/fetch.sh
-// downloads for this machine (or for FLTK_TARGET). Mirrors fltk-sys'
-// build/link.rs (static, bundled) for macOS and Linux.
+// How cfltk (and FLTK) get into the binaries: FLTK_LINK
+//
+//  - bundled (default): cfltk's prebuilt static libraries, which
+//    native/fetch.sh downloads for this machine (or for FLTK_TARGET), linked
+//    into the binary, so FLTK needn't be installed where it runs. Mirrors
+//    fltk-sys' build/link.rs (static, bundled) for macOS and Linux.
+//  - system: a shared libcfltk installed on the system (a distribution
+//    package, built against the system's FLTK), found with pkg-config
+//    (cfltk.pc, which cfltk's CMake build installs), else plain -lcfltk;
+//    CFLTK_LIB_DIR points at another directory (and is put in the rpath).
+//    It must be cfltk 1.5.24's C API, which fltk-sys is generated from.
 // ---------------------------------------------------------------------------
+lazy val fltkLink: String = scala.sys.env.getOrElse("FLTK_LINK", "bundled") match
+  case m @ ("bundled" | "system") => m
+  case other                      => scala.sys.error(s"FLTK_LINK=$other: expected bundled or system")
+
 lazy val fltkTarget: String = scala.sys.env.getOrElse("FLTK_TARGET", {
   val os   = System.getProperty("os.name").toLowerCase
   val arm  = Set("aarch64", "arm64").contains(System.getProperty("os.arch"))
@@ -40,8 +52,12 @@ lazy val fltkTarget: String = scala.sys.env.getOrElse("FLTK_TARGET", {
 })
 
 lazy val fltkLinking = Def.setting {
-  val libDir = (ThisBuild / baseDirectory).value / s"native/lib/static-$fltkTarget"
-  val fltk   = Seq("-lcfltk", "-lfltk_images", "-lfltk_png", "-lfltk_jpeg", "-lfltk_z", "-lfltk")
+  if fltkLink == "system" then systemCfltk
+  else bundledCfltk((ThisBuild / baseDirectory).value / s"native/lib/static-$fltkTarget")
+}
+
+def bundledCfltk(libDir: File): Seq[String] =
+  val fltk = Seq("-lcfltk", "-lfltk_images", "-lfltk_png", "-lfltk_jpeg", "-lfltk_z", "-lfltk")
   if fltkTarget.contains("apple-darwin") then
     Seq(s"-L$libDir") ++ fltk ++ Seq(
       "-framework", "Carbon", "-framework", "Cocoa", "-framework", "ApplicationServices",
@@ -52,14 +68,27 @@ lazy val fltkLinking = Def.setting {
     // The Linux bundles are FLTK for X11, drawing with cairo and pango (no
     // Wayland). --gc-sections drops unused functions, as Rust's linker does:
     // cfltk's Fl_gc refers to fl_x11_gc(), which that build of FLTK doesn't
-    // define (docs/FINDINGS.md 9). The group lets the static libraries refer
-    // to each other in any order.
-    Seq(s"-L$libDir", "-Wl,--gc-sections", "-Wl,--start-group") ++ fltk ++ Seq("-Wl,--end-group",
+    // define (docs/FINDINGS.md 15.1). Scala Native links with -rdynamic,
+    // which would export (and so keep) every function of the static
+    // libraries: --exclude-libs keeps their symbols out of the export list.
+    // The group lets the static libraries refer to each other in any order.
+    // The C++ runtime is linked in too (Scala Native links with clang, which
+    // doesn't add it), so the binary needs only the desktop's own libraries
+    // (libc, X11, cairo, pango, fontconfig, glib).
+    Seq(s"-L$libDir", "-Wl,--gc-sections", "-Wl,--exclude-libs,ALL", "-Wl,--start-group") ++ fltk ++ Seq("-Wl,--end-group",
       "-lX11", "-lXcursor", "-lXinerama", "-lXfixes", "-lfontconfig",
       "-lpangocairo-1.0", "-lpango-1.0", "-lcairo", "-lgobject-2.0",
-      "-ldl", "-lpthread", "-lm", "-lstdc++"
+      "-Wl,-Bstatic", "-lstdc++", "-Wl,-Bdynamic", "-static-libgcc",
+      "-ldl", "-lpthread", "-lm"
     )
-}
+
+def systemCfltk: Seq[String] =
+  scala.sys.env.get("CFLTK_LIB_DIR") match
+    case Some(dir) => Seq(s"-L$dir", s"-Wl,-rpath,$dir", "-lcfltk")
+    case None =>
+      import scala.sys.process.*
+      val pc = scala.util.Try(Seq("pkg-config", "--libs", "cfltk").!!(ProcessLogger(_ => ()))).toOption
+      pc.map(_.trim.split("\\s+").toSeq.filter(_.nonEmpty)).getOrElse(Seq("-lcfltk"))
 
 lazy val native = Seq(
   nativeConfig := {
