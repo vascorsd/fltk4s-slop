@@ -160,7 +160,7 @@ win    <- gui.window(WidgetWidth, WidgetHeight, "")
 ## Dialogs and other blocking calls
 
 A modal dialog runs a nested event loop on the GUI thread. Other fibers, and the GUI work they queue,
-keep running meanwhile. `gui.message`, `gui.alert`, `gui.choice` and `gui.prompt` go through
+keep running meanwhile. `gui.message`, `gui.alert`, `gui.choice`, `gui.choice2` and `gui.prompt` go through
 [`gui.modal(show)`](api:effect.Gui.modal), which makes them cancelable: cancelling the fiber
 (`timeout`, `interruptWhen`, Ctrl+C) hides the top modal window, or skips the dialog if it hasn't
 shown yet ([`regress/effect_dialog_cancel`](../FP-VS-CORE.md#changes-to-fltk-effect)). Run any other
@@ -184,9 +184,12 @@ the same with an effectful step, `(S, Msg) => IO[S]`, for state machines whose r
 dialogs or files.
 
 A view can use `fltk.effect.View`: `View.field(prev, next)(_.part)(write)` writes only when that part
-of the model changed, `input.syncValue(text)` sets an input's text only if it differs (setting it
-always clears the input's undo history), and `View(gui)(writes*)` applies them all in one
-`gui.exec`.
+of the model changed, `input.syncValue(prev, next)(_.text)` sets an input's text only when that
+part changed and the input shows something else, and `View(gui)(writes*)` applies them all in one
+`gui.exec`. An input needs both conditions. Setting its text always clears its undo history, even
+for the same text. And a view that wrote the model's text on every message would, on another
+message's view (a timer's, a background task's), put the old text back over keystrokes whose own
+messages are still queued. [Tutorial T6](tutorial-mvu.md) meets both.
 [Demo.scala](../../examples/demo/src/main/scala/Demo.scala) does the same with an fs2
 `SignallingRef`.
 

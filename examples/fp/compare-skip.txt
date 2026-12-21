@@ -1,6 +1,8 @@
 # fp examples whose screenshot can't match the core one (timing, the working directory, or a self-test only fp can run); one regex per line, each with its reason
 sevenguis/timer
 regress/.*
+# the fp tutorial's programs: fp only, their core relatives are other programs
+learn/fp.*
 # animated by timers: the picture depends on when the screenshot is taken
 rs/fb
 # animation at 24 frames/s: the frame at screenshot time depends on timing

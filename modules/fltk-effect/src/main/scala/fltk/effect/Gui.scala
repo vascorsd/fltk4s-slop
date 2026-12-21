@@ -84,6 +84,11 @@ final class Gui private (loopEnded: Deferred[IO, Either[Throwable, Unit]]):
   /** The index of the button clicked; closing the dialog counts as 0. */
   def choice(text: String, button0: String, button1: String, button2: String = ""): IO[Int] =
     modal(Dialog.choice(text, button0, button1, button2))
+  /** Like [[choice]], but closing the dialog (Esc, its close button) gives
+    * None, so it's never taken for an answer.
+    */
+  def choice2(text: String, button0: String, button1: String, button2: String = ""): IO[Option[Int]] =
+    modal(Dialog.choice2(text, button0, button1, button2))
   def prompt(text: String, default: String = ""): IO[Option[String]] =
     modal(Dialog.input(text, default))
 

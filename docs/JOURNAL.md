@@ -250,6 +250,14 @@ The tags and commits are listed in the README's "History" section.
       strokes, shapes as data with a tool bar, colour and width, a generic `History` for undo, a
       status bar and cursor, an `Offscreen` buffer (the check proves it isn't redrawn during a
       drag), SVG export with the same drawing code.
+    - `Mvu`, `Loop` and `View` moved into `fltk-effect` (fp-architectures proposals 1 to 3).
+    - Tutorial T6, model / update / view in fp (`tutorial-mvu.md`): tic-tac-toe in 4 steps (a pure
+      update tested without a window, a view that writes only what changed, the computer's move as
+      a timed message, questions in a `Loop`) and the address book in 3 (the form, the list and
+      menus as messages, saving in the background). The background saver's messages exposed a
+      race in `syncValue`: a view written for every message put old text back over keystrokes
+      still queued. `syncValue(prev, next)(select)` fixed it, with a check that failed before. A
+      flaky dialog answer in the fp checks was fixed too (FINDINGS §11).
 
 ## Key decisions, and why
 

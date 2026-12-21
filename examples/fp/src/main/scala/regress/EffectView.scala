@@ -48,5 +48,16 @@ object EffectView extends EffectRegression:
         _     <- View(gui)(input.syncValue("new"))
         v     <- input.value
         _     <- Check(v == "new", s"syncValue didn't write: $v")
+        // With prev: a model whose text didn't change leaves the input alone,
+        // even if it shows something else (keystrokes whose messages are
+        // still queued); a changed text is written.
+        _     <- typed
+        _     <- View(gui)(input.syncValue(Some(M(1, "a")), M(2, "a"))(_.b))
+        t2    <- input.value
+        _     <- View(gui)(input.syncValue(Some(M(1, "a")), M(1, "z"))(_.b))
+        t3    <- input.value
+        _     <- View(gui)(input.syncValue(None, M(1, "first"))(_.b))
+        t4    <- input.value
+        _     <- Check((t2, t3, t4) == ("ab", "z", "first"), s"syncValue with prev: $t2, $t3, $t4")
       yield ()
     }

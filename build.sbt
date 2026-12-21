@@ -160,7 +160,7 @@ lazy val stress = project // threading/GC torture test
 lazy val fp = project
   .in(file("examples/fp"))
   .enablePlugins(ScalaNativePlugin)
-  .dependsOn(effect)
+  .dependsOn(effect, learn) // learn: checks of the fp tutorial programs
   .settings(
     native,
     sharedExamples,

@@ -412,6 +412,12 @@ selection), [Qt "Scribble"](https://doc.qt.io/qt-6/examples-widgets.html) (BSD-3
 
 ### T6. Advanced (fp): tic-tac-toe and the address book again, with model / update / view
 
+**Status: done** (2026-12-21), as [tutorial-mvu.md](../manual/tutorial-mvu.md), in 7 steps rather
+than the 9 below. Tic-tac-toe has 4: model, update and view with a test without a window; a view
+that writes only what changed; the computer as a timed message; questions in a `Loop`. The address
+book has 3: the form; the list, search and menus; background saving. Step 1 of the table (a first
+`FltkApp`) is [tutorial-fp.md](../manual/tutorial-fp.md)'s.
+
 **End result.** T1 and T4 rewritten in `fltk-effect`. Each has a `Model`, a `Msg` enum, a pure
 `update`, and a `view` that only changes widgets whose part of the model changed. Timers and the
 computer player are streams. Dialogs are `IO`s that keep the app running. A test runs `update` with no
@@ -467,7 +473,7 @@ macro families in `cfl_macros.h` and `cfl_window.h`.
 | `Input` redo / can-undo / can-redo | forms, editors | `Button.scala`, `InputExt` | no (`Fl_Input_::redo`, `can_redo`, `Fl_Input_.H:404,407`) | `undo` exists. |
 | Follow the system's dark mode | themes | `App` | n/a: FLTK 1.4 has no dark-mode query | Would need the macOS appearance API through the Objective-C runtime: not in the library, which stays portable (only an isolated, opt-in add-on could; App.scala no longer calls `objc_autoreleasePoolPush`). Unchecked. |
 | A date picker / calendar | flight booker, forms | a composite (`WidgetWrapper`, `Custom.scala`) | n/a: FLTK has no calendar widget | fltk-rs/demos has a `calendar` dialog (MIT) to compare with. |
-| `Mvu` in the library | T6, fp recipes | `modules/fltk-effect` | n/a | It lives in `examples/fp/src/main/scala/harness/Mvu.scala`; tutorial-fp says "copy it". Decide whether to promote it. |
+| `Mvu` in the library | T6, fp recipes | `modules/fltk-effect` | n/a | Done (2026-12-21): `fltk.effect.Mvu`, `Loop` and `View`. |
 | fp file and colour choosers | fp dialogs | `fltk-effect`, `Gui` | n/a | Only through `gui.modal(...)`. A thin `gui.pickFile` / `gui.pickColor` would read better in tutorials. |
 | Unchecking one `CheckBrowser` item | to-do list | `Browser.scala`, `CheckBrowserMethods` | no (already in [gotchas](../manual/gotchas.md#missing-from-cfltk)) | Workaround: rebuild the list from the model. |
 | ~~`Fl::option` (arrow-key focus, etc.)~~ **Status (2026-12-19):** added as `App.option` / `App.setOption` with `AppOption` (a17461e) | keyboard navigation recipe | `App` | **yes**: `Fl_option`, `Fl_set_option` (`cfl.h`); the earlier "no" was wrong | `fltktest/navigation` uses it. |

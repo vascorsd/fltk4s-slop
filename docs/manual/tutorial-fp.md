@@ -175,6 +175,8 @@ clicks <- btn.subscribeCallbacks(_ => ())
 mvu    <- Mvu(0, clicks)((n, _) => n + 1)((_, n) => text.setValue(n.toString))
 ```
 
+[Model, update, view in fp](tutorial-mvu.md) builds two whole programs this way.
+
 ## Dialogs
 
 [`gui.message`](api:effect.Gui.message), [`gui.alert`](api:effect.Gui.alert),

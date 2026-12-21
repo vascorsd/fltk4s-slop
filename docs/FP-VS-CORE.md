@@ -180,6 +180,7 @@ restored temporarily, and they failed as expected: wrong events, a hang, a hang.
 | The handle hook and the callback were installed on every widget at creation, so every event of every effect widget went through Scala. A user's own `exec(_.setCallback(...))` silently fought with the layer's. | Hooks are installed lazily, on the first subscription. `gui.wrap` gives one handle per core widget, so only one owner installs them. Ownership is documented: don't set the callback or the handle hook yourself on a widget whose `callbacks` or `events` you use. | `regress/effect_no_lost_events` (wrap) |
 | `events` and claimed events (`subscribeClaimedEvents`) replaced each other's `handle` hook silently, and a claimed-events hook inherited the "our hook first" order `events` leaves behind. A subscription's stream didn't end when its resource was released, so a consumer still pulling waited forever. | One owner per hook: the second subscription fails with IllegalStateException; claimed events set FLTK-first order explicitly; every subscription's stream ends on release. | `regress/effect_handle_hook_owner` (failed before the fix) |
 | `group.child(create)` created the widget parentless, then added it. FLTK marks a window created without a parent hidden (`Fl_Window`: `if (!parent()) clear_visible()`), so a subwindow made with `child` wasn't shown with its parent, and the keyboard focus went to the subwindow instead of the widget in it. Found by the fp `fltktest/doublebuffer`, whose screenshot differed from core's (no focus box on the slider). | `child` creates the widget with its group as the current group, as core code does. | `regress/effect_child_window` (failed before the fix: the subwindow wasn't visible) |
+| `input.syncValue(text)`, written by a view on every message, put the model's text back over keystrokes whose messages were still queued: the view of any other message (a timer's, a background save's) ran in between. Found by the fp address book of tutorial T6, whose saver sends messages of its own. | `input.syncValue(prev, next)(select)` writes only when the message changed that text, and only if the input shows something else (the one-argument form stays, documented as unsafe in a view). | `regress/effect_view`, `learn/fpaddressbook/step3` (failed with the old form) |
 
 Kept as they were, and checked:
 - Streams end when the widget is deleted, by its resource, by its parent or by FLTK
@@ -189,13 +190,19 @@ Kept as they were, and checked:
 - GUI work queued from fibers keeps running inside nested loops (`examples/stress` phase 3, and the
   flight booker test, which reads the GUI while the dialog's loop runs).
 
+Added later (2026-12-21):
+- **`Mvu` and `Loop`.** They started in the examples' harness, kept out of the library as "not
+  GUI-specific". But every fp program with state needed them, so each user would have copied them.
+  `onError` observes a failure nothing awaits (`regress/effect_mvu`).
+- **`View`, `Writes`, `syncValue`**: a view writes only what changed, in one `gui.exec`
+  (`regress/effect_view`).
+- **`gui.choice2`**: `fl_choice` that gives None when the dialog is closed, so Esc is never taken for
+  an answer. Used, and its dialogs answered, by the checks of [tutorial T6](manual/tutorial-mvu.md).
+
 Considered but not added:
 - **Timers as streams.** cats-effect's timers plus one `gui.exec` per tick are enough (see the
   Timer port), and they keep the layer thin. FLTK timers would only matter for work that must run
   on the GUI thread at exact times.
-- **`Mvu` and `Loop` are in the library** (2026-12-21; they started in the examples' harness, kept
-  out as "not GUI-specific"). Every fp program with state needed them, so each user would have copied
-  them. `onError` observes a failure nothing awaits (`regress/effect_mvu`).
 
 Known limits:
 - Cancelling a dialog hides the *top* modal window. If another modal window was opened over it,
