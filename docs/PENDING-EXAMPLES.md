@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 80 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 35 pending, 7 pending (FLUID) (167 programs).
+Summary: 83 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 32 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -47,6 +47,7 @@ Summary: 80 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 35
 | [`test/adjuster.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/adjuster.cxx) | 51 | Adjuster test program | ported | `fltktest/adjuster_check` |
 | [`test/animated.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/animated.cxx) | 147 | Alpha rendering benchmark program | ported | `fltktest/animated_check` |
 | [`test/arc.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/arc.cxx) | 82 | Arc drawing test program | ported | `fltkhs/arc_check` |
+| [`test/ask.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/ask.cxx) | 170 | Standard dialog test program | ported | `fltktest/ask_check` |
 | [`test/bitmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/bitmap.cxx) | 67 | Bitmap label test program | ported | `fltktest/bitmap_check` |
 | [`test/button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/button.cxx) | 55 | Button/callback test program | ported | `fltktest/button_check` |
 | [`test/buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/buttons.cxx) | 71 | Another button test program | ported | `fltktest/buttons_check` |
@@ -60,6 +61,7 @@ Summary: 80 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 35
 | [`test/flex_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_login.cxx) | 142 | Fl_Flex demo program | ported | `fltktest/flex_login_check` |
 | [`test/fltk-versions.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fltk-versions.cxx) | 142 | Library version test program | ported | `fltktest/fltk_versions_check` |
 | [`test/grid_buttons.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_buttons.cxx) | 75 | Fl_Grid demo program | ported | `fltktest/grid_buttons_check` |
+| [`test/grid_dialog.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_dialog.cxx) | 160 | Fl_Grid based dialog window | ported | `fltktest/grid_dialog_check` |
 | [`test/grid_login.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_login.cxx) | 94 | Fl_Grid demo program | ported | `fltktest/grid_login_check` |
 | [`test/hello.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/hello.cxx) | 31 | Hello, World! program | ported | `fltktest/hello_check` |
 | [`test/help_dialog.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/help_dialog.cxx) | 64 | Fl_Help_Dialog test program | ported | `fltktest/help_dialog_check` |
@@ -92,6 +94,7 @@ Summary: 80 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 35
 | [`test/resize.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize.fl) | 51 | Buttons that move, grow and shrink their window | ported | `fltktest/resize_check` |
 | [`test/resizebox.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resizebox.cxx) | 87 | Resize box test program | ported | `fltktest/resize_box_check` |
 | [`test/scroll.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/scroll.cxx) | 129 | Fl_Scroll test program | ported | `fltktest/scroll_check` |
+| [`test/subwindow.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/subwindow.cxx) | 177 | Nested window test program | ported | `fltktest/subwindow_check` |
 | [`test/symbols.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/symbols.cxx) | 146 | Symbol test program | ported | `fltktest/symbols_check` |
 | [`test/tile.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tile.cxx) | 134 | Fl_Tile test program | ported | `fltktest/tile_check` |
 | [`test/tiled_image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tiled_image.cxx) | 87 | Fl_Tiled_Image test program | ported | `moonfltk/tiled_image_demo_check` |
@@ -153,7 +156,6 @@ Summary: 80 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 35
 | [`examples/table-spreadsheet-with-keyboard-nav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-spreadsheet-with-keyboard-nav.cxx) | 338 | Simple example of an interactive spreadsheet using Fl_Table | pending |  |
 | [`examples/table-with-keynav.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/table-with-keynav.cxx) | 176 | Example of Fl_Table with keyboard selection navigation - Greg Ercolano 04/14/2012 | pending |  |
 | [`examples/tree-custom-draw-items.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/examples/tree-custom-draw-items.cxx) | 192 | Demonstrate Fl_Tree custom item draw callback | pending |  |
-| [`test/ask.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/ask.cxx) | 170 | Standard dialog test program | pending |  |
 | [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | pending | safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/boxtype.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/boxtype.cxx) | 185 | Boxtype test program | pending |  |
 | [`test/browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/browser.cxx) | 231 | Browser test program | pending |  |
@@ -165,7 +167,6 @@ Summary: 80 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 35
 | [`test/fonts.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fonts.cxx) | 378 | Font demo program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/forms.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/forms.cxx) | 193 | Another forms demo | pending |  |
 | [`test/grid_alignment.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_alignment.cxx) | 203 | Fl_Grid demo program | pending |  |
-| [`test/grid_dialog.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/grid_dialog.cxx) | 160 | Fl_Grid based dialog window | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
 | [`test/handle_keys.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/handle_keys.cxx) | 406 | Keyboard event test program | pending | safety: a button copies the text to the clipboard; the self-test must not press it |
 | [`test/label.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/label.cxx) | 238 | Label test program | pending |  |
 | [`test/list_visuals.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/list_visuals.cxx) | 212 | Visual list utility | pending |  |
@@ -174,7 +175,6 @@ Summary: 80 ported, 8 covered, 16 blocked, 17 not a program, 4 skip (safety), 35
 | [`test/offscreen.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/offscreen.cxx) | 264 | Offscreen drawing test program | pending |  |
 | [`test/pixmap_browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pixmap_browser.cxx) | 168 | A shared image test program | pending | safety: prints, or writes an SVG file the user picks; the self-test must not |
 | [`test/rotated_text.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/rotated_text.cxx) | 213 | Rotated text demo (its header says "Label test program") | pending |  |
-| [`test/subwindow.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/subwindow.cxx) | 177 | Nested window test program | pending |  |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/table.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/table.cxx) | 506 | Exercise all aspects of the Fl_Table_Row widget | pending |  |
 | [`test/threads.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/threads.cxx) | 194 | Threading example program | pending |  |

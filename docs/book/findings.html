@@ -702,6 +702,10 @@ can&#x27;t act as if the mouse button were down (<code>fltktest/FastSlow</code>&
 other than its label&#x27;s <code>&amp;</code> letter can&#x27;t be set, so <code>fltktest/InputTest</code> has no F1/F2. Nor
 <code>Fl_Input_::index(i)</code>, the character at a byte position ([FL]/src/Fl_Input_.cxx#L1560-L1564);
 the port decodes the value&#x27;s UTF-8 in Scala.</li>
+<li><code>fl_message_position(widget)</code> and the <code>center</code> argument of <code>fl_message_position(x, y, center)</code>
+([FL]/FL/fl_ask.H#L113-L114): cfltk&#x27;s positioned dialogs pass <code>center = 0</code>, so a dialog&#x27;s top
+left corner can be placed but a dialog can&#x27;t be centered over a window. Nor the <code>maxchar</code> forms
+of <code>fl_input</code> and <code>fl_password</code> ([FL]/FL/fl_ask.H#L73-L76). Both are left out of <code>fltktest/Ask</code>.</li>
 <li><code>Fl::remove_next_timeout</code> (<a href="https://www.fltk.org/doc-1.4/classFl.html#a6c8645681c8f203fe978c07407ac20d0">Fl</a>).</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>
