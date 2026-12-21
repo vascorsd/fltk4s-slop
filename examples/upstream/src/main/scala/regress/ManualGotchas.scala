@@ -156,14 +156,14 @@ object LabelSpecialChars extends harness.Example:
     expect(symbolW != textW, s"'@->' measured like text ($symbolW): not drawn as a symbol?")
 
 /** Strings go to FLTK as C strings, so an embedded NUL cuts them: FLTK only
-  * sees the text before it. fltk-rs rejects such strings; this binding
-  * passes them on, and this test records what happens.
+  * sees the text before it. fltk-rs 1.5.24 cuts them the same way
+  * (`CString::safe_new`), although its FAQ says they are checked.
   */
 object NulInStrings extends harness.Example:
   def source = harness.Source.regression(
     "a label with an embedded NUL is cut at the NUL",
     Gotchas.findings,
-    harness.Ref("fltk-rs FAQ: interior NUL bytes are rejected", "https://github.com/fltk-rs/fltk-rs/blob/master/FAQ.md"),
+    harness.Ref("fltk-rs: CString::safe_new cuts at the first NUL", "https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/utils/mod.rs#L19-L29"),
   )
   private var main: Window = null
 

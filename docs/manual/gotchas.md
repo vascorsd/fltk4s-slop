@@ -285,7 +285,8 @@ Test: [`regress/label_special_chars`](../EXAMPLES.md#regress-label-special-chars
 ### NUL characters cut strings
 
 Strings go to C as NUL-terminated UTF-8, so FLTK sees the text only up to the first `\u0000`.
-fltk-rs rejects such strings. Here they are cut. **Documented.**
+fltk-rs cuts them the same way ([`CString::safe_new`](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/utils/mod.rs#L19-L29); its FAQ says they are checked, but
+the code cuts). **Documented.**
 [Findings 13](../FINDINGS.md#13-from-fltks-and-fltk-rss-own-documentation).
 Test: [`regress/nul_in_strings`](../EXAMPLES.md#regress-nul-in-strings).
 

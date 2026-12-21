@@ -126,31 +126,29 @@ Smaller and provable first.
    loading, `Fl_Scheme_Choice`) and stays a gap. The examples' remaining raw calls are in the
    `cfltk/` ports and `rs/sys_simple` (raw on purpose: they show the C API), the harness's timers, and the regression
    tests that exercise raw calls.
-3. **Strings with an embedded NUL** are cut silently. Rejecting them (as fltk-rs does) means one
-   checked conversion used by all ~128 call sites.
-4. **The manual** (sources in `docs/manual`, generated into `docs/book` by `tools/gen-book.py`): keep it generated from code where possible; extend recipes. It is
+3. **The manual** (sources in `docs/manual`, generated into `docs/book` by `tools/gen-book.py`): keep it generated from code where possible; extend recipes. It is
    also served by GitHub Pages from `docs/` (README); after changing `tools/gen-book.py`'s links
    or `book.js`, run `node tools/check-pages.js <owner> <repo>`.
-5. **Tutorials and recipes** (plan in [research/recipe-catalog.md](research/recipe-catalog.md)):
+4. **Tutorials and recipes** (plan in [research/recipe-catalog.md](research/recipe-catalog.md)):
    standalone programs in `examples/learn` (one file, or one directory per tutorial step; only
    fltk-core; run with `examples/learn/run.sh`). Their checks are in upstream's `learn` package and
    find the widgets from outside (`harness.Find`), so the programs carry no test code. The manual
    copies whole files (`<!-- snippet: path -->`). Done: 28 recipes (24 added on 2026-12-20, by category: buttons and input, layout, menus, dialogs, lists, drawing, timers and threads, keys, look and feel), T1 tic-tac-toe. The checks drive the widgets through their API (`harness.Find.press`, `enter`, `pickMenuItem`): cfltk can't set event data, so key and mouse handling isn't checked. Next: T2
    calculator, T3 7GUIs, then the larger ones; more recipes from the catalog.
-6. **Open items from the research notes**: 4.6 (drawing stacks unbalanced when a draw hook throws
+5. **Open items from the research notes**: 4.6 (drawing stacks unbalanced when a draw hook throws
    between a raw push and pop; the examples use `Draw.clipped`/`withMatrix`, which pop in `finally`), cfltk's tree
    open/close icon leak (3.15, upstream; not fixable here). Ideas for fltk-effect in
    [research/fp-architectures.md](research/fp-architectures.md).
-7. **An intermittent failure to watch:** `go/timeout` once ended abnormally in a full core smoke
+6. **An intermittent failure to watch:** `go/timeout` once ended abnormally in a full core smoke
     run (2026-12-19); 86 reruns all passed. The likely cause, since fixed: the core harness counted
     the self-test's deadline from process start, so a slow start left it less time. If it recurs,
     smoke.sh now names the signal.
-8. **More FLTK programs** (53 pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md): 41 in C++, from
+7. **More FLTK programs** (53 pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md): 41 in C++, from
    151 to 1,443 lines, and 12 whose UI is a FLUID `.fl` file to translate by hand, the smallest
    37 lines), each after a safety read. Some are small (`test/fast_slow.fl`, `test/resize.fl`,
    `examples/fluid-callback.fl`, `test/radio.fl`); the notes say what a port must leave out. 4 are
    skipped for safety (processes, the clipboard).
-9. **Missing cfltk functions** (FINDINGS §9) stay gaps until cfltk adds them: cfltk isn't ours, and
+8. **Missing cfltk functions** (FINDINGS §9) stay gaps until cfltk adds them: cfltk isn't ours, and
    nothing here may go around it. Linux: both builds (`FLTK_LINK=bundled|system`, README "Three ways
    to build") linked and ran 9 examples in containers (`tools/linux/test.sh`); the full smoke run on
    Linux is still to do, after everything else.

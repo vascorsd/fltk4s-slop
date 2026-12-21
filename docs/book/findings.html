@@ -853,8 +853,10 @@ can&#x27;t suppress FLTK&#x27;s own handling (checked: <code>cfl_widget.hpp</cod
 <li><p><strong>Widgets with no parent are never freed by FLTK</strong> (8.1 covers only deletion by a parent). That
 covers widgets created with no current group, and children removed from a group and then dropped.
 They need an explicit <code>delete()</code>.</p></li>
-<li><p><strong>Strings with an embedded NUL.</strong> fltk-rs rejects them. <code>fltk-core</code> passes C strings, so FLTK
-sees the text cut at the first <code>\u0000</code>.</p></li>
+<li><p><strong>Strings with an embedded NUL.</strong> <code>fltk-core</code> passes C strings, so FLTK sees the text cut at the
+first <code>\u0000</code>. fltk-rs does the same: its FAQ says strings are &quot;checked for interal null bytes&quot;,
+but <code>CString::safe_new</code> keeps the part before the first NUL (<a href="https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/utils/mod.rs#L19-L29">fltk/src/utils/mod.rs#L19-L29</a>),
+and <code>set_label</code> and the other setters use it.</p></li>
 <li><p><strong>Line styles.</strong> The dash list must have an even number of entries. On Windows, set the line style
 after the color or it is lost. Reset it with <code>setLineStyle(LineStyle.Solid)</code> after drawing.</p></li>
 <li><p><strong>Style buffers</strong> need one style byte per text byte, including newlines and every byte of a

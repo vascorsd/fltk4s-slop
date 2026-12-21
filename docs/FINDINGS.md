@@ -786,8 +786,10 @@ Tests and protections (all in `examples/upstream/src/main/scala/regress/ManualGo
 - **Widgets with no parent are never freed by FLTK** (8.1 covers only deletion by a parent). That
   covers widgets created with no current group, and children removed from a group and then dropped.
   They need an explicit `delete()`.
-- **Strings with an embedded NUL.** fltk-rs rejects them. `fltk-core` passes C strings, so FLTK
-  sees the text cut at the first `\u0000`.
+- **Strings with an embedded NUL.** `fltk-core` passes C strings, so FLTK sees the text cut at the
+  first `\u0000`. fltk-rs does the same: its FAQ says strings are "checked for interal null bytes",
+  but `CString::safe_new` keeps the part before the first NUL ([fltk/src/utils/mod.rs#L19-L29](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/utils/mod.rs#L19-L29)),
+  and `set_label` and the other setters use it.
 - **Line styles.** The dash list must have an even number of entries. On Windows, set the line style
   after the color or it is lost. Reset it with `setLineStyle(LineStyle.Solid)` after drawing.
 - **Style buffers** need one style byte per text byte, including newlines and every byte of a

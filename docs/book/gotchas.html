@@ -295,7 +295,8 @@ comes from users or files with <a href="api/core/Labels.html#escape"><code>Label
 Test: <a href="examples.html#regress-label-special-chars"><code>regress/label_special_chars</code></a>.</p>
 <h3 id="nul-characters-cut-strings"><a class="anchor" href="#nul-characters-cut-strings">NUL characters cut strings</a></h3>
 <p>Strings go to C as NUL-terminated UTF-8, so FLTK sees the text only up to the first <code>\u0000</code>.
-fltk-rs rejects such strings. Here they are cut. <strong>Documented.</strong>
+fltk-rs cuts them the same way (<a href="https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/utils/mod.rs#L19-L29"><code>CString::safe_new</code></a>; its FAQ says they are checked, but
+the code cuts). <strong>Documented.</strong>
 <a href="findings.html#13-from-fltks-and-fltk-rss-own-documentation">Findings 13</a>.
 Test: <a href="examples.html#regress-nul-in-strings"><code>regress/nul_in_strings</code></a>.</p>
 <h3 id="tree-paths-and-labels"><a class="anchor" href="#tree-paths-and-labels">Tree paths and labels</a></h3>

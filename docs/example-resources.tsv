@@ -146,7 +146,7 @@ regress/measure_before_font	1.11	0.15	105037824	32916560
 regress/menu_callbacks_freed	1.11	0.16	107134976	35177552
 regress/message_percent	1.11	0.28	113065984	39191632
 regress/nested_loop_ended_by_task	1.15	0.16	104955904	32965712
-regress/nul_in_strings	1.13	0.17	113541120	91948160
+regress/nul_in_strings	1.11	0.18	106348544	92161152
 regress/offscreen_readback	1.13	0.17	114769920	91898960
 regress/program_should_quit	0.40	0.13	104464384	32867384
 regress/quit_from_thread	0.52	0.13	105349120	33784888

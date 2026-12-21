@@ -179,7 +179,7 @@ Projects (pinned commits):
 | [`regress/menu_callbacks_freed`](#regress-menu-callbacks-freed) | regression test | menu item callbacks freed on clear/remove/re-add/delete | [CC0-1.0](../LICENSE) | [🖼](#regress-menu-callbacks-freed) | 34 MB | 0.16 s |
 | [`regress/message_percent`](#regress-message-percent) | regression test | dialog text containing % | [CC0-1.0](../LICENSE) | [🖼](#regress-message-percent) | 37 MB | 0.28 s |
 | [`regress/nested_loop_ended_by_task`](#regress-nested-loop-ended-by-task) | regression test | a nested loop ended by an App.execute task returns without another event | [CC0-1.0](../LICENSE) |  | 31 MB | 0.16 s |
-| [`regress/nul_in_strings`](#regress-nul-in-strings) | regression test | a label with an embedded NUL is cut at the NUL | [CC0-1.0](../LICENSE) | [🖼](#regress-nul-in-strings) | 88 MB | 0.17 s |
+| [`regress/nul_in_strings`](#regress-nul-in-strings) | regression test | a label with an embedded NUL is cut at the NUL | [CC0-1.0](../LICENSE) | [🖼](#regress-nul-in-strings) | 88 MB | 0.18 s |
 | [`regress/offscreen_readback`](#regress-offscreen-readback) | regression test | offscreen and image-surface readback | [CC0-1.0](../LICENSE) | [🖼](#regress-offscreen-readback) | 88 MB | 0.17 s |
 | [`regress/program_should_quit`](#regress-program-should-quit) | regression test | runUntilQuit returns when FLTK's program_should_quit flag is set (macOS Quit) | [CC0-1.0](../LICENSE) |  | 31 MB | 0.13 s |
 | [`regress/quit_from_thread`](#regress-quit-from-thread) | regression test | quit from another thread | [CC0-1.0](../LICENSE) |  | 32 MB | 0.13 s |
@@ -2518,13 +2518,13 @@ returns. Found by the fp fltktest/message hanging on its last dialog
 `regress/nul_in_strings`: [test source](../examples/upstream/src/main/scala/regress/ManualGotchas.scala)
 
 - **Regression test:** a label with an embedded NUL is cut at the NUL
-- **Resources (smoke run):** memory 88 MB (peak RSS 108 MB), CPU 0.17 s over 1.1 s
+- **Resources (smoke run):** memory 88 MB (peak RSS 101 MB), CPU 0.18 s over 1.1 s
 - **Reference:** [docs/FINDINGS.md §13](../docs/FINDINGS.md)
-- **Reference:** [fltk-rs FAQ: interior NUL bytes are rejected](https://github.com/fltk-rs/fltk-rs/blob/master/FAQ.md)
+- **Reference:** [fltk-rs: CString::safe_new cuts at the first NUL](https://github.com/fltk-rs/fltk-rs/blob/fbc13b491ac5a4d2030cefde61d6659f714cedc4/fltk/src/utils/mod.rs#L19-L29)
 
 Strings go to FLTK as C strings, so an embedded NUL cuts them: FLTK only
-sees the text before it. fltk-rs rejects such strings; this binding
-passes them on, and this test records what happens.
+sees the text before it. fltk-rs 1.5.24 cuts them the same way
+(`CString::safe_new`), although its FAQ says they are checked.
 
 ![regress/nul_in_strings](screenshots/regress_nul_in_strings.png)
 
