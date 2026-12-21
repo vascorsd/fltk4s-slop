@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 107 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 3 pending, 7 pending (FLUID) (167 programs).
+Summary: 108 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 2 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -55,6 +55,7 @@ Summary: 107 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 3
 | [`test/arc.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/arc.cxx) | 82 | Arc drawing test program | ported | `fltkhs/arc_check` |
 | [`test/ask.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/ask.cxx) | 170 | Standard dialog test program | ported | `fltktest/ask_check` |
 | [`test/bitmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/bitmap.cxx) | 67 | Bitmap label test program | ported | `fltktest/bitmap_check` |
+| [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | ported | `fltktest/blocks_check` |
 | [`test/boxtype.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/boxtype.cxx) | 185 | Boxtype test program | ported | `fltktest/boxtype_check` |
 | [`test/browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/browser.cxx) | 231 | Browser test program | ported | `fltktest/browser_test_check` |
 | [`test/button.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/button.cxx) | 55 | Button/callback test program | ported | `fltktest/button_check` |
@@ -176,7 +177,6 @@ Summary: 107 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 3
 | [`test/clipboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/clipboard.cxx) | 223 | Clipboard display test application | skip (safety) | reads and follows the system clipboard: that is the program |
 | [`test/demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/demo.cxx) | 659 | Main demo program | skip (safety) | runs the other test programs with `system()` |
 | [`test/terminal.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/terminal.fl) | 2186 | Fl_Terminal test program | skip (safety) | runs the commands typed in its command field (`popen`) |
-| [`test/blocks.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/blocks.cxx) | 1092 | "Block Attack!" scrolling blocks game | pending | safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/editor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/editor.cxx) | 1105 | A simple text editor program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/checkers.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/checkers.cxx) | 1363 | Checkers game | pending (FLUID) | UI in `checkers_pieces.fl`: translate it by hand |

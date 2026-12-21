@@ -720,6 +720,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   out (their buttons are there, inactive) and sets the main window's own icon. Nor the result of
   `Fl_SVG_File_Surface::close()` ([FL]/FL/Fl_SVG_File_Surface.H#L77): cfltk's `_delete` drops it,
   so a failed write can't be reported.
+- `Fl_Bitmap(bits, W, H)` ([FL]/FL/Fl_Bitmap.H#L48): a bitmap can only be loaded from an XBM file.
+  `fltktest/Bitmap` and `fltktest/Device` load FLTK's `sorceress.xbm`; `fltktest/Blocks` makes its
+  8x8 screen pattern a two-color pixmap (black and transparent), which draws the same pixels.
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 
 Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1 (rechecked each entry

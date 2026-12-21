@@ -32,6 +32,8 @@ Assets:
   - `sudoku.ico` (`test`)
   - `ew.xbm` (`src`)
   - `tile.xpm`, `porsche.xpm`, `blast.xpm` and `sorceress.xbm` (`test/pixmaps`)
+  - the blocks `red.xpm`, `green.xpm`, `blue.xpm`, `yellow.xpm`, `cyan.xpm`, `magenta.xpm`, `gray.xpm`
+    and their `*_bomb.xpm` (`test/pixmaps`, for `fltktest/Blocks`)
   - `compressed.xpm` (`fluid/pixmaps`)
   - `fltk_animated.gif` (`test/images`)
   - `browser.cxx` (`test`: `fltktest/BrowserTest` shows FLTK's own source, as the original does)

@@ -788,6 +788,9 @@ result) and writes <code>fl_utf8decode</code> out, CP1252 fallback included ([FL
 out (their buttons are there, inactive) and sets the main window&#x27;s own icon. Nor the result of
 <code>Fl_SVG_File_Surface::close()</code> ([FL]/FL/Fl_SVG_File_Surface.H#L77): cfltk&#x27;s <code>_delete</code> drops it,
 so a failed write can&#x27;t be reported.</li>
+<li><code>Fl_Bitmap(bits, W, H)</code> ([FL]/FL/Fl_Bitmap.H#L48): a bitmap can only be loaded from an XBM file.
+<code>fltktest/Bitmap</code> and <code>fltktest/Device</code> load FLTK&#x27;s <code>sorceress.xbm</code>; <code>fltktest/Blocks</code> makes its
+8x8 screen pattern a two-color pixmap (black and transparent), which draws the same pixels.</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>
 <p>Sources: <a href="fltk-upstream-status.html">research/fltk-upstream-status.md</a> §1 (rechecked each entry
