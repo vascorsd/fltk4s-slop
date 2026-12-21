@@ -715,6 +715,15 @@ models that ask for it (count ticks); the stream&#x27;s finaliser runs when its 
 wake-up. Tests: 100 000 <code>Move</code> events to a stalled consumer keep memory flat and deliver the last
 one; clicks on the same widget are still all delivered on their own stream.</p>
 <h3 id="9-a-test-kit-medium-value-small"><a class="anchor" href="#9-a-test-kit-medium-value-small">9. A test kit. Medium value, small.</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-21): done.</strong> <code>modules/fltk-effect-testkit</code> (<code>fltk.effect.testkit</code>): <code>Check</code>
+(<code>eventually</code>), <code>Pixels</code> (<code>of</code>, <code>render</code>, <code>Rendered.at</code>), and <code>User</code> (<code>typeAtEnd</code>, <code>replace</code>,
+<code>pick</code> with FLTK&#x27;s toggle and radio rules, <code>select</code>, <code>answer</code> searching only the modal window),
+plus cats-effect-testkit for <code>TestControl</code> (scalacheck excluded: its test-interface conflicts
+with Scala Native&#x27;s). The fp harness re-exports <code>Check</code> and delegates <code>Kit</code>&#x27;s pixels; the
+tutorial checks use <code>User</code>; <code>learn/fptictactoe/step3</code> checks the computer&#x27;s delay in virtual
+time. <code>withUi</code> wasn&#x27;t added: an <code>FltkApp</code> is the runner. Tested by <code>regress/effect_testkit</code>.</p>
+</blockquote>
 <p>Move <code>Check.eventually</code>, <code>Kit.render</code>/<code>pixel</code>/<code>at</code> and a <code>withUi(resource)(test)</code> runner into a
 <code>fltk-effect-testkit</code> module, so users can test their UIs as the examples do. Add direct tests for
 <code>Mvu</code>/<code>Loop</code> with <code>TestControl</code> where no GUI is involved. Test: the fp examples&#x27; harness re-exports

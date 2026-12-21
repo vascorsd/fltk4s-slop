@@ -233,6 +233,28 @@ message&#x27;s view (a timer&#x27;s, a background task&#x27;s), put the old text
 messages are still queued. <a href="tutorial-mvu.html">Tutorial T6</a> meets both.
 <a href="../../examples/demo/src/main/scala/Demo.scala">Demo.scala</a> does the same with an fs2
 <code>SignallingRef</code>.</p>
+<h2 id="testing-fltk-effect-testkit"><a class="anchor" href="#testing-fltk-effect-testkit">Testing: <code>fltk-effect-testkit</code></a></h2>
+<p>The module <a href="../../modules/fltk-effect-testkit/src/main/scala/fltk/effect/testkit"><code>fltk-effect-testkit</code></a>
+(package <code>fltk.effect.testkit</code>) has what the fp examples&#x27; checks use:</p>
+<ul>
+<li><code>Check(cond, msg)</code> and <code>Check.eventually(check, within)</code>, assertions as <code>IO</code>s. <code>eventually</code>
+retries a failed check every 10 ms, for things another fiber or the GUI thread does in its own
+time.</li>
+<li><code>Pixels.of(widget)</code>: what a widget draws, read back from an offscreen image, <code>.at(x, y)</code>.</li>
+<li><code>User</code>: what a person does, through the widgets&#x27; API. cfltk can&#x27;t make the event data FLTK&#x27;s
+handlers read, so a test can&#x27;t send real keys and clicks. <code>User.typeAtEnd</code> and <code>replace</code> edit
+an input as typing would (an edit FLTK can undo, which calls the callback of a <code>when = Changed</code>
+input). <code>pick</code> does what choosing a menu item does, <code>select</code> a click on a browser&#x27;s line, and
+<code>answer(gui, label)</code> presses a button of the next modal dialog.</li>
+<li>cats-effect&#x27;s <code>TestControl</code> (<code>cats.effect.testkit</code>), for logic with timers: an <code>Mvu</code> or <code>Loop</code>
+whose view doesn&#x27;t touch the GUI runs in virtual time, so &quot;the computer plays after half a
+second&quot; is checked without waiting
+(<a href="../../examples/fp/src/main/scala/learn/FpTicTacToe.scala">FpTicTacToe.scala</a>).</li>
+</ul>
+<p>A test is a program like any other: an <code>FltkApp</code> that builds the UI, runs the steps, and exits
+with an error if a check fails. The fp examples are tested this way, by <code>examples/fp/smoke.sh</code>
+(<a href="../../examples/fp/src/main/scala/harness/FpExample.scala">FpExample.scala</a> is the runner).
+<code>regress/effect_testkit</code> tests the kit.</p>
 <h2 id="summary"><a class="anchor" href="#summary">Summary</a></h2>
 <ol>
 <li>Everything runs through <code>gui.exec</code>. Keep thunks short, and use <code>gui.modal</code> for blocking calls.</li>

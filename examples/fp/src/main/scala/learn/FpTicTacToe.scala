@@ -3,32 +3,20 @@
 package learn
 
 import cats.effect.{IO, Resource}
+import cats.effect.std.Supervisor
+import cats.effect.testkit.TestControl
+import fs2.Stream
 import cats.syntax.all.*
 import scala.concurrent.duration.*
 
 import fltk.App
 import fltk.effect.*
+import fltk.effect.testkit.User
 import harness.Check
 import _root_.fptictactoe.{step1, step2, step3, step4}
 
 /** Helpers for the fp tutorial checks. */
 object Tutorial:
-  /** `w` and every widget inside it. */
-  def tree(w: fltk.Widget): List[fltk.Widget] = w :: (w match
-    case g: fltk.GroupExt => g.children.toList.flatMap(tree)
-    case _                => Nil)
-
-  /** Presses the button labelled `label` of the dialog that opens next: a
-    * fiber waits for a modal window, then presses it on the GUI thread
-    * (`gui.exec` runs inside the dialog's event loop). Only the dialog's
-    * buttons: the main window may have one with the same label.
-    */
-  def answer(gui: Gui, label: String): IO[Unit] =
-    val press = gui.exec {
-      App.modal.toList.flatMap(tree).find(_.label == label).exists { w => w.doCallback(); true }
-    }
-    (IO.sleep(20.millis) >> press).iterateUntil(identity).timeout(5.seconds).start.void
-
   def labels(squares: Vector[Button]): IO[String] = squares.traverse(_.label).map(_.mkString(","))
 
 /** Tic-tac-toe in fp, step 1: model, update, view. */
@@ -101,6 +89,22 @@ object FpTicTacToe3 extends harness.FpExample:
       _ <- Check(computerMove(b).contains(5), "O wins first")
       _ <- Check(computerMove(b.updated(5, Some(Player.X))).contains(2), "O blocks")
       _ <- Check(update(Game(), Msg.Computer) == Game(), "a late Computer message played")
+      // The half-second, in virtual time (cats-effect's TestControl): the
+      // loop and the timer without a window, and without waiting.
+      t <- TestControl.executeEmbed {
+             (Emitter[Msg], Supervisor[IO]).tupled.use { (later, timers) =>
+               val messages = Stream(Msg.Play(0)) ++ later.stream
+               fltk.effect.Mvu(Game(), messages)(update)((_, g) => TicTacToe.computerTurn(timers, later)(g)).use { mvu =>
+                 for
+                   _      <- IO.sleep(499.millis)
+                   before <- mvu.model
+                   _      <- IO.sleep(2.millis)
+                   after  <- mvu.model
+                 yield (before.board.count(_.isDefined), after.board(4), after.next)
+               }
+             }
+           }
+      _ <- Check(t == (1, Some(Player.O), Player.X), s"the computer's timing: $t")
       _ <- mvu.after(squares(0).click)
       _ <- mvu.after(squares(1).click) // O's turn: the person can't play it
       l <- Tutorial.labels(squares)
@@ -129,17 +133,17 @@ object FpTicTacToe4 extends harness.FpExample:
       _ <- loop.after(squares(0).click)
       _ <- Check.eventually(Tutorial.labels(squares).flatMap(l => Check(l == "X,,,,O,,,,", l)), 3.seconds)
       // Keep playing: the game stays.
-      _ <- Tutorial.answer(gui, "Keep playing")
+      _ <- User.answer(gui, "Keep playing")
       _ <- loop.after(newGame.click)
       l <- Tutorial.labels(squares)
       _ <- Check(l == "X,,,,O,,,,", s"Keep playing cleared the board: $l")
       // Close, Keep playing: still running.
-      _ <- Tutorial.answer(gui, "Keep playing")
+      _ <- User.answer(gui, "Keep playing")
       _ <- loop.after(window.trigger)
       d <- done.tryGet
       _ <- Check(d.isEmpty, "closing without asking")
       // New game: cleared.
-      _ <- Tutorial.answer(gui, "New game")
+      _ <- User.answer(gui, "New game")
       g <- loop.after(newGame.click)
       _ <- Check(g == step4.Game(), s"New game: $g")
       // Close with nothing played: done, without a question.

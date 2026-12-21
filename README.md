@@ -34,6 +34,7 @@ Each layer depends only on the one below it, and sbt enforces this.
 | `fltk-sys` | Rust `fltk-sys` | About 10.4k `@extern` functions, 1:1 with C. Unsafe: raw pointers, manual memory, any thread. Checked against Rust's `fltk-sys`: identical signatures. |
 | `fltk-core` | Rust `fltk` | One class per FLTK widget (77) and image type (15), plus family traits like Rust's `XxxExt` (`GroupExt`, `WindowExt`, `MenuExt`, `BrowserExt`, `TableExt`, `DisplayExt`...). Also menus, text buffers, trees, dialogs, drawing, surfaces, preferences and channels. It checks the thread and use-after-delete, and it owns the event loop (`App`). |
 | `fltk-effect` | | Every operation is an `IO`, widgets (any core widget) are `Resource`s, callbacks and events are fs2 `Stream`s, dialogs are cancelable, and the app runs as an `IOApp` (`FltkApp`). |
+| `fltk-effect-testkit` (for tests) | | For tests of fltk-effect UIs: `Check`, offscreen `Pixels`, and `User` (typing, picking menu items, answering dialogs through the widgets' API); cats-effect's `TestControl` for timers. |
 
 ## Run
 

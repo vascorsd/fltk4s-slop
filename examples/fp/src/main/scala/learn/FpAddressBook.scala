@@ -7,23 +7,12 @@ import cats.syntax.all.*
 import scala.concurrent.duration.*
 
 import fltk.effect.*
+import fltk.effect.testkit.User
 import harness.Check
 import _root_.fpaddressbook.{step1, step2, step3}
 
-/** Typing and picking, from outside, for the address book checks. */
-object Typing:
-  /** Types `text` at the end of `input`: an edit FLTK can undo, which calls
-    * the input's callback as a keystroke does (it's `when = Changed`).
-    */
-  def typeAtEnd(input: Input, text: String): IO[Unit] =
-    input.exec { i => i.position = i.value.length; i.insert(text) }
-
-  /** Replaces the text of `input`, as selecting it all and typing would. */
-  def replace(input: Input, text: String): IO[Unit] =
-    input.exec { i => i.position = 0; i.mark = i.value.length; i.insert(text) }
-
-  /** Whether `input` can undo its last edit; undoes it to find out. */
-  def undoes(input: Input): IO[Boolean] = input.exec(_.undo())
+/** Undoes `input`'s last edit, as Cmd-Z does: whether there was one. */
+private def undo(input: Input): IO[Boolean] = input.exec(_.undo())
 
 /** The address book in fp, step 1: the form as model / update / view. */
 object FpAddressBook1 extends harness.FpExample:
@@ -43,14 +32,14 @@ object FpAddressBook1 extends harness.FpExample:
       s <- state
       _ <- Check(s == ("Doe, Jane - Address book", false, false, fltk.Color.Background2, ""), s"at the start: $s")
       // A keystroke is a message; the view colours the field and explains.
-      _ <- mvu.after(Typing.replace(email, "jdoe"))
+      _ <- mvu.after(User.replace(email, "jdoe"))
       s <- state
       // The status is a label: its "@" is escaped, or it would start a symbol.
       _ <- Check(s == ("Doe, Jane - Address book *", false, true, AddressBook.Wrong,
              fltk.Labels.escape("An e-mail looks like jane@example.org.")), s"a wrong e-mail: $s")
       // Each keystroke is a message, and the view doesn't write the field
       // back: it keeps its cursor and undo.
-      m <- mvu.after(Typing.typeAtEnd(email, "@example.org"))
+      m <- mvu.after(User.typeAtEnd(email, "@example.org"))
       p <- email.exec(_.position)
       _ <- Check(m.form.email == "jdoe@example.org" && p == "jdoe@example.org".length, s"typed: $m, cursor $p")
       s <- state
@@ -58,10 +47,10 @@ object FpAddressBook1 extends harness.FpExample:
       // Undo is an edit too: a message. FLTK undoes typing at one place in
       // one step, so it goes back to before "jdoe". Had the view written the
       // field, there would be nothing to undo, and no message.
-      u <- mvu.after(Typing.undoes(email).flatMap(ok => Check(ok, "nothing to undo")))
+      u <- mvu.after(undo(email).flatMap(ok => Check(ok, "nothing to undo")))
       _ <- Check(u.form.email == "jane@example.org", s"undo: ${u.form.email}")
       // Save, then Defaults: an empty form, which can't be saved.
-      _ <- mvu.after(Typing.replace(email, "jdoe@example.org"))
+      _ <- mvu.after(User.replace(email, "jdoe@example.org"))
       m <- mvu.after(form.save.click)
       _ <- Check(m.saved.email == "jdoe@example.org" && !m.dirty, s"saved: $m")
       m <- mvu.after(form.defaults.click)
@@ -87,8 +76,8 @@ object FpAddressBook2 extends harness.FpExample:
     import step2.*
     import ui.*
     def lines = form.list.exec(l => ((1 to l.size).map(l.text(_).getOrElse("")).toList, l.value))
-    def click(line: Int) = form.list.exec { l => l.select(line); l.doCallback() }
-    def pick(path: String) = form.menu.exec(m => m.findItem(path).get.doCallback(m))
+    def click(line: Int) = User.select(form.list, line)
+    def pick(path: String) = User.pick(form.menu, path)
     val name = form.inputs(Field.Name)
     for
       l <- lines
@@ -99,25 +88,25 @@ object FpAddressBook2 extends harness.FpExample:
       _ <- Check(m.current.contains(1) && n == "John", s"opened: $m")
       // An edit, then a click elsewhere: Cancel stays, and the list shows
       // the contact still in the form again.
-      _ <- loop.after(Typing.typeAtEnd(name, "ny"))
-      _ <- Tutorial.answer(gui, "Cancel")
+      _ <- loop.after(User.typeAtEnd(name, "ny"))
+      _ <- User.answer(gui, "Cancel")
       m <- loop.after(click(1))
       l <- lines
       _ <- Check(m.current.contains(1) && m.form.name == "Johnny" && l._2 == 3, s"Cancel: $l / $m")
       // Save: saved, then opened. The list is refilled with the new title.
-      _ <- Tutorial.answer(gui, "Save")
+      _ <- User.answer(gui, "Save")
       m <- loop.after(click(2))
       l <- lines
       _ <- Check(m.contacts(1).name == "Johnny" && m.current.contains(2) && l == (
              List("Doe, Jane", "Silva, Ana", "Smith, Johnny"), 2), s"Save: $l / $m")
       // The search filters the list; the contact in the form isn't shown.
-      _ <- loop.after(Typing.typeAtEnd(form.search, "smi"))
+      _ <- loop.after(User.typeAtEnd(form.search, "smi"))
       l <- lines
       _ <- Check(l == (List("Smith, Johnny"), 0), s"search: $l")
-      _ <- loop.after(Typing.replace(form.search, ""))
+      _ <- loop.after(User.replace(form.search, ""))
       // The menu's items are messages: New, Discard.
-      _ <- loop.after(Typing.typeAtEnd(name, "x"))
-      _ <- Tutorial.answer(gui, "Discard")
+      _ <- loop.after(User.typeAtEnd(name, "x"))
+      _ <- User.answer(gui, "Discard")
       m <- loop.after(pick("&File/&New"))
       t <- window.exec(_.label)
       _ <- Check(m.current.isEmpty && m.form == Contact() && m.contacts(2).name == "Ana" && t == "New contact - Address book",
@@ -171,7 +160,7 @@ object FpAddressBook3 extends harness.FpExample:
       _ <- Check(store.load() == Model.examples, s"the examples on disk: ${store.load()}")
       // An edit doesn't reach the disk; a save does, and the title says so
       // until it's written.
-      m <- loop.after(Typing.replace(phone, "+1 555 0199"))
+      m <- loop.after(User.replace(phone, "+1 555 0199"))
       _ <- IO.println(s"DEBUG after replace: $m")
       _ <- Check(!m.unstored && store.load().head.phone == "+1 555 0100", s"an edit was stored: $m")
       m <- loop.after(form.save.click)

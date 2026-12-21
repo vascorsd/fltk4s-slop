@@ -4,7 +4,6 @@
 package harness
 
 import cats.effect.{IO, Resource}
-import scala.util.Using
 
 import fltk.effect.*
 
@@ -31,12 +30,12 @@ object Kit:
   def window[W <: fltk.WindowExt](gui: Gui)(build: => W): Resource[IO, Widget[W]] =
     built(gui)((build, ())).map(_._1)
 
-  /** Widget `w` drawn offscreen, as RGB bytes, with the image's size. GUI thread. */
+  /** Widget `w` drawn offscreen, as RGB bytes, with the image's size. GUI
+    * thread. The test kit's `Pixels.render`, as a tuple.
+    */
   def render(w: fltk.Widget): (Array[Byte], Int, Int) =
-    Using.resource(fltk.ImageSurface(w.w, w.h)) { surf =>
-      surf.draw(w)
-      Using.resource(surf.image())(img => (img.toRgbData, img.w, img.h))
-    }
+    val r = fltk.effect.testkit.Pixels.render(w)
+    (r.rgb, r.w, r.h)
 
   /** Pixel (x, y) of RGB data `px` of an image `w` pixels wide. */
   def at(px: Array[Byte], w: Int, x: Int, y: Int): (Int, Int, Int) =
@@ -45,5 +44,4 @@ object Kit:
 
   /** Pixel (x, y) of widget `w` drawn offscreen. GUI thread. */
   def pixel(w: fltk.Widget, x: Int, y: Int): (Int, Int, Int) =
-    val (px, iw, _) = render(w)
-    at(px, iw, x, y)
+    fltk.effect.testkit.Pixels.render(w).at(x, y)

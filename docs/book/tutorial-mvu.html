@@ -101,8 +101,9 @@ directory per step. Each is an <code>FltkApp</code>; run one with</p>
 <pre><code class="language-sh">examples/learn/run.sh fptictactoe.step4.TicTacToe
 examples/learn/run.sh fpaddressbook.step3.AddressBook</code></pre>
 <p><code>examples/fp/smoke.sh learn/</code> checks every step (the checks are in
-<code>examples/fp/src/main/scala/learn/</code>). They click the buttons through the widgets&#x27; API, wait for
-each message with <code>mvu.after(...)</code>, and answer the real dialogs.</p>
+<code>examples/fp/src/main/scala/learn/</code>). They use the <a href="concepts-fp-rules.html#testing-fltk-effect-testkit">test kit</a>:
+they click the buttons and type through the widgets&#x27; API, wait for each message with
+<code>mvu.after(...)</code>, and answer the real dialogs.</p>
 <h2 id="tic-tac-toe"><a class="anchor" href="#tic-tac-toe">Tic-tac-toe</a></h2>
 <h3 id="step-1-model-update-view"><a class="anchor" href="#step-1-model-update-view">Step 1: model, update, view</a></h3>
 <p>The model, the messages and the update are plain Scala: no FLTK, no <code>IO</code>.</p>

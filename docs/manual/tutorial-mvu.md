@@ -29,8 +29,9 @@ examples/learn/run.sh fpaddressbook.step3.AddressBook
 ```
 
 `examples/fp/smoke.sh learn/` checks every step (the checks are in
-`examples/fp/src/main/scala/learn/`). They click the buttons through the widgets' API, wait for
-each message with `mvu.after(...)`, and answer the real dialogs.
+`examples/fp/src/main/scala/learn/`). They use the [test kit](concepts-fp-rules.md#testing-fltk-effect-testkit):
+they click the buttons and type through the widgets' API, wait for each message with
+`mvu.after(...)`, and answer the real dialogs.
 
 ## Tic-tac-toe
 

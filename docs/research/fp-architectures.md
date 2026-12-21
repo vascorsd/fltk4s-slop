@@ -723,6 +723,14 @@ one; clicks on the same widget are still all delivered on their own stream.
 
 ### 9. A test kit. Medium value, small.
 
+> **Status (2026-12-21): done.** `modules/fltk-effect-testkit` (`fltk.effect.testkit`): `Check`
+> (`eventually`), `Pixels` (`of`, `render`, `Rendered.at`), and `User` (`typeAtEnd`, `replace`,
+> `pick` with FLTK's toggle and radio rules, `select`, `answer` searching only the modal window),
+> plus cats-effect-testkit for `TestControl` (scalacheck excluded: its test-interface conflicts
+> with Scala Native's). The fp harness re-exports `Check` and delegates `Kit`'s pixels; the
+> tutorial checks use `User`; `learn/fptictactoe/step3` checks the computer's delay in virtual
+> time. `withUi` wasn't added: an `FltkApp` is the runner. Tested by `regress/effect_testkit`.
+
 Move `Check.eventually`, `Kit.render`/`pixel`/`at` and a `withUi(resource)(test)` runner into a
 `fltk-effect-testkit` module, so users can test their UIs as the examples do. Add direct tests for
 `Mvu`/`Loop` with `TestControl` where no GUI is involved. Test: the fp examples' harness re-exports

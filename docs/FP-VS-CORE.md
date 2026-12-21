@@ -198,6 +198,8 @@ Added later (2026-12-21):
   (`regress/effect_view`).
 - **`Drawing.PerBatch`** for `Mvu`: the messages already waiting are updated together and drawn once,
   for bursts (`regress/effect_mvu`).
+- **`fltk-effect-testkit`**, a module with the checks' helpers: `Check`, `Pixels`, `User`, and
+  cats-effect's `TestControl` (`regress/effect_testkit`).
 - **`gui.choice2`**: `fl_choice` that gives None when the dialog is closed, so Esc is never taken for
   an answer. Used, and its dialogs answered, by the checks of [tutorial T6](manual/tutorial-mvu.md).
 

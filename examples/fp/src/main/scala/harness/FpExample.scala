@@ -40,20 +40,8 @@ trait FpExample:
     */
   def selfTest(gui: Gui, ui: Ui): IO[Unit]
 
-/** Assertions for self-tests. */
-object Check:
-  def apply(cond: Boolean, msg: => String = "check failed"): IO[Unit] =
-    IO.raiseUnless(cond)(AssertionError(msg))
-
-  /** Retries `check` until it passes (GUI updates arrive asynchronously). */
-  def eventually[A](check: IO[A], within: FiniteDuration = 10.seconds): IO[A] =
-    def go(deadline: FiniteDuration): IO[A] =
-      check.handleErrorWith {
-        case e: AssertionError =>
-          IO.monotonic.flatMap(now => if now > deadline then IO.raiseError(e) else IO.sleep(10.millis) >> go(deadline))
-        case e => IO.raiseError(e)
-      }
-    IO.monotonic.flatMap(now => go(now + within))
+/** Assertions for self-tests: the test kit's (`fltk-effect-testkit`). */
+export fltk.effect.testkit.Check
 
 /** Errors of background logic ([[Logic]], [[Loop]], so [[Mvu]] too), kept for
   * the smoke report. An example races its logic with what it waits for, but an

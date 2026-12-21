@@ -194,6 +194,30 @@ messages are still queued. [Tutorial T6](tutorial-mvu.md) meets both.
 [Demo.scala](../../examples/demo/src/main/scala/Demo.scala) does the same with an fs2
 `SignallingRef`.
 
+## Testing: `fltk-effect-testkit`
+
+The module [`fltk-effect-testkit`](../../modules/fltk-effect-testkit/src/main/scala/fltk/effect/testkit)
+(package `fltk.effect.testkit`) has what the fp examples' checks use:
+
+- `Check(cond, msg)` and `Check.eventually(check, within)`, assertions as `IO`s. `eventually`
+  retries a failed check every 10 ms, for things another fiber or the GUI thread does in its own
+  time.
+- `Pixels.of(widget)`: what a widget draws, read back from an offscreen image, `.at(x, y)`.
+- `User`: what a person does, through the widgets' API. cfltk can't make the event data FLTK's
+  handlers read, so a test can't send real keys and clicks. `User.typeAtEnd` and `replace` edit
+  an input as typing would (an edit FLTK can undo, which calls the callback of a `when = Changed`
+  input). `pick` does what choosing a menu item does, `select` a click on a browser's line, and
+  `answer(gui, label)` presses a button of the next modal dialog.
+- cats-effect's `TestControl` (`cats.effect.testkit`), for logic with timers: an `Mvu` or `Loop`
+  whose view doesn't touch the GUI runs in virtual time, so "the computer plays after half a
+  second" is checked without waiting
+  ([FpTicTacToe.scala](../../examples/fp/src/main/scala/learn/FpTicTacToe.scala)).
+
+A test is a program like any other: an `FltkApp` that builds the UI, runs the steps, and exits
+with an error if a check fails. The fp examples are tested this way, by `examples/fp/smoke.sh`
+([FpExample.scala](../../examples/fp/src/main/scala/harness/FpExample.scala) is the runner).
+`regress/effect_testkit` tests the kit.
+
 ## Summary
 
 1. Everything runs through `gui.exec`. Keep thunks short, and use `gui.modal` for blocking calls.

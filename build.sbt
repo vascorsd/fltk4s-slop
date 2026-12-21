@@ -128,6 +128,23 @@ lazy val effect = project
     )
   )
 
+// Layer 3's test kit: assertions, offscreen pixels, and what a person does
+// (type, pick, answer a dialog) for tests of fltk-effect UIs, plus
+// cats-effect's TestControl for logic with timers. The fp examples' checks
+// use it.
+lazy val effectTestkit = project
+  .in(file("modules/fltk-effect-testkit"))
+  .enablePlugins(ScalaNativePlugin)
+  .dependsOn(effect)
+  .settings(
+    native,
+    name := "fltk-effect-testkit",
+    // TestControl only: scalacheck (its generators) brings a test-interface
+    // that conflicts with Scala Native's own.
+    libraryDependencies += ("org.typelevel" %% "cats-effect-testkit" % catsEffectVersion)
+      .excludeAll(ExclusionRule("org.scalacheck"))
+  )
+
 // --- runnable examples --------------------------------------------------------
 lazy val demo = project // the FP version: streams + model/update/view
   .in(file("examples/demo"))
@@ -160,7 +177,7 @@ lazy val stress = project // threading/GC torture test
 lazy val fp = project
   .in(file("examples/fp"))
   .enablePlugins(ScalaNativePlugin)
-  .dependsOn(effect, learn) // learn: checks of the fp tutorial programs
+  .dependsOn(effect, effectTestkit, learn) // learn: checks of the fp tutorial programs
   .settings(
     native,
     sharedExamples,
@@ -272,5 +289,5 @@ lazy val upstream = project
 
 lazy val root = project
   .in(file("."))
-  .aggregate(sys, core, effect, demo, plain, stress, soak, learn, ports, upstream, fp)
+  .aggregate(sys, core, effect, effectTestkit, demo, plain, stress, soak, learn, ports, upstream, fp)
   .settings(publish / skip := true)
