@@ -269,6 +269,8 @@ for bursts (<code>regress/effect_mvu</code>).</li>
 cats-effect&#x27;s <code>TestControl</code> (<code>regress/effect_testkit</code>).</li>
 <li><strong><code>Buffering</code></strong> for <code>subscribeCallbacks</code> and <code>subscribeEventsWith</code>: <code>Latest</code> or <code>DropOldest(n)</code>
 instead of an unbounded queue, for high-rate events (<code>regress/effect_buffering</code>).</li>
+<li><strong><code>keyedChildren</code></strong>: a group&#x27;s children follow a <code>Signal</code> of keys; kept keys keep their widget
+(<code>regress/effect_keyed_children</code>).</li>
 <li><strong><code>Mvu.withSubscriptions</code></strong>: streams of messages that run while the model asks for them, by key
 (<code>regress/effect_subscriptions</code>).</li>
 <li><strong><code>Mvu.sync</code></strong>: update and view on the GUI thread, inside the callback, with effects as <code>Cmd</code>s on

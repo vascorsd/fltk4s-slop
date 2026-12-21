@@ -203,6 +203,8 @@ Added later (2026-12-21):
   cats-effect's `TestControl` (`regress/effect_testkit`).
 - **`Buffering`** for `subscribeCallbacks` and `subscribeEventsWith`: `Latest` or `DropOldest(n)`
   instead of an unbounded queue, for high-rate events (`regress/effect_buffering`).
+- **`keyedChildren`**: a group's children follow a `Signal` of keys; kept keys keep their widget
+  (`regress/effect_keyed_children`).
 - **`Mvu.withSubscriptions`**: streams of messages that run while the model asks for them, by key
   (`regress/effect_subscriptions`).
 - **`Mvu.sync`**: update and view on the GUI thread, inside the callback, with effects as `Cmd`s on

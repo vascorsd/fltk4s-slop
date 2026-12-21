@@ -60,6 +60,15 @@ items in the system menu bar.
 
 There is one effect handle per core widget. `gui.wrap` returns the existing one if there is one.
 
+### Children that follow a list: `keyedChildren`
+
+A list of things on screen (rows, cards, tabs) can follow a `Signal` of keys:
+`group.keyedChildren(keys)(key => group.child(...))` keeps one child per key, in the keys' order.
+A new key's child is acquired, a gone key's is released, and a kept key keeps its widget, only moved.
+So the focus, a selection or what the user typed stays with its item, which rebuilding the children
+would lose. A `Flex` is laid out once per change
+([`regress/effect_keyed_children`](../FP-VS-CORE.md#changes-to-fltk-effect)).
+
 ## Hook ownership
 
 FLTK gives each widget one callback and one `handle` hook. The layer takes them over:

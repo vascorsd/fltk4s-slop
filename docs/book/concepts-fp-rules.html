@@ -131,6 +131,13 @@ subwindows, which FLTK hides if they are created without a parent
 out again after each child. On macOS a <code>SysMenuBar</code> is left out of its group, because FLTK puts its
 items in the system menu bar.</p>
 <p>There is one effect handle per core widget. <code>gui.wrap</code> returns the existing one if there is one.</p>
+<h3 id="children-that-follow-a-list-keyedchildren"><a class="anchor" href="#children-that-follow-a-list-keyedchildren">Children that follow a list: <code>keyedChildren</code></a></h3>
+<p>A list of things on screen (rows, cards, tabs) can follow a <code>Signal</code> of keys:
+<code>group.keyedChildren(keys)(key =&gt; group.child(...))</code> keeps one child per key, in the keys&#x27; order.
+A new key&#x27;s child is acquired, a gone key&#x27;s is released, and a kept key keeps its widget, only moved.
+So the focus, a selection or what the user typed stays with its item, which rebuilding the children
+would lose. A <code>Flex</code> is laid out once per change
+(<a href="fp-vs-core.html#changes-to-fltk-effect"><code>regress/effect_keyed_children</code></a>).</p>
 <h2 id="hook-ownership"><a class="anchor" href="#hook-ownership">Hook ownership</a></h2>
 <p>FLTK gives each widget one callback and one <code>handle</code> hook. The layer takes them over:</p>
 <ul>

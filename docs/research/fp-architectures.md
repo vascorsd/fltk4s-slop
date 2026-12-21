@@ -689,6 +689,14 @@ catches up within one view; existing examples unchanged with the default.
 
 ### 6. Keyed dynamic children. Medium value, medium to high effort.
 
+> **Status (2026-12-21): done**, as `group.keyedChildren(keys)(item)`, giving `KeyedChildren`
+> (`applied`, the keys last applied, and `failed`). Each change is applied uncancelably: gone
+> keys released, new keys acquired, then every child moved to its index with `Fl_Group::insert`
+> and a `Flex` laid out, in one `gui.exec`. Key lists are compared with `==`. Duplicate keys fail.
+> `regress/effect_keyed_children`: a reorder keeps each key's core widget and the focus, and lays
+> the column out in the new order; a removed key's widget is deleted; release deletes all. It
+> failed when every change rebuilt the children.
+
 ```scala
 extension [G <: fltk.GroupExt](g: Widget[G])
   /** Keeps one child per key, in key order: new keys acquired, gone keys released,

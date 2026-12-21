@@ -697,6 +697,15 @@ Named <code>Drawing</code> rather than <code>Draw</code>, which is core&#x27;s d
 Tests: 10 000 messages emitted at once give the right final model, far fewer views, and the UI
 catches up within one view; existing examples unchanged with the default.</p>
 <h3 id="6-keyed-dynamic-children-medium-value-medium-to-high-effort"><a class="anchor" href="#6-keyed-dynamic-children-medium-value-medium-to-high-effort">6. Keyed dynamic children. Medium value, medium to high effort.</a></h3>
+<blockquote>
+<p><strong>Status (2026-12-21): done</strong>, as <code>group.keyedChildren(keys)(item)</code>, giving <code>KeyedChildren</code>
+(<code>applied</code>, the keys last applied, and <code>failed</code>). Each change is applied uncancelably: gone
+keys released, new keys acquired, then every child moved to its index with <code>Fl_Group::insert</code>
+and a <code>Flex</code> laid out, in one <code>gui.exec</code>. Key lists are compared with <code>==</code>. Duplicate keys fail.
+<code>regress/effect_keyed_children</code>: a reorder keeps each key&#x27;s core widget and the focus, and lays
+the column out in the new order; a removed key&#x27;s widget is deleted; release deletes all. It
+failed when every change rebuilt the children.</p>
+</blockquote>
 <pre><code class="language-scala"><span class="k">extension</span> [G &lt;: fltk.GroupExt](g: Widget[G])
   <span class="c">/** Keeps one child per key, in key order: new keys acquired, gone keys released,
     * kept keys keep their widget (focus, selection, scroll position). */</span>

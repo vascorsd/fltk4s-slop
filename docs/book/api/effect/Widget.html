@@ -252,6 +252,19 @@ Same ownership rules as <a href="Widget.html#subscribeClaimedEvents"><code>subsc
 <ul>
 <li>core: <a href="../core/Widget.html#onDelete"><code>onDelete</code></a>, <a href="../core/Widget.html#superHandleFirst"><code>superHandleFirst</code></a>, <a href="../core/Widget.html#handle"><code>handle</code></a>, <a href="../core/App.html#eventInfo"><code>App.eventInfo</code></a></li>
 </ul>
+<h3 id="keyedChildren"><a class="anchor" href="#keyedChildren"><code>keyedChildren</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> keyedChildren[K](keys: Signal[IO, List[K]])( item: K =&gt; Resource[IO, Widget[? &lt;: fltk.Widget]] ): Resource[IO, KeyedChildren[K]]</code></pre>
+<p>Keeps one child of this group per key, in the order of <code>keys</code>, as the
+keys change: a new key&#x27;s child is acquired with <code>item(key)</code> (typically
+<code>g.child(...)</code>), a gone key&#x27;s child is released (deleted), and a key
+that stays keeps its widget, moved into place if the order changed. So
+a kept child keeps its focus, selection, scroll position and undo,
+which rebuilding the children would lose. A <code>Flex</code> is laid out once
+per change.</p>
+<p>The group should hold only these children: they are placed at indices
+0, 1, 2... Keys must be distinct. Releasing the resource releases every
+child.</p>
+<p><em>Extension: <code>extension [G &lt;: fltk.GroupExt](g: Widget[G])</code>, in Keyed.scala.</em></p>
 <h3 id="subscribeItems"><a class="anchor" href="#subscribeItems"><code>subscribeItems</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> subscribeItems[A](items: Seq[MenuEntry[A]]): Resource[IO, Stream[IO, A]]</code></pre>
 <p>Adds <code>items</code> to the menu (menu bar, menu button, choice...); every pick
