@@ -102,6 +102,17 @@ trait DisplayExt extends Widget:
       styleBuffer.users += this
     redraw()
 
+  /** Turns styling off: FLTK's `highlight_data(NULL, ...)`, through cfltk's
+    * setter with no style buffer and no styles (FLTK's
+    * src/Fl_Text_Display.cxx `highlight_data` stores the null buffer). The
+    * old style buffer is no longer used and may be closed.
+    */
+  final def unsetHighlightData(): Unit =
+    val q = p
+    displayOps.set_highlight_data(q, null, null, null, null, null, null, 0)
+    lastStyle = null
+    redraw()
+
   // --- text looks ------------------------------------------------------------------
   final def textFont: Font              = Font(displayOps.text_font(p))
   final def textFont_=(f: Font): Unit   = displayOps.set_text_font(p, f.code)

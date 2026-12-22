@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 108 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 2 pending, 7 pending (FLUID) (167 programs).
+Summary: 109 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 1 pending, 7 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -68,6 +68,7 @@ Summary: 108 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 2
 | [`test/curve.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/curve.cxx) | 100 | Curve test program | ported | `fltkhs/curve_check` |
 | [`test/device.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/device.cxx) | 786 | Device test program | ported | `fltktest/device_check` |
 | [`test/doublebuffer.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/doublebuffer.cxx) | 111 | Double-buffering test program | ported | `fltktest/doublebuffer_check` |
+| [`test/editor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/editor.cxx) | 1105 | A simple text editor program | ported | `fltktest/editor_check` |
 | [`test/fast_slow.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/fast_slow.fl) | 37 | Slider callbacks on every move vs. only on release | ported | `fltktest/fast_slow_check` |
 | [`test/file_chooser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/file_chooser.cxx) | 412 | File chooser test program | ported | `fltktest/file_chooser_test_check` |
 | [`test/flex_demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/flex_demo.cxx) | 162 | Fl_Flex demo program | ported | `fltktest/flex_demo_check` |
@@ -177,7 +178,6 @@ Summary: 108 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 2
 | [`test/clipboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/clipboard.cxx) | 223 | Clipboard display test application | skip (safety) | reads and follows the system clipboard: that is the program |
 | [`test/demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/demo.cxx) | 659 | Main demo program | skip (safety) | runs the other test programs with `system()` |
 | [`test/terminal.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/terminal.fl) | 2186 | Fl_Terminal test program | skip (safety) | runs the commands typed in its command field (`popen`) |
-| [`test/editor.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/editor.cxx) | 1105 | A simple text editor program | pending | safety: Save writes a file the user picks; the self-test must not save |
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | pending | safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/checkers.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/checkers.cxx) | 1363 | Checkers game | pending (FLUID) | UI in `checkers_pieces.fl`: translate it by hand |
 | [`test/keyboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/keyboard.cxx) | 154 | Keyboard/event test program | pending (FLUID) | UI in `keyboard_ui.fl`: translate it by hand |

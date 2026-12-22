@@ -343,6 +343,13 @@ The tags and commits are listed in the README's "History" section.
       blocks, silent (its sound is OS audio calls) and with its high score in a temp dir. The
       check lays blocks out itself and calls the click with its coordinates (cfltk can't set event
       data); a sabotage survived until the vanishing column was one the others had to shift into.
+      editor, the Programmer's Guide tutorial at its last chapter, without loading files from argv
+      or the desktop; the check never opens a file chooser or picks Cut, Copy or Paste. New core
+      `unsetHighlightData` turns styling off. The check's expected styles were worked out by hand
+      and compared with the original C++ functions, compiled against FLTK and run on the same
+      edits: removing a "/*" leaves its comment style behind, in both. Two of the check's first
+      failures were FLTK's behaviour, not the port's: an insert where the last one ended joins its
+      undo step, and `Fl_Flex` lays out at its first draw.
 
 ## Key decisions, and why
 
@@ -403,7 +410,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 9 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 8 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

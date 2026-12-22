@@ -723,6 +723,10 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - `Fl_Bitmap(bits, W, H)` ([FL]/FL/Fl_Bitmap.H#L48): a bitmap can only be loaded from an XBM file.
   `fltktest/Bitmap` and `fltktest/Device` load FLTK's `sorceress.xbm`; `fltktest/Blocks` makes its
   8x8 screen pattern a two-color pixmap (black and transparent), which draws the same pixels.
+- `Fl_Window::set_non_modal()` ([FL]/FL/Fl_Window.H#L255) and `Fl::hide_all_windows()`
+  ([FL]/FL/Fl.H#L470): `fltktest/Editor`'s replace dialog is an ordinary window (it may go behind
+  the editor), and its Quit hides the first window until none is left, as FLTK's own loop does
+  ([FL]/src/Fl.cxx#L730-L734).
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 
 Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1 (rechecked each entry

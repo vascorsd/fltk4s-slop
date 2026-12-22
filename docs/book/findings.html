@@ -791,6 +791,10 @@ so a failed write can&#x27;t be reported.</li>
 <li><code>Fl_Bitmap(bits, W, H)</code> ([FL]/FL/Fl_Bitmap.H#L48): a bitmap can only be loaded from an XBM file.
 <code>fltktest/Bitmap</code> and <code>fltktest/Device</code> load FLTK&#x27;s <code>sorceress.xbm</code>; <code>fltktest/Blocks</code> makes its
 8x8 screen pattern a two-color pixmap (black and transparent), which draws the same pixels.</li>
+<li><code>Fl_Window::set_non_modal()</code> ([FL]/FL/Fl_Window.H#L255) and <code>Fl::hide_all_windows()</code>
+([FL]/FL/Fl.H#L470): <code>fltktest/Editor</code>&#x27;s replace dialog is an ordinary window (it may go behind
+the editor), and its Quit hides the first window until none is left, as FLTK&#x27;s own loop does
+([FL]/src/Fl.cxx#L730-L734).</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>
 <p>Sources: <a href="fltk-upstream-status.html">research/fltk-upstream-status.md</a> §1 (rechecked each entry

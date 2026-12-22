@@ -146,6 +146,15 @@ buffer and entries is skipped.)</p>
 <ul>
 <li><a href="../sys/families.html#DISPLAY_DEFINE.set_highlight_data"><code>Fl_*_set_highlight_data</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_highlight_data</code>) → C++ <code>T::highlight_data</code> — cfltk: 6-line body in <code>cfl_text.cpp</code></li>
 </ul>
+<h3 id="unsetHighlightData"><a class="anchor" href="#unsetHighlightData"><code>unsetHighlightData</code></a></h3>
+<pre><code class="language-scala"><span class="k">def</span> unsetHighlightData(): Unit</code></pre>
+<p>Turns styling off: FLTK&#x27;s <code>highlight_data(NULL, ...)</code>, through cfltk&#x27;s
+setter with no style buffer and no styles (FLTK&#x27;s
+src/Fl_Text_Display.cxx <code>highlight_data</code> stores the null buffer). The
+old style buffer is no longer used and may be closed.</p>
+<ul>
+<li><a href="../sys/families.html#DISPLAY_DEFINE.set_highlight_data"><code>Fl_*_set_highlight_data</code></a> (one per display type, e.g. <code>Fl_Text_Display_set_highlight_data</code>) → C++ <code>T::highlight_data</code> — cfltk: 6-line body in <code>cfl_text.cpp</code></li>
+</ul>
 <h3 id="textFont"><a class="anchor" href="#textFont"><code>textFont</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> textFont: Font</code></pre>
 <ul>

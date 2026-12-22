@@ -451,7 +451,14 @@ widget&#x27;s label and image as <code>draw_label()</code> would. The check read
 closes the image windows, and writes the SVG to a temp dir; it never prints.
 blocks, silent (its sound is OS audio calls) and with its high score in a temp dir. The
 check lays blocks out itself and calls the click with its coordinates (cfltk can&#x27;t set event
-data); a sabotage survived until the vanishing column was one the others had to shift into.</li>
+data); a sabotage survived until the vanishing column was one the others had to shift into.
+editor, the Programmer&#x27;s Guide tutorial at its last chapter, without loading files from argv
+or the desktop; the check never opens a file chooser or picks Cut, Copy or Paste. New core
+<code>unsetHighlightData</code> turns styling off. The check&#x27;s expected styles were worked out by hand
+and compared with the original C++ functions, compiled against FLTK and run on the same
+edits: removing a &quot;/*&quot; leaves its comment style behind, in both. Two of the check&#x27;s first
+failures were FLTK&#x27;s behaviour, not the port&#x27;s: an insert where the last one ended joins its
+undo step, and <code>Fl_Flex</code> lays out at its first draw.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -511,7 +518,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 9 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 8 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>
