@@ -151,6 +151,10 @@ asks FLTK to wake up, at most once while a wake-up is pending
 <a href="examples.html#regress-awake-burst"><code>regress/awake_burst</code></a>: 10k posts from 8 threads, none lost).</p>
 <p>Throughput is about 10k messages a second, which is plenty for UI updates. Don&#x27;t stream bulk data
 through a channel (<a href="findings.html#19-channel--awake-throughput-measurement">Findings 1.9</a>).</p>
+<p>Tasks queued with <code>App.execute</code> run for at most about 20 ms at a time. If more are waiting, the loop
+handles events, draws and runs timers before it goes on, so threads that queue work faster than the
+GUI thread does it slow the queue down, not the window
+(<a href="examples.html#regress-task-flood"><code>regress/task_flood</code></a>).</p>
 <h2 id="timers-and-idle-callbacks"><a class="anchor" href="#timers-and-idle-callbacks">Timers and idle callbacks</a></h2>
 <p>All of these run on the GUI thread:</p>
 <ul>
@@ -167,8 +171,8 @@ installed the loop never sleeps, so remove it when it has nothing to do.</li>
 <h2 id="nested-event-loops"><a class="anchor" href="#nested-event-loops">Nested event loops</a></h2>
 <p>Modal dialogs (<a href="api/core/Dialog.html"><code>Dialog</code></a>), file and color choosers, popup menus and drag and drop run an
 event loop <em>inside</em> the call that started them. Work queued with <code>App.execute</code> keeps running inside
-those nested loops: the library drains its queue from an FLTK &quot;check&quot; callback too, not only from its
-own loop. <code>examples/stress</code> phase 3 tests this.</p>
+those nested loops: the library drains its queue from an FLTK awake callback, which every wait runs,
+nested ones included. <code>examples/stress</code> phase 3 tests this.</p>
 <p>Two consequences:</p>
 <ul>
 <li>A callback that opens a dialog can see other callbacks, timers and queued tasks run before the dialog

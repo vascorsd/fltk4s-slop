@@ -11,7 +11,7 @@ A proper Scala Native binding for FLTK that people can rely on:
   reachable from Scala), every FLTK/cfltk quirk either fixed in code or documented with a test.
 - **fltk-effect**: a thin functional layer (IO, Resource, fs2 streams) over core, never a second
   implementation.
-- **Evidence for all of it**: 322 self-checking programs (194 ported from upstream projects),
+- **Evidence for all of it**: 323 self-checking programs (194 ported from upstream projects),
   regression tests for every bug found here or reported elsewhere, fp versions of the
   examples that must behave and draw exactly like the core ones, a stress test and a 5-minute soak.
 
@@ -58,8 +58,10 @@ git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!
 
 Latest results (2026-12-22, after the last FLTK ports): clean build with no warnings, core smoke
 321/321, fp smoke 169/169, fp-compare (run twice) 130 identical, 0 different, 48 skipped
-(`compare-skip.txt`), stress passed. Earlier (2026-12-20): core and fp soaks passed (60 s each).
-On Linux, in containers: 9 examples per build (`tools/linux/test.sh`). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
+(`compare-skip.txt`), stress passed. After the Linux fixes (`c94f257`, `6e6d887`): core smoke
+322/322 and fp smoke 169/169 on macOS. Earlier (2026-12-20): core and fp soaks passed (60 s each).
+On Linux, in containers (`tools/linux/test.sh <build> '.*'`): the full core smoke, 322/322 with the
+bundled build (2026-12-22). The first full run found six failures, fixed since (FINDINGS 15.3-15.5, §11). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
 included a clean build is in the message of commit `6edb57a`.
 
 ## How the tests work, and how to add one
@@ -144,5 +146,5 @@ Smaller and provable first.
    `test/radio.fl`, `test/inactive.fl`, `examples/fluid-callback.fl`, `test/valuators.fl`, `test/tabs.fl`, `test/keyboard_ui.fl`, `test/mandelbrot_ui.fl`, `test/preferences.fl`, `test/tree.fl`, `test/checkers_pieces.fl` (the images of `test/checkers.cxx`), each with a header saying so.
 7. **Missing cfltk functions** (FINDINGS §9) stay gaps until cfltk adds them: cfltk isn't ours, and
    nothing here may go around it. Linux: both builds (`FLTK_LINK=bundled|system`, README "Three ways
-   to build") linked and ran 9 examples in containers (`tools/linux/test.sh`); the full smoke run on
-   Linux is still to do, after everything else.
+   to build") link and run in containers (`tools/linux/test.sh`); the full core smoke passes with
+   the bundled build (322/322). Not run on Linux yet: the fp smoke, fp-compare, stress and soaks.

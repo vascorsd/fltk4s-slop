@@ -387,6 +387,14 @@ The tags and commits are listed in the README's "History" section.
       replays, move by move. cfltk has no `Fl::test_shortcut` (FINDINGS §9), so the port matches
       its menus' shortcuts with FLTK's rules written in Scala. The game's own "Copyright" text
       speaks of the GPL; FLTK ships the file under its LGPL header, which the port keeps.
+     - The full core smoke on Linux (bundled build, Xvfb in a container), last, as planned: 315 of
+        321 at first. Two were core bugs: reading back a double window FLTK hadn't drawn yet
+        dereferences NULL on X11, and measuring at FLTK's starting font size, 0, gave width -1
+        (each fixed with a regression test that crashed or failed on Linux before). The rest were
+        checks that assumed macOS: the backend's name, alpha in read-back images, the overlay
+        (X11 doesn't read it back), and a dial set far out of range, which hangs cairo (FINDINGS
+        15.3-15.5). The second run found a flaky check (offscreen_test, from random lines and
+        cairo's antialiasing). After that: 322 of 322.
 
 ## Key decisions, and why
 

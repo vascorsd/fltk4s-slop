@@ -138,7 +138,8 @@ object App extends AppExtras:
   //    runs awake callbacks, so a task may itself run a nested loop;
   //  - and the wait returns after them, so a task that ends a nested loop
   //    (hides its dialog) is seen at once.
-  // One callback is posted per batch (`wakePending`); it drains the queue.
+  // One callback is posted per batch (`wakePending`); it drains the queue,
+  // for at most 20 ms at a time (`DrainBudgetNanos`).
 
   /** Thread-safe: runs `task` on the GUI thread, soon. */
   def execute(task: Runnable): Unit =
@@ -170,25 +171,59 @@ object App extends AppExtras:
   // per task; noUnwind stops fatal ones (without counting as a callback, so
   // deleting widgets from these tasks isn't deferred).
   private val drainAwake: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
-    Callbacks.noUnwind { val _ = App.drain() }
+    Callbacks.noUnwind { if !App.drainScheduled then { val _ = App.drain(budgeted = true) } }
+  }
+  private val drainLater: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
+    App.drainScheduled = false
+    // A task run here may run a nested loop (a modal dialog), and the tasks
+    // queued behind it (one hiding that dialog) must run inside it: that
+    // takes a wake-up, and the ones posted meanwhile were ignored.
+    if !App.tasks.isEmpty then App.postDrain()
+    Callbacks.noUnwind { val _ = App.drain(budgeted = true) }
   }
 
-  /** Runs the queued tasks; returns how many ran. */
-  private def drain(): Int =
-    var ran  = 0
-    var more = true
+  // FLTK calls awake callbacks until its ring is empty
+  // (drivers/Posix/Fl_Posix_System_Driver.cxx#L390), and a drain ran until the
+  // queue was empty: threads queueing tasks faster than they ran kept the wait
+  // from ever returning, so nothing was drawn and no timer ran
+  // (regress/task_flood). A drain from the event loop stops after this long
+  // with tasks left, and goes on from a zero timeout: FLTK runs those in
+  // every wait (nested loops too), after handling events and drawing, and
+  // one added by a timeout's callback in the next wait (src/Fl_Timeout.cxx#L531-L533).
+  // Until it runs, wake-ups do nothing: a drain clears `wakePending` before
+  // each task, so a busy thread posts a wake-up during every drain, and FLTK
+  // would run each at once. GUI thread only.
+  private val DrainBudgetNanos = 20_000_000L
+  private var drainScheduled   = false
+
+  /** Runs the queued tasks; returns how many ran. `budgeted`: stops after
+    * [[DrainBudgetNanos]] and goes on later (see above).
+    */
+  private def drain(budgeted: Boolean = false): Int =
+    val start = System.nanoTime()
+    var ran   = 0
+    var more  = true
     while more do
-      // Clear the flag before EVERY poll, so a drain only ends after an empty
-      // poll made with the flag cleared: any task added after that sets it
-      // and posts another callback. (Clearing it once at the start loses
-      // wake-ups when a task's nested event loop runs that callback.)
-      wakePending.set(false)
-      val task = tasks.poll()
-      if task == null then more = false
+      if budgeted && System.nanoTime() - start > DrainBudgetNanos && !tasks.isEmpty then
+        // A drain is coming: no wake-ups needed until it runs (and those
+        // posted meanwhile do nothing, see above).
+        wakePending.set(true)
+        if !drainScheduled then
+          drainScheduled = true
+          fl.Fl_add_timeout(0.0, drainLater, null)
+        more = false
       else
-        ran += 1
-        try task.run()
-        catch case NonFatal(t) => reportError(t)
+        // Clear the flag before EVERY poll, so a drain only ends after an empty
+        // poll made with the flag cleared: any task added after that sets it
+        // and posts another callback. (Clearing it once at the start loses
+        // wake-ups when a task's nested event loop runs that callback.)
+        wakePending.set(false)
+        val task = tasks.poll()
+        if task == null then more = false
+        else
+          ran += 1
+          try task.run()
+          catch case NonFatal(t) => reportError(t)
     ran
 
   // ------------------------------------------------------------ errors ----

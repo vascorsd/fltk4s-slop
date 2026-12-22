@@ -88,6 +88,11 @@ asks FLTK to wake up, at most once while a wake-up is pending
 Throughput is about 10k messages a second, which is plenty for UI updates. Don't stream bulk data
 through a channel ([Findings 1.9](../FINDINGS.md#19-channel--awake-throughput-measurement)).
 
+Tasks queued with `App.execute` run for at most about 20 ms at a time. If more are waiting, the loop
+handles events, draws and runs timers before it goes on, so threads that queue work faster than the
+GUI thread does it slow the queue down, not the window
+([`regress/task_flood`](../EXAMPLES.md#regress-task-flood)).
+
 ## Timers and idle callbacks
 
 All of these run on the GUI thread:
@@ -107,8 +112,8 @@ Each timer carries its own id as its FLTK data, so cancelling one never cancels 
 
 Modal dialogs ([`Dialog`](api:Dialog)), file and color choosers, popup menus and drag and drop run an
 event loop *inside* the call that started them. Work queued with `App.execute` keeps running inside
-those nested loops: the library drains its queue from an FLTK "check" callback too, not only from its
-own loop. `examples/stress` phase 3 tests this.
+those nested loops: the library drains its queue from an FLTK awake callback, which every wait runs,
+nested ones included. `examples/stress` phase 3 tests this.
 
 Two consequences:
 

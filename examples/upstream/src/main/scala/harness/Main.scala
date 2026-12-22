@@ -55,7 +55,30 @@ private object Smoke:
   private var selfTestDone            = false
   private var failure: Throwable | Null = null
 
+  /** Waits until FLTK has had the expose of every shown top-level window,
+    * and draws them: until then FLTK doesn't draw a window (src/Fl.cxx#L817),
+    * and a slow X server (Linux under emulation) can take longer than
+    * `selfTestAt`. `Fl::wait` may show, hide or delete windows, so no
+    * window pointer is kept across a wait: the list is walked again, skipping
+    * the windows already waited for. Immediate when they are exposed.
+    */
+  private def waitForExposes(): Unit =
+    val done = scala.collection.mutable.Set.empty[Long]
+    var again = true
+    while again do
+      again = false
+      var w = fl.Fl_first_window()
+      while w != null && !again do
+        val p = w.asInstanceOf[Ptr[fltk.sys.Fl_Window]]
+        if !done(w.toLong) && win.Fl_Window_shown(p) != 0 && win.Fl_Window_visible(p) != 0 then
+          done += w.toLong
+          win.Fl_Window_wait_for_expose(p)
+          again = true
+        else w = fl.Fl_next_window(w)
+    fl.Fl_flush()
+
   private val selfTestCb: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
+    Smoke.waitForExposes()
     // The deadline counts from here, not from process start: a slow start
     // (window server busy) must not eat the time the example's checks get.
     // Armed before selfTest, which may open a dialog that closeCb closes.
@@ -66,7 +89,11 @@ private object Smoke:
   }
 
   private var checked = false
+  // The deadline came while selfTest was still running (in one of its waits):
+  // the windows it checks were closed under it.
+  private var closedDuringSelfTest = false
   private val closeCb: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
+    if !Smoke.selfTestDone then Smoke.closedDuringSelfTest = true
     if !Smoke.checked then
       Smoke.checked = true
       try Smoke.example.finalCheck()
@@ -104,6 +131,8 @@ private object Smoke:
     val problems = List(
       threw.map(e => s"run() threw $e"),
       Option(failure).map(e => s"selfTest/finalCheck threw $e"),
+      Option.when(failure != null && closedDuringSelfTest)(
+        s"the ${seconds} s deadline came while selfTest ran, and closed the windows: too slow here?"),
       Option.when(App.errorCount > 0)(s"${App.errorCount} exception(s) in callbacks (printed above)"),
       Option.when(!selfTestDone)("selfTest never ran (event loop not running?)")
     ).flatten

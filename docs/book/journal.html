@@ -495,7 +495,17 @@ is checked against the original&#x27;s: its algorithm, compiled with a driver th
 computer against itself (with ASan and UBSan, which found nothing), gave the games the check
 replays, move by move. cfltk has no <code>Fl::test_shortcut</code> (FINDINGS §9), so the port matches
 its menus&#x27; shortcuts with FLTK&#x27;s rules written in Scala. The game&#x27;s own &quot;Copyright&quot; text
-speaks of the GPL; FLTK ships the file under its LGPL header, which the port keeps.</li>
+speaks of the GPL; FLTK ships the file under its LGPL header, which the port keeps.
+<ul>
+<li>The full core smoke on Linux (bundled build, Xvfb in a container), last, as planned: 315 of
+321 at first. Two were core bugs: reading back a double window FLTK hadn&#x27;t drawn yet
+dereferences NULL on X11, and measuring at FLTK&#x27;s starting font size, 0, gave width -1
+(each fixed with a regression test that crashed or failed on Linux before). The rest were
+checks that assumed macOS: the backend&#x27;s name, alpha in read-back images, the overlay
+(X11 doesn&#x27;t read it back), and a dial set far out of range, which hangs cairo (FINDINGS
+15.3-15.5). The second run found a flaky check (offscreen_test, from random lines and
+cairo&#x27;s antialiasing). After that: 322 of 322.</li>
+</ul></li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
