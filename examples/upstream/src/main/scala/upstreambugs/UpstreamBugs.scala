@@ -212,7 +212,9 @@ object ReadImageAlpha extends harness.Example:
       assert(r != null, "read failed")
       val px = (0 until 4).map(i => buf(i).toInt & 0xff)
       assert(px(0) > 200 && px(1) < 50, s"not red: $px")
-      assert(px(3) != 255, s"alpha is ${px(3)} as requested: FLTK fixed it, update FINDINGS 3.7")
+      if scala.scalanative.meta.LinktimeInfo.isMac then
+        assert(px(3) != 255, s"alpha is ${px(3)} as requested: FLTK fixed it, update FINDINGS 3.7")
+      else assert(px(3) == 255, s"alpha is ${px(3)}: on X11 FLTK writes the alpha asked for (FINDINGS 3.7)")
     finally
       stdlib.free(buf.asInstanceOf[Ptr[Byte]])
       sf.Fl_Image_Surface_delete(s)

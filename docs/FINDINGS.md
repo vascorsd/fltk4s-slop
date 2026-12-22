@@ -256,7 +256,8 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   channel ([drawing.html#drawing_direct_image_reading](https://www.fltk.org/doc-1.4/drawing.html#drawing_direct_image_reading)),
   so zero alpha on macOS deviates from the documented behaviour. The macOS driver source was not
   re-checked for this ([research/fltk-docs.md](research/fltk-docs.md) §3 g). Not reported upstream;
-  a report would need a C++ reproduction.
+  a report would need a C++ reproduction. On Linux (X11, under Xvfb) the alpha is the one asked
+  for, and the test checks that there.
 
 - **Here:** `Draw.readImage(..., alpha)` overwrites every alpha byte with the requested value.
 - **Test:** `regress/offscreen_readback`.
@@ -358,8 +359,12 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   as layout code does at startup, dereferences NULL. FLTK fixed it after 1.4.5 (master `d2552f83`).
 - **Effect:** `Draw.width("hello, world")` before any window was drawn: SIGSEGV, `si_addr=0x0`.
 - **Here:** `Draw`'s measuring functions (`width`, `width2`, `charWidth`, `textExtents`, `measure`,
-  `height`, `descent`) set the current font once before the first measurement.
-- **Test:** `regress/measure_before_font` (crashed before the fix).
+  `height`, `descent`) set the current font once before the first measurement. FLTK's drivers
+  start with size 0 ([FL]/src/Fl_Graphics_Driver.cxx#L49), and the X11 driver sets no font for
+  size 0, so `width` was -1 on Linux: when no size is set, the measuring functions use FLTK's
+  default size, `FL_NORMAL_SIZE` (14 unless changed, [FL]/src/Fl_Widget.cxx#L107).
+- **Test:** `regress/measure_before_font` (crashed before the fix on macOS; -1 on Linux before the
+  second).
 - **Source:** found by [research/fltk-upstream-status.md](research/fltk-upstream-status.md).
 
 ### 4.6 Drawing state must be balanced before returning to FLTK, also when a hook throws (FLTK rule, binding pitfall)
@@ -829,6 +834,8 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
 | `learn/fptictactoe/step4` hung 1 run in 5. Its check answered a dialog by searching every window for the button's label, and the main window has a "New game" button too. The likely cause: FLTK's window list puts a window first when it gets an event, except while a modal window is up (`Fl_Window_Driver::find`, [FL]/src/Fl_Window_Driver.cxx#L272-L287), so an event just before the dialog became modal can leave the main window ahead of it. | `Tutorial.answer` searches only `App.modal`'s window, which no event order can change: 10/10 after. |
 | `Color.average` blended in Scala and rounded each channel; FLTK's `fl_color_average` truncates ([FL]/src/fl_color.cxx#L146-L161), so half red, half blue was (128, 0, 128), not FLTK's (127, 0, 127). | Calls cfltk's `Fl_color_average` (`regress/color_average`, which failed with the old code). Found reading `test/sudoku.cxx`. |
 | `Tree.callbackItem` returned a handle to an item that `clear()` or `remove()` had freed (FLTK doesn't reset it, 7.7): `fltktest/tree`'s check crashed reading its label. | Deleting items through `Tree` sets FLTK's callback item to none (`regress/tree_item_after_remove`, which failed before). |
+| `Draw.captureWindowPart` read a double window as soon as it was shown: on X11 that dereferences NULL before FLTK's first draw (15.3), a SIGSEGV in `fltktest/fonts`' check on Linux. | It waits for the window to be exposed and drawn first (`regress/capture_before_draw`, which crashed on Linux before). |
+| `Draw`'s measuring functions set the current font before measuring (4.5) with FLTK's starting size, 0, which the X11 driver ignores: `Draw.width` was -1 on Linux before any font was set. | With no size set, they use FLTK's default size, `FL_NORMAL_SIZE` (`regress/measure_before_font`, which failed on Linux before). |
 
 ## 12. Seen while porting FLTK's own `test/` and `examples/` programs
 
@@ -1113,4 +1120,41 @@ Each is shown by the recipe check named, in `examples/upstream/src/main/scala/le
 - **Here:** the README's recipe and `tools/linux/Containerfile.system` replace the two target names
   with `sed` before configuring. Checked by `tools/linux/test.sh system` (`ldd` shows
   `libcfltk.so` using the system's `libfltk.so.1.4`).
+
+### 15.3 Reading back a double window that FLTK hasn't drawn yet dereferences NULL (FLTK bug, X11)
+
+- **Where:** on X11, `fl_read_image` reads a double window from its back buffer,
+  `other_xid->offscreen()` ([FL]/src/drivers/X11/Fl_X11_Screen_Driver.cxx#L673-L677).
+  `other_xid` is made when FLTK first draws the window, so it is NULL for a window shown but not
+  yet exposed and drawn.
+- **Effect:** SIGSEGV (`si_addr=0x18`) in `fltktest/fonts`' check on Linux, which reads back a
+  window it has just shown. macOS reads the window's own pixels and has no such buffer.
+- **Here:** `Draw.captureWindowPart` (and `captureWindow`) first waits for the window to be exposed
+  (`Fl_Window::wait_for_expose`) and lets FLTK draw it (`Fl::flush`); a hidden or iconized window
+  gives None. `Draw.readImage` reads whatever is current, so after `makeCurrent` on a double window
+  that was never drawn it still crashes on X11: use `captureWindowPart`.
+- **Test:** `regress/capture_before_draw` (SIGSEGV on Linux before the fix); found by the Linux
+  full smoke run.
+
+### 15.4 An `Fl_Dial` far outside its range takes minutes to draw with cairo (FLTK and cairo)
+
+- **Where:** `Fl_Dial::draw` turns the value into an angle without clamping it to the range
+  ([FL]/src/Fl_Dial.cxx#L37), and `Fl_Valuator::value(v)` doesn't clamp either. A fill dial draws
+  that angle with `fl_pie` ([FL]/src/Fl_Dial.cxx#L44-L47); the cairo driver passes it to
+  `cairo_arc` ([FL]/src/drivers/Cairo/Fl_Cairo_Graphics_Driver.cxx#L496-L504), which builds the
+  arc's full turns, one by one.
+- **Effect:** `fltktest/valuators`' check set the fill dial (range 0..1) to 1234567: on Linux the
+  next draw stayed in `cairo_fill` until the run's timeout. macOS draws it at once. The program
+  itself never does this (a dial moved with the mouse stays in its range).
+- **Here:** not wrapped: `Dial.value` sets what FLTK is given. The check keeps the dials' values in
+  their range.
+
+### 15.5 What `fl_read_image` returns of an overlay window, on X11 (FLTK behaviour)
+
+- **Where:** without a hardware overlay (none under Xvfb), `Fl_Overlay_Window` draws the overlay on
+  the window itself, after copying the back buffer to it; `fl_read_image` reads a double window
+  from its back buffer (15.3).
+- **Effect:** the overlay is never in what a program reads back on X11; on macOS it is.
+  `fltktest/overlay`'s check looks for the overlay in the window's pixels on macOS, and on Linux
+  checks that it isn't there.
 

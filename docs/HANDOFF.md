@@ -11,7 +11,7 @@ A proper Scala Native binding for FLTK that people can rely on:
   reachable from Scala), every FLTK/cfltk quirk either fixed in code or documented with a test.
 - **fltk-effect**: a thin functional layer (IO, Resource, fs2 streams) over core, never a second
   implementation.
-- **Evidence for all of it**: 321 self-checking programs (194 ported from upstream projects),
+- **Evidence for all of it**: 322 self-checking programs (194 ported from upstream projects),
   regression tests for every bug found here or reported elsewhere, fp versions of the
   examples that must behave and draw exactly like the core ones, a stress test and a 5-minute soak.
 

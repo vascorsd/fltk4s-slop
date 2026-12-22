@@ -681,6 +681,11 @@ it isn&#x27;t 0; None if FLTK can&#x27;t.</p>
 which for an <code>Fl_RGB_Image</code> is the address of its array pointer rather
 than the pixels, and leaks the image. This makes the window current and
 reads it back.</p>
+<p>On X11, FLTK reads a double window from its back buffer, which it makes
+when it first draws the window: before that, <code>fl_read_image</code>
+dereferences NULL (FINDINGS 15.3). So this first waits until the window
+is exposed, and lets FLTK draw it. None for a window not shown, or
+hidden (iconized).</p>
 <ul>
 <li><a href="../sys/draw.html#Fl_read_image"><code>Fl_read_image</code></a> → C++ <code>fl_open_display</code>, <code>fl_read_image</code> — cfltk: <code>if (!fl_graphics_driver) return nullptr; fl_open_display(); return fl_read_image(p, X, Y, W, H, alpha)</code> <em>(via <code>captureImage</code>)</em></li>
 </ul>

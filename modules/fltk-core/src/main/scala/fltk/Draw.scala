@@ -138,9 +138,16 @@ object Draw:
   // once a font was set: measuring before that (layout code at startup) crashes
   // (fixed on FLTK master, d2552f83; regress/measure_before_font). Setting the
   // current font again is harmless, so the measuring functions do it once.
+  // FLTK starts with size 0 (src/Fl_Graphics_Driver.cxx#L49), which the X11
+  // driver ignores (no font, so `width` is -1): then FLTK's default size,
+  // FL_NORMAL_SIZE (14 unless the program changed it, src/Fl_Widget.cxx#L107).
   private var fontReady = false
   private def readyFont(): Unit =
-    if !fontReady then { App.checkThread(); d.Fl_set_draw_font(d.Fl_font(), d.Fl_size()); fontReady = true }
+    if !fontReady then
+      App.checkThread()
+      val size = d.Fl_size()
+      d.Fl_set_draw_font(d.Fl_font(), if size > 0 then size else fltk.sys.fl.Fl_font_size())
+      fontReady = true
   def font: Font                        = Font(d.Fl_font())
   def size: Int                         = d.Fl_size()
   /** Recommended line spacing for the current font. */
@@ -361,11 +368,19 @@ object Draw:
     * which for an `Fl_RGB_Image` is the address of its array pointer rather
     * than the pixels, and leaks the image. This makes the window current and
     * reads it back.
+    *
+    * On X11, FLTK reads a double window from its back buffer, which it makes
+    * when it first draws the window: before that, `fl_read_image`
+    * dereferences NULL (FINDINGS 15.3). So this first waits until the window
+    * is exposed, and lets FLTK draw it. None for a window not shown, or
+    * hidden (iconized).
     */
   def captureWindowPart(win: WindowExt, x: Int, y: Int, w: Int, h: Int): Option[RgbImage] =
     App.checkThread()
-    if !win.shown then None
+    if !win.shown || !win.visible then None
     else
+      win.waitForExpose()
+      App.flush()
       win.makeCurrent()
       captureImage(x, y, w, h)
   def captureWindow(win: WindowExt): Option[RgbImage] = captureWindowPart(win, 0, 0, win.w, win.h)

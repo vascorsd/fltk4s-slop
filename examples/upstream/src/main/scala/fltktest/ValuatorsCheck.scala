@@ -78,8 +78,12 @@ object ValuatorsCheck extends harness.Example:
       Find.all[Counter] ++ dials ++ Find.all[Roller]
     assert(valuators.size == 25, s"line 77: ${valuators.size}")
     val values = List(0.25, 3.0, 0.1, 1e-5, 1234567.0, -2.5)
+    // (dials inside their range: FLTK draws a dial at its value's angle, and
+    // with cairo (Linux) 1234567 turns take minutes to fill, FINDINGS 15.4)
     for (v, i) <- valuators.zipWithIndex do
-      val x = values(i % values.size)
+      val x = v match
+        case d: Dial => values(i % values.size).max(d.minimum).min(d.maximum)
+        case _       => values(i % values.size)
       v.value = x
       v.doCallback()
       val name = P.names.getOrElse(v, "???")

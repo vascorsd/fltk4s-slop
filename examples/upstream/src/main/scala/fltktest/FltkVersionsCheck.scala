@@ -15,7 +15,10 @@ object FltkVersionsCheck extends harness.Example:
     val title :: box = Find.all[Frame]: @unchecked
     assert(box.size == 9, s"${box.size} version boxes")
     // (macOS is the only platform supported)
-    assert(title.label == "macOS (native)" && title.labelSize == 20, s"title '${title.label}' ${title.labelSize}")
+    // (what the original shows on X11 needs fl_x11_display(), which cfltk lacks: see the port)
+    val platform = if scala.scalanative.meta.LinktimeInfo.isMac then "macOS (native)"
+      else "X11 or Wayland (backend unknown or display not opened)"
+    assert(title.label == platform && title.labelSize == 20, s"title '${title.label}' ${title.labelSize}")
     assert(Seq(2, 5, 8).map(i => box(i).label) == Seq("OK", "OK", "OK"),
       s"version checks: ${box.map(_.label).mkString(" | ")}")
     assert(box(0).label == "FL_VERSION        = 1.0405" && box(3).label == "FL_API_VERSION    =  10405",
