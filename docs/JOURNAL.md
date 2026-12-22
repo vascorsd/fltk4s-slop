@@ -355,6 +355,8 @@ The tags and commits are listed in the README's "History" section.
       outside the grid (FINDINGS §12, measured on a copy of the loop); the port leaves the box. Its
       reading found one here too: `Color.average` rounded where FLTK truncates (FINDINGS §11).
       The generator starts over thousands of times per game, so the check gets a longer deadline.
+      valuators (test/valuators.fl, FLUID): its check reads each log line back from the
+      terminal's cells, the value in bold and formatted as C's `%g`.
 
 ## Key decisions, and why
 
@@ -415,7 +417,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 7 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 6 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
