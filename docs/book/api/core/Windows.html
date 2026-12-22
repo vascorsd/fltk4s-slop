@@ -86,7 +86,8 @@
 <h2 id="members"><a class="anchor" href="#members">Members</a></h2>
 <h3 id="all"><a class="anchor" href="#all"><code>all</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> all: List[WindowExt]</code></pre>
-<p>All shown top-level windows.</p>
+<p>All shown windows, subwindows included (FLTK&#x27;s list of shown windows,
+<code>Fl::first_window</code>/<code>next_window</code>, has them; its comments say top-level).</p>
 <ul>
 <li><a href="../sys/fl.html#Fl_first_window"><code>Fl_first_window</code></a> → C++ <code>Fl::first_window</code> — cfltk: <code>return (void *)Fl::first_window()</code></li>
 <li><a href="../sys/fl.html#Fl_next_window"><code>Fl_next_window</code></a> → C++ <code>Fl::next_window</code> — cfltk: <code>return (void *)Fl::next_window((Fl_Window *)prev)</code></li>

@@ -357,6 +357,11 @@ The tags and commits are listed in the README's "History" section.
       The generator starts over thousands of times per game, so the check gets a longer deadline.
       valuators (test/valuators.fl, FLUID): its check reads each log line back from the
       terminal's cells, the value in bold and formatted as C's `%g`.
+      tabs (test/tabs.fl, FLUID); the check never presses "cancel" or "OK", which exit. Its pixel
+      checks of the overflow modes found that drag and pulldown scroll the selected tab into view
+      when drawing, and drag sits a pixel right of clip. cfltk's `do_callback` takes no reason, so a
+      tab's close can't be run (FINDINGS §9). The screenshots now skip subwindows inside hidden
+      groups: FLTK's list of shown windows has subwindows too, despite its comments.
 
 ## Key decisions, and why
 
@@ -417,7 +422,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 6 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 5 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

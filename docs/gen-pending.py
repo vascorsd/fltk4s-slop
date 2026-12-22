@@ -77,6 +77,7 @@ SAFETY_NOTES = {
     "test/device.cxx": "safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not. Its Fl_Copy_Surface operation copies to the clipboard; a port must leave it out",
     "test/pixmap_browser.cxx": "safety: prints, or writes an SVG file the user picks; the self-test must not",
     "test/mandelbrot.cxx": "safety: a button prints (`Fl_Printer`); the self-test must not press it",
+    "test/tabs.fl": "safety: \"cancel\" and \"OK\" exit the program (`exit()`); the self-test must not press them. It shows its window with argv; a port must not pass it",
     "test/tree.fl": "safety: a button reads an `Fl_Preferences` file the user picks (read only)",
     "test/file_chooser.cxx": "safety: its PDF and PostScript previews run Ghostscript (`fl_system`) and write files in the home directory; a port must leave them out",
     "test/utf8.cxx": "safety: reads a starting code point from the command line (argv); a port must not",

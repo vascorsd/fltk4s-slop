@@ -720,6 +720,9 @@ back.</li>
 <li><code>Fl_Counter::lstep</code> ([FL]/FL/Fl_Counter.H#L73).</li>
 <li><code>Fl_Flex</code>: only the <code>fixed(w)</code> getter and <code>need_layout</code> ([FL]/FL/Fl_Flex.H#L162-L191). <code>set_size</code> (FLTK&#x27;s <code>fixed</code>), <code>margin</code>, <code>margins</code> and <code>pad</code> are there ([CF]/include/cfltk/cfl_group.h#L104-L118) and wrapped (<code>Groups.scala</code>).</li>
 <li><code>FL_WHEN_CLOSED</code> (= 16, [FL]/FL/Enumerations.H#L444).</li>
+<li><code>Fl_Widget::do_callback(reason)</code> ([FL]/FL/Fl_Widget.H#L1089): cfltk&#x27;s <code>do_callback</code> takes no reason
+([CF]/include/cfltk/cfl_macros.h#L300-L301), so a check can&#x27;t run a callback as FLTK does for a
+closed tab (<code>FL_REASON_CLOSED</code>); <code>fltktest/tabs</code> checks only that other reasons keep the tab.</li>
 <li><code>Fl_Preferences::flush()</code> ([FL]/FL/Fl_Preferences.H#L270), so the file is written only when the root is deleted (section 10).</li>
 <li><code>Fl_Sys_Menu_Bar::update()</code> ([FL]/FL/Fl_Sys_Menu_Bar.H#L55; see 5.6).</li>
 <li><code>Fl_Widget::set_output()</code> / <code>clear_output()</code> / <code>output()</code> ([FL]/FL/Fl_Widget.H#L959-L969), and any

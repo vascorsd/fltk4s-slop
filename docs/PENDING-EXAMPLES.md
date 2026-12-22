@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 111 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 6 pending (FLUID) (167 programs).
+Summary: 112 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 5 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -121,6 +121,7 @@ Summary: 111 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 6
 | [`test/sudoku.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx) | 1443 | Sudoku game | ported | `fltktest/sudoku_check` |
 | [`test/symbols.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/symbols.cxx) | 146 | Symbol test program | ported | `fltktest/symbols_check` |
 | [`test/table.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/table.cxx) | 506 | Exercise all aspects of the Fl_Table_Row widget | ported | `fltktest/table_check` |
+| [`test/tabs.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tabs.fl) | 345 | Fl_Tabs compared with Fl_Wizard | ported | `fltktest/tabs_check` |
 | [`test/threads.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/threads.cxx) | 194 | Threading example program | ported | `fltktest/threads_check` |
 | [`test/tile.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tile.cxx) | 134 | Fl_Tile test program | ported | `fltktest/tile_check` |
 | [`test/tiled_image.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tiled_image.cxx) | 87 | Fl_Tiled_Image test program | ported | `moonfltk/tiled_image_demo_check` |
@@ -184,5 +185,4 @@ Summary: 111 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 6
 | [`test/keyboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/keyboard.cxx) | 154 | Keyboard/event test program | pending (FLUID) | UI in `keyboard_ui.fl`: translate it by hand |
 | [`test/mandelbrot.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/mandelbrot.cxx) | 284 | Mandelbrot set demo | pending (FLUID) | UI in `mandelbrot_ui.fl`: translate it by hand; safety: a button prints (`Fl_Printer`); the self-test must not press it |
 | [`test/preferences.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/preferences.fl) | 481 | Fl_Preferences demo: settings kept between runs | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand; safety: writes `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
-| [`test/tabs.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tabs.fl) | 345 | Fl_Tabs compared with Fl_Wizard | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand |
 | [`test/tree.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tree.fl) | 1767 | Fl_Tree test program: every option of the tree and its items | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand; safety: a button reads an `Fl_Preferences` file the user picks (read only) |

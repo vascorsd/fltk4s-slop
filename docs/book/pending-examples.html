@@ -95,7 +95,7 @@ what a port must leave out or redirect.</li>
 <li><strong>pending (FLUID)</strong>: not done yet, and the UI (or the whole program) is a FLUID <code>.fl</code> file to translate by hand.</li>
 </ul>
 <p>All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).</p>
-<p>Summary: 111 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 6 pending (FLUID) (167 programs).</p>
+<p>Summary: 112 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 5 pending (FLUID) (167 programs).</p>
 <div class="table-wrap"><table>
 <thead><tr><th>Program</th><th style="text-align:right">Lines</th><th>What it is</th><th>Status</th><th>Notes</th></tr></thead>
 <tbody>
@@ -201,6 +201,7 @@ what a port must leave out or redirect.</li>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/sudoku.cxx"><code>test/sudoku.cxx</code></a></td><td style="text-align:right">1443</td><td>Sudoku game</td><td>ported</td><td><code>fltktest/sudoku_check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/symbols.cxx"><code>test/symbols.cxx</code></a></td><td style="text-align:right">146</td><td>Symbol test program</td><td>ported</td><td><code>fltktest/symbols_check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/table.cxx"><code>test/table.cxx</code></a></td><td style="text-align:right">506</td><td>Exercise all aspects of the Fl_Table_Row widget</td><td>ported</td><td><code>fltktest/table_check</code></td></tr>
+<tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tabs.fl"><code>test/tabs.fl</code></a></td><td style="text-align:right">345</td><td>Fl_Tabs compared with Fl_Wizard</td><td>ported</td><td><code>fltktest/tabs_check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/threads.cxx"><code>test/threads.cxx</code></a></td><td style="text-align:right">194</td><td>Threading example program</td><td>ported</td><td><code>fltktest/threads_check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tile.cxx"><code>test/tile.cxx</code></a></td><td style="text-align:right">134</td><td>Fl_Tile test program</td><td>ported</td><td><code>fltktest/tile_check</code></td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tiled_image.cxx"><code>test/tiled_image.cxx</code></a></td><td style="text-align:right">87</td><td>Fl_Tiled_Image test program</td><td>ported</td><td><code>moonfltk/<wbr>tiled_<wbr>image_<wbr>demo_<wbr>check</code></td></tr>
@@ -264,7 +265,6 @@ what a port must leave out or redirect.</li>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/keyboard.cxx"><code>test/keyboard.cxx</code></a></td><td style="text-align:right">154</td><td>Keyboard/event test program</td><td>pending (FLUID)</td><td>UI in <code>keyboard_ui.fl</code>: translate it by hand</td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/mandelbrot.cxx"><code>test/mandelbrot.cxx</code></a></td><td style="text-align:right">284</td><td>Mandelbrot set demo</td><td>pending (FLUID)</td><td>UI in <code>mandelbrot_ui.fl</code>: translate it by hand; safety: a button prints (<code>Fl_Printer</code>); the self-test must not press it</td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/preferences.fl"><code>test/preferences.fl</code></a></td><td style="text-align:right">481</td><td>Fl_Preferences demo: settings kept between runs</td><td>pending (FLUID)</td><td>FLUID only (no .cxx): translate the .fl by hand; safety: writes <code>Fl_Preferences</code> in the user&#x27;s settings folder; a port must use a temp dir</td></tr>
-<tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tabs.fl"><code>test/tabs.fl</code></a></td><td style="text-align:right">345</td><td>Fl_Tabs compared with Fl_Wizard</td><td>pending (FLUID)</td><td>FLUID only (no .cxx): translate the .fl by hand</td></tr>
 <tr><td><a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tree.fl"><code>test/tree.fl</code></a></td><td style="text-align:right">1767</td><td>Fl_Tree test program: every option of the tree and its items</td><td>pending (FLUID)</td><td>FLUID only (no .cxx): translate the .fl by hand; safety: a button reads an <code>Fl_Preferences</code> file the user picks (read only)</td></tr>
 </tbody></table></div>
 

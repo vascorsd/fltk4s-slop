@@ -172,7 +172,9 @@ object OverlayWindowMethods:
     }
 
 object Windows:
-  /** All shown top-level windows. */
+  /** All shown windows, subwindows included (FLTK's list of shown windows,
+    * `Fl::first_window`/`next_window`, has them; its comments say top-level).
+    */
   def all: List[WindowExt] =
     App.checkThread()
     Iterator.iterate(fl.Fl_first_window())(fl.Fl_next_window).takeWhile(_ != null)

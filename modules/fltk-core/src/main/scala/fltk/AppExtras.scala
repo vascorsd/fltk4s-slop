@@ -345,7 +345,9 @@ trait AppExtras:
     App.checkThread(); Zone(fl.Fl_clipboard_contains(toCString(if image then "image" else "text/plain")) != 0)
 
   // --- windows ---
-  /** All shown top-level windows. */
+  /** All shown windows, subwindows included (FLTK's list of shown windows,
+    * `Fl::first_window`/`next_window`, has them; its comments say top-level).
+    */
   def windows: List[WindowExt] = Windows.all
   def firstWindow: Option[WindowExt] = Windows.first
   def nextWindow(w: WindowExt): Option[WindowExt] =

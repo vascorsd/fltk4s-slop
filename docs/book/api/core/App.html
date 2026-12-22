@@ -697,7 +697,8 @@ the text in <a href="App.html#eventText"><code>eventText</code></a> (inputs inse
 </ul>
 <h3 id="windows"><a class="anchor" href="#windows"><code>windows</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> windows: List[WindowExt]</code></pre>
-<p>All shown top-level windows.</p>
+<p>All shown windows, subwindows included (FLTK&#x27;s list of shown windows,
+<code>Fl::first_window</code>/<code>next_window</code>, has them; its comments say top-level).</p>
 <p><em>From <code>AppExtras</code>.</em></p>
 <h3 id="firstWindow"><a class="anchor" href="#firstWindow"><code>firstWindow</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> firstWindow: Option[WindowExt]</code></pre>

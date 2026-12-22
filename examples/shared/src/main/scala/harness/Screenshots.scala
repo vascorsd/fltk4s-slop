@@ -19,7 +19,9 @@ object Screenshots:
     // end of a run, after the checks.
     App.clearFocus()
     App.clearBelowMouse()
-    Windows.all.filter(w => w.shown && w.w > 0 && w.h > 0).zipWithIndex.map { (w, i) =>
+    // (Windows.all lists subwindows too; one inside a hidden group, such as
+    // a tab not shown, is skipped)
+    Windows.all.filter(w => w.shown && w.visibleR && w.w > 0 && w.h > 0).zipWithIndex.map { (w, i) =>
       val path = java.io.File(dir, fileName(example, i)).getPath
       val s    = ImageSurface(w.w, w.h)
       try

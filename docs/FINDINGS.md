@@ -652,6 +652,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - `Fl_Counter::lstep` ([FL]/FL/Fl_Counter.H#L73).
 - `Fl_Flex`: only the `fixed(w)` getter and `need_layout` ([FL]/FL/Fl_Flex.H#L162-L191). `set_size` (FLTK's `fixed`), `margin`, `margins` and `pad` are there ([CF]/include/cfltk/cfl_group.h#L104-L118) and wrapped (`Groups.scala`).
 - `FL_WHEN_CLOSED` (= 16, [FL]/FL/Enumerations.H#L444).
+- `Fl_Widget::do_callback(reason)` ([FL]/FL/Fl_Widget.H#L1089): cfltk's `do_callback` takes no reason
+  ([CF]/include/cfltk/cfl_macros.h#L300-L301), so a check can't run a callback as FLTK does for a
+  closed tab (`FL_REASON_CLOSED`); `fltktest/tabs` checks only that other reasons keep the tab.
 - `Fl_Preferences::flush()` ([FL]/FL/Fl_Preferences.H#L270), so the file is written only when the root is deleted (section 10).
 - `Fl_Sys_Menu_Bar::update()` ([FL]/FL/Fl_Sys_Menu_Bar.H#L55; see 5.6).
 - `Fl_Widget::set_output()` / `clear_output()` / `output()` ([FL]/FL/Fl_Widget.H#L959-L969), and any
