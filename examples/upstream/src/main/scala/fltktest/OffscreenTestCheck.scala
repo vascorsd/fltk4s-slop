@@ -48,21 +48,24 @@ object OffscreenTestCheck extends harness.Example:
     for _ <- 1 to 19 do ob.oscrDrawing()
     val off = shot(Draw.captureOffscreen(oscr, 1000, 1000), 1000)
     val n = off.px.length / off.depth
-    val colors = scala.collection.mutable.HashMap.empty[Rgb, Int]
-    var i = 0
-    while i < n do
-      val c = Rgb(off.px(i * off.depth) & 0xff, off.px(i * off.depth + 1) & 0xff, off.px(i * off.depth + 2) & 0xff)
-      colors(c) = colors.getOrElse(c, 0) + 1
-      i += 1
-    val white = Rgb(255, 255, 255)
-    val others = colors.toMap.removed(white)
-    assert(colors.getOrElse(white, 0) > n * 7 / 10, s"${colors.getOrElse(white, 0)} of $n pixels white: not cleared")
+    val packed = Array.tabulate(n)(i => (off.px(i * off.depth) & 0xff) << 16 | (off.px(i * off.depth + 1) & 0xff) << 8 | (off.px(i * off.depth + 2) & 0xff))
+    def rgb(p: Int) = Rgb(p >> 16, (p >> 8) & 0xff, p & 0xff)
+    val whites = packed.count(_ == 0xffffff)
+    assert(whites > n * 7 / 10, s"$whites of $n pixels white: not cleared")
+    // Line edges are antialiased into the white and into each other, and with cairo (X11) a long
+    // edge can put hundreds of pixels in one blended color. Antialiasing is at most a pixel wide,
+    // so an edge pixel's neighbours across the edge are covered more, or less, than itself; a
+    // pixel whose 8 neighbours all have its color is inside a line, and must be a map color.
+    val (iw, ih) = (off.iw, n / off.iw)
+    val inside = scala.collection.mutable.HashMap.empty[Int, Int]
+    for y <- 1 until ih - 1; x <- 1 until iw - 1 do
+      val c = packed(y * iw + x)
+      if c != 0xffffff && (-1 to 1).forall(dy => (-1 to 1).forall(dx => packed((y + dy) * iw + x + dx) == c)) then
+        inside(c) = inside.getOrElse(c, 0) + 1
     val mapColors = (56 to 255).map { i => val (r, g, b) = Color(i).toRgb; Rgb(r, g, b) }.toSet
-    // Line edges are antialiased into the white and into each other; the colors of the lines'
-    // solid middles, which cover many pixels each, are map colors exactly.
-    val cores = others.filter(_._2 >= 200).keySet
-    assert(cores.nonEmpty, s"no line covers 200 pixels in one color: ${others.toSeq.sortBy(-_._2).take(5)}")
-    assert(cores.forall(mapColors.contains), s"line colors not from the map: ${cores.filterNot(mapColors.contains).take(5)}")
+    val lineColors = inside.filter(_._2 >= 20).keySet.map(rgb)
+    assert(lineColors.nonEmpty, s"no line is wider than 2 pixels: ${inside.toSeq.sortBy(-_._2).take(5)}")
+    assert(lineColors.forall(mapColors.contains), s"line colors not from the map: ${lineColors.filterNot(mapColors.contains).take(5)}")
 
     // the box shows the offscreen from the page position: a red square drawn
     // into it at (pageX + 100, pageY + 50) appears at (100, 50) in the box

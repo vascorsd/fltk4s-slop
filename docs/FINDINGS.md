@@ -836,6 +836,7 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
 | `Tree.callbackItem` returned a handle to an item that `clear()` or `remove()` had freed (FLTK doesn't reset it, 7.7): `fltktest/tree`'s check crashed reading its label. | Deleting items through `Tree` sets FLTK's callback item to none (`regress/tree_item_after_remove`, which failed before). |
 | `Draw.captureWindowPart` read a double window as soon as it was shown: on X11 that dereferences NULL before FLTK's first draw (15.3), a SIGSEGV in `fltktest/fonts`' check on Linux. | It waits for the window to be exposed and drawn first (`regress/capture_before_draw`, which crashed on Linux before). |
 | `Draw`'s measuring functions set the current font before measuring (4.5) with FLTK's starting size, 0, which the X11 driver ignores: `Draw.width` was -1 on Linux before any font was set. | With no size set, they use FLTK's default size, `FL_NORMAL_SIZE` (`regress/measure_before_font`, which failed on Linux before). |
+| `fltktest/offscreen_test`'s check took any color covering 200 pixels for a line's color. With cairo (Linux) a long antialiased edge can put that many pixels in one blend of a line color and white, so the check failed now and then (2 runs in 25), depending on where the random lines fell. | It takes the colors of pixels whose 8 neighbours share their color, which edges can't have (40 runs in 40 on Linux; lines drawn in grey or in other colors still fail it). |
 
 ## 12. Seen while porting FLTK's own `test/` and `examples/` programs
 
