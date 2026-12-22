@@ -810,7 +810,13 @@ so a failed write can&#x27;t be reported.</li>
 <li><code>Fl_Window::set_non_modal()</code> ([FL]/FL/Fl_Window.H#L255) and <code>Fl::hide_all_windows()</code>
 ([FL]/FL/Fl.H#L470): <code>fltktest/Editor</code>&#x27;s replace dialog is an ordinary window (it may go behind
 the editor), and its Quit hides the first window until none is left, as FLTK&#x27;s own loop does
-([FL]/src/Fl.cxx#L730-L734).</li>
+([FL]/src/Fl.cxx#L730-L734). <code>fltktest/checkers</code>&#x27; Copyright and Intelligence windows are
+ordinary windows too.</li>
+<li><code>Fl::test_shortcut</code> and <code>Fl_Menu_Item::test_shortcut</code> ([FL]/FL/Fl.H#L866,
+[FL]/FL/Fl_Menu_Item.H#L485), which match the current key event against a shortcut and a menu
+array&#x27;s shortcuts. <code>fltktest/checkers</code> handles <code>FL_SHORTCUT</code> with them; its port has FLTK&#x27;s rules
+written out in Scala ([FL]/src/fl_shortcut.cxx#L52-L82, [FL]/src/Fl_Menu.cxx#L1244-L1261), and its
+check tests them on their own.</li>
 <li>The <code>dw</code>, <code>dh</code> and <code>aspect</code> arguments of <code>Fl_Window::size_range</code> ([FL]/FL/Fl_Window.H#L362):
 cfltk&#x27;s takes the minimum and maximum size only ([CF]/include/cfltk/cfl_window.h#L29), so
 <code>fltktest/Sudoku</code>&#x27;s window has no 5-pixel resize steps and no fixed aspect.</li>
@@ -959,6 +965,13 @@ Its items are &quot;Changed&quot;, &quot;Released&quot; and &quot;Never&quot;, b
 first and <code>FL_WHEN_CHANGED</code> for the second ([FL]/test/tree.fl#L690-L713), while the code after the
 window shows &quot;Changed&quot; for <code>FL_WHEN_CHANGED</code> ([FL]/test/tree.fl#L1764-L1766). <code>fltktest/tree</code>
 keeps it, and its check shows it.</li>
+<li><strong>FLTK&#x27;s <code>test/checkers.cxx</code> Undo can turn a king back into a plain piece (FLTK test bug).</strong> A move
+gets the &quot;kings a piece&quot; flag from <code>!(oldpiece&amp;KING) &amp;&amp; n-&gt;who ? (j&gt;=36) : (j&lt;=8)</code>, which C reads
+as <code>(!(oldpiece&amp;KING) &amp;&amp; n-&gt;who) ? ...</code> ([FL]/test/checkers.cxx#L424, #L447): every black move into
+row 1 gets the flag, a king&#x27;s too, and so does a white king&#x27;s. Undoing a flagged move clears the
+king bit ([FL]/test/checkers.cxx#L605), so a king that moved into row 1 comes back as a plain
+piece. <code>fltktest/checkers</code> keeps it, and its check shows it, with the flags the original&#x27;s code
+gives.</li>
 <li><strong>zfltk&#x27;s <code>examples/customwidget.zig</code> passes a negative box border (zfltk example bug).</strong> It
 sets its box type with <code>4, 4, -8, -8</code>, but FLTK keeps <code>dw</code>/<code>dh</code> as unsigned bytes holding the
 total of both sides ([FL]/src/fl_boxtype.cxx#L292-L302), so <code>Fl::box_dw</code> reports 248. Nothing in

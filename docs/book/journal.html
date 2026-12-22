@@ -489,7 +489,13 @@ tree (test/tree.fl, FLUID), without &quot;Load Database...&quot;, which reads a 
 of an item by path only, can&#x27;t set the default collapse icons back or give an item a
 deactivated icon (FINDINGS §9). Its check found <code>Tree.callbackItem</code> handing out an item that
 <code>clear()</code> had freed: FLTK doesn&#x27;t reset it (FINDINGS 7.7, fixed in core). The original&#x27;s
-&quot;When&quot; choice sets the opposite of its first two items (§12).</li>
+&quot;When&quot; choice sets the opposite of its first two items (§12).
+checkers (test/checkers.cxx, its pieces from checkers_pieces.fl as PNG assets). The search
+is checked against the original&#x27;s: its algorithm, compiled with a driver that plays the
+computer against itself (with ASan and UBSan, which found nothing), gave the games the check
+replays, move by move. cfltk has no <code>Fl::test_shortcut</code> (FINDINGS §9), so the port matches
+its menus&#x27; shortcuts with FLTK&#x27;s rules written in Scala. The game&#x27;s own &quot;Copyright&quot; text
+speaks of the GPL; FLTK ships the file under its LGPL header, which the port keeps.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -549,7 +555,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 1 FLTK program still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has no FLTK program left pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

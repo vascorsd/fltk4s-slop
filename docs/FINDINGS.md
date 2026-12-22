@@ -742,7 +742,13 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - `Fl_Window::set_non_modal()` ([FL]/FL/Fl_Window.H#L255) and `Fl::hide_all_windows()`
   ([FL]/FL/Fl.H#L470): `fltktest/Editor`'s replace dialog is an ordinary window (it may go behind
   the editor), and its Quit hides the first window until none is left, as FLTK's own loop does
-  ([FL]/src/Fl.cxx#L730-L734).
+  ([FL]/src/Fl.cxx#L730-L734). `fltktest/checkers`' Copyright and Intelligence windows are
+  ordinary windows too.
+- `Fl::test_shortcut` and `Fl_Menu_Item::test_shortcut` ([FL]/FL/Fl.H#L866,
+  [FL]/FL/Fl_Menu_Item.H#L485), which match the current key event against a shortcut and a menu
+  array's shortcuts. `fltktest/checkers` handles `FL_SHORTCUT` with them; its port has FLTK's rules
+  written out in Scala ([FL]/src/fl_shortcut.cxx#L52-L82, [FL]/src/Fl_Menu.cxx#L1244-L1261), and its
+  check tests them on their own.
 - The `dw`, `dh` and `aspect` arguments of `Fl_Window::size_range` ([FL]/FL/Fl_Window.H#L362):
   cfltk's takes the minimum and maximum size only ([CF]/include/cfltk/cfl_window.h#L29), so
   `fltktest/Sudoku`'s window has no 5-pixel resize steps and no fixed aspect.
@@ -891,6 +897,13 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
   first and `FL_WHEN_CHANGED` for the second ([FL]/test/tree.fl#L690-L713), while the code after the
   window shows "Changed" for `FL_WHEN_CHANGED` ([FL]/test/tree.fl#L1764-L1766). `fltktest/tree`
   keeps it, and its check shows it.
+- **FLTK's `test/checkers.cxx` Undo can turn a king back into a plain piece (FLTK test bug).** A move
+  gets the "kings a piece" flag from `!(oldpiece&KING) && n->who ? (j>=36) : (j<=8)`, which C reads
+  as `(!(oldpiece&KING) && n->who) ? ...` ([FL]/test/checkers.cxx#L424, #L447): every black move into
+  row 1 gets the flag, a king's too, and so does a white king's. Undoing a flagged move clears the
+  king bit ([FL]/test/checkers.cxx#L605), so a king that moved into row 1 comes back as a plain
+  piece. `fltktest/checkers` keeps it, and its check shows it, with the flags the original's code
+  gives.
 - **zfltk's `examples/customwidget.zig` passes a negative box border (zfltk example bug).** It
   sets its box type with `4, 4, -8, -8`, but FLTK keeps `dw`/`dh` as unsigned bytes holding the
   total of both sides ([FL]/src/fl_boxtype.cxx#L292-L302), so `Fl::box_dw` reports 248. Nothing in

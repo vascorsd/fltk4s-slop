@@ -381,6 +381,12 @@ The tags and commits are listed in the README's "History" section.
       deactivated icon (FINDINGS §9). Its check found `Tree.callbackItem` handing out an item that
       `clear()` had freed: FLTK doesn't reset it (FINDINGS 7.7, fixed in core). The original's
       "When" choice sets the opposite of its first two items (§12).
+      checkers (test/checkers.cxx, its pieces from checkers_pieces.fl as PNG assets). The search
+      is checked against the original's: its algorithm, compiled with a driver that plays the
+      computer against itself (with ASan and UBSan, which found nothing), gave the games the check
+      replays, move by move. cfltk has no `Fl::test_shortcut` (FINDINGS §9), so the port matches
+      its menus' shortcuts with FLTK's rules written in Scala. The game's own "Copyright" text
+      speaks of the GPL; FLTK ships the file under its LGPL header, which the port keeps.
 
 ## Key decisions, and why
 
@@ -441,7 +447,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 1 FLTK program still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has no FLTK program left pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

@@ -36,6 +36,8 @@ Assets:
     and their `*_bomb.xpm` (`test/pixmaps`, for `fltktest/Blocks`)
   - `compressed.xpm` (`fluid/pixmaps`)
   - `fltk_animated.gif` (`test/images`)
+  - `black_checker.png`, `white_checker.png`, `black_checker_king.png` and `white_checker_king.png`
+    (`test/pixmaps`, for `fltktest/Checkers`; the original builds them in through `checkers_pieces.fl`)
   - `browser.cxx` (`test`: `fltktest/BrowserTest` shows FLTK's own source, as the original does)
   - `rgb.txt` (`test`: X.Org's color database, as FLTK ships it for `fltktest/Colbrowser`)
   - `help_dialog/help_dialog.html` (`test/help_dialog.html`) and `help_dialog/images/*` (`test/images`)
