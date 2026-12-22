@@ -16,7 +16,7 @@
 FLTK GUIs from Scala Native, in three layers that mirror Rust's `fltk-sys` / `fltk`, plus a cats-effect + fs2 layer on top.
 
 ```
-examples/ports (186 ports) + upstream (their checks, 58 tests)   examples/demo  examples/stress  examples/plain  examples/soak
+examples/ports (186 ports) + upstream (their checks, 59 tests)   examples/demo  examples/stress  examples/plain  examples/soak
                      \                                      |               |              |
   modules/fltk-effect   cats-effect + fs2: IO, Resource, Streams          (package fltk.effect)
             |

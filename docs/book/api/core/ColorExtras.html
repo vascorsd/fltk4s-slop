@@ -107,7 +107,11 @@
 </ul>
 <h3 id="average"><a class="anchor" href="#average"><code>average</code></a></h3>
 <pre><code class="language-scala"><span class="k">def</span> average(a: Color, b: Color, weight: Double): Color</code></pre>
-<p>A blend: <code>weight</code> of <code>a</code>, the rest of <code>b</code>.</p>
+<p>A blend: <code>weight</code> of <code>a</code>, the rest of <code>b</code> (FLTK&#x27;s <code>fl_color_average</code>,
+which truncates each channel: src/fl_color.cxx#L146-L161).</p>
+<ul>
+<li><a href="../sys/fl.html#Fl_color_average"><code>Fl_color_average</code></a> → C++ <code>fl_color_average</code> — cfltk: <code>return fl_color_average(c1, c2, weight)</code></li>
+</ul>
 
 <nav class="pager"><a class="prev" href="ColorChooser.html" title="ColorChooser">&larr; ColorChooser</a><a class="next" href="Counter.html" title="Counter">Counter &rarr;</a></nav>
 </main>

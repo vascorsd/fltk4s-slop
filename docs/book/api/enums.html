@@ -586,7 +586,7 @@ Values come straight from FLTK. An opaque Int, so unknown values pass through.</
 <li><span class="target" id="Color.byIndex"></span><code>def byIndex(i: Int): Color</code>: An entry of FLTK&#x27;s 256-color map.</li>
 <li><span class="target" id="Color.grayRamp"></span><code>def grayRamp(i: Int): Color</code>: One of FLTK&#x27;s 24 grays (0 = black ..</li>
 <li><span class="target" id="Color.setIndex"></span><code>def setIndex(i: Int, r: Int, g: Int, b: Int): Unit</code>: Changes a colormap entry (affects everything drawn with that index).</li>
-<li><span class="target" id="Color.average"></span><code>def average(a: Color, b: Color, weight: Double): Color</code>: A blend: <code>weight</code> of <code>a</code>, the rest of <code>b</code>.</li>
+<li><span class="target" id="Color.average"></span><code>def average(a: Color, b: Color, weight: Double): Color</code>: A blend: <code>weight</code> of <code>a</code>, the rest of <code>b</code> (FLTK&#x27;s <code>fl_color_average</code>, which truncates each channel: src/fl_color.cxx#L146-L161).</li>
 <li><span class="target" id="Color.toRgb"></span><code>def toRgb: (Int, Int, Int)</code>: (r, g, b) of this color, looking indexed colors up in the colormap.</li>
 <li><span class="target" id="Color.toHexString"></span><code>def toHexString: String</code></li>
 <li><span class="target" id="Color.darker"></span><code>def darker: Color</code></li>

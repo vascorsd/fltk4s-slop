@@ -36,12 +36,11 @@ trait ColorExtras:
   /** Changes a colormap entry (affects everything drawn with that index). */
   def setIndex(i: Int, r: Int, g: Int, b: Int): Unit =
     fl.Fl_set_color(i.toUInt, r.toUByte, g.toUByte, b.toUByte)
-  /** A blend: `weight` of `a`, the rest of `b`. */
+  /** A blend: `weight` of `a`, the rest of `b` (FLTK's `fl_color_average`,
+    * which truncates each channel: src/fl_color.cxx#L146-L161).
+    */
   def average(a: Color, b: Color, weight: Double): Color =
-    val (ar, ag, ab) = a.toRgb
-    val (br, bg, bb) = b.toRgb
-    def mix(x: Int, y: Int) = (x * weight + y * (1 - weight)).round.toInt
-    rgb(mix(ar, br), mix(ag, bg), mix(ab, bb))
+    Color(fl.Fl_color_average(a.code.toUInt, b.code.toUInt, weight.toFloat).toInt)
   extension (c: Color)
     /** (r, g, b) of this color, looking indexed colors up in the colormap. */
     def toRgb: (Int, Int, Int) =

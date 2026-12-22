@@ -202,6 +202,7 @@ regress/browser_data	1.12	0.16	116178944	93750400
 regress/browser_line_range	1.13	0.17	115671040	93668480
 regress/channel_many_threads	3.13	0.30	107692032	35570744
 regress/close_attached_buffer	1.12	0.16	114327552	92243048
+regress/color_average	1.11	0.14	107806720	34538576
 regress/delete_then_nested_loop	1.11	0.16	114163712	92095568
 regress/dialog_choice_empty	1.11	0.27	112771072	38913080
 regress/draw_hook_throws	1.13	0.17	114540544	92292176
