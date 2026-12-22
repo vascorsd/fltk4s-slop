@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Runs the fp examples (or those matching the filter) with screenshots on,
 # then the core versions of the same examples (examples/upstream), and
-# compares each pair byte for byte. A mismatch, or a screenshot only one
-# side took, means the two versions don't draw the same UI at the end of the run.
+# compares them byte for byte, each fp screenshot with the same example's
+# core ones (in any order: the windows may be listed in another order). A
+# mismatch, or a screenshot only one side took, means the two versions don't
+# draw the same UI at the end of the run.
 #
 # Both sides are captured in the same session on purpose: focus (a text
 # cursor is drawn only in an active window), the mouse position (hover
@@ -29,14 +31,33 @@ if [[ -n "$names" ]]; then
 fi
 skip=$(grep -v '^\s*#' compare-skip.txt 2>/dev/null | grep -v '^\s*$' | paste -sd'|' -)
 same=0; diff=0; unpaired=0; skipped=0
-# Both sides: a screenshot only one version took (a window more or less) fails too.
-for b in $({ ls "$shots"; ls "$core"; } | grep '\.png$' | sort -u); do
-  name=${b%.png}; name=${name%-[0-9]*}; name=${name/_//}
-  if [[ -n "$skip" ]] && echo "$name" | grep -Eq "^($skip)$"; then skipped=$((skipped+1)); continue; fi
-  f="$shots/$b"; base="$core/$b"
-  if [[ ! -e "$base" ]]; then unpaired=$((unpaired+1)); echo "NO CORE SCREENSHOT: $b"; continue; fi
-  if [[ ! -e "$f" ]]; then unpaired=$((unpaired+1)); echo "NO FP SCREENSHOT: $b"; continue; fi
-  if cmp -s "$f" "$base"; then same=$((same+1)); else diff=$((diff+1)); echo "DIFFERS: $b"; fi
+# Per example, each fp screenshot may match any of the core ones: their
+# numbering follows FLTK's window list, whose order can differ between the
+# two runs: FLTK moves a window to its front whenever it looks it up for an
+# event (Fl_Window_Driver::find, src/Fl_Window_Driver.cxx#L272-L287; on X11
+# for every event), so the order depends on which got the last one.
+# A screenshot only one version took (a window more or less) fails too.
+for ex in $({ ls "$shots"; ls "$core"; } | grep '\.png$' | sed -E 's/(-[0-9]+)?\.png$//' | sort -u); do
+  name=${ex/_//}
+  fps=($(ls "$shots" | grep -E "^${ex}(-[0-9]+)?\.png$" || true))
+  cores=($(ls "$core" | grep -E "^${ex}(-[0-9]+)?\.png$" || true))
+  if [[ -n "$skip" ]] && echo "$name" | grep -Eq "^($skip)$"; then
+    skipped=$((skipped + (${#fps[@]} > ${#cores[@]} ? ${#fps[@]} : ${#cores[@]}))); continue
+  fi
+  left=()
+  for f in ${fps[@]+"${fps[@]}"}; do
+    hit=""
+    for i in "${!cores[@]}"; do
+      if cmp -s "$shots/$f" "$core/${cores[$i]}"; then hit=$i; break; fi
+    done
+    if [[ -n "$hit" ]]; then same=$((same+1)); unset "cores[$hit]"; cores=(${cores[@]+"${cores[@]}"})
+    else left+=("$f"); fi
+  done
+  for f in ${left[@]+"${left[@]}"}; do
+    if [[ ${#cores[@]} -gt 0 ]]; then diff=$((diff+1)); echo "DIFFERS: $f (from all of $name's core screenshots)"; cores=(${cores[@]:1})
+    else unpaired=$((unpaired+1)); echo "NO CORE SCREENSHOT: $f"; fi
+  done
+  for c in ${cores[@]+"${cores[@]}"}; do unpaired=$((unpaired+1)); echo "NO FP SCREENSHOT: $c"; done
 done
 echo "identical: $same, different: $diff, without a partner: $unpaired, skipped (compare-skip.txt): $skipped"
 [[ $diff -eq 0 && $unpaired -eq 0 ]] || { echo "compare target/fp-shots/<file> with target/fp-core-shots/<file>"; exit 1; }
