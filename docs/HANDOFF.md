@@ -11,8 +11,8 @@ A proper Scala Native binding for FLTK that people can rely on:
   reachable from Scala), every FLTK/cfltk quirk either fixed in code or documented with a test.
 - **fltk-effect**: a thin functional layer (IO, Resource, fs2 streams) over core, never a second
   implementation.
-- **Evidence for all of it**: about 220 self-checking programs (194 ported from upstream
-  projects), regression tests for every bug found here or reported elsewhere, fp versions of the
+- **Evidence for all of it**: 321 self-checking programs (194 ported from upstream projects),
+  regression tests for every bug found here or reported elsewhere, fp versions of the
   examples that must behave and draw exactly like the core ones, a stress test and a 5-minute soak.
 
 Nothing is published and no human has reviewed the code (see the README notice). The bar is: every
@@ -56,9 +56,9 @@ target/out/native0.5/scala-3.10.1/fp/fp --soak     # 5 minutes, the same through
 git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"   # must print nothing
 ```
 
-Latest results (2026-12-21, after the typed wrappers and the draw-stack fix): core smoke 238/238,
-fp smoke 151/151, fp-compare 130 identical, 0 different, 30 skipped (`compare-skip.txt`), stress
-passed. Earlier (2026-12-20): clean build with no warnings, core and fp soaks passed (60 s each).
+Latest results (2026-12-22, after the last FLTK ports): clean build with no warnings, core smoke
+321/321, fp smoke 169/169, fp-compare (run twice) 130 identical, 0 different, 48 skipped
+(`compare-skip.txt`), stress passed. Earlier (2026-12-20): core and fp soaks passed (60 s each).
 On Linux, in containers: 9 examples per build (`tools/linux/test.sh`). At `a1fc37c`: the 5-minute core soak passed (53,890 cycles, no growth). The last pass that
 included a clean build is in the message of commit `6edb57a`.
 
@@ -137,7 +137,7 @@ Smaller and provable first.
 5. **An intermittent failure to watch:** `go/timeout` once ended abnormally in a full core smoke
     run (2026-12-19); 86 reruns all passed. The likely cause, since fixed: the core harness counted
     the self-test's deadline from process start, so a slow start left it less time. If it recurs,
-    smoke.sh now names the signal.
+    smoke.sh now names the signal. It passed in the full runs of 2026-12-21 and 2026-12-22.
 6. **More FLTK programs**: none left pending in [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md); 4 are
    skipped for safety (processes, the clipboard), and the notes say what each port left out. Ported
    from FLUID files (2026-12-22), translated by hand: `test/fast_slow.fl`, `test/resize.fl`,
