@@ -279,7 +279,7 @@ Projects (pinned commits):
 | [`regress/shortcut_command`](#regress-shortcut-command) | regression test | Shortcut.Command / Shortcut.Control equal FLTK's FL_COMMAND / FL_CONTROL | [CC0-1.0](../LICENSE) | [🖼](#regress-shortcut-command) | 31 MB | 0.15 s |
 | [`regress/sys_menu_bar_recreate`](#regress-sys-menu-bar-recreate) | regression test | a new SysMenuBar while the deleted one is queued | [CC0-1.0](../LICENSE) | [🖼](#regress-sys-menu-bar-recreate) | 39 MB | 0.20 s |
 | [`regress/table_draw_cell_throws`](#regress-table-draw-cell-throws) | regression test | drawCell/drawItemContent hooks throwing | [CC0-1.0](../LICENSE) | [🖼](#regress-table-draw-cell-throws) | 90 MB | 0.17 s |
-| [`regress/task_flood`](#regress-task-flood) | regression test | Queued GUI tasks arriving faster than they run don't keep timers from firing | [CC0-1.0](../LICENSE) | [🖼](#regress-task-flood) | 39 MB | 0.24 s |
+| [`regress/task_flood`](#regress-task-flood) | regression test | Queued GUI tasks arriving faster than they run don't keep timers from firing or loops from ending | [CC0-1.0](../LICENSE) | [🖼](#regress-task-flood) | 98 MB | 0.51 s |
 | [`regress/text_buffer_text_freed`](#regress-text-buffer-text-freed) | regression test | text buffer text() copied and freed | [CC0-1.0](../LICENSE) | [🖼](#regress-text-buffer-text-freed) | 202 MB | 2.93 s |
 | [`regress/tree_item_after_remove`](#regress-tree-item-after-remove) | regression test | tree item handle after the item was removed | [CC0-1.0](../LICENSE) | [🖼](#regress-tree-item-after-remove) | 90 MB | 0.18 s |
 | [`regress/undo_fresh_editor`](#regress-undo-fresh-editor) | regression test | undo on a fresh editor | [CC0-1.0](../LICENSE) | [🖼](#regress-undo-fresh-editor) | 88 MB | 0.16 s |
@@ -4274,8 +4274,8 @@ Same for the tree's `drawItemContent` hook.
 
 `regress/task_flood`: [test source](../examples/upstream/src/main/scala/regress/TaskFlood.scala)
 
-- **Regression test:** Queued GUI tasks arriving faster than they run don't keep timers from firing
-- **Resources (smoke run):** memory 39 MB (peak RSS 101 MB), CPU 0.24 s over 5.1 s
+- **Regression test:** Queued GUI tasks arriving faster than they run don't keep timers from firing or loops from ending
+- **Resources (smoke run):** memory 98 MB (peak RSS 156 MB), CPU 0.51 s over 9.1 s
 - **Reference:** [FLTK runs awake callbacks until its ring is empty](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/drivers/Posix/Fl_Posix_System_Driver.cxx#L388-L392)
 
 A thread that queues GUI tasks faster than they run (each task posting
@@ -4284,8 +4284,10 @@ getting past `App.execute`'s drain: FLTK calls awake callbacks until its
 ring is empty, and the drain ran until the queue was. Nothing drew, no
 timer ran, `App.waitFor` didn't return (`fltktest/threads` on Linux under
 emulation, where the GUI thread is slow). A drain now stops after 20 ms
-and goes on from a zero timeout. Here a thread floods the queue for 3 s
-while a 10 ms timer must fire.
+and goes on from a zero timeout. The drain at the end of a loop did the
+same: `App.run` didn't return while the threads went on (they stop after
+it returns). Here a thread floods the queue for 3 s while a 10 ms timer
+must fire, and then while a nested loop must end.
 
 ![regress/task_flood](screenshots/regress_task_flood.png)
 

@@ -358,7 +358,7 @@ Across 323 examples, memory ranges from 29 MB to 348 MB (median 91 MB).</p>
 <tr><td><a href="#regress-shortcut-command"><code>regress/shortcut_command</code></a></td><td>regression test</td><td>Shortcut.Command / Shortcut.Control equal FLTK&#x27;s FL_COMMAND / FL_CONTROL</td><td><a href="../../LICENSE">CC0-1.0</a></td><td><a href="#regress-shortcut-command">🖼</a></td><td style="text-align:right">31 MB</td><td style="text-align:right">0.15 s</td></tr>
 <tr><td><a href="#regress-sys-menu-bar-recreate"><code>regress/<wbr>sys_<wbr>menu_<wbr>bar_<wbr>recreate</code></a></td><td>regression test</td><td>a new SysMenuBar while the deleted one is queued</td><td><a href="../../LICENSE">CC0-1.0</a></td><td><a href="#regress-sys-menu-bar-recreate">🖼</a></td><td style="text-align:right">39 MB</td><td style="text-align:right">0.20 s</td></tr>
 <tr><td><a href="#regress-table-draw-cell-throws"><code>regress/<wbr>table_<wbr>draw_<wbr>cell_<wbr>throws</code></a></td><td>regression test</td><td>drawCell/drawItemContent hooks throwing</td><td><a href="../../LICENSE">CC0-1.0</a></td><td><a href="#regress-table-draw-cell-throws">🖼</a></td><td style="text-align:right">90 MB</td><td style="text-align:right">0.17 s</td></tr>
-<tr><td><a href="#regress-task-flood"><code>regress/task_flood</code></a></td><td>regression test</td><td>Queued GUI tasks arriving faster than they run don&#x27;t keep timers from firing</td><td><a href="../../LICENSE">CC0-1.0</a></td><td><a href="#regress-task-flood">🖼</a></td><td style="text-align:right">39 MB</td><td style="text-align:right">0.24 s</td></tr>
+<tr><td><a href="#regress-task-flood"><code>regress/task_flood</code></a></td><td>regression test</td><td>Queued GUI tasks arriving faster than they run don&#x27;t keep timers from firing or loops from ending</td><td><a href="../../LICENSE">CC0-1.0</a></td><td><a href="#regress-task-flood">🖼</a></td><td style="text-align:right">98 MB</td><td style="text-align:right">0.51 s</td></tr>
 <tr><td><a href="#regress-text-buffer-text-freed"><code>regress/<wbr>text_<wbr>buffer_<wbr>text_<wbr>freed</code></a></td><td>regression test</td><td>text buffer text() copied and freed</td><td><a href="../../LICENSE">CC0-1.0</a></td><td><a href="#regress-text-buffer-text-freed">🖼</a></td><td style="text-align:right">202 MB</td><td style="text-align:right">2.93 s</td></tr>
 <tr><td><a href="#regress-tree-item-after-remove"><code>regress/<wbr>tree_<wbr>item_<wbr>after_<wbr>remove</code></a></td><td>regression test</td><td>tree item handle after the item was removed</td><td><a href="../../LICENSE">CC0-1.0</a></td><td><a href="#regress-tree-item-after-remove">🖼</a></td><td style="text-align:right">90 MB</td><td style="text-align:right">0.18 s</td></tr>
 <tr><td><a href="#regress-undo-fresh-editor"><code>regress/<wbr>undo_<wbr>fresh_<wbr>editor</code></a></td><td>regression test</td><td>undo on a fresh editor</td><td><a href="../../LICENSE">CC0-1.0</a></td><td><a href="#regress-undo-fresh-editor">🖼</a></td><td style="text-align:right">88 MB</td><td style="text-align:right">0.16 s</td></tr>
@@ -3548,8 +3548,8 @@ Same for the tree&#x27;s <code>drawItemContent</code> hook.</p>
 <h3 id="regress-task-flood"><a class="anchor" href="#regress-task-flood">regress-task-flood</a></h3>
 <p><code>regress/task_flood</code>: <a href="../../examples/upstream/src/main/scala/regress/TaskFlood.scala">test source</a></p>
 <ul>
-<li><strong>Regression test:</strong> Queued GUI tasks arriving faster than they run don&#x27;t keep timers from firing</li>
-<li><strong>Resources (smoke run):</strong> memory 39 MB (peak RSS 101 MB), CPU 0.24 s over 5.1 s</li>
+<li><strong>Regression test:</strong> Queued GUI tasks arriving faster than they run don&#x27;t keep timers from firing or loops from ending</li>
+<li><strong>Resources (smoke run):</strong> memory 98 MB (peak RSS 156 MB), CPU 0.51 s over 9.1 s</li>
 <li><strong>Reference:</strong> <a href="https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/src/drivers/Posix/Fl_Posix_System_Driver.cxx#L388-L392">FLTK runs awake callbacks until its ring is empty</a></li>
 </ul>
 <p>A thread that queues GUI tasks faster than they run (each task posting
@@ -3558,8 +3558,10 @@ getting past <code>App.execute</code>&#x27;s drain: FLTK calls awake callbacks u
 ring is empty, and the drain ran until the queue was. Nothing drew, no
 timer ran, <code>App.waitFor</code> didn&#x27;t return (<code>fltktest/threads</code> on Linux under
 emulation, where the GUI thread is slow). A drain now stops after 20 ms
-and goes on from a zero timeout. Here a thread floods the queue for 3 s
-while a 10 ms timer must fire.</p>
+and goes on from a zero timeout. The drain at the end of a loop did the
+same: <code>App.run</code> didn&#x27;t return while the threads went on (they stop after
+it returns). Here a thread floods the queue for 3 s while a 10 ms timer
+must fire, and then while a nested loop must end.</p>
 <p><img src="../screenshots/regress_task_flood.png" alt="regress/task_flood"></p>
 <h3 id="regress-text-buffer-text-freed"><a class="anchor" href="#regress-text-buffer-text-freed">regress-text-buffer-text-freed</a></h3>
 <p><code>regress/text_buffer_text_freed</code>: <a href="../../examples/upstream/src/main/scala/regress/TextPitfalls.scala">test source</a></p>

@@ -120,8 +120,11 @@ object App extends AppExtras:
         // Fl.cxx) and the loop would spin.
         fl.Fl_wait_for(Forever)
         drainIfNotPosted()
-      // what is still queued when the loop ends (e.g. releasing resources)
-      val _ = drain()
+      // what is still queued when the loop ends (e.g. releasing resources),
+      // and what those queue, for 20 ms: threads still queueing tasks kept
+      // it from ever returning (regress/task_flood). The rest waits for the
+      // next loop, as tasks queued after this one ended do.
+      val _ = drain(budgeted = true, atLeast = tasks.size)
     finally quitRequested = false
 
   // ----------------------------------------------- running work on the GUI --
@@ -197,14 +200,15 @@ object App extends AppExtras:
   private var drainScheduled   = false
 
   /** Runs the queued tasks; returns how many ran. `budgeted`: stops after
-    * [[DrainBudgetNanos]] and goes on later (see above).
+    * [[DrainBudgetNanos]] and goes on later (see above), once `atLeast`
+    * tasks ran.
     */
-  private def drain(budgeted: Boolean = false): Int =
+  private def drain(budgeted: Boolean = false, atLeast: Int = 0): Int =
     val start = System.nanoTime()
     var ran   = 0
     var more  = true
     while more do
-      if budgeted && System.nanoTime() - start > DrainBudgetNanos && !tasks.isEmpty then
+      if budgeted && ran >= atLeast && System.nanoTime() - start > DrainBudgetNanos && !tasks.isEmpty then
         // A drain is coming: no wake-ups needed until it runs (and those
         // posted meanwhile do nothing, see above).
         wakePending.set(true)

@@ -10,15 +10,17 @@ import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
   * ring is empty, and the drain ran until the queue was. Nothing drew, no
   * timer ran, `App.waitFor` didn't return (`fltktest/threads` on Linux under
   * emulation, where the GUI thread is slow). A drain now stops after 20 ms
-  * and goes on from a zero timeout. Here a thread floods the queue for 3 s
-  * while a 10 ms timer must fire.
+  * and goes on from a zero timeout. The drain at the end of a loop did the
+  * same: `App.run` didn't return while the threads went on (they stop after
+  * it returns). Here a thread floods the queue for 3 s while a 10 ms timer
+  * must fire, and then while a nested loop must end.
   */
 object TaskFlood extends harness.Example:
   def source = harness.Source.regression(
-    "Queued GUI tasks arriving faster than they run don't keep timers from firing",
+    "Queued GUI tasks arriving faster than they run don't keep timers from firing or loops from ending",
     harness.Ref("FLTK runs awake callbacks until its ring is empty", harness.Project.Fltk.url("src/drivers/Posix/Fl_Posix_System_Driver.cxx#L388-L392")),
   )
-  override def minSmokeSeconds: Double = 5
+  override def minSmokeSeconds: Double = 9
 
   def run(): Unit =
     val w = Window(200, 80, "task flood")
@@ -26,9 +28,13 @@ object TaskFlood extends harness.Example:
     w.show()
     App.run()
 
-  override def selfTest(): Unit =
+  /** Floods the queue from a thread for 3 s while `body` runs; the flood is
+    * on before `body` starts. Gives `body`'s result and whether the flood
+    * still went on when it returned.
+    */
+  private def flooding[A](body: => A): (A, Boolean, Int) =
     val stop   = AtomicBoolean(false)
-    val posted = AtomicBoolean(false)
+    val posted = AtomicBoolean(true) // keeps the producer back until the first task runs
     val ran    = AtomicInteger(0)
     // a task that lets the next one be queued, then works for 2 ms
     def task(): Unit =
@@ -36,9 +42,6 @@ object TaskFlood extends harness.Example:
       val t = System.nanoTime()
       while System.nanoTime() - t < 2_000_000L do ()
       val _ = ran.incrementAndGet()
-    // the producer runs first, and the first task is queued here: the flood
-    // is on before the wait (`posted` keeps the producer back until then)
-    posted.set(true)
     val started = AtomicBoolean(false)
     val producer = Thread(() =>
       started.set(true)
@@ -49,15 +52,34 @@ object TaskFlood extends harness.Example:
     producer.start()
     while !started.get do Thread.onSpinWait()
     App.execute(() => task())
-    var fired = false
-    val _ = App.addTimeout(0.01)(_ => fired = true)
     try
-      val t0 = System.nanoTime()
-      while !fired && System.nanoTime() - t0 < 2_000_000_000L do App.waitFor(0.05)
-      val took = (System.nanoTime() - t0) / 1_000_000
-      assert(fired && took < 500, s"a 10 ms timer fired after $took ms (fired: $fired), ${ran.get} tasks ran")
-      assert(producer.isAlive, "the flood ended before the timer fired: nothing was tested")
+      val a = body
+      (a, producer.isAlive, ran.get)
     finally
       stop.set(true)
       producer.join()
       App.waitFor(0.05)
+
+  private def ms(t0: Long) = (System.nanoTime() - t0) / 1_000_000
+
+  override def selfTest(): Unit =
+    // a timer fires
+    val ((fired, took), on, ran) = flooding {
+      var fired = false
+      val _ = App.addTimeout(0.01)(_ => fired = true)
+      val t0 = System.nanoTime()
+      while !fired && System.nanoTime() - t0 < 2_000_000_000L do App.waitFor(0.05)
+      (fired, ms(t0))
+    }
+    assert(fired && took < 500, s"a 10 ms timer fired after $took ms (fired: $fired), $ran tasks ran")
+    assert(on, "the flood ended before the timer fired: nothing was tested")
+
+    // a loop ends: quit from a timer after 100 ms
+    val (took2, on2, ran2) = flooding {
+      val _ = App.addTimeout(0.1)(_ => App.quit())
+      val t0 = System.nanoTime()
+      App.runUntilQuit()
+      ms(t0)
+    }
+    assert(took2 < 600, s"a loop quit after 100 ms returned after $took2 ms, $ran2 tasks ran")
+    assert(on2, "the flood ended before the loop returned: nothing was tested")

@@ -120,7 +120,8 @@ object EditorCheck extends harness.Example:
       ed.insertPosition = 0
       pick("Find/Replace...")
       val rd = P.replaceDialog
-      turns(3) // Fl_Flex lays out its buttons when it's first drawn
+      // Fl_Flex lays out its buttons when it's first drawn: after the expose (X11 can take a while)
+      rd.window.waitForExpose(); App.flush()
       assert(rd.window.shown && rd.window.label == "Find and Replace" && rd.findTextInput.value == "INT", "line 124")
       assert(rd.findTextInput.label == "Find:" && rd.replaceTextInput.label == "Replace:", "line 125")
       val bs = List(rd.findNextButton, rd.replaceAndFindButton, rd.closeButton)

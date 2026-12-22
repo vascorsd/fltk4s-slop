@@ -154,7 +154,8 @@ through a channel (<a href="findings.html#19-channel--awake-throughput-measureme
 <p>Tasks queued with <code>App.execute</code> run for at most about 20 ms at a time. If more are waiting, the loop
 handles events, draws and runs timers before it goes on, so threads that queue work faster than the
 GUI thread does it slow the queue down, not the window
-(<a href="examples.html#regress-task-flood"><code>regress/task_flood</code></a>).</p>
+(<a href="examples.html#regress-task-flood"><code>regress/task_flood</code></a>). When a loop ends, the tasks queued by then
+still run; newer ones run for 20 ms more, and the rest wait for the next loop.</p>
 <h2 id="timers-and-idle-callbacks"><a class="anchor" href="#timers-and-idle-callbacks">Timers and idle callbacks</a></h2>
 <p>All of these run on the GUI thread:</p>
 <ul>
