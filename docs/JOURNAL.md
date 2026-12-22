@@ -394,7 +394,12 @@ The tags and commits are listed in the README's "History" section.
         checks that assumed macOS: the backend's name, alpha in read-back images, the overlay
         (X11 doesn't read it back), and a dial set far out of range, which hangs cairo (FINDINGS
         15.3-15.5). The second run found a flaky check (offscreen_test, from random lines and
-        cairo's antialiasing). After that: 322 of 322.
+        cairo's antialiasing). The system build, emulated and many times slower, found a real
+        one: threads queueing GUI tasks faster than they ran starved the event loop (the queue
+        drained until empty, and FLTK runs awake callbacks until its ring is), and the drain when
+        a loop ends never returned. Drains are now bounded to 20 ms. The smoke harness now waits
+        for windows to be exposed, and says when a deadline cut a check short. Final: 323 of 323
+        bundled; 313 of 323 emulated, every failure a slow check.
 
 ## Key decisions, and why
 
