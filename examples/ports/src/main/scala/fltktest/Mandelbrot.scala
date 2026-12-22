@@ -341,7 +341,9 @@ object Mandelbrot:
     val win = o.window.get
     if !win.visible then return
     win.makeCurrent()
-    val imageData = Draw.readImage(0, 0, win.w, win.h).getOrElse(return)
+    val imageData = Draw.readImage(0, 0, win.w, win.h) match
+      case Some(d) => d
+      case None    => return
     val printer = Printer()
     try
       if printer.beginJob(1).isEmpty then return

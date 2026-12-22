@@ -29,7 +29,7 @@ object FlexDemoCheck extends harness.Example:
       val rows = List(row1, row2, something1, row4, something2)
       assert(rows.forall(r => r.x == col.x + 6 && r.w == col.w - 12), rows.map(r => (r.x, r.w)).toString)
       assert(row1.y == col.y + 10, s"row 1 at ${row1.y}")
-      rows.sliding(2).foreach { case List(a, b) => assert(b.y == a.y + a.h + 6, s"gap ${a.y + a.h} -> ${b.y}") }
+      rows.zip(rows.tail).foreach((a, b) => assert(b.y == a.y + a.h + 6, s"gap ${a.y + a.h} -> ${b.y}"))
       assert(something2.y + something2.h == col.y + col.h - 10, s"Something2 ends at ${something2.y + something2.h}")
       assert(row2.h == 90 && row4.h == 30, s"rows ${row2.h}, ${row4.h}")
       // the flexible rows share what is left
@@ -39,7 +39,7 @@ object FlexDemoCheck extends harness.Example:
       // down box's 2 px frame (Fl_Flex.cxx:194-197)
       assert(box2.w == 50 && col2.w == 100, s"Box2 ${box2.w}, column ${col2.w}")
       val inRow2 = row2.children.toList
-      assert(inRow2.head.x == row2.x + 2 && inRow2.sliding(2).forall { case List(a, b) => b.x == a.x + a.w } &&
+      assert(inRow2.head.x == row2.x + 2 && inRow2.zip(inRow2.tail).forall((a, b) => b.x == a.x + a.w) &&
         col2.x + col2.w == row2.x + row2.w - 2 && inRow2.forall(_.y == row2.y + 2), s"row 2 at ${row2.x}..${row2.x + row2.w}: ${inRow2.map(c => (c.x, c.w))}")
       // row 4: Cancel and OK 100 wide
       assert(row4.child(0).get.w == 100 && row4.child(1).get.w == 100 && row4.child(2).get.x == row4.x + 200, row4.children.map(c => (c.x, c.w)).toString)

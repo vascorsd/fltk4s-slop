@@ -27,7 +27,7 @@ object GridDialogCheck extends harness.Example:
       // the buttons keep their widths, right-aligned, 8 px apart, at the bottom
       assert(buttons.map(_.w) == List(50, 50, 70, 40) && buttons.forall(_.h == 25), buttons.map(b => (b.w, b.h)).toString)
       assert(buttons.last.x + 40 == w - 10 && buttons.forall(_.y == h - 10 - 25), buttons.map(b => (b.x, b.y)).toString)
-      assert(buttons.sliding(2).forall { case List(a, b) => b.x == a.x + a.w + 8 })
+      assert(buttons.zip(buttons.tail).forall((a, b) => b.x == a.x + a.w + 8))
       // the message: from the icon's column to the right margin, above the buttons
       assert(message.x == 10 + 60 + 8 && message.x + message.w == w - 10 && message.y == 10 &&
         message.y + message.h + 8 == buttons.head.y, s"message ${message.x},${message.y} ${message.w}x${message.h}")
