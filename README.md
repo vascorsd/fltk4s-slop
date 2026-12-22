@@ -117,6 +117,7 @@ A system FLTK may use Wayland as well as X11; nothing in this library depends on
 **Testing on Linux.** `tools/linux/test.sh [bundled|system] [regex]` builds this repo in a
 container (podman or docker) from a copy of the working tree, prints what the binary links to, and
 runs examples under Xvfb: `bundled` on Ubuntu, `system` on Arch Linux with cfltk built as above.
+`SUITES="core fp stress"` picks what runs (default `core`): the core smoke, the fp smoke, the stress test.
 
 ## A taste of fltk-core
 
@@ -152,7 +153,7 @@ Every example is a faithful port, a standalone program in `examples/ports/src/ma
 | `fltkhs/`, `zfltk/`, `moonfltk/`, `c3cfltk/` | Haskell, Zig, Lua and C3 bindings' examples | 16 |
 | `fltktest/` | FLTK's own `test/` programs (C++ or FLUID), ported directly | 81 |
 | `fltkexamples/` | FLTK's own `examples/` programs (C++ or FLUID), ported directly | 26 |
-| `regress/` | Regression tests for bugs other bindings hit, bugs found here, and the gotchas in FINDINGS §13 | 52 |
+| `regress/` | Regression tests for bugs other bindings hit, bugs found here, and the gotchas in FINDINGS §13 | 53 |
 | `learn/` | Checks for the standalone recipes and tutorial steps in `examples/learn` (they drive each program from outside) | 68 |
 | `upstreambugs/` | Upstream bugs from [docs/FINDINGS.md](docs/FINDINGS.md) shown to be still present, through the raw C API. Each fails once upstream fixes its bug | 9 |
 

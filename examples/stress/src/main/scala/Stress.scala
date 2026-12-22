@@ -84,7 +84,9 @@ object Stress extends FltkApp:
         t0 <- trips.get
         nested = gui.exec {
                    val end = System.nanoTime() + 2.seconds.toNanos
-                   while System.nanoTime() < end do fl.Fl_wait_for(10.0) // only wake-ups end these waits early
+                   // only wake-ups end these waits early; the last one ends at
+                   // `end` (the round trips stop then, and nothing would wake it)
+                   while System.nanoTime() < end do fl.Fl_wait_for((end - System.nanoTime()) / 1e9)
                  }
         s3 <- IO.monotonic
         _  <- watchdog("phase 3", 15.seconds)(nested.both(roundTrips.timeoutTo(2.seconds, IO.unit)))

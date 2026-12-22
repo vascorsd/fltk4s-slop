@@ -13,7 +13,8 @@ import java.util.concurrent.atomic.{AtomicBoolean, AtomicInteger}
   * and goes on from a zero timeout. The drain at the end of a loop did the
   * same: `App.run` didn't return while the threads went on (they stop after
   * it returns). Here a thread floods the queue for 3 s while a 10 ms timer
-  * must fire, and then while a nested loop must end.
+  * must fire, and then while a nested loop must end; after each, a task
+  * queued must still run.
   */
 object TaskFlood extends harness.Example:
   def source = harness.Source.regression(
@@ -62,6 +63,16 @@ object TaskFlood extends harness.Example:
 
   private def ms(t0: Long) = (System.nanoTime() - t0) / 1_000_000
 
+  /** After a flood, a task queued now runs (in ms; -1: not within 1 s). A
+    * drain left "coming" after the flood would make queueing post nothing.
+    */
+  private def laterTaskRuns(): Long =
+    var ran = false
+    App.execute(() => ran = true)
+    val t0 = System.nanoTime()
+    while !ran && ms(t0) < 1000 do App.waitFor(0.05)
+    if ran then ms(t0) else -1
+
   override def selfTest(): Unit =
     // a timer fires
     val ((fired, took), on, ran) = flooding {
@@ -73,6 +84,8 @@ object TaskFlood extends harness.Example:
     }
     assert(fired && took < 500, s"a 10 ms timer fired after $took ms (fired: $fired), $ran tasks ran")
     assert(on, "the flood ended before the timer fired: nothing was tested")
+    val later = laterTaskRuns()
+    assert(later >= 0, "after the flood, a task queued didn't run within 1 s")
 
     // a loop ends: quit from a timer after 100 ms
     val (took2, on2, ran2) = flooding {
@@ -83,3 +96,5 @@ object TaskFlood extends harness.Example:
     }
     assert(took2 < 600, s"a loop quit after 100 ms returned after $took2 ms, $ran2 tasks ran")
     assert(on2, "the flood ended before the loop returned: nothing was tested")
+    val later2 = laterTaskRuns()
+    assert(later2 >= 0, "after the second flood, a task queued didn't run within 1 s")

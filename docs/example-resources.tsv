@@ -246,6 +246,7 @@ regress/set_image_copies	1.12	0.19	119603200	95618152
 regress/shortcut_command	1.11	0.15	104562688	32752720
 regress/sys_menu_bar_recreate	1.12	0.20	115474432	41124944
 regress/table_draw_cell_throws	1.13	0.17	116834304	94340224
+regress/task_behind_nested_loop	0.39	0.13	106938368	33784912
 regress/task_flood	9.13	0.51	163627008	102925392
 regress/text_buffer_text_freed	3.01	2.93	233537536	211371184
 regress/tree_item_after_remove	1.13	0.18	116359168	93881448

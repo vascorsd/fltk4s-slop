@@ -92,7 +92,10 @@ Tasks queued with `App.execute` run for at most about 20 ms at a time. If more a
 handles events, draws and runs timers before it goes on, so threads that queue work faster than the
 GUI thread does it slow the queue down, not the window
 ([`regress/task_flood`](../EXAMPLES.md#regress-task-flood)). When a loop ends, the tasks queued by then
-still run; newer ones run for 20 ms more, and the rest wait for the next loop.
+still run; newer ones run for 20 ms more, and the rest wait for the next loop. A task that runs a
+nested loop (a modal dialog) doesn't hold up the tasks queued behind it: they run inside that loop,
+so one of them can close the dialog
+([`regress/task_behind_nested_loop`](../EXAMPLES.md#regress-task-behind-nested-loop)).
 
 ## Timers and idle callbacks
 

@@ -37,11 +37,13 @@ object EffectSysMenuBar extends harness.FpExample:
   def awaitDone(ui: MenuWin): IO[Unit]    = ui.win.closeRequested
 
   def selfTest(gui: Gui, ui: MenuWin): IO[Unit] =
-    gui.exec((ui.menu.core.parent.isDefined, ui.col.core.childCount, ui.button.core.y)).flatMap { (hasParent, n, y) =>
-      if scala.util.Properties.isMac then
-        Check(!hasParent && n == 1, s"the menu bar is in the window (parent $hasParent, ${n} children)") >>
-          Check(y == 0, s"the button is at y=$y, below a menu bar that isn't there")
-      else Check(hasParent && n == 2 && y == 30, s"parent $hasParent, $n children, button y=$y")
+    gui.exec((ui.menu.core.parent.isDefined, ui.col.core.childCount, ui.button.core.y, ui.col.core.pad)).flatMap {
+      (hasParent, n, y, gap) =>
+        if scala.util.Properties.isMac then
+          Check(!hasParent && n == 1, s"the menu bar is in the window (parent $hasParent, ${n} children)") >>
+            Check(y == 0, s"the button is at y=$y, below a menu bar that isn't there")
+        // the 30 px bar, then the Flex's gap (5 px: Rust's default, which fltk.Flex takes)
+        else Check(hasParent && n == 2 && y == 30 + gap, s"parent $hasParent, $n children, button y=$y, gap $gap")
     }
 
 /** `subscribeItems` (menu items as a stream: each pick emits the item's

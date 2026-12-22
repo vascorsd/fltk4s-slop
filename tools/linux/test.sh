@@ -6,14 +6,22 @@
 #     mode: bundled (default) - cfltk's prebuilt static libraries
 #           system            - a shared libcfltk built against the
 #                               distribution's FLTK (Arch Linux image)
-#     smoke-regex: which core examples to run under Xvfb (default: a few)
+#     smoke-regex: which examples the smokes run under Xvfb (default: a
+#                  few core ones; all of fp's)
+#   SUITES="core fp stress" (default: core) - what to build and run: the core
+#     smoke (examples/upstream/smoke.sh), the fp smoke (examples/fp/smoke.sh,
+#     with fltk-effect's regression tests), the stress test (examples/stress)
 #
 # The image is built on first use; sbt's and coursier's downloads are kept
 # in a volume (fltk-linux-cache) between runs.
 set -euo pipefail
 
 mode=${1:-bundled}
-filter=${2:-'^(cfltk/hello|rs/counter|rs/editor|rs/threads_windows|fltktest/button|sevenguis/counter|learn/recipes/feet_to_metres|regress/event_dispatch|regress/window_show_delete_in_task)$'}
+suites=${SUITES:-core}
+for s in $suites; do [[ $s == core || $s == fp || $s == stress ]] || { echo "unknown suite: $s"; exit 1; }; done
+filter=${2:-}
+core_filter=${filter:-'^(cfltk/hello|rs/counter|rs/editor|rs/threads_windows|fltktest/button|sevenguis/counter|learn/recipes/feet_to_metres|regress/event_dispatch|regress/window_show_delete_in_task)$'}
+fp_filter=${filter:-.}
 here=$(cd "$(dirname "$0")" && pwd)
 root=$(cd "$here/../.." && pwd)
 engine=$(command -v podman || command -v docker) || { echo "podman or docker needed"; exit 1; }
@@ -24,21 +32,35 @@ image=fltk-scala-native-linux-$mode
 # The tree without build output, git data or this machine's native libraries.
 COPYFILE_DISABLE=1 tar --no-xattrs -C "$root" --exclude=./.git --exclude=./.claude --exclude=./.bsp --exclude='*/target' \
     --exclude=./target --exclude=./native/lib -cf - . \
-  | "$engine" run --rm -i --init -e FLTK_LINK="$mode" -e SMOKE_FILTER="$filter" \
+  | "$engine" run --rm -i --init -e FLTK_LINK="$mode" -e SUITES="$suites" \
+      -e CORE_FILTER="$core_filter" -e FP_FILTER="$fp_filter" \
       -v fltk-linux-cache:/root/.cache "$image" bash -c '
 set -euo pipefail
 tar -xf - -C /work
 cd /work
 if [[ $FLTK_LINK == bundled ]]; then native/fetch.sh; fi
-sbt --batch upstream/nativeLink >/tmp/link.log 2>&1 || {
+links=()
+for s in $SUITES; do case $s in core) links+=(upstream/nativeLink);; fp) links+=(fp/nativeLink);; stress) links+=(stress/nativeLink);; esac; done
+sbt --batch "$(IFS=";"; echo "${links[*]}")" >/tmp/link.log 2>&1 || {
   grep -E "undefined|cannot find|error:|ld:|ld\\.lld" /tmp/link.log | sort -u | head -40 || true; exit 1; }
-bin=$(ls target/out/native*/scala-*/upstream/upstream)
-echo "--- $bin needs:"
-readelf -d "$bin" | sed -n "s/.*(NEEDED).*\\[\\(.*\\)\\]/  \\1/p"
-ldd "$bin" | grep "not found" || true
+for bin in target/out/native*/scala-*/{upstream/upstream,fp/fp,stress/stress}; do
+  [[ -x $bin ]] || continue
+  echo "--- $bin needs:"
+  readelf -d "$bin" | sed -n "s/.*(NEEDED).*\\[\\(.*\\)\\]/  \\1/p"
+  ldd "$bin" | grep "not found" || true
+done
 echo "---"
 Xvfb :99 -screen 0 1280x1024x24 -nolisten tcp >/dev/null 2>&1 &
 export DISPLAY=:99
 for _ in $(seq 50); do [[ -e /tmp/.X11-unix/X99 ]] && break; sleep 0.1; done
-SKIP_LINK=1 examples/upstream/smoke.sh "$SMOKE_FILTER"
+status=0
+for s in $SUITES; do
+  echo "=== $s"
+  case $s in
+    core)   SKIP_LINK=1 examples/upstream/smoke.sh "$CORE_FILTER" || status=1;;
+    fp)     SKIP_LINK=1 examples/fp/smoke.sh "$FP_FILTER" || status=1;;
+    stress) SCALANATIVE_MAX_HEAP_SIZE=32m $(ls target/out/native*/scala-*/stress/stress) || status=1;;
+  esac
+done
+exit $status
 '

@@ -141,8 +141,9 @@ object App extends AppExtras:
   //    runs awake callbacks, so a task may itself run a nested loop;
   //  - and the wait returns after them, so a task that ends a nested loop
   //    (hides its dialog) is seen at once.
-  // One callback is posted per batch (`wakePending`); it drains the queue,
-  // for at most 20 ms at a time (`DrainBudgetNanos`).
+  // One callback is posted per batch (`wakePending`), and one more while a
+  // task runs with others queued behind it; it drains the queue, for at most
+  // 20 ms at a time (`DrainBudgetNanos`).
 
   /** Thread-safe: runs `task` on the GUI thread, soon. */
   def execute(task: Runnable): Unit =
@@ -168,20 +169,25 @@ object App extends AppExtras:
   private def drainIfNotPosted(): Unit =
     if postFailed then
       postFailed = false
+      wakePending.set(false) // the drain it stood for
       val _ = drain()
 
   // Called by FLTK: nothing may unwind into C. drain() reports non-fatal errors
   // per task; noUnwind stops fatal ones (without counting as a callback, so
   // deleting widgets from these tasks isn't deferred).
+  // `wakePending` means "a drain is coming" (a posted callback, or the zero
+  // timeout below): set by whoever posts it, cleared when it starts. A task
+  // queued while it's set posts nothing and is run by that drain.
   private val drainAwake: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
-    Callbacks.noUnwind { if !App.drainScheduled then { val _ = App.drain(budgeted = true) } }
+    Callbacks.noUnwind {
+      if !App.drainScheduled then
+        App.wakePending.set(false)
+        val _ = App.drain(budgeted = true)
+    }
   }
   private val drainLater: CFuncPtr1[Ptr[Byte], Unit] = CFuncPtr1.fromScalaFunction { (_: Ptr[Byte]) =>
     App.drainScheduled = false
-    // A task run here may run a nested loop (a modal dialog), and the tasks
-    // queued behind it (one hiding that dialog) must run inside it: that
-    // takes a wake-up, and the ones posted meanwhile were ignored.
-    if !App.tasks.isEmpty then App.postDrain()
+    App.wakePending.set(false)
     Callbacks.noUnwind { val _ = App.drain(budgeted = true) }
   }
 
@@ -193,9 +199,9 @@ object App extends AppExtras:
   // with tasks left, and goes on from a zero timeout: FLTK runs those in
   // every wait (nested loops too), after handling events and drawing, and
   // one added by a timeout's callback in the next wait (src/Fl_Timeout.cxx#L531-L533).
-  // Until it runs, wake-ups do nothing: a drain clears `wakePending` before
-  // each task, so a busy thread posts a wake-up during every drain, and FLTK
-  // would run each at once. GUI thread only.
+  // Until it runs, `wakePending` stays set, so queueing posts nothing, and
+  // the wake-ups already posted do nothing: FLTK would run each at once.
+  // GUI thread only.
   private val DrainBudgetNanos = 20_000_000L
   private var drainScheduled   = false
 
@@ -217,14 +223,15 @@ object App extends AppExtras:
           fl.Fl_add_timeout(0.0, drainLater, null)
         more = false
       else
-        // Clear the flag before EVERY poll, so a drain only ends after an empty
-        // poll made with the flag cleared: any task added after that sets it
-        // and posts another callback. (Clearing it once at the start loses
-        // wake-ups when a task's nested event loop runs that callback.)
-        wakePending.set(false)
         val task = tasks.poll()
         if task == null then more = false
         else
+          // The task may run a nested loop (a modal dialog) that the tasks
+          // behind it must run in (one closing that dialog), and this drain
+          // won't get to them before the task returns: they need a drain of
+          // their own (regress/task_behind_nested_loop). A task queued after
+          // this check posts one itself, unless one is coming.
+          if !tasks.isEmpty && wakePending.compareAndSet(false, true) then postDrain()
           ran += 1
           try task.run()
           catch case NonFatal(t) => reportError(t)
