@@ -483,7 +483,13 @@ window, which exits. Comparing them showed an original bug: the Julia window&#x2
 are computed before its first draw, at the size with the border (FINDINGS §12).
 preferences (test/preferences.fl), its settings in a temp dir. The check reads the file
 back with a fresh object (FLTK escapes control characters in it), and starts the program
-over, as a new run would, to see the settings come back in German and in English.</li>
+over, as a new run would, to see the settings come back in German and in English.
+tree (test/tree.fl, FLUID), without &quot;Load Database...&quot;, which reads a file the user picks
+(and cfltk has no <code>Fl_Tree::load</code>). cfltk binds the tree&#x27;s open, close, select and deselect
+of an item by path only, can&#x27;t set the default collapse icons back or give an item a
+deactivated icon (FINDINGS §9). Its check found <code>Tree.callbackItem</code> handing out an item that
+<code>clear()</code> had freed: FLTK doesn&#x27;t reset it (FINDINGS 7.7, fixed in core). The original&#x27;s
+&quot;When&quot; choice sets the opposite of its first two items (§12).</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -543,7 +549,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 2 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 1 FLTK program still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

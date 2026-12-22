@@ -20,6 +20,7 @@ from collections import Counter
 
 FLTK = "native/fltk-sys-1.5.24/cfltk/fltk"
 EXAMPLES = "examples/upstream/src/main/scala"
+PORTS = "examples/ports/src/main/scala"
 COMMIT = "a4b9c2975a2d67435300e3f96a02c751dc458a04"
 
 # Same program (or same demo, same widgets and behaviour) already ported from
@@ -79,7 +80,7 @@ SAFETY_NOTES = {
     "test/mandelbrot.cxx": "safety: a hidden button prints (`Fl_Printer`, Ctrl-P); the self-test must not press it. Closing the window exits the program (`exit(0)`). It parses argv (`Fl::args`); a port must not",
     "test/keyboard.cxx": "safety: it shows its window with argv; a port must not pass it",
     "test/tabs.fl": "safety: \"cancel\" and \"OK\" exit the program (`exit()`); the self-test must not press them. It shows its window with argv; a port must not pass it",
-    "test/tree.fl": "safety: a button reads an `Fl_Preferences` file the user picks (read only)",
+    "test/tree.fl": "safety: a button reads an `Fl_Preferences` file the user picks (read only); a port leaves it out (cfltk has no `Fl_Tree::load`)",
     "test/file_chooser.cxx": "safety: its PDF and PostScript previews run Ghostscript (`fl_system`) and write files in the home directory; a port must leave them out",
     "test/utf8.cxx": "safety: reads a starting code point from the command line (argv); a port must not",
     "examples/howto-drag-and-drop.cxx": "safety: `Fl::copy(..., 0)` fills FLTK's drag-and-drop buffer; on macOS only clipboard 1 is the system clipboard (`Fl_cocoa.mm`, `Fl_Cocoa_Screen_Driver::copy`)",
@@ -121,7 +122,12 @@ def ported_paths():
             objs = re.findall(r"(?m)^object\s+(\w+)\s+extends\s+(?:harness\.)?Example\b", src)
             for path in re.findall(r'harness\.Source\.fltk\("([^"]+)"\)', src):
                 for o in objs or [f[:-6]]:
-                    snake = re.sub(r"(?<!^)(?=[A-Z])", "_", o).lower()
+                    # named as build.sbt names it: a check `XCheck` of a
+                    # ported program `X` takes the program's name
+                    prog = o[:-5] if o.endswith("Check") and o != "Check" else None
+                    if prog and os.path.isfile(os.path.join(PORTS, pkg, prog + ".scala")):
+                        o = prog
+                    snake = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", o).lower()
                     found.setdefault(path, set()).add(f"`{pkg}/{snake}`")
     return found
 

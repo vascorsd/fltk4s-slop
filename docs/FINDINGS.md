@@ -532,6 +532,16 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   A window shown a moment ago may not be drawn by `App.flush()` yet: let the loop turn (`fltktest/utf8`).
 - **Test:** `fltktest/browser_test`.
 
+### 7.7 `Fl_Tree::callback_item()` keeps pointing at a deleted item (FLTK)
+
+- **Effect:** `clear()` and `remove()` free items but leave `_callback_item` as it was
+  ([FL]/src/Fl_Tree.cxx#L917-L940), so a callback run later through `do_callback()` reads freed
+  memory with `callback_item()`. `Tree.callbackItem` wrapped that pointer as a live item: SIGSEGV
+  in `fltktest/tree`'s check ("Clear All", then the tree's callback).
+- **Here:** fixed: deleting items through `Tree` sets the callback item to none first
+  (`forgetSubtree`, `Tree.scala`); `callbackItem` is then None.
+- **Test:** `regress/tree_item_after_remove`.
+
 ---
 
 ## 8. Widget lifecycle
@@ -736,6 +746,15 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - The `dw`, `dh` and `aspect` arguments of `Fl_Window::size_range` ([FL]/FL/Fl_Window.H#L362):
   cfltk's takes the minimum and maximum size only ([CF]/include/cfltk/cfl_window.h#L29), so
   `fltktest/Sudoku`'s window has no 5-pixel resize steps and no fixed aspect.
+- `Fl_Tree`'s `open`, `close`, `select` and `deselect` of an item, with their `docallback` argument
+  ([FL]/FL/Fl_Tree.H#L370-L386): cfltk has them by path only ([CF]/include/cfltk/cfl_tree.h#L85-L99).
+  `fltktest/tree` passes the item's path from the root, which `find_item` resolves to the same item
+  while the labels on the path are unique. Nor `Fl_Tree::load(Fl_Preferences&)`
+  ([FL]/FL/Fl_Tree.H#L489), so its "Load Database..." button is left out; nor
+  `Fl_Tree_Item::userdeicon` ([FL]/FL/Fl_Tree_Item.H#L454), the icon shown for a deactivated item.
+  And a tree's open and close icons can't be set back to FLTK's own: `openicon(0)` means "the
+  default" ([FL]/src/Fl_Tree_Prefs.cxx#L61-L73), but cfltk's setters copy their argument without a
+  null check ([CF]/src/cfl_tree.cpp#L424-L438), so `Tree.openIcon_=` takes an image only.
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 
 Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1 (rechecked each entry
@@ -803,6 +822,7 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
 | fltk-effect's `input.syncValue(text)`, used in a view, ran on every message, so the view of a message that didn't come from the input (a timer's, a background save's) put the model's old text back over keystrokes whose own messages were still queued. Found by the fp address book of [tutorial T6](manual/tutorial-mvu.md), whose saver sends messages. | `input.syncValue(prev, next)(select)` writes only when the message changed that text, and only if the input shows something else. `regress/effect_view`; the `learn/fpaddressbook/step3` check calls the view with such a message, and failed with the old form. |
 | `learn/fptictactoe/step4` hung 1 run in 5. Its check answered a dialog by searching every window for the button's label, and the main window has a "New game" button too. The likely cause: FLTK's window list puts a window first when it gets an event, except while a modal window is up (`Fl_Window_Driver::find`, [FL]/src/Fl_Window_Driver.cxx#L272-L287), so an event just before the dialog became modal can leave the main window ahead of it. | `Tutorial.answer` searches only `App.modal`'s window, which no event order can change: 10/10 after. |
 | `Color.average` blended in Scala and rounded each channel; FLTK's `fl_color_average` truncates ([FL]/src/fl_color.cxx#L146-L161), so half red, half blue was (128, 0, 128), not FLTK's (127, 0, 127). | Calls cfltk's `Fl_color_average` (`regress/color_average`, which failed with the old code). Found reading `test/sudoku.cxx`. |
+| `Tree.callbackItem` returned a handle to an item that `clear()` or `remove()` had freed (FLTK doesn't reset it, 7.7): `fltktest/tree`'s check crashed reading its label. | Deleting items through `Tree` sets FLTK's callback item to none (`regress/tree_item_after_remove`, which failed before). |
 
 ## 12. Seen while porting FLTK's own `test/` and `examples/` programs
 
@@ -866,6 +886,11 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
   - Everything here calls FLTK only through cfltk's C API, examples and tests included: nothing
     binds FLTK's C++ symbols or globals directly (it used to, for the two gaps above, the test
     harness's input and `fl_sys_menu_bar`). A gap in cfltk stays a gap.
+- **FLTK's `test/tree.fl` "When" choice sets the opposite of its first two items (FLTK test bug).**
+  Its items are "Changed", "Released" and "Never", but its callback sets `FL_WHEN_RELEASE` for the
+  first and `FL_WHEN_CHANGED` for the second ([FL]/test/tree.fl#L690-L713), while the code after the
+  window shows "Changed" for `FL_WHEN_CHANGED` ([FL]/test/tree.fl#L1764-L1766). `fltktest/tree`
+  keeps it, and its check shows it.
 - **zfltk's `examples/customwidget.zig` passes a negative box border (zfltk example bug).** It
   sets its box type with `4, 4, -8, -8`, but FLTK keeps `dw`/`dh` as unsigned bytes holding the
   total of both sides ([FL]/src/fl_boxtype.cxx#L292-L302), so `Fl::box_dw` reports 248. Nothing in

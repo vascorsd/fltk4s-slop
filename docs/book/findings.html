@@ -602,6 +602,16 @@ to give the right text on macOS arm64 without the fix.</li>
 A window shown a moment ago may not be drawn by <code>App.flush()</code> yet: let the loop turn (<code>fltktest/utf8</code>).</li>
 <li><strong>Test:</strong> <code>fltktest/browser_test</code>.</li>
 </ul>
+<h3 id="77-fl_treecallback_item-keeps-pointing-at-a-deleted-item-fltk"><a class="anchor" href="#77-fl_treecallback_item-keeps-pointing-at-a-deleted-item-fltk">7.7 <code>Fl_Tree::callback_item()</code> keeps pointing at a deleted item (FLTK)</a></h3>
+<ul>
+<li><strong>Effect:</strong> <code>clear()</code> and <code>remove()</code> free items but leave <code>_callback_item</code> as it was
+([FL]/src/Fl_Tree.cxx#L917-L940), so a callback run later through <code>do_callback()</code> reads freed
+memory with <code>callback_item()</code>. <code>Tree.callbackItem</code> wrapped that pointer as a live item: SIGSEGV
+in <code>fltktest/tree</code>&#x27;s check (&quot;Clear All&quot;, then the tree&#x27;s callback).</li>
+<li><strong>Here:</strong> fixed: deleting items through <code>Tree</code> sets the callback item to none first
+(<code>forgetSubtree</code>, <code>Tree.scala</code>); <code>callbackItem</code> is then None.</li>
+<li><strong>Test:</strong> <code>regress/tree_item_after_remove</code>.</li>
+</ul>
 <hr>
 <h2 id="8-widget-lifecycle"><a class="anchor" href="#8-widget-lifecycle">8. Widget lifecycle</a></h2>
 <h3 id="81-widgets-deleted-by-their-parent-binding-pitfall-high"><a class="anchor" href="#81-widgets-deleted-by-their-parent-binding-pitfall-high">8.1 Widgets deleted by their parent (binding pitfall, HIGH)</a></h3>
@@ -804,6 +814,15 @@ the editor), and its Quit hides the first window until none is left, as FLTK&#x2
 <li>The <code>dw</code>, <code>dh</code> and <code>aspect</code> arguments of <code>Fl_Window::size_range</code> ([FL]/FL/Fl_Window.H#L362):
 cfltk&#x27;s takes the minimum and maximum size only ([CF]/include/cfltk/cfl_window.h#L29), so
 <code>fltktest/Sudoku</code>&#x27;s window has no 5-pixel resize steps and no fixed aspect.</li>
+<li><code>Fl_Tree</code>&#x27;s <code>open</code>, <code>close</code>, <code>select</code> and <code>deselect</code> of an item, with their <code>docallback</code> argument
+([FL]/FL/Fl_Tree.H#L370-L386): cfltk has them by path only ([CF]/include/cfltk/cfl_tree.h#L85-L99).
+<code>fltktest/tree</code> passes the item&#x27;s path from the root, which <code>find_item</code> resolves to the same item
+while the labels on the path are unique. Nor <code>Fl_Tree::load(Fl_Preferences&amp;)</code>
+([FL]/FL/Fl_Tree.H#L489), so its &quot;Load Database...&quot; button is left out; nor
+<code>Fl_Tree_Item::userdeicon</code> ([FL]/FL/Fl_Tree_Item.H#L454), the icon shown for a deactivated item.
+And a tree&#x27;s open and close icons can&#x27;t be set back to FLTK&#x27;s own: <code>openicon(0)</code> means &quot;the
+default&quot; ([FL]/src/Fl_Tree_Prefs.cxx#L61-L73), but cfltk&#x27;s setters copy their argument without a
+null check ([CF]/src/cfl_tree.cpp#L424-L438), so <code>Tree.openIcon_=</code> takes an image only.</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>
 <p>Sources: <a href="fltk-upstream-status.html">research/fltk-upstream-status.md</a> §1 (rechecked each entry
@@ -869,6 +888,7 @@ Source: <a href="fltk-docs.html">research/fltk-docs.md</a> §3 d, N14.</li>
 <tr><td>fltk-effect&#x27;s <code>input.syncValue(text)</code>, used in a view, ran on every message, so the view of a message that didn&#x27;t come from the input (a timer&#x27;s, a background save&#x27;s) put the model&#x27;s old text back over keystrokes whose own messages were still queued. Found by the fp address book of <a href="tutorial-mvu.html">tutorial T6</a>, whose saver sends messages.</td><td><code>input.syncValue(prev, next)(select)</code> writes only when the message changed that text, and only if the input shows something else. <code>regress/effect_view</code>; the <code>learn/<wbr>fpaddressbook/<wbr>step3</code> check calls the view with such a message, and failed with the old form.</td></tr>
 <tr><td><code>learn/fptictactoe/step4</code> hung 1 run in 5. Its check answered a dialog by searching every window for the button&#x27;s label, and the main window has a &quot;New game&quot; button too. The likely cause: FLTK&#x27;s window list puts a window first when it gets an event, except while a modal window is up (<code>Fl_Window_Driver::find</code>, [FL]/<wbr>src/<wbr>Fl_<wbr>Window_<wbr>Driver.<wbr>cxx#L272-<wbr>L287), so an event just before the dialog became modal can leave the main window ahead of it.</td><td><code>Tutorial.answer</code> searches only <code>App.modal</code>&#x27;s window, which no event order can change: 10/10 after.</td></tr>
 <tr><td><code>Color.average</code> blended in Scala and rounded each channel; FLTK&#x27;s <code>fl_color_average</code> truncates (<wbr>[FL]/<wbr>src/<wbr>fl_<wbr>color.<wbr>cxx#L146-<wbr>L161), so half red, half blue was (128, 0, 128), not FLTK&#x27;s (127, 0, 127).</td><td>Calls cfltk&#x27;s <code>Fl_color_average</code> (<code>regress/color_average</code>, which failed with the old code). Found reading <code>test/sudoku.cxx</code>.</td></tr>
+<tr><td><code>Tree.callbackItem</code> returned a handle to an item that <code>clear()</code> or <code>remove()</code> had freed (FLTK doesn&#x27;t reset it, 7.7): <code>fltktest/tree</code>&#x27;s check crashed reading its label.</td><td>Deleting items through <code>Tree</code> sets FLTK&#x27;s callback item to none (<code>regress/<wbr>tree_<wbr>item_<wbr>after_<wbr>remove</code>, which failed before).</td></tr>
 </tbody></table></div>
 <h2 id="12-seen-while-porting-fltks-own-test-and-examples-programs"><a class="anchor" href="#12-seen-while-porting-fltks-own-test-and-examples-programs">12. Seen while porting FLTK&#x27;s own <code>test/</code> and <code>examples/</code> programs</a></h2>
 <ul>
@@ -934,6 +954,11 @@ and <code>fltktest/pixmap_browser</code> show a GIF&#x27;s first frame.</li>
 binds FLTK&#x27;s C++ symbols or globals directly (it used to, for the two gaps above, the test
 harness&#x27;s input and <code>fl_sys_menu_bar</code>). A gap in cfltk stays a gap.</li>
 </ul></li>
+<li><strong>FLTK&#x27;s <code>test/tree.fl</code> &quot;When&quot; choice sets the opposite of its first two items (FLTK test bug).</strong>
+Its items are &quot;Changed&quot;, &quot;Released&quot; and &quot;Never&quot;, but its callback sets <code>FL_WHEN_RELEASE</code> for the
+first and <code>FL_WHEN_CHANGED</code> for the second ([FL]/test/tree.fl#L690-L713), while the code after the
+window shows &quot;Changed&quot; for <code>FL_WHEN_CHANGED</code> ([FL]/test/tree.fl#L1764-L1766). <code>fltktest/tree</code>
+keeps it, and its check shows it.</li>
 <li><strong>zfltk&#x27;s <code>examples/customwidget.zig</code> passes a negative box border (zfltk example bug).</strong> It
 sets its box type with <code>4, 4, -8, -8</code>, but FLTK keeps <code>dw</code>/<code>dh</code> as unsigned bytes holding the
 total of both sides ([FL]/src/fl_boxtype.cxx#L292-L302), so <code>Fl::box_dw</code> reports 248. Nothing in

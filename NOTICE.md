@@ -34,7 +34,7 @@ only what was added here.
 | `modules/fltk-core/**`: API shape, naming, many doc comments, ownership rules | Modelled on [fltk-rs](https://github.com/fltk-rs/fltk-rs) 1.5.24 (`fbc13b49`), the Rust `fltk` and `fltk-sys` crates | MIT, © 2021 The fltk-rs Authors | [fltk-rs-MIT.txt](examples/ports/licenses/fltk-rs-MIT.txt) |
 | Enum values (`enums.scala`), checked against FLTK's `FL/Enumerations.H`; doc comments paraphrasing FLTK's documentation | [FLTK](https://github.com/fltk/fltk) 1.4.5 (`a4b9c297`) | LGPL-2.0 with the FLTK exceptions | [FLTK-COPYING.txt](examples/ports/licenses/FLTK-COPYING.txt) |
 | `examples/ports/src/main/scala/{rs,cfltk,go,sevenguis,fltkhs,zfltk,moonfltk,c3cfltk}/**` (87 ports, standalone programs) | One upstream file each, named in the file's header and in its `def source` | See the per-project table in [examples/ports/licenses/README.md](examples/ports/licenses/README.md) | `examples/ports/licenses/*` |
-| `examples/ports/src/main/scala/{fltktest,fltkexamples}/**` (59 direct ports of FLTK's own `test/` and `examples/` programs), plus 10 ports in the packages above that are second-hand ports of FLTK programs (marked "which was itself ported from FLTK" in their headers) | FLTK 1.4.5 | LGPL-2.0 with the FLTK exceptions; for the 10 second-hand ports, in addition to the intermediate project's MIT | [FLTK-COPYING.txt](examples/ports/licenses/FLTK-COPYING.txt) |
+| `examples/ports/src/main/scala/{fltktest,fltkexamples}/**` (106 direct ports of FLTK's own `test/` and `examples/` programs), plus 10 ports in the packages above that are second-hand ports of FLTK programs (marked "which was itself ported from FLTK" in their headers) | FLTK 1.4.5 | LGPL-2.0 with the FLTK exceptions; for the 10 second-hand ports, in addition to the intermediate project's MIT | [FLTK-COPYING.txt](examples/ports/licenses/FLTK-COPYING.txt) |
 | `examples/fp/src/main/scala/<origin>/**` (fp versions of the ports above) | The same upstream file as the core port each one mirrors, named in its header | Same as that port | Same as that port |
 | `examples/common/src/main/scala/{fltktest,rs}/**` (code the ports and fp both use: `ResizeRule`, `ResizeArrows`, `FlSchemeChoice`, the terminal port's checks) | FLTK 1.4.5 and fltk-rs, one upstream file each, named in the file's header | LGPL-2.0 with the FLTK exceptions (fltktest), MIT (rs) | [FLTK-COPYING.txt](examples/ports/licenses/FLTK-COPYING.txt), [fltk-rs-MIT.txt](examples/ports/licenses/fltk-rs-MIT.txt) |
 | `examples/ports/assets/*` | fltk-rs, cfltk and FLTK files; the list is in [examples/ports/licenses/README.md](examples/ports/licenses/README.md) | MIT / LGPL-2.0 with the FLTK exceptions | as listed |
@@ -85,8 +85,8 @@ Build-time and runtime dependencies resolved by sbt:
      Exception 4 removes the need to ship the license text, **but programs must still identify their
      use of FLTK**. Anyone distributing a binary built from this repo should include a statement like:
      *"This program is based in part on the work of the FLTK project (https://www.fltk.org)."*
-   - *Ported FLTK test programs and assets:* translations of LGPL source are derivative works. The 69
-     FLTK-derived ports (59 in `fltktest/` and `fltkexamples/`, 10 elsewhere) and the 14 FLTK asset
+   - *Ported FLTK test programs and assets:* translations of LGPL source are derivative works. The 116
+     FLTK-derived ports (106 in `fltktest/` and `fltkexamples/`, 10 elsewhere) and the 32 FLTK asset
      files are treated as **LGPL-2.0 with the FLTK
      exceptions**. Their source is in this repository, which satisfies the LGPL's
      source-availability terms for them.
@@ -94,7 +94,7 @@ Build-time and runtime dependencies resolved by sbt:
      - Linking them into the `upstream` examples binary is fine: they are application code that uses
        FLTK, and their source is here.
      - If you prefer to avoid LGPL-derived source altogether, delete `fltktest/`, `fltkexamples/`, the 10
-       other files and the 14 assets. Nothing else depends on them.
+       other files and the 32 assets. Nothing else depends on them.
    - *Enum values and API facts* taken from FLTK headers are interface facts needed for
      interoperability. Exception 2 also says widgets subclassed from FLTK widgets are not derivative
      works.

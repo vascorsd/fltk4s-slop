@@ -63,9 +63,22 @@ object TreeItemAfterRemove extends harness.Example:
     gone(b, "replaced item"); gone(bb, "child of replaced item")
     assert(tree.findItem("B3").isDefined)
 
+    // callbackItem: FLTK keeps pointing at a removed or cleared item (its
+    // clear() and remove() don't reset it); ours must not hand it out
+    val d = tree.add("D").get
+    tree.callbackItem = d
+    assert(tree.callbackItem.contains(d))
+    assert(tree.remove(d))
+    assert(tree.callbackItem.isEmpty, "callbackItem after remove")
+    tree.callbackItem = a // a survivor stays
+    tree.clearChildren(tree.findItem("B3").get)
+    assert(tree.callbackItem.contains(a), "callbackItem of a survivor")
+
     // clear: everything, the root too
     val root = tree.root.get
+    tree.callbackItem = tree.add("A/cb").get
     tree.clear()
+    assert(tree.callbackItem.isEmpty, "callbackItem after clear")
     gone(root, "root after clear"); gone(a, "item after clear")
     assert(tree.root.isEmpty && tree.items.isEmpty)
     val again = tree.add("again").get

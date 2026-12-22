@@ -52,6 +52,10 @@ trait TreeMethods:
     if r != null then
       itemEpoch += 1
       val death = itemEpoch
+      // FLTK's clear() and remove() leave `callback_item()` pointing at the
+      // deleted item (src/Fl_Tree.cxx#L917-L940): null it, so `callbackItem`
+      // can't hand out freed memory.
+      val cbItem = t.Fl_Tree_callback_item(tp)
       def go(x: Ptr[Fl_Tree_Item]): Unit =
         val n = t.Fl_Tree_Item_children(x)
         var i = 0
@@ -64,6 +68,7 @@ trait TreeMethods:
         itemData.remove(k)
         derivedItems.remove(k)
         deadItems(k) = death
+        if x == cbItem then t.Fl_Tree_set_callback_item(tp, null)
       if includeSelf then go(r)
       else
         val n = t.Fl_Tree_Item_children(r)

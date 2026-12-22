@@ -375,6 +375,12 @@ The tags and commits are listed in the README's "History" section.
       preferences (test/preferences.fl), its settings in a temp dir. The check reads the file
       back with a fresh object (FLTK escapes control characters in it), and starts the program
       over, as a new run would, to see the settings come back in German and in English.
+      tree (test/tree.fl, FLUID), without "Load Database...", which reads a file the user picks
+      (and cfltk has no `Fl_Tree::load`). cfltk binds the tree's open, close, select and deselect
+      of an item by path only, can't set the default collapse icons back or give an item a
+      deactivated icon (FINDINGS §9). Its check found `Tree.callbackItem` handing out an item that
+      `clear()` had freed: FLTK doesn't reset it (FINDINGS 7.7, fixed in core). The original's
+      "When" choice sets the opposite of its first two items (§12).
 
 ## Key decisions, and why
 
@@ -435,7 +441,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 2 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 1 FLTK program still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

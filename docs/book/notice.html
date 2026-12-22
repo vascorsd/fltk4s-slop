@@ -110,7 +110,7 @@ only what was added here.</p>
 <tr><td><code>modules/fltk-core/**</code>: API shape, naming, many doc comments, ownership rules</td><td>Modelled on <a href="https://github.com/fltk-rs/fltk-rs">fltk-rs</a> 1.5.24 (<code>fbc13b49</code>), the Rust <code>fltk</code> and <code>fltk-sys</code> crates</td><td>MIT, © 2021 The fltk-rs Authors</td><td><a href="../../examples/ports/licenses/fltk-rs-MIT.txt">fltk-rs-MIT.txt</a></td></tr>
 <tr><td>Enum values (<code>enums.scala</code>), checked against FLTK&#x27;s <code>FL/Enumerations.H</code>; doc comments paraphrasing FLTK&#x27;s documentation</td><td><a href="https://github.com/fltk/fltk">FLTK</a> 1.4.5 (<code>a4b9c297</code>)</td><td>LGPL-2.0 with the FLTK exceptions</td><td><a href="../../examples/ports/licenses/FLTK-COPYING.txt">FLTK-COPYING.txt</a></td></tr>
 <tr><td><code>examples/<wbr>ports/<wbr>src/<wbr>main/<wbr>scala/<wbr>{rs,<wbr>cfltk,<wbr>go,<wbr>sevenguis,<wbr>fltkhs,<wbr>zfltk,<wbr>moonfltk,<wbr>c3cfltk}/<wbr>**</code> (87 ports, standalone programs)</td><td>One upstream file each, named in the file&#x27;s header and in its <code>def source</code></td><td>See the per-project table in <a href="../../examples/ports/licenses/README.md">examples/<wbr>ports/<wbr>licenses/<wbr>README.<wbr>md</a></td><td><code>examples/<wbr>ports/<wbr>licenses/<wbr>*</code></td></tr>
-<tr><td><code>examples/<wbr>ports/<wbr>src/<wbr>main/<wbr>scala/<wbr>{fltktest,<wbr>fltkexamples}/<wbr>**</code> (59 direct ports of FLTK&#x27;s own <code>test/</code> and <code>examples/</code> programs), plus 10 ports in the packages above that are second-hand ports of FLTK programs (marked &quot;which was itself ported from FLTK&quot; in their headers)</td><td>FLTK 1.4.5</td><td>LGPL-2.0 with the FLTK exceptions; for the 10 second-hand ports, in addition to the intermediate project&#x27;s MIT</td><td><a href="../../examples/ports/licenses/FLTK-COPYING.txt">FLTK-COPYING.txt</a></td></tr>
+<tr><td><code>examples/<wbr>ports/<wbr>src/<wbr>main/<wbr>scala/<wbr>{fltktest,<wbr>fltkexamples}/<wbr>**</code> (106 direct ports of FLTK&#x27;s own <code>test/</code> and <code>examples/</code> programs), plus 10 ports in the packages above that are second-hand ports of FLTK programs (marked &quot;which was itself ported from FLTK&quot; in their headers)</td><td>FLTK 1.4.5</td><td>LGPL-2.0 with the FLTK exceptions; for the 10 second-hand ports, in addition to the intermediate project&#x27;s MIT</td><td><a href="../../examples/ports/licenses/FLTK-COPYING.txt">FLTK-COPYING.txt</a></td></tr>
 <tr><td><code>examples/<wbr>fp/<wbr>src/<wbr>main/<wbr>scala/<wbr>&lt;origin&gt;/<wbr>**</code> (fp versions of the ports above)</td><td>The same upstream file as the core port each one mirrors, named in its header</td><td>Same as that port</td><td>Same as that port</td></tr>
 <tr><td><code>examples/<wbr>common/<wbr>src/<wbr>main/<wbr>scala/<wbr>{fltktest,<wbr>rs}/<wbr>**</code> (code the ports and fp both use: <code>ResizeRule</code>, <code>ResizeArrows</code>, <code>FlSchemeChoice</code>, the terminal port&#x27;s checks)</td><td>FLTK 1.4.5 and fltk-rs, one upstream file each, named in the file&#x27;s header</td><td>LGPL-2.0 with the FLTK exceptions (fltktest), MIT (rs)</td><td><a href="../../examples/ports/licenses/FLTK-COPYING.txt">FLTK-COPYING.txt</a>, <a href="../../examples/ports/licenses/fltk-rs-MIT.txt">fltk-rs-MIT.txt</a></td></tr>
 <tr><td><code>examples/ports/assets/*</code></td><td>fltk-rs, cfltk and FLTK files; the list is in <a href="../../examples/ports/licenses/README.md">examples/<wbr>ports/<wbr>licenses/<wbr>README.<wbr>md</a></td><td>MIT / LGPL-2.0 with the FLTK exceptions</td><td>as listed</td></tr>
@@ -163,8 +163,8 @@ which is listed above.</li>
 Exception 4 removes the need to ship the license text, <strong>but programs must still identify their
 use of FLTK</strong>. Anyone distributing a binary built from this repo should include a statement like:
 <em>&quot;This program is based in part on the work of the FLTK project (https://www.fltk.org).&quot;</em></li>
-<li><em>Ported FLTK test programs and assets:</em> translations of LGPL source are derivative works. The 69
-FLTK-derived ports (59 in <code>fltktest/</code> and <code>fltkexamples/</code>, 10 elsewhere) and the 14 FLTK asset
+<li><em>Ported FLTK test programs and assets:</em> translations of LGPL source are derivative works. The 116
+FLTK-derived ports (106 in <code>fltktest/</code> and <code>fltkexamples/</code>, 10 elsewhere) and the 32 FLTK asset
 files are treated as <strong>LGPL-2.0 with the FLTK
 exceptions</strong>. Their source is in this repository, which satisfies the LGPL&#x27;s
 source-availability terms for them.
@@ -173,7 +173,7 @@ source-availability terms for them.
 <li>Linking them into the <code>upstream</code> examples binary is fine: they are application code that uses
 FLTK, and their source is here.</li>
 <li>If you prefer to avoid LGPL-derived source altogether, delete <code>fltktest/</code>, <code>fltkexamples/</code>, the 10
-other files and the 14 assets. Nothing else depends on them.</li>
+other files and the 32 assets. Nothing else depends on them.</li>
 </ul></li>
 <li><em>Enum values and API facts</em> taken from FLTK headers are interface facts needed for
 interoperability. Exception 2 also says widgets subclassed from FLTK widgets are not derivative
