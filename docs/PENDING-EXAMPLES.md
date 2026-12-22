@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 114 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 3 pending (FLUID) (167 programs).
+Summary: 115 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 2 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -104,6 +104,7 @@ Summary: 114 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 3
 | [`test/pack.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pack.cxx) | 142 | Fl_Pack or Fl_Flex test program | ported | `fltkhs/pack_check` |
 | [`test/pixmap.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pixmap.cxx) | 124 | Pixmap label test program | ported | `fltktest/pixmap_check` |
 | [`test/pixmap_browser.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/pixmap_browser.cxx) | 168 | A shared image test program | ported | `fltktest/pixmap_browser_check` |
+| [`test/preferences.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/preferences.fl) | 481 | Fl_Preferences demo: settings kept between runs | ported | `fltktest/preferences_check` |
 | [`test/radio.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/radio.fl) | 101 | Button types: radio, round, check, light and return buttons | ported | `fltktest/radio_check` |
 | [`test/resize-example1.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example1.cxx) | 128 | Resize example for use in the Fast Light Tool Kit (FLTK) documentation | ported | `fltktest/resize_example1_check` |
 | [`test/resize-example2.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/resize-example2.cxx) | 132 | Resize example for use in the Fast Light Tool Kit (FLTK) documentation | ported | `fltktest/resize_example2_check` |
@@ -184,5 +185,4 @@ Summary: 114 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 3
 | [`test/demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/demo.cxx) | 659 | Main demo program | skip (safety) | runs the other test programs with `system()` |
 | [`test/terminal.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/terminal.fl) | 2186 | Fl_Terminal test program | skip (safety) | runs the commands typed in its command field (`popen`) |
 | [`test/checkers.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/checkers.cxx) | 1363 | Checkers game | pending (FLUID) | UI in `checkers_pieces.fl`: translate it by hand |
-| [`test/preferences.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/preferences.fl) | 481 | Fl_Preferences demo: settings kept between runs | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand; safety: writes `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/tree.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tree.fl) | 1767 | Fl_Tree test program: every option of the tree and its items | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand; safety: a button reads an `Fl_Preferences` file the user picks (read only) |

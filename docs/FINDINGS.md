@@ -652,6 +652,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
 - `Fl_Counter::lstep` ([FL]/FL/Fl_Counter.H#L73).
 - `Fl_Flex`: only the `fixed(w)` getter and `need_layout` ([FL]/FL/Fl_Flex.H#L162-L191). `set_size` (FLTK's `fixed`), `margin`, `margins` and `pad` are there ([CF]/include/cfltk/cfl_group.h#L104-L118) and wrapped (`Groups.scala`).
 - `FL_WHEN_CLOSED` (= 16, [FL]/FL/Enumerations.H#L444).
+- `Fl_Input::cut_menu_text`, `copy_menu_text` and `paste_menu_text` ([FL]/FL/Fl_Input.H#L265-L267),
+  the labels of an input's context menu, so they can't be translated: `fltktest/preferences`
+  leaves them in English in German mode.
 - `Fl_Widget::do_callback(reason)` ([FL]/FL/Fl_Widget.H#L1089): cfltk's `do_callback` takes no reason
   ([CF]/include/cfltk/cfl_macros.h#L300-L301), so a check can't run a callback as FLTK does for a
   closed tab (`FL_REASON_CLOSED`); `fltktest/tabs` checks only that other reasons keep the tab.

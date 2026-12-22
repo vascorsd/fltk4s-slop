@@ -372,6 +372,9 @@ The tags and commits are listed in the README's "History" section.
       against FLTK (gray, color, other sliders, Julia, resized), and never prints or closes the
       window, which exits. Comparing them showed an original bug: the Julia window's first lines
       are computed before its first draw, at the size with the border (FINDINGS §12).
+      preferences (test/preferences.fl), its settings in a temp dir. The check reads the file
+      back with a fresh object (FLTK escapes control characters in it), and starts the program
+      over, as a new run would, to see the settings come back in German and in English.
 
 ## Key decisions, and why
 
@@ -432,7 +435,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 3 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 2 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
