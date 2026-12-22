@@ -510,6 +510,14 @@ drained until empty, and FLTK runs awake callbacks until its ring is), and the d
 a loop ends never returned. Drains are now bounded to 20 ms. The smoke harness now waits
 for windows to be exposed, and says when a deadline cut a check short. Final: 323 of 323
 bundled; 313 of 323 emulated, every failure a slow check.</li>
+<li>The fp smoke and the stress test on Linux too (<code>SUITES</code> in <code>tools/linux/test.sh</code>). Stress
+found a lost wake-up, older than the drain changes: a task queued while a wake-up was
+pending relied on that drain, and when the drain&#x27;s first task ran a nested loop (a modal
+dialog), the task waited behind it while the loop slept. A drain now posts a wake-up
+before a task with others queued behind it (<code>regress/task_behind_nested_loop</code>, which
+fails without it). One fp check had never run off macOS and expected the wrong layout.
+Final: bundled, everything passes; emulated, core 316 of 324, fp 168 of 169, stress
+passes, every failure a slow check.</li>
 </ul></li>
 </ul></li>
 </ol>
@@ -562,8 +570,8 @@ of <code>src/cfl_*.cpp</code>, but not from the headers.</li>
 <h2 id="picking-this-up-later"><a class="anchor" href="#picking-this-up-later">Picking this up later</a></h2>
 <p>Decided out of scope for now:</p>
 <ul>
-<li>Windows. Linux is built and partly run in containers (phase 20); macOS arm64 is the one
-platform everything runs on.</li>
+<li>Windows. Linux is built and run in containers (phase 20), all but fp-compare and the soaks;
+macOS arm64 is the one platform everything runs on.</li>
 <li>CI.</li>
 <li>Publishing.</li>
 <li>Reporting anything upstream. <a href="upstream-reports.html">upstream-reports.md</a> stays a set of drafts.</li>

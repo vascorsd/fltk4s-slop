@@ -400,6 +400,14 @@ The tags and commits are listed in the README's "History" section.
         a loop ends never returned. Drains are now bounded to 20 ms. The smoke harness now waits
         for windows to be exposed, and says when a deadline cut a check short. Final: 323 of 323
         bundled; 313 of 323 emulated, every failure a slow check.
+     - The fp smoke and the stress test on Linux too (`SUITES` in `tools/linux/test.sh`). Stress
+        found a lost wake-up, older than the drain changes: a task queued while a wake-up was
+        pending relied on that drain, and when the drain's first task ran a nested loop (a modal
+        dialog), the task waited behind it while the loop slept. A drain now posts a wake-up
+        before a task with others queued behind it (`regress/task_behind_nested_loop`, which
+        fails without it). One fp check had never run off macOS and expected the wrong layout.
+        Final: bundled, everything passes; emulated, core 316 of 324, fp 168 of 169, stress
+        passes, every failure a slow check.
 
 ## Key decisions, and why
 
@@ -453,8 +461,8 @@ A fresh clone was tested the same way, and regenerating the bindings gave no dif
 ## Picking this up later
 
 Decided out of scope for now:
-- Windows. Linux is built and partly run in containers (phase 20); macOS arm64 is the one
-  platform everything runs on.
+- Windows. Linux is built and run in containers (phase 20), all but fp-compare and the soaks;
+  macOS arm64 is the one platform everything runs on.
 - CI.
 - Publishing.
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.

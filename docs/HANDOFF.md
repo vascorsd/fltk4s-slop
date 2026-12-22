@@ -56,16 +56,18 @@ target/out/native0.5/scala-3.10.1/fp/fp --soak     # 5 minutes, the same through
 git grep -n -I -E "/Users/|/home/|/private/|/var/folders" -- . ":!CLAUDE.md" ":!docs/HANDOFF.md"   # must print nothing
 ```
 
-Latest results (2026-12-22, after the Linux fixes, `a7bed29`): on macOS, core smoke 323/323, fp
-smoke 169/169, stress and a 60 s fp soak passed. At `39a2328`, the commit before: fp-compare 130
-identical, 0 different, 48 skipped (`compare-skip.txt`), core and fp soaks (5 minutes) passed
-(58,794 and 33,534 cycles, memory flat). On Linux, in
-containers (`tools/linux/test.sh <build> '.*'`), the full core smoke: 323/323 with the bundled
-build. The system build (Arch's FLTK 1.4.5, an x86_64 image, emulated on this arm64 machine, many
-times slower): 313/323; each failure is a check slower than its deadline there (8 the harness
-reports so, `fltktest/threads` its own 25 s), or 400 MB of string copies under the 60 s kill. The first full runs found bugs, fixed since:
-FINDINGS 15.3-15.5 and §11 (reading back an undrawn window, measuring at size 0, a flood of queued
-tasks starving the event loop).
+Latest results (2026-12-22, `69ab71f`, the fix for tasks queued behind a nested loop): on macOS,
+core smoke 324/324, fp smoke 169/169, stress passed. At `a7bed29`, before it: a 60 s fp soak passed;
+at `39a2328`: fp-compare 130 identical, 0 different, 48 skipped (`compare-skip.txt`), core and fp
+soaks (5 minutes) passed (58,794 and 33,534 cycles, memory flat). On Linux, in containers
+(`SUITES="core fp stress" tools/linux/test.sh <build> '.*'`): the bundled build passes all of it,
+core 324/324, fp 169/169, stress (11 of 11 runs). The system build (Arch's FLTK 1.4.5, an x86_64
+image, emulated on this arm64 machine, many times slower): core 316/324, fp 168/169, stress passed;
+each failure is a check slower than its deadline there (7 the harness reports so,
+`fltktest/threads` its own 25 s, the fp `rs/fb` 4 frames in 500 ms where it wants 6). The first full
+runs found bugs, fixed since: FINDINGS 15.3-15.5 and §11 (reading back an undrawn window, measuring
+at size 0, a flood of queued tasks starving the event loop, a task queued behind a nested loop not
+running in it).
 The last pass that included a clean build is in the message of commit `6edb57a`.
 
 ## How the tests work, and how to add one
@@ -151,7 +153,7 @@ Smaller and provable first.
 7. **Missing cfltk functions** (FINDINGS §9) stay gaps until cfltk adds them: cfltk isn't ours, and
    nothing here may go around it. Linux: both builds (`FLTK_LINK=bundled|system`, README "Three ways
    to build") link and run in containers (`tools/linux/test.sh`); the full core smoke passes with
-   the bundled build (323/323). The system build runs only emulated here (Arch has no arm64 image),
-   where 10 slow checks miss their deadlines; on an x86_64 machine it would run at full speed.
-   Not run on Linux yet: the fp smoke, fp-compare, stress and soaks (the container only builds the
-   core examples).
+   the bundled build, and so do the fp smoke and stress (`SUITES="core fp stress"`). The system
+   build runs only emulated here (Arch has no arm64 image), where 9 slow checks miss their
+   deadlines; on an x86_64 machine it would run at full speed. Not run on Linux yet: fp-compare
+   and the soaks.
