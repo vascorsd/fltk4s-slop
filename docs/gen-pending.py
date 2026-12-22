@@ -68,7 +68,7 @@ SKIP = {
 # Portable, but a port must leave something out or redirect it.
 SAFETY_NOTES = {
     "test/blocks.cxx": "safety: saves scores with `Fl_Preferences` in the user's settings folder; a port must use a temp dir. Its sound calls CoreAudio, ALSA or Win32 directly; a port leaves it out",
-    "test/sudoku.cxx": "safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir",
+    "test/sudoku.cxx": "safety: saves its settings and game with `Fl_Preferences` in the user's settings folder; a port must use a temp dir. Its sound calls CoreAudio, ALSA or Win32 directly; a port leaves it out",
     "test/preferences.fl": "safety: writes `Fl_Preferences` in the user's settings folder; a port must use a temp dir",
     "test/grid_dialog.cxx": "safety: a button copies the text to the clipboard; the self-test must not press it",
     "test/handle_keys.cxx": "safety: a button copies the text to the clipboard; the self-test must not press it",

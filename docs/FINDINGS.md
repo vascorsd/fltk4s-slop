@@ -727,6 +727,9 @@ Status legend: **cfltk bug** (worth reporting), **FLTK behaviour** (by design, b
   ([FL]/FL/Fl.H#L470): `fltktest/Editor`'s replace dialog is an ordinary window (it may go behind
   the editor), and its Quit hides the first window until none is left, as FLTK's own loop does
   ([FL]/src/Fl.cxx#L730-L734).
+- The `dw`, `dh` and `aspect` arguments of `Fl_Window::size_range` ([FL]/FL/Fl_Window.H#L362):
+  cfltk's takes the minimum and maximum size only ([CF]/include/cfltk/cfl_window.h#L29), so
+  `fltktest/Sudoku`'s window has no 5-pixel resize steps and no fixed aspect.
 - A setter for `Fl_Text_Buffer`'s transcoding warning action, so a non-UTF-8 file load always may show FLTK's `fl_alert` ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).
 
 Sources: [research/fltk-upstream-status.md](research/fltk-upstream-status.md) §1 (rechecked each entry
@@ -802,6 +805,17 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
   removes the deleted length from the same position. The style buffer ends up the right size, but
   the new characters keep the old ones' styles. The port keeps this behaviour and its `selfTest`
   shows it.
+- **FLTK's `test/sudoku.cxx` places numbers outside its grid after starting a grid over (FLTK test
+  bug).** When a 3x3 box fails 20 tries, `new_game` sets `k = 9; j = -3` and clears the grid, but
+  stays in its loop over the numbers to place ([FL]/test/sudoku.cxx#L1166-L1171), so the remaining
+  numbers try rows -3 to -1 and columns 9 to 11 of `grid_values_[9][9]`: reads before the array
+  (row -1 lands in row 0, the others in the members declared before it, `seed_` last), and a
+  write wherever the byte read is 0. It starts over thousands of times per game: a copy of the loop with checked
+  indexes read outside the grid for all 50 seeds tried (750,239 restarts, 6.7 million reads).
+  Games still come out valid (a stray number in row 0 makes the next pass fail, and a pass that
+  succeeds starts clean), but `seed_`, which Restart Game uses to replay a solved game, can be
+  overwritten. `fltktest/Sudoku` leaves the
+  box when it starts over.
 - **Gaps in `fltk-core` that the ports work around with raw calls.** Each is a candidate for a
   typed wrapper:
   - **Fixed:** `Fl::option` is `App.option` / `App.setOption` with `AppOption` (cfltk has `Fl_option`

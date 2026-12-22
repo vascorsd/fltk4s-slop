@@ -31,7 +31,7 @@ Assets:
   - `fluid.animated.gif` (`fluid/icons`)
   - `sudoku.ico` (`test`)
   - `ew.xbm` (`src`)
-  - `tile.xpm`, `porsche.xpm`, `blast.xpm` and `sorceress.xbm` (`test/pixmaps`)
+  - `tile.xpm`, `porsche.xpm`, `blast.xpm`, `sorceress.xbm` and `sudoku.xbm` (`test/pixmaps`)
   - the blocks `red.xpm`, `green.xpm`, `blue.xpm`, `yellow.xpm`, `cyan.xpm`, `magenta.xpm`, `gray.xpm`
     and their `*_bomb.xpm` (`test/pixmaps`, for `fltktest/Blocks`)
   - `compressed.xpm` (`fluid/pixmaps`)

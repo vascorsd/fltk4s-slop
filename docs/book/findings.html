@@ -795,6 +795,9 @@ so a failed write can&#x27;t be reported.</li>
 ([FL]/FL/Fl.H#L470): <code>fltktest/Editor</code>&#x27;s replace dialog is an ordinary window (it may go behind
 the editor), and its Quit hides the first window until none is left, as FLTK&#x27;s own loop does
 ([FL]/src/Fl.cxx#L730-L734).</li>
+<li>The <code>dw</code>, <code>dh</code> and <code>aspect</code> arguments of <code>Fl_Window::size_range</code> ([FL]/FL/Fl_Window.H#L362):
+cfltk&#x27;s takes the minimum and maximum size only ([CF]/include/cfltk/cfl_window.h#L29), so
+<code>fltktest/Sudoku</code>&#x27;s window has no 5-pixel resize steps and no fixed aspect.</li>
 <li>A setter for <code>Fl_Text_Buffer</code>&#x27;s transcoding warning action, so a non-UTF-8 file load always may show FLTK&#x27;s <code>fl_alert</code> ([FL]/src/Fl_Text_Buffer.cxx#L199-L202, #L2037-L2038; see section 11).</li>
 </ul>
 <p>Sources: <a href="fltk-upstream-status.html">research/fltk-upstream-status.md</a> §1 (rechecked each entry
@@ -868,6 +871,17 @@ On a replacement (insert and delete at once), its modify callback inserts the ne
 removes the deleted length from the same position. The style buffer ends up the right size, but
 the new characters keep the old ones&#x27; styles. The port keeps this behaviour and its <code>selfTest</code>
 shows it.</li>
+<li><strong>FLTK&#x27;s <code>test/sudoku.cxx</code> places numbers outside its grid after starting a grid over (FLTK test
+bug).</strong> When a 3x3 box fails 20 tries, <code>new_game</code> sets <code>k = 9; j = -3</code> and clears the grid, but
+stays in its loop over the numbers to place ([FL]/test/sudoku.cxx#L1166-L1171), so the remaining
+numbers try rows -3 to -1 and columns 9 to 11 of <code>grid_values_[9][9]</code>: reads before the array
+(row -1 lands in row 0, the others in the members declared before it, <code>seed_</code> last), and a
+write wherever the byte read is 0. It starts over thousands of times per game: a copy of the loop with checked
+indexes read outside the grid for all 50 seeds tried (750,239 restarts, 6.7 million reads).
+Games still come out valid (a stray number in row 0 makes the next pass fail, and a pass that
+succeeds starts clean), but <code>seed_</code>, which Restart Game uses to replay a solved game, can be
+overwritten. <code>fltktest/Sudoku</code> leaves the
+box when it starts over.</li>
 <li><strong>Gaps in <code>fltk-core</code> that the ports work around with raw calls.</strong> Each is a candidate for a
 typed wrapper:
 <ul>

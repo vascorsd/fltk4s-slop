@@ -458,7 +458,12 @@ or the desktop; the check never opens a file chooser or picks Cut, Copy or Paste
 and compared with the original C++ functions, compiled against FLTK and run on the same
 edits: removing a &quot;/*&quot; leaves its comment style behind, in both. Two of the check&#x27;s first
 failures were FLTK&#x27;s behaviour, not the port&#x27;s: an insert where the last one ended joins its
-undo step, and <code>Fl_Flex</code> lays out at its first draw.</li>
+undo step, and <code>Fl_Flex</code> lays out at its first draw.
+sudoku, silent and with its game in a temp dir&#x27;s preferences. Porting it found a bug in the
+original: starting a grid over doesn&#x27;t leave the loop, so the remaining numbers are placed
+outside the grid (FINDINGS §12, measured on a copy of the loop); the port leaves the box. Its
+reading found one here too: <code>Color.average</code> rounded where FLTK truncates (FINDINGS §11).
+The generator starts over thousands of times per game, so the check gets a longer deadline.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -518,7 +523,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 8 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 7 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

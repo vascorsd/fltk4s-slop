@@ -350,6 +350,11 @@ The tags and commits are listed in the README's "History" section.
       edits: removing a "/*" leaves its comment style behind, in both. Two of the check's first
       failures were FLTK's behaviour, not the port's: an insert where the last one ended joins its
       undo step, and `Fl_Flex` lays out at its first draw.
+      sudoku, silent and with its game in a temp dir's preferences. Porting it found a bug in the
+      original: starting a grid over doesn't leave the loop, so the remaining numbers are placed
+      outside the grid (FINDINGS §12, measured on a copy of the loop); the port leaves the box. Its
+      reading found one here too: `Color.average` rounded where FLTK truncates (FINDINGS §11).
+      The generator starts over thousands of times per game, so the check gets a longer deadline.
 
 ## Key decisions, and why
 
@@ -410,7 +415,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 8 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 7 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
