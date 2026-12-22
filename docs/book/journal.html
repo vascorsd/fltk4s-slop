@@ -470,7 +470,12 @@ tabs (test/tabs.fl, FLUID); the check never presses &quot;cancel&quot; or &quot;
 checks of the overflow modes found that drag and pulldown scroll the selected tab into view
 when drawing, and drag sits a pixel right of clip. cfltk&#x27;s <code>do_callback</code> takes no reason, so a
 tab&#x27;s close can&#x27;t be run (FINDINGS §9). The screenshots now skip subwindows inside hidden
-groups: FLTK&#x27;s list of shown windows has subwindows too, despite its comments.</li>
+groups: FLTK&#x27;s list of shown windows has subwindows too, despite its comments.
+keyboard (test/keyboard.cxx with keyboard_ui.fl). Its check compares every widget with a
+table a script took from the .fl file, and the key names with the original code compiled
+against FLTK: for FL_KP itself C&#x27;s <code>%c</code> writes a NUL, which ends the name. The original
+window&#x27;s handle() returns 0 without passing events on; the port&#x27;s hook has to run first
+(<code>superHandleFirst(false)</code>) and take mouse and focus events, or an output got the focus.</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -530,7 +535,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 5 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 4 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>

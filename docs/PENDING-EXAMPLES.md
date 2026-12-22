@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 112 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 5 pending (FLUID) (167 programs).
+Summary: 113 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 4 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -88,6 +88,7 @@ Summary: 112 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 5
 | [`test/inactive.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/inactive.fl) | 128 | activate() / deactivate() on a group of widgets | ported | `fltktest/inactive_check` |
 | [`test/input.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input.cxx) | 164 | Input field test program | ported | `fltktest/input_test_check` |
 | [`test/input_choice.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/input_choice.cxx) | 97 | Test program for Fl_Input_Choice and Fl_Choice | ported | `fltktest/input_choice_check` |
+| [`test/keyboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/keyboard.cxx) | 154 | Keyboard/event test program | ported | `fltktest/keyboard_check` |
 | [`test/label.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/label.cxx) | 238 | Label test program | ported | `fltktest/label_check` |
 | [`test/line_style.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style.cxx) | 162 | Line style demo | ported | `fltktest/line_style_test_check` |
 | [`test/line_style_docs.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style_docs.cxx) | 151 | Line style image (docs) | ported | `fltktest/line_style_docs_check` |
@@ -182,7 +183,6 @@ Summary: 112 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 5
 | [`test/demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/demo.cxx) | 659 | Main demo program | skip (safety) | runs the other test programs with `system()` |
 | [`test/terminal.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/terminal.fl) | 2186 | Fl_Terminal test program | skip (safety) | runs the commands typed in its command field (`popen`) |
 | [`test/checkers.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/checkers.cxx) | 1363 | Checkers game | pending (FLUID) | UI in `checkers_pieces.fl`: translate it by hand |
-| [`test/keyboard.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/keyboard.cxx) | 154 | Keyboard/event test program | pending (FLUID) | UI in `keyboard_ui.fl`: translate it by hand |
 | [`test/mandelbrot.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/mandelbrot.cxx) | 284 | Mandelbrot set demo | pending (FLUID) | UI in `mandelbrot_ui.fl`: translate it by hand; safety: a button prints (`Fl_Printer`); the self-test must not press it |
 | [`test/preferences.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/preferences.fl) | 481 | Fl_Preferences demo: settings kept between runs | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand; safety: writes `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/tree.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tree.fl) | 1767 | Fl_Tree test program: every option of the tree and its items | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand; safety: a button reads an `Fl_Preferences` file the user picks (read only) |

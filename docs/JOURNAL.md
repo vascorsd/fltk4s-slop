@@ -362,6 +362,11 @@ The tags and commits are listed in the README's "History" section.
       when drawing, and drag sits a pixel right of clip. cfltk's `do_callback` takes no reason, so a
       tab's close can't be run (FINDINGS §9). The screenshots now skip subwindows inside hidden
       groups: FLTK's list of shown windows has subwindows too, despite its comments.
+      keyboard (test/keyboard.cxx with keyboard_ui.fl). Its check compares every widget with a
+      table a script took from the .fl file, and the key names with the original code compiled
+      against FLTK: for FL_KP itself C's `%c` writes a NUL, which ends the name. The original
+      window's handle() returns 0 without passing events on; the port's hook has to run first
+      (`superHandleFirst(false)`) and take mouse and focus events, or an output got the focus.
 
 ## Key decisions, and why
 
@@ -422,7 +427,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 5 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 4 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.
