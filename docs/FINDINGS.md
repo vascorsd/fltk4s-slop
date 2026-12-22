@@ -819,6 +819,15 @@ against cfltk `fltk1.4` and `main`), [research/fltk-docs.md](research/fltk-docs.
   succeeds starts clean), but `seed_`, which Restart Game uses to replay a solved game, can be
   overwritten. `fltktest/Sudoku` leaves the
   box when it starts over.
+- **FLTK's `test/mandelbrot.cxx` computes the Julia window's first line at the wrong size (FLTK
+  test bug).** A `Drawing_Area` takes its box's border off its size at its first draw
+  ([FL]/test/mandelbrot.cxx#L125-L132), but a right click shows the Julia window and starts computing
+  at once ([FL]/test/mandelbrot.cxx#L260-L261). FLTK runs idle callbacks before it flushes in each
+  wait ([FL]/src/Fl_System_Driver.cxx#L359-L361, then [FL]/src/Fl_cocoa.mm#L866), so at least the
+  first line is computed 410 pixels wide instead of 406 and the buffer is allocated for 410 x 430
+  ([FL]/test/mandelbrot.cxx#L153); the draw then changes the size but keeps the lines already
+  computed. Only the top of the first Julia image is off, and the buffer stays too big until a
+  color switch or a resize replaces it. `fltktest/mandelbrot` keeps this, and its check shows the buffer's size.
 - **Gaps in `fltk-core` that the ports work around with raw calls.** Each is a candidate for a
   typed wrapper:
   - **Fixed:** `Fl::option` is `App.option` / `App.setOption` with `AppOption` (cfltk has `Fl_option`

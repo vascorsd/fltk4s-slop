@@ -76,7 +76,7 @@ SAFETY_NOTES = {
     "test/editor.cxx": "safety: Save writes a file the user picks; the self-test must not save. Its Edit menu cuts, copies and pastes through the clipboard; the self-test must not pick those. It loads files named on the command line (argv) or sent by the desktop (`fl_open_callback`); a port must not",
     "test/device.cxx": "safety: prints, or writes PDF, PostScript or SVG files (the file name is picked by the user or the print dialog); the self-test must not. Its Fl_Copy_Surface operation copies to the clipboard; a port must leave it out",
     "test/pixmap_browser.cxx": "safety: prints, or writes an SVG file the user picks; the self-test must not",
-    "test/mandelbrot.cxx": "safety: a button prints (`Fl_Printer`); the self-test must not press it",
+    "test/mandelbrot.cxx": "safety: a hidden button prints (`Fl_Printer`, Ctrl-P); the self-test must not press it. Closing the window exits the program (`exit(0)`). It parses argv (`Fl::args`); a port must not",
     "test/keyboard.cxx": "safety: it shows its window with argv; a port must not pass it",
     "test/tabs.fl": "safety: \"cancel\" and \"OK\" exit the program (`exit()`); the self-test must not press them. It shows its window with argv; a port must not pass it",
     "test/tree.fl": "safety: a button reads an `Fl_Preferences` file the user picks (read only)",

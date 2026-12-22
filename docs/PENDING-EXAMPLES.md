@@ -15,7 +15,7 @@ Statuses:
 
 All are LGPL-2.0 with the FLTK exceptions (see ../NOTICE.md).
 
-Summary: 113 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 4 pending (FLUID) (167 programs).
+Summary: 114 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 3 pending (FLUID) (167 programs).
 
 | Program | Lines | What it is | Status | Notes |
 |---|---:|---|---|---|
@@ -92,6 +92,7 @@ Summary: 113 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 4
 | [`test/label.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/label.cxx) | 238 | Label test program | ported | `fltktest/label_check` |
 | [`test/line_style.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style.cxx) | 162 | Line style demo | ported | `fltktest/line_style_test_check` |
 | [`test/line_style_docs.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/line_style_docs.cxx) | 151 | Line style image (docs) | ported | `fltktest/line_style_docs_check` |
+| [`test/mandelbrot.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/mandelbrot.cxx) | 284 | Mandelbrot set demo | ported | `fltktest/mandelbrot_check` |
 | [`test/menubar.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/menubar.cxx) | 308 | Menubar test program | ported | `fltktest/menubar_check` |
 | [`test/message.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/message.cxx) | 54 | Message test program | ported | `fltktest/message_check` |
 | [`test/minimum.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/minimum.cxx) | 67 | Minimal update test program | ported | `fltktest/minimum_check` |
@@ -183,6 +184,5 @@ Summary: 113 ported, 8 covered, 21 blocked, 17 not a program, 4 skip (safety), 4
 | [`test/demo.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/demo.cxx) | 659 | Main demo program | skip (safety) | runs the other test programs with `system()` |
 | [`test/terminal.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/terminal.fl) | 2186 | Fl_Terminal test program | skip (safety) | runs the commands typed in its command field (`popen`) |
 | [`test/checkers.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/checkers.cxx) | 1363 | Checkers game | pending (FLUID) | UI in `checkers_pieces.fl`: translate it by hand |
-| [`test/mandelbrot.cxx`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/mandelbrot.cxx) | 284 | Mandelbrot set demo | pending (FLUID) | UI in `mandelbrot_ui.fl`: translate it by hand; safety: a button prints (`Fl_Printer`); the self-test must not press it |
 | [`test/preferences.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/preferences.fl) | 481 | Fl_Preferences demo: settings kept between runs | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand; safety: writes `Fl_Preferences` in the user's settings folder; a port must use a temp dir |
 | [`test/tree.fl`](https://github.com/fltk/fltk/blob/a4b9c2975a2d67435300e3f96a02c751dc458a04/test/tree.fl) | 1767 | Fl_Tree test program: every option of the tree and its items | pending (FLUID) | FLUID only (no .cxx): translate the .fl by hand; safety: a button reads an `Fl_Preferences` file the user picks (read only) |

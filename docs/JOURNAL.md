@@ -367,6 +367,11 @@ The tags and commits are listed in the README's "History" section.
       against FLTK: for FL_KP itself C's `%c` writes a NUL, which ends the name. The original
       window's handle() returns 0 without passing events on; the port's hook has to run first
       (`superHandleFirst(false)`) and take mouse and focus events, or an output got the focus.
+      mandelbrot (test/mandelbrot.cxx with mandelbrot_ui.fl), computing and drawing a line per idle
+      call. Its check compares whole images with hashes from the original computing loop compiled
+      against FLTK (gray, color, other sliders, Julia, resized), and never prints or closes the
+      window, which exits. Comparing them showed an original bug: the Julia window's first lines
+      are computed before its first draw, at the size with the border (FINDINGS §12).
 
 ## Key decisions, and why
 
@@ -427,7 +432,7 @@ Decided out of scope for now:
 - Reporting anything upstream. [upstream-reports.md](upstream-reports.md) stays a set of drafts.
 
 Open ends:
-- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 4 FLTK programs still pending. The
+- More examples. [PENDING-EXAMPLES.md](PENDING-EXAMPLES.md) has 3 FLTK programs still pending. The
   easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
   a bigger one, read it whole and skip anything that touches files, processes, the network, the
   clipboard or argv: the examples run unconstrained on a real desktop.

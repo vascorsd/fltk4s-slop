@@ -475,7 +475,12 @@ keyboard (test/keyboard.cxx with keyboard_ui.fl). Its check compares every widge
 table a script took from the .fl file, and the key names with the original code compiled
 against FLTK: for FL_KP itself C&#x27;s <code>%c</code> writes a NUL, which ends the name. The original
 window&#x27;s handle() returns 0 without passing events on; the port&#x27;s hook has to run first
-(<code>superHandleFirst(false)</code>) and take mouse and focus events, or an output got the focus.</li>
+(<code>superHandleFirst(false)</code>) and take mouse and focus events, or an output got the focus.
+mandelbrot (test/mandelbrot.cxx with mandelbrot_ui.fl), computing and drawing a line per idle
+call. Its check compares whole images with hashes from the original computing loop compiled
+against FLTK (gray, color, other sliders, Julia, resized), and never prints or closes the
+window, which exits. Comparing them showed an original bug: the Julia window&#x27;s first lines
+are computed before its first draw, at the size with the border (FINDINGS §12).</li>
 </ul></li>
 </ol>
 <h2 id="key-decisions-and-why"><a class="anchor" href="#key-decisions-and-why">Key decisions, and why</a></h2>
@@ -535,7 +540,7 @@ platform everything runs on.</li>
 </ul>
 <p>Open ends:</p>
 <ul>
-<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 4 FLTK programs still pending. The
+<li>More examples. <a href="pending-examples.html">PENDING-EXAMPLES.md</a> has 3 FLTK programs still pending. The
 easy ones are done; what is left is longer (over about 150 lines) or built with FLUID. Before porting
 a bigger one, read it whole and skip anything that touches files, processes, the network, the
 clipboard or argv: the examples run unconstrained on a real desktop.</li>
